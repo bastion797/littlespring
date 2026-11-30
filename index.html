@@ -343,12 +343,12 @@ function vHome(){
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
  ${justDone?`<div class="card done-card"><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div><button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
-  <div class="stats3"><div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div></div></div>`:''}
+  <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div></div>`:''}
  ${newBadgesHTML(pr)}${weekSummary()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  <div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
- <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button><a class="sub" href="#library">Change routine</a></div>
+ <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button><div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>
  ${phaseCard()}
  <div class="grid">
  <div class="card"><div class="lab">Body weight</div><div class="big">${lw?esc(lw.w):'—'}<span style="font-size:20px"> ${esc(u)}</span></div>
@@ -367,8 +367,8 @@ function vHome(){
 }
 let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
-function startDraft(){
- draft={mode:st.settings.wmode||'guided',cur:0,start:Date.now(),date:today(),routine:st.plan.name||'',back:null,effort:null,note:'',ex:st.plan.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
+function startDraft(src){const P0=src||{name:st.plan.name,ex:st.plan.ex};
+ draft={mode:st.settings.wmode||'guided',cur:0,start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
   return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
  lsSet(LSD,draft);
 }
@@ -398,12 +398,13 @@ function guidedHTML(u){
   ${e.unit==='sec'?`<button class="wide" data-act="hold" data-i="${c}" style="margin-top:10px">⏱ Start ${esc(num(s.r)||e.treps)} s timer</button>`:''}
   <button class="pri wide" data-act="gdone" style="margin-top:10px">✓ Done with set ${j+1}</button>`}
  ${e.sets.some(x=>x.done)?`<div class="gprev">${e.sets.map((x,k)=>x.done?`<span class="pill">Set ${k+1}: ${e.weighted?esc(x.w)+' '+u+' × ':''}${esc(x.r)}${e.unit==='sec'?' s':''} ✓</span>`:'').join('')}</div>`:''}
- <div class="row" style="justify-content:space-between;margin-top:12px"><button class="ghost" data-act="gjump" data-i="${c-1}" ${c?'':'disabled'}>‹ Back</button><div class="row" style="gap:0"><button class="ghost" data-act="addset" data-i="${c}">+ Set</button><button class="ghost" data-act="gjump" data-i="${c+1}">Skip ›</button></div></div></section>`}
+ <div class="row" style="justify-content:space-between;margin-top:12px"><button class="ghost" data-act="gjump" data-i="${c-1}" ${c?'':'disabled'}>‹ Back</button><div class="row" style="gap:0"><button class="ghost" data-act="addset" data-i="${c}">+ Set</button><button class="ghost" data-act="dswapo" data-i="${c}">⇄ Swap</button><button class="ghost" data-act="gjump" data-i="${c+1}">Skip ›</button></div></div>${swapPanel(c)}</section>`}
 function vWorkout(){
  if(!draft){$('#view').innerHTML=`<div class="wrap"><h1>${esc(st.plan.name||'Today’s workout')}</h1><p class="mut">Rest ${esc(st.plan.rest)} sec between sets. <a href="#library">Pick a different routine</a></p>
  <div class="card"><b>Warm-up.</b> ${esc(st.plan.warmup)}</div>
  ${st.plan.ex.map(p=>`<div class="hist" style="padding:10px 16px"><div class="ex-top"><b>${esc(p.name)}</b><span class="tgt">${esc(tgtTxt(p))}</span></div></div>`).join('')}
- ${st.plan.ex.length?`<button class="pri wide" data-act="start" style="margin-top:16px">Start workout</button>`:'<p>Your plan is empty. Add exercises from the Library.</p>'}</div>`;return}
+ ${st.plan.ex.length?`<button class="pri wide" data-act="start" style="margin-top:16px">Start workout</button>`:'<p>Your plan is empty. Add exercises from the Library.</p>'}
+ ${altHTMLw()}</div>`;if(altScroll){altScroll=false;setTimeout(()=>$('#alt')?.scrollIntoView({block:'start'}),0)}return}
  const u=esc(st.settings.unit),G=draft.mode!=='list';
  const head=`<div class="wrap"><h1>${esc(draft.routine||'Workout')}</h1>
  <div class="prog"><div class="row" style="justify-content:space-between"><b id="progT"></b><span class="mut" id="elapsed"></span></div><div class="bar"><i id="progB"></i></div></div>
@@ -415,7 +416,7 @@ function vWorkout(){
  ${e.sets.map((s,j)=>`<div class="set ${s.done?'on':''} ${e.weighted?'':'bw'}" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span>
   ${e.weighted?stp('w',s.w,u,`Set ${j+1} weight`):''}${stp('r',s.r,repLabel(e.unit),`Set ${j+1} ${repLabel(e.unit)}`)}
   <button class="chk" data-act="done" aria-label="Mark set ${j+1} done" aria-pressed="${s.done}">✓</button></div>`).join('')}
- <div class="row" style="margin-top:6px">${e.unit==='sec'?`<button data-act="hold" data-i="${i}">⏱ ${esc(e.treps)}s timer</button>`:''}<button class="ghost" data-act="addset" data-i="${i}">+ Add set</button>${e.sets.length>1?`<button class="ghost" data-act="rmset" data-i="${i}">− Remove set</button>`:''}</div>
+ <div class="row" style="margin-top:6px">${e.unit==='sec'?`<button data-act="hold" data-i="${i}">⏱ ${esc(e.treps)}s timer</button>`:''}<button class="ghost" data-act="addset" data-i="${i}">+ Add set</button>${e.sets.length>1?`<button class="ghost" data-act="rmset" data-i="${i}">− Remove set</button>`:''}<button class="ghost" data-act="dswapo" data-i="${i}">⇄ Swap for today</button></div>${swapPanel(i)}
  ${feelRow(e,i)}</section>`).join('')}`+finishCard())+'</div>';
  tickElapsed();keepAwake(true);updProg();
 }
@@ -465,7 +466,7 @@ let histMode='list',histMonth=today().slice(0,7),histDay=null,histEx=null;
 function exSeries(name){const out=[];sessions().slice().reverse().forEach(s=>s.ex.forEach(e=>{if(e.name!==name)return;const d=e.sets.filter(x=>x.done);if(!d.length)return;
  out.push({d:s.date,y:e.weighted?Math.max(...d.map(x=>+x.w||0)):d.reduce((a,x)=>a+(+x.r||0),0),w:e.weighted})}));return out}
 function sessCard(s){const u=st.settings.unit;return `<details class="hist"><summary><span><b>${fmtD(s.date)}</b>${s.routine?' · '+esc(s.routine):''}<br><span class="mut" style="font-size:14px">${esc(s.dur||0)} min${painTxt(s)}${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}</span></span><span class="mut">▾</span></summary>
- <table><tbody>${s.ex.map(e=>exLine(e,u)).join('')}</tbody></table>${s.note?`<p>${esc(s.note)}</p>`:''}
+ ${s.cardio?`<p style="margin:8px 0">${esc(cardioIcon(s.cardio.kind))} ${esc(s.cardio.kind)} · ${esc(s.cardio.min)} min${s.cardio.dist?' · '+esc(s.cardio.dist)+' '+esc(s.cardio.du||''):''}</p>`:`<table><tbody>${s.ex.map(e=>exLine(e,u)).join('')}</tbody></table>`}${s.note?`<p>${esc(s.note)}</p>`:''}
  <button class="ghost del" data-act="delsess" data-id="${esc(s.id)}">Delete this workout</button></details>`}
 function calendarHTML(){const [y,m]=histMonth.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate(),S=sessions();
  const cells=[];for(let i=0;i<lead;i++)cells.push('<div></div>');
@@ -998,6 +999,58 @@ V0.addEventListener('change',async ev=>{const t=ev.target;if(t.id!=='bulkpic'||!
   try{await picSet(n,await readMedia(f));ok.push(n)}catch(e){bad.push(f.name)}}
  t.value='';renderLibList();
  await ask(`Added ${ok.length} GIF${ok.length===1?'':'s'}.`+(miss.length?`\n\nThese didn’t match an exercise name:\n${miss.join('\n')}\n\nRename them to match, like goblet-box-squat.gif, or add them one at a time.`:'')+(bad.length?`\n\nCouldn’t read (too big or broken):\n${bad.join('\n')}`:''),'OK')});
+/* ---------- v9: swap today ---------- */
+const CARDIO=[['Walk','🚶'],['Jog','🏃'],['Bike','🚴'],['Elliptical','⚙️'],['Swim','🏊'],['Hike','🥾'],['Sports','⚽'],['Other','✨']];
+const cardioIcon=k=>(CARDIO.find(c=>c[0]===k)||['','✨'])[1];
+let altMode=null,altKind='Walk',altScroll=false;
+function altHTMLw(){const P=st.plan.name;
+ if(altMode==='cardio'){const kg=st.settings.unit==='kg';return `<form id="cf" class="card" style="margin-top:20px"><div class="ex-top" id="alt"><h3>Do cardio instead</h3><button type="button" class="ghost" data-act="altx" aria-label="Close">✕</button></div>
+  <div style="margin-top:8px">${CARDIO.map(([k,ic])=>`<button type="button" class="chip" data-act="akind" data-k="${k}" aria-pressed="${altKind===k}">${ic} ${k}</button>`).join('')}</div>
+  ${altKind==='Other'?`<label class="f"><span>What did you do?</span><input id="cname" placeholder="e.g. Rowing, dancing, yard work"></label>`:''}
+  <div class="grid"><label class="f" style="margin:0"><span>Minutes</span><input id="cmin" inputmode="numeric" value="30"></label><label class="f" style="margin:0"><span>Distance (${kg?'km':'mi'}, optional)</span><input id="cdist" inputmode="decimal"></label></div>
+  <label class="f"><span>Date</span><input id="cdate" type="date" value="${today()}"></label>
+  <label class="f"><span>How hard it felt: <b id="cev">5</b> (1 easy, 10 max)</span><input id="ceff" type="range" min="1" max="10" value="5"></label>
+  <label class="f"><span>Notes</span><textarea id="cnote" placeholder="Optional"></textarea></label>
+  <button class="pri wide">Save ${esc(altKind==='Other'?'cardio':altKind.toLowerCase())}</button>
+  <p class="lab" style="margin:8px 0 0">This counts as a workout for your weekly target${altKind==='Walk'?' and adds to your walking minutes':''}. Your plan stays the same for next time.</p></form>`}
+ if(altMode==='routine'){const mine=st.routines.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex.map(e=>e.name),k:'mine',i})),lib=ROUTINES.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex,k:'lib',i,g:r.g})).filter(r=>r.n!==P);
+  return `<div class="card" style="margin-top:20px"><div class="ex-top" id="alt"><h3>Different routine, just today</h3><button class="ghost" data-act="altx" aria-label="Close">✕</button></div>
+  <p class="lab" style="margin:2px 0 6px">Your plan stays ${esc(P||'the same')} for next time.</p>
+  ${[...mine,...lib].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:10px 0"><span><b>${esc(r.n)}</b> <span class="lab">~${esc(r.mins||30)} min</span><br><span class="lab">${esc(r.ex.join(', '))}</span></span><button data-act="aroute" data-k="${r.k}" data-i="${r.i}">Start</button></div>`).join('')}</div>`}
+ return `<div class="card" style="margin-top:20px" id="alt"><h3>Not feeling this one today?</h3><p class="lab" style="margin:2px 0 10px">Swap today for something else. It still counts toward your week.</p>
+ <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
+ <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}
+function mkDraftEx(p){const l=lastFor(p.name),lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
+ return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
+function swapOpts(e){const cat=(LBY[e.name]||{}).cat,g=GRP[cat]||cat,have=new Set(draft.ex.map(x=>x.name));
+ return LIB.filter(x=>cat&&(GRP[x.cat]||x.cat)===g&&!have.has(x.name)).map(x=>({x,sc:(PRI[x.name]??1)*2+(x.cat===cat?1:0)+(!!x.weighted===!!e.weighted?1:0)})).sort((a,b)=>b.sc-a.sc).slice(0,6).map(o=>o.x)}
+function swapPanel(i){if(draft.swapOpen!==i)return '';const e=draft.ex[i],O=swapOpts(e);
+ return `<div class="lib" style="box-shadow:none;background:var(--page);margin-top:10px"><div class="ex-top"><b>Swap ${esc(e.name)} for today</b><button class="ghost" data-act="dswapo" data-i="${i}" aria-label="Close">✕</button></div>
+ ${O.length?O.map(x=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:8px 0"><span>${esc(x.name)}<br><span class="lab">${esc(tgtTxt(x))}${loads(x.name).length?' · works '+esc(loads(x.name).join(', ').toLowerCase()):' · gentle on joints'}</span></span><button data-act="dswap" data-i="${i}" data-n="${esc(x.name)}">Swap</button></div>`).join('')
+ :'<p class="lab">No similar exercise to swap in. Use Skip instead.</p>'}<p class="lab" style="margin:6px 0 0">Only changes today’s workout. Use Plan to change it for good.</p></div>`}
+V0.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='gowalt'){altMode=null;altScroll=true;if(tab==='workout')render();return}
+ if(a==='altc'){altMode='cardio';altKind=b.dataset.k;render();return}
+ if(a==='altr'){altMode='routine';render();return}
+ if(a==='altx'){altMode=null;render();return}
+ if(a==='akind'){altKind=b.dataset.k;render();return}
+ if(a==='aroute'){const r=b.dataset.k==='lib'?ROUTINES[+b.dataset.i]:st.routines[+b.dataset.i];if(!r)return;const ex=b.dataset.k==='lib'?r.ex.map(n=>LBY[n]):r.ex;
+  altMode=null;startDraft({name:r.name,ex:prepEx(ex)});render();scrollTo(0,0);toast(r.name+' for today');return}
+ if(a==='dswapo'){const i=+b.dataset.i;draft.swapOpen=draft.swapOpen===i?null:i;lsSet(LSD,draft);render();return}
+ if(a==='dswap'){const i=+b.dataset.i,old=draft.ex[i],p=prepEx([LBY[b.dataset.n]])[0];if(!old||!p)return;
+  if(old.sets.some(x=>x.done)&&!await ask(`You’ve already done sets of ${old.name}. Swap it anyway? Those sets won’t be saved.`,'Swap'))return;
+  draft.ex[i]=mkDraftEx(p);draft.swapOpen=null;lsSet(LSD,draft);render();toast(old.name+' swapped for '+p.name+' today');return}
+});
+V0.addEventListener('input',ev=>{if(ev.target.id==='ceff')$('#cev').textContent=ev.target.value});
+V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefault();
+ const min=Math.round(num($('#cmin').value)||0);if(!(min>0&&min<=600)){toast('Enter how many minutes');return}
+ const kind=altKind==='Other'?(($('#cname')?.value||'').trim()||'Cardio'):altKind,d=$('#cdate').value||today(),dist=num($('#cdist').value),eff=+$('#ceff').value;
+ const s={id:nid(),t:Date.now(),date:d,routine:kind,dur:min,effort:eff,note:($('#cnote').value||'').trim(),ex:[],pain:null,back:null,cardio:{kind,min,dist:dist>0?dist:null,du:st.settings.unit==='kg'?'km':'mi'}};
+ const m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);
+ if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
+ save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home')});
+
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -1074,7 +1127,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.11',APP_NOTE='All 47 exercise GIFs built in, and Upload all GIFs now takes a zip';
+const APP_VER='1.12',APP_NOTE='Swap a workout day for walking, other cardio or a different routine, or swap single exercises for today';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
