@@ -437,7 +437,7 @@ function vLibrary(){
  :`<div class="scrollx" style="margin-top:8px">${['All',...CATS].map(c=>`<button class="chip" data-act="cat" data-c="${esc(c)}" aria-pressed="${libCat===c}">${esc(c)}</button>`).join('')}</div>
  <input id="libq" type="search" placeholder="Search exercises" value="${esc(libQ)}" aria-label="Search exercises" style="margin:4px 0 4px">
  <label class="f" style="margin:4px 0"><span>Easy on a sore area</span><select id="libav"><option value="">Show everything</option>${AREAS.map(a=>`<option ${libAvoid===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
- <button class="ghost" data-act="allprompts" style="padding:0;margin-bottom:4px">Copy art prompts for all exercises</button>
+ <button class="ghost" data-act="allprompts" style="padding:0;margin-bottom:4px">Copy GIF prompts for all exercises</button>
  <div id="liblist"></div>`}</div>`;
  if(libMode==='exercises')renderLibList();
 }
@@ -455,7 +455,7 @@ function renderLibList(){
  $('#liblist').innerHTML=L.length?L.map(({e,i})=>`<div class="lib"><div class="ex-top"><b>${esc(e.name)}</b><span class="tgt">${esc(tgtTxt(e))}</span></div>
  <div style="margin:2px 0"><span class="tag" style="--c:${CATC[e.cat]||'#64748b'}">${esc(e.cat)}</span><span class="lab">${esc(e.eq)}${loads(e.name).length?' · works '+esc(loads(e.name).join(', ').toLowerCase()):''}</span></div>
  <p class="cue" style="margin:4px 0">${esc(e.cue)}${e.note?' '+esc(e.note):''} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${picHTML(e.name)}<div class="row" style="margin-top:6px">${sw?`<button class="pri" data-act="swapin" data-i="${i}">Swap in</button>`:inPlan.has(e.name)?'<span class="lab" style="margin-right:6px">In your plan</span>':`<button data-act="addlib" data-i="${i}">+ Add to plan</button>`}<button class="ghost" data-act="prompt" data-i="${i}">Copy art prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change picture':'Add picture'}<input type="file" accept="image/*" data-pic="${esc(e.name)}" hidden></label>${PIC.cache[e.name]?`<button class="ghost del" data-act="picdel" data-i="${i}">Remove picture</button>`:''}</div></div>`).join(''):'<p class="mut">No exercises match.</p>';
+ ${picHTML(e.name)}<div class="row" style="margin-top:6px">${sw?`<button class="pri" data-act="swapin" data-i="${i}">Swap in</button>`:inPlan.has(e.name)?'<span class="lab" style="margin-right:6px">In your plan</span>':`<button data-act="addlib" data-i="${i}">+ Add to plan</button>`}<button class="ghost" data-act="prompt" data-i="${i}">Copy GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${PIC.cache[e.name]?`<button class="ghost del" data-act="picdel" data-i="${i}">Remove GIF</button>`:''}</div></div>`).join(''):'<p class="mut">No exercises match.</p>';
 }
 
 function exLine(e,u){const d=e.sets.filter(s=>s.done);if(!d.length)return'';const w=e.weighted?Math.max(...d.map(s=>+s.w||0)):0;
@@ -537,7 +537,7 @@ function vPlan(){
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
  <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
- <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">Art prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change picture':'Add picture'}<input type="file" accept="image/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
+ <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
  <div class="card"><h3>Settings</h3>
@@ -550,7 +550,7 @@ function vPlan(){
  <label class="f"><span>Your dumbbell weights (${u}), used by the + and − buttons</span><input data-s="dbw" value="${esc(dbList().join(', '))}" inputmode="decimal"></label>
  <button class="ghost del" data-act="reset">Reset plan to Full Body A</button></div>
  ${reminderCard()}
- <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). Pictures you add aren’t included. You can also move your data to another device with a backup.</p>
+ <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). GIFs you add aren’t included. You can also move your data to another device with a backup.</p>
  <div class="row"><button class="pri" data-act="download">Download backup</button><button data-act="share">Share backup</button><button data-act="copy">Copy backup</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
  <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
  <p class="lab" style="margin:6px 0">App version ${esc(APP_VER)} · ${esc(APP_NOTE)}</p>
@@ -590,8 +590,12 @@ async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{c
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
 async function picDel(n){delete PIC.cache[n];try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').delete(n)}catch(e){}}
 function resizeImg(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
-function picHTML(n){const v=PIC.cache[n]||BUNDLED[n];if(!v||!(/^data:image\//.test(v)||/^img\//.test(v)))return'';return `<img class="expic" src="${esc(v)}" alt="${esc(n)} illustration" loading="lazy">`}
-const artPrompt=e=>`Clean, friendly flat vector illustration of an adult demonstrating the "${e.name}" exercise with correct form. ${e.cue} Equipment: ${String(e.eq||'none').toLowerCase()}. Side view showing the whole body, neutral spine. Plain white background, simple shapes, cobalt blue (#2f5bea) workout clothes, soft shading, no text, no logos, square 1:1.`;
+function picHTML(n){const v=PIC.cache[n]||BUNDLED[n];if(!v)return'';
+ if(/^data:video\//.test(v))return `<video class="expic" src="${esc(v)}" autoplay loop muted playsinline aria-label="${esc(n)} demonstration"></video>`;
+ if(!(/^data:image\//.test(v)||/^img\//.test(v)))return'';return `<img class="expic" src="${esc(v)}" alt="${esc(n)} demonstration" loading="lazy">`}
+function readMedia(f){return new Promise((res,rej)=>{if(f.size>12*1024*1024)return rej(new Error('big'));
+ if(/^image\/gif$/.test(f.type)||/^video\//.test(f.type)){const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)}else resizeImg(f).then(res,rej)})}
+const artPrompt=e=>`Short looping animated GIF (2 to 4 seconds) of an adult demonstrating the "${e.name}" exercise with correct form, showing one full repetition from the starting position and back. ${e.cue} Equipment: ${String(e.eq||'none').toLowerCase()}. Side view with the whole body in frame, camera fixed, neutral spine, smooth steady motion, seamless loop. Clean friendly flat vector style, plain white background, cobalt blue (#2f5bea) workout clothes, no text, no logos, square 1:1, small file size.`;
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){await ask(t,'Done')}}
 function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='workout-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Plan tab')}}
 const NOBUMP=['Cardio','Mobility'];
@@ -701,12 +705,12 @@ V0.addEventListener('click',async ev=>{
   st.settings.phaseSnooze=0;save();toast('Moved up to '+PHASES[st.settings.phase].t.split(' · ')[0]);render();return}
  if(a==='phno'){st.settings.phaseSnooze=Date.now()+7*864e5;save();render();return}
  if(a==='rday'){const D=st.settings.days||(st.settings.days=[]),d=b.dataset.d,i=D.indexOf(d);i>=0?D.splice(i,1):D.push(d);save();render();return}
- if(a==='prompt'){const e=LIB[+b.dataset.i];copyText(artPrompt(e),'Art prompt copied');return}
+ if(a==='prompt'){const e=LIB[+b.dataset.i];copyText(artPrompt(e),'GIF prompt copied');return}
  if(a==='allprompts'){const A=allExercises();copyText(A.map(e=>e.name+'\n'+artPrompt(e)).join('\n\n'),'All '+A.length+' prompts copied');return}
  if(a==='picdel'){if(!await ask('Remove this picture?','Remove'))return;await picDel(LIB[+b.dataset.i].name);renderLibList();return}
 });
 V0.addEventListener('change',async ev=>{const t=ev.target;
- if(t.dataset.pic&&t.files&&t.files[0]){try{const v=await resizeImg(t.files[0]);await picSet(t.dataset.pic,v);toast('Picture added');tab==='library'?renderLibList():render()}catch(e){toast('Couldn’t read that image')}t.value='';return}
+ if(t.dataset.pic&&t.files&&t.files[0]){try{const v=await readMedia(t.files[0]);await picSet(t.dataset.pic,v);toast('GIF added');tab==='library'?renderLibList():render()}catch(e){toast(e&&e.message==='big'?'That file is over 12 MB. Try a shorter or smaller GIF.':'Couldn’t read that file')}t.value='';return}
  if(t.id==='kt'||t.id==='pt'){st.settings[t.id==='kt'?'kcalT':'protT']=num(t.value);save();render();return}
  if(t.dataset.s==='rtime'){st.settings.rtime=t.value||'16:00';save();render();return}
  if(t.dataset.s==='phase'){st.settings.phase=+t.value;st.settings.target=st.settings.phase>=2?Math.max(2,st.settings.target||1):st.settings.target;if(st.settings.phase<3)st.settings.rot=null;else st.settings.rot=st.settings.rot||['Full Body A','Full Body B'];save();render();return}
@@ -970,7 +974,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='pfocus'){painFocus=painFocus===b.dataset.a?null:b.dataset.a;render();return}
  if(a==='pchart'){painChart=b.dataset.a;render();return}
  if(a==='pswap'){const i=+b.dataset.i,old=st.plan.ex[i];if(!old)return;const U=snap();st.plan.ex[i]=prepEx([LBY[b.dataset.n]])[0];save();render();U(old.name+' swapped for '+b.dataset.n);return}
- if(a==='pprompt'){const e=st.plan.ex[+b.closest('.pe').dataset.i];if(e)copyText(artPrompt({...e,eq:e.eq||(LBY[e.name]||{}).eq||'dumbbells or bodyweight'}),'Art prompt copied');return}
+ if(a==='pprompt'){const e=st.plan.ex[+b.closest('.pe').dataset.i];if(e)copyText(artPrompt({...e,eq:e.eq||(LBY[e.name]||{}).eq||'dumbbells or bodyweight'}),'GIF prompt copied');return}
 });
 V0.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.pa&&draft){const k=t.dataset.pa;(draft.pain||(draft.pain={}))[k]=+t.value;const l=[...document.querySelectorAll('[data-pv]')].find(x=>x.dataset.pv===k);if(l)l.textContent=t.value;lsSet(LSD,draft)}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='libav'){libAvoid=t.value;renderLibList()}});
@@ -1053,7 +1057,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.8',APP_NOTE='Track pain anywhere, pain finder with exercise swaps, more exercises';
+const APP_VER='1.9',APP_NOTE='Art prompts now make animated GIFs, and you can add GIFs or short videos to exercises';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
