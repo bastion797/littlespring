@@ -594,7 +594,7 @@ async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{c
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
 async function picDel(n){delete PIC.cache[n];try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').delete(n)}catch(e){}}
 function resizeImg(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
-const ALTV={'seated-lateral-raise':'Front view','seated-dumbbell-shoulder-press':'Front view','seated-dumbbell-curl':'Front view','seated-hammer-curl':'Front view','lat-pulldown':'Front view','seated-thoracic-rotation':'Front view','chest-supported-rear-delt-fly':'Front view','incline-y-raise':'Front view','side-plank-knees':'Front view','clamshell':'Front view','ankle-circles':'Close-up'};
+const ALTV={};
 const altOf=n=>{const b=BUNDLED[n];if(!b)return null;const sl=b.slice(4,-4);return ALTV[sl]?{src:'img/front/'+sl+'.gif',label:ALTV[sl]}:null};
 function picHTML(n){const own=PIC.cache[n],alt=!own&&altOf(n);
  if(alt){const v=((st.settings.gview||{})[n])||'alt',src=v==='alt'?alt.src:BUNDLED[n];
@@ -1136,7 +1136,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.13',APP_NOTE='Front views for 11 exercises that were hard to follow from the side';
+const APP_VER='1.14',APP_NOTE='New, clearer GIFs for 11 exercises';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
