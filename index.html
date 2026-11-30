@@ -437,7 +437,8 @@ function vLibrary(){
  :`<div class="scrollx" style="margin-top:8px">${['All',...CATS].map(c=>`<button class="chip" data-act="cat" data-c="${esc(c)}" aria-pressed="${libCat===c}">${esc(c)}</button>`).join('')}</div>
  <input id="libq" type="search" placeholder="Search exercises" value="${esc(libQ)}" aria-label="Search exercises" style="margin:4px 0 4px">
  <label class="f" style="margin:4px 0"><span>Easy on a sore area</span><select id="libav"><option value="">Show everything</option>${AREAS.map(a=>`<option ${libAvoid===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
- <button class="ghost" data-act="allprompts" style="padding:0;margin-bottom:4px">Copy GIF prompts for all exercises</button>
+ <div class="row" style="margin:4px 0 8px"><label class="btn pri" style="background:var(--acc);color:var(--on)">Upload all GIFs<input type="file" id="bulkpic" multiple accept="image/*,video/*" hidden></label><button class="ghost" data-act="allprompts">Copy all GIF prompts</button></div>
+ <p class="lab" style="margin:0 0 6px">Name each file after its exercise, like goblet-box-squat.gif, then pick them all at once.</p>
  <div id="liblist"></div>`}</div>`;
  if(libMode==='exercises')renderLibList();
 }
@@ -981,6 +982,16 @@ V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='libav'){libAvoid=
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='pf')return;ev.preventDefault();const q=($('#pq').value||'').trim();if(!q)return;
  const a=areaFromText(q);if(a){painFocus=a}else{const c=allAreas().find(x=>x.toLowerCase()===q.toLowerCase());painFocus=c||q[0].toUpperCase()+q.slice(1)}render()});
 
+/* ---------- v8: bulk GIF upload ---------- */
+const slug=n=>String(n).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+V0.addEventListener('change',async ev=>{const t=ev.target;if(t.id!=='bulkpic'||!t.files||!t.files.length)return;
+ const ex=allExercises(),by=Object.fromEntries(ex.map(e=>[slug(e.name),e.name])),ok=[],miss=[],bad=[];toast('Adding '+t.files.length+' files…');
+ for(const f of [...t.files]){const base=slug(f.name.replace(/\.[^.]+$/,'')).replace(/^\d+-/,'');
+  let n=by[base];if(!n){const c=Object.keys(by).filter(k=>k.startsWith(base)||base.startsWith(k));if(c.length===1)n=by[c[0]]}
+  if(!n){miss.push(f.name);continue}
+  try{await picSet(n,await readMedia(f));ok.push(n)}catch(e){bad.push(f.name)}}
+ t.value='';renderLibList();
+ await ask(`Added ${ok.length} GIF${ok.length===1?'':'s'}.`+(miss.length?`\n\nThese didn’t match an exercise name:\n${miss.join('\n')}\n\nRename them to match, like goblet-box-squat.gif, or add them one at a time.`:'')+(bad.length?`\n\nCouldn’t read (too big or broken):\n${bad.join('\n')}`:''),'OK')});
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -1057,7 +1068,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.9',APP_NOTE='Art prompts now make animated GIFs, and you can add GIFs or short videos to exercises';
+const APP_VER='1.10',APP_NOTE='Upload all your exercise GIFs at once';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
