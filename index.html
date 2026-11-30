@@ -346,7 +346,9 @@ function vHome(){
   ${spark(W.slice(-14).map(e=>e.w))}
   <div class="mut" style="font-size:14px">${lw&&fw&&W.length>1?`${(lw.w-fw.w>0?'+':'')+(lw.w-fw.w).toFixed(1)} ${esc(u)} since ${fmtD(fw.d)}`:'<a href="#body">Log your weight</a>'}</div></div>
  <div class="card"><div class="lab">Walking this week</div><div class="big">${walk}<span style="font-size:20px"> min</span></div>
-  <div class="row" style="margin-top:8px">${[10,20,30].map(m=>`<button data-act="walk" data-m="${m}">+${m}</button>`).join('')}</div></div>
+  <div class="row" style="margin-top:8px;flex-wrap:nowrap;gap:6px"><input id="wkm" inputmode="numeric" placeholder="Minutes" aria-label="Minutes walked" style="flex:1"><button class="pri" data-act="walkc">Add</button></div>
+  <div class="row" style="margin-top:6px;gap:6px">${[5,15,30,45,60].map(m=>`<button class="chip" style="margin:0" data-act="walkadd" data-m="${m}">+${m}</button>`).join('')}</div>
+  <div class="lab" style="margin-top:6px">Today: ${st.walks.filter(w=>w.d===today()).reduce((a,b)=>a+b.m,0)} min</div></div>
  <div class="card"><div class="lab">Back pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">You rate it at the end of each workout</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gobody" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
@@ -480,6 +482,7 @@ function vWeight(){
  const W=wts(),u=esc(st.settings.unit),g=st.settings.goal,lw=W[W.length-1];
  const l7=W.slice(-7),a=l7.length?l7.reduce((x,y)=>x+y.w,0)/l7.length:null;
  $('#bodyc').innerHTML=`<div>
+ ${unitSeg()}
  <form id="wf" class="card"><div class="g3"><label class="f" style="margin:0"><span>Weight (${u})</span><input id="wv" inputmode="decimal" placeholder="${lw?esc(lw.w):''}"></label>
  <label class="f" style="margin:0"><span>Waist (${wu()})</span><input id="wa" inputmode="decimal" placeholder="Optional"></label>
  <label class="f" style="margin:0"><span>Date</span><input id="wd" type="date" value="${today()}"></label></div>
@@ -547,7 +550,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){keepAwake(false);const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
@@ -630,7 +633,8 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <p class="lab" style="margin:10px 0 6px">Tick foods you often eat together to save them as a meal.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></div>`:''}
  <div class="grid"><div class="card"><div class="lab">7-day average</div><div class="big" style="font-size:38px">${avg??'—'}</div><div class="lab">kcal, on days you logged</div></div>
  <div class="card"><div class="lab">Daily targets (optional)</div><label class="f" style="margin-bottom:6px"><span>Calories</span><input id="kt" inputmode="numeric" value="${kt??''}"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="pt" inputmode="numeric" value="${pt??''}"></label></div></div>
- <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision. A doctor or dietitian can help you choose targets.</p>`}
+ ${calcHTML()}
+ <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision.</p>`}
 function vBack(){const S=sessions().filter(s=>s.back!=null).reverse();
  const by=kf=>{const m={};S.forEach(s=>kf(s).forEach(k=>{(m[k]=m[k]||[]).push(s.back)}));return Object.entries(m).filter(([,v])=>v.length>=2).map(([k,v])=>({k,a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length})).sort((a,b)=>a.a-b.a)};
  const tbl=r=>r.length?`<table><tbody>${r.map(x=>`<tr><td>${esc(x.k)}</td><td class="r">${x.a.toFixed(1)} / 10</td><td class="r mut">${x.n} workouts</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Needs at least two rated workouts.</p>';
@@ -851,6 +855,55 @@ V0.addEventListener('click',async ev=>{
   if(i>=0)st.meals[i]=meal;else st.meals.push(meal);save();toast('Saved “'+n+'”');render();return}
 });
 
+/* ---------- v6: units, calorie calculator, walking ---------- */
+const LB=0.45359237,r1=x=>Math.round(x*10)/10;
+function unitSeg(){const m=st.settings.unit==='kg';return `<div class="row" style="justify-content:space-between;margin:10px 0"><span class="lab">Units</span><div class="seg"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial (lb, in)</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric (kg, cm)</button></div></div>`}
+function convertAll(to){const f=to==='kg'?LB:1/LB,fl=to==='kg'?2.54:1/2.54,cw=w=>w==null||w===''?w:r1(+w*f);
+ st.weights.forEach(e=>e.w=cw(e.w));st.waist.forEach(e=>e.v=r1(e.v*fl));if(st.settings.goal!=null)st.settings.goal=cw(st.settings.goal);
+ const exs=[...st.plan.ex,...st.routines.flatMap(r=>r.ex||[])];exs.forEach(e=>{if(e.w)e.w=Math.round(e.w*f*2)/2});
+ Object.values(st.logs).flat().forEach(s=>s.ex.forEach(e=>e.sets.forEach(x=>{if(e.weighted)x.w=cw(x.w)})));
+ if(draft){draft.ex.forEach(e=>{e.sets.forEach(x=>{if(e.weighted&&x.w!=='')x.w=cw(x.w)});if(e.sug)e.sug=cw(e.sug)});lsSet(LSD,draft)}
+ const P=st.settings.prof;if(P&&P.w)P.w=cw(P.w);st.settings.dbw=null;st.settings.unit=to}
+async function setUnit(to){if(st.settings.unit===to)return;const has=st.weights.length||st.waist.length||sessions().length;
+ if(has&&!await ask(`Switch to ${to==='kg'?'metric (kg and cm)':'imperial (lb and inches)'}? Your existing weights, waist and workout weights will be converted.`,'Switch'))return render();
+ convertAll(to);save();toast(to==='kg'?'Now using kg and cm':'Now using lb and inches');render()}
+const ACT=[[1.2,'Mostly sitting, little exercise'],[1.375,'Light: walks or 1–3 workouts a week'],[1.55,'Moderate: 3–5 workouts a week'],[1.725,'Very active: hard exercise most days']];
+function goals(){const m=st.settings.unit==='kg';return [[0,'Keep my weight the same'],[-250,m?'Lose about 0.25 kg a week':'Lose about ½ lb a week'],[-500,m?'Lose about 0.5 kg a week':'Lose about 1 lb a week'],[-750,m?'Lose about 0.75 kg a week':'Lose about 1½ lb a week']]}
+function prof(){const W=wts(),lw=W[W.length-1];return Object.assign({sex:'m',age:'',hcm:'',w:lw?lw.w:'',act:1.375,goal:-500},st.settings.prof||{})}
+function calcRes(){const p=prof(),kg=st.settings.unit==='kg',wkg=+p.w*(kg?1:LB),h=+p.hcm,a=+p.age;if(!(wkg>0&&h>0&&a>0))return null;
+ const bmr=10*wkg+6.25*h-5*a+(p.sex==='f'?-161:5),tdee=bmr*(+p.act||1.2),floor=p.sex==='f'?1200:1500,raw=tdee+(+p.goal||0),target=Math.max(floor,raw);
+ return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,target:Math.round(target/10)*10,floored:raw<floor,prot:Math.round(wkg*1.6/5)*5}}
+function calcHTML(){const p=prof(),m=st.settings.unit==='kg',R=calcRes(),ti=p.hcm?(+p.hcm)/2.54:null,ft=ti!=null?Math.floor(ti/12):'',inch=ti!=null?Math.round(ti-ft*12):'';
+ const sel=(k,opts,v)=>`<select data-c="${k}">${opts.map(([x,l])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ return `<div class="card" id="calc"><h3>Calorie calculator</h3><p class="lab" style="margin:2px 0 0">Estimates what you burn in a day, then suggests a target for your goal.</p>
+ ${unitSeg()}
+ <div class="grid"><label class="f" style="margin:0"><span>Sex</span>${sel('sex',[['m','Male'],['f','Female']],p.sex)}</label><label class="f" style="margin:0"><span>Age</span><input data-c="age" inputmode="numeric" value="${esc(p.age)}"></label></div>
+ ${m?`<label class="f"><span>Height (cm)</span><input data-c="hcm" inputmode="decimal" value="${p.hcm?Math.round(p.hcm):''}"></label>`
+ :`<div class="grid" style="margin:10px 0"><label class="f" style="margin:0"><span>Height (feet)</span><input data-c="hft" inputmode="numeric" value="${ft}"></label><label class="f" style="margin:0"><span>Height (inches)</span><input data-c="hin" inputmode="numeric" value="${inch}"></label></div>`}
+ <label class="f"><span>Weight (${m?'kg':'lb'})</span><input data-c="w" inputmode="decimal" value="${esc(p.w)}"></label>
+ <label class="f"><span>Activity</span>${sel('act',ACT,p.act)}</label>
+ <label class="f"><span>Goal</span>${sel('goal',goals(),p.goal)}</label>
+ ${R?`<div class="sumg" style="margin-top:12px"><div><span class="lab">You burn about</span><b>${R.tdee.toLocaleString()} kcal/day</b></div><div><span class="lab">Daily target</span><b style="color:var(--acc)">${R.target.toLocaleString()} kcal</b></div><div><span class="lab">Protein</span><b>${R.prot} g/day</b></div></div>
+  ${R.floored?`<p class="lab">Raised to ${p.sex==='f'?'1,200':'1,500'} kcal, a common minimum. Going lower is best done with a doctor.</p>`:''}
+  <button class="pri wide" data-act="usecalc" style="margin-top:12px">Use these as my daily targets</button>
+  <p class="lab" style="margin:10px 0 0">Uses the Mifflin-St Jeor formula (resting burn ${R.bmr.toLocaleString()} kcal) times your activity level, plus 1.6 g of protein per kg of body weight. It’s an estimate: if your weight trend doesn’t match your goal after 2–3 weeks, adjust by 100–200 kcal. Check with your doctor if you have a health condition.</p>`
+ :'<p class="lab" style="margin-top:10px">Fill in age, height and weight to see your numbers.</p>'}</div>`}
+V0.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='usys'){setUnit(b.dataset.u);return}
+ if(a==='usecalc'){const R=calcRes();if(!R)return;st.settings.kcalT=R.target;st.settings.protT=R.prot;save();toast('Targets set: '+R.target+' kcal, '+R.prot+' g protein');render();return}
+ if(a==='walkadd'||a==='walkc'){const m=a==='walkc'?Math.round(num($('#wkm').value)||0):+b.dataset.m;if(!(m>0&&m<=600)){toast('Enter minutes walked');return}
+  const U=snap(),d=today(),e=st.walks.find(w=>w.d===d);e?e.m+=m:st.walks.push({d,m});save();render();U('+'+m+' min walk logged');return}
+});
+V0.addEventListener('change',ev=>{const t=ev.target;
+ if(t.dataset.s==='unit'){ev.stopImmediatePropagation();setUnit(t.value);return}
+ if(t.dataset.c){const P=prof(),k=t.dataset.c,v=t.value;
+  if(k==='sex')P.sex=v;else if(k==='act')P.act=+v;else if(k==='goal')P.goal=+v;else if(k==='age')P.age=Math.round(num(v)||0)||'';
+  else if(k==='hcm')P.hcm=num(v)||'';else if(k==='w')P.w=num(v)||'';
+  else if(k==='hft'||k==='hin'){const ft=k==='hft'?num(v)||0:Math.floor((+P.hcm||0)/2.54/12),inch=k==='hin'?num(v)||0:Math.round((+P.hcm||0)/2.54-Math.floor((+P.hcm||0)/2.54/12)*12);const tot=ft*12+inch;P.hcm=tot>0?r1(tot*2.54):''}
+  st.settings.prof=P;save();render();setTimeout(()=>{const el=document.querySelector(`[data-c="${k}"]`);el&&el.scrollIntoView({block:'center'})},0)}
+});
+
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -927,7 +980,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.6',APP_NOTE='Voice cues, levels and badges, saved meals, version info';
+const APP_VER='1.7',APP_NOTE='Calorie calculator, metric units, custom walking minutes';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
