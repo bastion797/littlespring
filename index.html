@@ -267,7 +267,15 @@ X('Mobility','Cat-cow','Floor',1,8,'reps',0,'On hands and knees, slowly round th
 X('Mobility','Child’s pose','Floor',1,30,'sec',0,'Sit hips back toward heels, arms forward, breathe.'),
 X('Mobility','Knee-to-chest stretch','Floor',1,30,'per side',0,'On your back, hug one knee in gently.'),
 X('Mobility','Half-kneeling hip flexor stretch','Floor',1,30,'per side',0,'One knee down, tuck the pelvis, shift forward gently.'),
-X('Mobility','Lying hamstring stretch','Floor',1,30,'per side',0,'On your back, one leg up, hold behind the thigh.')];
+X('Mobility','Lying hamstring stretch','Floor',1,30,'per side',0,'On your back, one leg up, hold behind the thigh.'),
+X('Push','Neutral-grip dumbbell press','Dumbbells + bench',2,10,'reps',15,'Lie on the bench, palms facing each other, press up. Often kinder to shoulders and wrists.'),
+X('Push','Wall push-up','Wall',2,10,'reps',0,'Hands on a wall at chest height, body straight, bend elbows to bring your chest in.'),
+X('Legs','Hamstring bridge (heels on bench)','Bench',2,10,'reps',0,'On your back, heels on the bench, lift your hips. Works the backs of the legs without bending the knees much.'),
+X('Legs','Seated knee extension (no weight)','Bench',2,12,'per side',0,'Sit tall on the bench, slowly straighten one knee, pause, lower.'),
+X('Cardio','Seated marching','Bench',1,3,'min',0,'Sit tall and march your knees up and down, swinging your arms. Easy on knees and feet.'),
+X('Mobility','Seated thoracic rotation','Bench',1,6,'per side',0,'Sit tall, arms crossed on your chest, slowly turn your upper body side to side.'),
+X('Mobility','Ankle circles','None',1,10,'per side',0,'Seated, lift one foot and draw slow circles in both directions.'),
+X('Mobility','Wrist and forearm stretch','None',1,30,'per side',0,'Arm straight, gently pull the fingers back, then down. No bouncing.')];
 const LBY=Object.fromEntries(LIB.map(e=>[e.name,e]));
 const fromLib=n=>({id:nid(),...clone(LBY[n])});
 const ROUTINES=[
@@ -287,7 +295,7 @@ const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:nul
 let st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
 const LS='wlog_v1',LSD='wlog_draft';
 let storageOK=true;
-function normalize(o){o=o?clone(o):{};return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[]}}
+function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[]}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Plan tab'}}
@@ -302,7 +310,8 @@ function lastFor(name){for(const s of sessions()){const e=s.ex.find(x=>x.name===
 function suggest(p){if(!p.weighted)return null;const l=lastFor(p.name);if(!l)return null;const d=l.sets.filter(s=>s.done);
  if(d.length>=p.sets&&d.every(s=>(+s.r||0)>=p.reps)){const m=Math.max(...d.map(s=>+s.w||0));return m+(st.settings.unit==='kg'?2.5:5)}return null}
 const wts=()=>st.weights.slice().sort((a,b)=>a.d<b.d?-1:1);
-function backAvg(){const s=sessions().filter(x=>x.back!=null).slice(0,4);return s.length?s.reduce((a,b)=>a+b.back,0)/s.length:null}
+const sessPain=s=>s.pain&&Object.keys(s.pain).length?Math.max(...Object.values(s.pain)):(s.back??null);
+function backAvg(){const s=sessions().filter(x=>sessPain(x)!=null).slice(0,4);return s.length?s.reduce((a,b)=>a+sessPain(b),0)/s.length:null}
 
 /* ---------- views ---------- */
 function render(){
@@ -349,7 +358,7 @@ function vHome(){
   <div class="row" style="margin-top:8px;flex-wrap:nowrap;gap:6px"><input id="wkm" inputmode="numeric" placeholder="Minutes" aria-label="Minutes walked" style="flex:1"><button class="pri" data-act="walkc">Add</button></div>
   <div class="row" style="margin-top:6px;gap:6px">${[5,15,30,45,60].map(m=>`<button class="chip" style="margin:0" data-act="walkadd" data-m="${m}">+${m}</button>`).join('')}</div>
   <div class="lab" style="margin-top:6px">Today: ${st.walks.filter(w=>w.d===today()).reduce((a,b)=>a+b.m,0)} min</div></div>
- <div class="card"><div class="lab">Back pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">You rate it at the end of each workout</div></div>
+ <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gobody" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
  <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?'Target '+esc(st.settings.kcalT)+' · ':''}<a href="#body" data-act="gobody" data-m="food">Log food</a></div></div>
@@ -364,9 +373,9 @@ function startDraft(){
  lsSet(LSD,draft);
 }
 const repLabel=u=>u==='sec'?'sec':u==='min'?'min':'reps';
-const FEEL=[['ok','👍','Fine'],['meh','😐','A bit'],['bad','👎','Hurt']];
-function feelRow(e,i){return `<div class="feel"><span class="lab">Back during this:</span>${FEEL.map(([k,ic,l])=>`<button class="chip" data-act="feel" data-i="${i}" data-v="${k}" aria-pressed="${e.feel===k}">${ic} ${l}</button>`).join('')}</div>`}
-function finishCard(){return `<div class="card"><label class="f"><span>Back pain today: <b id="bv">${draft.back??'not rated'}</b> (0 none, 10 worst)</span><input type="range" min="0" max="10" step="1" data-f="back" value="${draft.back??0}"></label>
+const FEEL=[['ok','👍','No pain'],['meh','😐','A bit'],['bad','👎','Hurt']];
+function feelRow(e,i){const fa=e.feelAreas||[];return `<div class="feel"><span class="lab">Pain during this:</span>${FEEL.map(([k,ic,l])=>`<button class="chip" data-act="feel" data-i="${i}" data-v="${k}" aria-pressed="${e.feel===k}">${ic} ${l}</button>`).join('')}</div>${e.feel==='meh'||e.feel==='bad'?`<div class="feel"><span class="lab">Where?</span>${allAreas().map(a=>`<button class="chip" data-act="farea" data-i="${i}" data-a="${esc(a)}" aria-pressed="${fa.includes(a)}">${esc(a)}</button>`).join('')}</div>`:''}`}
+function finishCard(){return `<div class="card">${painPicker()}
  <label class="f"><span>How hard it felt: <b id="ev">${draft.effort??'not rated'}</b> (1 easy, 10 max)</span><input type="range" min="1" max="10" step="1" data-f="effort" value="${draft.effort??5}"></label>
  <label class="f"><span>Notes</span><textarea data-f="note" placeholder="Anything that felt off, or went well">${esc(draft.note)}</textarea></label></div>
  <button class="pri wide" data-act="finish">Finish and save</button>
@@ -427,6 +436,7 @@ function vLibrary(){
  ${groups.map(g=>`<h2 style="margin-top:20px">${esc(g)}</h2>${ROUTINES.map((r,i)=>r.g===g?routineCard(r,'lib',i):'').join('')}`).join('')}`
  :`<div class="scrollx" style="margin-top:8px">${['All',...CATS].map(c=>`<button class="chip" data-act="cat" data-c="${esc(c)}" aria-pressed="${libCat===c}">${esc(c)}</button>`).join('')}</div>
  <input id="libq" type="search" placeholder="Search exercises" value="${esc(libQ)}" aria-label="Search exercises" style="margin:4px 0 4px">
+ <label class="f" style="margin:4px 0"><span>Easy on a sore area</span><select id="libav"><option value="">Show everything</option>${AREAS.map(a=>`<option ${libAvoid===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
  <button class="ghost" data-act="allprompts" style="padding:0;margin-bottom:4px">Copy art prompts for all exercises</button>
  <div id="liblist"></div>`}</div>`;
  if(libMode==='exercises')renderLibList();
@@ -441,9 +451,9 @@ function routineCard(r,kind,i){
 function renderLibList(){
  const q=libQ.trim().toLowerCase(),sw=swapIdx!=null&&st.plan.ex[swapIdx];
  const inPlan=new Set(st.plan.ex.map(e=>e.name));
- const L=LIB.map((e,i)=>({e,i})).filter(({e})=>(libCat==='All'||e.cat===libCat)&&(!q||(e.name+' '+e.cat+' '+e.eq).toLowerCase().includes(q)));
+ const L=LIB.map((e,i)=>({e,i})).filter(({e})=>(!libAvoid||!loads(e.name).includes(libAvoid))&&(libCat==='All'||e.cat===libCat)&&(!q||(e.name+' '+e.cat+' '+e.eq).toLowerCase().includes(q)));
  $('#liblist').innerHTML=L.length?L.map(({e,i})=>`<div class="lib"><div class="ex-top"><b>${esc(e.name)}</b><span class="tgt">${esc(tgtTxt(e))}</span></div>
- <div style="margin:2px 0"><span class="tag" style="--c:${CATC[e.cat]||'#64748b'}">${esc(e.cat)}</span><span class="lab">${esc(e.eq)}</span></div>
+ <div style="margin:2px 0"><span class="tag" style="--c:${CATC[e.cat]||'#64748b'}">${esc(e.cat)}</span><span class="lab">${esc(e.eq)}${loads(e.name).length?' · works '+esc(loads(e.name).join(', ').toLowerCase()):''}</span></div>
  <p class="cue" style="margin:4px 0">${esc(e.cue)}${e.note?' '+esc(e.note):''} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
  ${picHTML(e.name)}<div class="row" style="margin-top:6px">${sw?`<button class="pri" data-act="swapin" data-i="${i}">Swap in</button>`:inPlan.has(e.name)?'<span class="lab" style="margin-right:6px">In your plan</span>':`<button data-act="addlib" data-i="${i}">+ Add to plan</button>`}<button class="ghost" data-act="prompt" data-i="${i}">Copy art prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change picture':'Add picture'}<input type="file" accept="image/*" data-pic="${esc(e.name)}" hidden></label>${PIC.cache[e.name]?`<button class="ghost del" data-act="picdel" data-i="${i}">Remove picture</button>`:''}</div></div>`).join(''):'<p class="mut">No exercises match.</p>';
 }
@@ -453,7 +463,7 @@ function exLine(e,u){const d=e.sets.filter(s=>s.done);if(!d.length)return'';cons
 let histMode='list',histMonth=today().slice(0,7),histDay=null,histEx=null;
 function exSeries(name){const out=[];sessions().slice().reverse().forEach(s=>s.ex.forEach(e=>{if(e.name!==name)return;const d=e.sets.filter(x=>x.done);if(!d.length)return;
  out.push({d:s.date,y:e.weighted?Math.max(...d.map(x=>+x.w||0)):d.reduce((a,x)=>a+(+x.r||0),0),w:e.weighted})}));return out}
-function sessCard(s){const u=st.settings.unit;return `<details class="hist"><summary><span><b>${fmtD(s.date)}</b>${s.routine?' · '+esc(s.routine):''}<br><span class="mut" style="font-size:14px">${esc(s.dur||0)} min${s.back!=null?' · back '+esc(s.back)+'/10':''}${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}</span></span><span class="mut">▾</span></summary>
+function sessCard(s){const u=st.settings.unit;return `<details class="hist"><summary><span><b>${fmtD(s.date)}</b>${s.routine?' · '+esc(s.routine):''}<br><span class="mut" style="font-size:14px">${esc(s.dur||0)} min${painTxt(s)}${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}</span></span><span class="mut">▾</span></summary>
  <table><tbody>${s.ex.map(e=>exLine(e,u)).join('')}</tbody></table>${s.note?`<p>${esc(s.note)}</p>`:''}
  <button class="ghost del" data-act="delsess" data-id="${esc(s.id)}">Delete this workout</button></details>`}
 function calendarHTML(){const [y,m]=histMonth.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate(),S=sessions();
@@ -527,7 +537,7 @@ function vPlan(){
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
  <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
- <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
+ <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">Art prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change picture':'Add picture'}<input type="file" accept="image/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
  <div class="card"><h3>Settings</h3>
@@ -615,8 +625,8 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
  <a class="btn" href="${esc(bl)}" target="_blank" rel="noopener">Add weekly backup reminder (Sundays, 7 PM)</a></div>`}
 
 let bodyMode='weight',foodDay=null;
-function vBody(){$('#view').innerHTML=`<div class="wrap"><h1>Body</h1><div class="seg" style="margin:10px 0 4px">${[['weight','Weight'],['food','Food'],['sleep','Sleep'],['back','Back pain']].map(([k,l])=>`<button data-act="bmode" data-m="${k}" aria-pressed="${bodyMode===k}">${l}</button>`).join('')}</div><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:vBack}[bodyMode]||vWeight)()}
+function vBody(){$('#view').innerHTML=`<div class="wrap"><h1>Body</h1><div class="seg" style="margin:10px 0 4px">${[['weight','Weight'],['food','Food'],['sleep','Sleep'],['back','Pain']].map(([k,l])=>`<button data-act="bmode" data-m="${k}" aria-pressed="${bodyMode===k}">${l}</button>`).join('')}</div><div id="bodyc"></div></div>`;
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
@@ -635,16 +645,6 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <div class="card"><div class="lab">Daily targets (optional)</div><label class="f" style="margin-bottom:6px"><span>Calories</span><input id="kt" inputmode="numeric" value="${kt??''}"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="pt" inputmode="numeric" value="${pt??''}"></label></div></div>
  ${calcHTML()}
  <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision.</p>`}
-function vBack(){const S=sessions().filter(s=>s.back!=null).reverse();
- const by=kf=>{const m={};S.forEach(s=>kf(s).forEach(k=>{(m[k]=m[k]||[]).push(s.back)}));return Object.entries(m).filter(([,v])=>v.length>=2).map(([k,v])=>({k,a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length})).sort((a,b)=>a.a-b.a)};
- const tbl=r=>r.length?`<table><tbody>${r.map(x=>`<tr><td>${esc(x.k)}</td><td class="r">${x.a.toFixed(1)} / 10</td><td class="r mut">${x.n} workouts</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Needs at least two rated workouts.</p>';
- $('#bodyc').innerHTML=`<div class="card"><div class="lab">Back pain after each workout (0 none, 10 worst)</div><div class="fig" style="min-height:220px"><svg id="bchart" role="img" aria-label="Back pain over time"></svg></div></div>
- <div class="card"><h3>By routine</h3><p class="lab">Lowest average pain first</p>${tbl(by(s=>[s.routine||'Workout']))}</div>
- <div class="card"><h3>By exercise</h3><p class="lab">Average pain on days you did it</p>${tbl(by(s=>s.ex.filter(e=>e.sets.some(x=>x.done)).map(e=>e.name)))}</div>
- ${feelTable()}${sleepBack()}
- <p class="mut" style="font-size:14px">These are patterns, not proof: sleep, sitting and stress affect pain too. If one exercise keeps showing up high, try swapping it. If pain gets worse or runs down a leg, check with a doctor or physical therapist.</p>`;
- regChart(()=>lineChart($('#bchart'),S.map(s=>({d:s.date,y:s.back})),{lo:0,hi:10,ticks:[0,5,10],color:'var(--warn)',empty:'Rate your back pain after two workouts to see a trend'}))}
-
 const T={mode:'count',run:false,paused:false,t0:0,acc:0,laps:[],dur:60,rem:60,end:0,iv:{w:30,r:30,n:5},ph:'w',rd:1,lastS:-1,loop:null};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function fmtT(ms,tenths){ms=Math.max(0,ms);const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(tenths?'.'+Math.floor(ms%1000/100):'')}
@@ -702,11 +702,11 @@ V0.addEventListener('click',async ev=>{
  if(a==='phno'){st.settings.phaseSnooze=Date.now()+7*864e5;save();render();return}
  if(a==='rday'){const D=st.settings.days||(st.settings.days=[]),d=b.dataset.d,i=D.indexOf(d);i>=0?D.splice(i,1):D.push(d);save();render();return}
  if(a==='prompt'){const e=LIB[+b.dataset.i];copyText(artPrompt(e),'Art prompt copied');return}
- if(a==='allprompts'){copyText(LIB.map(e=>e.name+'\n'+artPrompt(e)).join('\n\n'),'All '+LIB.length+' prompts copied');return}
+ if(a==='allprompts'){const A=allExercises();copyText(A.map(e=>e.name+'\n'+artPrompt(e)).join('\n\n'),'All '+A.length+' prompts copied');return}
  if(a==='picdel'){if(!await ask('Remove this picture?','Remove'))return;await picDel(LIB[+b.dataset.i].name);renderLibList();return}
 });
 V0.addEventListener('change',async ev=>{const t=ev.target;
- if(t.dataset.pic&&t.files&&t.files[0]){try{const v=await resizeImg(t.files[0]);await picSet(t.dataset.pic,v);toast('Picture added');renderLibList()}catch(e){toast('Couldn’t read that image')}t.value='';return}
+ if(t.dataset.pic&&t.files&&t.files[0]){try{const v=await resizeImg(t.files[0]);await picSet(t.dataset.pic,v);toast('Picture added');tab==='library'?renderLibList():render()}catch(e){toast('Couldn’t read that image')}t.value='';return}
  if(t.id==='kt'||t.id==='pt'){st.settings[t.id==='kt'?'kcalT':'protT']=num(t.value);save();render();return}
  if(t.dataset.s==='rtime'){st.settings.rtime=t.value||'16:00';save();render();return}
  if(t.dataset.s==='phase'){st.settings.phase=+t.value;st.settings.target=st.settings.phase>=2?Math.max(2,st.settings.target||1):st.settings.target;if(st.settings.phase<3)st.settings.rot=null;else st.settings.rot=st.settings.rot||['Full Body A','Full Body B'];save();render();return}
@@ -740,20 +740,20 @@ function vSleep(){const L=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1),last=L[L.le
  <div class="card"><div class="lab">Hours slept</div><div class="fig" style="min-height:200px"><svg id="schart" role="img" aria-label="Sleep hours over time"></svg></div></div>
  ${L.length?`<div class="card"><table><tbody>${L.slice().reverse().slice(0,21).map(x=>`<tr><td>${fmtD(x.d)}</td><td class="r">${esc(x.bed)}–${esc(x.wake)}</td><td class="r">${x.h.toFixed(1)} h</td><td class="r mut">${x.q?esc(x.q)+'/5':''}</td><td class="r"><button class="ghost del" data-act="delsl" data-id="${esc(x.id)}" aria-label="Delete night">✕</button></td></tr>`).join('')}</tbody></table></div>`:''}`;
  const hs=L.map(x=>x.h);regChart(()=>lineChart($('#schart'),L.map(x=>({d:x.d,y:x.h})),{lo:Math.min(4,...hs),hi:Math.max(10,...hs),ticks:[5,7,9],color:'#8b5cf6',empty:'Log two nights to see a trend'}))}
-function feelTable(){const m={};sessions().forEach(s=>s.ex.forEach(e=>{if(!e.feel)return;const r=m[e.name]=m[e.name]||{ok:0,meh:0,bad:0};r[e.feel]=(r[e.feel]||0)+1}));
+function feelTable(){const m={};sessions().forEach(s=>s.ex.forEach(e=>{if(!e.feel)return;const r=m[e.name]=m[e.name]||{ok:0,meh:0,bad:0,ar:{}};r[e.feel]=(r[e.feel]||0)+1;(e.feelAreas||[]).forEach(a=>r.ar[a]=(r.ar[a]||0)+1)}));
  const rows=Object.entries(m).map(([n,r])=>({n,...r,t:r.ok+r.meh+r.bad})).sort((a,b)=>b.bad/b.t-a.bad/a.t||b.t-a.t);
- return `<div class="card"><h3>How each exercise felt</h3><p class="lab">From the 👍 😐 👎 check during workouts</p>${rows.length?`<table><tbody>${rows.map(r=>`<tr><td>${esc(r.n)}${r.bad>=2&&r.bad/r.t>=.5?' <span class="flag">Try swapping</span>':''}</td><td class="r">👍 ${r.ok}</td><td class="r">😐 ${r.meh}</td><td class="r">👎 ${r.bad}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Tap 👍 😐 or 👎 after each exercise to fill this in.</p>'}</div>`}
-function sleepBack(){const by={};st.sleep.forEach(x=>by[x.d]=x.h);const lo=[],hi=[];sessions().forEach(s=>{if(s.back==null||by[s.date]==null)return;(by[s.date]<7?lo:hi).push(s.back)});
+ return `<div class="card"><h3>Pain during each exercise</h3><p class="lab">From the 👍 😐 👎 check during workouts</p>${rows.length?`<table><tbody>${rows.map(r=>`<tr><td>${esc(r.n)}${r.bad>=2&&r.bad/r.t>=.5?' <span class="flag">Try swapping</span>':''}${Object.keys(r.ar).length?`<br><span class="lab">${esc(Object.entries(r.ar).sort((x,y)=>y[1]-x[1]).map(([a])=>a).join(', '))}</span>`:''}</td><td class="r">👍 ${r.ok}</td><td class="r">😐 ${r.meh}</td><td class="r">👎 ${r.bad}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Tap 👍 😐 or 👎 after each exercise to fill this in.</p>'}</div>`}
+function sleepBack(){const by={};st.sleep.forEach(x=>by[x.d]=x.h);const lo=[],hi=[];sessions().forEach(s=>{const p=sessPain(s);if(p==null||by[s.date]==null)return;(by[s.date]<7?lo:hi).push(p)});
  if(lo.length<2||hi.length<2)return '';const av=a=>(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1);
- return `<div class="card"><h3>Sleep and back pain</h3><table><tbody><tr><td>After under 7 h of sleep</td><td class="r">${av(lo)} / 10</td><td class="r mut">${lo.length} workouts</td></tr><tr><td>After 7 h or more</td><td class="r">${av(hi)} / 10</td><td class="r mut">${hi.length} workouts</td></tr></tbody></table></div>`}
+ return `<div class="card"><h3>Sleep and pain</h3><table><tbody><tr><td>After under 7 h of sleep</td><td class="r">${av(lo)} / 10</td><td class="r mut">${lo.length} workouts</td></tr><tr><td>After 7 h or more</td><td class="r">${av(hi)} / 10</td><td class="r mut">${hi.length} workouts</td></tr></tbody></table></div>`}
 function weekSummary(){const cur=wkStart(today());if(st.settings.sumSeen===cur)return '';const d0=new Date(cur+'T12:00');d0.setDate(d0.getDate()-7);const ws=iso(d0),d1=new Date(d0);d1.setDate(d1.getDate()+6);const we=iso(d1),inW=x=>x>=ws&&x<=we;
  const S=sessions().filter(s=>inW(s.date)),walk=st.walks.filter(w=>inW(w.d)).reduce((a,b)=>a+b.m,0),W=wts(),wIn=W.filter(e=>inW(e.d)),bef=W.filter(e=>e.d<ws);
  const wl=wIn.length?wIn[wIn.length-1].w:null,wb=bef.length?bef[bef.length-1].w:(wIn.length>1?wIn[0].w:null);
  const F=st.food.filter(f=>inW(f.d)),fd=new Set(F.map(f=>f.d)).size,kcal=fd?Math.round(F.reduce((a,f)=>a+(+f.k||0),0)/fd):null;
  const SL=st.sleep.filter(x=>inW(x.d)),sh=SL.length?SL.reduce((a,x)=>a+x.h,0)/SL.length:null;
- const B=S.filter(s=>s.back!=null),bk=B.length?B.reduce((a,s)=>a+s.back,0)/B.length:null;
+ const B=S.filter(s=>sessPain(s)!=null),bk=B.length?B.reduce((a,s)=>a+sessPain(s),0)/B.length:null;
  if(!S.length&&!walk&&!wIn.length&&!fd&&!SL.length)return '';
- const t=st.settings.target||1,items=[['Workouts',`${S.length} of ${t}`],['Walking',walk+' min'],wl!=null&&wb!=null?['Weight',(wl-wb>0?'+':'')+(wl-wb).toFixed(1)+' '+st.settings.unit]:null,kcal!=null?['Avg calories',kcal+' kcal']:null,sh!=null?['Avg sleep',sh.toFixed(1)+' h']:null,bk!=null?['Avg back pain',bk.toFixed(1)+' / 10']:null].filter(Boolean);
+ const t=st.settings.target||1,items=[['Workouts',`${S.length} of ${t}`],['Walking',walk+' min'],wl!=null&&wb!=null?['Weight',(wl-wb>0?'+':'')+(wl-wb).toFixed(1)+' '+st.settings.unit]:null,kcal!=null?['Avg calories',kcal+' kcal']:null,sh!=null?['Avg sleep',sh.toFixed(1)+' h']:null,bk!=null?['Avg pain',bk.toFixed(1)+' / 10']:null].filter(Boolean);
  return `<div class="card"><div class="ex-top"><div><div class="lab">Last week · ${fmtD(ws)} to ${fmtD(we)}</div><h3>${S.length>=t?'You hit your target.':'Your week in review'}</h3></div><button class="ghost" data-act="sumx" aria-label="Dismiss summary">✕</button></div><div class="sumg">${items.map(([l,v])=>`<div><span class="lab">${l}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`}
 
 /* barcode scanning */
@@ -789,7 +789,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='gjump'){draft.cur=Math.max(0,Math.min(draft.ex.length,+b.dataset.i));lsSet(LSD,draft);render();scrollTo(0,0);return}
  if(a==='gdone'){const c=draft.cur??0,e=draft.ex[c];if(!e)return;const j=e.sets.findIndex(x=>!x.done);if(j<0)return;e.sets[j].done=true;lsSet(LSD,draft);render();{const jn=e.sets.findIndex(x=>!x.done);let nx='';if(jn>=0)nx='Set '+(jn+1)+', '+e.name;else{const n2=draft.ex.findIndex((q,i)=>i>c&&q.sets.some(x=>!x.done)),q=draft.ex[n2>=0?n2:firstOpen()];nx=q?'Next up, '+q.name:''}if(firstOpen()>=0)startRest(0,'Rest',nx)}return}
  if(a==='gnext'){const c=draft.cur??0;let n=draft.ex.findIndex((e,i)=>i>c&&e.sets.some(x=>!x.done));if(n<0)n=firstOpen();draft.cur=n<0?draft.ex.length:n;lsSet(LSD,draft);render();scrollTo(0,0);return}
- if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);b.parentNode.querySelectorAll('[data-act=feel]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===e.feel));return}
+ if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);render();return}
  if(a==='scan'){openScan();return}
  if(a==='sumx'){st.settings.sumSeen=wkStart(today());save();render();return}
  if(a==='gobody'){bodyMode=b.dataset.m;if(tab==='body')render();return}
@@ -904,6 +904,79 @@ V0.addEventListener('change',ev=>{const t=ev.target;
   st.settings.prof=P;save();render();setTimeout(()=>{const el=document.querySelector(`[data-c="${k}"]`);el&&el.scrollIntoView({block:'center'})},0)}
 });
 
+/* ---------- v7: pain anywhere + pain finder ---------- */
+const AREAS=['Lower back','Neck & upper back','Shoulders','Elbows & wrists','Hips','Knees','Ankles & feet'];
+const allAreas=()=>[...AREAS,...(st.settings.customAreas||[]).filter(a=>!AREAS.includes(a))];
+const LOAD={'Goblet box squat':['Knees','Hips'],'Split squat (hand on bench)':['Knees','Hips','Ankles & feet'],'Step-up onto bench':['Knees','Hips','Ankles & feet'],'Wall sit':['Knees'],'Dumbbell calf raise':['Ankles & feet'],'Seated leg extension (band or machine)':['Knees'],
+ 'Glute bridge':['Hips'],'Single-leg glute bridge':['Hips','Lower back'],'Hip thrust (back on bench)':['Hips','Lower back'],'Side-lying leg raise':['Hips'],'Clamshell':['Hips'],
+ 'Dumbbell bench press':['Shoulders','Elbows & wrists'],'Incline dumbbell press':['Shoulders','Elbows & wrists'],'Push-up (hands on bench)':['Shoulders','Elbows & wrists'],'Seated dumbbell shoulder press':['Shoulders','Neck & upper back','Elbows & wrists'],'Seated lateral raise':['Shoulders'],
+ 'Chest-supported row':['Elbows & wrists'],'Single-arm row (hand on bench)':['Elbows & wrists','Shoulders','Lower back'],'Chest-supported rear-delt fly':['Shoulders'],'Incline Y-raise':['Shoulders','Neck & upper back'],'Lat pulldown':['Shoulders','Elbows & wrists'],
+ 'Seated dumbbell curl':['Elbows & wrists'],'Seated hammer curl':['Elbows & wrists'],'Lying triceps extension':['Elbows & wrists','Shoulders'],'Seated overhead triceps extension':['Elbows & wrists','Shoulders'],
+ 'Dead bug':[],'Bird dog':['Elbows & wrists','Knees'],'Side plank (knees)':['Shoulders','Hips'],'Plank on bench':['Shoulders','Elbows & wrists'],'Suitcase hold':['Elbows & wrists'],
+ 'Brisk walk':['Ankles & feet','Knees'],'March in place':['Ankles & feet'],'Bench step-ups (steady pace)':['Knees','Ankles & feet'],'Stationary bike':['Knees'],
+ 'Cat-cow':['Elbows & wrists'],'Child’s pose':['Knees'],'Knee-to-chest stretch':[],'Half-kneeling hip flexor stretch':['Knees'],'Lying hamstring stretch':[],
+ 'Neutral-grip dumbbell press':['Elbows & wrists'],'Wall push-up':['Elbows & wrists'],'Hamstring bridge (heels on bench)':['Hips'],'Seated knee extension (no weight)':['Knees'],'Seated marching':[],'Seated thoracic rotation':[],'Ankle circles':[],'Wrist and forearm stretch':['Elbows & wrists']};
+const loads=n=>LOAD[n]||[];
+const GRP={'Legs':'lower','Glutes & hips':'lower'};
+const PRI={'Hip thrust (back on bench)':3,'Hamstring bridge (heels on bench)':3,'Glute bridge':2,'Single-leg glute bridge':2,'Goblet box squat':3,'Split squat (hand on bench)':2,'Step-up onto bench':2,'Dumbbell bench press':3,'Neutral-grip dumbbell press':3,'Incline dumbbell press':2,'Wall push-up':2,'Chest-supported row':3,'Single-arm row (hand on bench)':2,'Dumbbell calf raise':0,'Clamshell':0,'Side-lying leg raise':0,'Seated lateral raise':1,'Wall sit':1,'Seated knee extension (no weight)':1,'Dead bug':3,'Bird dog':2,'Seated marching':2,'Stationary bike':2};
+const SYN=[['Neck & upper back',['neck','upper back','trap','shoulder blade','thoracic','between my shoulder']],['Lower back',['lower back','low back','back','spine','lumbar','sciatic','tailbone','sacr','disc']],
+ ['Shoulders',['shoulder','rotator','delt','collarbone']],['Elbows & wrists',['elbow','wrist','hand','forearm','finger','tennis','golfer','carpal','grip','thumb']],
+ ['Hips',['hip','groin','glute','butt','pelvi','si joint','piriformis']],['Knees',['knee','patell','acl','mcl','menisc','kneecap','quad tendon','it band']],['Ankles & feet',['ankle','foot','feet','heel','achilles','plantar','toe','shin','calf','arch']]];
+function areaFromText(t){t=' '+String(t||'').toLowerCase()+' ';for(const [a,ks] of SYN)if(ks.some(k=>t.includes(k)))return a;return null}
+function allExercises(){const seen=new Set(LIB.map(e=>e.name)),out=[...LIB];[...st.plan.ex,...st.routines.flatMap(r=>r.ex||[])].forEach(e=>{if(e&&e.name&&!seen.has(e.name)){seen.add(e.name);out.push({...e,eq:e.eq||'dumbbells or bodyweight'})}});return out}
+const painTxt=s=>{const p=s.pain&&Object.keys(s.pain).length?s.pain:(s.back!=null?{'Lower back':s.back}:null);if(!p)return '';const top=Object.entries(p).sort((a,b)=>b[1]-a[1]);return ' · pain: '+top.slice(0,2).map(([a,v])=>esc(a.toLowerCase())+' '+v).join(', ')+(top.length>2?'…':'')};
+let libAvoid='',painFocus=null,painChart=null;
+function painPicker(){const P=draft.pain||(draft.pain={});if(draft.back!=null&&!Object.keys(P).length&&draft.backMig!==1){P['Lower back']=draft.back;draft.backMig=1}
+ return `<div class="lab">Any pain today? Tap each area that hurts, then rate it.</div><div style="margin:8px 0 4px">${allAreas().map(a=>`<button class="chip" data-act="parea" data-a="${esc(a)}" aria-pressed="${P[a]!=null}">${esc(a)}</button>`).join('')}<button class="chip" data-act="pother">+ Other</button></div>
+ ${draft.showOther?`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input id="pon" placeholder="e.g. Left elbow, jaw" style="flex:1"><button data-act="paddo">Add</button></div>`:''}
+ ${Object.keys(P).map(a=>`<label class="f"><span>${esc(a)}: <b data-pv="${esc(a)}">${P[a]}</b> / 10 (0 none, 10 worst)</span><input type="range" min="0" max="10" step="1" data-pa="${esc(a)}" value="${P[a]}"></label>`).join('')}
+ ${Object.keys(P).length?'':'<p class="lab" style="margin:0 0 6px">No pain? Skip this.</p>'}`}
+function altHTML(a){const known=AREAS.includes(a),hurtBefore=n=>sessions().some(s=>s.ex.some(e=>e.name===n&&(e.feelAreas||[]).includes(a)));
+ const plan=st.plan.ex.map((e,i)=>({e,i})).filter(({e})=>known?loads(e.name).includes(a):hurtBefore(e.name));
+ const safe=LIB.filter(x=>!loads(x.name).includes(a));
+ const altsFor=e=>{const cat=(LBY[e.name]||{}).cat||e.cat,g=GRP[cat]||cat;return safe.filter(x=>(GRP[x.cat]||x.cat)===g&&x.name!==e.name&&!st.plan.ex.some(p=>p.name===x.name)).map(x=>({x,sc:(PRI[x.name]??1)*2+(x.cat===cat?1:0)+(!!x.weighted===!!e.weighted?1:0)})).sort((p,q)=>q.sc-p.sc).slice(0,3).map(o=>o.x)};
+ const lc=esc(a.toLowerCase());
+ return `<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><h3>${esc(a)}</h3>
+ ${known?'':`<p class="lab">The app doesn’t know which exercises work your ${lc}, so it goes by the exercises you’ve marked 👎 or 😐 for it. Tap it when rating pain after an exercise to build that up.</p>`}
+ <p style="margin:8px 0 4px"><b>In your current plan</b></p>
+ ${plan.length?plan.map(({e,i})=>{const al=altsFor(e);return `<div class="lib" style="box-shadow:none;background:var(--page)"><b>${esc(e.name)}</b> <span class="flag">${known?'works your '+lc:'hurt before'}</span>
+  ${al.length?`<div class="lab" style="margin:6px 0 2px">Easier swaps:</div>${al.map(x=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line)"><span>${esc(x.name)}<br><span class="lab">${esc(x.cue)}</span></span><button data-act="pswap" data-i="${i}" data-n="${esc(x.name)}">Swap</button></div>`).join('')}`:'<p class="lab" style="margin:6px 0 0">No similar exercise avoids this area. Go lighter, do fewer reps, or remove it for now.</p>'}</div>`}).join('')
+ :`<p class="mut" style="margin:0">${known?`Nothing in your plan works your ${lc} much.`:'No exercises in your plan have been marked as hurting here yet.'}</p>`}
+ ${known?`<details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:44px;display:flex;align-items:center">All ${safe.length} exercises that go easier on your ${lc} ▾</summary>${CATS.map(c=>{const L=safe.filter(x=>x.cat===c);return L.length?`<div style="margin:8px 0"><span class="tag" style="--c:${CATC[c]}">${esc(c)}</span><div>${L.map(x=>`<span class="pill">${esc(x.name)}</span>`).join('')}</div></div>`:''}).join('')}</details>`:''}
+ <p class="lab" style="margin-top:10px">Gentle movement usually helps, but stop anything that makes the pain sharper. See a doctor or physical therapist if the pain is sharp, comes with swelling, numbness or tingling, or lasts more than two weeks.</p></div>`}
+function vPain(){const S=sessions().slice().reverse(),logged=[...new Set(S.flatMap(s=>Object.keys(s.pain||{})))];
+ if(!logged.includes(painChart))painChart=logged[0]||null;
+ const ser=painChart?S.filter(s=>s.pain&&s.pain[painChart]!=null).map(s=>({d:s.date,y:s.pain[painChart]})):[];
+ let exRows=[];if(painChart){const m={};S.forEach(s=>{const v=s.pain&&s.pain[painChart];if(v==null)return;s.ex.filter(e=>e.sets.some(x=>x.done)).forEach(e=>(m[e.name]=m[e.name]||[]).push(v))});
+  exRows=Object.entries(m).filter(([,v])=>v.length>=2).map(([k,v])=>({k,a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length})).sort((a,b)=>b.a-a.a)}
+ $('#bodyc').innerHTML=`<div class="card"><h3>Something hurting?</h3><p class="lab" style="margin:2px 0 0">Type or tap where, and get exercises that go easier on it.</p>
+ <form id="pf" class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pq" placeholder="e.g. my knee hurts on stairs" style="flex:1" aria-label="Where does it hurt?"><button class="pri">Find</button></form>
+ <div style="margin-top:10px">${allAreas().map(a=>`<button class="chip" data-act="pfocus" data-a="${esc(a)}" aria-pressed="${painFocus===a}">${esc(a)}</button>`).join('')}</div>
+ ${painFocus?altHTML(painFocus):''}</div>
+ <div class="card"><h3>Pain over time</h3>${logged.length?`<div class="scrollx" style="margin-top:8px">${logged.map(a=>`<button class="chip" data-act="pchart" data-a="${esc(a)}" aria-pressed="${painChart===a}">${esc(a)}</button>`).join('')}</div>
+  <div class="fig" style="min-height:220px"><svg id="pchart" role="img" aria-label="Pain over time"></svg></div>
+  ${exRows.length?`<p style="margin:8px 0 4px"><b>Workouts with ${esc(painChart.toLowerCase())} pain, by exercise</b></p><table><tbody>${exRows.map(x=>`<tr><td>${esc(x.k)}${loads(x.k).includes(painChart)&&x.a>=5?' <span class="flag">Try swapping</span>':''}</td><td class="r">${x.a.toFixed(1)} / 10</td><td class="r mut">${x.n}×</td></tr>`).join('')}</tbody></table>`:''}`
+  :'<p class="mut">When you finish a workout, tap any area that hurts and rate it. Your trends show up here.</p>'}</div>
+ ${feelTable()}${sleepBack()}
+ <p class="mut" style="font-size:14px">These are patterns, not proof: sleep, sitting and stress affect pain too.</p>`;
+ if(painChart)regChart(()=>lineChart($('#pchart'),ser,{lo:0,hi:10,ticks:[0,5,10],color:'var(--warn)',empty:'Rate this area after two workouts to see a trend'}))}
+V0.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='parea'){const P=draft.pain||(draft.pain={}),k=b.dataset.a;if(P[k]!=null)delete P[k];else P[k]=3;lsSet(LSD,draft);render();return}
+ if(a==='pother'){draft.showOther=!draft.showOther;lsSet(LSD,draft);render();setTimeout(()=>$('#pon')?.focus(),0);return}
+ if(a==='paddo'){const n=($('#pon').value||'').trim().replace(/\s+/g,' ');if(!n)return;const nm=n[0].toUpperCase()+n.slice(1),known=areaFromText(n)===nm?nm:null;
+  if(!allAreas().includes(nm)){st.settings.customAreas=[...(st.settings.customAreas||[]),nm];save()}(draft.pain||(draft.pain={}))[nm]=3;draft.showOther=false;lsSet(LSD,draft);render();return}
+ if(a==='farea'){const e=draft.ex[+b.dataset.i],k=b.dataset.a,L=e.feelAreas||(e.feelAreas=[]),i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);lsSet(LSD,draft);render();return}
+ if(a==='pfocus'){painFocus=painFocus===b.dataset.a?null:b.dataset.a;render();return}
+ if(a==='pchart'){painChart=b.dataset.a;render();return}
+ if(a==='pswap'){const i=+b.dataset.i,old=st.plan.ex[i];if(!old)return;const U=snap();st.plan.ex[i]=prepEx([LBY[b.dataset.n]])[0];save();render();U(old.name+' swapped for '+b.dataset.n);return}
+ if(a==='pprompt'){const e=st.plan.ex[+b.closest('.pe').dataset.i];if(e)copyText(artPrompt({...e,eq:e.eq||(LBY[e.name]||{}).eq||'dumbbells or bodyweight'}),'Art prompt copied');return}
+});
+V0.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.pa&&draft){const k=t.dataset.pa;(draft.pain||(draft.pain={}))[k]=+t.value;const l=[...document.querySelectorAll('[data-pv]')].find(x=>x.dataset.pv===k);if(l)l.textContent=t.value;lsSet(LSD,draft)}});
+V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='libav'){libAvoid=t.value;renderLibList()}});
+V0.addEventListener('submit',ev=>{if(ev.target.id!=='pf')return;ev.preventDefault();const q=($('#pq').value||'').trim();if(!q)return;
+ const a=areaFromText(q);if(a){painFocus=a}else{const c=allAreas().find(x=>x.toLowerCase()===q.toLowerCase());painFocus=c||q[0].toUpperCase()+q.slice(1)}render()});
+
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -923,8 +996,8 @@ V.addEventListener('click',async ev=>{
  if(a==='rmset'){draft.ex[b.dataset.i].sets.pop();lsSet(LSD,draft);render();return}
  if(a==='finish'){
   if(!draft.ex.some(e=>e.sets.some(s=>s.done))&&!await ask('No sets are ticked yet. Save this workout anyway?','Save'))return;
-  const s={id:nid(),t:Date.now(),date:draft.date||today(),routine:draft.routine,dur:Math.max(1,Math.round((Date.now()-draft.start)/6e4)),back:draft.back,effort:draft.effort,note:(draft.note||'').trim(),
-   ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
+  const s={id:nid(),t:Date.now(),date:draft.date||today(),routine:draft.routine,dur:Math.max(1,Math.round((Date.now()-draft.start)/6e4)),back:(draft.pain||{})['Lower back']??null,pain:Object.keys(draft.pain||{}).length?{...draft.pain}:null,effort:draft.effort,note:(draft.note||'').trim(),
+   ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,feelAreas:e.feel&&e.feel!=='ok'?(e.feelAreas||[]):[],sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
   justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs};
   const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');return}
@@ -980,7 +1053,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.7',APP_NOTE='Calorie calculator, metric units, custom walking minutes';
+const APP_VER='1.8',APP_NOTE='Track pain anywhere, pain finder with exercise swaps, more exercises';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
