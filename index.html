@@ -194,6 +194,8 @@ label.btn{display:inline-flex;align-items:center}
 .newb{display:flex;gap:12px;align-items:center;padding:8px 0}.newb .ic{font-size:36px}
 .vbtn{min-width:48px;padding:0;font-size:20px}
 .mchk{width:22px;height:22px;min-height:22px;accent-color:var(--acc)}
+
+.pv{position:relative}.pvt{position:absolute;right:8px;bottom:8px;background:var(--surface);box-shadow:var(--shadow)}.pvt button{min-height:36px;font-size:13px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -592,7 +594,13 @@ async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{c
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
 async function picDel(n){delete PIC.cache[n];try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').delete(n)}catch(e){}}
 function resizeImg(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
-function picHTML(n){const v=PIC.cache[n]||BUNDLED[n];if(!v)return'';
+const ALTV={'seated-lateral-raise':'Front view','seated-dumbbell-shoulder-press':'Front view','seated-dumbbell-curl':'Front view','seated-hammer-curl':'Front view','lat-pulldown':'Front view','seated-thoracic-rotation':'Front view','chest-supported-rear-delt-fly':'Front view','incline-y-raise':'Front view','side-plank-knees':'Front view','clamshell':'Front view','ankle-circles':'Close-up'};
+const altOf=n=>{const b=BUNDLED[n];if(!b)return null;const sl=b.slice(4,-4);return ALTV[sl]?{src:'img/front/'+sl+'.gif',label:ALTV[sl]}:null};
+function picHTML(n){const own=PIC.cache[n],alt=!own&&altOf(n);
+ if(alt){const v=((st.settings.gview||{})[n])||'alt',src=v==='alt'?alt.src:BUNDLED[n];
+  return `<div class="pv"><img class="expic" src="${esc(src)}" alt="${esc(n)} demonstration, ${v==='alt'?esc(alt.label.toLowerCase()):'side view'}" loading="lazy"><div class="seg pvt"><button data-act="gview" data-n="${esc(n)}" data-v="alt" aria-pressed="${v==='alt'}">${esc(alt.label)}</button><button data-act="gview" data-n="${esc(n)}" data-v="side" aria-pressed="${v!=='alt'}">Side view</button></div></div>`}
+ return picHTML0(n)}
+function picHTML0(n){const v=PIC.cache[n]||BUNDLED[n];if(!v)return'';
  if(/^data:video\//.test(v))return `<video class="expic" src="${esc(v)}" autoplay loop muted playsinline aria-label="${esc(n)} demonstration"></video>`;
  if(!(/^data:image\//.test(v)||/^img\//.test(v)))return'';return `<img class="expic" src="${esc(v)}" alt="${esc(n)} demonstration" loading="lazy">`}
 function readMedia(f){return new Promise((res,rej)=>{if(f.size>12*1024*1024)return rej(new Error('big'));
@@ -1051,6 +1059,7 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
  if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
  save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home')});
 
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -1127,7 +1136,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.12',APP_NOTE='Swap a workout day for walking, other cardio or a different routine, or swap single exercises for today';
+const APP_VER='1.13',APP_NOTE='Front views for 11 exercises that were hard to follow from the side';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
