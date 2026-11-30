@@ -437,8 +437,8 @@ function vLibrary(){
  :`<div class="scrollx" style="margin-top:8px">${['All',...CATS].map(c=>`<button class="chip" data-act="cat" data-c="${esc(c)}" aria-pressed="${libCat===c}">${esc(c)}</button>`).join('')}</div>
  <input id="libq" type="search" placeholder="Search exercises" value="${esc(libQ)}" aria-label="Search exercises" style="margin:4px 0 4px">
  <label class="f" style="margin:4px 0"><span>Easy on a sore area</span><select id="libav"><option value="">Show everything</option>${AREAS.map(a=>`<option ${libAvoid===a?'selected':''}>${esc(a)}</option>`).join('')}</select></label>
- <div class="row" style="margin:4px 0 8px"><label class="btn pri" style="background:var(--acc);color:var(--on)">Upload all GIFs<input type="file" id="bulkpic" multiple accept="image/*,video/*" hidden></label><button class="ghost" data-act="allprompts">Copy all GIF prompts</button></div>
- <p class="lab" style="margin:0 0 6px">Name each file after its exercise, like goblet-box-squat.gif, then pick them all at once.</p>
+ <div class="row" style="margin:4px 0 8px"><label class="btn pri" style="background:var(--acc);color:var(--on)">Upload all GIFs<input type="file" id="bulkpic" multiple accept=".gif,.mp4,.webm,.zip,image/gif,video/mp4,video/webm,application/zip" hidden></label><button class="ghost" data-act="allprompts">Copy all GIF prompts</button></div>
+ <p class="lab" style="margin:0 0 6px">Every built-in exercise already has a GIF. To add or replace some, pick GIF files named after their exercise (like goblet-box-squat.gif), or a whole zip of them.</p>
  <div id="liblist"></div>`}</div>`;
  if(libMode==='exercises')renderLibList();
 }
@@ -456,7 +456,7 @@ function renderLibList(){
  $('#liblist').innerHTML=L.length?L.map(({e,i})=>`<div class="lib"><div class="ex-top"><b>${esc(e.name)}</b><span class="tgt">${esc(tgtTxt(e))}</span></div>
  <div style="margin:2px 0"><span class="tag" style="--c:${CATC[e.cat]||'#64748b'}">${esc(e.cat)}</span><span class="lab">${esc(e.eq)}${loads(e.name).length?' · works '+esc(loads(e.name).join(', ').toLowerCase()):''}</span></div>
  <p class="cue" style="margin:4px 0">${esc(e.cue)}${e.note?' '+esc(e.note):''} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${picHTML(e.name)}<div class="row" style="margin-top:6px">${sw?`<button class="pri" data-act="swapin" data-i="${i}">Swap in</button>`:inPlan.has(e.name)?'<span class="lab" style="margin-right:6px">In your plan</span>':`<button data-act="addlib" data-i="${i}">+ Add to plan</button>`}<button class="ghost" data-act="prompt" data-i="${i}">Copy GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${PIC.cache[e.name]?`<button class="ghost del" data-act="picdel" data-i="${i}">Remove GIF</button>`:''}</div></div>`).join(''):'<p class="mut">No exercises match.</p>';
+ ${picHTML(e.name)}<div class="row" style="margin-top:6px">${sw?`<button class="pri" data-act="swapin" data-i="${i}">Swap in</button>`:inPlan.has(e.name)?'<span class="lab" style="margin-right:6px">In your plan</span>':`<button data-act="addlib" data-i="${i}">+ Add to plan</button>`}<button class="ghost" data-act="prompt" data-i="${i}">Copy GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${PIC.cache[e.name]?`<button class="ghost del" data-act="picdel" data-i="${i}">Remove GIF</button>`:''}</div></div>`).join(''):'<p class="mut">No exercises match.</p>';
 }
 
 function exLine(e,u){const d=e.sets.filter(s=>s.done);if(!d.length)return'';const w=e.weighted?Math.max(...d.map(s=>+s.w||0)):0;
@@ -538,7 +538,7 @@ function vPlan(){
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
  <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
- <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]?'Change GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
+ <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
  <div class="card"><h3>Settings</h3>
@@ -585,7 +585,7 @@ $('#restStop').onclick=()=>{clearInterval(tmr);tmr=null;$('#rest').hidden=true};
 
 const V0=$('#view');
 /* ---------- v3: pictures, prompts, program, reminders, body, timer ---------- */
-const PIC={db:null,cache:{}},BUNDLED={};
+const PIC={db:null,cache:{}},BUNDLED=Object.fromEntries(LIB.map(e=>[e.name,'img/'+String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.gif']));
 function picDB(){return PIC.db||(PIC.db=new Promise((res,rej)=>{const r=indexedDB.open('wlog_pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{const rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){PIC.cache[c.key]=c.value;c.continue()}else res()};rq.onerror=()=>res()})}catch(e){}}
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
@@ -983,10 +983,16 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='pf')return;ev.preventDefaul
  const a=areaFromText(q);if(a){painFocus=a}else{const c=allAreas().find(x=>x.toLowerCase()===q.toLowerCase());painFocus=c||q[0].toUpperCase()+q.slice(1)}render()});
 
 /* ---------- v8: bulk GIF upload ---------- */
+function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=rej;document.head.appendChild(sc)})}
+async function unzipMedia(f){const JZ=await loadJSZip(),z=await JZ.loadAsync(f),out=[],types={gif:'image/gif',mp4:'video/mp4',webm:'video/webm'};
+ for(const [p,ent] of Object.entries(z.files)){if(ent.dir||/(^|\/)(__MACOSX|posters)\//i.test(p)||/(^|\/)(sample|preview)[^\/]*$/i.test(p))continue;const m=p.match(/([^\/]+)\.(gif|mp4|webm)$/i);if(!m)continue;
+  const blob=await ent.async('blob');out.push(new File([blob],m[1]+'.'+m[2].toLowerCase(),{type:types[m[2].toLowerCase()]}))}
+ return out}
 const slug=n=>String(n).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 V0.addEventListener('change',async ev=>{const t=ev.target;if(t.id!=='bulkpic'||!t.files||!t.files.length)return;
- const ex=allExercises(),by=Object.fromEntries(ex.map(e=>[slug(e.name),e.name])),ok=[],miss=[],bad=[];toast('Adding '+t.files.length+' files…');
- for(const f of [...t.files]){const base=slug(f.name.replace(/\.[^.]+$/,'')).replace(/^\d+-/,'');
+ const ex=allExercises(),by=Object.fromEntries(ex.map(e=>[slug(e.name),e.name])),ok=[],miss=[],bad=[];toast('Reading files…');
+ let files=[];for(const f of [...t.files]){if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){try{files.push(...await unzipMedia(f))}catch(e){bad.push(f.name)}}else files.push(f)}
+ for(const f of files){const base=slug(f.name.replace(/\.[^.]+$/,'')).replace(/^\d+-/,'');
   let n=by[base];if(!n){const c=Object.keys(by).filter(k=>k.startsWith(base)||base.startsWith(k));if(c.length===1)n=by[c[0]]}
   if(!n){miss.push(f.name);continue}
   try{await picSet(n,await readMedia(f));ok.push(n)}catch(e){bad.push(f.name)}}
@@ -1068,7 +1074,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.10',APP_NOTE='Upload all your exercise GIFs at once';
+const APP_VER='1.11',APP_NOTE='All 47 exercise GIFs built in, and Upload all GIFs now takes a zip';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
