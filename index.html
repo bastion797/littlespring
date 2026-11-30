@@ -540,6 +540,7 @@ function vPlan(){
  <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). Pictures you add aren’t included. You can also move your data to another device with a backup.</p>
  <div class="row"><button class="pri" data-act="download">Download backup</button><button data-act="share">Share backup</button><button data-act="copy">Copy backup</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
  <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
+ <p class="lab" style="margin:6px 0">App version ${esc(APP_VER)} · ${esc(APP_NOTE)}</p>
  <label class="f"><span>Or paste a backup here</span><textarea id="paste"></textarea></label><button data-act="paste">Restore from pasted text</button></div></div>`;
 }
 
@@ -926,10 +927,12 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
+const APP_VER='1.6',APP_NOTE='Voice cues, levels and badges, saved meals, version info';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 route();
+if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
 picLoadAll().then(()=>{if(Object.keys(PIC.cache).length&&(tab==='library'||(tab==='workout'&&!draft)))render()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
