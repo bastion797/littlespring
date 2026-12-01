@@ -364,7 +364,7 @@ function vHome(){
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  <div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
- <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button><div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>
+ <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>
  ${phaseCard()}
  ${mealsTodayHTML()}
  <div class="grid">
@@ -396,7 +396,7 @@ function finishCard(){return `<div class="card">${painPicker()}
  <label class="f"><span>How hard it felt: <b id="ev">${draft.effort??'not rated'}</b> (1 easy, 10 max)</span><input type="range" min="1" max="10" step="1" data-f="effort" value="${draft.effort??5}"></label>
  <label class="f"><span>Notes</span><textarea data-f="note" placeholder="Anything that felt off, or went well">${esc(draft.note)}</textarea></label></div>
  <button class="pri wide" data-act="finish">Finish and save</button>
- <button class="ghost del" data-act="discard" style="width:100%;margin-top:8px">Discard workout</button>`}
+ <button class="ghost del" data-act="discard" style="width:100%;margin-top:8px">Cancel workout</button>`}
 const firstOpen=()=>draft.ex.findIndex(e=>e.sets.some(s=>!s.done));
 const shortN=n=>n.length>20?n.slice(0,18)+'…':n;
 function guidedHTML(u){
@@ -423,7 +423,7 @@ function vWorkout(){
  ${st.plan.ex.length?`<button class="pri wide" data-act="start" style="margin-top:16px">Start workout</button>`:'<p>Your plan is empty. Add exercises from the Library.</p>'}
  ${altHTMLw()}</div>`;if(altScroll){altScroll=false;setTimeout(()=>$('#alt')?.scrollIntoView({block:'start'}),0)}return}
  const u=esc(st.settings.unit),G=draft.mode!=='list';
- const head=`<div class="wrap"><h1>${esc(draft.routine||'Workout')}</h1>
+ const head=`<div class="wrap"><div class="ex-top" style="align-items:center"><h1>${esc(draft.routine||'Workout')}</h1><button class="ghost del" data-act="discard" style="flex:none">Cancel workout</button></div>
  <div class="prog"><div class="row" style="justify-content:space-between"><b id="progT"></b><span class="mut" id="elapsed"></span></div><div class="bar"><i id="progB"></i></div></div>
  <div class="row" style="justify-content:space-between"><div class="seg"><button data-act="wmode" data-m="guided" aria-pressed="${G}">One at a time</button><button data-act="wmode" data-m="list" aria-pressed="${!G}">Full list</button></div><div class="row" style="gap:6px"><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊':'🔇'}</button><input type="date" data-f="date" value="${esc(draft.date)}" aria-label="Workout date" style="width:auto;flex:none"></div></div>`;
  $('#view').innerHTML=head+(G?guidedHTML(u):`<div class="card"><b>Warm-up.</b> ${esc(st.plan.warmup)}</div>
@@ -577,7 +577,7 @@ function vPlan(){
 }
 
 /* ---------- actions ---------- */
-function ask(msg,ok='Delete'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#modal').hidden=false;
+function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
 function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','meals','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
@@ -1261,7 +1261,7 @@ V.addEventListener('click',async ev=>{
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
   justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs};
   const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');return}
- if(a==='discard'){if(await ask('Discard this workout? Nothing from it will be saved.','Discard')){draft=null;lsSet(LSD,null);$('#restStop').click();render()}return}
+ if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();toast('Workout cancelled')}return}
  if(a==='delsess'){const U=snap();for(const m in st.logs){st.logs[m]=st.logs[m].filter(s=>s.id!==b.dataset.id);if(!st.logs[m].length)delete st.logs[m]}save();render();U('Workout deleted');return}
  if(a==='range'){range=b.dataset.r;render();return}
  if(a==='delw'){const U=snap();st.weights=st.weights.filter(w=>w.d!==b.dataset.d);save();render();U('Weight entry deleted');return}
@@ -1313,7 +1313,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='2.1',APP_NOTE='88 healthy recipes, a 199-food list for quick logging, and diet preferences for meal planning';
+const APP_VER='2.2',APP_NOTE='Cancel a workout any time from the top of the workout screen or from Home';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
