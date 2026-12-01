@@ -209,13 +209,23 @@ nav.tabs a{font-size:10px}nav.tabs svg{padding:4px 8px}
 .gi{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0;min-height:48px}.gi .gn{flex:1}.gi.done .gn{text-decoration:line-through;color:var(--mut)}
 .gchk{width:36px;min-height:36px;height:36px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:#fff;font-size:18px;flex:none}.gi.done .gchk{background:var(--ok);border-color:var(--ok)}
 .brand{display:flex;align-items:center;gap:8px}.brand img{width:28px;height:28px;border-radius:8px;background:#fff}
+
+/* ---- v12 layout ---- */
+nav.tabs a{font-size:11.5px;max-width:110px}nav.tabs svg{padding:4px 14px}
+@media(max-width:400px){nav.tabs svg{padding:4px 10px}nav.tabs a{font-size:11px}}
+#subnav{position:sticky;top:0;z-index:5;background:var(--page)}
+.subnav{max-width:760px;margin:0 auto;padding:10px max(4vw,16px) 2px}.subnav .chip{margin:0 6px 8px 0;min-height:40px}
+.sec{font-size:22px;margin:24px 0 4px;color:var(--mut)}
+.setup{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-decoration:none;color:var(--ink);background:linear-gradient(150deg,color-mix(in srgb,var(--ok) 16%,var(--surface)),var(--surface))}
+.setup .lab{grid-column:1}.setup .go{grid-row:1/3;grid-column:2;align-self:center;font-size:28px;color:var(--acc)}
+.mesum .sumg b{font-size:16px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="brand"><img src="logo-64.png" alt="">Thrive</span><span id="sync">Saved on this phone</span></div></header>
-<main id="view"></main>
+<div id="subnav"></div><main id="view"></main>
 <nav class="tabs" aria-label="Sections">
-<a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></svg>Home</a><a href="#workout" data-t="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg>Workout</a><a href="#library" data-t="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z'/><path d='M9 9h6M9 13h4'/></svg>Library</a><a href="#meals" data-t="meals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 11.5h17a8.5 8.5 0 0 1-17 0z'/><path d='M9 8c0-1.6 1.5-1.8 1.5-3.5M13.5 8c0-1.6 1.5-1.8 1.5-3.5'/></svg>Meals</a><a href="#history" data-t="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>History</a><a href="#body" data-t="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 18l5-6 4 3 7-9'/><path d='M15 6h5v5'/></svg>Body</a><a href="#timer" data-t="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='13.5' r='7.5'/><path d='M12 10v3.5l2.5 1.5M9.5 3h5'/></svg>Timer</a><a href="#plan" data-t="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/></svg>Plan</a>
+<a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></svg>Home</a><a href="#workout" data-t="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg>Train</a><a href="#food" data-t="eat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 11.5h17a8.5 8.5 0 0 1-17 0z'/><path d='M9 8c0-1.6 1.5-1.8 1.5-3.5M13.5 8c0-1.6 1.5-1.8 1.5-3.5'/></svg>Eat</a><a href="#body" data-t="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 18l5-6 4 3 7-9'/><path d='M15 6h5v5'/></svg>Body</a><a href="#me" data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/></svg>Me</a>
 </nav>
 <div id="rest" hidden><span id="restL" style="font-size:13px">Rest</span><span id="restT">1:00</span><button id="restAdd">+15s</button><button id="restStop">Skip</button></div>
 <div id="modal" hidden><div class="box"><p id="mmsg"></p><div class="row" style="justify-content:flex-end"><button id="mno">Cancel</button><button id="mok" class="pri">OK</button></div></div></div>
@@ -314,7 +324,7 @@ let storageOK=true;
 function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[]}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Plan tab'}}
+function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
 const sessions=()=>Object.values(st.logs).flat().sort((a,b)=>b.t-a.t);
 
@@ -331,8 +341,10 @@ function backAvg(){const s=sessions().filter(x=>sessPain(x)!=null).slice(0,4);re
 
 /* ---------- views ---------- */
 function render(){
- document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,timer:vTimer,plan:vPlan}[tab])();
+ const grp=groupOf(tab);lastPage[grp]=tab;
+ document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const S=SUBS[grp],sn=$('#subnav');sn.innerHTML=S?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'';
+ chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe}[tab])();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
  return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${n} of ${t} workouts this week"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="10"/>${p>0?`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="59" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,sans-serif">${n}/${t}</text></svg>`}
@@ -360,7 +372,7 @@ function vHome(){
  <div class="wrap">
  ${justDone?`<div class="card done-card"><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div><button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div></div>`:''}
- ${newBadgesHTML(pr)}${weekSummary()}
+ ${profileDone()?'':`<a class="card setup" href="#me"><b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  <div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
@@ -378,7 +390,7 @@ function vHome(){
  <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gobody" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
- <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?'Target '+esc(st.settings.kcalT)+' · ':''}<a href="#body" data-act="gobody" data-m="food">Log food</a></div></div>
+ <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?'Target '+esc(st.settings.kcalT)+' · ':''}<a href="#food">Log food</a></div></div>
  </div>
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one.</p></div>`;
 }
@@ -445,7 +457,7 @@ function vLibrary(){
  const sw=swapIdx!=null&&st.plan.ex[swapIdx];
  if(sw)libMode='exercises';
  const groups=[...new Set(ROUTINES.map(r=>r.g))];
- $('#view').innerHTML=`<div class="wrap"><h1>Library</h1>
+ $('#view').innerHTML=`<div class="wrap"><h1>Exercises</h1>
  ${sw?`<div class="banner"><span>Pick a replacement for <b>${esc(sw.name)}</b></span><button data-act="cancelswap">Cancel</button></div>`:
  `<p class="mut">Every exercise here is chosen to go easy on the lower back. Use a ready-made routine, or swap single exercises into your plan.</p>
  <div class="seg" style="margin:8px 0 12px"><button data-act="mode" data-m="routines" aria-pressed="${libMode==='routines'}">Routines</button><button data-act="mode" data-m="exercises" aria-pressed="${libMode==='exercises'}">Exercises</button></div>`}
@@ -499,10 +511,10 @@ function vHistory(){
  const names=[...new Set(S.flatMap(s=>s.ex.filter(e=>e.sets.some(x=>x.done)).map(e=>e.name)))];
  const best=names.map(n=>{const se=exSeries(n);return{n,b:se.reduce((m,x)=>x.y>m.y?x:m,se[0]),w:se[0].w}});
  $('#view').innerHTML=`<div class="wrap"><h1>History</h1>
- <div class="seg" style="margin:10px 0">${[['list','List'],['cal','Calendar'],['badges','Badges']].map(([k,l])=>`<button data-act="hmode" data-m="${k}" aria-pressed="${histMode===k}">${l}</button>`).join('')}</div>
+ <div class="seg" style="margin:10px 0">${[['list','List'],['cal','Calendar']].map(([k,l])=>`<button data-act="hmode" data-m="${k}" aria-pressed="${histMode===k}">${l}</button>`).join('')}</div>
  ${histEx?`<div class="card"><div class="ex-top"><h3>${esc(histEx)}</h3><button class="ghost" data-act="exclose" aria-label="Close chart">✕</button></div>
   <div class="lab">${exSeries(histEx)[0]?.w?'Heaviest set each workout ('+esc(u)+')':'Total reps or seconds each workout'}</div><div class="fig" style="min-height:220px"><svg id="exchart" role="img" aria-label="Progress chart"></svg></div></div>`:''}
- ${histMode==='badges'?badgesHTML():histMode==='cal'?calendarHTML():`${S.length?'':'<p class="mut">No workouts yet. Finished workouts show up here.</p>'}
+ ${histMode==='cal'?calendarHTML():`${S.length?'':'<p class="mut">No workouts yet. Finished workouts show up here.</p>'}
  ${best.length?`<div class="card"><h3>Progress by exercise</h3><p class="lab">Tap an exercise to see its chart.</p><table><tbody>${best.map(x=>`<tr class="tap" data-act="exprog" data-n="${esc(x.n)}"><td>${esc(x.n)}</td><td class="r">${x.w?esc(x.b.y)+' '+esc(u):esc(x.b.y)+' total'}</td><td class="r mut">›</td></tr>`).join('')}</tbody></table></div>`:''}
  ${S.map(sessCard).join('')}`}</div>`;
  if(histEx)regChart(()=>lineChart($('#exchart'),exSeries(histEx),{empty:'Do this exercise twice to see a trend'}));
@@ -511,7 +523,6 @@ function vWeight(){
  const W=wts(),u=esc(st.settings.unit),g=st.settings.goal,lw=W[W.length-1];
  const l7=W.slice(-7),a=l7.length?l7.reduce((x,y)=>x+y.w,0)/l7.length:null;
  $('#bodyc').innerHTML=`<div>
- ${unitSeg()}
  <form id="wf" class="card"><div class="g3"><label class="f" style="margin:0"><span>Weight (${u})</span><input id="wv" inputmode="decimal" placeholder="${lw?esc(lw.w):''}"></label>
  <label class="f" style="margin:0"><span>Waist (${wu()})</span><input id="wa" inputmode="decimal" placeholder="Optional"></label>
  <label class="f" style="margin:0"><span>Date</span><input id="wd" type="date" value="${today()}"></label></div>
@@ -559,27 +570,14 @@ function vPlan(){
  <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
- <div class="card"><h3>Settings</h3>
- <label class="f"><span>Warm-up</span><textarea data-s="warmup">${esc(P.warmup)}</textarea></label>
- <div class="g3"><label class="f"><span>Rest (sec)</span><input data-s="rest" inputmode="numeric" value="${esc(P.rest)}"></label>
- <label class="f"><span>Workouts / week</span><input data-s="target" inputmode="numeric" value="${esc(st.settings.target)}"></label>
- <label class="f"><span>Units</span><select data-s="unit"><option ${u==='lb'?'selected':''}>lb</option><option ${u==='kg'?'selected':''}>kg</option></select></label></div>
- <div class="grid"><label class="f" style="margin:0"><span>Program phase</span><select data-s="phase">${[1,2,3].map(n=>`<option value="${n}" ${st.settings.phase==n?'selected':''}>${PHASES[n].t}</option>`).join('')}</select></label>
- <label class="f" style="margin:0"><span>After each workout</span><select data-s="rot"><option value="" ${st.settings.rot?'':'selected'}>Keep this plan</option><option value="ab" ${st.settings.rot?'selected':''}>Alternate Full Body A and B</option></select></label></div>
- <label class="f"><span>Your dumbbell weights (${u}), used by the + and − buttons</span><input data-s="dbw" value="${esc(dbList().join(', '))}" inputmode="decimal"></label>
- <button class="ghost del" data-act="reset">Reset plan to Full Body A</button></div>
- ${reminderCard()}
- <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). GIFs you add aren’t included. You can also move your data to another device with a backup.</p>
- <div class="row"><button class="pri" data-act="download">Download backup</button><button data-act="share">Share backup</button><button data-act="copy">Copy backup</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
- <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
- <p class="lab" style="margin:6px 0">App version ${esc(APP_VER)} · ${esc(APP_NOTE)}</p>
- <label class="f"><span>Or paste a backup here</span><textarea id="paste"></textarea></label><button data-act="paste">Restore from pasted text</button></div></div>`;
+ <button class="ghost del" data-act="reset" style="margin-top:12px">Reset plan to Full Body A</button>
+ <p class="lab">Rest time, warm-up, workouts per week and other settings are in <a href="#me">Me</a>.</p></div>`;
 }
 
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','meals','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','meals','history','body','timer','plan','food','me'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
@@ -624,7 +622,7 @@ const PROMPT_FIX={"Chest-supported row": "Short looping animated GIF (3 seconds)
 const artPrompt0=e=>`Short looping animated GIF (2 to 4 seconds) of an adult demonstrating the "${e.name}" exercise with correct form, showing one full repetition from the starting position and back. ${e.cue} Equipment: ${String(e.eq||'none').toLowerCase()}. Side view with the whole body in frame, camera fixed, neutral spine, smooth steady motion, seamless loop. Clean friendly flat vector style, plain white background, cobalt blue (#2f5bea) workout clothes, no text, no logos, square 1:1, small file size.`;
 const artPrompt=e=>PROMPT_FIX[e.name]||artPrompt0(e);
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){await ask(t,'Done')}}
-function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='workout-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Plan tab')}}
+function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='workout-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Me tab')}}
 const NOBUMP=['Cardio','Mobility'];
 function prepEx(ex){return clone(ex).map(e=>({...e,id:nid(),sets:(st.settings.phase||1)>=2&&!NOBUMP.includes(e.cat)?Math.max(+e.sets||1,3):e.sets}))}
 function routineEx(name){const r=ROUTINES.find(x=>x.name===name);if(r)return r.ex.map(n=>LBY[n]);const m=st.routines.find(x=>x.name===name);return m?m.ex:null}
@@ -648,7 +646,7 @@ function gcal(title,details,byday,time,mins){const [h,m]=(time||'16:00').split('
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(details)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+byday.join(','))}
 function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T','W','T','F','S','S'],N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],days=st.settings.days||[],app=location.href.split('#')[0];
  const wl=days.length?gcal('Workout','Time for your workout. Open Thrive: '+app,D.filter(d=>days.includes(d)),st.settings.rtime,30):null;
- const bl=gcal('Back up Thrive','Open Thrive and tap Share backup on the Home or Plan tab.',['SU'],'19:00',10);
+ const bl=gcal('Back up Thrive','Open Thrive and tap Share backup on the Home or Me tab.',['SU'],'19:00',10);
  return `<div class="card"><h3>Reminders</h3><p class="mut" style="font-size:14px">Pick your workout days. The app marks them on Home, and Google Calendar sends the phone notifications.</p>
  <div class="row" style="gap:6px">${D.map((d,i)=>`<button class="chip" style="min-width:44px;justify-content:center;margin:0" data-act="rday" data-d="${d}" aria-pressed="${days.includes(d)}" aria-label="${N[i]}">${L[i]}</button>`).join('')}</div>
  <label class="f"><span>Time</span><input type="time" data-s="rtime" value="${esc(st.settings.rtime||'16:00')}"></label>
@@ -656,7 +654,7 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
  <a class="btn" href="${esc(bl)}" target="_blank" rel="noopener">Add weekly backup reminder (Sundays, 7 PM)</a></div>`}
 
 let bodyMode='weight',foodDay=null;
-function vBody(){$('#view').innerHTML=`<div class="wrap"><h1>Body</h1><div class="seg" style="margin:10px 0 4px">${[['weight','Weight'],['food','Food'],['sleep','Sleep'],['back','Pain']].map(([k,l])=>`<button data-act="bmode" data-m="${k}" aria-pressed="${bodyMode===k}">${l}</button>`).join('')}</div><div id="bodyc"></div></div>`;
+function vBody(){if(!['weight','sleep','back'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
  ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
@@ -676,8 +674,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  ${F.length?`<div class="card"><table><tbody>${F.map(f=>`<tr><td style="width:34px;padding-right:0"><input type="checkbox" class="mchk" value="${esc(f.id)}" aria-label="Select ${esc(f.n)} for a meal"></td><td>${esc(f.n)}</td><td class="r">${esc(f.k||0)} kcal</td><td class="r">${esc(f.p||0)} g</td><td class="r"><button class="ghost del" data-act="delfood" data-id="${esc(f.id)}" aria-label="Delete ${esc(f.n)}">✕</button></td></tr>`).join('')}</tbody></table>
  <p class="lab" style="margin:10px 0 6px">Tick foods you often eat together to save them as a meal.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></div>`:''}
  <div class="grid"><div class="card"><div class="lab">7-day average</div><div class="big" style="font-size:38px">${avg??'—'}</div><div class="lab">kcal, on days you logged</div></div>
- <div class="card"><div class="lab">Daily targets (optional)</div><label class="f" style="margin-bottom:6px"><span>Calories</span><input id="kt" inputmode="numeric" value="${kt??''}"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="pt" inputmode="numeric" value="${pt??''}"></label></div></div>
- ${calcHTML()}
+ <div class="card"><div class="lab">Daily targets</div><div style="font-weight:600;margin:6px 0">${kt?esc(kt)+' kcal':'Not set'}${pt?' · '+esc(pt)+' g protein':''}</div><a href="#me">${kt?'Change':'Set your targets'}</a></div></div>
  <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision.</p>`}
 const T={mode:'count',run:false,paused:false,t0:0,acc:0,laps:[],dur:60,rem:60,end:0,iv:{w:30,r:30,n:5},ph:'w',rd:1,lastS:-1,loop:null};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -867,7 +864,7 @@ const TITLES=[[1,'Rookie'],[3,'Regular'],[5,'Committed'],[8,'Iron'],[12,'Steel']
 const lvTitle=l=>TITLES.filter(([n])=>l>=n).pop()[1];
 function levelHTML(p){const pct=Math.round((p.xp-p.cur)/(p.next-p.cur)*100);return `<div class="lvl"><div class="lt">Level ${p.level} · ${lvTitle(p.level)}</div><div class="lbar"><i style="width:${pct}%"></i></div><div class="lx">${p.xp-p.cur} / ${p.next-p.cur} XP to level ${p.level+1}</div></div>`}
 function newBadgesHTML(p){const seen=st.settings.badgesSeen||[],nb=p.badges.filter(b=>b.ok&&!seen.includes(b.id));if(!nb.length)return '';
- return `<div class="card"><div class="ex-top"><div class="lab">${nb.length>1?nb.length+' new badges':'New badge'}</div><button class="ghost" data-act="seenb" aria-label="Dismiss">✕</button></div>${nb.slice(0,3).map(b=>`<div class="newb"><span class="ic">${b.ic}</span><div><b>${esc(b.t)}</b><div class="lab">${esc(b.d)}</div></div></div>`).join('')}<a href="#history" data-act="gobadges">See all badges</a></div>`}
+ return `<div class="card"><div class="ex-top"><div class="lab">${nb.length>1?nb.length+' new badges':'New badge'}</div><button class="ghost" data-act="seenb" aria-label="Dismiss">✕</button></div>${nb.slice(0,3).map(b=>`<div class="newb"><span class="ic">${b.ic}</span><div><b>${esc(b.t)}</b><div class="lab">${esc(b.d)}</div></div></div>`).join('')}<a href="#me" data-act="gobadges">See all badges</a></div>`}
 function badgesHTML(){const p=progress(),got=p.badges.filter(b=>b.ok).length;
  return `<div class="card" style="background:linear-gradient(170deg,var(--acc2),var(--acc));color:var(--on)"><div class="big">Level ${p.level}</div><div style="font-weight:600">${lvTitle(p.level)} · ${p.xp} XP total</div><div class="lbar"><i style="width:${Math.round((p.xp-p.cur)/(p.next-p.cur)*100)}%"></i></div><div class="lx">${p.next-p.xp} XP to level ${p.level+1}${TITLES.find(([n])=>n>p.level)?` · “${TITLES.find(([n])=>n>p.level)[1]}” at level ${TITLES.find(([n])=>n>p.level)[0]}`:''}</div></div>
  <details class="hist"><summary><span><b>How to earn XP</b></span><span class="mut">▾</span></summary><table><tbody>
@@ -882,7 +879,7 @@ V0.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='voice'){st.settings.voice=!st.settings.voice;save();render();toast(st.settings.voice?'Voice cues on':'Voice cues off');if(st.settings.voice)say('Voice cues on');return}
  if(a==='seenb'){st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);save();render();return}
- if(a==='gobadges'){histMode='badges';st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);save();if(tab==='history')render();return}
+ if(a==='gobadges'){st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);meOpen='badges';save();if(tab==='me')render();return}
  if(a==='logmeal'){const m=st.meals[+b.dataset.i];if(!m)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:m.n,k:m.k,p:m.p});save();render();U(m.n+' logged');return}
  if(a==='delmeal'){const U=snap(),m=st.meals[+b.dataset.i];st.meals.splice(+b.dataset.i,1);save();render();U((m?m.n:'Meal')+' deleted');return}
  if(a==='savemeal'){const ids=[...document.querySelectorAll('.mchk:checked')].map(x=>x.value),items=st.food.filter(f=>ids.includes(f.id)).map(f=>({n:f.n,k:+f.k||0,p:+f.p||0})),n=($('#mname').value||'').trim();
@@ -1120,7 +1117,7 @@ function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();if(s
 function recTags(r){const t=[],x=xTags(r.tags);if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(x.includes('dairy-free')&&!x.includes('vegan'))t.push('Dairy-free');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');return t}
 function recListHTML(L,act){return L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>'}
 function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
- $('#view').innerHTML=`<div class="wrap"><h1>Meals</h1><div class="seg" style="margin:10px 0">${[['plan','Meal plan'],['recipes','Recipes'],['grocery','Grocery list']].map(([k,l])=>`<button data-act="mmode" data-m="${k}" aria-pressed="${mealMode===k&&!mealRecipe}">${l}</button>`).join('')}</div><div id="mealc"></div></div>`;
+ $('#view').innerHTML=`<div class="wrap"><h1>${mealRecipe?'Recipe':{plan:'Meal plan',recipes:'Recipes',grocery:'Grocery list'}[mealMode]||'Meal plan'}</h1><div id="mealc"></div></div>`;
  if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
 function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.settings.kcalT;
  $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
@@ -1244,12 +1241,63 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');i
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfill]');if(!b)return;const F=[...fillSet()],k=b.dataset.s,i=F.indexOf(k);i>=0?F.splice(i,1):F.push(k);st.settings.fillMeals=F;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');if(!b)return;const U=snap(),k=b.dataset.a;st.settings.customAreas=(st.settings.customAreas||[]).filter(x=>x!==k);if(painFocus===k)painFocus=null;save();render();U(k+' removed from your areas')});
+/* ---------- v12: groups, subnav, Me ---------- */
+const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],me:['me']};
+const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
+ eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Pain',bm:'back'}]};
+const lastPage={};let meOpen=null;
+const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
+const subActive=x=>x.p===tab&&(!x.mm||x.mm===mealMode)&&(!x.bm||x.bm===bodyMode);
+function vFoodPage(){$('#view').innerHTML=`<div class="wrap"><h1>Food log</h1><div id="bodyc"></div></div>`;vFood()}
+function profileDone(){const p=prof();return !!(+p.age&&+p.hcm&&+p.w&&st.settings.kcalT)}
+function meSummary(){const p=prof(),kt=st.settings.kcalT,pt=st.settings.protT,FS=fillSet(),gl=(goals().find(x=>+x[0]===+p.goal)||[0,'Not set'])[1],
+ Dn=(DIETS.find(d=>d[0]===(st.settings.diet||''))||[0,'Everything'])[1],N={MO:'Mon',TU:'Tue',WE:'Wed',TH:'Thu',FR:'Fri',SA:'Sat',SU:'Sun'},days=(st.settings.days||[]);
+ return [['Goal',gl],['Daily calories',kt?Number(kt).toLocaleString()+' kcal':'Not set'],['Daily protein',pt?pt+' g':'Not set'],['Goal weight',st.settings.goal?st.settings.goal+' '+st.settings.unit:'Not set'],
+  ['Training',(st.settings.target||1)+'× a week'+(days.length?' · '+['MO','TU','WE','TH','FR','SA','SU'].filter(d=>days.includes(d)).map(d=>N[d]).join(', '):'')],['Eating',Dn+' · '+(MEALS.filter(([s])=>FS.includes(s)).map(x=>x[1]).join(', ')||'no meals')]]}
+function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
+ $('#view').innerHTML=`<div class="wrap"><h1>Me</h1>
+ <div class="card mesum"><div class="ex-top"><b>Your goals</b>${done?'<span class="lab">✓ Set up</span>':''}</div><div class="sumg">${meSummary().map(([l,v])=>`<div><span class="lab">${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+  ${done?'':'<p class="lab" style="margin:10px 0 0">Fill in the three steps below. It takes about 2 minutes, and the app uses it everywhere.</p>'}</div>
+ <h2 class="sec">1 · Body and calories</h2>
+ ${calcHTML()}
+ <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${st.settings.goal??''}" placeholder="Optional"></label>
+ <div></div><label class="f" style="margin:0"><span>Calories / day</span><input id="kt" inputmode="numeric" value="${st.settings.kcalT??''}"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${st.settings.protT??''}"></label></div>
+ <p class="lab" style="margin:8px 0 0">The calculator fills calories and protein for you, or type your own.</p></div>
+ <h2 class="sec">2 · Training</h2>
+ <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Workouts per week</span><input data-s="target" inputmode="numeric" value="${esc(st.settings.target)}"></label>
+  <label class="f" style="margin:0"><span>Rest between sets (sec)</span><input data-s="rest" inputmode="numeric" value="${esc(P.rest)}"></label></div>
+ <div class="grid" style="margin-top:10px"><label class="f" style="margin:0"><span>Program phase</span><select data-s="phase">${[1,2,3].map(n=>`<option value="${n}" ${st.settings.phase==n?'selected':''}>${PHASES[n].t}</option>`).join('')}</select></label>
+  <label class="f" style="margin:0"><span>After each workout</span><select data-s="rot"><option value="" ${st.settings.rot?'':'selected'}>Keep this plan</option><option value="ab" ${st.settings.rot?'selected':''}>Alternate Full Body A and B</option></select></label></div>
+ <label class="f"><span>Warm-up</span><textarea data-s="warmup">${esc(P.warmup)}</textarea></label>
+ <label class="f"><span>Your dumbbell weights (${u}), used by the + and − buttons</span><input data-s="dbw" value="${esc(dbList().join(', '))}" inputmode="decimal"></label>
+ <div class="row" style="justify-content:space-between"><span>Spoken cues during workouts and timers</span><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊 On':'🔇 Off'}</button></div>
+ <p class="lab" style="margin:8px 0 0">Change the exercises themselves in <a href="#plan">Train → Plan</a>.</p></div>
+ ${reminderCard()}
+ <h2 class="sec">3 · Eating</h2>
+ <div class="card"><label class="f" style="margin-top:0"><span>Meals should be</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="lab">Meals I eat (used by Fill empty meals)</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div></div>
+ <h2 class="sec">Progress</h2>
+ <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
+ <h2 class="sec">Your data</h2>
+ <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.</p>
+ <div class="row"><button class="pri" data-act="share">Share backup</button><button data-act="download">Download</button><button data-act="copy">Copy</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
+ <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
+ <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
+ <p class="lab" style="text-align:center;margin-top:16px">Thrive ${esc(APP_VER)} · ${esc(APP_NOTE)}</p></div>`;
+ if(meOpen==='badges'){meOpen=null;setTimeout(()=>document.querySelector('details[open]')?.scrollIntoView({block:'start'}),0)}}
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sub]');if(!b)return;
+ if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;
+ go(b.dataset.p);scrollTo(0,0)});
+$('#subnav').addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sub]');if(!b)return;
+ if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;
+ go(b.dataset.p);scrollTo(0,0)});
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
  if(a==='go'){if(!draft)startDraft();go('workout');return}
  if(a==='start'){startDraft();render();return}
- if(a==='backup'){go('plan');setTimeout(()=>$('#backup')?.scrollIntoView(),50);return}
+ if(a==='backup'){go('me');setTimeout(()=>$('#backup')?.scrollIntoView(),50);return}
  if(a==='walk'){const d=today(),e=st.walks.find(w=>w.d===d);e?e.m+=+b.dataset.m:st.walks.push({d,m:+b.dataset.m});save();toast('+'+b.dataset.m+' min walk logged');render();return}
  if(a==='done'){const r=b.closest('.set'),s=draft.ex[r.dataset.i].sets[r.dataset.j];s.done=!s.done;r.classList.toggle('on',s.done);b.setAttribute('aria-pressed',s.done);lsSet(LSD,draft);updProg();if(s.done)startRest();return}
  if(a==='step'){const inp=b.closest('.stp').querySelector('input'),r=b.closest('.set'),f=inp.dataset.f,e=draft.ex[r.dataset.i];
@@ -1321,7 +1369,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='2.3',APP_NOTE='Undo for every change, and choose which meals Fill empty meals fills in';
+const APP_VER='3.0',APP_NOTE='Simpler layout: 5 tabs, and all your goals and settings in one place under Me';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
