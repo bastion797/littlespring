@@ -585,11 +585,11 @@ function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
  if(!obj||typeof obj!=='object'||!obj.plan){toast('That doesn’t look like a backup');return}
  if(!await ask('Replace everything here with this backup?','Restore'))return;
- st=normalize(obj);save();toast('Backup restored');render();
+ const U=snap();st=normalize(obj);save();render();U('Backup restored');
 }
 async function applyRoutine(name,ex,mins){
  if(draft&&!await ask('You have a workout in progress. Switch routines anyway? The current workout stays open.','Switch'))return;
- st.plan.name=name;st.plan.ex=prepEx(ex);save();toast(name+' is now your plan');go('workout');
+ const U=snap();st.plan.name=name;st.plan.ex=prepEx(ex);save();go('workout');later(()=>U(name+' is now your plan'));
 }
 let tmr=null,tEnd=0,actx=null;
 let restLab='Rest',restMsg=null;
@@ -717,7 +717,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='cmon'){const [y,m]=histMonth.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.d),1);histMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');histDay=null;render();return}
  if(a==='bmode'){bodyMode=b.dataset.m;render();return}
  if(a==='fday'){const d=new Date((foodDay||today())+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));foodDay=iso(d)>=today()?null:iso(d);render();return}
- if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;st.food.push({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p});save();toast(r.n+' added');render();return}
+ if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p});save();render();U(r.n+' added');return}
  if(a==='delfood'){const U=snap();st.food=st.food.filter(f=>f.id!==b.dataset.id);save();render();U('Food deleted');return}
  if(a==='tmode'){if(T.run&&!await ask('Stop the running timer?','Stop'))return;T.mode=b.dataset.m;tReset();render();return}
  if(a==='tgo'){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
@@ -729,10 +729,10 @@ V0.addEventListener('click',async ev=>{
  if(a==='tlap'){if(T.run||T.paused){T.laps.unshift(T.acc+(T.run?Date.now()-T.t0:0));render()}return}
  if(a==='tpre'){if(T.run)return;T.dur=+b.dataset.s;tReset();render();return}
  if(a==='hold'){const e=draft&&draft.ex[+b.dataset.i];if(e){const nx=e.sets.find(x=>!x.done)||e.sets[0];startRest(num(nx.r)||e.treps,'Hold')}return}
- if(a==='phup'){const p=st.settings.phase||1;
+ if(a==='phup'){const p=st.settings.phase||1,U=snap();
   if(p===1){st.settings.phase=2;st.settings.target=Math.max(2,st.settings.target||1);st.settings.phaseAt=today();st.plan.ex=prepEx(st.plan.ex)}
   else if(p===2){st.settings.phase=3;st.settings.rot=['Full Body A','Full Body B'];if(!st.settings.rot.includes(st.plan.name))setPlanByName('Full Body A');else st.plan.ex=prepEx(st.plan.ex)}
-  st.settings.phaseSnooze=0;save();toast('Moved up to '+PHASES[st.settings.phase].t.split(' · ')[0]);render();return}
+  st.settings.phaseSnooze=0;save();render();U('Moved up to '+PHASES[st.settings.phase].t.split(' · ')[0]);return}
  if(a==='phno'){st.settings.phaseSnooze=Date.now()+7*864e5;save();render();return}
  if(a==='rday'){const D=st.settings.days||(st.settings.days=[]),d=b.dataset.d,i=D.indexOf(d);i>=0?D.splice(i,1):D.push(d);save();render();return}
  if(a==='prompt'){const e=LIB[+b.dataset.i];copyText(artPrompt(e),'GIF prompt copied');return}
@@ -751,12 +751,13 @@ V0.addEventListener('change',async ev=>{const t=ev.target;
   if(!T.run){tReset();render()}return}
 });
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='ff')return;ev.preventDefault();
- const n=$('#fn').value.trim();if(!n)return;st.food.push({id:nid(),d:foodDay||today(),n,k:Math.round(num($('#fk').value)||0),p:Math.round((num($('#fp').value)||0)*10)/10});save();toast('Added');render();setTimeout(()=>$('#fn')?.focus(),0)});
+ const n=$('#fn').value.trim();if(!n)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n,k:Math.round(num($('#fk').value)||0),p:Math.round((num($('#fp').value)||0)*10)/10});save();render();U(n+' added');setTimeout(()=>$('#fn')?.focus(),0)});
 
 /* ---------- v4 ---------- */
 let undoTm=null;
-function snap(){const prev=clone(st);return msg=>{const u=$('#undo');$('#undoT').textContent=msg;u.hidden=false;clearTimeout(undoTm);undoTm=setTimeout(()=>{u.hidden=true},6000);
- $('#undoB').onclick=()=>{st=normalize(prev);save();u.hidden=true;clearTimeout(undoTm);render();toast('Restored')}}}
+function snap(withDraft){const prev=clone(st),pd=withDraft?(draft?clone(draft):null):undefined;return msg=>{const u=$('#undo');$('#undoT').textContent=msg;u.hidden=false;clearTimeout(undoTm);undoTm=setTimeout(()=>{u.hidden=true},6000);
+ $('#undoB').onclick=()=>{st=normalize(prev);if(pd!==undefined){draft=pd;lsSet(LSD,draft);justDone=null}save();u.hidden=true;clearTimeout(undoTm);render();toast('Undone')}}}
+const later=f=>setTimeout(f,120);
 const DBW={lb:[5,7.5,10,12.5,15,17.5,20,22.5,25,27.5,30,35,40,45,50,52.5],kg:[2,3,4,5,6,7,8,9,10,12.5,15,17.5,20,22.5,24]};
 function dbList(){const raw=st.settings.dbw;let L=raw?String(raw).split(/[^0-9.]+/).map(Number).filter(x=>x>0):[];if(!L.length)L=DBW[st.settings.unit]||DBW.lb;return [...new Set(L)].sort((a,b)=>a-b)}
 const wu=()=>st.settings.unit==='kg'?'cm':'in';
@@ -834,12 +835,13 @@ V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.s==='dbw'){st.s
 V0.addEventListener('submit',ev=>{const id=ev.target.id;
  if(id==='sf'){ev.preventDefault();const tm=x=>{const [h,m]=(x||'0:0').split(':').map(Number);return h*60+m},bed=$('#sb').value,wake=$('#sw').value,d=$('#sd').value||today();
   let mins=(tm(wake)-tm(bed)+1440)%1440;if(!mins){toast('Check the bed and wake times');return}
-  const q=+(document.querySelector('input[name=sq]:checked')||{}).value||null;st.sleep=st.sleep.filter(x=>x.d!==d);st.sleep.push({id:nid(),d,bed,wake,h:Math.round(mins/6)/10,q});save();toast('Sleep saved');render();return}
+  const q=+(document.querySelector('input[name=sq]:checked')||{}).value||null;const U=snap();st.sleep=st.sleep.filter(x=>x.d!==d);st.sleep.push({id:nid(),d,bed,wake,h:Math.round(mins/6)/10,q});save();render();U('Sleep saved');return}
  if(id==='wf'){ev.preventDefault();const w=num($('#wv').value),wa=num($('#wa').value),d=$('#wd').value||today();
   if((w==null||w<=0)&&(wa==null||wa<=0)){toast('Enter a weight or waist measurement');return}
+  const U=snap();
   if(w>0){st.weights=st.weights.filter(e=>e.d!==d);st.weights.push({d,w})}
   if(wa>0){st.waist=st.waist.filter(e=>e.d!==d);st.waist.push({d,v:wa})}
-  save();toast('Saved');render()}
+  save();render();U('Saved')}
 });
 
 /* ---------- v5: voice, levels & badges, meals ---------- */
@@ -881,12 +883,12 @@ V0.addEventListener('click',async ev=>{
  if(a==='voice'){st.settings.voice=!st.settings.voice;save();render();toast(st.settings.voice?'Voice cues on':'Voice cues off');if(st.settings.voice)say('Voice cues on');return}
  if(a==='seenb'){st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);save();render();return}
  if(a==='gobadges'){histMode='badges';st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);save();if(tab==='history')render();return}
- if(a==='logmeal'){const m=st.meals[+b.dataset.i];if(!m)return;st.food.push({id:nid(),d:foodDay||today(),n:m.n,k:m.k,p:m.p});save();toast(m.n+' logged');render();return}
+ if(a==='logmeal'){const m=st.meals[+b.dataset.i];if(!m)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:m.n,k:m.k,p:m.p});save();render();U(m.n+' logged');return}
  if(a==='delmeal'){const U=snap(),m=st.meals[+b.dataset.i];st.meals.splice(+b.dataset.i,1);save();render();U((m?m.n:'Meal')+' deleted');return}
  if(a==='savemeal'){const ids=[...document.querySelectorAll('.mchk:checked')].map(x=>x.value),items=st.food.filter(f=>ids.includes(f.id)).map(f=>({n:f.n,k:+f.k||0,p:+f.p||0})),n=($('#mname').value||'').trim();
   if(!items.length){toast('Tick at least one food first');return}if(!n){toast('Give the meal a name');$('#mname').focus();return}
   const k=items.reduce((x,y)=>x+y.k,0),p=Math.round(items.reduce((x,y)=>x+y.p,0)*10)/10,i=st.meals.findIndex(m=>m.n.toLowerCase()===n.toLowerCase()),meal={id:nid(),n,items,k,p};
-  if(i>=0)st.meals[i]=meal;else st.meals.push(meal);save();toast('Saved “'+n+'”');render();return}
+  const U=snap();if(i>=0)st.meals[i]=meal;else st.meals.push(meal);save();render();U('Saved “'+n+'”');return}
 });
 
 /* ---------- v6: units, calorie calculator, walking ---------- */
@@ -900,7 +902,7 @@ function convertAll(to){const f=to==='kg'?LB:1/LB,fl=to==='kg'?2.54:1/2.54,cw=w=
  const P=st.settings.prof;if(P&&P.w)P.w=cw(P.w);st.settings.dbw=null;st.settings.unit=to}
 async function setUnit(to){if(st.settings.unit===to)return;const has=st.weights.length||st.waist.length||sessions().length;
  if(has&&!await ask(`Switch to ${to==='kg'?'metric (kg and cm)':'imperial (lb and inches)'}? Your existing weights, waist and workout weights will be converted.`,'Switch'))return render();
- convertAll(to);save();toast(to==='kg'?'Now using kg and cm':'Now using lb and inches');render()}
+ const U=snap();convertAll(to);save();render();U(to==='kg'?'Now using kg and cm':'Now using lb and inches')}
 const ACT=[[1.2,'Mostly sitting, little exercise'],[1.375,'Light: walks or 1–3 workouts a week'],[1.55,'Moderate: 3–5 workouts a week'],[1.725,'Very active: hard exercise most days']];
 function goals(){const m=st.settings.unit==='kg';return [[0,'Keep my weight the same'],[-250,m?'Lose about 0.25 kg a week':'Lose about ½ lb a week'],[-500,m?'Lose about 0.5 kg a week':'Lose about 1 lb a week'],[-750,m?'Lose about 0.75 kg a week':'Lose about 1½ lb a week']]}
 function prof(){const W=wts(),lw=W[W.length-1];return Object.assign({sex:'m',age:'',hcm:'',w:lw?lw.w:'',act:1.375,goal:-500},st.settings.prof||{})}
@@ -925,7 +927,7 @@ function calcHTML(){const p=prof(),m=st.settings.unit==='kg',R=calcRes(),ti=p.hc
 V0.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='usys'){setUnit(b.dataset.u);return}
- if(a==='usecalc'){const R=calcRes();if(!R)return;st.settings.kcalT=R.target;st.settings.protT=R.prot;save();toast('Targets set: '+R.target+' kcal, '+R.prot+' g protein');render();return}
+ if(a==='usecalc'){const R=calcRes();if(!R)return;const U=snap();st.settings.kcalT=R.target;st.settings.protT=R.prot;save();render();U('Targets set: '+R.target+' kcal, '+R.prot+' g');return}
  if(a==='walkadd'||a==='walkc'){const m=a==='walkc'?Math.round(num($('#wkm').value)||0):+b.dataset.m;if(!(m>0&&m<=600)){toast('Enter minutes walked');return}
   const U=snap(),d=today(),e=st.walks.find(w=>w.d===d);e?e.m+=m:st.walks.push({d,m});save();render();U('+'+m+' min walk logged');return}
 });
@@ -986,6 +988,7 @@ function vPain(){const S=sessions().slice().reverse(),logged=[...new Set(S.flatM
  $('#bodyc').innerHTML=`<div class="card"><h3>Something hurting?</h3><p class="lab" style="margin:2px 0 0">Type or tap where, and get exercises that go easier on it.</p>
  <form id="pf" class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pq" placeholder="e.g. my knee hurts on stairs" style="flex:1" aria-label="Where does it hurt?"><button class="pri">Find</button></form>
  <div style="margin-top:10px">${allAreas().map(a=>`<button class="chip" data-act="pfocus" data-a="${esc(a)}" aria-pressed="${painFocus===a}">${esc(a)}</button>`).join('')}</div>
+ ${(st.settings.customAreas||[]).length?`<div class="lab" style="margin-top:6px">Areas you added: ${(st.settings.customAreas||[]).map(a=>`<button class="chip" data-act="parem" data-a="${esc(a)}" aria-label="Remove ${esc(a)}">${esc(a)} ✕</button>`).join('')}</div>`:''}
  ${painFocus?altHTML(painFocus):''}</div>
  <div class="card"><h3>Pain over time</h3>${logged.length?`<div class="scrollx" style="margin-top:8px">${logged.map(a=>`<button class="chip" data-act="pchart" data-a="${esc(a)}" aria-pressed="${painChart===a}">${esc(a)}</button>`).join('')}</div>
   <div class="fig" style="min-height:220px"><svg id="pchart" role="img" aria-label="Pain over time"></svg></div>
@@ -1064,20 +1067,20 @@ V0.addEventListener('click',async ev=>{
  if(a==='altx'){altMode=null;render();return}
  if(a==='akind'){altKind=b.dataset.k;render();return}
  if(a==='aroute'){const r=b.dataset.k==='lib'?ROUTINES[+b.dataset.i]:st.routines[+b.dataset.i];if(!r)return;const ex=b.dataset.k==='lib'?r.ex.map(n=>LBY[n]):r.ex;
-  altMode=null;startDraft({name:r.name,ex:prepEx(ex)});render();scrollTo(0,0);toast(r.name+' for today');return}
+  const U=snap(true);altMode=null;startDraft({name:r.name,ex:prepEx(ex)});render();scrollTo(0,0);U(r.name+' started for today');return}
  if(a==='dswapo'){const i=+b.dataset.i;draft.swapOpen=draft.swapOpen===i?null:i;lsSet(LSD,draft);render();return}
  if(a==='dswap'){const i=+b.dataset.i,old=draft.ex[i],p=prepEx([LBY[b.dataset.n]])[0];if(!old||!p)return;
   if(old.sets.some(x=>x.done)&&!await ask(`You’ve already done sets of ${old.name}. Swap it anyway? Those sets won’t be saved.`,'Swap'))return;
-  draft.ex[i]=mkDraftEx(p);draft.swapOpen=null;lsSet(LSD,draft);render();toast(old.name+' swapped for '+p.name+' today');return}
+  const U=snap(true);draft.ex[i]=mkDraftEx(p);draft.swapOpen=null;lsSet(LSD,draft);render();U(old.name+' swapped for '+p.name);return}
 });
 V0.addEventListener('input',ev=>{if(ev.target.id==='ceff')$('#cev').textContent=ev.target.value});
-V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefault();
+V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefault();const UC=snap();
  const min=Math.round(num($('#cmin').value)||0);if(!(min>0&&min<=600)){toast('Enter how many minutes');return}
  const kind=altKind==='Other'?(($('#cname')?.value||'').trim()||'Cardio'):altKind,d=$('#cdate').value||today(),dist=num($('#cdist').value),eff=+$('#ceff').value;
  const s={id:nid(),t:Date.now(),date:d,routine:kind,dur:min,effort:eff,note:($('#cnote').value||'').trim(),ex:[],pain:null,back:null,cardio:{kind,min,dist:dist>0?dist:null,du:st.settings.unit==='kg'?'km':'mi'}};
  const m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);
  if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
- save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home')});
+ save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
 
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Drinks','Other'];
@@ -1122,7 +1125,8 @@ function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
 function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.settings.kcalT;
  $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
  <label class="f" style="margin:10px 0 0"><span>Plan meals that are</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
- <div class="row" style="margin:10px 0;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
+ <div class="lab" style="margin-top:10px">Fill these meals</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div>
+ <div class="row" style="margin:4px 0 10px;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
  ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
  ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+' g':''}</span></div>
   ${kt&&T.k?`<div class="bar"><i style="width:${Math.min(100,T.k/kt*100)}%;background:${T.k>kt*1.05?'var(--warn)':'var(--ok)'}"></i></div>`:''}
@@ -1174,13 +1178,14 @@ function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
  <p class="lab">Pantry staples like oil and spices are included. Check off what you already have.</p>`}
 function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.mealPlan[d]||{};MEALS.forEach(([s])=>{const x=Pd[s];if(x&&x.r)sc[x.r]=(sc[x.r]||0)+(x.s||1)})});
  const items=[];Object.entries(sc).forEach(([id,sv])=>{const r=recipeById(id);if(!r)return;const f=Math.min(1,sv/r.serv)<1&&r.serv>=4?Math.ceil(sv/r.serv*2)/2:sv/r.serv;r.ing.forEach(i=>items.push({...i,q:i.q!=null?Math.round(i.q*f*100)/100:null}))});return items}
-function autoFill(){const ws=mealWeek,kt=st.settings.kcalT,R=allRecipes().filter(fitsDiet),used=[];let n=0,prep=null;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b','l','d','s'];
+function autoFill(){const FS=fillSet();const ws=mealWeek,kt=st.settings.kcalT,R=allRecipes().filter(fitsDiet),used=[];let n=0,prep=null;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  weekDays(ws).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={});
-  ['b','l','d'].forEach(s=>{if(Pd[s])return;
+  ['b','l','d'].filter(s=>FS.includes(s)).forEach(s=>{if(Pd[s])return;
    if(s==='l'&&prep&&prep.left>0){Pd.l={r:prep.id,s:1};prep.left--;n++;return}
    let O=R.filter(r=>r.meal===s&&!used.slice(-5).includes(r.id));if(!O.length)O=R.filter(r=>r.meal===s);if(!O.length)return;
    const r=O[(h(d+s)+n)%O.length];Pd[s]={r:r.id,s:1};used.push(r.id);n++;if(s==='l'&&r.serv>=4)prep={id:r.id,left:Math.min(2,r.serv-1)}});
-  if(!Pd.s){const T=dayTotals(d);if(!kt||kt-T.k>=150){const O=R.filter(r=>r.meal==='s');if(O.length){Pd.s={r:O[(h(d)+n)%O.length].id,s:1};n++}}}});
+  if(FS.includes('s')&&!Pd.s){const T=dayTotals(d);if(!kt||kt-T.k>=150){const O=R.filter(r=>r.meal==='s');if(O.length){Pd.s={r:O[(h(d)+n)%O.length].id,s:1};n++}}}});
  return n}
 function mealsTodayHTML(){const Pd=st.mealPlan[today()]||{},has=MEALS.some(([s])=>Pd[s]&&recipeById(Pd[s].r));
  if(!has)return `<div class="card row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Today’s meals</b><br><span class="lab">Plan healthy meals and build your grocery list.</span></span><a class="btn" href="#meals" style="margin:0">Plan meals</a></div>`;
@@ -1198,17 +1203,17 @@ V0.addEventListener('click',async ev=>{
   grocAdd(items,src);save();mealMode='grocery';mealRecipe=null;mealPick=null;if(tab!=='meals')go('meals');else render();U('Grocery list updated from this week’s plan');return}
  if(a==='mpick'){mealPick={d:b.dataset.d,s:b.dataset.s};recQ='';recAll=false;render();scrollTo(0,0);return}
  if(a==='mpickx'){mealPick=null;render();return}
- if(a==='mset'){const {d,s}=mealPick;(st.mealPlan[d]||(st.mealPlan[d]={}))[s]={r:b.dataset.id,s:1};mealPick=null;save();render();toast('Added to '+(d===today()?'today':fmtD(d)));return}
+ if(a==='mset'){const U=snap(),{d,s}=mealPick;(st.mealPlan[d]||(st.mealPlan[d]={}))[s]={r:b.dataset.id,s:1};mealPick=null;save();render();U('Added to '+(d===today()?'today':fmtD(d)));return}
  if(a==='mserv'){const x=st.mealPlan[b.dataset.d][b.dataset.s],O=[1,1.5,2,.5],i=O.indexOf(x.s||1),wasE=x.e;if(wasE)setEaten(b.dataset.d,b.dataset.s,false);x.s=O[(i+1)%O.length];if(wasE)setEaten(b.dataset.d,b.dataset.s,true);save();render();return}
- if(a==='meat'){const x=(st.mealPlan[b.dataset.d]||{})[b.dataset.s];if(!x)return;setEaten(b.dataset.d,b.dataset.s,!x.e);save();render();toast(x.e?'Logged to your food diary':'Removed from your food diary');return}
+ if(a==='meat'){const x=(st.mealPlan[b.dataset.d]||{})[b.dataset.s];if(!x)return;const U=snap();setEaten(b.dataset.d,b.dataset.s,!x.e);save();render();U(x.e?'Logged to your food diary':'Removed from your food diary');return}
  if(a==='mdel'){const U=snap();setEaten(b.dataset.d,b.dataset.s,false);delete st.mealPlan[b.dataset.d][b.dataset.s];save();render();U('Meal removed');return}
  if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
  if(a==='mback'){mealRecipe=null;recServ=null;render();return}
  if(a==='rfil'){recFilter=b.dataset.f;render();return}
  if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
  if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
-  if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();toast('Added to your meal plan');return}
- if(a==='rlog'){const r=recipeById(mealRecipe);st.food.push({id:nid(),d:today(),n:r.name,k:r.k,p:r.p});save();toast('Logged '+r.k+' kcal');return}
+  if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;const U=snap();setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();U('Added to your meal plan');return}
+ if(a==='rlog'){const r=recipeById(mealRecipe),U=snap();st.food.push({id:nid(),d:today(),n:r.name,k:r.k,p:r.p});save();U('Logged '+r.k+' kcal');return}
  if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
  if(a==='rnew'){recEdit={};render();return}
  if(a==='rcancel'){recEdit=null;render();return}
@@ -1227,7 +1232,7 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
  if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();if(!name)return;const old=recEdit&&recEdit.id?recEdit:null;
   const r={id:old?old.id:'my-'+nid(),custom:true,name,meal:$('#rm').value,mins:Math.max(1,Math.round(num($('#rt').value)||20)),serv:Math.max(1,Math.round(num($('#rsv').value)||1)),k:Math.round(num($('#rk').value)||0),p:Math.round(num($('#rp').value)||0),
    tags:$('#rv').checked?['vegetarian']:[],ing:$('#ri').value.split('\n').map(x=>x.trim()).filter(Boolean).map(parseLine),steps:$('#rs').value.split('\n').map(x=>x.trim()).filter(Boolean)};
-  if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();toast(old?'Recipe saved':'Recipe added');return}
+  const U=snap();if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();U(old?'Recipe saved':'Recipe added');return}
 });
 
 function foodResults(q){q=String(q||'').trim().toLowerCase();if(!q)return '';const ws=q.split(/\s+/);
@@ -1237,6 +1242,8 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=f
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');if(!b)return;const f=FOODS[+b.dataset.i],n=Math.max(.25,num($('#fdn').value)||1),U=snap();
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfill]');if(!b)return;const F=[...fillSet()],k=b.dataset.s,i=F.indexOf(k);i>=0?F.splice(i,1):F.push(k);st.settings.fillMeals=F;save();render()});
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');if(!b)return;const U=snap(),k=b.dataset.a;st.settings.customAreas=(st.settings.customAreas||[]).filter(x=>x!==k);if(painFocus===k)painFocus=null;save();render();U(k+' removed from your areas')});
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -1253,15 +1260,16 @@ V.addEventListener('click',async ev=>{
  if(a==='dismiss'){justDone=null;render();return}
  if(a==='sug'){const e=draft.ex[b.dataset.i];e.sets.forEach(s=>{if(!s.done)s.w=e.sug});e.sug=null;lsSet(LSD,draft);render();return}
  if(a==='addset'){const e=draft.ex[b.dataset.i],l=e.sets[e.sets.length-1];e.sets.push({w:l?l.w:'',r:e.treps,done:false});lsSet(LSD,draft);render();return}
- if(a==='rmset'){draft.ex[b.dataset.i].sets.pop();lsSet(LSD,draft);render();return}
+ if(a==='rmset'){const U=snap(true);draft.ex[b.dataset.i].sets.pop();lsSet(LSD,draft);render();U('Set removed');return}
  if(a==='finish'){
   if(!draft.ex.some(e=>e.sets.some(s=>s.done))&&!await ask('No sets are ticked yet. Save this workout anyway?','Save'))return;
+  const UF=snap(true);
   const s={id:nid(),t:Date.now(),date:draft.date||today(),routine:draft.routine,dur:Math.max(1,Math.round((Date.now()-draft.start)/6e4)),back:(draft.pain||{})['Lower back']??null,pain:Object.keys(draft.pain||{}).length?{...draft.pain}:null,effort:draft.effort,note:(draft.note||'').trim(),
    ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,feelAreas:e.feel&&e.feel!=='ok'?(e.feelAreas||[]):[],sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
   justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs};
-  const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');return}
- if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();toast('Workout cancelled')}return}
+  const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');later(()=>UF('Workout saved'));return}
+ if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){const U=snap(true);draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();U('Workout cancelled')}return}
  if(a==='delsess'){const U=snap();for(const m in st.logs){st.logs[m]=st.logs[m].filter(s=>s.id!==b.dataset.id);if(!st.logs[m].length)delete st.logs[m]}save();render();U('Workout deleted');return}
  if(a==='range'){range=b.dataset.r;render();return}
  if(a==='delw'){const U=snap();st.weights=st.weights.filter(w=>w.d!==b.dataset.d);save();render();U('Weight entry deleted');return}
@@ -1273,8 +1281,8 @@ V.addEventListener('click',async ev=>{
   applyRoutine(r.name,ex);return}
  if(a==='delrout'){const U=snap();st.routines.splice(+b.dataset.i,1);save();render();U('Routine deleted');return}
  if(a==='cancelswap'){const i=swapIdx;swapIdx=null;go('plan');return}
- if(a==='swapin'){const old=E[swapIdx].name;E[swapIdx]=fromLib(LIB[b.dataset.i].name);swapIdx=null;save();toast(old+' swapped out');go('plan');return}
- if(a==='addlib'){E.push(fromLib(LIB[b.dataset.i].name));save();toast('Added to your plan');renderLibList();return}
+ if(a==='swapin'){const U=snap(),old=E[swapIdx].name;E[swapIdx]=fromLib(LIB[b.dataset.i].name);swapIdx=null;save();go('plan');later(()=>U(old+' swapped out'));return}
+ if(a==='addlib'){const U=snap();E.push(fromLib(LIB[b.dataset.i].name));save();renderLibList();U('Added to your plan');return}
  if(a==='browse'){swapIdx=null;libMode='exercises';go('library');return}
  const pe=b.closest('.pe'),i=pe?+pe.dataset.i:-1;
  if(a==='swap'){swapIdx=i;const c=LBY[E[i].name];libCat=c?c.cat:'All';libQ='';go('library');return}
@@ -1282,8 +1290,8 @@ V.addEventListener('click',async ev=>{
  if(a==='rmex'){const U=snap(),n=E[i].name;E.splice(i,1);save();render();U(n+' removed');return}
  if(a==='addcustom'){E.push({id:nid(),cat:'Custom',name:'New exercise',sets:2,reps:10,unit:'reps',weighted:true,w:10,cue:''});save();render();return}
  if(a==='saverout'){const name=(st.plan.name||'My routine').trim();const ex=clone(E);const k=st.routines.findIndex(r=>r.name===name);
-  const r={name,mins:30,desc:'Saved '+fmtD(today()),ex};if(k>=0)st.routines[k]=r;else st.routines.push(r);save();toast('Saved to My routines');return}
- if(a==='reset'){if(!await ask('Reset your plan to Full Body A?','Reset'))return;st.plan={...clone(DEF_PLAN),ex:ROUTINES[0].ex.map(fromLib)};save();render();return}
+  const r={name,mins:30,desc:'Saved '+fmtD(today()),ex};const U=snap();if(k>=0)st.routines[k]=r;else st.routines.push(r);save();U(k>=0?'Routine updated':'Saved to My routines');return}
+ if(a==='reset'){if(!await ask('Reset your plan to Full Body A?','Reset'))return;const U=snap();st.plan={...clone(DEF_PLAN),ex:ROUTINES[0].ex.map(fromLib)};save();render();U('Plan reset');return}
  if(a==='download'){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='workout-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded');render()}catch(e){toast('Download blocked: use Copy backup')}return}
  if(a==='share'){try{const f=new File([JSON.stringify(st,null,1)],'workout-backup-'+today()+'.json',{type:'application/json'});if(!(navigator.canShare&&navigator.canShare({files:[f]})))throw 0;await navigator.share({files:[f],title:'Workout backup'});markBackup();toast('Backup shared');render()}catch(e){if(e&&e.name==='AbortError')return;doDownload()}return}
  if(a==='copy'){try{await navigator.clipboard.writeText(JSON.stringify(st));markBackup();toast('Backup copied. Paste it somewhere safe.')}catch(e){$('#paste').value=JSON.stringify(st);toast('Copy blocked: the backup is in the box below')}return}
@@ -1313,7 +1321,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='2.2',APP_NOTE='Cancel a workout any time from the top of the workout screen or from Home';
+const APP_VER='2.3',APP_NOTE='Undo for every change, and choose which meals Fill empty meals fills in';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
