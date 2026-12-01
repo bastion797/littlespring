@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f5bea">
+<meta name="theme-color" content="#1f45c8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Workout Log</title>
+<title>Thrive</title>
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
@@ -196,13 +196,26 @@ label.btn{display:inline-flex;align-items:center}
 .mchk{width:22px;height:22px;min-height:22px;accent-color:var(--acc)}
 
 .pv{position:relative}.pvt{position:absolute;right:8px;bottom:8px;background:var(--surface);box-shadow:var(--shadow)}.pvt button{min-height:36px;font-size:13px;padding:0 10px}
+
+/* ---- v11 meals ---- */
+nav.tabs a{font-size:10px}nav.tabs svg{padding:4px 8px}
+@media(max-width:400px){nav.tabs svg{padding:4px 4px}nav.tabs a{font-size:9.5px;letter-spacing:-.01em}}
+.mrow{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:6px 0;min-height:52px}
+.mslot{width:66px;flex:none}.mname{flex:1;text-align:left;background:none;border:0;padding:4px 0;min-height:44px;font-weight:500;color:var(--ink)}
+.mbtn{min-width:42px;padding:0 6px}.chkm{border:2px solid var(--line);background:var(--surface);color:var(--mut)}.chkm.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.madd{flex:1;justify-content:flex-start;text-align:left;color:var(--acc);padding:0}
+.rcard{display:block;width:100%;text-align:left;background:var(--surface);box-shadow:var(--shadow);border-radius:16px;padding:12px 16px;margin:10px 0;border:0;font-weight:400;color:var(--ink)}
+.ing,.steps{margin:8px 0 0;padding-left:22px}.ing li,.steps li{margin:7px 0}
+.gi{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0;min-height:48px}.gi .gn{flex:1}.gi.done .gn{text-decoration:line-through;color:var(--mut)}
+.gchk{width:36px;min-height:36px;height:36px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:#fff;font-size:18px;flex:none}.gi.done .gchk{background:var(--ok);border-color:var(--ok)}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:28px;height:28px;border-radius:8px;background:#fff}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="brand">Workout Log</span><span id="sync">Saved on this phone</span></div></header>
+<header class="top"><div class="wrap"><span class="brand"><img src="logo-64.png" alt="">Thrive</span><span id="sync">Saved on this phone</span></div></header>
 <main id="view"></main>
 <nav class="tabs" aria-label="Sections">
-<a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></svg>Home</a><a href="#workout" data-t="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg>Workout</a><a href="#library" data-t="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z'/><path d='M9 9h6M9 13h4'/></svg>Library</a><a href="#history" data-t="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>History</a><a href="#body" data-t="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 18l5-6 4 3 7-9'/><path d='M15 6h5v5'/></svg>Body</a><a href="#timer" data-t="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='13.5' r='7.5'/><path d='M12 10v3.5l2.5 1.5M9.5 3h5'/></svg>Timer</a><a href="#plan" data-t="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/></svg>Plan</a>
+<a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></svg>Home</a><a href="#workout" data-t="workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg>Workout</a><a href="#library" data-t="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z'/><path d='M9 9h6M9 13h4'/></svg>Library</a><a href="#meals" data-t="meals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 11.5h17a8.5 8.5 0 0 1-17 0z'/><path d='M9 8c0-1.6 1.5-1.8 1.5-3.5M13.5 8c0-1.6 1.5-1.8 1.5-3.5'/></svg>Meals</a><a href="#history" data-t="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>History</a><a href="#body" data-t="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 18l5-6 4 3 7-9'/><path d='M15 6h5v5'/></svg>Body</a><a href="#timer" data-t="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='13.5' r='7.5'/><path d='M12 10v3.5l2.5 1.5M9.5 3h5'/></svg>Timer</a><a href="#plan" data-t="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'/></svg>Plan</a>
 </nav>
 <div id="rest" hidden><span id="restL" style="font-size:13px">Rest</span><span id="restT">1:00</span><button id="restAdd">+15s</button><button id="restStop">Skip</button></div>
 <div id="modal" hidden><div class="box"><p id="mmsg"></p><div class="row" style="justify-content:flex-end"><button id="mno">Cancel</button><button id="mok" class="pri">OK</button></div></div></div>
@@ -297,7 +310,7 @@ const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:nul
 let st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
 const LS='wlog_v1',LSD='wlog_draft';
 let storageOK=true;
-function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[]}}
+function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[]}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Plan tab'}}
@@ -318,7 +331,7 @@ function backAvg(){const s=sessions().filter(x=>sessPain(x)!=null).slice(0,4);re
 /* ---------- views ---------- */
 function render(){
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,history:vHistory,body:vBody,timer:vTimer,plan:vPlan}[tab])();
+ chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,timer:vTimer,plan:vPlan}[tab])();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
  return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${n} of ${t} workouts this week"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="10"/>${p>0?`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="59" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,sans-serif">${n}/${t}</text></svg>`}
@@ -352,6 +365,7 @@ function vHome(){
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button><div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>
  ${phaseCard()}
+ ${mealsTodayHTML()}
  <div class="grid">
  <div class="card"><div class="lab">Body weight</div><div class="big">${lw?esc(lw.w):'—'}<span style="font-size:20px"> ${esc(u)}</span></div>
   ${spark(W.slice(-14).map(e=>e.w))}
@@ -564,7 +578,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','meals','history','body','timer','plan'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
@@ -632,8 +646,8 @@ function gcal(title,details,byday,time,mins){const [h,m]=(time||'16:00').split('
  let tz='America/New_York';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(_){}
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(details)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+byday.join(','))}
 function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T','W','T','F','S','S'],N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],days=st.settings.days||[],app=location.href.split('#')[0];
- const wl=days.length?gcal('Workout','Time for your workout. Open Workout Log: '+app,D.filter(d=>days.includes(d)),st.settings.rtime,30):null;
- const bl=gcal('Back up Workout Log','Open Workout Log and tap Share backup on the Home or Plan tab.',['SU'],'19:00',10);
+ const wl=days.length?gcal('Workout','Time for your workout. Open Thrive: '+app,D.filter(d=>days.includes(d)),st.settings.rtime,30):null;
+ const bl=gcal('Back up Thrive','Open Thrive and tap Share backup on the Home or Plan tab.',['SU'],'19:00',10);
  return `<div class="card"><h3>Reminders</h3><p class="mut" style="font-size:14px">Pick your workout days. The app marks them on Home, and Google Calendar sends the phone notifications.</p>
  <div class="row" style="gap:6px">${D.map((d,i)=>`<button class="chip" style="min-width:44px;justify-content:center;margin:0" data-act="rday" data-d="${d}" aria-pressed="${days.includes(d)}" aria-label="${N[i]}">${L[i]}</button>`).join('')}</div>
  <label class="f"><span>Time</span><input type="time" data-s="rtime" value="${esc(st.settings.rtime||'16:00')}"></label>
@@ -1062,6 +1076,178 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
  save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home')});
 
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
+const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Other'];
+const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snack']],MEALN=Object.fromEntries(MEALS);
+const P='Produce',M='Meat & fish',DY='Dairy & eggs',G='Grains & bread',PN='Pantry',F='Frozen';
+const RX=[
+['greek-yogurt-bowl','Greek yogurt berry bowl','b',['vegetarian'],1,5,250,25,`1 cup|plain nonfat Greek yogurt|${DY};1/2 cup|mixed berries|${P};2 tbsp|granola|${G};1 tsp|honey|${PN}`,'Spoon the yogurt into a bowl.|Top with the berries and granola.|Drizzle with honey.'],
+['veggie-egg-scramble','Veggie egg scramble with toast','b',['vegetarian'],1,10,340,30,`2|eggs|${DY};1/2 cup|liquid egg whites|${DY};1 cup|baby spinach|${P};1/2|bell pepper|${P};1 tsp|olive oil|${PN};1 slice|whole-grain bread|${G};|salt and pepper|${PN}`,'Dice the pepper and soften it in the oil over medium heat, 2 to 3 minutes.|Add the spinach and stir until wilted.|Whisk the eggs and egg whites, pour in, and stir gently until just set.|Season and serve with the toast.'],
+['overnight-oats','Protein overnight oats','b',['vegetarian'],1,5,370,23,`1/2 cup|rolled oats|${G};1/2 cup|skim milk|${DY};1/2 cup|plain Greek yogurt|${DY};1 tbsp|chia seeds|${PN};1/2|banana|${P};|cinnamon|${PN}`,'Stir the oats, milk, yogurt, chia and cinnamon together in a jar.|Cover and refrigerate overnight.|Top with sliced banana in the morning.'],
+['banana-pancakes','Banana cottage cheese pancakes','b',['vegetarian'],1,15,460,29,`1|ripe banana|${P};2|eggs|${DY};1/2 cup|low-fat cottage cheese|${DY};1/3 cup|rolled oats|${G};1/2 tsp|baking powder|${PN};1/2 cup|mixed berries|${P};|cooking spray|${PN}`,'Blend the banana, eggs, cottage cheese, oats and baking powder until smooth.|Coat a nonstick pan with spray and heat over medium.|Cook small pancakes about 2 minutes per side.|Top with berries.'],
+['breakfast-burritos','Freezer breakfast burritos','b',[],4,25,360,24,`4|whole-wheat tortillas|${G};4|eggs|${DY};1 cup|liquid egg whites|${DY};1 can|black beans|${PN};1/2 cup|shredded cheddar|${DY};1/2 cup|salsa|${PN};1|bell pepper|${P};|cooking spray|${PN}`,'Dice the pepper and cook it in a sprayed pan for 3 minutes.|Add the eggs and egg whites and scramble until just set.|Rinse the beans. Divide eggs, 1 cup of the beans, cheese and salsa among the tortillas.|Roll up tightly. Eat now, or wrap in foil and freeze. Reheat in the microwave 2 minutes.'],
+['pb-banana-smoothie','Peanut butter banana smoothie','b',['vegetarian'],1,5,300,18,`1 cup|unsweetened almond milk|${DY};1|frozen banana|${F};1 tbsp|peanut butter|${PN};1/2 cup|plain Greek yogurt|${DY};1 cup|baby spinach|${P}`,'Add everything to a blender with a handful of ice.|Blend until smooth.'],
+['chicken-quinoa-bowls','Chicken quinoa meal-prep bowls','l',[],4,40,500,48,`1.5 lb|chicken breast|${M};1 cup|quinoa|${G};1 head|broccoli|${P};2|bell peppers|${P};1|red onion|${P};2 tbsp|olive oil|${PN};1/4 cup|crumbled feta|${DY};1|lemon|${P};1 tsp|garlic powder|${PN};|salt and pepper|${PN}`,'Heat the oven to 425°F (220°C).|Chop the vegetables and toss with half the oil, salt and pepper on a sheet pan.|Season the chicken with garlic powder, salt, pepper and the rest of the oil and add it to the pan.|Roast 20 to 25 minutes, until the chicken reaches 165°F (74°C).|Meanwhile cook the quinoa as the package says.|Slice the chicken and divide everything into 4 containers. Top with feta and lemon juice.'],
+['turkey-hummus-wrap','Turkey hummus wrap','l',['quick'],1,5,310,22,`1|whole-wheat tortilla|${G};3 oz|sliced turkey breast|${M};2 tbsp|hummus|${PN};1 cup|baby spinach|${P};1/4|cucumber|${P};1/2|tomato|${P}`,'Spread the hummus over the tortilla.|Layer the turkey, spinach, sliced cucumber and tomato.|Roll up tightly and cut in half.'],
+['tuna-sandwich','Lighter tuna salad sandwich','l',['quick'],1,10,340,36,`1 can|tuna in water|${PN};2 tbsp|plain Greek yogurt|${DY};1 tbsp|light mayo|${PN};1 stalk|celery|${P};2 slices|whole-grain bread|${G};|lettuce|${P}`,'Drain the tuna and mix with the yogurt, mayo and diced celery.|Season with pepper.|Pile onto the bread with lettuce.'],
+['lentil-soup','Hearty lentil soup','l',['vegetarian'],6,45,260,15,`1.5 cups|dry lentils|${PN};1|onion|${P};2|carrots|${P};2 stalks|celery|${P};3 cloves|garlic|${P};1 can|diced tomatoes|${PN};6 cups|low-sodium vegetable broth|${PN};1 tbsp|olive oil|${PN};1 tsp|ground cumin|${PN};2 cups|baby spinach|${P};1|lemon|${P}`,'Dice the onion, carrots and celery and soften them in the oil in a big pot, 6 minutes.|Add the garlic and cumin for 1 minute.|Add the rinsed lentils, tomatoes and broth. Simmer 25 to 30 minutes until the lentils are tender.|Stir in the spinach and a squeeze of lemon. Season to taste.|Keeps 5 days in the fridge or 3 months frozen.'],
+['chickpea-greek-salad','Chickpea Greek salad','l',['vegetarian','quick'],2,10,440,17,`1 can|chickpeas|${PN};1|cucumber|${P};1 cup|cherry tomatoes|${P};1/4|red onion|${P};1/2 cup|crumbled feta|${DY};2 tbsp|olive oil|${PN};1|lemon|${P};1 tsp|dried oregano|${PN}`,'Rinse the chickpeas. Chop the cucumber, tomatoes and onion.|Whisk the oil, lemon juice, oregano, salt and pepper.|Toss everything together and top with feta.'],
+['chicken-burrito-bowls','Chicken burrito bowls','l',[],4,30,525,49,`1.5 lb|chicken breast|${M};1 cup|brown rice|${G};1 can|black beans|${PN};1 cup|salsa|${PN};1 cup|frozen corn|${F};1 head|romaine lettuce|${P};1/2 cup|plain Greek yogurt|${DY};1|lime|${P};2 tsp|taco seasoning|${PN}`,'Cook the rice as the package says.|Season the chicken with taco seasoning and cook in a skillet 6 to 7 minutes per side, to 165°F (74°C). Slice.|Warm the rinsed beans and corn.|Divide rice, chicken, beans, corn and chopped lettuce into 4 bowls. Top with salsa, yogurt and lime.'],
+['sheet-pan-salmon','Sheet-pan salmon and vegetables','d',[],2,30,540,36,`2|salmon fillets (5 oz each)|${M};3/4 lb|baby potatoes|${P};1 head|broccoli|${P};1|bell pepper|${P};1 tbsp|olive oil|${PN};1|lemon|${P};2 cloves|garlic|${P};1 tsp|paprika|${PN}`,'Heat the oven to 425°F (220°C).|Halve the potatoes, toss with half the oil and roast 15 minutes.|Add the broccoli and pepper, then the salmon, brushed with the remaining oil, garlic and paprika.|Roast 12 to 15 more minutes, until the salmon flakes easily. Finish with lemon.'],
+['turkey-chili','Turkey and bean chili','d',[],6,45,350,32,`1.5 lb|93% lean ground turkey|${M};1|onion|${P};1|bell pepper|${P};3 cloves|garlic|${P};1 can|kidney beans|${PN};1 can|black beans|${PN};1 can (28 oz)|crushed tomatoes|${PN};1 cup|low-sodium broth|${PN};2 tbsp|chili powder|${PN};1 tsp|ground cumin|${PN};1 tsp|olive oil|${PN}`,'Brown the turkey in the oil in a big pot, breaking it up.|Add the diced onion, pepper and garlic. Cook 5 minutes.|Stir in the spices, rinsed beans, tomatoes and broth.|Simmer 25 minutes, stirring now and then.|Keeps 4 days in the fridge or 3 months frozen.'],
+['chicken-stir-fry','Chicken vegetable stir-fry','d',['quick'],2,25,520,41,`10 oz|chicken breast|${M};4 cups|frozen stir-fry vegetables|${F};2 tbsp|low-sodium soy sauce|${PN};1 tbsp|honey|${PN};1 tbsp|cornstarch|${PN};2 cloves|garlic|${P};1 tsp|grated ginger|${P};2 tsp|sesame oil|${PN};1/2 cup|brown rice|${G}`,'Cook the rice as the package says.|Whisk the soy sauce, honey, cornstarch and 1/4 cup water.|Cut the chicken into strips and cook in the oil over high heat 5 minutes.|Add the vegetables, garlic and ginger. Cook 4 minutes.|Pour in the sauce and stir until glossy. Serve over the rice.'],
+['beef-tacos','Lean beef tacos','d',['quick'],4,20,365,30,`1 lb|93% lean ground beef|${M};8|corn tortillas|${G};2 tsp|taco seasoning|${PN};2 cups|shredded lettuce|${P};1 cup|pico de gallo|${P};1/2 cup|shredded cheddar|${DY};1/2 cup|plain Greek yogurt|${DY};1|lime|${P}`,'Brown the beef, drain any fat, and stir in the seasoning with a splash of water.|Warm the tortillas in a dry pan.|Fill with beef, lettuce, pico, cheese and a spoon of yogurt. Squeeze lime over.'],
+['shrimp-zucchini-pasta','Garlic shrimp zucchini pasta','d',['quick'],2,20,450,39,`10 oz|raw shrimp, peeled|${M};4 oz|whole-wheat spaghetti|${G};2|zucchini|${P};3 cloves|garlic|${P};1 cup|cherry tomatoes|${P};1 tbsp|olive oil|${PN};2 tbsp|grated parmesan|${DY};1|lemon|${P};|red pepper flakes|${PN}`,'Cook the pasta. Save 1/2 cup of the water.|Cook the garlic in the oil 30 seconds, add the shrimp and cook 2 minutes per side.|Add the sliced zucchini and halved tomatoes for 3 minutes.|Toss in the pasta with a splash of pasta water, lemon, parmesan and pepper flakes.'],
+['chicken-thighs-sweet-potato','Paprika chicken, sweet potato and green beans','d',[],4,40,350,37,`1.5 lb|boneless skinless chicken thighs|${M};3|medium sweet potatoes|${P};1 lb|green beans|${P};1 tbsp|olive oil|${PN};1 tsp|smoked paprika|${PN};1 tsp|garlic powder|${PN};|salt and pepper|${PN}`,'Heat the oven to 425°F (220°C).|Cube the sweet potatoes, toss with half the oil and roast 10 minutes.|Season the chicken with the spices, salt and pepper and add it to the pan with the green beans and remaining oil.|Roast 20 to 25 minutes, until the chicken reaches 175°F (80°C).'],
+['tofu-veggie-curry','Tofu vegetable curry','d',['vegetarian'],4,30,395,18,`1 block (14 oz)|extra-firm tofu|${P};1 can|light coconut milk|${PN};2 tbsp|curry paste|${PN};1|onion|${P};1|bell pepper|${P};2 cups|broccoli florets|${P};2 cups|baby spinach|${P};1 cup|brown rice|${G}`,'Cook the rice as the package says.|Press the tofu dry and cut it into cubes. Brown it in a nonstick pan, then set aside.|Soften the sliced onion and pepper, stir in the curry paste for 1 minute.|Add the coconut milk and broccoli and simmer 8 minutes.|Return the tofu, stir in the spinach, and serve over rice.'],
+['turkey-meatballs-squash','Turkey meatballs with spaghetti squash','d',[],4,45,390,30,`1 lb|93% lean ground turkey|${M};1|egg|${DY};1/3 cup|whole-wheat breadcrumbs|${G};2 cloves|garlic|${P};1 tsp|Italian seasoning|${PN};1 jar (24 oz)|marinara sauce|${PN};1|large spaghetti squash|${P};1/4 cup|grated parmesan|${DY}`,'Heat the oven to 400°F (200°C). Halve the squash, scoop out the seeds and roast cut-side down 35 to 40 minutes.|Mix the turkey, egg, breadcrumbs, garlic and seasoning. Roll into 16 meatballs.|Bake the meatballs on a lined tray 18 to 20 minutes.|Warm the marinara with the meatballs.|Scrape the squash into strands and top with meatballs, sauce and parmesan.'],
+['apple-peanut-butter','Apple and peanut butter','s',['vegetarian','quick'],1,2,190,4,`1|apple|${P};1 tbsp|peanut butter|${PN}`,'Slice the apple and serve with the peanut butter.'],
+['cottage-cheese-berries','Cottage cheese and berries','s',['vegetarian','quick'],1,2,150,21,`3/4 cup|low-fat cottage cheese|${DY};1/2 cup|mixed berries|${P}`,'Top the cottage cheese with berries.'],
+['hummus-veggies','Hummus and crunchy veggies','s',['vegetarian','quick'],1,5,170,5,`1/4 cup|hummus|${PN};1|carrot|${P};1/2|cucumber|${P};1/2|bell pepper|${P}`,'Cut the vegetables into sticks and dip.'],
+['eggs-and-carrots','Hard-boiled eggs and carrots','s',['vegetarian'],1,12,175,13,`2|eggs|${DY};1 cup|baby carrots|${P}`,'Cover the eggs with water, bring to a boil, then turn off the heat and cover for 10 minutes.|Cool in cold water, peel, and season with salt and pepper. Serve with carrots.'],
+];
+/* ---------- v11: meals, recipes, grocery ---------- */
+const UNIT_SING={cups:'cup',cans:'can',cloves:'clove',slices:'slice',heads:'head',stalks:'stalk',lbs:'lb',bunches:'bunch'},UNIT_PL={cup:'cups',can:'cans',clove:'cloves',slice:'slices',head:'heads',stalk:'stalks',bunch:'bunches'};
+function parseQ(t){t=String(t||'').trim();if(!t)return null;let s=0;for(const p of t.split(/\s+/)){if(p.includes('/')){const [a,b]=p.split('/').map(Number);if(b)s+=a/b}else{const n=parseFloat(p);if(isFinite(n))s+=n}}return s||null}
+function parseIng(str){return str.split(';').map(x=>{const [qu,n,sec]=x.split('|');const m=(qu||'').trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)\s*(.*)$/);
+ let u=m?m[2].trim():(qu||'').trim();const base=u.split(' ')[0].toLowerCase();if(UNIT_SING[base])u=u.replace(/^\S+/,UNIT_SING[base]);return{q:m?parseQ(m[1]):null,u,n:(n||'').trim(),sec:sec||'Other'}})}
+const RECIPES=RX.map(([id,name,meal,tags,serv,mins,k,p,ing,steps])=>({id,name,meal,tags,serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')}));
+const allRecipes=()=>[...RECIPES,...st.recipes];
+const recipeById=id=>allRecipes().find(r=>r.id===id);
+function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
+ const fr=[[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾']];for(const [v,s] of fr)if(Math.abs(f-v)<.06)return (w||'')+s;return String(Math.round(q*10)/10)}
+function ingTxt(i,sc){const q=i.q!=null?i.q*sc:null;let u=i.u||'';const b=u.split(' ')[0];if(q!=null&&q>1&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=i.n;if(q!=null&&q>1&&!u&&!/(s|i|sh|ch|x)$/i.test(n)&&!/[()]/.test(n))n+=/o$/i.test(n)?'es':'s';return [q!=null?fmtQ(q):'',u,n].filter(Boolean).join(' ')}
+const SEC_KW=[['Frozen',['frozen']],['Meat & fish',['chicken','turkey','beef','pork','salmon','shrimp','fish','steak','cod','tilapia','ham','bacon','sausage']],
+ ['Dairy & eggs',['egg','milk','yogurt','cheese','feta','parmesan','cheddar','butter','cottage','cream','mozzarella']],
+ ['Grains & bread',['bread','tortilla','rice','quinoa','oat','pasta','spaghetti','granola','breadcrumb','bagel','bun','noodle','cereal','cracker']],
+ ['Produce',['apple','banana','berr','spinach','lettuce','romaine','tomato','onion','garlic','pepper','carrot','celery','cucumber','broccoli','zucchini','squash','potato','lemon','lime','avocado','ginger','cilantro','parsley','kale','mushroom','green bean','grape','orange','pineapple','peach','tofu','pico','fruit','herb','salad','cabbage','corn on']]];
+function guessSec(n){n=' '+String(n).toLowerCase();if(/\b(canned|can of|jar)\b/.test(n))return 'Pantry';for(const [s,ks] of SEC_KW)if(ks.some(k=>n.includes(k)))return s;return 'Pantry'}
+function parseLine(l){const m=l.trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)?\s*(cups?|tbsp|tsp|oz|lbs?|g|kg|ml|cans?|cloves?|slices?|heads?|stalks?|bunch(?:es)?|pinch)?\b\.?\s*(.*)$/i);
+ if(!m)return{q:null,u:'',n:l.trim(),sec:guessSec(l)};let u=(m[2]||'').toLowerCase();u=UNIT_SING[u]||u;const n=(m[3]||'').replace(/^of\s+/i,'').trim()||l.trim();return{q:parseQ(m[1]),u,n,sec:guessSec(n)}}
+let mealMode='plan',mealWeek=null,mealRecipe=null,mealPick=null,recFilter='All',recQ='',recAll=false,recServ=null,recEdit=null;
+const RF=['All','Breakfast','Lunch','Dinner','Snack','High protein','Vegetarian','Quick','Meal prep','Mine'];
+function dayTotals(d){const Pd=st.mealPlan[d]||{};let k=0,p=0;MEALS.forEach(([s])=>{const x=Pd[s],r=x&&recipeById(x.r);if(r){k+=r.k*(x.s||1);p+=r.p*(x.s||1)}});return{k:Math.round(k),p:Math.round(p)}}
+const weekDays=ws=>[...Array(7)].map((_,i)=>{const x=new Date(ws+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
+function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();
+ if(mealPick){if(!recAll)L=L.filter(r=>r.meal===mealPick.s)}
+ else{const f=recFilter,mm={Breakfast:'b',Lunch:'l',Dinner:'d',Snack:'s'};
+  if(mm[f])L=L.filter(r=>r.meal===mm[f]);else if(f==='High protein')L=L.filter(r=>r.p>=25);else if(f==='Vegetarian')L=L.filter(r=>(r.tags||[]).includes('vegetarian'));
+  else if(f==='Quick')L=L.filter(r=>r.mins<=15);else if(f==='Meal prep')L=L.filter(r=>r.serv>=4);else if(f==='Mine')L=L.filter(r=>r.custom)}
+ if(q)L=L.filter(r=>(r.name+' '+r.ing.map(i=>i.n).join(' ')).toLowerCase().includes(q));return L}
+function recTags(r){const t=[];if(r.p>=25)t.push('High protein');if((r.tags||[]).includes('vegetarian'))t.push('Vegetarian');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');return t}
+function recListHTML(L,act){return L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>'}
+function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
+ $('#view').innerHTML=`<div class="wrap"><h1>Meals</h1><div class="seg" style="margin:10px 0">${[['plan','Meal plan'],['recipes','Recipes'],['grocery','Grocery list']].map(([k,l])=>`<button data-act="mmode" data-m="${k}" aria-pressed="${mealMode===k&&!mealRecipe}">${l}</button>`).join('')}</div><div id="mealc"></div></div>`;
+ if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
+function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.settings.kcalT;
+ $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
+ <div class="row" style="margin:10px 0;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
+ ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
+ ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+' g':''}</span></div>
+  ${kt&&T.k?`<div class="bar"><i style="width:${Math.min(100,T.k/kt*100)}%;background:${T.k>kt*1.05?'var(--warn)':'var(--ok)'}"></i></div>`:''}
+  ${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopen" data-id="${esc(r.id)}">${esc(r.name)}<br><span class="lab">${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span></button><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}</div>`}).join('')}
+ <p class="lab">Tap ✓ when you eat a meal and it’s added to your food log. Tap ×1 to change servings.</p>`}
+function vPicker(){const {d,s}=mealPick;
+ $('#mealc').innerHTML=`<div class="ex-top"><h3>${esc(MEALN[s])} · ${d===today()?'today':fmtD(d)}</h3><button class="ghost" data-act="mpickx" aria-label="Cancel">✕</button></div>
+ <input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="margin-top:8px" aria-label="Search recipes">
+ <label class="row" style="margin:8px 0;gap:8px"><input type="checkbox" id="recall" ${recAll?'checked':''} style="width:22px;min-height:22px"> Show every meal type</label>
+ <div id="reclist">${recListHTML(recFiltered(),'mset')}</div>`}
+function vRecipes(){$('#mealc').innerHTML=`<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
+ <div class="scrollx" style="margin:10px 0 2px">${RF.map(f=>`<button class="chip" data-act="rfil" data-f="${esc(f)}" aria-pressed="${recFilter===f}">${esc(f)}</button>`).join('')}</div>
+ <div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories and protein are estimates per serving.</p>`}
+function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
+ const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
+ $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
+ <div class="card"><div class="lab">${esc(MEALN[r.meal]||'')}</div><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>
+ <div class="sumg"><div><span class="lab">Per serving</span><b>${esc(r.k)} kcal</b></div><div><span class="lab">Protein</span><b>${esc(r.p)} g</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
+ <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+ <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
+  <ul class="ing">${r.ing.map(i=>`<li>${esc(ingTxt(i,sc))}</li>`).join('')}</ul></div>
+ <div class="card"><h3>Steps</h3><ol class="steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+ <div class="card"><h3>Plan it</h3><div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
+ <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
+ <button class="pri wide" data-act="radd" style="margin-top:10px">Add to meal plan</button>
+ <div class="row" style="margin-top:8px;gap:6px"><button data-act="rlog">Log 1 serving eaten today</button><button data-act="rgro">🛒 Add ${fmtQ(sv)} serving${sv===1?'':'s'} to grocery list</button></div>
+ ${r.custom?'<div class="row" style="margin-top:8px"><button class="ghost" data-act="redit">Edit recipe</button><button class="ghost del" data-act="rdel">Delete recipe</button></div>':''}</div>
+ <p class="lab">Nutrition is an estimate. Brands and portions vary.</p>`}
+function vRecForm(){const r=recEdit||{};
+ $('#mealc').innerHTML=`<button class="ghost" data-act="rcancel" style="padding:0 4px">‹ Cancel</button>
+ <form id="rf" class="card"><h3>${r.id?'Edit recipe':'New recipe'}</h3>
+ <label class="f"><span>Name</span><input id="rn" required value="${esc(r.name||'')}"></label>
+ <div class="grid"><label class="f" style="margin:0"><span>Meal</span><select id="rm">${MEALS.map(([s,l])=>`<option value="${s}" ${s===(r.meal||'d')?'selected':''}>${l}</option>`).join('')}</select></label><label class="f" style="margin:0"><span>Minutes</span><input id="rt" inputmode="numeric" value="${esc(r.mins??20)}"></label></div>
+ <div class="g3" style="margin-top:10px"><label class="f" style="margin:0"><span>Servings</span><input id="rsv" inputmode="numeric" value="${esc(r.serv??2)}"></label><label class="f" style="margin:0"><span>kcal / serving</span><input id="rk" inputmode="numeric" value="${esc(r.k??'')}"></label><label class="f" style="margin:0"><span>Protein g</span><input id="rp" inputmode="numeric" value="${esc(r.p??'')}"></label></div>
+ <label class="f"><span>Ingredients, one per line (e.g. “1.5 lb chicken breast”)</span><textarea id="ri" rows="6">${esc((r.ing||[]).map(i=>ingTxt(i,1)).join('\n'))}</textarea></label>
+ <label class="f"><span>Steps, one per line</span><textarea id="rs" rows="5">${esc((r.steps||[]).join('\n'))}</textarea></label>
+ <label class="row" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="rv" ${(r.tags||[]).includes('vegetarian')?'checked':''} style="width:22px;min-height:22px"> Vegetarian</label>
+ <button class="pri wide">Save recipe</button><p class="lab" style="margin:8px 0 0">Don’t know the calories? Leave them blank, or estimate with a nutrition app.</p></form>`}
+const WHOLE=['','head','can','clove','slice','stalk','jar','block','bunch','bag'];
+function grocAdd(items,src){let n=0;items.map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).forEach(it=>{const key=it.n.toLowerCase().trim(),u=(it.u||'').toLowerCase();
+ const ex=st.grocery.find(g=>!g.done&&g.n.toLowerCase().trim()===key&&(g.u||'').toLowerCase()===u);
+ if(ex){if(ex.q!=null&&it.q!=null)ex.q=Math.round((ex.q+it.q)*100)/100;else if(it.q!=null)ex.q=it.q;if(src&&!String(ex.src||'').includes(src))ex.src=(ex.src?ex.src+',':'')+src}
+ else{st.grocery.push({id:nid(),n:it.n,q:it.q,u:it.u||'',sec:SECS.includes(it.sec)?it.sec:guessSec(it.n),done:false,src:src||''});n++}});return n}
+function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
+ $('#mealc').innerHTML=`<form id="gf" class="row" style="flex-wrap:nowrap"><input id="gi" placeholder="Add an item, e.g. 2 lb chicken breast" style="flex:1" aria-label="Add a grocery item"><button class="pri">Add</button></form>
+ <div class="row" style="margin:10px 0;gap:6px"><button data-act="mgroc">🛒 Add this week’s meal plan</button>${L.length?`<button data-act="gshare">Share list</button><button class="ghost del" data-act="gclr">Clear checked</button>`:''}</div>
+ ${L.length?`<p class="lab">${left} item${left===1?'':'s'} left to buy</p>`:'<p class="mut">Your list is empty. Add items above, or build it from your meal plan.</p>'}
+ ${SECS.map(sc=>{const I=L.filter(g=>(g.sec||'Other')===sc).sort((a,b)=>a.done-b.done||a.n.localeCompare(b.n));return I.length?`<div class="card"><h3 style="font-size:20px">${esc(sc)}</h3>${I.map(g=>`<div class="gi${g.done?' done':''}"><button class="gchk" data-act="gtog" data-id="${esc(g.id)}" aria-pressed="${g.done}" aria-label="${g.done?'Uncheck':'Check off'} ${esc(g.n)}">${g.done?'✓':''}</button><span class="gn">${esc(ingTxt(g,1))}</span><button class="ghost" data-act="gdel" data-id="${esc(g.id)}" aria-label="Remove ${esc(g.n)}">✕</button></div>`).join('')}</div>`:''}).join('')}
+ <p class="lab">Pantry staples like oil and spices are included. Check off what you already have.</p>`}
+function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.mealPlan[d]||{};MEALS.forEach(([s])=>{const x=Pd[s];if(x&&x.r)sc[x.r]=(sc[x.r]||0)+(x.s||1)})});
+ const items=[];Object.entries(sc).forEach(([id,sv])=>{const r=recipeById(id);if(!r)return;const f=Math.min(1,sv/r.serv)<1&&r.serv>=4?Math.ceil(sv/r.serv*2)/2:sv/r.serv;r.ing.forEach(i=>items.push({...i,q:i.q!=null?Math.round(i.q*f*100)/100:null}))});return items}
+function autoFill(){const ws=mealWeek,kt=st.settings.kcalT,R=allRecipes(),used=[];let n=0,prep=null;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+ weekDays(ws).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={});
+  ['b','l','d'].forEach(s=>{if(Pd[s])return;
+   if(s==='l'&&prep&&prep.left>0){Pd.l={r:prep.id,s:1};prep.left--;n++;return}
+   let O=R.filter(r=>r.meal===s&&!used.slice(-5).includes(r.id));if(!O.length)O=R.filter(r=>r.meal===s);if(!O.length)return;
+   const r=O[(h(d+s)+n)%O.length];Pd[s]={r:r.id,s:1};used.push(r.id);n++;if(s==='l'&&r.serv>=4)prep={id:r.id,left:Math.min(2,r.serv-1)}});
+  if(!Pd.s){const T=dayTotals(d);if(!kt||kt-T.k>=150){const O=R.filter(r=>r.meal==='s');if(O.length){Pd.s={r:O[(h(d)+n)%O.length].id,s:1};n++}}}});
+ return n}
+function mealsTodayHTML(){const Pd=st.mealPlan[today()]||{},has=MEALS.some(([s])=>Pd[s]&&recipeById(Pd[s].r));
+ if(!has)return `<div class="card row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Today’s meals</b><br><span class="lab">Plan healthy meals and build your grocery list.</span></span><a class="btn" href="#meals" style="margin:0">Plan meals</a></div>`;
+ const T=dayTotals(today());return `<div class="card"><div class="ex-top"><b>Today’s meals</b><span class="lab">${T.k.toLocaleString()} kcal · ${T.p} g</span></div>${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return r?`<div class="mrow"><span class="lab mslot">${l}</span><span style="flex:1">${esc(r.name)}</span><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${today()}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark ${esc(r.name)} eaten">✓</button></div>`:''}).join('')}<a href="#meals" style="display:block;margin-top:8px">Open meal plan</a></div>`}
+function setEaten(d,s,on){const x=(st.mealPlan[d]||{})[s];if(!x)return;const r=recipeById(x.r);
+ if(on&&!x.e&&r){const f={id:nid(),d,n:r.name,k:Math.round(r.k*(x.s||1)),p:Math.round(r.p*(x.s||1)*10)/10,src:'plan'};st.food.push(f);x.e=true;x.fid=f.id}
+ else if(!on&&x.e){st.food=st.food.filter(f=>f.id!==x.fid);x.e=false;x.fid=null}}
+V0.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='mmode'){mealMode=b.dataset.m;mealRecipe=null;mealPick=null;recEdit=null;render();return}
+ if(a==='mweek'){const d=new Date(mealWeek+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));mealWeek=iso(d);render();return}
+ if(a==='mauto'){const U=snap(),n=autoFill();save();render();n?U('Added '+n+' meal'+(n===1?'':'s')):toast(mealWeek<wkStart(today())?'That week is already over':'No empty meals to fill');return}
+ if(a==='mclear'){const U=snap();weekDays(mealWeek).forEach(d=>{const Pd=st.mealPlan[d];if(Pd)MEALS.forEach(([s])=>{if(Pd[s]&&!Pd[s].e)delete Pd[s]})});save();render();U('Week cleared (eaten meals kept)');return}
+ if(a==='mgroc'){const U=snap(),src='plan:'+mealWeek;st.grocery=st.grocery.filter(g=>g.done||g.src!==src);const items=planGroceries(mealWeek);if(!items.length){toast('Add meals to this week first');return}
+  grocAdd(items,src);save();mealMode='grocery';mealRecipe=null;mealPick=null;if(tab!=='meals')go('meals');else render();U('Grocery list updated from this week’s plan');return}
+ if(a==='mpick'){mealPick={d:b.dataset.d,s:b.dataset.s};recQ='';recAll=false;render();scrollTo(0,0);return}
+ if(a==='mpickx'){mealPick=null;render();return}
+ if(a==='mset'){const {d,s}=mealPick;(st.mealPlan[d]||(st.mealPlan[d]={}))[s]={r:b.dataset.id,s:1};mealPick=null;save();render();toast('Added to '+(d===today()?'today':fmtD(d)));return}
+ if(a==='mserv'){const x=st.mealPlan[b.dataset.d][b.dataset.s],O=[1,1.5,2,.5],i=O.indexOf(x.s||1),wasE=x.e;if(wasE)setEaten(b.dataset.d,b.dataset.s,false);x.s=O[(i+1)%O.length];if(wasE)setEaten(b.dataset.d,b.dataset.s,true);save();render();return}
+ if(a==='meat'){const x=(st.mealPlan[b.dataset.d]||{})[b.dataset.s];if(!x)return;setEaten(b.dataset.d,b.dataset.s,!x.e);save();render();toast(x.e?'Logged to your food diary':'Removed from your food diary');return}
+ if(a==='mdel'){const U=snap();setEaten(b.dataset.d,b.dataset.s,false);delete st.mealPlan[b.dataset.d][b.dataset.s];save();render();U('Meal removed');return}
+ if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
+ if(a==='mback'){mealRecipe=null;recServ=null;render();return}
+ if(a==='rfil'){recFilter=b.dataset.f;render();return}
+ if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
+ if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
+  if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();toast('Added to your meal plan');return}
+ if(a==='rlog'){const r=recipeById(mealRecipe);st.food.push({id:nid(),d:today(),n:r.name,k:r.k,p:r.p});save();toast('Logged '+r.k+' kcal');return}
+ if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
+ if(a==='rnew'){recEdit={};render();return}
+ if(a==='rcancel'){recEdit=null;render();return}
+ if(a==='redit'){recEdit=clone(recipeById(mealRecipe));mealRecipe=null;mealMode='recipes';render();return}
+ if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
+ if(a==='gtog'){const g=st.grocery.find(x=>x.id===b.dataset.id);if(g){g.done=!g.done;save();render()}return}
+ if(a==='gdel'){const U=snap();st.grocery=st.grocery.filter(x=>x.id!==b.dataset.id);save();render();U('Item removed');return}
+ if(a==='gclr'){const U=snap();st.grocery=st.grocery.filter(x=>!x.done);save();render();U('Checked items cleared');return}
+ if(a==='gshare'){const txt='Grocery list\n'+SECS.map(sc=>{const I=st.grocery.filter(g=>!g.done&&(g.sec||'Other')===sc);return I.length?'\n'+sc.toUpperCase()+'\n'+I.map(g=>'☐ '+ingTxt(g,1)).join('\n'):''}).join('\n');
+  try{if(navigator.share){await navigator.share({title:'Grocery list',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}copyText(txt,'Grocery list copied');return}
+});
+V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='recq'){recQ=t.value;const l=$('#reclist');if(l)l.innerHTML=recListHTML(recFiltered(),mealPick?'mset':'mopen')}});
+V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='recall'){recAll=t.checked;$('#reclist').innerHTML=recListHTML(recFiltered(),'mset')}});
+V0.addEventListener('submit',ev=>{const id=ev.target.id;
+ if(id==='gf'){ev.preventDefault();const v=($('#gi').value||'').trim();if(!v)return;grocAdd([parseLine(v)],'manual');save();render();setTimeout(()=>$('#gi')?.focus(),0);return}
+ if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();if(!name)return;const old=recEdit&&recEdit.id?recEdit:null;
+  const r={id:old?old.id:'my-'+nid(),custom:true,name,meal:$('#rm').value,mins:Math.max(1,Math.round(num($('#rt').value)||20)),serv:Math.max(1,Math.round(num($('#rsv').value)||1)),k:Math.round(num($('#rk').value)||0),p:Math.round(num($('#rp').value)||0),
+   tags:$('#rv').checked?['vegetarian']:[],ing:$('#ri').value.split('\n').map(x=>x.trim()).filter(Boolean).map(parseLine),steps:$('#rs').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();toast(old?'Recipe saved':'Recipe added');return}
+});
+
 const V=V0;
 V.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const E=st.plan.ex;
@@ -1138,7 +1324,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='1.17',APP_NOTE='Fixed GIFs for clamshell, side-lying leg raise and side plank, plus the fixed GIF prompts';
+const APP_VER='2.0',APP_NOTE='Now Thrive: meal planning, healthy recipes, a grocery list and a new logo';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

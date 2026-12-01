@@ -1,4 +1,3 @@
-# Workout Log
+# Thrive
 
-A personal workout tracker that installs on your phone as an app and works offline.
-All data is stored on the device; use Backup on the Plan tab to save a copy.
+An all-in-one personal health app: workouts, meal planning, recipes, grocery list, weight, sleep and pain tracking. Installs on your phone and works offline. All data is stored on the device; use Share backup to save a copy.

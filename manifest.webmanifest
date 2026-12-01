@@ -1,7 +1,7 @@
 {
-  "name": "Workout Log",
-  "short_name": "Workout",
-  "description": "Log workouts, swap exercises from a back-friendly library, and track your weight. Data stays on your phone.",
+  "name": "Thrive: Health & Fitness",
+  "short_name": "Thrive",
+  "description": "All-in-one health: workouts, meals, recipes, groceries, weight, sleep and pain tracking. Data stays on your phone.",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",
