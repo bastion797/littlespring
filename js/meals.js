@@ -1,4 +1,4 @@
-/* Littlewins · Meals, recipes, nutrition, costs, auto-fill, cook days, receipts. Loaded in order by index.html; all files share one global scope. */
+/* Littlespring · Meals, recipes, nutrition, costs, auto-fill, cook days, receipts. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v11: meals, recipes, grocery ---------- */
 const UNIT_SING={cups:'cup',cans:'can',cloves:'clove',slices:'slice',heads:'head',stalks:'stalk',lbs:'lb',bunches:'bunch'},UNIT_PL={cup:'cups',can:'cans',clove:'cloves',slice:'slices',head:'heads',stalk:'stalks',bunch:'bunches'};
 function parseQ(t){t=String(t||'').trim();if(!t)return null;let s=0;for(const p of t.split(/\s+/)){if(p.includes('/')){const [a,b]=p.split('/').map(Number);if(b)s+=a/b}else{const n=parseFloat(p);if(isFinite(n))s+=n}}return s||null}

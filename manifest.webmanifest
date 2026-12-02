@@ -1,7 +1,7 @@
 {
-  "name": "Littlewins: Health & Habits",
-  "short_name": "Littlewins",
-  "description": "Small wins, every day: workouts, meal plans, groceries, weight, sleep, mood and mindfulness in one app. Your data stays on your phone.",
+  "name": "Littlespring: Health & Habits",
+  "short_name": "Littlespring",
+  "description": "Grow a little every day: workouts, meal plans, groceries, weight, sleep, mood and mindfulness in one app. Your data stays on your phone.",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",

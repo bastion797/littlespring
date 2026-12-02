@@ -1,4 +1,4 @@
-/* Littlewins · Pictures and GIFs, program phases, reminders, body, timer, levels, units, calorie calculator, pain finder, swaps. Loaded in order by index.html; all files share one global scope. */
+/* Littlespring · Pictures and GIFs, program phases, reminders, body, timer, levels, units, calorie calculator, pain finder, swaps. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v3: pictures, prompts, program, reminders, body, timer ---------- */
 const PIC={db:null,cache:{}},BUNDLED=Object.fromEntries(LIB.map(e=>[e.name,'img/'+String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.gif']));
 function picDB(){return PIC.db||(PIC.db=new Promise((res,rej)=>{const r=indexedDB.open('wlog_pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
@@ -21,7 +21,7 @@ const PROMPT_FIX={"Chest-supported row": "Short looping animated GIF (3 seconds)
 const artPrompt0=e=>`Short looping animated GIF (2 to 4 seconds) of an adult demonstrating the "${e.name}" exercise with correct form, showing one full repetition from the starting position and back. ${e.cue} Equipment: ${String(e.eq||'none').toLowerCase()}. Side view with the whole body in frame, camera fixed, neutral spine, smooth steady motion, seamless loop. Clean friendly flat vector style, plain white background, cobalt blue (#2f5bea) workout clothes, no text, no logos, square 1:1, small file size.`;
 const artPrompt=e=>PROMPT_FIX[e.name]||artPrompt0(e);
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){await ask(t,'Done')}}
-function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlewins-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Me tab')}}
+function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlespring-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Me tab')}}
 const NOBUMP=['Cardio','Mobility'];
 function prepEx(ex){return clone(ex).map(e=>({...e,id:nid(),sets:(st.settings.phase||1)>=2&&!NOBUMP.includes(e.cat)?Math.max(+e.sets||1,3):e.sets}))}
 function routineEx(name){const r=ROUTINES.find(x=>x.name===name);if(r)return r.ex.map(n=>LBY[n]);const m=st.routines.find(x=>x.name===name);return m?m.ex:null}
@@ -44,8 +44,8 @@ function gcal(title,details,byday,time,mins){const [h,m]=(time||'16:00').split('
  let tz='America/New_York';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(_){}
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(details)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)+'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY='+byday.join(','))}
 function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T','W','T','F','S','S'],N=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],days=st.settings.days||[],app=location.href.split('#')[0];
- const wl=days.length?gcal('Workout','Time for your workout. Open Littlewins: '+app,D.filter(d=>days.includes(d)),st.settings.rtime,30):null;
- const bl=gcal('Back up Littlewins','Open Littlewins and tap Share backup on the Home or Me tab.',['SU'],'19:00',10);
+ const wl=days.length?gcal('Workout','Time for your workout. Open Littlespring: '+app,D.filter(d=>days.includes(d)),st.settings.rtime,30):null;
+ const bl=gcal('Back up Littlespring','Open Littlespring and tap Share backup on the Home or Me tab.',['SU'],'19:00',10);
  return `<div class="card"><h3>Reminders</h3><p class="mut" style="font-size:14px">Pick your workout days. The app marks them on Home, and Google Calendar sends the phone notifications.</p>
  <div class="row" style="gap:6px">${D.map((d,i)=>`<button class="chip" style="min-width:44px;justify-content:center;margin:0" data-act="rday" data-d="${d}" aria-pressed="${days.includes(d)}" aria-label="${N[i]}">${L[i]}</button>`).join('')}</div>
  <label class="f"><span>Time</span><input type="time" data-s="rtime" value="${esc(st.settings.rtime||'16:00')}"></label>
@@ -248,7 +248,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='gnext'){const c=draft.cur??0;let n=draft.ex.findIndex((e,i)=>i>c&&e.sets.some(x=>!x.done));if(n<0)n=firstOpen();draft.cur=n<0?draft.ex.length:n;lsSet(LSD,draft);render();scrollTo(0,0);return}
  if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);render();return}
  if(a==='scan'){openScan();return}
- if(a==='shareapp'){const url=location.href.split('#')[0].split('?')[0],t='Littlewins: a free all-in-one health app for workouts, meal plans and progress. Open it and add it to your home screen:';if(navigator.share)navigator.share({title:'Littlewins',text:t,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+url);toast('Link copied')}return}
+ if(a==='shareapp'){const url=location.href.split('#')[0].split('?')[0],t='Littlespring: a free all-in-one health app for workouts, meal plans and progress. Open it and add it to your home screen:';if(navigator.share)navigator.share({title:'Littlespring',text:t,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+url);toast('Link copied')}return}
  if(a==='rewz'){st.settings.welcomed=false;wzStep=1;save();render();return}
  if(a==='wz'){const g=b.dataset.g;if(g==='restore'){st.settings.welcomed=true;save();location.hash='#me';tab='me';render();setTimeout(()=>toast('Use Restore from file under Your data'),400);return}
   if(g==='skip')return finishWelcome();if(g==='back'){wzStep=Math.max(0,wzStep-1);render();scrollTo(0,0);return}

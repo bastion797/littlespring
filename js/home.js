@@ -1,4 +1,4 @@
-/* Littlewins · Derived data, Home, workout, library, plan and history views, actions. Loaded in order by index.html; all files share one global scope. */
+/* Littlespring · Derived data, Home, workout, library, plan and history views, actions. Loaded in order by index.html; all files share one global scope. */
 /* ---------- derived ---------- */
 function weekCount(ws){return sessions().filter(s=>wkStart(s.date)===ws).length}
 function streak(){const tgt=st.settings.target||1;let ws=wkStart(today()),n=weekCount(ws)>=tgt?1:0;
@@ -149,7 +149,7 @@ function eqChips(){return EQUIP.map(([k,l])=>`<button class="chip" data-act="eqt
 function vWelcome(){const N=4,dots=`<div class="row" style="gap:6px;justify-content:center;margin:6px 0 14px">${[...Array(N)].map((_,i)=>`<span style="width:${i===wzStep?22:8}px;height:8px;border-radius:4px;background:${i<=wzStep?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`;
  const nav=(next,back=true)=>`<div class="row" style="gap:8px;margin-top:14px;flex-wrap:nowrap">${back?'<button data-act="wz" data-g="back">Back</button>':''}<button class="pri" style="flex:1" data-act="wz" data-g="next">${next}</button></div><button class="ghost" data-act="wz" data-g="skip" style="width:100%;margin-top:6px">Skip setup</button>`;
  const steps=[
- ()=>`<div class="card" style="text-align:center;padding:26px 18px"><img src="logo-64.png" alt="" width="64" height="64" style="border-radius:16px"><h1 style="margin:12px 0 2px">Welcome to Littlewins</h1><p style="margin:0 0 10px;font-weight:700;color:var(--acc)">Small wins, every day.</p>
+ ()=>`<div class="card" style="text-align:center;padding:26px 18px"><img src="logo-64.png" alt="" width="64" height="64" style="border-radius:16px"><h1 style="margin:12px 0 2px">Welcome to Littlespring</h1><p style="margin:0 0 10px;font-weight:700;color:var(--acc)">Grow a little every day.</p>
   <p class="mut" style="margin:0 0 14px">One app for your workouts, meals, grocery list, weight, sleep and aches. Everything stays private on this phone.</p>
   <div style="text-align:left;display:grid;gap:8px;margin:0 0 8px"><div>🏋️ <b>Short home workouts</b> that adapt when something hurts</div><div>🥗 <b>Meal plans</b> that hit your calories, use leftovers and keep groceries cheap</div><div>📉 <b>Progress</b> with weekly check-ins and calorie tune-ups</div></div>
   <button class="pri wide" data-act="wz" data-g="next" style="margin-top:12px">Get started · 2 minutes</button><button class="ghost" data-act="wz" data-g="restore" style="width:100%;margin-top:6px">I have a backup to restore</button></div>`,

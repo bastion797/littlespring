@@ -1,4 +1,4 @@
-/* Littlewins · Goal date, eating out, fasting, photos, reminders, meditation, treats, gratitude, grocery. Loaded in order by index.html; all files share one global scope. */
+/* Littlespring · Goal date, eating out, fasting, photos, reminders, meditation, treats, gratitude, grocery. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v4.2: goal date, eating out, fasting, photos, reminders ---------- */
 function goalETA(){const g=+st.settings.goal,R=wtRate(28);if(!g||!R)return null;const gap=R.last-g;if(Math.abs(gap)<.3)return {txt:'You’re at your goal weight. 🎉'};if(gap*R.wk>=0||Math.abs(R.wk)<.05)return {txt:'Not heading toward your goal yet at the current pace.'};
  const wks=Math.abs(gap/R.wk),d=new Date(Date.now()+wks*7*864e5);if(wks>156)return {txt:'At this pace your goal is more than 3 years away.'};return {txt:`At your current pace (${Math.abs(R.wk).toFixed(1)} ${st.settings.unit}/week) you’ll reach ${g} ${st.settings.unit} around ${d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined})}.`,d}}
@@ -89,11 +89,11 @@ function moreRemHTML(){const S=st.settings,app=location.href.split('#')[0].split
  const sel=(k,v)=>`<select data-rem="${k}" style="width:auto">${D.map(([c,l])=>`<option value="${c}" ${c===v?'selected':''}>${l}</option>`).join('')}</select>`,tm=(k,v)=>`<input type="time" data-rem="${k}" value="${esc(v)}" style="width:auto">`;
  return `<div class="card"><h3>More reminders</h3><p class="lab" style="margin:2px 0 8px">Each button opens Google Calendar with a repeating reminder ready to save.</p>
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">⚖️ Weigh-in</b>${sel('remWd',wd)}${tm('remWt',wt)}</div>
- <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Weigh in','Step on the scale before eating, then log it in Littlewins: '+app,[wd],wt,5))}">Add weekly weigh-in reminder</a>
+ <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Weigh in','Step on the scale before eating, then log it in Littlespring: '+app,[wd],wt,5))}">Add weekly weigh-in reminder</a>
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🛒 Grocery day</b>${sel('remGd',gd)}${tm('remGt',gt)}</div>
- <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Grocery shopping','Open Littlewins, tap Make grocery list, then scan the receipt after: '+app,[gd],gt,45))}">Add weekly grocery reminder</a>
+ <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Grocery shopping','Open Littlespring, tap Make grocery list, then scan the receipt after: '+app,[gd],gt,45))}">Add weekly grocery reminder</a>
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🍳 Cook day · every ${ce} day${ce>1?'s':''}</b>${tm('remCt',ct)}</div>
- <a class="btn" style="margin:6px 0 0" target="_blank" rel="noopener" href="${esc(gcalEvery('Cook day','Open Littlewins → Eat → Cook days to see what to make: '+app,nextCook,ct,60,'RRULE:FREQ=DAILY;INTERVAL='+ce))}">Add cook-day reminder (starts ${nextCook===today()?'today':fmtD(nextCook)})</a>
+ <a class="btn" style="margin:6px 0 0" target="_blank" rel="noopener" href="${esc(gcalEvery('Cook day','Open Littlespring → Eat → Cook days to see what to make: '+app,nextCook,ct,60,'RRULE:FREQ=DAILY;INTERVAL='+ce))}">Add cook-day reminder (starts ${nextCook===today()?'today':fmtD(nextCook)})</a>
  <p class="lab" style="margin:6px 0 0">If you change how often you cook, add the cook-day reminder again and delete the old one.</p></div>`}
 /* ---------- meditation ---------- */
 const MSOUNDS=[['none','Silence'],['rain','Rain'],['ocean','Ocean waves'],['brown','Deep calm noise'],['drone','Warm drone'],['bowls','Singing bowls']];

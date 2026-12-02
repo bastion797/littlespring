@@ -1,6 +1,6 @@
-# Littlewins art prompts
+# Littlespring art prompts
 
-Theme: **"Small wins, every day."** Warm sunrise colors and soft, rounded shapes, with a little sprout that grows as you make progress. The mood is friendly and calm, never intense gym energy.
+Theme: **"Grow a little every day."** Warm sunrise colors and soft, rounded shapes, with a little sprout that grows as you make progress. The mood is friendly and calm, never intense gym energy.
 
 ## Style block (paste at the end of every prompt)
 
@@ -15,7 +15,7 @@ Wherever a prompt asks for a transparent background, export a PNG with transpare
 ## 1. App icon (most important)
 **File:** `icon.png`, 1024 × 1024, square, no transparency
 
-> App icon for a wellness app called Littlewins. A single white seedling with two leaves sprouting from a short stem, centered, with a tiny four-point sparkle above the right leaf. Background is a smooth diagonal gradient from coral #FF8A4C (top left) to persimmon #D2461C (bottom right), with a soft glowing circle of light behind the sprout. Bold, simple and readable at small sizes. Keep everything inside the central 80% so it survives rounded-corner masks. No text.
+> App icon for a wellness app called Littlespring. A single white seedling with two leaves sprouting from a short stem, centered, with a tiny four-point sparkle above the right leaf. Background is a smooth diagonal gradient from coral #FF8A4C (top left) to persimmon #D2461C (bottom right), with a soft glowing circle of light behind the sprout. Bold, simple and readable at small sizes. Keep everything inside the central 80% so it survives rounded-corner masks. No text.
 
 Variation to try: Sprig the mascot's head peeking from the bottom edge, as the icon.
 

@@ -1,4 +1,4 @@
-/* Littlewins · Helpers, settings, exercise library and routines. Loaded in order by index.html; all files share one global scope. */
+/* Littlespring · Helpers, settings, exercise library and routines. Loaded in order by index.html; all files share one global scope. */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));

@@ -1,4 +1,4 @@
-/* Littlewins · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
+/* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
 const HOMEK=[['rings','Today rings'],['next','Next workout'],['mood','Mood check-in'],['treat','Treat meal'],['meals','Today’s meals'],['phase','Program phase'],['stats','Stat cards']];
@@ -87,7 +87,7 @@ function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card">
 
 /* ---------- auto-backup ---------- */
 function autoBackup(){const S=st.settings;if(!S.autoBk)return;const last=S.lastAutoBk||0;if(Date.now()-last<7*864e5)return;if(!(sessions().length||st.weights.length||st.food.length))return;
- try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlewins-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastAutoBk=Date.now();S.lastBackup=Date.now();save();setTimeout(()=>toast('Weekly backup saved to your Downloads'),800)}catch(e){}}
+ try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlespring-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastAutoBk=Date.now();S.lastBackup=Date.now();save();setTimeout(()=>toast('Weekly backup saved to your Downloads'),800)}catch(e){}}
 
 /* ---------- voice ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -163,7 +163,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='jdel'){const U=snap();st.journal=journal().filter(j=>j.id!==b.dataset.id);save();render();U('Note deleted');return}
  if(a==='repm'){repMonth=b.dataset.d==='1'?nextMonth(repMonth):prevMonth(repMonth);render();return}
  if(a==='repopen'){st.settings.repSeen=prevMonth(today().slice(0,7));repMonth=st.settings.repSeen;save();return}
- if(a==='repshare'){const m=repMonth,L=repLines(m,monthStats(m)),t='Littlewins report · '+new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})+'\n'+L.map(([k,v])=>k+': '+v).join('\n');if(navigator.share)navigator.share({title:'Littlewins report',text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Report copied')}return}
+ if(a==='repshare'){const m=repMonth,L=repLines(m,monthStats(m)),t='Littlespring report · '+new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})+'\n'+L.map(([k,v])=>k+': '+v).join('\n');if(navigator.share)navigator.share({title:'Littlespring report',text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Report copied')}return}
  if(a==='theme'){st.settings.theme=b.dataset.k;save();applyLook();render();return}
  if(a==='voicefood'){qaOpen('voice');setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},80);return}
 });
