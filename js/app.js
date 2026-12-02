@@ -24,8 +24,8 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  ${autopilotHTML()}
  ${meSec('goals','🎯 Goals and calories',1)}
  ${calcHTML()}
- <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${st.settings.goal??''}" placeholder="Optional"></label>
- <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${st.settings.kcalT??''}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${st.settings.kcalLo??''}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${st.settings.protT??''}"></label></div>
+ <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${esc(st.settings.goal??'')}" placeholder="Optional"></label>
+ <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${esc(st.settings.kcalT??'')}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${esc(st.settings.kcalLo??'')}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${esc(st.settings.protT??'')}"></label></div>
  <p class="lab" style="margin:8px 0 0">Stay under the limit every day. On days you can, aim for the lower faster-loss target. The calculator fills these for you, or type your own.</p>${st.settings.kcalLo&&st.settings.kcalT&&+st.settings.kcalLo>=+st.settings.kcalT?'<p class="lab" style="color:var(--warn);margin:6px 0 0">The faster-loss target should be lower than the limit.</p>':''}</div>
  ${meSec('train','🏋️ Training')}
  ${treatSetHTML()}
