@@ -334,7 +334,7 @@ const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:nul
 let libAllEq=false,st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
 const LS='wlog_v1',LSD='wlog_draft';
 let storageOK=true;
-function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],medit:Array.isArray(o.medit)?o.medit:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
+function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],medit:Array.isArray(o.medit)?o.medit:[],grat:Array.isArray(o.grat)?o.grat:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
@@ -385,7 +385,7 @@ function vHome(){
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
  ${justDone?`<div class="card done-card"><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div><button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
-  <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div></div>`:''}
+  <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div>${reflectHTML()}</div>`:''}
  ${profileDone()?'':`<a class="card setup" href="#me"><b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  <div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
@@ -529,6 +529,7 @@ function exSeries(name){const out=[];sessions().slice().reverse().forEach(s=>s.e
  out.push({d:s.date,y:e.weighted?Math.max(...d.map(x=>+x.w||0)):d.reduce((a,x)=>a+(+x.r||0),0),w:e.weighted})}));return out}
 function sessCard(s){const u=st.settings.unit;return `<details class="hist"><summary><span><b>${fmtD(s.date)}</b>${s.routine?' · '+esc(s.routine):''}<br><span class="mut" style="font-size:14px">${esc(s.dur||0)} min${painTxt(s)}${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}</span></span><span class="mut">▾</span></summary>
  ${s.cardio?`<p style="margin:8px 0">${esc(cardioIcon(s.cardio.kind))} ${esc(s.cardio.kind)} · ${esc(s.cardio.min)} min${s.cardio.dist?' · '+esc(s.cardio.dist)+' '+esc(s.cardio.du||''):''}</p>`:`<table><tbody>${s.ex.map(e=>exLine(e,u)).join('')}</tbody></table>`}${s.note?`<p>${esc(s.note)}</p>`:''}
+ <div style="margin:8px 0"><div class="lab">How it went</div><div style="margin-top:4px">${moodChips(s)}</div><textarea data-sn="${esc(s.id)}" rows="2" placeholder="Notes on this workout" style="margin-top:6px;width:100%">${esc(s.note||'')}</textarea></div>
  <button class="ghost del" data-act="delsess" data-id="${esc(s.id)}">Delete this workout</button></details>`}
 function calendarHTML(){const [y,m]=histMonth.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate(),S=sessions();
  const cells=[];for(let i=0;i<lead;i++)cells.push('<div></div>');
@@ -688,8 +689,8 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
  <a class="btn" href="${esc(bl)}" target="_blank" rel="noopener">Add weekly backup reminder (Sundays, 7 PM)</a></div>`}
 
 let bodyMode='weight',foodDay=null;
-function vBody(){if(!['weight','sleep','back','photos','mind'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Meditate'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMind}[bodyMode]||vWeight)()}
+function vBody(){if(!['weight','sleep','back','photos','mind'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Mind'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMindPage}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
@@ -1147,7 +1148,7 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
  const s={id:nid(),t:Date.now(),date:d,routine:kind,dur:min,effort:eff,note:($('#cnote').value||'').trim(),ex:[],pain:null,back:null,cardio:{kind,min,dist:dist>0?dist:null,du:st.settings.unit==='kg'?'km':'mi'}};
  const m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);
  if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
- save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
+ save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind,sid:s.id};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
 
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Drinks','Other'];
@@ -1508,6 +1509,31 @@ function treatSetHTML(){const S=st.settings;return `<div class="card"><h3>🍕 T
  <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="trwalk" ${S.treatWalks!==false?'checked':''} style="width:22px;min-height:22px"> A day with 30+ min of walking counts as ½ workout</label>
  <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" id="trmed" ${S.treatMed?'checked':''} style="width:22px;min-height:22px"> A 10+ min meditation counts as ¼ workout</label>
  <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" id="tron" ${S.treatOff?'':'checked'} style="width:22px;min-height:22px"> Show treat meals on Home</label></div>`}
+/* ---------- gratitude + workout journal ---------- */
+let mindMode='med',gratAll=false;
+const GPROMPTS=['Someone who made today a little better','Something your body let you do today','A small thing you usually take for granted','Something you’re looking forward to','A food you enjoyed','Something that made you laugh','A problem that turned out fine','Something about where you live','A skill you’re glad you have','A moment of quiet you noticed'];
+const grat=()=>st.grat||(st.grat=[]);
+function gratStreak(){const days=new Set(grat().map(g=>g.d));let s=0;const d=new Date();if(!days.has(iso(d)))d.setDate(d.getDate()-1);while(days.has(iso(d))){s++;d.setDate(d.getDate()-1)}return s}
+function vGrat(){const G=grat(),td=G.find(g=>g.d===today()),seed=Math.floor(new Date(today()+'T12:00')/864e5),pr=GPROMPTS[seed%GPROMPTS.length],old=G.filter(g=>g.d<iso(new Date(Date.now()-14*864e5))),mem=old.length?old[seed%old.length]:null;
+ const list=G.slice().sort((a,b)=>a.d<b.d?1:-1),shown=gratAll?list:list.slice(0,7);
+ return `<div class="card"><h3>🙏 Gratitude journal</h3><p class="lab" style="margin:2px 0 8px">Three good things from today, big or small. Streak: <b>${gratStreak()} day${gratStreak()===1?'':'s'}</b> · ${G.length} entr${G.length===1?'y':'ies'}</p>
+ <form id="gratf">${[0,1,2].map(i=>`<input id="gr${i}" placeholder="${i===0?esc('Idea: '+pr.toLowerCase()):i+1+'.'}" value="${esc(td&&td.t[i]||'')}" style="margin-top:${i?6:0}px" aria-label="Good thing ${i+1}" autocomplete="off">`).join('')}
+ <button class="pri wide" style="margin-top:10px">${td?'Update today':'Save today'}</button></form></div>
+ ${mem?`<div class="card" style="border-left:4px solid var(--acc)"><div class="lab">From ${fmtD(mem.d)}</div><p style="margin:4px 0 0">You were grateful for: ${esc(mem.t.filter(Boolean).join(' · '))}</p></div>`:''}
+ ${list.length?`<div class="card"><h3>Past entries</h3>${shown.map(g=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${g.d===today()?'Today':fmtD(g.d)}</b><button class="ghost" data-act="grdel" data-id="${esc(g.id)}" aria-label="Delete entry from ${fmtD(g.d)}" style="min-height:32px;padding:0 6px">✕</button></div><ul style="margin:4px 0 0;padding-left:20px">${g.t.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+  ${list.length>7&&!gratAll?`<button class="ghost" data-act="grall">Show all ${list.length}</button>`:''}</div>`:''}`}
+const MOODS=[['great','💪','Great'],['good','🙂','Good'],['okay','😐','Okay'],['tough','😓','Tough']];
+function sessById(id){return sessions().find(s=>s.id===id)}
+function moodChips(s){return MOODS.map(([k,ic,l])=>`<button class="chip" data-act="smood" data-id="${esc(s.id)}" data-v="${k}" aria-pressed="${s.mood===k}">${ic} ${l}</button>`).join('')}
+function vWNotes(){const S=sessions().filter(s=>s.note||s.mood);
+ return `<div class="card"><h3>📝 Workout notes</h3><p class="lab" style="margin:2px 0 0">Your thoughts after each workout. Add them when you finish, or from Train → History.</p></div>
+ ${S.length?S.slice(0,40).map(s=>{const m=MOODS.find(x=>x[0]===s.mood);return `<div class="card"><div class="ex-top"><b>${fmtD(s.date)}${s.routine?' · '+esc(s.routine):''}</b><span class="lab">${m?m[1]+' '+m[2]:''}</span></div><span class="lab">${esc(s.dur||0)} min${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}${painTxt(s)}</span>${s.note?`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(s.note)}</p>`:''}</div>`}).join(''):'<p class="mut">No notes yet. After your next workout, jot down how it went.</p>'}`}
+function vMindPage(){if(MD.run)return vMind();const seg=`<div class="seg" style="margin:0 0 12px">${[['med','Meditate'],['grat','Gratitude'],['notes','Workout notes']].map(([k,l])=>`<button data-act="mindm" data-m="${k}" aria-pressed="${mindMode===k}">${l}</button>`).join('')}</div>`;
+ if(mindMode==='med'){vMind();$('#bodyc').insertAdjacentHTML('afterbegin',seg);return}
+ $('#bodyc').innerHTML=seg+(mindMode==='grat'?vGrat():vWNotes())}
+function reflectHTML(){const s=justDone&&justDone.sid&&sessById(justDone.sid);if(!s)return '';
+ return `<div style="margin-top:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:10px"><div class="lab" style="margin-bottom:6px">How did it go?</div><div>${MOODS.map(([k,ic,l])=>`<button class="chip" data-act="smood" data-id="${esc(s.id)}" data-v="${k}" aria-pressed="${s.mood===k}" style="background:${s.mood===k?'#fff':'rgba(255,255,255,.2)'};color:${s.mood===k?'var(--ok)':'#fff'}">${ic} ${l}</button>`).join('')}</div>
+ <textarea data-sn="${esc(s.id)}" rows="2" placeholder="A quick note: what felt good, what to change next time" style="margin-top:6px;width:100%">${esc(s.note||'')}</textarea><p class="lab" style="margin:4px 0 0">Saves as you type. Find it later in Body → Mind → Workout notes.</p></div>`}
 function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
  $('#mealc').innerHTML=`<form id="gf" class="row" style="flex-wrap:nowrap"><input id="gi" list="foodnames" autocomplete="off" placeholder="Add an item, e.g. 2 lb chicken breast" style="flex:1" aria-label="Add a grocery item"><datalist id="foodnames">${[...new Set([...FOODS.map(f=>f[0]),...allRecipes().flatMap(r=>r.ing.map(i=>i.n))])].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="pri">Add</button></form>
  <div class="row" style="margin:10px 0;gap:6px"><button data-act="mgroc">🛒 Add this week’s meal plan</button>${rcpt?'':rcptHTML()}${L.length?`<button data-act="gshare">Share list</button><button class="ghost del" data-act="gclr">Clear checked</button>`:''}</div>${rcpt?rcptHTML():''}${spendHTML()}
@@ -1579,6 +1605,10 @@ V0.addEventListener('click',async ev=>{
  if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
  if(a==='rcx'){rcpt=null;render();return}
  if(a==='rcsave'){rcSave();return}
+ if(a==='mindm'){mindMode=b.dataset.m;render();return}
+ if(a==='grall'){gratAll=true;render();return}
+ if(a==='grdel'){const U=snap();st.grat=grat().filter(g=>g.id!==b.dataset.id);save();render();U('Entry deleted');return}
+ if(a==='smood'){const x=sessById(b.dataset.id);if(!x)return;x.mood=x.mood===b.dataset.v?null:b.dataset.v;save();const det=b.closest('details');const op=det&&det.open;render();if(op){const d2=[...document.querySelectorAll('details.hist')].find(e=>e.querySelector(`[data-id="${CSS.escape(x.id)}"]`));if(d2)d2.open=true}return}
  if(a==='mlen'){st.settings.medLen=+b.dataset.m;save();render();return}
  if(a==='msnd'){st.settings.medSnd=b.dataset.k;save();render();return}
  if(a==='mbrth'){st.settings.medBr=b.dataset.k;save();render();return}
@@ -1623,7 +1653,8 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=f
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');if(!b)return;const f=FOODS[+b.dataset.i],n=Math.max(.25,num($('#fdn').value)||1),U=snap();
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
-V0.addEventListener('submit',ev=>{const id=ev.target.id;if(id==='gpf'){ev.preventDefault();const g=st.grocery.find(x=>x.id===gEdit),v=parseFloat(String($('#gpv').value).replace(/[^\d.]/g,''));if(g&&v>0){const e=priceOf(g.n),base=ingCost(g,1);if(e&&base>0){const U=snap();st.settings.priceAdj={...(st.settings.priceAdj||{}),[e[0]]:Math.min(10,Math.max(.1,Math.round(v/base*100)/100))};gEdit=null;save();render();U('Price saved. '+e[0]+' now uses your price')}}else{gEdit=null;render()}return}
+V0.addEventListener('submit',ev=>{const id=ev.target.id;if(id==='gratf'){ev.preventDefault();const t=[0,1,2].map(i=>($('#gr'+i).value||'').trim().slice(0,300));if(!t.some(Boolean)){toast('Write at least one thing');return}const U=snap(),G=grat(),e=G.find(g=>g.d===today());e?e.t=t:G.push({id:nid(),d:today(),t});save();render();U(e?'Entry updated':'Saved · '+gratStreak()+' day streak 🙏');return}
+ if(id==='gpf'){ev.preventDefault();const g=st.grocery.find(x=>x.id===gEdit),v=parseFloat(String($('#gpv').value).replace(/[^\d.]/g,''));if(g&&v>0){const e=priceOf(g.n),base=ingCost(g,1);if(e&&base>0){const U=snap();st.settings.priceAdj={...(st.settings.priceAdj||{}),[e[0]]:Math.min(10,Math.max(.1,Math.round(v/base*100)/100))};gEdit=null;save();render();U('Price saved. '+e[0]+' now uses your price')}}else{gEdit=null;render()}return}
  if(id==='pnf'){ev.preventDefault();const v=($('#pni').value||'').split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)return;const P=[...pantry()];v.forEach(x=>{if(!P.some(t=>dlTerm(t)===dlTerm(x)))P.push(x)});st.settings.pantry=P;gPanOpen=true;st.grocery=st.grocery.filter(x=>!(!x.done&&inPantry(x.n)));save();render();setTimeout(()=>{const i=$('#pni');i&&i.focus()},50)}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='rcfile'&&t.files&&t.files[0]){rcRead(t.files[0]);t.value=''}if(t.dataset&&t.dataset.rc!=null&&rcpt){const l=rcpt.lines[+t.dataset.rc];if(l){l.m=t.value;render()}}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='gbud'){const v=parseFloat(String(t.value).replace(/[^\d.]/g,''));st.settings.budget=v>0?v:null;save();render();toast(v>0?'Budget set: Fill empty meals will aim for '+money(v)+' a week':'Budget removed')}
@@ -1632,7 +1663,7 @@ V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='gbud'){const v=pa
  if(t.dataset&&t.dataset.rem){st.settings[t.dataset.rem]=t.value;save();render()}
  if(t.dataset&&t.dataset.phv&&t.files&&t.files[0]){phAdd(t.files[0],t.dataset.phv);t.value=''}
  if(t.id==='pha'){phA=t.value;render()}if(t.id==='phb'){phB=t.value;render()}});
-V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='mvol'){st.settings.medVol=+t.value;save();if(MD.nodes[0]&&MD.nodes[0].gain&&MD.ctx)MD.nodes[0].gain.setValueAtTime(+t.value,MD.ctx.currentTime)}if(t.id==='phr'){phPos=+t.value;const c=$('#phclip'),l=$('#phline');if(c)c.style.clipPath='inset(0 0 0 '+phPos+'%)';if(l)l.style.left=phPos+'%'}if(t.id==='outq'){outQ=t.value;const q=outQ.trim().toLowerCase();$('#outres').innerHTML=outList(TAKEOUT.map((t,i)=>({t,i})).filter(({t})=>!q||t[0].toLowerCase().includes(q)))}});
+V0.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.sn){const x=sessById(t.dataset.sn);if(x){x.note=t.value.slice(0,2000);clearTimeout(t._sv);t._sv=setTimeout(save,400)}}if(t.id==='mvol'){st.settings.medVol=+t.value;save();if(MD.nodes[0]&&MD.nodes[0].gain&&MD.ctx)MD.nodes[0].gain.setValueAtTime(+t.value,MD.ctx.currentTime)}if(t.id==='phr'){phPos=+t.value;const c=$('#phclip'),l=$('#phline');if(c)c.style.clipPath='inset(0 0 0 '+phPos+'%)';if(l)l.style.left=phPos+'%'}if(t.id==='outq'){outQ=t.value;const q=outQ.trim().toLowerCase();$('#outres').innerHTML=outList(TAKEOUT.map((t,i)=>({t,i})).filter(({t})=>!q||t[0].toLowerCase().includes(q)))}});
 V0.addEventListener('toggle',ev=>{if(ev.target.id==='pandet')gPanOpen=ev.target.open;if(ev.target.id==='plset'){plOpen=ev.target.open;const l=ev.target.querySelector('summary>.lab');if(l)l.textContent=plOpen?'Close':'Edit'}},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='dlf')return;ev.preventDefault();const v=($('#dli').value||'').split(',').map(x=>x.trim()).filter(Boolean),l=$('#dll').value||'less';if(!v.length)return;
  const F=fprefs();v.forEach(x=>{const e=F.find(y=>dlTerm(y.n)===dlTerm(x));e?e.l=l:F.push({n:x,l})});foodHits.v++;save();render();const n=allRecipes().filter(r=>v.some(x=>{const re=dlRe(x);return re&&re.test((r.name+' | '+r.ing.map(i=>i.n).join(' | ')))})).length;
@@ -1743,7 +1774,7 @@ V.addEventListener('click',async ev=>{
   const s={id:nid(),t:Date.now(),date:draft.date||today(),routine:draft.routine,dur:Math.max(1,Math.round((Date.now()-draft.start)/6e4)),back:(draft.pain||{})['Lower back']??null,pain:Object.keys(draft.pain||{}).length?{...draft.pain}:null,effort:draft.effort,note:(draft.note||'').trim(),
    ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,feelAreas:e.feel&&e.feel!=='ok'?(e.feelAreas||[]):[],sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
-  justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs};
+  justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs,sid:s.id};
   const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');later(()=>UF('Workout saved'));return}
  if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){const U=snap(true);draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();U('Workout cancelled')}return}
  if(a==='delsess'){const U=snap();for(const m in st.logs){st.logs[m]=st.logs[m].filter(s=>s.id!==b.dataset.id);if(!st.logs[m].length)delete st.logs[m]}save();render();U('Workout deleted');return}
@@ -1797,7 +1828,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='4.3',APP_NOTE='Meditation timer with calming sounds and breathing guides (Body → Mind), and treat meals you earn by working out';
+const APP_VER='4.4',APP_NOTE='Gratitude journal and workout notes in Body → Mind, plus a quick “How did it go?” after each workout';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
