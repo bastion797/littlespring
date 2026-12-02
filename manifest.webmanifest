@@ -1,15 +1,25 @@
 {
-  "name": "Thrive: Health & Fitness",
-  "short_name": "Thrive",
-  "description": "All-in-one health: workouts, meals, recipes, groceries, weight, sleep and pain tracking. Data stays on your phone.",
+  "name": "Littlewins: Health & Habits",
+  "short_name": "Littlewins",
+  "description": "Small wins, every day: workouts, meal plans, groceries, weight, sleep, mood and mindfulness in one app. Your data stays on your phone.",
   "start_url": "./index.html#home",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#2f5bea",
+  "background_color": "#FFFBF6",
+  "theme_color": "#D9481E",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

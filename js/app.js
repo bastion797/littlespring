@@ -1,4 +1,4 @@
-/* Thrive · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
+/* Littlewins · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
@@ -50,9 +50,9 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
  <div class="card"><label class="row" style="gap:8px"><input type="checkbox" id="autobk" ${st.settings.autoBk?'checked':''} style="width:22px;min-height:22px"> Save a backup file to Downloads automatically once a week</label><p class="lab" style="margin:6px 0 0">Happens when you open the app. Move the file to Google Drive now and then so it survives a lost phone.</p></div>
  <div class="card"><a href="#report" data-act="sub" data-p="report">📊 Monthly report</a></div>
- ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Thrive ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button>
+ ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Littlewins ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button>
  <p class="lab" style="margin:8px 0 0">The app also checks by itself each time you open it.</p></div>
- <div class="card"><h3>Share Thrive</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
+ <div class="card"><h3>Share Littlewins</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
  <details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:36px;display:flex;align-items:center">How to install it on a phone</summary><p style="margin:6px 0"><b>Android (Chrome):</b> open the link, tap ⋮ then <i>Add to Home screen</i> or <i>Install app</i>.</p><p style="margin:6px 0"><b>iPhone (Safari):</b> open the link, tap the Share button then <i>Add to Home Screen</i>.</p></details>
  <button class="ghost" data-act="rewz" style="margin-top:6px">Run the setup again</button></div></div></details></div>`;
  if(meOpen==='badges'){meOpen=null;setTimeout(()=>document.querySelector('details[open]')?.scrollIntoView({block:'start'}),0)}}
@@ -128,8 +128,8 @@ V.addEventListener('click',async ev=>{
  if(a==='saverout'){const name=(st.plan.name||'My routine').trim();const ex=clone(E);const k=st.routines.findIndex(r=>r.name===name);
   const r={name,mins:30,desc:'Saved '+fmtD(today()),ex};const U=snap();if(k>=0)st.routines[k]=r;else st.routines.push(r);save();U(k>=0?'Routine updated':'Saved to My routines');return}
  if(a==='reset'){if(!await ask('Reset your plan to Full Body A?','Reset'))return;const U=snap();st.plan={...clone(DEF_PLAN),ex:ROUTINES[0].ex.map(fromLib)};save();render();U('Plan reset');return}
- if(a==='download'){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='workout-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded');render()}catch(e){toast('Download blocked: use Copy backup')}return}
- if(a==='share'){try{const f=new File([JSON.stringify(st,null,1)],'workout-backup-'+today()+'.json',{type:'application/json'});if(!(navigator.canShare&&navigator.canShare({files:[f]})))throw 0;await navigator.share({files:[f],title:'Workout backup'});markBackup();toast('Backup shared');render()}catch(e){if(e&&e.name==='AbortError')return;doDownload()}return}
+ if(a==='download'){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='littlewins-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded');render()}catch(e){toast('Download blocked: use Copy backup')}return}
+ if(a==='share'){try{const f=new File([JSON.stringify(st,null,1)],'littlewins-backup-'+today()+'.json',{type:'application/json'});if(!(navigator.canShare&&navigator.canShare({files:[f]})))throw 0;await navigator.share({files:[f],title:'Workout backup'});markBackup();toast('Backup shared');render()}catch(e){if(e&&e.name==='AbortError')return;doDownload()}return}
  if(a==='copy'){try{await navigator.clipboard.writeText(JSON.stringify(st));markBackup();toast('Backup copied. Paste it somewhere safe.')}catch(e){$('#paste').value=JSON.stringify(st);toast('Copy blocked: the backup is in the box below')}return}
  if(a==='paste'){try{await restore(JSON.parse($('#paste').value))}catch(e){toast('That doesn’t look like a backup')}return}
 });
@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='5.0',APP_NOTE='New Mind tab, Today rings, a quick-add + button with voice food logging, mood check-ins, water, a monthly report, dark mode and a tidier Me page';
+const APP_VER='5.1',APP_NOTE='Thrive is now Littlewins: new name, new icon and a warm new look';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

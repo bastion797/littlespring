@@ -1,4 +1,4 @@
-/* Thrive · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
+/* Littlewins · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
 const HOMEK=[['rings','Today rings'],['next','Next workout'],['mood','Mood check-in'],['treat','Treat meal'],['meals','Today’s meals'],['phase','Program phase'],['stats','Stat cards']];
@@ -79,7 +79,7 @@ function nextMonth(m){const d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+1)
 function reportNudge(){const d=new Date();if(d.getDate()>7)return '';const m=prevMonth(today().slice(0,7));if(st.settings.repSeen===m)return '';const X=monthStats(m);if(!X.work&&!X.days&&X.w1==null)return '';return `<a class="card setup" href="#report" data-act="repopen"><b>📊 Your ${new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long'})} report is ready</b><span class="lab">Weight, calories, workouts, sleep, mood and spending in one page.</span><span class="go">›</span></a>`}
 
 /* ---------- appearance ---------- */
-function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#101317':'#2563eb'}
+function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#17120F':'#D9481E'}
 function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card"><div class="lab">Theme</div><div class="seg" style="margin-top:6px">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>
  <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="bigtx" ${st.settings.bigText?'checked':''} style="width:22px;min-height:22px"> Larger text</label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"> Show a 🎤 button for voice typing</label>
@@ -87,7 +87,7 @@ function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card">
 
 /* ---------- auto-backup ---------- */
 function autoBackup(){const S=st.settings;if(!S.autoBk)return;const last=S.lastAutoBk||0;if(Date.now()-last<7*864e5)return;if(!(sessions().length||st.weights.length||st.food.length))return;
- try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='thrive-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastAutoBk=Date.now();S.lastBackup=Date.now();save();setTimeout(()=>toast('Weekly backup saved to your Downloads'),800)}catch(e){}}
+ try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlewins-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastAutoBk=Date.now();S.lastBackup=Date.now();save();setTimeout(()=>toast('Weekly backup saved to your Downloads'),800)}catch(e){}}
 
 /* ---------- voice ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -163,7 +163,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='jdel'){const U=snap();st.journal=journal().filter(j=>j.id!==b.dataset.id);save();render();U('Note deleted');return}
  if(a==='repm'){repMonth=b.dataset.d==='1'?nextMonth(repMonth):prevMonth(repMonth);render();return}
  if(a==='repopen'){st.settings.repSeen=prevMonth(today().slice(0,7));repMonth=st.settings.repSeen;save();return}
- if(a==='repshare'){const m=repMonth,L=repLines(m,monthStats(m)),t='Thrive report · '+new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})+'\n'+L.map(([k,v])=>k+': '+v).join('\n');if(navigator.share)navigator.share({title:'Thrive report',text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Report copied')}return}
+ if(a==='repshare'){const m=repMonth,L=repLines(m,monthStats(m)),t='Littlewins report · '+new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})+'\n'+L.map(([k,v])=>k+': '+v).join('\n');if(navigator.share)navigator.share({title:'Littlewins report',text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Report copied')}return}
  if(a==='theme'){st.settings.theme=b.dataset.k;save();applyLook();render();return}
  if(a==='voicefood'){qaOpen('voice');setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},80);return}
 });

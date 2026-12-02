@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://world.openfoodfacts.org; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1f45c8">
+<meta name="theme-color" content="#D9481E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Thrive</title>
+<title>Littlewins</title>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="brand"><img src="logo-64.png" alt="">Thrive</span><span id="sync">Saved on this phone</span></div></header>
+<header class="top"><div class="wrap"><span class="brand"><img src="logo-64.png" alt="">Littlewins</span><span id="sync">Small wins, every day</span></div></header>
 <div id="subnav"></div><main id="view"></main>
 <nav class="tabs" aria-label="Sections">
 <a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/></svg>Home</a><a href="#workout" data-t="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg>Train</a><a href="#food" data-t="eat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 11.5h17a8.5 8.5 0 0 1-17 0z'/><path d='M9 8c0-1.6 1.5-1.8 1.5-3.5M13.5 8c0-1.6 1.5-1.8 1.5-3.5'/></svg>Eat</a><a href="#body" data-t="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 18l5-6 4 3 7-9'/><path d='M15 6h5v5'/></svg>Body</a><a href="#mind" data-t="mind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 21c-4-2-8-5-8-10a8 8 0 0 1 8 4 8 8 0 0 1 8-4c0 5-4 8-8 10zM12 15V8M9 5c1 1 2 2 3 3 1-1 2-2 3-3'/></svg>Mind</a><a href="#me" data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='8' r='4'/><path d='M4 21a8 8 0 0 1 16 0'/></svg>Me</a>
@@ -21,7 +21,7 @@
 <div id="rest" hidden><span id="restL" style="font-size:13px">Rest</span><span id="restT">1:00</span><button id="restAdd">+15s</button><button id="restStop">Skip</button></div>
 <div id="modal" hidden><div class="box"><p id="mmsg"></p><div class="row" style="justify-content:flex-end"><button id="mno">Cancel</button><button id="mok" class="pri">OK</button></div></div></div>
 <div id="toast" role="status"></div>
-<div id="upd" hidden role="status"><span>A new version of Thrive is ready.</span><button id="updB">Update now</button></div>
+<div id="upd" hidden role="status"><span>A new version of Littlewins is ready.</span><button id="updB">Update now</button></div>
 <script src="data/recipes.js"></script><script src="data/foods.js"></script><script src="data/prices.js"></script>
 <div id="undo" hidden role="status"><span id="undoT"></span><button id="undoB">Undo</button></div>
 <div id="scan" hidden role="dialog" aria-label="Scan barcode"><div class="box"><div class="ex-top"><h3>Scan a barcode</h3><button class="ghost" id="scanX" aria-label="Close">✕</button></div>

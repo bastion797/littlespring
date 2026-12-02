@@ -231,3 +231,16 @@ details.mesec>summary{list-style:none;cursor:pointer;display:flex;justify-conten
 details.mesec>summary::-webkit-details-marker{display:none}details.mesec[open]>summary .lab{transform:rotate(180deg)}
 html.bigtext{zoom:1.15}
 body{padding-bottom:150px}
+/* ===== Littlewins theme: warm sunrise, friendly rounded type ===== */
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(../fonts/nunito-latin-900-normal.woff2) format("woff2")}
+:root{--bg:light-dark(#FFFBF6,#17120F);--ink:light-dark(#2A1E17,#F6EDE6);--mut:light-dark(#7A675B,#B9A79C);--line:light-dark(#F0E2D6,#36291F);--card:light-dark(#FFF2E6,#231B16);--acc:light-dark(#D2461C,#FF8A5C);--on:light-dark(#FFFFFF,#2A120A);--ok:light-dark(#2E7D52,#6FD69B);--warn:light-dark(#B42318,#FF8A80);--page:light-dark(#FFF7EF,#120E0B);--surface:light-dark(#FFFFFF,#1E1713);--acc2:light-dark(#A9341A,#E8673A);--sun:light-dark(#F5A524,#FFC15E)}
+h1,h2,h3,.big,.brand,details.mesec>summary{font-family:Nunito,"Barlow Condensed",system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+h3{font-weight:800}
+.brand img{border-radius:9px}
+.hero{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--sun) 55%,transparent) 0%,transparent 55%),linear-gradient(170deg,var(--acc2),var(--acc))}
+.card{border-radius:18px}
+.chip{border-radius:999px}
+button.pri,.btn.pri,label.btn.pri{border-radius:14px}
+#fab{background:linear-gradient(150deg,var(--sun),var(--acc))}
+.done-card{background:linear-gradient(150deg,#2E7D52,#4FA36F)}
