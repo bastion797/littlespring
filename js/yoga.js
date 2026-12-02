@@ -6,7 +6,7 @@ let YG=null,yIv=null,yBuild=null;
 function yogaLog(){return sessions().filter(s=>s.cardio&&s.cardio.kind==='Yoga')}
 function vYoga(){if(YG)return vYogaPlay();const F=YFLOWS(),L=yogaLog(),wk=L.filter(s=>s.date>=wkStart(today())).reduce((a,s)=>a+(+s.dur||0),0);
  if(yBuild)return vYogaBuild();
- $('#bodyc').innerHTML=`<div class="card"><h3>🧘 Yoga</h3><p class="lab" style="margin:2px 0 8px">Pick a flow and follow along: each pose shows a demo, a hold timer and a voice cue, and moves on by itself. Everything is gentle and back-friendly.</p>
+ $('#bodyc').innerHTML=`<div class="card"><img src="img/art/sprig-meditate.webp" alt="" class="sprig bob" style="float:right;width:70px;margin:-6px 0 0 8px"><h3>🧘 Yoga</h3><p class="lab" style="margin:2px 0 8px">Pick a flow and follow along: each pose shows a demo, a hold timer and a voice cue, and moves on by itself. Everything is gentle and back-friendly.</p>
  <div class="sumg"><div><span class="lab">This week</span><b>${wk} min</b></div><div><span class="lab">Sessions</span><b>${L.length}</b></div></div>
  <div class="lab" style="margin-top:10px">Background sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="ysnd" data-k="${k}" aria-pressed="${(st.settings.yogaSnd||'drone')===k}">${l}</button>`).join('')}</div></div>
  ${soreHTML()}${F.map((f,i)=>`<div class="card"><div class="ex-top"><h3>${esc(f.name)}</h3><span class="lab">~${yMins(f)} min</span></div>${f.desc?`<p class="mut" style="margin:4px 0">${esc(f.desc)}</p>`:''}
@@ -83,3 +83,8 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='ysorego'){if(ySore)yStart(soreFlow(ySore));return}
  if(a==='qbr'){medBegin({len:+b.dataset.m,br:b.dataset.k,snd:'none'});return}
 });
+
+/* ---------- art helpers ---------- */
+const BIMG={first:'first-workout',w10:'10-workouts',s2:'streak',s4:'streak',s8:'streak',s12:'streak',sleep7:'good-sleep',food7:'meal-planner',plan1:'meal-planner',water7:'hydrated',mind10:'mindful',back:'mindful',goalw:'goal-weight',lose2:'goal-weight'};
+const badgeIc=b=>BIMG[b.id]?`<img src="img/art/badge-${BIMG[b.id]}.webp" alt="" class="bimg">`:b.ic;
+const emptyArt=(k,t)=>`<div class="empty fadein"><img src="img/art/empty-${k}.webp" alt="" class="art"><p class="mut">${esc(t)}</p></div>`;
