@@ -334,7 +334,7 @@ const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:nul
 let libAllEq=false,st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
 const LS='wlog_v1',LSD='wlog_draft';
 let storageOK=true;
-function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
+function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],medit:Array.isArray(o.medit)?o.medit:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
@@ -391,7 +391,7 @@ function vHome(){
  <div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>
- ${phaseCard()}
+ ${phaseCard()}${st.settings.treatOff?'':treatHTML()}
  ${mealsTodayHTML()}
  <div class="grid">
  <div class="card"><div class="lab">Body weight</div><div class="big">${lw?esc(lw.w):'—'}<span style="font-size:20px"> ${esc(u)}</span></div>
@@ -404,7 +404,7 @@ function vHome(){
  <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gobody" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
- <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(st.settings.kcalT)+(kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
+ <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(+st.settings.kcalT+(isTreat(today())?treatKcal():0))+(isTreat(today())?' 🍕':kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
  </div>
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one.</p></div>`;
 }
@@ -688,15 +688,15 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
  <a class="btn" href="${esc(bl)}" target="_blank" rel="noopener">Add weekly backup reminder (Sundays, 7 PM)</a></div>`}
 
 let bodyMode='weight',foodDay=null;
-function vBody(){if(!['weight','sleep','back','photos'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos}[bodyMode]||vWeight)()}
+function vBody(){if(!['weight','sleep','back','photos','mind'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Meditate'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMind}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
  const recent=[];for(const f of st.food.slice().reverse()){if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
- <div class="card">${meter('Calories (limit)',k,kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k)+(kLo()?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
+ <div class="card">${meter('Calories (limit)',k,kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
  ${fastHTML()}${outHTML()}
  <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length} common foods with calories and protein.</p>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Search, e.g. chicken, banana, latte" style="flex:1" aria-label="Search the food list" autocomplete="off"><input id="fdn" inputmode="decimal" value="1" aria-label="How many portions" style="width:64px;text-align:center"></div>
@@ -1194,7 +1194,7 @@ const RF=['All','♥ Favorites','Breakfast','Lunch','Dinner','Snack','High prote
 const DIETS=[['','Everything'],['vegetarian','Vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
 const fitsDiet=r=>!st.settings.diet||xTags(r.tags).includes(st.settings.diet);
 const kLo=()=>{const a=+st.settings.kcalLo||0,b=+st.settings.kcalT||0;return a&&(!b||a<b)?a:0};
-function kcalNote(k){const kt=+st.settings.kcalT||0,kl=kLo();if(!kt)return'';k=Math.round(k);
+function kcalNote(k,d){const kt=(+st.settings.kcalT||0)+(st.settings.kcalT&&isTreat(d||today())?treatKcal():0),kl=isTreat(d||today())?0:kLo();if(!+st.settings.kcalT)return'';k=Math.round(k);
  if(k>kt)return `<span style="color:var(--warn)">${(k-kt).toLocaleString()} over your limit</span>`;
  if(kl&&k<=kl)return `<span style="color:var(--ok)">✓ Within faster-loss target${k<kl?' · '+(kl-k).toLocaleString()+' kcal left':''}</span>`;
  return `<span style="color:var(--ok)">✓ Under your limit</span>${kl?' · '+(k-kl).toLocaleString()+' over faster-loss':''}`}
@@ -1243,7 +1243,7 @@ function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.setti
  <div class="row" style="margin:4px 0 10px;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
  ${(()=>{const W=weekStats(ws);return W.cooks?`<div class="card" style="padding:12px 14px"><div class="sumg"><div><span class="lab">Times you cook</span><b>${W.cooks}</b></div><div><span class="lab">Leftover meals</span><b>${W.lo}</b></div><div><span class="lab">Fresh ingredients</span><b>${W.keys}</b></div><div><span class="lab">Groceries${+st.settings.budget?' / budget':''}</span><b style="${+st.settings.budget&&W.cost>+st.settings.budget?'color:var(--warn)':''}">~${money(W.cost)}${+st.settings.budget?' / '+money(+st.settings.budget):''}</b></div></div></div>`:''})()}
  ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
- ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>${T.k&&kt?'<div class="lab" style="margin:-2px 0 4px">'+kcalNote(T.k)+'</div>':''}${protNote(T.p,T.k)}
+ ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+(+kt+(isTreat(d)?treatKcal():0)).toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>${T.k&&kt?'<div class="lab" style="margin:-2px 0 4px">'+kcalNote(T.k,d)+(isTreat(d)?' · 🍕 treat day':'')+'</div>':''}${protNote(T.p,T.k)}
   ${kt&&T.k?`<div class="bar"><i style="width:${Math.min(100,T.k/kt*100)}%;background:${T.k>kt*1.05?'var(--warn)':'var(--ok)'}"></i></div>`:''}
   ${MEALS.filter(([s])=>fillSet().includes(s)||Pd[s]).map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopen" data-id="${esc(r.id)}">${esc(r.name)}<br><span class="lab">${x.lo?'🥡 Leftovers · ':''}${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span></button><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}${(()=>{const X=MEALS.filter(([s])=>!fillSet().includes(s)&&!Pd[s]);return X.length?`<div style="margin-top:6px">${X.map(([s,l])=>`<button class="chip" style="min-height:34px" data-act="mpick" data-d="${d}" data-s="${s}">+ ${l}</button>`).join('')}</div>`:''})()}</div>`}).join('')}
  <p class="lab">Tap ✓ when you eat a meal and it’s added to your food log. Tap ×1 to change servings.</p>`}
@@ -1447,6 +1447,67 @@ function moreRemHTML(){const S=st.settings,app=location.href.split('#')[0].split
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🍳 Cook day · every ${ce} day${ce>1?'s':''}</b>${tm('remCt',ct)}</div>
  <a class="btn" style="margin:6px 0 0" target="_blank" rel="noopener" href="${esc(gcalEvery('Cook day','Open Thrive → Eat → Cook days to see what to make: '+app,nextCook,ct,60,'RRULE:FREQ=DAILY;INTERVAL='+ce))}">Add cook-day reminder (starts ${nextCook===today()?'today':fmtD(nextCook)})</a>
  <p class="lab" style="margin:6px 0 0">If you change how often you cook, add the cook-day reminder again and delete the old one.</p></div>`}
+/* ---------- meditation ---------- */
+const MSOUNDS=[['none','Silence'],['rain','Rain'],['ocean','Ocean waves'],['brown','Deep calm noise'],['drone','Warm drone'],['bowls','Singing bowls']];
+const MBREATH=[['none','No guide'],['box','Box breathing 4-4-4-4'],['478','Relax 4-7-8'],['calm','Slow 5-5']];
+let MD={run:false,end:0,start:0,len:0,iv:null,nodes:[],ctx:null,bell:0,paused:0};
+function mctx(){try{MD.ctx=MD.ctx||new(window.AudioContext||window.webkitAudioContext)();MD.ctx.resume&&MD.ctx.resume()}catch(e){}return MD.ctx}
+function noiseBuf(c,type){const n=c.sampleRate*4,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let last=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(type==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}}return b}
+function bell(c,t,f=220,vol=.25,len=7){const out=c.createGain();out.gain.value=vol;out.connect(c.destination);[[1,1],[2.76,.45],[5.4,.25],[8.93,.12]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;o.type='sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len/m**.35);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.5)})}
+function soundStart(kind){const c=mctx();if(!c||kind==='none')return;const t=c.currentTime,master=c.createGain();master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(+st.settings.medVol||.6,t+4);master.connect(c.destination);MD.nodes.push(master);
+ const src=b=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.start();MD.nodes.push(s);return s};
+ if(kind==='rain'){const s=src(noiseBuf(c,'white')),hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=7000;g.gain.value=.18;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(master);
+  const s2=src(noiseBuf(c,'brown')),g2=c.createGain();g2.gain.value=.35;s2.connect(g2);g2.connect(master)}
+ if(kind==='ocean'){const s=src(noiseBuf(c,'white')),lp=c.createBiquadFilter(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();lp.type='lowpass';lp.frequency.value=900;g.gain.value=.12;l.frequency.value=1/9;lg.gain.value=.11;l.connect(lg);lg.connect(g.gain);
+  const l2=c.createOscillator(),lg2=c.createGain();l2.frequency.value=1/9;lg2.gain.value=500;l2.connect(lg2);lg2.connect(lp.frequency);s.connect(lp);lp.connect(g);g.connect(master);l.start();l2.start();MD.nodes.push(l,l2)}
+ if(kind==='brown'){const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.7;s.connect(g);g.connect(master)}
+ if(kind==='drone'){[[110,.12],[164.8,.08],[220,.05],[277.2,.03]].forEach(([f,a],i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.frequency.value=f;o.type='sine';g.gain.value=a;l.frequency.value=.05+i*.03;lg.gain.value=a*.5;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();l.start();MD.nodes.push(o,l)});
+  const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.08;s.connect(g);g.connect(master)}
+ if(kind==='bowls'){const fs=[196,220,261.6,293.7,329.6];let k=0;const ring=()=>{const cc=MD.ctx;if(!MD.run||!cc)return;bell(cc,cc.currentTime+.05,fs[(k++*3)%fs.length],.12*(+st.settings.medVol||.6),10)};ring();MD.bowlIv=setInterval(ring,9000);
+  const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.06;s.connect(g);g.connect(master)}}
+function soundStop(){const c=MD.ctx;clearInterval(MD.bowlIv);MD.nodes.forEach(n=>{try{if(n.gain&&c){n.gain.cancelScheduledValues(c.currentTime);n.gain.setValueAtTime(n.gain.value,c.currentTime);n.gain.linearRampToValueAtTime(0,c.currentTime+1.5)}}catch(e){}});const N=MD.nodes;MD.nodes=[];setTimeout(()=>N.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}}),1700)}
+const medLog=()=>st.medit||(st.medit=[]);
+function medStats(){const L=medLog(),ws=wkStart(today()),wk=L.filter(x=>x.d>=ws).reduce((a,x)=>a+x.m,0),days=new Set(L.map(x=>x.d));let s=0;const d=new Date();if(!days.has(iso(d)))d.setDate(d.getDate()-1);while(days.has(iso(d))){s++;d.setDate(d.getDate()-1)}return{wk,streak:s,total:L.reduce((a,x)=>a+x.m,0),n:L.length}}
+function breathPhase(kind,el){const P={box:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]],'478':[['Breathe in',4],['Hold',7],['Breathe out',8]],calm:[['Breathe in',5],['Breathe out',5]]}[kind];if(!P)return null;const tot=P.reduce((a,p)=>a+p[1],0);let t=(el/1000)%tot,prev='Breathe out';for(const [l,sec] of P){if(t<sec)return{l,left:Math.ceil(sec-t),p:l==='Breathe in'?t/sec:l==='Breathe out'?1-t/sec:(prev==='Breathe in'?1:0)};t-=sec;prev=l}return null}
+function fmtClock(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function vMind(){const S=st.settings,len=+S.medLen||10,snd=S.medSnd||'rain',br=S.medBr||'none',bl=+S.medBell||0,M=medStats();
+ if(MD.run){const left=MD.end-Date.now();$('#bodyc').innerHTML=`<div class="card" style="text-align:center;padding:24px 16px"><div class="lab">${esc((MSOUNDS.find(x=>x[0]===snd)||[])[1]||'')}${br!=='none'?' · '+esc((MBREATH.find(x=>x[0]===br)||[])[1]):''}</div>
+  <div style="position:relative;width:220px;height:220px;margin:18px auto"><div id="mcirc" style="position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,color-mix(in srgb,var(--acc) 30%,transparent) 70%);transition:width 1s linear,height 1s linear;opacity:.85"></div>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="mclock" class="big" style="font-size:44px;color:var(--ink)">${fmtClock(MD.paused||left)}</div><div id="mbr" class="lab"></div></div></div>
+  <div class="row" style="gap:8px;justify-content:center"><button data-act="mpause">${MD.paused?'Resume':'Pause'}</button><button class="pri" data-act="mstop">End</button></div>
+  <p class="lab" style="margin:12px 0 0">Sit comfortably, let your eyes close, and follow your breath. When your mind wanders, gently come back.</p></div>`;medTick();return}
+ $('#bodyc').innerHTML=`<div class="card"><h3>🧘 Meditate</h3><div class="sumg" style="margin:8px 0"><div><span class="lab">This week</span><b>${M.wk} min</b></div><div><span class="lab">Streak</span><b>${M.streak} day${M.streak===1?'':'s'}</b></div><div><span class="lab">All time</span><b>${M.total} min</b></div><div><span class="lab">Sessions</span><b>${M.n}</b></div></div>
+ <div class="lab" style="margin-top:6px">Length</div><div style="margin-top:6px">${[3,5,10,15,20,30].map(m=>`<button class="chip" data-act="mlen" data-m="${m}" aria-pressed="${len===m}">${m} min</button>`).join('')}</div>
+ <div class="lab" style="margin-top:10px">Sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="msnd" data-k="${k}" aria-pressed="${snd===k}">${l}</button>`).join('')}</div>
+ <div class="row" style="gap:8px;margin-top:6px;align-items:center"><span class="lab">Volume</span><input type="range" id="mvol" min="0.1" max="1" step="0.05" value="${+S.medVol||.6}" style="flex:1" aria-label="Volume"><button class="ghost" data-act="mprev">▶ Preview</button></div>
+ <div class="lab" style="margin-top:10px">Breathing guide</div><div style="margin-top:6px">${MBREATH.map(([k,l])=>`<button class="chip" data-act="mbrth" data-k="${k}" aria-pressed="${br===k}">${l}</button>`).join('')}</div>
+ <div class="lab" style="margin-top:10px">Interval bell</div><div style="margin-top:6px">${[[0,'Off'],[1,'Every minute'],[5,'Every 5 min']].map(([v,l])=>`<button class="chip" data-act="mbell" data-v="${v}" aria-pressed="${bl===v}">${l}</button>`).join('')}</div>
+ <button class="pri wide" data-act="mgo" style="margin-top:14px">Begin · ${len} min</button><p class="lab" style="margin:8px 0 0">A bell starts and ends each session. Sounds are made by your phone, so they work offline. Keep the app open: the screen stays on while you meditate.</p></div>
+ ${medLog().length?`<div class="card"><h3>Recent</h3>${medLog().slice(-5).reverse().map(x=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span>${x.d===today()?'Today':fmtD(x.d)}</span><span class="lab">${x.m} min${x.s&&x.s!=='none'?' · '+esc((MSOUNDS.find(y=>y[0]===x.s)||[])[1]||''):''}</span></div>`).join('')}</div>`:''}`}
+function medTick(){clearInterval(MD.iv);MD.iv=setInterval(()=>{if(!MD.run)return clearInterval(MD.iv);if(MD.paused)return;const now=Date.now(),left=MD.end-now,el=now-MD.start,c=$('#mclock');if(c)c.textContent=fmtClock(left);
+  const bl=+st.settings.medBell||0;if(bl&&MD.ctx){const mins=Math.floor(el/6e4);if(mins>0&&mins%bl===0&&mins!==MD.bell&&left>5000){MD.bell=mins;bell(MD.ctx,MD.ctx.currentTime+.05,330,.15,4)}}
+  const B=breathPhase(st.settings.medBr||'none',el),ci=$('#mcirc'),bt=$('#mbr');if(ci){const sz=B?110+100*B.p:110+20*Math.sin(el/2000);ci.style.width=ci.style.height=sz+'px'}if(bt)bt.textContent=B?B.l+' · '+B.left:'';
+  if(left<=0)medEnd(true)},250)}
+function medBegin(){const len=+st.settings.medLen||10,c=mctx();MD={...MD,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)bell(c,c.currentTime+.1,220,.3,8);soundStart(st.settings.medSnd||'rain');keepAwake(true);render()}
+function medEnd(done){if(!MD.run)return;const el=MD.paused?MD.len*6e4-MD.paused:Date.now()-MD.start,m=done?MD.len:Math.round(el/6e4);MD.run=false;clearInterval(MD.iv);soundStop();if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,9);keepAwake(false);
+ if(m>=1){medLog().push({d:today(),m,s:st.settings.medSnd||'rain'});save();toast(done?'Session complete. '+m+' min 🧘':'Saved '+m+' min')}else toast('Session ended');render()}
+/* ---------- treat meals ---------- */
+const treatEvery=()=>Math.max(1,+st.settings.treatEvery||3),treatKcal=()=>+st.settings.treatKcal||600;
+const treats=()=>st.treats||(st.treats=[]);
+function treatPts(){const since=st.settings.treatSince||today();let p=sessions().filter(s=>s.date>=since).length;if(st.settings.treatWalks!==false){const by={};st.walks.filter(w=>w.d>=since).forEach(w=>by[w.d]=(by[w.d]||0)+w.m);p+=Object.values(by).filter(m=>m>=30).length*.5}p+=medLog().filter(x=>x.d>=since&&x.m>=10).length*(st.settings.treatMed?.25:0);return p}
+function treatState(){const pts=treatPts(),ev=treatEvery(),earned=Math.floor(pts/ev+1e-9),used=treats().length,avail=Math.max(0,Math.min(2,earned-used));return{pts,ev,earned,used,avail,prog:pts-Math.floor(pts/ev+1e-9)*ev}}
+const isTreat=d=>treats().includes(d);
+function treatHTML(){const T=treatState(),td=isTreat(today());
+ return `<div class="card"><div class="ex-top"><div><div class="lab">🍕 Treat meal</div><h3 style="margin:2px 0">${td?'Today is a treat day':T.avail?`You’ve earned ${T.avail>1?T.avail+' treat meals':'a treat meal'}!`:`${(T.ev-T.prog).toFixed(T.prog%1?1:0)} more workout${T.ev-T.prog===1?'':'s'} to your next treat`}</h3></div></div>
+ ${td?`<p class="lab" style="margin:4px 0 6px">Your limit is raised by ${treatKcal()} kcal today. Enjoy it, then right back to the plan tomorrow.</p><button class="ghost" data-act="treatundo">Not today after all</button>`
+ :`<div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,T.prog/T.ev*100)}%;background:var(--ok)"></i></div><p class="lab" style="margin:0 0 6px">1 treat per ${T.ev} workout${T.ev>1?'s':''}${st.settings.treatWalks!==false?' (a 30-min walk day counts as ½)':''}. It adds ${treatKcal()} kcal to that day’s limit. You can bank up to 2.</p>${T.avail?`<button class="pri" data-act="treatuse">Use a treat meal today</button>`:''}`}
+ <a href="#me" class="lab" style="display:block;margin-top:6px">Adjust the rules</a></div>`}
+function treatSetHTML(){const S=st.settings;return `<div class="card"><h3>🍕 Treat meals</h3><p class="lab" style="margin:2px 0 8px">Earn a treat meal by working out. On a treat day your calorie limit goes up for that one day.</p>
+ <div class="lab">Earn one every</div><div style="margin-top:6px">${[2,3,4,5,6,8].map(n=>`<button class="chip" data-act="treatev" data-n="${n}" aria-pressed="${treatEvery()===n}">${n} workouts</button>`).join('')}</div>
+ <div class="lab" style="margin-top:10px">Extra calories on a treat day</div><div style="margin-top:6px">${[400,600,800,1000].map(n=>`<button class="chip" data-act="treatkc" data-n="${n}" aria-pressed="${treatKcal()===n}">+${n}</button>`).join('')}</div>
+ <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="trwalk" ${S.treatWalks!==false?'checked':''} style="width:22px;min-height:22px"> A day with 30+ min of walking counts as ½ workout</label>
+ <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" id="trmed" ${S.treatMed?'checked':''} style="width:22px;min-height:22px"> A 10+ min meditation counts as ¼ workout</label>
+ <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" id="tron" ${S.treatOff?'':'checked'} style="width:22px;min-height:22px"> Show treat meals on Home</label></div>`}
 function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
  $('#mealc').innerHTML=`<form id="gf" class="row" style="flex-wrap:nowrap"><input id="gi" list="foodnames" autocomplete="off" placeholder="Add an item, e.g. 2 lb chicken breast" style="flex:1" aria-label="Add a grocery item"><datalist id="foodnames">${[...new Set([...FOODS.map(f=>f[0]),...allRecipes().flatMap(r=>r.ing.map(i=>i.n))])].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="pri">Add</button></form>
  <div class="row" style="margin:10px 0;gap:6px"><button data-act="mgroc">🛒 Add this week’s meal plan</button>${rcpt?'':rcptHTML()}${L.length?`<button data-act="gshare">Share list</button><button class="ghost del" data-act="gclr">Clear checked</button>`:''}</div>${rcpt?rcptHTML():''}${spendHTML()}
@@ -1518,6 +1579,18 @@ V0.addEventListener('click',async ev=>{
  if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
  if(a==='rcx'){rcpt=null;render();return}
  if(a==='rcsave'){rcSave();return}
+ if(a==='mlen'){st.settings.medLen=+b.dataset.m;save();render();return}
+ if(a==='msnd'){st.settings.medSnd=b.dataset.k;save();render();return}
+ if(a==='mbrth'){st.settings.medBr=b.dataset.k;save();render();return}
+ if(a==='mbell'){st.settings.medBell=+b.dataset.v;save();render();return}
+ if(a==='mprev'){const k=st.settings.medSnd||'rain';if(MD.prev){clearTimeout(MD.prev);soundStop();MD.prev=null;MD.run=false;b.textContent='▶ Preview';return}if(k==='none'){toast('Silence: nothing to preview');return}MD.run=true;soundStart(k);b.textContent='■ Stop';MD.prev=setTimeout(()=>{soundStop();MD.run=false;MD.prev=null;const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='▶ Preview'},8000);return}
+ if(a==='mgo'){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}medBegin();return}
+ if(a==='mpause'){if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(st.settings.medSnd||'rain')}else{MD.paused=MD.end-Date.now();soundStop()}render();return}
+ if(a==='mstop'){medEnd(false);return}
+ if(a==='treatuse'){const U=snap();if(!isTreat(today()))treats().push(today());save();render();U('Enjoy! Today’s limit is up '+treatKcal()+' kcal');return}
+ if(a==='treatundo'){const U=snap();st.treats=treats().filter(d=>d!==today());save();render();U('Treat saved for another day');return}
+ if(a==='treatev'){st.settings.treatEvery=+b.dataset.n;save();render();return}
+ if(a==='treatkc'){st.settings.treatKcal=+b.dataset.n;save();render();return}
  if(a==='outadd'){const t=TAKEOUT[+b.dataset.i];if(!t)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:t[0],k:t[1],p:t[2]});save();render();U(t[0].split(' (')[0]+' logged');return}
  if(a==='faststart'){const U=snap();fastStart(Date.now()-(+b.dataset.ago||0)*6e4);save();render();U('Fast started');return}
  if(a==='fastend'){const U=snap(),d=fastEnd();save();render();U('Fast ended at '+fmtDur(d)+(d>=fastGoal()*36e5?' 🎉 goal hit':''));return}
@@ -1554,11 +1627,12 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;if(id==='gpf'){ev.preven
  if(id==='pnf'){ev.preventDefault();const v=($('#pni').value||'').split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)return;const P=[...pantry()];v.forEach(x=>{if(!P.some(t=>dlTerm(t)===dlTerm(x)))P.push(x)});st.settings.pantry=P;gPanOpen=true;st.grocery=st.grocery.filter(x=>!(!x.done&&inPantry(x.n)));save();render();setTimeout(()=>{const i=$('#pni');i&&i.focus()},50)}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='rcfile'&&t.files&&t.files[0]){rcRead(t.files[0]);t.value=''}if(t.dataset&&t.dataset.rc!=null&&rcpt){const l=rcpt.lines[+t.dataset.rc];if(l){l.m=t.value;render()}}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='gbud'){const v=parseFloat(String(t.value).replace(/[^\d.]/g,''));st.settings.budget=v>0?v:null;save();render();toast(v>0?'Budget set: Fill empty meals will aim for '+money(v)+' a week':'Budget removed')}
+ if(t.id==='trwalk'){st.settings.treatWalks=t.checked;save();render()}if(t.id==='trmed'){st.settings.treatMed=t.checked;save();render()}if(t.id==='tron'){st.settings.treatOff=!t.checked;save();render()}
  if(t.id==='fgoal'){st.settings.fastGoal=+t.value;save();render()}
  if(t.dataset&&t.dataset.rem){st.settings[t.dataset.rem]=t.value;save();render()}
  if(t.dataset&&t.dataset.phv&&t.files&&t.files[0]){phAdd(t.files[0],t.dataset.phv);t.value=''}
  if(t.id==='pha'){phA=t.value;render()}if(t.id==='phb'){phB=t.value;render()}});
-V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='phr'){phPos=+t.value;const c=$('#phclip'),l=$('#phline');if(c)c.style.clipPath='inset(0 0 0 '+phPos+'%)';if(l)l.style.left=phPos+'%'}if(t.id==='outq'){outQ=t.value;const q=outQ.trim().toLowerCase();$('#outres').innerHTML=outList(TAKEOUT.map((t,i)=>({t,i})).filter(({t})=>!q||t[0].toLowerCase().includes(q)))}});
+V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='mvol'){st.settings.medVol=+t.value;save();if(MD.nodes[0]&&MD.nodes[0].gain&&MD.ctx)MD.nodes[0].gain.setValueAtTime(+t.value,MD.ctx.currentTime)}if(t.id==='phr'){phPos=+t.value;const c=$('#phclip'),l=$('#phline');if(c)c.style.clipPath='inset(0 0 0 '+phPos+'%)';if(l)l.style.left=phPos+'%'}if(t.id==='outq'){outQ=t.value;const q=outQ.trim().toLowerCase();$('#outres').innerHTML=outList(TAKEOUT.map((t,i)=>({t,i})).filter(({t})=>!q||t[0].toLowerCase().includes(q)))}});
 V0.addEventListener('toggle',ev=>{if(ev.target.id==='pandet')gPanOpen=ev.target.open;if(ev.target.id==='plset'){plOpen=ev.target.open;const l=ev.target.querySelector('summary>.lab');if(l)l.textContent=plOpen?'Close':'Edit'}},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='dlf')return;ev.preventDefault();const v=($('#dli').value||'').split(',').map(x=>x.trim()).filter(Boolean),l=$('#dll').value||'less';if(!v.length)return;
  const F=fprefs();v.forEach(x=>{const e=F.find(y=>dlTerm(y.n)===dlTerm(x));e?e.l=l:F.push({n:x,l})});foodHits.v++;save();render();const n=allRecipes().filter(r=>v.some(x=>{const re=dlRe(x);return re&&re.test((r.name+' | '+r.ing.map(i=>i.n).join(' | ')))})).length;
@@ -1575,7 +1649,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');i
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],me:['me']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Pain',bm:'back'}]};
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Mind',bm:'mind'},{p:'body',l:'Pain',bm:'back'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
 const subActive=x=>x.p===tab&&(!x.mm||x.mm===mealMode)&&(!x.bm||x.bm===bodyMode);
@@ -1596,6 +1670,7 @@ function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
  <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${st.settings.kcalT??''}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${st.settings.kcalLo??''}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${st.settings.protT??''}"></label></div>
  <p class="lab" style="margin:8px 0 0">Stay under the limit every day. On days you can, aim for the lower faster-loss target. The calculator fills these for you, or type your own.</p>${st.settings.kcalLo&&st.settings.kcalT&&+st.settings.kcalLo>=+st.settings.kcalT?'<p class="lab" style="color:var(--warn);margin:6px 0 0">The faster-loss target should be lower than the limit.</p>':''}</div>
  <h2 class="sec">2 · Training</h2>
+ ${treatSetHTML()}
  <div class="card"><div class="lab">Equipment you have</div><div style="margin-top:6px">${eqChips()}</div></div>
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Workouts per week</span><input data-s="target" inputmode="numeric" value="${esc(st.settings.target)}"></label>
   <label class="f" style="margin:0"><span>Rest between sets (sec)</span><input data-s="rest" inputmode="numeric" value="${esc(P.rest)}"></label></div>
@@ -1722,10 +1797,11 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='4.2',APP_NOTE='Grocery budget, goal date, eating-out picks, an eating-window timer, private progress photos and more reminders';
+const APP_VER='4.3',APP_NOTE='Meditation timer with calming sounds and breathing guides (Body → Mind), and treat meals you earn by working out';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if(!st.settings.treatSince){st.settings.treatSince=today();save()}
 if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions().length||st.weights.length||st.food.length);if(st.settings.welcomed&&!Array.isArray(st.settings.equip))st.settings.equip=['dumbbells','bench'];save()}
 route();
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
