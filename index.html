@@ -1129,12 +1129,18 @@ function kcalNote(k){const kt=+st.settings.kcalT||0,kl=kLo();if(!kt)return'';k=M
  if(k>kt)return `<span style="color:var(--warn)">${(k-kt).toLocaleString()} over your limit</span>`;
  if(kl&&k<=kl)return `<span style="color:var(--ok)">✓ Within faster-loss target${k<kl?' · '+(kl-k).toLocaleString()+' kcal left':''}</span>`;
  return `<span style="color:var(--ok)">✓ Under your limit</span>${kl?' · '+(k-kl).toLocaleString()+' over faster-loss':''}`}
-const dislikes=()=>Array.isArray(st.settings.dislikes)?st.settings.dislikes:[];
+const FPL=[['none','None'],['less','Less'],['normal','Normal'],['more','More']];
+const fprefs=()=>{let F=st.settings.foodPrefs;if(!Array.isArray(F)){F=(Array.isArray(st.settings.dislikes)?st.settings.dislikes:[]).map(n=>({n,l:'less'}));st.settings.foodPrefs=F;delete st.settings.dislikes}return F};
+const dislikes=()=>fprefs().filter(f=>f.l==='less'||f.l==='none').map(f=>f.n);
 const dlTerm=t=>String(t).toLowerCase().trim().replace(/(ies|y)$/,'').replace(/(oes|ches|shes|xes)$/,m=>m.slice(0,-2)).replace(/s$/,'');
 const dlRe=t=>{const k=dlTerm(t);return k?new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(s|es|y|ies)?\\b','i'):null};
-function hasDislike(r){const D=dislikes();if(!D.length)return null;const txt=(r.name+' | '+r.ing.map(i=>i.n).join(' | ')).toLowerCase();return D.find(t=>{const re=dlRe(t);return re&&re.test(txt)})||null}
-const dislikeHTML=()=>`<div class="lab" style="margin-top:10px">Foods I don’t love</div><form id="dlf" class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="dli" placeholder="e.g. mushrooms, tofu, salmon" autocomplete="off" style="flex:1" aria-label="Add a food you don’t love"><button>Add</button></form>
- <div style="margin-top:6px">${dislikes().map((t,i)=>`<button class="chip" data-act="dldel" data-i="${i}" aria-label="Remove ${esc(t)}">${esc(t)} ✕</button>`).join('')||'<span class="lab">None yet.</span>'}</div><p class="lab" style="margin:4px 0 0">Meal plans use these less often and recipes with them sort lower. Nothing is blocked.</p>`;
+function foodHits(r){const F=fprefs().filter(f=>f.l!=='normal');if(!F.length)return null;const key=F.map(f=>f.n+':'+f.l).join('|');if(r._fpk===key)return r._fp;const txt=(r.name+' | '+r.ing.map(i=>i.n).join(' | ')).toLowerCase(),H={none:[],less:[],more:[]};F.forEach(f=>{const re=dlRe(f.n);if(re&&re.test(txt))H[f.l].push(f.n)});r._fp=H;r._fpk=key;return H}
+foodHits.v=0;
+const hasNone=r=>{const H=foodHits(r);return H&&H.none.length?H.none[0]:null},hasDislike=r=>{const H=foodHits(r);return H&&(H.none[0]||H.less[0])||null},hasMore=r=>{const H=foodHits(r);return H&&H.more.length?H.more[0]:null};
+const dislikeHTML=()=>`<div class="lab" style="margin-top:10px">Food preferences</div><form id="dlf" class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="dli" placeholder="e.g. mushrooms, salmon, chicken" autocomplete="off" style="flex:1" aria-label="Add a food"><select id="dll" aria-label="How often" style="width:96px">${FPL.map(([k,l])=>`<option value="${k}" ${k==='less'?'selected':''}>${l}</option>`).join('')}</select><button>Add</button></form>
+ ${fprefs().map((f,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0;margin-top:4px"><b style="flex:1;font-weight:600">${esc(f.n)}</b><div class="seg" style="display:flex;gap:2px">${FPL.map(([k,l])=>`<button class="chip" style="padding:0 8px;min-height:34px;margin:0" data-act="fplev" data-i="${i}" data-l="${k}" aria-pressed="${f.l===k}">${l}</button>`).join('')}</div><button class="ghost" data-act="dldel" data-i="${i}" aria-label="Remove ${esc(f.n)}" style="padding:0 6px">✕</button></div>`).join('')}
+ <p class="lab" style="margin:4px 0 0">None: never planned. Less: planned less often. More: planned more often. Recipes sort to match.</p>`;
+
 const nopes=()=>Array.isArray(st.settings.nope)?st.settings.nope:[],isNope=r=>!!r&&nopes().includes(r.id);
 const favs=()=>Array.isArray(st.settings.favs)?st.settings.favs:[],isFav=r=>!!r&&(r.custom||favs().includes(r.id));
 const PREFS=[['lowDairy','Less dairy'],['lowSugar','Low sugar'],['lowCarb','Lower carb']];
@@ -1143,13 +1149,13 @@ const prefChips=()=>PREFS.map(([k,l])=>`<button class="chip" data-act="mpref" da
 const macroTxt=(r,sv=1)=>[r.c!=null?Math.round(r.c*sv)+' g carbs':'',r.f!=null?Math.round(r.f*sv)+' g fat':''].filter(Boolean).join(' · ');
 function dayTotals(d){const Pd=st.mealPlan[d]||{};let k=0,p=0,c=0,f=0;MEALS.forEach(([s])=>{const x=Pd[s],r=x&&recipeById(x.r),m=x&&(x.s||1);if(r){k+=r.k*m;p+=r.p*m;c+=(r.c||0)*m;f+=(r.f||0)*m}});return{k:Math.round(k),p:Math.round(p),c:Math.round(c),f:Math.round(f)}}
 const weekDays=ws=>[...Array(7)].map((_,i)=>{const x=new Date(ws+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
-function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();{const ok=r=>fitsDiet(r)&&prefOK(r)&&!hasDislike(r);L=[...L.filter(r=>ok(r)&&isFav(r)),...L.filter(r=>ok(r)&&!isFav(r)&&!isNope(r)),...L.filter(r=>!ok(r)&&!isNope(r)),...L.filter(isNope)]}
+function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();{const ok=r=>fitsDiet(r)&&prefOK(r)&&!hasDislike(r);L=[...L.filter(r=>ok(r)&&isFav(r)),...L.filter(r=>ok(r)&&!isFav(r)&&!isNope(r)&&hasMore(r)),...L.filter(r=>ok(r)&&!isFav(r)&&!isNope(r)&&!hasMore(r)),...L.filter(r=>!ok(r)&&!isNope(r)),...L.filter(isNope)]}
  if(mealPick){if(!recAll)L=L.filter(r=>r.meal===mealPick.s)}
  else{const f=recFilter,mm={Breakfast:'b',Lunch:'l',Dinner:'d',Snack:'s'};
   if(mm[f])L=L.filter(r=>r.meal===mm[f]);else if(f==='High protein')L=L.filter(r=>r.p>=25);else if(f==='Under 400 kcal')L=L.filter(r=>r.k<400);else if(f==='Low carb')L=L.filter(r=>r.c!=null&&r.c<=LOWC);else if(f==='Low sugar')L=L.filter(r=>r.sg!=null&&r.sg<=LOWS);else if(f==='500+ kcal')L=L.filter(r=>r.k>=500);else if(f==='♥ Favorites')L=L.filter(isFav);else if(f==='👎 Not for me')L=L.filter(isNope);else if(f==='Budget')L=L.filter(r=>r.cost<=3);else if(f==='Dairy-free')L=L.filter(r=>!r.dairy);else if(['Vegetarian','Vegan','Gluten-free'].includes(f))L=L.filter(r=>xTags(r.tags).includes(f.toLowerCase()));
   else if(f==='Quick')L=L.filter(r=>r.mins<=15);else if(f==='Meal prep')L=L.filter(r=>r.serv>=4);else if(f==='Mine')L=L.filter(r=>r.custom)}
  if(q)L=L.filter(r=>(r.name+' '+r.ing.map(i=>i.n).join(' ')).toLowerCase().includes(q));return L}
-function recTags(r){const t=[],x=xTags(r.tags);if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(!r.dairy&&!x.includes('vegan'))t.push('Dairy-free');if(r.c!=null&&r.c<=LOWC)t.push('Low carb');if(r.sg!=null&&r.sg<=LOWS)t.push('Low sugar');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');if(isNope(r))t.unshift('👎 Not for me');const dl=hasDislike(r);if(dl)t.push('Has '+dl);return t}
+function recTags(r){const t=[],x=xTags(r.tags);if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(!r.dairy&&!x.includes('vegan'))t.push('Dairy-free');if(r.c!=null&&r.c<=LOWC)t.push('Low carb');if(r.sg!=null&&r.sg<=LOWS)t.push('Low sugar');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');if(isNope(r))t.unshift('👎 Not for me');const dl=hasDislike(r),mo=hasMore(r);if(dl)t.push((hasNone(r)?'⛔ Has ':'Has ')+dl);else if(mo)t.push('★ Has '+mo);return t}
 function recListHTML(L,act){return (L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${isFav(r)?'<span style="color:#e0457b">♥</span> ':''}${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} · ~${esc(money(r.cost))} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>')}
 function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
  $('#view').innerHTML=`<div class="wrap"><h1>${mealRecipe?'Recipe':{plan:'Meal plan',recipes:'Recipes',grocery:'Grocery list'}[mealMode]||'Meal plan'}</h1><div id="mealc"></div></div>`;
@@ -1215,12 +1221,12 @@ function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.meal
  const items=[];Object.entries(sc).forEach(([id,sv])=>{const r=recipeById(id);if(!r)return;const f=Math.min(1,sv/r.serv)<1&&r.serv>=4?Math.ceil(sv/r.serv*2)/2:sv/r.serv;r.ing.forEach(i=>items.push({...i,q:i.q!=null?Math.round(i.q*f*100)/100:null}))});return items}
 const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b','l','d','s'];
 const cookEvery=()=>[1,2,3].includes(+st.settings.cookEvery)?+st.settings.cookEvery:2;
-function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{const U=used.filter(x=>x.s===s).slice(CE===1?-5:-2).map(x=>x.id);let O=R.filter(r=>r.meal===s&&!U.includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
  const days=weekDays(ws),have=new Set();days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r)r.keys.forEach(k=>have.add(k))}));
  const B={};// current batch per slot: {r,sv,left}
  const pick=(s,d,aim,room)=>{let best=null;const O0=opts(s),FV=O0.filter(r=>isFav(r)&&!used.some(u=>u.id===r.id));for(const O of [FV,O0]){best=null;O.forEach(r=>{const nw=r.keys.filter(k=>!have.has(k)).length;(s==='s'?[1,1.5,2]:[1,1.5,2,2.5,3]).forEach(sv=>{const kc=r.k*sv;if(room!=null&&kc>room)return;
-   const sc=(aim!=null?Math.abs(kc-aim):0)+h(d+s+r.id)%50+(sv>1?20*sv+(sv>2?40:0):0)+nw*(CE===1?10:18)+r.cost*sv*8-(isFav(r)?60:0)+(hasDislike(r)?150:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
+   const sc=(aim!=null?Math.abs(kc-aim):0)+h(d+s+r.id)%50+(sv>1?20*sv+(sv>2?40:0):0)+nw*(CE===1?10:18)+r.cost*sv*8-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
   if(!best&&room!=null){const O=opts(s);if(O.length){const r=O.reduce((a,b)=>b.k<a.k?b:a);best={r,sv:1,kc:r.k}}}return best};
  const place=(Pd,s,c,lo)=>{Pd[s]=lo?{r:c.r.id,s:c.sv,lo:1}:{r:c.r.id,s:c.sv};if(!lo){used.push({s,id:c.r.id});c.r.keys.forEach(k=>have.add(k));B[s]={r:c.r,sv:c.sv,kc:c.r.k*c.sv,left:CE-1}}else B[s].left--;n++};
  days.filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
@@ -1289,9 +1295,12 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=f
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');if(!b)return;const f=FOODS[+b.dataset.i],n=Math.max(.25,num($('#fdn').value)||1),U=snap();
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
-V0.addEventListener('submit',ev=>{if(ev.target.id!=='dlf')return;ev.preventDefault();const v=($('#dli').value||'').split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)return;
- const D=[...dislikes()];v.forEach(x=>{if(!D.some(y=>dlTerm(y)===dlTerm(x)))D.push(x)});st.settings.dislikes=D;save();render();const n=allRecipes().filter(hasDislike).length;toast(n+' recipe'+(n===1?'':'s')+' will come up less often');setTimeout(()=>{const i=$('#dli');i&&i.focus()},50)});
-V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=dldel]');if(!b)return;const U=snap(),D=[...dislikes()],t=D.splice(+b.dataset.i,1)[0];st.settings.dislikes=D;save();render();U('Removed '+t)});
+V0.addEventListener('submit',ev=>{if(ev.target.id!=='dlf')return;ev.preventDefault();const v=($('#dli').value||'').split(',').map(x=>x.trim()).filter(Boolean),l=$('#dll').value||'less';if(!v.length)return;
+ const F=fprefs();v.forEach(x=>{const e=F.find(y=>dlTerm(y.n)===dlTerm(x));e?e.l=l:F.push({n:x,l})});foodHits.v++;save();render();const n=allRecipes().filter(r=>v.some(x=>{const re=dlRe(x);return re&&re.test((r.name+' | '+r.ing.map(i=>i.n).join(' | ')))})).length;
+ toast(n+' recipe'+(n===1?' has':'s have')+' '+(v.length>1?'these':'it')+({none:' and won’t be planned',less:' and will come up less',more:' and will come up more',normal:''})[l]);setTimeout(()=>{const i=$('#dli');i&&i.focus()},50)});
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fplev]');if(!b)return;const F=fprefs(),f=F[+b.dataset.i];if(!f)return;f.l=b.dataset.l;foodHits.v++;save();render()});
+
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=dldel]');if(!b)return;const U=snap(),F=fprefs(),t=F.splice(+b.dataset.i,1)[0];foodHits.v++;save();render();U('Removed '+(t&&t.n))});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mcook]');if(!b)return;st.settings.cookEvery=+b.dataset.v;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfillto]');if(!b)return;st.settings.fillTo=b.dataset.v;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mpref]');if(!b)return;const k=b.dataset.k;st.settings[k]=!st.settings[k];save();render()});
@@ -1310,7 +1319,7 @@ function profileDone(){const p=prof();return !!(+p.age&&+p.hcm&&+p.w&&st.setting
 function meSummary(){const p=prof(),kt=st.settings.kcalT,pt=st.settings.protT,FS=fillSet(),gl=(goals().find(x=>+x[0]===+p.goal)||[0,'Not set'])[1],
  Dn=(DIETS.find(d=>d[0]===(st.settings.diet||''))||[0,'Everything'])[1],N={MO:'Mon',TU:'Tue',WE:'Wed',TH:'Thu',FR:'Fri',SA:'Sat',SU:'Sun'},days=(st.settings.days||[]);
  return [['Goal',gl],['Daily calories',kt?Number(kt).toLocaleString()+' limit'+(kLo()?' · '+kLo().toLocaleString()+' faster':''):'Not set'],['Daily protein',pt?pt+' g':'Not set'],['Goal weight',st.settings.goal?st.settings.goal+' '+st.settings.unit:'Not set'],
-  ['Training',(st.settings.target||1)+'× a week'+(days.length?' · '+['MO','TU','WE','TH','FR','SA','SU'].filter(d=>days.includes(d)).map(d=>N[d]).join(', '):'')],['Eating',Dn+(dislikes().length?' · less '+dislikes().join(', '):'')+' · '+(MEALS.filter(([s])=>FS.includes(s)).map(x=>x[1]).join(', ')||'no meals')]]}
+  ['Training',(st.settings.target||1)+'× a week'+(days.length?' · '+['MO','TU','WE','TH','FR','SA','SU'].filter(d=>days.includes(d)).map(d=>N[d]).join(', '):'')],['Eating',Dn+(fprefs().some(f=>f.l!=='normal')?' · '+fprefs().filter(f=>f.l!=='normal').map(f=>({none:'no ',less:'less ',more:'more '})[f.l]+f.n).join(', '):'')+' · '+(MEALS.filter(([s])=>FS.includes(s)).map(x=>x[1]).join(', ')||'no meals')]]}
 function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
  $('#view').innerHTML=`<div class="wrap"><h1>Me</h1>
  <div class="card mesum"><div class="ex-top"><b>Your goals</b>${done?'<span class="lab">✓ Set up</span>':''}</div><div class="sumg">${meSummary().map(([l,v])=>`<div><span class="lab">${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
@@ -1444,7 +1453,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='3.6',APP_NOTE='Heart recipes you like, thumbs-down ones you don’t, and list foods you don’t love so meal plans use them less';
+const APP_VER='3.7',APP_NOTE='Food preferences: set any food to None, Less, Normal or More, and meal plans follow it';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
