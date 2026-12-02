@@ -1,6 +1,7 @@
 /* Littlespring · Pictures and GIFs, program phases, reminders, body, timer, levels, units, calorie calculator, pain finder, swaps. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v3: pictures, prompts, program, reminders, body, timer ---------- */
-const PIC={db:null,cache:{}},BUNDLED=Object.fromEntries(LIB.map(e=>[e.name,'img/'+String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.gif']));
+const HAVE_GIF=new Set(["ankle-circles", "bench-step-ups-steady-pace", "bird-dog", "brisk-walk", "cat-cow", "chest-supported-rear-delt-fly", "chest-supported-row", "childs-pose", "clamshell", "dead-bug", "dumbbell-bench-press", "dumbbell-calf-raise", "glute-bridge", "goblet-box-squat", "half-kneeling-hip-flexor-stretch", "hamstring-bridge-heels-on-bench", "hip-thrust-back-on-bench", "incline-dumbbell-press", "incline-y-raise", "knee-to-chest-stretch", "lat-pulldown", "lying-hamstring-stretch", "lying-triceps-extension", "march-in-place", "neutral-grip-dumbbell-press", "plank-on-bench", "push-up-hands-on-bench", "seated-dumbbell-curl", "seated-dumbbell-shoulder-press", "seated-hammer-curl", "seated-knee-extension-no-weight", "seated-lateral-raise", "seated-leg-extension-band-or-machine", "seated-marching", "seated-overhead-triceps-extension", "seated-thoracic-rotation", "side-lying-leg-raise", "side-plank-knees", "single-arm-row-hand-on-bench", "single-leg-glute-bridge", "split-squat-hand-on-bench", "stationary-bike", "step-up-onto-bench", "suitcase-hold", "wall-push-up", "wall-sit", "wrist-and-forearm-stretch"]);
+const PIC={db:null,cache:{}},BUNDLED=Object.fromEntries(LIB.filter(e=>HAVE_GIF.has(String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))).map(e=>[e.name,'img/'+String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.gif']));
 function picDB(){return PIC.db||(PIC.db=new Promise((res,rej)=>{const r=indexedDB.open('wlog_pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{const rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){PIC.cache[c.key]=c.value;c.continue()}else res()};rq.onerror=()=>res()})}catch(e){}}
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
@@ -53,8 +54,8 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
  <a class="btn" href="${esc(bl)}" target="_blank" rel="noopener">Add weekly backup reminder (Sundays, 7 PM)</a></div>`}
 
 let bodyMode='weight',foodDay=null;
-function vBody(){if(!['weight','sleep','back','photos','mind'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Mind'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMindPage}[bodyMode]||vWeight)()}
+function vBody(){if(!['weight','sleep','back','photos','mind','yoga'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Mind',yoga:'Yoga'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMindPage,yoga:vYoga}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
@@ -375,7 +376,7 @@ V0.addEventListener('change',ev=>{const t=ev.target;
 /* ---------- v7: pain anywhere + pain finder ---------- */
 const AREAS=['Lower back','Neck & upper back','Shoulders','Elbows & wrists','Hips','Knees','Ankles & feet'];
 const allAreas=()=>[...AREAS,...(st.settings.customAreas||[]).filter(a=>!AREAS.includes(a))];
-const LOAD={'Goblet box squat':['Knees','Hips'],'Split squat (hand on bench)':['Knees','Hips','Ankles & feet'],'Step-up onto bench':['Knees','Hips','Ankles & feet'],'Wall sit':['Knees'],'Dumbbell calf raise':['Ankles & feet'],'Seated leg extension (band or machine)':['Knees'],
+const LOAD={'Half forward fold':['Lower back'],'Low lunge':['Knees','Hips'],'Warrior II':['Knees','Hips'],'Tree pose (wall support)':['Ankles & feet','Knees'],'Puppy pose':['Shoulders'],'Thread the needle':['Neck & upper back','Shoulders'],'Sphinx pose':['Lower back'],'Bridge pose':['Lower back','Hips'],'Reclined figure-4':['Hips','Knees'],'Happy baby':['Hips'],'Reclined bound angle':['Hips'],'Legs up the wall':[],'Easy seat breathing':['Hips'],'Goblet box squat':['Knees','Hips'],'Split squat (hand on bench)':['Knees','Hips','Ankles & feet'],'Step-up onto bench':['Knees','Hips','Ankles & feet'],'Wall sit':['Knees'],'Dumbbell calf raise':['Ankles & feet'],'Seated leg extension (band or machine)':['Knees'],
  'Glute bridge':['Hips'],'Single-leg glute bridge':['Hips','Lower back'],'Hip thrust (back on bench)':['Hips','Lower back'],'Side-lying leg raise':['Hips'],'Clamshell':['Hips'],
  'Dumbbell bench press':['Shoulders','Elbows & wrists'],'Incline dumbbell press':['Shoulders','Elbows & wrists'],'Push-up (hands on bench)':['Shoulders','Elbows & wrists'],'Seated dumbbell shoulder press':['Shoulders','Neck & upper back','Elbows & wrists'],'Seated lateral raise':['Shoulders'],
  'Chest-supported row':['Elbows & wrists'],'Single-arm row (hand on bench)':['Elbows & wrists','Shoulders','Lower back'],'Chest-supported rear-delt fly':['Shoulders'],'Incline Y-raise':['Shoulders','Neck & upper back'],'Lat pulldown':['Shoulders','Elbows & wrists'],
@@ -463,7 +464,7 @@ V0.addEventListener('change',async ev=>{const t=ev.target;if(t.id!=='bulkpic'||!
  t.value='';renderLibList();
  await ask(`Added ${ok.length} GIF${ok.length===1?'':'s'}.`+(miss.length?`\n\nThese didn’t match an exercise name:\n${miss.join('\n')}\n\nRename them to match, like goblet-box-squat.gif, or add them one at a time.`:'')+(bad.length?`\n\nCouldn’t read (too big or broken):\n${bad.join('\n')}`:''),'OK')});
 /* ---------- v9: swap today ---------- */
-const CARDIO=[['Walk','🚶'],['Jog','🏃'],['Bike','🚴'],['Elliptical','⚙️'],['Swim','🏊'],['Hike','🥾'],['Sports','⚽'],['Other','✨']];
+const CARDIO=[['Walk','🚶'],['Yoga','🧘'],['Jog','🏃'],['Bike','🚴'],['Elliptical','⚙️'],['Swim','🏊'],['Hike','🥾'],['Sports','⚽'],['Other','✨']];
 const cardioIcon=k=>(CARDIO.find(c=>c[0]===k)||['','✨'])[1];
 let altMode=null,altKind='Walk',altScroll=false;
 function altHTMLw(){const P=st.plan.name;

@@ -12,8 +12,8 @@ const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
 const tgtTxt=e=>`${e.sets} × ${e.reps}${e.unit==='reps'?'':e.unit==='sec'?' sec':' '+e.unit}`;
 
 /* ---------- exercise library: all chosen to go easy on the lower back ---------- */
-const CATS=['Legs','Glutes & hips','Push','Pull','Arms','Core','Cardio','Mobility'];
-const CATC={'Legs':'#2f5bea','Glutes & hips':'#8b5cf6','Push':'#e0569b','Pull':'#0ea5a4','Arms':'#f08a24','Core':'#d93b3b','Cardio':'#17875a','Mobility':'#64748b'};
+const CATS=['Legs','Glutes & hips','Push','Pull','Arms','Core','Cardio','Mobility','Yoga'];
+const CATC={'Legs':'#2f5bea','Glutes & hips':'#8b5cf6','Push':'#e0569b','Pull':'#0ea5a4','Arms':'#f08a24','Core':'#d93b3b','Cardio':'#17875a','Mobility':'#64748b','Yoga':'#2E7D52'};
 const X=(cat,name,eq,sets,reps,unit,w,cue,note)=>({cat,name,eq,sets,reps,unit,weighted:w>0,w,cue,note:note||''});
 const LIB=[
 X('Legs','Goblet box squat','Dumbbell + bench',2,10,'reps',15,'Dumbbell at your chest, sit back to the bench, stand tall. Keep your chest up.'),
@@ -64,7 +64,24 @@ X('Legs','Seated knee extension (no weight)','Bench',2,12,'per side',0,'Sit tall
 X('Cardio','Seated marching','Bench',1,3,'min',0,'Sit tall and march your knees up and down, swinging your arms. Easy on knees and feet.'),
 X('Mobility','Seated thoracic rotation','Bench',1,6,'per side',0,'Sit tall, arms crossed on your chest, slowly turn your upper body side to side.'),
 X('Mobility','Ankle circles','None',1,10,'per side',0,'Seated, lift one foot and draw slow circles in both directions.'),
-X('Mobility','Wrist and forearm stretch','None',1,30,'per side',0,'Arm straight, gently pull the fingers back, then down. No bouncing.')];
+X('Mobility','Wrist and forearm stretch','None',1,30,'per side',0,'Arm straight, gently pull the fingers back, then down. No bouncing.'),
+X('Yoga','Mountain pose','None',1,30,'sec',0,"Stand tall, feet hip-width, arms relaxed by your sides. Lengthen the crown of your head up and breathe slowly."),
+X('Yoga','Standing side bend','None',1,20,'per side',0,"Reach one arm overhead and lean gently to the opposite side. Keep both feet grounded and hips level."),
+X('Yoga','Half forward fold','None',1,30,'sec',0,"Soft knees, hinge at the hips and rest your hands on your thighs or shins. Keep your back long, not rounded."),
+X('Yoga','Low lunge','Floor',1,30,'per side',0,"Back knee down on a soft surface, front knee over the ankle. Lift your chest and sink your hips forward gently."),
+X('Yoga','Warrior II','None',1,30,'per side',0,"Wide stance, front knee bent over the ankle, back leg straight. Arms reach out at shoulder height, gaze over the front hand."),
+X('Yoga','Tree pose (wall support)','Wall',1,30,'per side',0,"Stand next to a wall for balance. Rest one foot on the opposite ankle or calf, never on the knee. Hands at your chest."),
+X('Yoga','Puppy pose','Floor',1,30,'sec',0,"From hands and knees, walk your hands forward and lower your chest toward the floor, hips over knees."),
+X('Yoga','Thread the needle','Floor',1,30,'per side',0,"From hands and knees, slide one arm under your chest and rest that shoulder and cheek down. Breathe into the upper back."),
+X('Yoga','Sphinx pose','Floor',1,30,'sec',0,"Lie on your stomach, elbows under shoulders, forearms down. Lift your chest gently. Skip it if your lower back pinches."),
+X('Yoga','Bridge pose','Floor',1,20,'sec',0,"On your back, knees bent, feet flat. Press through your feet and lift your hips. Keep your ribs down, no arching."),
+X('Yoga','Reclined figure-4','Floor',1,30,'per side',0,"On your back, cross one ankle over the opposite knee and gently pull the bottom thigh toward you."),
+X('Yoga','Supine twist','Floor',1,30,'per side',0,"On your back, knees bent, let both knees fall to one side. Arms out wide, shoulders stay down."),
+X('Yoga','Happy baby','Floor',1,30,'sec',0,"On your back, hold the outsides of your feet with knees wide toward your armpits. Rock gently side to side."),
+X('Yoga','Reclined bound angle','Floor',1,60,'sec',0,"On your back, soles of the feet together and knees falling open. Support the knees with pillows if needed."),
+X('Yoga','Legs up the wall','Wall',1,120,'sec',0,"Lie with your hips near a wall and rest your legs up it. Arms relaxed, breathe slowly."),
+X('Yoga','Easy seat breathing','Floor',1,60,'sec',0,"Sit cross-legged on a cushion, spine tall, hands on knees. Breathe in for 4, out for 6."),
+X('Yoga','Savasana','Floor',1,180,'sec',0,"Lie flat on your back, arms by your sides, palms up. Let your whole body go heavy and simply rest.")];
 const LBY=Object.fromEntries(LIB.map(e=>[e.name,e]));
 const EQUIP=[['dumbbells','Dumbbells'],['bench','Bench'],['machines','Gym machines']];
 const myEq=()=>Array.isArray(st.settings.equip)?st.settings.equip:['dumbbells','bench'];
@@ -72,6 +89,10 @@ const eqNeeds=e=>{const q=String(e.eq||'').toLowerCase(),n=[];if(q.includes('dum
 const eqOK=e=>!e||eqNeeds(e).every(x=>myEq().includes(x));
 const fromLib=n=>({id:nid(),...clone(LBY[n])});
 const ROUTINES=[
+{g:'Yoga',name:'Morning wake-up yoga',mins:10,desc:'Gentle standing poses to wake up the body.',ex:['Mountain pose','Standing side bend','Half forward fold','Low lunge','Warrior II','Tree pose (wall support)','Cat-cow','Child’s pose']},
+{g:'Yoga',name:'Back relief yoga',mins:14,desc:'Slow floor poses that ease a stiff lower back.',ex:['Cat-cow','Child’s pose','Thread the needle','Sphinx pose','Reclined figure-4','Supine twist','Bridge pose','Happy baby','Savasana']},
+{g:'Yoga',name:'Bedtime wind-down yoga',mins:13,desc:'Calm, restful poses to get ready for sleep.',ex:['Easy seat breathing','Puppy pose','Child’s pose','Supine twist','Happy baby','Reclined bound angle','Legs up the wall','Savasana']},
+{g:'Yoga',name:'Desk break yoga',mins:5,desc:'Five minutes, standing, no mat needed.',ex:['Mountain pose','Standing side bend','Half forward fold','Tree pose (wall support)']},
 {g:'Full body',name:'Full Body A',mins:30,desc:'Your starting plan: squat, press, row, bridge, core.',ex:['Goblet box squat','Dumbbell bench press','Chest-supported row','Glute bridge','Dead bug']},
 {g:'Full body',name:'Full Body B',mins:30,desc:'Same muscles, different moves. Alternate with A.',ex:['Split squat (hand on bench)','Incline dumbbell press','Single-arm row (hand on bench)','Hip thrust (back on bench)','Bird dog']},
 {g:'Full body',name:'Full Body C',mins:35,desc:'Adds shoulders and a carry-style core hold.',ex:['Step-up onto bench','Push-up (hands on bench)','Chest-supported row','Seated dumbbell shoulder press','Suitcase hold','Side plank (knees)']},
@@ -92,7 +113,7 @@ const LS='wlog_v1',LSD='wlog_draft';
 let storageOK=true;
 const NUMSET=['kcalT','kcalLo','protT','goal','target','budget','waterGoal','walkGoal','fastGoal','treatEvery','treatKcal','medLen','medVol','medBell','cookEvery','phase','lastBackup','lastAutoBk','apSnooze'];
 function cleanSettings(S){S=S&&typeof S==='object'&&!Array.isArray(S)?S:{};NUMSET.forEach(k=>{if(S[k]==null||S[k]==='')return;const v=+S[k];S[k]=isFinite(v)?v:null});if(!['lb','kg'].includes(S.unit))delete S.unit;if(S.theme&&!['auto','light','dark'].includes(S.theme))delete S.theme;return S}
-function normalize(o){o=o?clone(o):{};o.settings=cleanSettings(o.settings);if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],water:o.water&&typeof o.water==='object'&&!Array.isArray(o.water)?o.water:{},moods:Array.isArray(o.moods)?o.moods:[],journal:Array.isArray(o.journal)?o.journal:[],medit:Array.isArray(o.medit)?o.medit:[],grat:Array.isArray(o.grat)?o.grat:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
+function normalize(o){o=o?clone(o):{};o.settings=cleanSettings(o.settings);if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],water:o.water&&typeof o.water==='object'&&!Array.isArray(o.water)?o.water:{},moods:Array.isArray(o.moods)?o.moods:[],journal:Array.isArray(o.journal)?o.journal:[],yogaFlows:Array.isArray(o.yogaFlows)?o.yogaFlows.filter(f=>f&&Array.isArray(f.ex)).map(f=>({id:String(f.id||''),name:String(f.name||'My flow'),desc:String(f.desc||''),ex:f.ex.map(String)})):[],medit:Array.isArray(o.medit)?o.medit:[],grat:Array.isArray(o.grat)?o.grat:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}

@@ -3,7 +3,7 @@
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Sleep',nm:'sleep'},{p:'mind',l:'Journal',nm:'notes'}],
  me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='5.2',APP_NOTE='Now called Littlespring: grow a little every day';
+const APP_VER='5.3',APP_NOTE='Yoga in Body: guided flows with a demo, hold timer and voice cue for each pose, plus build-your-own flows';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
