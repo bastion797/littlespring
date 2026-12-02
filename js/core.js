@@ -1,0 +1,99 @@
+/* Thrive · Helpers, settings, exercise library and routines. Loaded in order by index.html; all files share one global scope. */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmtD=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const wkStart=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' exercise form');
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+const tgtTxt=e=>`${e.sets} × ${e.reps}${e.unit==='reps'?'':e.unit==='sec'?' sec':' '+e.unit}`;
+
+/* ---------- exercise library: all chosen to go easy on the lower back ---------- */
+const CATS=['Legs','Glutes & hips','Push','Pull','Arms','Core','Cardio','Mobility'];
+const CATC={'Legs':'#2f5bea','Glutes & hips':'#8b5cf6','Push':'#e0569b','Pull':'#0ea5a4','Arms':'#f08a24','Core':'#d93b3b','Cardio':'#17875a','Mobility':'#64748b'};
+const X=(cat,name,eq,sets,reps,unit,w,cue,note)=>({cat,name,eq,sets,reps,unit,weighted:w>0,w,cue,note:note||''});
+const LIB=[
+X('Legs','Goblet box squat','Dumbbell + bench',2,10,'reps',15,'Dumbbell at your chest, sit back to the bench, stand tall. Keep your chest up.'),
+X('Legs','Split squat (hand on bench)','Bench',2,8,'per side',0,'Hold the bench for balance, drop the back knee straight down, torso upright.'),
+X('Legs','Step-up onto bench','Bench',2,8,'per side',0,'Whole foot on the bench, push through the heel, step down slowly.','Use a low step first if the bench is tall.'),
+X('Legs','Wall sit','Wall',2,30,'sec',0,'Back flat against the wall, knees over ankles, slide down only as far as feels good.'),
+X('Legs','Dumbbell calf raise','Dumbbell',2,15,'reps',15,'Hold a dumbbell at your side, hold a wall with the other hand, rise onto toes, lower slowly.'),
+X('Legs','Seated leg extension (band or machine)','Gym machine',2,12,'reps',30,'Sit tall against the pad, straighten the knees, lower slowly.','For the work gym.'),
+X('Glutes & hips','Glute bridge','Floor',2,12,'reps',0,'On your back, knees bent, squeeze your hips up. Pause at the top.'),
+X('Glutes & hips','Single-leg glute bridge','Floor',2,8,'per side',0,'One foot down, other knee pulled in, lift hips without twisting.'),
+X('Glutes & hips','Hip thrust (back on bench)','Dumbbell + bench',2,10,'reps',15,'Upper back on the bench, dumbbell on hips, drive up, ribs down, chin tucked.'),
+X('Glutes & hips','Side-lying leg raise','Floor',2,12,'per side',0,'Lie on your side, top leg straight, lift it slightly behind you.'),
+X('Glutes & hips','Clamshell','Floor',2,12,'per side',0,'On your side, knees bent, heels together, open the top knee without rolling back.'),
+X('Push','Dumbbell bench press','Dumbbells + bench',2,10,'reps',15,'Flat on the bench, feet planted, press both dumbbells up.'),
+X('Push','Incline dumbbell press','Dumbbells + bench',2,10,'reps',15,'Bench on a low incline, press up and slightly back.'),
+X('Push','Push-up (hands on bench)','Bench',2,8,'reps',0,'Hands on the bench, body in one line, lower your chest to the edge.','Squeeze glutes so the lower back does not sag.'),
+X('Push','Seated dumbbell shoulder press','Dumbbells + bench',2,10,'reps',10,'Bench upright, back against it, press overhead without arching.'),
+X('Push','Seated lateral raise','Dumbbells + bench',2,12,'reps',5,'Sit tall, raise dumbbells out to shoulder height, lower slowly.'),
+X('Pull','Chest-supported row','Dumbbells + bench',2,10,'reps',15,'Bench on incline, chest down on it, row both dumbbells toward your hips.'),
+X('Pull','Single-arm row (hand on bench)','Dumbbell + bench',2,10,'per side',15,'One knee and hand on the bench, back flat, pull the dumbbell to your hip.'),
+X('Pull','Chest-supported rear-delt fly','Dumbbells + bench',2,12,'reps',5,'Chest on the incline bench, arms out wide like wings, squeeze shoulder blades.'),
+X('Pull','Incline Y-raise','Dumbbells + bench',2,10,'reps',3,'Chest on the incline bench, raise light dumbbells in a Y shape.'),
+X('Pull','Lat pulldown','Gym machine',2,10,'reps',50,'Sit tall, pull the bar to your upper chest, do not lean way back.','For the work gym.'),
+X('Arms','Seated dumbbell curl','Dumbbells + bench',2,12,'reps',10,'Sit tall, elbows by your sides, no swinging.'),
+X('Arms','Seated hammer curl','Dumbbells + bench',2,12,'reps',10,'Palms facing each other, elbows still.'),
+X('Arms','Lying triceps extension','Dumbbells + bench',2,12,'reps',10,'Lie on the bench, arms up, bend elbows to lower dumbbells beside your head.'),
+X('Arms','Seated overhead triceps extension','Dumbbell + bench',2,12,'reps',10,'Bench upright, one dumbbell in both hands, lower behind your head.'),
+X('Core','Dead bug','Floor',2,6,'per side',0,'Lower opposite arm and leg slowly. Lower back stays gently pressed to the floor.'),
+X('Core','Bird dog','Floor',2,6,'per side',0,'On hands and knees, reach opposite arm and leg, keep hips level.'),
+X('Core','Side plank (knees)','Floor',2,20,'sec',0,'Knees bent, hips lifted in a straight line.'),
+X('Core','Plank on bench','Bench',2,20,'sec',0,'Forearms on the bench, body straight, squeeze glutes.','Hands raised makes it easier on the back than a floor plank.'),
+X('Core','Suitcase hold','Dumbbell',2,30,'per side',20,'Stand tall holding one dumbbell at your side. Do not lean.'),
+X('Cardio','Brisk walk','None',1,20,'min',0,'A pace where you can talk but not sing.'),
+X('Cardio','March in place','None',1,5,'min',0,'Knees up, arms swinging. Good warm-up or rest-day movement.'),
+X('Cardio','Bench step-ups (steady pace)','Bench',3,60,'sec',0,'Alternate legs at a steady rhythm.'),
+X('Cardio','Stationary bike','Gym machine',1,15,'min',0,'Easy to moderate effort, sit upright.','For the work gym.'),
+X('Mobility','Cat-cow','Floor',1,8,'reps',0,'On hands and knees, slowly round then gently arch the back.'),
+X('Mobility','Child’s pose','Floor',1,30,'sec',0,'Sit hips back toward heels, arms forward, breathe.'),
+X('Mobility','Knee-to-chest stretch','Floor',1,30,'per side',0,'On your back, hug one knee in gently.'),
+X('Mobility','Half-kneeling hip flexor stretch','Floor',1,30,'per side',0,'One knee down, tuck the pelvis, shift forward gently.'),
+X('Mobility','Lying hamstring stretch','Floor',1,30,'per side',0,'On your back, one leg up, hold behind the thigh.'),
+X('Push','Neutral-grip dumbbell press','Dumbbells + bench',2,10,'reps',15,'Lie on the bench, palms facing each other, press up. Often kinder to shoulders and wrists.'),
+X('Push','Wall push-up','Wall',2,10,'reps',0,'Hands on a wall at chest height, body straight, bend elbows to bring your chest in.'),
+X('Legs','Chair squat','Chair',2,10,'reps',0,'Feet hip-width in front of a sturdy chair. Sit back until you lightly touch it, then stand tall. Chest up, knees over toes.'),
+X('Pull','Prone Y raise','Floor',2,10,'reps',0,'Lie face down, arms overhead in a Y with thumbs up. Squeeze your shoulder blades and lift your arms a few inches. Keep your neck long.'),
+X('Legs','Hamstring bridge (heels on bench)','Bench',2,10,'reps',0,'On your back, heels on the bench, lift your hips. Works the backs of the legs without bending the knees much.'),
+X('Legs','Seated knee extension (no weight)','Bench',2,12,'per side',0,'Sit tall on the bench, slowly straighten one knee, pause, lower.'),
+X('Cardio','Seated marching','Bench',1,3,'min',0,'Sit tall and march your knees up and down, swinging your arms. Easy on knees and feet.'),
+X('Mobility','Seated thoracic rotation','Bench',1,6,'per side',0,'Sit tall, arms crossed on your chest, slowly turn your upper body side to side.'),
+X('Mobility','Ankle circles','None',1,10,'per side',0,'Seated, lift one foot and draw slow circles in both directions.'),
+X('Mobility','Wrist and forearm stretch','None',1,30,'per side',0,'Arm straight, gently pull the fingers back, then down. No bouncing.')];
+const LBY=Object.fromEntries(LIB.map(e=>[e.name,e]));
+const EQUIP=[['dumbbells','Dumbbells'],['bench','Bench'],['machines','Gym machines']];
+const myEq=()=>Array.isArray(st.settings.equip)?st.settings.equip:['dumbbells','bench'];
+const eqNeeds=e=>{const q=String(e.eq||'').toLowerCase(),n=[];if(q.includes('dumbbell'))n.push('dumbbells');if(q.includes('bench'))n.push('bench');if(q.includes('machine'))n.push('machines');return n};
+const eqOK=e=>!e||eqNeeds(e).every(x=>myEq().includes(x));
+const fromLib=n=>({id:nid(),...clone(LBY[n])});
+const ROUTINES=[
+{g:'Full body',name:'Full Body A',mins:30,desc:'Your starting plan: squat, press, row, bridge, core.',ex:['Goblet box squat','Dumbbell bench press','Chest-supported row','Glute bridge','Dead bug']},
+{g:'Full body',name:'Full Body B',mins:30,desc:'Same muscles, different moves. Alternate with A.',ex:['Split squat (hand on bench)','Incline dumbbell press','Single-arm row (hand on bench)','Hip thrust (back on bench)','Bird dog']},
+{g:'Full body',name:'Full Body C',mins:35,desc:'Adds shoulders and a carry-style core hold.',ex:['Step-up onto bench','Push-up (hands on bench)','Chest-supported row','Seated dumbbell shoulder press','Suitcase hold','Side plank (knees)']},
+{g:'Split',name:'Upper Body',mins:35,desc:'Chest, back, shoulders and arms, all seated or supported.',ex:['Dumbbell bench press','Chest-supported row','Seated dumbbell shoulder press','Chest-supported rear-delt fly','Seated dumbbell curl','Lying triceps extension']},
+{g:'Split',name:'Lower Body & Core',mins:35,desc:'Legs and glutes without loading the spine.',ex:['Goblet box squat','Step-up onto bench','Hip thrust (back on bench)','Dumbbell calf raise','Dead bug','Side plank (knees)']},
+{g:'Short on time',name:'Quick 15',mins:15,desc:'Four moves, two sets. Better than skipping.',ex:['Goblet box squat','Push-up (hands on bench)','Chest-supported row','Bird dog']},
+{g:'Short on time',name:'Cardio Burst',mins:15,desc:'Gets the heart rate up with low back stress.',ex:['March in place','Bench step-ups (steady pace)','Wall sit','Plank on bench']},
+{g:'Work gym',name:'Work Gym Full Body',mins:30,desc:'For the gym after work, if machines are free.',ex:['Stationary bike','Seated leg extension (band or machine)','Lat pulldown','Incline dumbbell press','Dead bug']},
+{g:'No equipment',name:'Bodyweight Full Body',mins:25,desc:'No weights needed: a chair, a wall and some floor space.',ex:['Chair squat','Wall push-up','Prone Y raise','Glute bridge','Bird dog','Side plank (knees)']},
+{g:'No equipment',name:'Bodyweight Quick 15',mins:15,desc:'Four moves, no equipment. Do it anywhere.',ex:['Chair squat','Wall push-up','Glute bridge','Dead bug']},
+{g:'Recovery',name:'Back Care & Mobility',mins:20,desc:'For sore days or rest days. Gentle and slow.',ex:['Cat-cow','Bird dog','Dead bug','Glute bridge','Knee-to-chest stretch','Child’s pose']},
+{g:'Recovery',name:'Hips & Hamstrings Stretch',mins:15,desc:'Tight hips and hamstrings often feed lower back pain.',ex:['Half-kneeling hip flexor stretch','Lying hamstring stretch','Clamshell','Knee-to-chest stretch','Child’s pose']}];
+const DEF_PLAN={name:ROUTINES[0].name,rest:60,warmup:'5 min: march in place, arm circles, then 10 slow sit-to-stands from the bench.',ex:ROUTINES[0].ex.map(fromLib)};
+const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:null,days:[],rtime:'16:00',phase:1,phaseAt:null,phaseSnooze:0,rot:null,voice:true,badgesSeen:null};
+
+let libAllEq=false,st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
+const LS='wlog_v1',LSD='wlog_draft';
+let storageOK=true;
+function normalize(o){o=o?clone(o):{};if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],water:o.water&&typeof o.water==='object'&&!Array.isArray(o.water)?o.water:{},moods:Array.isArray(o.moods)?o.moods:[],journal:Array.isArray(o.journal)?o.journal:[],medit:Array.isArray(o.medit)?o.medit:[],grat:Array.isArray(o.grat)?o.grat:[],treats:Array.isArray(o.treats)?o.treats:[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
+const sessions=()=>Object.values(st.logs).flat().sort((a,b)=>b.t-a.t);
+
