@@ -394,7 +394,7 @@ function vHome(){
  <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gobody" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
- <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?'Target '+esc(st.settings.kcalT)+' · ':''}<a href="#food">Log food</a></div></div>
+ <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(st.settings.kcalT)+(kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
  </div>
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one.</p></div>`;
 }
@@ -666,7 +666,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  const recent=[];for(const f of st.food.slice().reverse()){if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
- <div class="card">${meter('Calories',k,kt,'kcal')}${meter('Protein',p,pt,'g')}</div>
+ <div class="card">${meter('Calories (limit)',k,kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k)+(kLo()?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
  <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length} common foods with calories and protein.</p>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Search, e.g. chicken, banana, latte" style="flex:1" aria-label="Search the food list" autocomplete="off"><input id="fdn" inputmode="decimal" value="1" aria-label="How many portions" style="width:64px;text-align:center"></div>
  <div id="fdres"></div></div>
@@ -742,7 +742,7 @@ V0.addEventListener('click',async ev=>{
 });
 V0.addEventListener('change',async ev=>{const t=ev.target;
  if(t.dataset.pic&&t.files&&t.files[0]){try{const v=await readMedia(t.files[0]);await picSet(t.dataset.pic,v);toast('GIF added');tab==='library'?renderLibList():render()}catch(e){toast(e&&e.message==='big'?'That file is over 12 MB. Try a shorter or smaller GIF.':'Couldn’t read that file')}t.value='';return}
- if(t.id==='kt'||t.id==='pt'){st.settings[t.id==='kt'?'kcalT':'protT']=num(t.value);save();render();return}
+ if(t.id==='kt'||t.id==='pt'||t.id==='kl'){st.settings[{kt:'kcalT',pt:'protT',kl:'kcalLo'}[t.id]]=num(t.value);save();render();return}
  if(t.dataset.s==='rtime'){st.settings.rtime=t.value||'16:00';save();render();return}
  if(t.dataset.s==='phase'){st.settings.phase=+t.value;st.settings.target=st.settings.phase>=2?Math.max(2,st.settings.target||1):st.settings.target;if(st.settings.phase<3)st.settings.rot=null;else st.settings.rot=st.settings.rot||['Full Body A','Full Body B'];save();render();return}
  if(t.dataset.s==='rot'){st.settings.rot=t.value==='ab'?['Full Body A','Full Body B']:null;if(st.settings.rot&&!st.settings.rot.includes(st.plan.name))setPlanByName('Full Body A');save();render();return}
@@ -909,7 +909,7 @@ function goals(){const m=st.settings.unit==='kg';return [[0,'Keep my weight the 
 function prof(){const W=wts(),lw=W[W.length-1];return Object.assign({sex:'m',age:'',hcm:'',w:lw?lw.w:'',act:1.375,goal:-500},st.settings.prof||{})}
 function calcRes(){const p=prof(),kg=st.settings.unit==='kg',wkg=+p.w*(kg?1:LB),h=+p.hcm,a=+p.age;if(!(wkg>0&&h>0&&a>0))return null;
  const bmr=10*wkg+6.25*h-5*a+(p.sex==='f'?-161:5),tdee=bmr*(+p.act||1.2),floor=p.sex==='f'?1200:1500,raw=tdee+(+p.goal||0),target=Math.max(floor,raw);
- return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,target:Math.round(target/10)*10,floored:raw<floor,prot:Math.round(wkg*1.6/5)*5}}
+ return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,target:Math.round(target/10)*10,fast:Math.round(Math.max(floor,target-(+p.goal<0?250:500))/10)*10,floored:raw<floor,prot:Math.round(wkg*1.6/5)*5}}
 function calcHTML(){const p=prof(),m=st.settings.unit==='kg',R=calcRes(),ti=p.hcm?(+p.hcm)/2.54:null,ft=ti!=null?Math.floor(ti/12):'',inch=ti!=null?Math.round(ti-ft*12):'';
  const sel=(k,opts,v)=>`<select data-c="${k}">${opts.map(([x,l])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  return `<div class="card" id="calc"><h3>Calorie calculator</h3><p class="lab" style="margin:2px 0 0">Estimates what you burn in a day, then suggests a target for your goal.</p>
@@ -928,7 +928,7 @@ function calcHTML(){const p=prof(),m=st.settings.unit==='kg',R=calcRes(),ti=p.hc
 V0.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='usys'){setUnit(b.dataset.u);return}
- if(a==='usecalc'){const R=calcRes();if(!R)return;const U=snap();st.settings.kcalT=R.target;st.settings.protT=R.prot;save();render();U('Targets set: '+R.target+' kcal, '+R.prot+' g');return}
+ if(a==='usecalc'){const R=calcRes();if(!R)return;const U=snap();st.settings.kcalT=R.target;st.settings.kcalLo=R.fast<R.target?R.fast:null;st.settings.protT=R.prot;save();render();U('Limit '+R.target+' kcal'+(R.fast<R.target?', faster-loss '+R.fast:'')+', '+R.prot+' g protein');return}
  if(a==='walkadd'||a==='walkc'){const m=a==='walkc'?Math.round(num($('#wkm').value)||0):+b.dataset.m;if(!(m>0&&m<=600)){toast('Enter minutes walked');return}
   const U=snap(),d=today(),e=st.walks.find(w=>w.d===d);e?e.m+=m:st.walks.push({d,m});save();render();U('+'+m+' min walk logged');return}
 });
@@ -1113,6 +1113,11 @@ let mealMode='plan',mealWeek=null,mealRecipe=null,mealPick=null,recFilter='All',
 const RF=['All','Breakfast','Lunch','Dinner','Snack','High protein','Low carb','Low sugar','500+ kcal','Under 400 kcal','Vegetarian','Vegan','Gluten-free','Dairy-free','Quick','Meal prep','Mine'];
 const DIETS=[['','Everything'],['vegetarian','Vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
 const fitsDiet=r=>!st.settings.diet||xTags(r.tags).includes(st.settings.diet);
+const kLo=()=>{const a=+st.settings.kcalLo||0,b=+st.settings.kcalT||0;return a&&(!b||a<b)?a:0};
+function kcalNote(k){const kt=+st.settings.kcalT||0,kl=kLo();if(!kt)return'';k=Math.round(k);
+ if(k>kt)return `<span style="color:var(--warn)">${(k-kt).toLocaleString()} over your limit</span>`;
+ if(kl&&k<=kl)return `<span style="color:var(--ok)">✓ Within faster-loss target${k<kl?' · '+(kl-k).toLocaleString()+' kcal left':''}</span>`;
+ return `<span style="color:var(--ok)">✓ Under your limit</span>${kl?' · '+(k-kl).toLocaleString()+' over faster-loss':''}`}
 const PREFS=[['lowDairy','Less dairy'],['lowSugar','Low sugar'],['lowCarb','Lower carb']];
 const prefOK=r=>{const S=st.settings;return !(S.lowDairy&&r.dairy)&&!(S.lowSugar&&r.sg!=null&&r.sg>LOWS)&&!(S.lowCarb&&r.c!=null&&r.c>LOWC)};
 const prefChips=()=>PREFS.map(([k,l])=>`<button class="chip" data-act="mpref" data-k="${k}" aria-pressed="${!!st.settings[k]}">${l}</button>`).join('');
@@ -1134,9 +1139,10 @@ function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.setti
  $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
  <label class="f" style="margin:10px 0 0"><span>Plan meals that are</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
  <div class="lab" style="margin-top:10px">Prefer meals that are</div><div style="margin:6px 0 0">${prefChips()}</div><div class="lab" style="margin-top:10px">Fill these meals</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div>
+ ${kt&&kLo()?`<div class="lab" style="margin-top:10px">Fill meals up to</div><div style="margin:6px 0 0"><button class="chip" data-act="mfillto" data-v="max" aria-pressed="${st.settings.fillTo!=='lo'}">Daily limit · ${Number(kt).toLocaleString()}</button><button class="chip" data-act="mfillto" data-v="lo" aria-pressed="${st.settings.fillTo==='lo'}">Faster loss · ${kLo().toLocaleString()}</button></div>`:''}
  <div class="row" style="margin:4px 0 10px;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
  ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
- ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>
+ ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>${T.k&&kt?'<div class="lab" style="margin:-2px 0 4px">'+kcalNote(T.k)+'</div>':''}
   ${kt&&T.k?`<div class="bar"><i style="width:${Math.min(100,T.k/kt*100)}%;background:${T.k>kt*1.05?'var(--warn)':'var(--ok)'}"></i></div>`:''}
   ${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopen" data-id="${esc(r.id)}">${esc(r.name)}<br><span class="lab">${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span></button><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}</div>`}).join('')}
  <p class="lab">Tap ✓ when you eat a meal and it’s added to your food log. Tap ×1 to change servings.</p>`}
@@ -1187,7 +1193,7 @@ function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
 function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.mealPlan[d]||{};MEALS.forEach(([s])=>{const x=Pd[s];if(x&&x.r)sc[x.r]=(sc[x.r]||0)+(x.s||1)})});
  const items=[];Object.entries(sc).forEach(([id,sv])=>{const r=recipeById(id);if(!r)return;const f=Math.min(1,sv/r.serv)<1&&r.serv>=4?Math.ceil(sv/r.serv*2)/2:sv/r.serv;r.ing.forEach(i=>items.push({...i,q:i.q!=null?Math.round(i.q*f*100)/100:null}))});return items}
 const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b','l','d','s'];
-function autoFill(){const FS=fillSet(),ws=mealWeek,kt=+st.settings.kcalT||0,base=allRecipes().filter(fitsDiet),R=base.filter(prefOK),used=[];let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(fitsDiet),R=base.filter(prefOK),used=[];let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{let O=R.filter(r=>r.meal===s&&!used.slice(-6).includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
  weekDays(ws).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
   if(!kt){main.forEach(s=>{const O=opts(s);if(!O.length)return;const r=O[(h(d+s)+n)%O.length];Pd[s]={r:r.id,s:1};used.push(r.id);n++});
@@ -1254,6 +1260,7 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=f
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');if(!b)return;const f=FOODS[+b.dataset.i],n=Math.max(.25,num($('#fdn').value)||1),U=snap();
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfillto]');if(!b)return;st.settings.fillTo=b.dataset.v;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mpref]');if(!b)return;const k=b.dataset.k;st.settings[k]=!st.settings[k];save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfill]');if(!b)return;const F=[...fillSet()],k=b.dataset.s,i=F.indexOf(k);i>=0?F.splice(i,1):F.push(k);st.settings.fillMeals=F;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');if(!b)return;const U=snap(),k=b.dataset.a;st.settings.customAreas=(st.settings.customAreas||[]).filter(x=>x!==k);if(painFocus===k)painFocus=null;save();render();U(k+' removed from your areas')});
@@ -1269,7 +1276,7 @@ function vFoodPage(){$('#view').innerHTML=`<div class="wrap"><h1>Food log</h1><d
 function profileDone(){const p=prof();return !!(+p.age&&+p.hcm&&+p.w&&st.settings.kcalT)}
 function meSummary(){const p=prof(),kt=st.settings.kcalT,pt=st.settings.protT,FS=fillSet(),gl=(goals().find(x=>+x[0]===+p.goal)||[0,'Not set'])[1],
  Dn=(DIETS.find(d=>d[0]===(st.settings.diet||''))||[0,'Everything'])[1],N={MO:'Mon',TU:'Tue',WE:'Wed',TH:'Thu',FR:'Fri',SA:'Sat',SU:'Sun'},days=(st.settings.days||[]);
- return [['Goal',gl],['Daily calories',kt?Number(kt).toLocaleString()+' kcal':'Not set'],['Daily protein',pt?pt+' g':'Not set'],['Goal weight',st.settings.goal?st.settings.goal+' '+st.settings.unit:'Not set'],
+ return [['Goal',gl],['Daily calories',kt?Number(kt).toLocaleString()+' limit'+(kLo()?' · '+kLo().toLocaleString()+' faster':''):'Not set'],['Daily protein',pt?pt+' g':'Not set'],['Goal weight',st.settings.goal?st.settings.goal+' '+st.settings.unit:'Not set'],
   ['Training',(st.settings.target||1)+'× a week'+(days.length?' · '+['MO','TU','WE','TH','FR','SA','SU'].filter(d=>days.includes(d)).map(d=>N[d]).join(', '):'')],['Eating',Dn+' · '+(MEALS.filter(([s])=>FS.includes(s)).map(x=>x[1]).join(', ')||'no meals')]]}
 function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
  $('#view').innerHTML=`<div class="wrap"><h1>Me</h1>
@@ -1278,8 +1285,8 @@ function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
  <h2 class="sec">1 · Body and calories</h2>
  ${calcHTML()}
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${st.settings.goal??''}" placeholder="Optional"></label>
- <div></div><label class="f" style="margin:0"><span>Calories / day</span><input id="kt" inputmode="numeric" value="${st.settings.kcalT??''}"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${st.settings.protT??''}"></label></div>
- <p class="lab" style="margin:8px 0 0">The calculator fills calories and protein for you, or type your own.</p></div>
+ <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${st.settings.kcalT??''}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${st.settings.kcalLo??''}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${st.settings.protT??''}"></label></div>
+ <p class="lab" style="margin:8px 0 0">Stay under the limit every day. On days you can, aim for the lower faster-loss target. The calculator fills these for you, or type your own.</p>${st.settings.kcalLo&&st.settings.kcalT&&+st.settings.kcalLo>=+st.settings.kcalT?'<p class="lab" style="color:var(--warn);margin:6px 0 0">The faster-loss target should be lower than the limit.</p>':''}</div>
  <h2 class="sec">2 · Training</h2>
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Workouts per week</span><input data-s="target" inputmode="numeric" value="${esc(st.settings.target)}"></label>
   <label class="f" style="margin:0"><span>Rest between sets (sec)</span><input data-s="rest" inputmode="numeric" value="${esc(P.rest)}"></label></div>
@@ -1404,7 +1411,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='3.2',APP_NOTE='Fill empty meals now fills up to your calorie target, plus less-dairy, low-sugar and lower-carb options, carb and fat estimates, and 27 new low-carb recipes';
+const APP_VER='3.3',APP_NOTE='Two calorie numbers: a daily limit to stay under and a lower faster-loss target. Fill empty meals can aim for either';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
