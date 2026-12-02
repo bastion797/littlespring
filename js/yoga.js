@@ -9,7 +9,7 @@ function vYoga(){if(YG)return vYogaPlay();const F=YFLOWS(),L=yogaLog(),wk=L.filt
  $('#bodyc').innerHTML=`<div class="card"><h3>🧘 Yoga</h3><p class="lab" style="margin:2px 0 8px">Pick a flow and follow along: each pose shows a demo, a hold timer and a voice cue, and moves on by itself. Everything is gentle and back-friendly.</p>
  <div class="sumg"><div><span class="lab">This week</span><b>${wk} min</b></div><div><span class="lab">Sessions</span><b>${L.length}</b></div></div>
  <div class="lab" style="margin-top:10px">Background sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="ysnd" data-k="${k}" aria-pressed="${(st.settings.yogaSnd||'drone')===k}">${l}</button>`).join('')}</div></div>
- ${F.map((f,i)=>`<div class="card"><div class="ex-top"><h3>${esc(f.name)}</h3><span class="lab">~${yMins(f)} min</span></div>${f.desc?`<p class="mut" style="margin:4px 0">${esc(f.desc)}</p>`:''}
+ ${soreHTML()}${F.map((f,i)=>`<div class="card"><div class="ex-top"><h3>${esc(f.name)}</h3><span class="lab">~${yMins(f)} min</span></div>${f.desc?`<p class="mut" style="margin:4px 0">${esc(f.desc)}</p>`:''}
   <div style="margin:6px 0">${f.ex.map(n=>`<span class="pill">${esc(n)}</span>`).join('')}</div><div class="row" style="gap:6px"><button class="pri" data-act="ygo" data-i="${i}">▶ Start</button>${f.mine?`<button class="ghost del" data-act="ydel" data-id="${esc(f.id)}">Delete</button>`:''}</div></div>`).join('')}
  <button class="wide" data-act="ynew">+ Build your own flow</button>
  <p class="lab" style="margin-top:10px">Move slowly and never into pain. Skip any pose that bothers your back, and check with a doctor if you have an injury.</p>`}
@@ -49,4 +49,37 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='ybmv'){yBuild.name=($('#yname')||{}).value||yBuild.name;const i=+b.dataset.i,E=yBuild.ex;[E[i-1],E[i]]=[E[i],E[i-1]];render();return}
  if(a==='ybsave'){const name=(($('#yname')||{}).value||'').trim()||'My flow',U=snap();(st.yogaFlows||(st.yogaFlows=[])).push({id:nid(),name:name.slice(0,60),desc:'Your own flow.',ex:yBuild.ex.slice(0,30)});yBuild=null;save();render();U('Flow saved');return}
  if(a==='ydel'){const U=snap();st.yogaFlows=(st.yogaFlows||[]).filter(f=>f.id!==b.dataset.id);save();render();U('Flow deleted');return}
+});
+/* ---------- exercise calories (optional eat-back) ---------- */
+const MET={Walk:3.5,Yoga:2.5,Jog:7,Bike:6,Elliptical:5,Swim:6,Hike:6,Sports:6,Other:4};
+function bodyKg(){const W=wts(),w=W.length?+W[W.length-1].w:(+prof().w||0);if(!(w>0))return 80;return st.settings.unit==='kg'?w:w/2.2046}
+function burned(d){const kg=bodyKg();let k=0;sessions().filter(s=>s.date===d).forEach(s=>{if(s.cardio){if(s.cardio.kind==='Walk')return;k+=(MET[s.cardio.kind]||4)*kg*(+s.cardio.min||+s.dur||0)/60}else k+=3.5*kg*(+s.dur||0)/60});
+ k+=3.5*kg*st.walks.filter(w=>w.d===d).reduce((a,w)=>a+(+w.m||0),0)/60;return Math.round(k)}
+const exKcal=d=>st.settings.eatBack?Math.round(burned(d)*(+st.settings.eatBack||0)):0;
+const dayBonus=d=>(isTreat(d)?treatKcal():0)+exKcal(d);
+function eatBackHTML(){const v=+st.settings.eatBack||0;return `<div class="card"><div class="lab">Exercise calories</div><p class="lab" style="margin:2px 0 8px">Workouts, yoga and walks burn extra calories. Choose how much of that to add to the day’s limit. Estimates run high, so adding back half or less is the safer choice for weight loss.</p>
+ <div class="seg">${[[0,'Off'],[.25,'25%'],[.5,'50%'],[.75,'75%']].map(([k,l])=>`<button data-act="eatback" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>${v?`<p class="lab" style="margin:8px 0 0">Today: about ${burned(today())} kcal burned, +${exKcal(today())} added to your limit.</p>`:''}</div>`}
+/* ---------- pain-aware flow ---------- */
+const RELIEF={'Lower back':['Cat-cow','Child’s pose','Knee-to-chest stretch','Supine twist','Happy baby','Legs up the wall','Savasana'],
+ 'Neck & upper back':['Easy seat breathing','Cat-cow','Thread the needle','Child’s pose','Supine twist','Savasana'],
+ 'Shoulders':['Easy seat breathing','Cat-cow','Child’s pose','Supine twist','Reclined bound angle','Savasana'],
+ 'Elbows & wrists':['Mountain pose','Standing side bend','Wrist and forearm stretch','Supine twist','Legs up the wall','Savasana'],
+ 'Hips':['Cat-cow','Child’s pose','Knee-to-chest stretch','Supine twist','Legs up the wall','Savasana'],
+ 'Knees':['Mountain pose','Standing side bend','Half forward fold','Supine twist','Legs up the wall','Savasana'],
+ 'Ankles & feet':['Ankle circles','Cat-cow','Child’s pose','Supine twist','Reclined bound angle','Legs up the wall','Savasana']};
+let ySore=null;
+function recentSore(){const cut=iso(new Date(Date.now()-3*864e5));for(const s of sessions()){if(s.date<cut)break;const P=s.pain||{};const top=Object.entries(P).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=4&&RELIEF[top[0]])return top[0]}return null}
+function soreFlow(a){return{name:'Easy on your '+a.toLowerCase(),desc:'Gentle poses that avoid straining your '+a.toLowerCase()+'.',ex:RELIEF[a].filter(n=>LBY[n])}}
+function soreHTML(){const rec=recentSore();if(ySore===null&&rec)ySore=rec;const a=ySore,f=a&&soreFlow(a);
+ return `<div class="card" style="border-left:4px solid var(--acc)"><h3>Something sore today?</h3><p class="lab" style="margin:2px 0 8px">Tap the area and get a gentle flow that avoids straining it.${rec?' Your last workout logged '+esc(rec.toLowerCase())+' pain, so it’s picked for you.':''}</p>
+ <div>${Object.keys(RELIEF).map(x=>`<button class="chip" data-act="ysore" data-a="${esc(x)}" aria-pressed="${a===x}">${esc(x)}</button>`).join('')}</div>
+ ${f?`<div style="margin-top:8px"><b>${esc(f.name)}</b> <span class="lab">~${yMins(f)} min</span><div style="margin:6px 0">${f.ex.map(n=>`<span class="pill">${esc(n)}</span>`).join('')}</div><button class="pri" data-act="ysorego">▶ Start this flow</button></div>`:''}</div>`}
+/* ---------- quick breathing ---------- */
+function breathCardHTML(){return `<div class="card"><h3>🌬️ Quick breathing</h3><p class="lab" style="margin:2px 0 8px">A short guided breath to reset stress. No sound, just follow the circle.</p>
+ ${[['box','Box 4-4-4-4','Calm and focus'],['478','Relax 4-7-8','Wind down, before sleep'],['calm','Slow 5-5','Steady and simple']].map(([k,l,d])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0"><span><b style="font-weight:600">${l}</b><br><span class="lab">${d}</span></span><span class="row" style="gap:4px;flex-wrap:nowrap">${[1,2,3].map(m=>`<button class="chip" style="margin:0" data-act="qbr" data-k="${k}" data-m="${m}">${m} min</button>`).join('')}</span></div>`).join('')}</div>`}
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='eatback'){st.settings.eatBack=+b.dataset.v||0;save();render();return}
+ if(a==='ysore'){ySore=ySore===b.dataset.a?'':b.dataset.a;render();return}
+ if(a==='ysorego'){if(ySore)yStart(soreFlow(ySore));return}
+ if(a==='qbr'){medBegin({len:+b.dataset.m,br:b.dataset.k,snd:'none'});return}
 });

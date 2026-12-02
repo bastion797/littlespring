@@ -19,7 +19,7 @@ function waterHTML(){const n=waterOn(),g=waterGoal();return `<div class="card"><
 /* ---------- Today rings ---------- */
 function ringSvg(p,c){p=Math.max(0,Math.min(1,p||0));const r=26,C=2*Math.PI*r;return `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg>`}
 const medToday=()=>medLog().filter(x=>x.d===today()).reduce((a,x)=>a+x.m,0);
-function ringsHTML(){const d=today(),F=st.food.filter(f=>f.d===d),kc=Math.round(F.reduce((a,f)=>a+(+f.k||0),0)),pr=Math.round(F.reduce((a,f)=>a+(+f.p||0),0)),kt=(+st.settings.kcalT||0)+(st.settings.kcalT&&isTreat(d)?treatKcal():0),pt=+st.settings.protT||0;
+function ringsHTML(){const d=today(),F=st.food.filter(f=>f.d===d),kc=Math.round(F.reduce((a,f)=>a+(+f.k||0),0)),pr=Math.round(F.reduce((a,f)=>a+(+f.p||0),0)),kt=(+st.settings.kcalT||0)+(st.settings.kcalT?dayBonus(d):0),pt=+st.settings.protT||0;
  const n=weekCount(wkStart(d)),tgt=st.settings.target||1,wk=st.walks.filter(w=>w.d===d).reduce((a,w)=>a+w.m,0),wg=+st.settings.walkGoal||30,F2=fastSt(),fe=F2.start!=null?Date.now()-F2.start:0,mm=medToday(),gd=grat().some(g=>g.d===d);
  const R=[{l:'Calories',v:kt?kc+'/'+kt:kc,p:kt?kc/kt:0,c:kt&&kc>kt?'var(--warn)':'var(--ok)',to:'food'},{l:'Protein',v:pt?pr+'/'+pt+' g':pr+' g',p:pt?pr/pt:0,c:'#8b5cf6',to:'food'},
   {l:'Workouts',v:n+'/'+tgt+' wk',p:n/tgt,c:'var(--acc)',to:'workout'},{l:'Walking',v:wk+'/'+wg+' min',p:wk/wg,c:'#10b981',to:'qa:walk'},
@@ -36,7 +36,7 @@ function moodCardHTML(){const m=moodOn();return `<div class="card"><div class="e
  <div class="lab" style="margin-top:8px">Energy</div><div class="row" style="gap:4px;margin-top:4px">${ENE.map((e,i)=>`<button class="chip" style="font-size:22px;margin:0;min-width:48px" data-act="moodset" data-k="e" data-v="${i+1}" aria-pressed="${m&&m.e===i+1}" aria-label="Energy ${i+1} of 5">${e}</button>`).join('')}</div>
  ${m?`<p class="lab" style="margin:8px 0 0">See what lines up with your mood in <a href="#mind" data-act="gomind" data-m="mood">Mind → Mood</a>.</p>`:''}</div>`}
 function dayFacts(d){const sl=st.sleep.find(x=>x.d===d),F=st.food.filter(f=>f.d===d),kc=F.reduce((a,f)=>a+(+f.k||0),0),kt=+st.settings.kcalT||0;
- return{sleep:sl?sl.h>=7:null,work:sessions().some(s=>s.date===d),walk:st.walks.filter(w=>w.d===d).reduce((a,w)=>a+w.m,0)>=30,cal:F.length&&kt?kc<=kt+(isTreat(d)?treatKcal():0):null,grat:grat().some(g=>g.d===d),med:medLog().some(x=>x.d===d),water:waterOn(d)>=waterGoal()}}
+ return{sleep:sl?sl.h>=7:null,work:sessions().some(s=>s.date===d),walk:st.walks.filter(w=>w.d===d).reduce((a,w)=>a+w.m,0)>=30,cal:F.length&&kt?kc<=kt+dayBonus(d):null,grat:grat().some(g=>g.d===d),med:medLog().some(x=>x.d===d),water:waterOn(d)>=waterGoal()}}
 function vMood(){const M=moods().slice().sort((a,b)=>a.d<b.d?-1:1),last=M.slice(-30),av=a=>a.reduce((x,y)=>x+y,0)/a.length;
  const T=[['sleep','7+ hours of sleep','under 7 hours'],['work','a workout day','no workout'],['walk','30+ min walking','less walking'],['cal','under your calorie limit','over your limit'],['grat','a gratitude entry','no entry'],['med','meditated','didn’t meditate'],['water','hit your water goal','missed it']];
  const rows=[];T.forEach(([k,yes,no])=>{const A=[],B=[];M.forEach(m=>{const f=dayFacts(m.d)[k];if(f==null)return;(f?A:B).push(m.m)});if(A.length>=3&&B.length>=3)rows.push({yes,no,a:av(A),b:av(B),na:A.length,nb:B.length})});
@@ -59,7 +59,7 @@ function vMindTab(){if(!['med','grat','sleep','mood','notes'].includes(mindMode)
 /* ---------- monthly report ---------- */
 let repMonth=null;
 function monthStats(m){const inM=d=>d&&d.slice(0,7)===m,W=wts(),wIn=W.filter(e=>inM(e.d)),bef=W.filter(e=>e.d<m+'-01'),w0=bef.length?bef[bef.length-1].w:wIn.length?wIn[0].w:null,w1=wIn.length?wIn[wIn.length-1].w:null;
- const F=st.food.filter(f=>inM(f.d)),fd=[...new Set(F.map(f=>f.d))],kt=+st.settings.kcalT||0,dk=fd.map(d=>F.filter(f=>f.d===d).reduce((a,f)=>a+(+f.k||0),0)),under=kt?fd.filter((d,i)=>dk[i]<=kt+(isTreat(d)?treatKcal():0)).length:null;
+ const F=st.food.filter(f=>inM(f.d)),fd=[...new Set(F.map(f=>f.d))],kt=+st.settings.kcalT||0,dk=fd.map(d=>F.filter(f=>f.d===d).reduce((a,f)=>a+(+f.k||0),0)),under=kt?fd.filter((d,i)=>dk[i]<=kt+dayBonus(d)).length:null;
  const S=sessions().filter(s=>inM(s.date)),SL=st.sleep.filter(x=>inM(x.d)),P=S.map(sessPain).filter(x=>x!=null),MD2=medLog().filter(x=>inM(x.d)),MO=moods().filter(x=>inM(x.d)),R=(st.receipts||[]).filter(r=>inM(r.d)),WA=Object.entries(st.water||{}).filter(([d])=>inM(d));
  const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
  return{w0,w1,days:fd.length,kcal:av(dk),under,work:S.length,wmin:S.reduce((a,s)=>a+(+s.dur||0),0),walk:st.walks.filter(w=>inM(w.d)).reduce((a,w)=>a+w.m,0),sleep:av(SL.map(x=>x.h)),pain:av(P),med:MD2.reduce((a,x)=>a+x.m,0),grat:grat().filter(g=>inM(g.d)).length,mood:av(MO.map(x=>x.m)),water:av(WA.map(([,n])=>n)),spend:R.reduce((a,r)=>a+r.total,0),receipts:R.length,treats:treats().filter(inM).length}}

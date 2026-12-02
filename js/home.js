@@ -51,7 +51,7 @@ function vHome(){
  <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gomind" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
- <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(+st.settings.kcalT+(isTreat(today())?treatKcal():0))+(isTreat(today())?' 🍕':kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
+ <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(+st.settings.kcalT+dayBonus(today()))+(isTreat(today())?' 🍕':kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
  </div>`};
  $('#view').innerHTML=`<section class="hero"><div class="hero-in"><div>
  <div class="eyebrow">This week</div>
@@ -269,7 +269,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){keepAwake(false);{const u=document.getElementById('undo');if(u)u.hidden=true}const h=location.hash.slice(1);if(h==='weight')bodyMode='weight';tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){keepAwake(!!((typeof YG!=='undefined'&&YG)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
