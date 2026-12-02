@@ -1093,8 +1093,11 @@ function parseQ(t){t=String(t||'').trim();if(!t)return null;let s=0;for(const p 
 function parseIng(str){return str.split(';').map(x=>{const [qu,n,sec]=x.split('|');const m=(qu||'').trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)\s*(.*)$/);
  let u=m?m[2].trim():(qu||'').trim();const base=u.split(' ')[0].toLowerCase();if(UNIT_SING[base])u=u.replace(/^\S+/,UNIT_SING[base]);return{q:m?parseQ(m[1]):null,u,n:(n||'').trim(),sec:sec||'Other'}})}
 const xTags=t=>{t=[...(t||[])];if(t.includes('vegan'))['vegetarian','dairy-free'].forEach(x=>{if(!t.includes(x))t.push(x)});return t};
-const RECIPES=RX.map(([id,name,meal,tags,serv,mins,k,p,ing,steps])=>({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')}));
-const allRecipes=()=>[...RECIPES,...st.recipes];
+const NUTR=window.THRIVE_NUTR||{},LOWC=25,LOWS=10,DAIRY_RE=/\b(milk|yogurt|cheese|feta|parmesan|cheddar|mozzarella|ricotta|butter|cream|cottage|kefir|whey|queso)\b/i,NOND_RE=/\b(almond|soy|oat|coconut|cashew|rice|peanut|sunflower|cocoa|non-?dairy|vegan)\b/i;
+const isDairyIng=n=>DAIRY_RE.test(n)&&!NOND_RE.test(n);
+function nutr(r){const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;return r}
+const RECIPES=RX.map(([id,name,meal,tags,serv,mins,k,p,ing,steps])=>nutr({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')}));
+const allRecipes=()=>[...RECIPES,...st.recipes.map(r=>r.dairy===undefined?nutr(r):r)];
 const recipeById=id=>allRecipes().find(r=>r.id===id);
 function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
  const fr=[[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾']];for(const [v,s] of fr)if(Math.abs(f-v)<.06)return (w||'')+s;return String(Math.round(q*10)/10)}
@@ -1107,29 +1110,33 @@ function guessSec(n){{const f=FOODS.find(x=>x[0].toLowerCase()===String(n).toLow
 function parseLine(l){const m=l.trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)?\s*(cups?|tbsp|tsp|oz|lbs?|g|kg|ml|cans?|cloves?|slices?|heads?|stalks?|bunch(?:es)?|pinch)?\b\.?\s*(.*)$/i);
  if(!m)return{q:null,u:'',n:l.trim(),sec:guessSec(l)};let u=(m[2]||'').toLowerCase();u=UNIT_SING[u]||u;const n=(m[3]||'').replace(/^of\s+/i,'').trim()||l.trim();return{q:parseQ(m[1]),u,n,sec:guessSec(n)}}
 let mealMode='plan',mealWeek=null,mealRecipe=null,mealPick=null,recFilter='All',recQ='',recAll=false,recServ=null,recEdit=null;
-const RF=['All','Breakfast','Lunch','Dinner','Snack','High protein','Under 400 kcal','Vegetarian','Vegan','Gluten-free','Dairy-free','Quick','Meal prep','Mine'];
+const RF=['All','Breakfast','Lunch','Dinner','Snack','High protein','Low carb','Low sugar','500+ kcal','Under 400 kcal','Vegetarian','Vegan','Gluten-free','Dairy-free','Quick','Meal prep','Mine'];
 const DIETS=[['','Everything'],['vegetarian','Vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
 const fitsDiet=r=>!st.settings.diet||xTags(r.tags).includes(st.settings.diet);
-function dayTotals(d){const Pd=st.mealPlan[d]||{};let k=0,p=0;MEALS.forEach(([s])=>{const x=Pd[s],r=x&&recipeById(x.r);if(r){k+=r.k*(x.s||1);p+=r.p*(x.s||1)}});return{k:Math.round(k),p:Math.round(p)}}
+const PREFS=[['lowDairy','Less dairy'],['lowSugar','Low sugar'],['lowCarb','Lower carb']];
+const prefOK=r=>{const S=st.settings;return !(S.lowDairy&&r.dairy)&&!(S.lowSugar&&r.sg!=null&&r.sg>LOWS)&&!(S.lowCarb&&r.c!=null&&r.c>LOWC)};
+const prefChips=()=>PREFS.map(([k,l])=>`<button class="chip" data-act="mpref" data-k="${k}" aria-pressed="${!!st.settings[k]}">${l}</button>`).join('');
+const macroTxt=(r,sv=1)=>[r.c!=null?Math.round(r.c*sv)+' g carbs':'',r.f!=null?Math.round(r.f*sv)+' g fat':''].filter(Boolean).join(' · ');
+function dayTotals(d){const Pd=st.mealPlan[d]||{};let k=0,p=0,c=0,f=0;MEALS.forEach(([s])=>{const x=Pd[s],r=x&&recipeById(x.r),m=x&&(x.s||1);if(r){k+=r.k*m;p+=r.p*m;c+=(r.c||0)*m;f+=(r.f||0)*m}});return{k:Math.round(k),p:Math.round(p),c:Math.round(c),f:Math.round(f)}}
 const weekDays=ws=>[...Array(7)].map((_,i)=>{const x=new Date(ws+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
-function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();if(st.settings.diet)L=[...L.filter(fitsDiet),...L.filter(r=>!fitsDiet(r))];
+function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();{const ok=r=>fitsDiet(r)&&prefOK(r);L=[...L.filter(ok),...L.filter(r=>!ok(r))]}
  if(mealPick){if(!recAll)L=L.filter(r=>r.meal===mealPick.s)}
  else{const f=recFilter,mm={Breakfast:'b',Lunch:'l',Dinner:'d',Snack:'s'};
-  if(mm[f])L=L.filter(r=>r.meal===mm[f]);else if(f==='High protein')L=L.filter(r=>r.p>=25);else if(f==='Under 400 kcal')L=L.filter(r=>r.k<400);else if(['Vegetarian','Vegan','Gluten-free','Dairy-free'].includes(f))L=L.filter(r=>xTags(r.tags).includes(f.toLowerCase()));
+  if(mm[f])L=L.filter(r=>r.meal===mm[f]);else if(f==='High protein')L=L.filter(r=>r.p>=25);else if(f==='Under 400 kcal')L=L.filter(r=>r.k<400);else if(f==='Low carb')L=L.filter(r=>r.c!=null&&r.c<=LOWC);else if(f==='Low sugar')L=L.filter(r=>r.sg!=null&&r.sg<=LOWS);else if(f==='500+ kcal')L=L.filter(r=>r.k>=500);else if(f==='Dairy-free')L=L.filter(r=>!r.dairy);else if(['Vegetarian','Vegan','Gluten-free'].includes(f))L=L.filter(r=>xTags(r.tags).includes(f.toLowerCase()));
   else if(f==='Quick')L=L.filter(r=>r.mins<=15);else if(f==='Meal prep')L=L.filter(r=>r.serv>=4);else if(f==='Mine')L=L.filter(r=>r.custom)}
  if(q)L=L.filter(r=>(r.name+' '+r.ing.map(i=>i.n).join(' ')).toLowerCase().includes(q));return L}
-function recTags(r){const t=[],x=xTags(r.tags);if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(x.includes('dairy-free')&&!x.includes('vegan'))t.push('Dairy-free');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');return t}
-function recListHTML(L,act){return L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>'}
+function recTags(r){const t=[],x=xTags(r.tags);if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(!r.dairy&&!x.includes('vegan'))t.push('Dairy-free');if(r.c!=null&&r.c<=LOWC)t.push('Low carb');if(r.sg!=null&&r.sg<=LOWS)t.push('Low sugar');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');return t}
+function recListHTML(L,act){return L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>'}
 function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
  $('#view').innerHTML=`<div class="wrap"><h1>${mealRecipe?'Recipe':{plan:'Meal plan',recipes:'Recipes',grocery:'Grocery list'}[mealMode]||'Meal plan'}</h1><div id="mealc"></div></div>`;
  if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
 function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.settings.kcalT;
  $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
  <label class="f" style="margin:10px 0 0"><span>Plan meals that are</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
- <div class="lab" style="margin-top:10px">Fill these meals</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div>
+ <div class="lab" style="margin-top:10px">Prefer meals that are</div><div style="margin:6px 0 0">${prefChips()}</div><div class="lab" style="margin-top:10px">Fill these meals</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div>
  <div class="row" style="margin:4px 0 10px;gap:6px"><button class="pri" data-act="mauto">✨ Fill empty meals</button><button data-act="mgroc">🛒 Make grocery list</button><button class="ghost del" data-act="mclear">Clear week</button></div>
  ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
- ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+' g':''}</span></div>
+ ${weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+kt.toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>
   ${kt&&T.k?`<div class="bar"><i style="width:${Math.min(100,T.k/kt*100)}%;background:${T.k>kt*1.05?'var(--warn)':'var(--ok)'}"></i></div>`:''}
   ${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopen" data-id="${esc(r.id)}">${esc(r.name)}<br><span class="lab">${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span></button><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}</div>`}).join('')}
  <p class="lab">Tap ✓ when you eat a meal and it’s added to your food log. Tap ×1 to change servings.</p>`}
@@ -1140,12 +1147,12 @@ function vPicker(){const {d,s}=mealPick;
  <div id="reclist">${recListHTML(recFiltered(),'mset')}</div>`}
 function vRecipes(){$('#mealc').innerHTML=`<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
  <div class="scrollx" style="margin:10px 0 2px">${RF.map(f=>`<button class="chip" data-act="rfil" data-f="${esc(f)}" aria-pressed="${recFilter===f}">${esc(f)}</button>`).join('')}</div>
- <div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories and protein are estimates per serving.</p>`}
+ <div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories, protein, carbs (net), sugar and fat are estimates per serving.</p>`}
 function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
  <div class="card"><div class="lab">${esc(MEALN[r.meal]||'')}</div><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>
- <div class="sumg"><div><span class="lab">Per serving</span><b>${esc(r.k)} kcal</b></div><div><span class="lab">Protein</span><b>${esc(r.p)} g</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
+ <div class="sumg"><div><span class="lab">Per serving</span><b>${esc(r.k)} kcal</b></div><div><span class="lab">Protein</span><b>${esc(r.p)} g</b></div>${r.c!=null?`<div><span class="lab">Net carbs</span><b>${esc(r.c)} g</b></div><div><span class="lab">Fat</span><b>~${esc(r.f)} g</b></div><div><span class="lab">Sugar</span><b>${esc(r.sg)} g</b></div>`:''}<div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
  <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
   <ul class="ing">${r.ing.map(i=>`<li>${esc(ingTxt(i,sc))}</li>`).join('')}</ul></div>
@@ -1180,17 +1187,21 @@ function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
 function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.mealPlan[d]||{};MEALS.forEach(([s])=>{const x=Pd[s];if(x&&x.r)sc[x.r]=(sc[x.r]||0)+(x.s||1)})});
  const items=[];Object.entries(sc).forEach(([id,sv])=>{const r=recipeById(id);if(!r)return;const f=Math.min(1,sv/r.serv)<1&&r.serv>=4?Math.ceil(sv/r.serv*2)/2:sv/r.serv;r.ing.forEach(i=>items.push({...i,q:i.q!=null?Math.round(i.q*f*100)/100:null}))});return items}
 const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b','l','d','s'];
-function autoFill(){const FS=fillSet();const ws=mealWeek,kt=st.settings.kcalT,R=allRecipes().filter(fitsDiet),used=[];let n=0,prep=null;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
- weekDays(ws).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={});
-  ['b','l','d'].filter(s=>FS.includes(s)).forEach(s=>{if(Pd[s])return;
-   if(s==='l'&&prep&&prep.left>0){Pd.l={r:prep.id,s:1};prep.left--;n++;return}
-   let O=R.filter(r=>r.meal===s&&!used.slice(-5).includes(r.id));if(!O.length)O=R.filter(r=>r.meal===s);if(!O.length)return;
-   const r=O[(h(d+s)+n)%O.length];Pd[s]={r:r.id,s:1};used.push(r.id);n++;if(s==='l'&&r.serv>=4)prep={id:r.id,left:Math.min(2,r.serv-1)}});
-  if(FS.includes('s')&&!Pd.s){const T=dayTotals(d);if(!kt||kt-T.k>=150){const O=R.filter(r=>r.meal==='s');if(O.length){Pd.s={r:O[(h(d)+n)%O.length].id,s:1};n++}}}});
+function autoFill(){const FS=fillSet(),ws=mealWeek,kt=+st.settings.kcalT||0,base=allRecipes().filter(fitsDiet),R=base.filter(prefOK),used=[];let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+ const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{let O=R.filter(r=>r.meal===s&&!used.slice(-6).includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
+ weekDays(ws).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
+  if(!kt){main.forEach(s=>{const O=opts(s);if(!O.length)return;const r=O[(h(d+s)+n)%O.length];Pd[s]={r:r.id,s:1};used.push(r.id);n++});
+   if(snack){const O=opts('s');if(O.length){Pd.s={r:O[(h(d)+n)%O.length].id,s:1};n++}}return}
+  let left=kt-dayTotals(d).k;
+  main.forEach((s,i)=>{const O=opts(s);if(!O.length)return;const rest=main.slice(i).reduce((a,x)=>a+W[x],0)+(snack?W.s:0),aim=left*W[s]/rest,room=left-main.slice(i+1).length*300;let best=null;
+   O.forEach(r=>[1,1.5,2].forEach(sv=>{const kc=r.k*sv;if(kc>room)return;const sc=Math.abs(kc-aim)+h(d+s+r.id)%80+(sv>1?25*sv:0);if(!best||sc<best.sc)best={r,sv,sc,kc}}));
+   if(!best){const r=O.reduce((a,b)=>b.k<a.k?b:a);best={r,sv:1,kc:r.k}}
+   Pd[s]={r:best.r.id,s:best.sv};used.push(best.r.id);left-=best.kc;n++});
+  if(snack&&left>=150){const O=opts('s');let best=null;O.forEach(r=>[1,1.5,2].forEach(sv=>{const kc=r.k*sv;if(kc>left)return;const sc=Math.abs(kc-Math.min(left,450))+h(d+r.id)%60;if(!best||sc<best.sc)best={r,sv,sc}}));if(best){Pd.s={r:best.r.id,s:best.sv};n++}}});
  return n}
 function mealsTodayHTML(){const Pd=st.mealPlan[today()]||{},has=MEALS.some(([s])=>Pd[s]&&recipeById(Pd[s].r));
  if(!has)return `<div class="card row" style="justify-content:space-between;flex-wrap:nowrap"><span><b>Today’s meals</b><br><span class="lab">Plan healthy meals and build your grocery list.</span></span><a class="btn" href="#meals" style="margin:0">Plan meals</a></div>`;
- const T=dayTotals(today());return `<div class="card"><div class="ex-top"><b>Today’s meals</b><span class="lab">${T.k.toLocaleString()} kcal · ${T.p} g</span></div>${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return r?`<div class="mrow"><span class="lab mslot">${l}</span><span style="flex:1">${esc(r.name)}</span><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${today()}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark ${esc(r.name)} eaten">✓</button></div>`:''}).join('')}<a href="#meals" style="display:block;margin-top:8px">Open meal plan</a></div>`}
+ const T=dayTotals(today());return `<div class="card"><div class="ex-top"><b>Today’s meals</b><span class="lab">${T.k.toLocaleString()} kcal · ${T.p}p · ${T.c}c · ${T.f}f g</span></div>${MEALS.map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return r?`<div class="mrow"><span class="lab mslot">${l}</span><span style="flex:1">${esc(r.name)}</span><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${today()}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark ${esc(r.name)} eaten">✓</button></div>`:''}).join('')}<a href="#meals" style="display:block;margin-top:8px">Open meal plan</a></div>`}
 function setEaten(d,s,on){const x=(st.mealPlan[d]||{})[s];if(!x)return;const r=recipeById(x.r);
  if(on&&!x.e&&r){const f={id:nid(),d,n:r.name,k:Math.round(r.k*(x.s||1)),p:Math.round(r.p*(x.s||1)*10)/10,src:'plan'};st.food.push(f);x.e=true;x.fid=f.id}
  else if(!on&&x.e){st.food=st.food.filter(f=>f.id!==x.fid);x.e=false;x.fid=null}}
@@ -1243,6 +1254,7 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=f
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');if(!b)return;const f=FOODS[+b.dataset.i],n=Math.max(.25,num($('#fdn').value)||1),U=snap();
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mpref]');if(!b)return;const k=b.dataset.k;st.settings[k]=!st.settings[k];save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=mfill]');if(!b)return;const F=[...fillSet()],k=b.dataset.s,i=F.indexOf(k);i>=0?F.splice(i,1):F.push(k);st.settings.fillMeals=F;save();render()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');if(!b)return;const U=snap(),k=b.dataset.a;st.settings.customAreas=(st.settings.customAreas||[]).filter(x=>x!==k);if(painFocus===k)painFocus=null;save();render();U(k+' removed from your areas')});
 /* ---------- v12: groups, subnav, Me ---------- */
@@ -1280,7 +1292,7 @@ function vMe(){const P=st.plan,u=esc(st.settings.unit),done=profileDone();
  ${reminderCard()}
  <h2 class="sec">3 · Eating</h2>
  <div class="card"><label class="f" style="margin-top:0"><span>Meals should be</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
- <div class="lab">Meals I eat (used by Fill empty meals)</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div></div>
+ <div class="lab">Prefer meals that are</div><div style="margin:6px 0 8px">${prefChips()}</div><div class="lab">Meals I eat (used by Fill empty meals)</div><div style="margin:6px 0 0">${MEALS.map(([s,l])=>`<button class="chip" data-act="mfill" data-s="${s}" aria-pressed="${fillSet().includes(s)}">${l}</button>`).join('')}</div></div>
  <h2 class="sec">Progress</h2>
  <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
  <h2 class="sec">Your data</h2>
@@ -1392,7 +1404,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='3.1',APP_NOTE='Check for updates button in Me, and the app now offers updates as soon as they’re ready';
+const APP_VER='3.2',APP_NOTE='Fill empty meals now fills up to your calorie target, plus less-dairy, low-sugar and lower-carb options, carb and fat estimates, and 27 new low-carb recipes';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

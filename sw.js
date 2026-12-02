@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, serve it cache-first, refresh in the background.
 // Bump CACHE on every release: that is how installed apps detect an update.
-const CACHE = 'thrive-v23';
+const CACHE = 'thrive-v24';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo-64.png', './data/recipes.js', './data/foods.js',
   './fonts/barlow-condensed-latin-600-normal.woff2', './fonts/barlow-condensed-latin-700-normal.woff2',
   './fonts/inter-latin-400-normal.woff2', './fonts/inter-latin-600-normal.woff2'];
