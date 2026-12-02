@@ -1293,9 +1293,63 @@ function grocAdd(items,src){let n=0;items.map(it=>it.q!=null&&WHOLE.includes(Str
  const ex=st.grocery.find(g=>!g.done&&gk(g.n)===key&&(g.u||'').toLowerCase()===u);
  if(ex){if(ex.q!=null&&it.q!=null)ex.q=Math.round((ex.q+it.q)*100)/100;else if(it.q!=null)ex.q=it.q;if(src&&!String(ex.src||'').includes(src))ex.src=(ex.src?ex.src+',':'')+src}
  else{st.grocery.push({id:nid(),n:it.n,q:it.q,u:it.u||'',sec:SECS.includes(it.sec)?it.sec:guessSec(it.n),done:false,src:src||''});n++}});return n}
+/* ---------- receipt scanning ---------- */
+let rcpt=null;
+const ABBR={CHKN:'chicken',CHK:'chicken',CKN:'chicken',THGH:'thigh',THGHS:'thighs',THI:'thigh',BNLS:'boneless',BNL:'boneless',SKNLS:'skinless',SKLS:'skinless',BRST:'breast',BRS:'breast',GRND:'ground',GRD:'ground',GR:'ground',TKY:'turkey',TRKY:'turkey',TRK:'turkey',BF:'beef',BEF:'beef',PRK:'pork',CHP:'chop',CHPS:'chops',SLMN:'salmon',SAL:'salmon',SHRMP:'shrimp',SHRP:'shrimp',TUN:'tuna',
+ EGG:'eggs',EGGS:'eggs',LG:'',XL:'',DZ:'dozen',DOZ:'dozen',BROC:'broccoli',BRCL:'broccoli',CAUL:'cauliflower',CALI:'cauliflower',CLFLWR:'cauliflower',AVO:'avocado',AVOC:'avocado',AVOCADOS:'avocado',BNNA:'banana',BAN:'banana',BANAN:'banana',ONI:'onion',ONIN:'onion',ONN:'onion',TOM:'tomato',TOMS:'tomatoes',CUC:'cucumber',CUKE:'cucumber',ZUCC:'zucchini',ZUC:'zucchini',
+ SPIN:'spinach',SPNCH:'spinach',LTC:'lettuce',ROM:'romaine',PEP:'pepper',PEPR:'pepper',PPR:'pepper',BELL:'bell',GRN:'green',RED:'red',YEL:'yellow',GRLC:'garlic',GAR:'garlic',LEM:'lemon',LMN:'lemon',LIM:'lime',
+ YOG:'yogurt',YGRT:'yogurt',YGT:'yogurt',GRK:'greek',MLK:'milk',ALM:'almond',ALMD:'almond',CHS:'cheese',CHSE:'cheese',BTR:'butter',
+ RCE:'rice',BRN:'brown',QNOA:'quinoa',OAT:'oats',OATS:'oats',BRD:'bread',TORT:'tortillas',TRTLA:'tortillas',FRZ:'frozen',FRZN:'frozen',FZ:'frozen',VEG:'vegetables',VEGS:'vegetables',RICED:'riced',
+ OLV:'olive',OIL:'oil',EVOO:'olive oil',BNS:'beans',BLK:'black',CHKPEA:'chickpeas',CNND:'canned',MARIN:'marinara',SCE:'sauce',SAUC:'sauce',PB:'peanut butter',ORG:'',ORGNC:'',KS:'',GV:'',SIG:'',SEL:'',FRSH:'fresh',NAT:'',WHL:'whole',WHT:'wheat',FF:'',PC:'',CT:'',OZ:'',LB:'',EA:'',BAG:'',PK:'',PKG:''};
+const RC_SKIP=/\b(SUB ?TOTAL|TOTAL|TAX|CHANGE|CASH|VISA|MASTERCARD|AMEX|DEBIT|CREDIT|BALANCE|SAVINGS|YOU SAVED|COUPON|DISCOUNT|AUTH|CARD|TEND|PAYMENT|REFUND|ITEMS SOLD|POINTS|REWARD|MEMBER|BOTTLE DEP|BAG FEE|APPROVED|ACCOUNT|TERMINAL|STORE|THANK)\b/i;
+function rcLines(text){const out=[];let total=null,pend=null;
+ String(text).split(/\n/).map(l=>l.replace(/[|_~«»]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean).forEach(l=>{
+  const wt=l.match(/(\d+[.,]\d+)\s*(?:LB|LBS|1B|Ib|lb)\b.*?@\s*\$?\s*(\d+[.,]\d{2})/i);
+  const pm=l.match(/(-?\$?\s?\d{1,4}[.,]\d{2})\s*-?\s*[A-Z*]{0,2}\s*$/i);
+  if(/\bTOTAL\b/i.test(l)&&!/SUB/i.test(l)&&pm){total=parseFloat(pm[1].replace(/[$\s]/g,'').replace(',','.'));return}
+  if(RC_SKIP.test(l))return;
+  if(wt&&!/[A-Z]{3,}/i.test(l.replace(/\bLBS?\b|\b1B\b|@|\/\s*LB/gi,''))){const lb=parseFloat(wt[1].replace(',','.'));if(out.length&&out[out.length-1].lb==null)out[out.length-1].lb=lb;else pend=lb;return}
+  if(!pm)return;let price=parseFloat(pm[1].replace(/[$\s]/g,'').replace(',','.'));if(!(price>0)||price>200)return;
+  let name=l.slice(0,pm.index).replace(/\b\d{4,}\b/g,' ').replace(/[^A-Za-z0-9 %&.\/@-]/g,' ').replace(/\s+/g,' ').trim();
+  let lb=null;if(wt){lb=parseFloat(wt[1].replace(',','.'));name=name.replace(/(\d+[.,]\d+)\s*(LBS?|1B)\b.*$/i,'').trim()}else if(pend!=null){lb=pend;pend=null}
+  const qm=name.match(/^(\d{1,2})\s*@\s*\$?\d+[.,]\d{2}\s*/)||name.match(/\s(\d{1,2})\s*@\s*\$?\d+[.,]\d{2}$/);let qty=1;if(qm){qty=+qm[1];name=name.replace(qm[0],' ').trim()}
+  if(!/[A-Za-z]{2,}/.test(name))return;out.push({t:name,price,lb,qty})});
+ return {lines:out,total}}
+function rcWords(t){return String(t).toUpperCase().split(/[^A-Z]+/).filter(Boolean).flatMap(w=>{const x=ABBR[w];return x===''?[]:(x||w.toLowerCase()).split(' ')})}
+const subseq=(a,b)=>{let i=0;for(const c of b)if(c===a[i])i++;return i===a.length};
+function wordHit(tok,w){if(tok.length<3||w.length<3||tok[0]!==w[0])return false;return w.startsWith(tok)||tok.startsWith(w)||subseq(tok,w)&&tok.length>=Math.min(4,w.length-1)}
+function rcScore(toks,name){const W=String(name).toLowerCase().replace(/\(.*?\)/g,'').split(/[^a-z]+/).filter(w=>w.length>=3&&!/^(and|with|each|fresh|large|medium|small|plain|low|lean|light|sodium|unsweetened)$/.test(w));if(!W.length)return 0;
+ let s=0;W.forEach((w,i)=>{if(toks.some(t=>wordHit(t,w)))s+=i===W.length-1?1.6:1});return s/(W.length+.6)}
+function rcMatch(line){const toks=rcWords(line.t);let best=null;st.grocery.forEach(g=>{const sc=rcScore(toks,g.n);if(sc>=.45&&(!best||sc>best.sc))best={sc,id:g.id}});return best?best.id:''}
+function rcUnitPrice(line,g){if(line.lb!=null)return ingCost({q:line.lb,u:'lb',n:g.n},1);const u=String(g.u||'').toLowerCase();
+ if(!u||/^(ea|each)$/.test(u)){const ct=line.t.match(/(\d+)\s*(CT|PK|PACK|COUNT)\b/i),dz=/\b(DZ|DOZ|DOZEN)\b/i.test(line.t);const q=ct?+ct[1]:dz?12:line.qty>1?line.qty:(g.q>=10?g.q:1);return ingCost({q,u:'',n:g.n},1)}
+ return ingCost({q:line.qty>1&&g.q==null?line.qty:g.q,u:g.u,n:g.n},1)}
+async function rcRead(file){rcpt={status:'reading',pct:0};render();
+ try{if(!window.Tesseract)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/tesseract/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('Could not load the reader. Open the app online once, then try again.'));document.head.appendChild(sc)});
+  const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('That file isn’t a photo the app can read.'));im.src=u});
+  const sc=Math.min(1,2200/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);const cx=cv.getContext('2d');cx.filter='grayscale(1) contrast(1.6) brightness(1.05)';cx.drawImage(img,0,0,cv.width,cv.height);
+  const base=new URL('vendor/tesseract/',location.href).href;
+  const w=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base+'core',langPath:base+'lang',gzip:true,logger:m=>{if(m.status==='recognizing text'&&rcpt&&rcpt.status==='reading'){const p=Math.round(m.progress*100);if(p!==rcpt.pct){rcpt.pct=p;const el=$('#rcpct');if(el)el.textContent=p+'%'}}}});
+  await w.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
+  const {data}=await w.recognize(cv);await w.terminate();
+  const R=rcLines(data.text);R.lines.forEach(l=>{l.m=rcMatch(l);l.on=!!l.m});rcpt={status:'review',...R,raw:data.text};render()}
+ catch(e){rcpt=null;render();toast(e.message||'Couldn’t read that receipt. Try a flatter, brighter photo.')}}
+function rcptHTML(){if(!rcpt)return `<label class="btn" style="cursor:pointer">🧾 Scan a receipt<input type="file" id="rcfile" accept="image/*" hidden></label>`;
+ if(rcpt.status==='reading')return `<div class="card" style="width:100%"><b>Reading your receipt… <span id="rcpct">${rcpt.pct}%</span></b><p class="lab" style="margin:4px 0 0">The first scan downloads the text reader (about 7 MB), then it works offline. Everything stays on your phone.</p></div>`;
+ const L=rcpt.lines,opts=st.grocery.slice().sort((a,b)=>a.n.localeCompare(b.n)),sum=L.reduce((a,l)=>a+l.price,0);
+ return `<div class="card" style="width:100%"><div class="ex-top"><h3>Receipt: ${L.length} item${L.length===1?'':'s'} found</h3><button class="ghost" data-act="rcx" aria-label="Cancel">✕</button></div>
+ <p class="lab" style="margin:2px 0 8px">Match each line to your list. Matched prices teach the app what things cost you, and those items get checked off.${rcpt.total?` Receipt total: <b>${money(rcpt.total)}</b>.`:''}</p>
+ ${L.length?L.map((l,i)=>`<div style="border-top:1px solid var(--line);padding:6px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:6px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="lab">${esc(l.t)}${l.lb!=null?' · '+l.lb+' lb':''}${l.qty>1?' · ×'+l.qty:''}</span><b>${money(l.price)}</b></div>
+  <select data-rc="${i}" aria-label="Match ${esc(l.t)}" style="margin-top:4px"><option value="">Not on my list / skip</option>${opts.map(g=>`<option value="${esc(g.id)}" ${l.m===g.id?'selected':''}>${esc(ingTxt(g,1))}</option>`).join('')}</select></div>`).join(''):'<p class="mut">No prices found. Try a straight, well-lit photo of just the item lines.</p>'}
+ <div class="row" style="gap:6px;margin-top:10px"><button class="pri" data-act="rcsave" ${L.some(l=>l.m)?'':'disabled'}>Save ${L.filter(l=>l.m).length} price${L.filter(l=>l.m).length===1?'':'s'}</button><button class="ghost" data-act="rcx">Cancel</button></div>
+ <details style="margin-top:6px"><summary class="lab" style="cursor:pointer">Show the text the app read</summary><pre style="white-space:pre-wrap;font-size:12px;margin:6px 0 0">${esc(rcpt.raw||'')}</pre></details></div>`}
+function rcSave(){const U=snap(),adj={...(st.settings.priceAdj||{})};let n=0;
+ rcpt.lines.forEach(l=>{if(!l.m)return;const g=st.grocery.find(x=>x.id===l.m);if(!g)return;const e=priceOf(g.n),base=rcUnitPrice(l,g);if(e&&base>0){adj[e[0]]=Math.min(10,Math.max(.1,Math.round(l.price/base*100)/100));n++}g.done=true});
+ st.settings.priceAdj=adj;const R=st.receipts||(st.receipts=[]);R.push({d:today(),total:rcpt.total||Math.round(rcpt.lines.reduce((a,l)=>a+l.price,0)*100)/100,n:rcpt.lines.length});rcpt=null;save();render();U(n+' price'+(n===1?'':'s')+' learned, items checked off')}
+function spendHTML(){const R=st.receipts||[];if(!R.length)return '';const m=today().slice(0,7),M=R.filter(r=>r.d.slice(0,7)===m),t=M.reduce((a,r)=>a+r.total,0);return `<p class="lab" style="margin:0 0 6px">🧾 Groceries this month: <b>${money(t)}</b> from ${M.length} receipt${M.length===1?'':'s'}</p>`}
 function vGrocery(){const L=st.grocery,left=L.filter(g=>!g.done).length;
  $('#mealc').innerHTML=`<form id="gf" class="row" style="flex-wrap:nowrap"><input id="gi" list="foodnames" autocomplete="off" placeholder="Add an item, e.g. 2 lb chicken breast" style="flex:1" aria-label="Add a grocery item"><datalist id="foodnames">${[...new Set([...FOODS.map(f=>f[0]),...allRecipes().flatMap(r=>r.ing.map(i=>i.n))])].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="pri">Add</button></form>
- <div class="row" style="margin:10px 0;gap:6px"><button data-act="mgroc">🛒 Add this week’s meal plan</button>${L.length?`<button data-act="gshare">Share list</button><button class="ghost del" data-act="gclr">Clear checked</button>`:''}</div>
+ <div class="row" style="margin:10px 0;gap:6px"><button data-act="mgroc">🛒 Add this week’s meal plan</button>${rcpt?'':rcptHTML()}${L.length?`<button data-act="gshare">Share list</button><button class="ghost del" data-act="gclr">Clear checked</button>`:''}</div>${rcpt?rcptHTML():''}${spendHTML()}
  ${L.length?`<p class="lab">${left} item${left===1?'':'s'} left to buy${left?' · about <b>'+money(L.filter(g=>!g.done).reduce((a,g)=>a+ingCost(g),0))+'</b>':''}</p>`:'<p class="mut">Your list is empty. Add items above, or build it from your meal plan.</p>'}
  ${SECS.map(sc=>{const I=L.filter(g=>(g.sec||'Other')===sc).sort((a,b)=>a.done-b.done||a.n.localeCompare(b.n));return I.length?`<div class="card"><h3 style="font-size:20px">${esc(sc)}</h3>${I.map(g=>`<div class="gi${g.done?' done':''}"><button class="gchk" data-act="gtog" data-id="${esc(g.id)}" aria-pressed="${g.done}" aria-label="${g.done?'Uncheck':'Check off'} ${esc(g.n)}">${g.done?'✓':''}</button><span class="gn">${esc(ingTxt(g,1))}${gEdit===g.id?`<form id="gpf" class="row" style="flex-wrap:nowrap;gap:6px;margin-top:4px"><input id="gpv" inputmode="decimal" placeholder="What you paid, $" style="flex:1;min-width:0" aria-label="What you paid for ${esc(g.n)}"><button class="pri">Save</button><button type="button" class="ghost" data-act="gpx">✕</button></form>`:priceOf(g.n)?` <button class="ghost lab" data-act="gprice" data-id="${esc(g.id)}" style="padding:0 4px;min-height:28px;text-decoration:underline dotted" aria-label="Correct the price of ${esc(g.n)}">~${money(ingCost(g))}${(st.settings.priceAdj||{})[priceOf(g.n)[0]]?' ✓':''}</button>`:''}</span>${g.done?'':`<button class="ghost" data-act="gpan" data-id="${esc(g.id)}" title="I keep this at home" aria-label="I keep ${esc(g.n)} at home" style="padding:0 6px">🏠</button>`}<button class="ghost" data-act="gdel" data-id="${esc(g.id)}" aria-label="Remove ${esc(g.n)}">✕</button></div>`).join('')}</div>`:''}).join('')}
  <details class="card" ${gPanOpen?'open':''} id="pandet"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🏠 Pantry: things you keep at home (${pantry().length})</b></summary>
@@ -1360,6 +1414,8 @@ V0.addEventListener('click',async ev=>{
  if(a==='rcancel'){recEdit=null;render();return}
  if(a==='redit'){recEdit=clone(recipeById(mealRecipe));mealRecipe=null;mealMode='recipes';render();return}
  if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
+ if(a==='rcx'){rcpt=null;render();return}
+ if(a==='rcsave'){rcSave();return}
  if(a==='gprice'){gEdit=b.dataset.id;render();setTimeout(()=>{const i=$('#gpv');i&&i.focus()},50);return}
  if(a==='gpx'){gEdit=null;render();return}
  if(a==='gpan'){const g=st.grocery.find(x=>x.id===b.dataset.id);if(!g)return;const U=snap(),P=[...pantry()];if(!P.some(t=>dlTerm(t)===dlTerm(g.n)))P.push(g.n);st.settings.pantry=P;st.grocery=st.grocery.filter(x=>!(!x.done&&inPantry(x.n)));save();render();U(g.n+' added to your pantry');return}
@@ -1390,6 +1446,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdadd]');i
  st.food.push({id:nid(),d:foodDay||today(),n:(n!==1?fmtQ(n)+' × ':'')+f[0]+' ('+f[1]+')',k:Math.round(f[2]*n),p:Math.round(f[3]*n*10)/10});save();const q=$('#fdq').value;render();const i=$('#fdq');if(i){i.value=q;$('#fdres').innerHTML=foodResults(q)}U(f[0]+' logged')});
 V0.addEventListener('submit',ev=>{const id=ev.target.id;if(id==='gpf'){ev.preventDefault();const g=st.grocery.find(x=>x.id===gEdit),v=parseFloat(String($('#gpv').value).replace(/[^\d.]/g,''));if(g&&v>0){const e=priceOf(g.n),base=ingCost(g,1);if(e&&base>0){const U=snap();st.settings.priceAdj={...(st.settings.priceAdj||{}),[e[0]]:Math.min(10,Math.max(.1,Math.round(v/base*100)/100))};gEdit=null;save();render();U('Price saved. '+e[0]+' now uses your price')}}else{gEdit=null;render()}return}
  if(id==='pnf'){ev.preventDefault();const v=($('#pni').value||'').split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)return;const P=[...pantry()];v.forEach(x=>{if(!P.some(t=>dlTerm(t)===dlTerm(x)))P.push(x)});st.settings.pantry=P;gPanOpen=true;st.grocery=st.grocery.filter(x=>!(!x.done&&inPantry(x.n)));save();render();setTimeout(()=>{const i=$('#pni');i&&i.focus()},50)}});
+V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='rcfile'&&t.files&&t.files[0]){rcRead(t.files[0]);t.value=''}if(t.dataset&&t.dataset.rc!=null&&rcpt){const l=rcpt.lines[+t.dataset.rc];if(l){l.m=t.value;render()}}});
 V0.addEventListener('toggle',ev=>{if(ev.target.id==='pandet')gPanOpen=ev.target.open;if(ev.target.id==='plset'){plOpen=ev.target.open;const l=ev.target.querySelector('summary>.lab');if(l)l.textContent=plOpen?'Close':'Edit'}},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='dlf')return;ev.preventDefault();const v=($('#dli').value||'').split(',').map(x=>x.trim()).filter(Boolean),l=$('#dll').value||'less';if(!v.length)return;
  const F=fprefs();v.forEach(x=>{const e=F.find(y=>dlTerm(y.n)===dlTerm(x));e?e.l=l:F.push({n:x,l})});foodHits.v++;save();render();const n=allRecipes().filter(r=>v.some(x=>{const re=dlRe(x);return re&&re.test((r.name+' | '+r.ing.map(i=>i.n).join(' | ')))})).length;
@@ -1553,7 +1610,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='4.0',APP_NOTE='Cook days, a pantry, prices that learn, calorie check-ins, protein tips, pain insights, an equipment setting and a tidier meal plan';
+const APP_VER='4.1',APP_NOTE='Scan grocery receipts: the app reads the prices, learns what things cost you and checks items off';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
