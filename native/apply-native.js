@@ -18,6 +18,8 @@ const mf = path.join(SRC, 'AndroidManifest.xml');
 let m = fs.readFileSync(mf, 'utf8');
 const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'];
 for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
+if (!m.includes('android:name=".LsApp"')) m = m.replace('<application', '<application\n        android:name=".LsApp"');
+if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
 fs.writeFileSync(mf, m);
 
 // 3. Version, WorkManager dependency
@@ -26,6 +28,7 @@ let g = fs.readFileSync(bg, 'utf8');
 must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
 if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"');
+g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);
 
 // 4. Keep our classes when the release build shrinks code
