@@ -1,0 +1,48 @@
+// Customizes the Android project that `npx cap add android` generates: our Java code, permissions,
+// version numbers, WorkManager, and the Littlespring icon. Usage: node apply-native.js <versionCode> <versionName>
+const fs = require('fs'), path = require('path');
+const [vc = '1', vn = '1.0'] = process.argv.slice(2);
+const A = path.join(__dirname, 'android', 'app');
+const SRC = path.join(A, 'src', 'main');
+const pkgDir = path.join(SRC, 'java', 'app', 'littlespring');
+const must = (cond, msg) => { if (!cond) { console.error('apply-native: ' + msg); process.exit(1); } };
+
+// 1. Java sources
+must(fs.existsSync(pkgDir), 'package folder not found: ' + pkgDir);
+for (const f of fs.readdirSync(path.join(__dirname, 'android-src'))) {
+  fs.copyFileSync(path.join(__dirname, 'android-src', f), path.join(pkgDir, f));
+}
+
+// 2. Permissions
+const mf = path.join(SRC, 'AndroidManifest.xml');
+let m = fs.readFileSync(mf, 'utf8');
+const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'];
+for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
+fs.writeFileSync(mf, m);
+
+// 3. Version, WorkManager dependency
+const bg = path.join(A, 'build.gradle');
+let g = fs.readFileSync(bg, 'utf8');
+must(/versionCode \d+/.test(g), 'versionCode not found');
+g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
+if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"');
+fs.writeFileSync(bg, g);
+
+// 4. Keep our classes when the release build shrinks code
+const pr = path.join(A, 'proguard-rules.pro');
+fs.appendFileSync(pr, '\n-keep class app.littlespring.** { *; }\n-keep class * extends androidx.work.ListenableWorker { <init>(...); }\n');
+
+// 5. Icon: use the Littlespring icon at every density (Android scales it)
+const icon = path.join(__dirname, '..', 'icon-512.png');
+const res = path.join(SRC, 'res');
+if (fs.existsSync(icon)) {
+  for (const d of fs.readdirSync(res)) {
+    if (!d.startsWith('mipmap-')) continue;
+    if (d.includes('anydpi')) { fs.rmSync(path.join(res, d), { recursive: true, force: true }); continue; }
+    for (const n of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) fs.copyFileSync(icon, path.join(res, d, n));
+  }
+}
+// 6. Warm splash and status bar colors
+const colors = path.join(res, 'values', 'ic_launcher_background.xml');
+if (fs.existsSync(colors)) fs.writeFileSync(colors, fs.readFileSync(colors, 'utf8').replace(/#[0-9A-Fa-f]{6}/, '#FFF2E6'));
+console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);

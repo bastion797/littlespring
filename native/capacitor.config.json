@@ -1,0 +1,17 @@
+{
+  "appId": "app.littlespring",
+  "appName": "Littlespring",
+  "webDir": "www",
+  "server": {
+    "url": "https://bastion797.github.io/workout-log/",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#FFF2E6"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#C2401C"
+    }
+  }
+}

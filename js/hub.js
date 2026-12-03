@@ -89,7 +89,7 @@ async function walkStart(gps){if(WALK.on)return;try{if(typeof DeviceMotionEvent!
 function walkStats(){const m=Math.floor((Date.now()-WALK.t0)/6e4),s=Math.floor((Date.now()-WALK.t0)/1e3)%60,mi=WALK.dist/1609.34,u=st.settings.unit==='kg';
  return`<div class="sumg"><div><span class="lab">Time</span><b>${m}:${String(s).padStart(2,'0')}</b></div><div><span class="lab">Steps</span><b>${WALK.steps.toLocaleString()}</b></div>${WALK.gps?`<div><span class="lab">Distance</span><b>${u?(WALK.dist/1000).toFixed(2)+' km':mi.toFixed(2)+' mi'}</b></div>`:''}</div>${!WALK.motion&&Date.now()-WALK.t0>4000?'<p class="lab" style="color:var(--warn)">No motion sensor readings yet. Steps may not count on this phone.</p>':''}`}
 function walkStop(){if(!WALK.on)return;window.removeEventListener('devicemotion',motionH);if(WALK.watch!=null)navigator.geolocation.clearWatch(WALK.watch);clearInterval(WALK.iv);keepAwake(false);WALK.on=false;
- const mins=Math.round((Date.now()-WALK.t0)/6e4),U=snap(),d=today();if(WALK.steps>0){HB().steps[d]=stepsOn(d)+WALK.steps;(HB().src.steps={s:'phone',at:Date.now()})}
+ const mins=Math.round((Date.now()-WALK.t0)/6e4),U=snap(),d=today();if(WALK.steps>0&&!(typeof NS!=='undefined'&&NS.steps&&NS.steps.permitted)){HB().steps[d]=stepsOn(d)+WALK.steps;(HB().src.steps={s:'phone',at:Date.now()})}
  if(mins>=1){const e=st.walks.find(w=>w.d===d);e?e.m+=mins:st.walks.push({d,m:mins})}const L=HB().walks||(HB().walks=[]);L.push({d,t:WALK.t0,mins,steps:WALK.steps,m:Math.round(WALK.dist)});if(L.length>300)L.shift();
  save();render();U(`Walk saved: ${mins} min${WALK.steps?', '+WALK.steps.toLocaleString()+' steps':''}`)}
 
@@ -123,7 +123,7 @@ let hubMsg=null,hubDays=14;
 function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
  const src=k=>S.src[k]?`<span class="lab">from ${esc(SRCN[S.src[k].s]||S.src[k].s)}</span>`:'';
  const days=[...Array(hubDays)].map((_,i)=>addD(d,-i));
- $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>
+ $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>${natStepsHTML()}
  <div class="card"><div class="ex-top"><h3>Today</h3><span class="lab">${fmtDs(d)}</span></div>
  <div class="sumg" style="margin-top:6px"><div><span class="lab">Steps</span><b>${sn.toLocaleString()}</b><span class="lab">of ${sg.toLocaleString()}</span></div><div><span class="lab">Sleep</span><b>${sl&&sl.d===d?sl.h+' h':'—'}</b></div><div><span class="lab">Resting HR</span><b>${rh?rh.v:'—'}</b><span class="lab">${rh?fmtDs(rh.d):''}</span></div><div><span class="lab">Weight</span><b>${lw?esc(lw.w):'—'}</b><span class="lab">${lw?fmtDs(lw.d):''}</span></div></div>
  <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,sn/sg*100)}%;background:#10b981"></i></div>

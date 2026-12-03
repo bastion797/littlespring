@@ -57,7 +57,7 @@ function vHome(){
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
- ${homeHidden().includes('sprig')?'':SEC.sprig}
+ ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div>${reflectHTML()}</div>`:''}
  ${profileDone()?'':`<a class="card setup" href="#me">${animImg('anim-idle','sprig setup-sprig')}<b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
