@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='7.2',APP_NOTE='Meals in the food log fold up, and the one for this time of day opens by itself';
+const APP_VER='8.0',APP_NOTE='Whole-health update: Sprig’s tips, health score, connections, vitals, meds, checkups, emergency card, habits, and carbs, sugar, fiber, sodium and caffeine';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

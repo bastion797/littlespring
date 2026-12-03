@@ -1,8 +1,8 @@
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-const HOMEK=[['rings','Today rings'],['next','Next workout'],['meals','Today’s meals'],['mood','Mood check-in'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
-const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k])=>{if(!o.includes(k))o.push(k)});return o};
+const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 const homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:[];
 let homeEdit=false;
 function homeEditHTML(){const O=homeOrder(),H=homeHidden();return `<div class="card" style="border:2px solid var(--acc)"><div class="ex-top"><h3>Customize Home</h3><button class="pri" data-act="homedone">Done</button></div><p class="lab" style="margin:2px 0 8px">Show, hide and reorder the cards on Home.</p>
@@ -73,6 +73,7 @@ function vReport(){const cur=today().slice(0,7);if(!repMonth)repMonth=new Date()
  $('#view').innerHTML=`<div class="wrap"><h1>Monthly report</h1><div class="row" style="justify-content:space-between;margin:8px 0"><button data-act="repm" data-d="-1" aria-label="Previous month">‹</button><b>${esc(name)}</b><button data-act="repm" data-d="1" aria-label="Next month" ${m>=cur?'disabled':''}>›</button></div>
  <div class="card">${L.map(([k,v])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:10px;border-top:1px solid var(--line);padding:8px 0"><b style="white-space:nowrap">${k}</b><span style="text-align:right">${esc(v)}</span></div>`).join('')}</div>
  <div class="card"><h3>Compared with last month</h3><p style="margin:6px 0 0">Workouts ${X.work}${cmp(X.work,P.work,'int')}<br>Walking ${X.walk} min${cmp(X.walk,P.walk,'int')}${X.sleep!=null?`<br>Sleep ${X.sleep.toFixed(1)} h${cmp(X.sleep,P.sleep)}`:''}${X.mood!=null?`<br>Mood ${X.mood.toFixed(1)}${cmp(X.mood,P.mood)}`:''}${X.pain!=null?`<br>Pain ${X.pain.toFixed(1)}${cmp(X.pain,P.pain)}`:''}</p></div>
+ ${m===today().slice(0,7)?scoreHTML():''}${insightsHTML(8)}
  <button class="pri wide" data-act="repshare">Share this report</button><p class="lab" style="margin:8px 0 0">Shares as text. Your data stays on this phone.</p></div>`}
 function prevMonth(m){const d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()-1);return iso(d).slice(0,7)}
 function nextMonth(m){const d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+1);return iso(d).slice(0,7)}

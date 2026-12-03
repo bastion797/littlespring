@@ -37,7 +37,7 @@ function vHome(){
  const needBk=(S.length||W.length)&&(!lb||Date.now()-lb>7*864e5);
  const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()],wday=(st.settings.days||[]).includes(DY)&&!S.some(x=>x.date===today());
  const mins=Math.max(10,Math.round(P.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5));
- const SEC={rings:ringsHTML(),mood:moodCardHTML(),next:`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
+ const SEC={sprig:sprigHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>`,
   phase:phaseCard(),treat:st.settings.treatOff?'':treatHTML(),meals:mealsTodayHTML(),stats:`<div class="grid">
@@ -57,11 +57,12 @@ function vHome(){
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
+ ${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div>${reflectHTML()}</div>`:''}
  ${profileDone()?'':`<a class="card setup" href="#me">${animImg('anim-idle','sprig setup-sprig')}<b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
- ${homeEdit?homeEditHTML():''}${reportNudge()}${homeOrder().filter(k=>!homeHidden().includes(k)).map(k=>SEC[k]||'').join('')}
+ ${homeEdit?homeEditHTML():''}${reportNudge()}${homeOrder().filter(k=>k!=='sprig'&&!homeHidden().includes(k)).map(k=>SEC[k]||'').join('')}
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;setTimeout(growCheck,400);
 }
 let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}

@@ -1,0 +1,79 @@
+/* Littlespring · Connections between areas (insights), weekly health score, and Sprig's suggestions on Home. */
+const addD=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+function dayRow(d){const F=st.food.filter(f=>f.d===d),sl=st.sleep.find(x=>x.d===d),mo=(st.moods||[]).find(x=>x.d===d),S=sessions().filter(s=>s.date===d),pn=S.map(sessPain).filter(v=>v!=null);
+ return{d,food:F.length>0,kcal:F.reduce((a,f)=>a+(+f.k||0),0),prot:F.reduce((a,f)=>a+(+f.p||0),0),sugar:F.some(f=>f.sg!=null)?F.reduce((a,f)=>a+(+f.sg||0),0):null,
+  sleep:sl?+sl.h:null,mood:mo&&mo.m?+mo.m:null,energy:mo&&mo.e?+mo.e:null,pain:pn.length?Math.max(...pn):null,work:S.length>0,
+  out:typeof outMin==='function'?outMin(d):0,med:medLog().filter(x=>x.d===d).reduce((a,x)=>a+(+x.m||0),0),late:F.some(f=>f.t)?cafLate(d):null,drinks:+((st.habits||{})[d]||{}).dr||0,scr:!!((st.habits||{})[d]||{}).scr}}
+let insCache=null;
+function insights(){const key=st.food.length+'|'+st.sleep.length+'|'+(st.moods||[]).length+'|'+sessions().length+'|'+today()+'|'+JSON.stringify(st.habits||{}).length;if(insCache&&insCache.k===key)return insCache.v;
+ const D=[];for(let i=0;i<60;i++)D.push(dayRow(addD(today(),-i)));const by=Object.fromEntries(D.map(r=>[r.d,r]));const nx=r=>by[addD(r.d,1)];
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,out=[];
+ const cmp=(A,B,min,mk)=>{if(A.length>=3&&B.length>=3){const a=avg(A),b=avg(B);if(Math.abs(a-b)>=min)out.push(mk(a,b))}};
+ const sg=+st.settings.sugarT||40;
+ // sleep → food, mood, pain
+ cmp(D.filter(r=>r.sleep>=7&&r.food).map(r=>r.kcal),D.filter(r=>r.sleep!=null&&r.sleep<7&&r.food).map(r=>r.kcal),150,(a,b)=>({i:'😴',t:a<b?`After 7+ hours of sleep you eat about ${Math.round(b-a)} fewer calories than after short nights.`:`You eat about ${Math.round(a-b)} more calories after a full night of sleep.`,g:a<b,s:Math.abs(a-b)/150}));
+ cmp(D.filter(r=>r.sleep>=7&&r.mood).map(r=>r.mood),D.filter(r=>r.sleep!=null&&r.sleep<7&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'😴',t:a>b?`Your mood is better after 7+ hours of sleep (${a.toFixed(1)} vs ${b.toFixed(1)} out of 5).`:`Oddly, your mood is a bit lower after long nights (${a.toFixed(1)} vs ${b.toFixed(1)}).`,g:a>b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.sleep>=7&&r.pain!=null).map(r=>r.pain),D.filter(r=>r.sleep!=null&&r.sleep<7&&r.pain!=null).map(r=>r.pain),.8,(a,b)=>({i:'🦴',t:a<b?`Pain during workouts is lower after 7+ hours of sleep (${a.toFixed(1)} vs ${b.toFixed(1)} out of 10).`:`Pain was higher after long nights of sleep (${a.toFixed(1)} vs ${b.toFixed(1)}).`,g:a<b,s:Math.abs(a-b)/.8}));
+ // workouts, daylight, meditation → mood
+ cmp(D.filter(r=>r.work&&r.mood).map(r=>r.mood),D.filter(r=>!r.work&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'🏋️',t:a>b?`You feel better on workout days (${a.toFixed(1)} vs ${b.toFixed(1)} out of 5).`:`Your mood dips a little on workout days (${a.toFixed(1)} vs ${b.toFixed(1)}). Maybe go easier?`,g:a>b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.out>=20&&r.mood).map(r=>r.mood),D.filter(r=>r.out<20&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'☀️',t:a>b?`Days with 20+ minutes outside come with a better mood (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`Outdoor time hasn't lifted your mood so far.`,g:a>b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.med>0&&r.mood).map(r=>r.mood),D.filter(r=>!r.med&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'🧘',t:a>b?`You rate your mood higher on days you meditate (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`Meditation days haven't shown a mood lift yet.`,g:a>b,s:Math.abs(a-b)/.4}));
+ // caffeine, drinks, sugar, screens → next sleep / energy
+ cmp(D.filter(r=>r.late>0&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),D.filter(r=>r.late===0&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),.4,(a,b)=>({i:'☕',t:a<b?`Late caffeine costs you about ${Math.round((b-a)*60)} minutes of sleep that night.`:`Late caffeine doesn't seem to hurt your sleep so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.drinks>0&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),D.filter(r=>!r.drinks&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),.4,(a,b)=>({i:'🍷',t:a<b?`After drinking you sleep about ${Math.round((b-a)*60)} minutes less.`:`Drinks haven't cut your sleep so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.sugar!=null&&r.sugar>sg&&nx(r)&&nx(r).energy).map(r=>nx(r).energy),D.filter(r=>r.sugar!=null&&r.sugar<=sg&&nx(r)&&nx(r).energy).map(r=>nx(r).energy),.4,(a,b)=>({i:'🍬',t:a<b?`Your energy is lower the day after a high-sugar day (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`High-sugar days haven't hurt your next-day energy so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>r.scr&&r.sleep!=null).map(r=>r.sleep),D.filter(r=>!r.scr&&r.sleep!=null).map(r=>r.sleep),.3,(a,b)=>({i:'📵',t:a>b?`Screen-free evenings come with about ${Math.round((a-b)*60)} more minutes of sleep.`:`Screen-free evenings haven't changed your sleep yet.`,g:a>b,s:Math.abs(a-b)/.3}));
+ const v=out.sort((x,y)=>(y.g-x.g)||(y.s-x.s));insCache={k:key,v};return v}
+function insightsHTML(lim){const L=insights();if(!L.length)return`<div class="card"><b>🔗 Connections</b><p class="lab" style="margin:4px 0 0">Keep logging sleep, mood, food and workouts. After a couple of weeks Littlespring will spot how they affect each other, like how sleep changes your appetite or back pain.</p></div>`;
+ return`<div class="card"><div class="ex-top"><b>🔗 Connections</b><span class="lab">last 60 days</span></div>${L.slice(0,lim||4).map(x=>`<div class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0"><span style="font-size:20px">${x.i}</span><span>${esc(x.t)}</span></div>`).join('')}<p class="lab" style="margin:4px 0 0">Patterns in your own logs, not proof of cause.</p></div>`}
+
+/* ---------- weekly health score ---------- */
+function healthScore(){const D=[];for(let i=0;i<7;i++)D.push(dayRow(addD(today(),-i)));const C=[];
+ const tgt=st.settings.target||1,wk=D.filter(r=>r.work).length,walk=st.walks.filter(w=>D.some(r=>r.d===w.d)).reduce((a,w)=>a+(+w.m||0),0);
+ C.push({k:'Move',i:'🏃',v:Math.min(1,wk/tgt)*.6+Math.min(1,walk/150)*.4,tip:wk<tgt?`Fit in ${tgt-wk} more workout${tgt-wk>1?'s':''}.`:walk<150?'Add a few walks: 150 minutes a week is the goal.':'Great movement week.'});
+ const F=D.filter(r=>r.food);if(F.length){const kt=+st.settings.kcalT||0,pt=+st.settings.protT||0,sl=+st.settings.sugarT||0;
+  const q=avgN(F.map(r=>{let n=0,ok=0;if(kt){n++;if(r.kcal<=kt+dayBonus(r.d))ok++}if(pt){n++;if(r.prot>=pt*.9)ok++}if(sl&&r.sugar!=null){n++;if(r.sugar<=sl)ok++}return n?ok/n:1}));
+  C.push({k:'Eat',i:'🥗',v:Math.min(1,F.length/6)*.4+q*.6,tip:F.length<5?'Log food on more days.':q<.7?'Aim to stay under your limits and hit protein.':'Eating on track.'})}
+ const S=D.filter(r=>r.sleep!=null);if(S.length){const a=avgN(S.map(r=>r.sleep));C.push({k:'Sleep',i:'😴',v:Math.max(0,Math.min(1,(a-5)/2))*(a>10?.85:1),tip:a<7?`You average ${a.toFixed(1)} h. Try for 7 to 9.`:'Sleeping well.'})}
+ const md=D.filter(r=>r.med>0||(grat().some(g=>g.d===r.d))||r.mood||r.scr).length;C.push({k:'Mind',i:'🧠',v:Math.min(1,md/5),tip:md<5?'A short meditation, mood check or gratitude note most days.':'Mind on track.'});
+ const ad=medAdh(7),od=D.filter(r=>r.out>=outGoal()).length,ov=checkList().filter(c=>!c.skip&&chkStatus(c).tone==='bad').length;
+ const care=[];if(ad!=null)care.push(ad);if(od>0||D.some(r=>r.out>0))care.push(Math.min(1,od/5));if(care.length||checkList().some(c=>c.last)){const cv=(care.length?avgN(care):1)*(ov?.85:1);C.push({k:'Care',i:'💊',v:cv,tip:ad!=null&&ad<.9?'Keep up with your meds checklist.':od<5?'Get outside a bit most days.':ov?'Book your overdue checkup.':'Taking good care.'})}
+ const score=Math.round(avgN(C.map(c=>c.v))*100),low=C.slice().sort((a,b)=>a.v-b.v)[0];return{score,C,low}}
+const avgN=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function scoreHTML(){const{score,C,low}=healthScore(),col=score>=75?'var(--ok)':score>=50?'#d97706':'var(--warn)';
+ return`<div class="card"><div class="ex-top"><b>🌱 Health score</b><span class="lab">last 7 days</span></div>
+ <div class="row" style="gap:16px;flex-wrap:nowrap;align-items:center;margin-top:6px"><div style="position:relative;width:84px;height:84px;flex:none">${ringSvg(score/100,col)}<b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px">${score}</b></div>
+ <div style="flex:1;min-width:0">${C.map(c=>`<div class="row lab" style="gap:6px;flex-wrap:nowrap;margin:2px 0"><span style="width:62px">${c.i} ${c.k}</span><div class="bar" style="flex:1;height:6px;margin:0"><i style="width:${Math.round(c.v*100)}%;background:${c.v>=.75?'var(--ok)':c.v>=.5?'#d97706':'var(--warn)'}"></i></div></div>`).join('')}</div></div>
+ <p class="lab" style="margin:8px 0 0">Biggest lift: <b>${low.k}</b>. ${esc(low.tip)}</p></div>`}
+
+/* ---------- Sprig's suggestions ---------- */
+function sprigTips(){const T=[],n=new Date(),hr=n.getHours()+n.getMinutes()/60,d=today(),kt=+st.settings.kcalT||0,pt=+st.settings.protT||0;
+ const F=st.food.filter(f=>f.d===d),pr=F.reduce((a,f)=>a+(+f.p||0),0),sug=F.reduce((a,f)=>a+(+f.sg||0),0),sl=+st.settings.sugarT||0;
+ if(!profileDone())T.push({id:'goals',p:90,t:'Let’s set your goals first. It takes 2 minutes and makes every suggestion fit you.',b:['Set goals','href','#me']});
+ const bp=(st.vitals||[]).filter(x=>x.t==='bp').sort((a,b)=>a.d<b.d?-1:1).pop();if(bp&&bp.d>=addD(d,-30)){const c=bpCat(bp.v,bp.v2);if(c[1]==='bad')T.push({id:'bp',p:95,t:`Your last blood pressure was ${bp.v}/${bp.v2}. Recheck it, and talk to your doctor if it stays high.`,b:['Vitals','href','#vitals']})}
+ const nowM=n.getHours()*60+n.getMinutes();{const P=medDue().filter(x=>!x.done&&(()=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]})());if(P.length)T.push({id:'meds',p:85,t:`Time for your ${[...new Set(P.map(x=>SLOTN[x.s].toLowerCase()))].join(' and ')} ${P.length>1?'meds':'dose'}: ${P.map(x=>x.m.name).join(', ')}.`,b:['Mark taken','sprmed','due']})}
+ if(typeof windDown==='function'&&windDown())T.push({id:'wind',p:80,t:`Bedtime is coming up at ${fmtHM(bedT())}. Screens down, and try bedtime yoga or 4-7-8 breathing.`,b:['Bedtime yoga','wdyoga']});
+ if(typeof inDesk==='function'&&inDesk()){const lb=lastBreakMins(),[sh,sm]=deskSt().split(':').map(Number),since=lb==null?nowM-(sh*60+sm):lb;if(since>=brkEvery())T.push({id:'brk',p:75,t:'You’ve been sitting a while. Your back will thank you for a 2-minute stretch.',b:['Stretch now','brkgo']})}
+ const DY=['SU','MO','TU','WE','TH','FR','SA'][n.getDay()];if((st.settings.days||[]).includes(DY)&&!sessions().some(s=>s.date===d)&&hr>=11)T.push({id:'wk',p:65,t:`It’s a workout day: ${st.plan.name||'your workout'}, about ${Math.max(10,Math.round(st.plan.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5))} minutes. Warm-up included.`,b:['Start','go']});
+ const ov=checkList().filter(c=>!c.skip&&chkStatus(c).tone==='bad')[0];if(ov)T.push({id:'chk'+ov.k,p:60,t:`Your ${ov.name.toLowerCase()} is overdue. Want to book it this week?`,b:['Checkups','href','#care']});
+ if(pt&&hr>=17&&pr<pt*.6)T.push({id:'prot',p:55,t:`You’re at ${Math.round(pr)} of ${pt} g protein. Greek yogurt, eggs, tuna or chicken would close the gap.`,b:['Log food','href','#food']});
+ if(sl&&sug>sl)T.push({id:'sug',p:50,t:`You’re over today’s sugar limit (${Math.round(sug)} of ${sl} g). Berries, nuts or cheese make good swaps for the rest of the day.`});
+ if(hr>=14&&waterOn()<waterGoal()/2)T.push({id:'water',p:45,t:`Only ${waterOn()} of ${waterGoal()} glasses of water so far. Grab one now?`,b:['+1 glass','sprwat']});
+ {const[ch,cm]=cafCut().split(':').map(Number),c=ch*60+cm;if(nowM>=c-60&&nowM<c)T.push({id:'caf',p:40,t:`Last call for coffee: caffeine after ${fmtHM(cafCut())} can make it harder to sleep.`})}
+ if(typeof outMin==='function'&&hr>=9&&hr<17&&outMin(d)===0)T.push({id:'out',p:35,t:'Try to get 10 minutes of daylight today. It helps your sleep and mood.',b:['I went out','hab10']});
+ if(hr>=9&&!(st.moods||[]).some(x=>x.d===d))T.push({id:'mood',p:30,t:'How are you feeling today? A one-tap mood check helps Littlespring spot patterns.',b:['Check in','sprmood']});
+ const W=wts(),lw=W[W.length-1];if(hr<11&&(!lw||lw.d<addD(d,-6)))T.push({id:'wt',p:25,t:'It’s been a week since your last weigh-in. Morning, before breakfast, is the best time.',b:['Log weight','qa:weight']});
+ const I=insights()[0];if(I)T.push({id:'ins',p:20,t:I.t,b:['More','sprins']});
+ const hide=(st.settings.sprigHide||{})[d]||[];return T.filter(x=>!hide.includes(x.id)).sort((a,b)=>b.p-a.p)}
+function sprigGreet(){const h=new Date().getHours(),nm=(st.ecard&&st.ecard.name||'').split(' ')[0];return(h<5?'Up late':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:'')+'!'}
+function sprigHTML(){const T=sprigTips().slice(0,2);const pic=T.length?'sprig-wave':'sprig-cheer';
+ const btn=x=>!x.b?'':x.b[1]==='href'?`<a class="btn" href="${esc(x.b[2])}" style="margin:0;min-height:36px;padding:4px 12px">${esc(x.b[0])}</a>`:x.b[1].startsWith('qa:')?`<button class="chip" data-act="ringgo" data-to="${esc(x.b[1])}" style="margin:0">${esc(x.b[0])}</button>`:`<button class="chip" data-act="${esc(x.b[1])}" ${x.b[2]?`data-s="${esc(x.b[2])}"`:''} ${x.b[1]==='hab10'?'':''} style="margin:0">${esc(x.b[0])}</button>`;
+ return`<div class="card sprigcard" style="display:flex;gap:10px;align-items:flex-start"><img src="img/art/${pic}.webp" alt="" class="sprig bob" style="width:64px;flex:none;margin-top:2px">
+ <div style="flex:1;min-width:0"><b>${esc(sprigGreet())}</b>${T.length?T.map(x=>`<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><div class="row" style="gap:6px;flex-wrap:nowrap;align-items:flex-start"><span style="flex:1">${esc(x.t)}</span><button class="ghost" data-act="sprx" data-id="${esc(x.id)}" aria-label="Dismiss this suggestion" style="min-height:30px;padding:0 6px;flex:none">✕</button></div>${x.b?`<div style="margin-top:6px">${btn(x)}</div>`:''}</div>`).join(''):`<p class="lab" style="margin:4px 0 0">You’re all caught up. One small win at a time.</p>`}</div></div>`}
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
+ if(a==='sprmed'){const L=H.medLog(),d=today(),nowM=new Date().getHours()*60+new Date().getMinutes();L[d]=L[d]||{};medDue().filter(x=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]}).forEach(x=>{L[d][x.m.id+'_'+x.s]=1});save();render();toast('💊 Marked as taken');return}
+ if(a==='sprwat'){const U=snap();waterAdd(1);try{playOnce('anim-water',150)}catch(e){}save();render();U(waterOn()+' glasses today');return}
+ if(a==='hab10'){habAdd('out',10);render();toast('☀️ Daylight logged');return}
+ if(a==='sprmood'){const m=document.querySelector('.card [data-act=moodset]');if(m)m.scrollIntoView({block:'center',behavior:'smooth'});else qaOpen('mood');return}
+ if(a==='sprins'){const el=document.getElementById('inscard');if(el)el.scrollIntoView({block:'start',behavior:'smooth'});else{go('report')}return}});
