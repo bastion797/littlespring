@@ -79,7 +79,7 @@ function nextMonth(m){const d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+1)
 function reportNudge(){const d=new Date();if(d.getDate()>7)return '';const m=prevMonth(today().slice(0,7));if(st.settings.repSeen===m)return '';const X=monthStats(m);if(!X.work&&!X.days&&X.w1==null)return '';return `<a class="card setup" href="#report" data-act="repopen"><b>📊 Your ${new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long'})} report is ready</b><span class="lab">Weight, calories, workouts, sleep, mood and spending in one page.</span><span class="go">›</span></a>`}
 
 /* ---------- appearance ---------- */
-function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#17120F':'#D9481E'}
+function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content='#C2401C'}
 function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card"><div class="lab">Theme</div><div class="seg" style="margin-top:6px">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>
  <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="bigtx" ${st.settings.bigText?'checked':''} style="width:22px;min-height:22px"> Larger text</label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"> Show a 🎤 button for voice typing</label>
@@ -141,7 +141,7 @@ function qaSetup(){const fab=document.createElement('button');fab.id='fab';fab.t
   if(k==='vadd'){const U=snap();let n=0,kc=0;qaFood.items.forEach(it=>{if(!it.on)return;if(it.m){const k2=Math.round(it.m.k*it.q);st.food.push({id:nid(),d:today(),n:(it.q!==1?fmtQ(it.q)+' × ':'')+it.m.n+(it.m.src==='f'?' ('+it.m.por+')':''),k:k2,p:Math.round(it.m.p*it.q*10)/10});n++;kc+=k2}else if(+it.k>0){st.food.push({id:nid(),d:today(),n:it.said,k:Math.round(+it.k),p:0});n++;kc+=+it.k}});
    if(!n){toast('Nothing selected');return}save();qaClose();render();U(n+' item'+(n===1?'':'s')+' logged · '+Math.round(kc)+' kcal');return}
   if(k==='walkm'){const m=+b.dataset.m,U=snap(),d=today(),e2=st.walks.find(w=>w.d===d);e2?e2.m+=m:st.walks.push({d,m});save();qaRender();render();U('+'+m+' min walk logged');return}
-  if(k==='wat'){const U=snap();waterAdd(+b.dataset.n);save();qaRender();render();U(waterOn()+' glass'+(waterOn()===1?'':'es')+' today')}});
+  if(k==='wat'){const U=snap();waterAdd(+b.dataset.n);if(+b.dataset.n>0)playOnce('anim-water',150);save();qaRender();render();U(waterOn()+' glass'+(waterOn()===1?'':'es')+' today')}});
  q.addEventListener('change',e=>{const t=e.target;if(t.dataset.qi!=null&&qaFood){qaFood.items[+t.dataset.qi].on=t.checked}if(t.dataset.qk!=null&&qaFood){const it=qaFood.items[+t.dataset.qk];it.k=+t.value;if(it.k>0)it.on=true;qaRender()}});
  q.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.qf,U=snap();
   if(f==='weight'){const w=num($('#qaw').value);if(!(w>0)){toast('Enter your weight');return}st.weights=st.weights.filter(x=>x.d!==today());st.weights.push({d:today(),w});save();qaClose();render();U('Weight saved')}
@@ -158,7 +158,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='hmove'){const O=homeOrder(),i=O.indexOf(b.dataset.k),j=i+(+b.dataset.d);if(j<0||j>=O.length)return;[O[i],O[j]]=[O[j],O[i]];st.settings.homeOrder=O;save();render();return}
  if(a==='ringgo'){const t=b.dataset.to;if(t.startsWith('qa:'))return qaOpen(t.slice(3));if(t==='mind'){mindMode=grat().some(g=>g.d===today())?'med':'grat'}go(t);scrollTo(0,0);return}
  if(a==='moodset'){moodSet(b.dataset.k,+b.dataset.v);render();return}
- if(a==='wadd'){const U=snap();waterAdd(+b.dataset.n);save();render();U(waterOn()+' glass'+(waterOn()===1?'':'es')+' today');return}
+ if(a==='wadd'){const U=snap();waterAdd(+b.dataset.n);if(+b.dataset.n>0)playOnce('anim-water',150);save();render();U(waterOn()+' glass'+(waterOn()===1?'':'es')+' today');return}
  if(a==='gomind'){ev.preventDefault();mindMode=b.dataset.m||'med';go('mind');scrollTo(0,0);return}
  if(a==='jdel'){const U=snap();st.journal=journal().filter(j=>j.id!==b.dataset.id);save();render();U('Note deleted');return}
  if(a==='repm'){repMonth=b.dataset.d==='1'?nextMonth(repMonth):prevMonth(repMonth);render();return}

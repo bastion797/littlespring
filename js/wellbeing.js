@@ -122,8 +122,8 @@ function breathPhase(kind,el){const P={box:[['Breathe in',4],['Hold',4],['Breath
 function fmtClock(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.snd:S.medSnd||'rain',br=O?O.br:S.medBr||'none',bl=+S.medBell||0,M=medStats();
  if(MD.run){const left=MD.end-Date.now();$('#bodyc').innerHTML=`<div class="card" style="text-align:center;padding:24px 16px"><div class="lab">${esc((MSOUNDS.find(x=>x[0]===snd)||[])[1]||'')}${br!=='none'?' · '+esc((MBREATH.find(x=>x[0]===br)||[])[1]):''}</div>
-  <div style="position:relative;width:220px;height:220px;margin:18px auto"><div id="mcirc" style="position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,color-mix(in srgb,var(--acc) 30%,transparent) 70%);transition:width 1s linear,height 1s linear;opacity:.85"></div>
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="mclock" class="big" style="font-size:44px;color:var(--ink)">${fmtClock(MD.paused||left)}</div><div id="mbr" class="lab"></div></div></div>
+  <div style="position:relative;width:220px;margin:10px auto 0"><div class="medglow" aria-hidden="true"></div>${RM()?'<img src="img/art/anim-meditate-poster.webp" alt="" style="width:200px;display:block;margin:0 auto;position:relative">':'<div style="display:flex;justify-content:center;position:relative">'+spriteDiv('anim-meditate',200,'msprite')+'</div>'}
+  <div style="display:flex;flex-direction:column;align-items:center"><div id="mclock" class="big" style="font-size:44px;color:var(--ink)">${fmtClock(MD.paused||left)}</div><div id="mbr" class="lab" style="min-height:1.4em"></div></div></div>
   <div class="row" style="gap:8px;justify-content:center"><button data-act="mpause">${MD.paused?'Resume':'Pause'}</button><button class="pri" data-act="mstop">End</button></div>
   <p class="lab" style="margin:12px 0 0">Sit comfortably, let your eyes close, and follow your breath. When your mind wanders, gently come back.</p></div>`;medTick();return}
  $('#bodyc').innerHTML=`<img src="img/art/mind.webp" alt="Sprig meditating by a pond at dusk" class="banner-art fadein">`+breathCardHTML()+`<div class="card"><h3>🧘 Meditate</h3><div class="sumg" style="margin:8px 0"><div><span class="lab">This week</span><b>${M.wk} min</b></div><div><span class="lab">Streak</span><b>${M.streak} day${M.streak===1?'':'s'}</b></div><div><span class="lab">All time</span><b>${M.total} min</b></div><div><span class="lab">Sessions</span><b>${M.n}</b></div></div>
@@ -136,9 +136,9 @@ function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.s
  ${medLog().length?`<div class="card"><h3>Recent</h3>${medLog().slice(-5).reverse().map(x=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span>${x.d===today()?'Today':fmtD(x.d)}</span><span class="lab">${x.m} min${x.s==='breath'?' · breathing':x.s&&x.s!=='none'?' · '+esc((MSOUNDS.find(y=>y[0]===x.s)||[])[1]||''):''}</span></div>`).join('')}</div>`:''}`}
 function medTick(){clearInterval(MD.iv);MD.iv=setInterval(()=>{if(!MD.run)return clearInterval(MD.iv);if(MD.paused)return;const now=Date.now(),left=MD.end-now,el=now-MD.start,c=$('#mclock');if(c)c.textContent=fmtClock(left);
   const bl=+st.settings.medBell||0;if(bl&&MD.ctx){const mins=Math.floor(el/6e4);if(mins>0&&mins%bl===0&&mins!==MD.bell&&left>5000){MD.bell=mins;bell(MD.ctx,MD.ctx.currentTime+.05,330,.15,4)}}
-  const B=breathPhase(MD.ov?MD.ov.br:st.settings.medBr||'none',el),ci=$('#mcirc'),bt=$('#mbr');if(ci){const sz=B?110+100*B.p:110+20*Math.sin(el/2000);ci.style.width=ci.style.height=sz+'px'}if(bt)bt.textContent=B?B.l+' · '+B.left:'';
+  const B=breathPhase(MD.ov?MD.ov.br:st.settings.medBr||'none',el),ci=$('#msprite'),bt=$('#mbr');if(ci)spriteFrame(ci,'anim-meditate',medFrame(B,el));if(bt)bt.textContent=B?B.l+' · '+B.left:'';
   if(left<=0)medEnd(true)},250)}
-function medBegin(ov){ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)bell(c,c.currentTime+.1,220,.3,8);soundStart(ov?ov.snd:st.settings.medSnd||'rain');keepAwake(true);render()}
+function medBegin(ov){preloadSprite('anim-meditate');ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)bell(c,c.currentTime+.1,220,.3,8);soundStart(ov?ov.snd:st.settings.medSnd||'rain');keepAwake(true);render()}
 function medEnd(done){if(!MD.run)return;const el=MD.paused?MD.len*6e4-MD.paused:Date.now()-MD.start,m=done?MD.len:Math.round(el/6e4);MD.run=false;clearInterval(MD.iv);soundStop();if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,9);keepAwake(false);
  if(m>=1){medLog().push({d:today(),m,s:MD.ov?'breath':st.settings.medSnd||'rain'});MD.ov=null;save();toast(done?'Session complete. '+m+' min 🧘':'Saved '+m+' min')}else toast('Session ended');render()}
 /* ---------- treat meals ---------- */
@@ -266,7 +266,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='mgo'){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}medBegin();return}
  if(a==='mpause'){if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(MD.ov?MD.ov.snd:st.settings.medSnd||'rain')}else{MD.paused=MD.end-Date.now();soundStop()}render();return}
  if(a==='mstop'){medEnd(false);return}
- if(a==='treatuse'){const U=snap();if(!isTreat(today()))treats().push(today());save();render();U('Enjoy! Today’s limit is up '+treatKcal()+' kcal');return}
+ if(a==='treatuse'){const U=snap();if(!isTreat(today()))treats().push(today());playOnce('anim-treat',240);save();render();U('Enjoy! Today’s limit is up '+treatKcal()+' kcal');return}
  if(a==='treatundo'){const U=snap();st.treats=treats().filter(d=>d!==today());save();render();U('Treat saved for another day');return}
  if(a==='treatev'){st.settings.treatEvery=+b.dataset.n;save();render();return}
  if(a==='treatkc'){st.settings.treatKcal=+b.dataset.n;save();render();return}

@@ -157,13 +157,13 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='6.1',APP_NOTE='Yoga poses now have animated demos';
+const APP_VER='6.3',APP_NOTE='Sprig comes alive: animations, an opening splash, a moving sunrise and a Sprig that grows with your level';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if(!st.settings.treatSince){st.settings.treatSince=today();save()}
 if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions().length||st.weights.length||st.food.length);if(st.settings.welcomed&&!Array.isArray(st.settings.equip))st.settings.equip=['dumbbells','bench'];save()}
-applyLook();micSetup();qaSetup();
+applyLook();micSetup();qaSetup();splash();
 route();
 setTimeout(autoBackup,1500);
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}

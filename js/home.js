@@ -53,17 +53,17 @@ function vHome(){
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gomind" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
  <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(+st.settings.kcalT+dayBonus(today()))+(isTreat(today())?' 🍕':kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
  </div>`};
- $('#view').innerHTML=`<section class="hero"><div class="hero-in"><div>
+ $('#view').innerHTML=`<section class="hero">${heroLayers()}<div class="hero-in"><div>
  <div class="eyebrow">This week</div>
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
- ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div><img src="img/art/sprig-cheer.webp" alt="" class="sprig pop done-sprig"><button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
+ ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>✓</b>counts this week</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>${justDone.prs}</b>new best${justDone.prs===1?'':'s'}</div>`}</div>${reflectHTML()}</div>`:''}
- ${profileDone()?'':`<a class="card setup" href="#me"><img src="img/art/sprig-wave.webp" alt="" class="sprig bob setup-sprig"><b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
+ ${profileDone()?'':`<a class="card setup" href="#me">${animImg('anim-idle','sprig setup-sprig')}<b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  ${homeEdit?homeEditHTML():''}${reportNudge()}${homeOrder().filter(k=>!homeHidden().includes(k)).map(k=>SEC[k]||'').join('')}
- <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;
+ <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;setTimeout(growCheck,400);
 }
 let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
@@ -269,7 +269,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){keepAwake(!!((typeof YG!=='undefined'&&YG)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
