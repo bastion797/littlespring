@@ -310,3 +310,6 @@ nav.tabs a[aria-current=page] svg{background:rgba(255,255,255,.22)}
 @keyframes sunb{0%,100%{transform:translateY(0) scale(1);opacity:.95}50%{transform:translateY(-6px) scale(1.03);opacity:1}}
 @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
 @keyframes leaves{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-22px,10px) rotate(2deg)}100%{transform:translate(0,0) rotate(0)}}
+.mlgrp>summary::-webkit-details-marker{display:none}
+.mlgrp .mlcar{display:inline-block;transition:transform .2s}
+.mlgrp[open] .mlcar{transform:rotate(180deg)}
