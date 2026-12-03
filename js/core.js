@@ -12,8 +12,8 @@ const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
 const tgtTxt=e=>`${e.sets} × ${e.reps}${e.unit==='reps'?'':e.unit==='sec'?' sec':' '+e.unit}`;
 
 /* ---------- exercise library: all chosen to go easy on the lower back ---------- */
-const CATS=['Legs','Glutes & hips','Push','Pull','Arms','Core','Cardio','Mobility','Yoga'];
-const CATC={'Legs':'#2f5bea','Glutes & hips':'#8b5cf6','Push':'#e0569b','Pull':'#0ea5a4','Arms':'#f08a24','Core':'#d93b3b','Cardio':'#17875a','Mobility':'#64748b','Yoga':'#2E7D52'};
+const CATS=['Legs','Glutes & hips','Push','Pull','Arms','Core','Cardio','Warm-up','Stretch','Mobility','Yoga'];
+const CATC={'Legs':'#2f5bea','Glutes & hips':'#8b5cf6','Push':'#e0569b','Pull':'#0ea5a4','Arms':'#f08a24','Core':'#d93b3b','Cardio':'#17875a','Warm-up':'#E0742C','Stretch':'#3B8C8C','Mobility':'#64748b','Yoga':'#2E7D52'};
 const X=(cat,name,eq,sets,reps,unit,w,cue,note)=>({cat,name,eq,sets,reps,unit,weighted:w>0,w,cue,note:note||''});
 const LIB=[
 X('Legs','Goblet box squat','Dumbbell + bench',2,10,'reps',15,'Dumbbell at your chest, sit back to the bench, stand tall. Keep your chest up.'),
@@ -65,6 +65,24 @@ X('Cardio','Seated marching','Bench',1,3,'min',0,'Sit tall and march your knees 
 X('Mobility','Seated thoracic rotation','Bench',1,6,'per side',0,'Sit tall, arms crossed on your chest, slowly turn your upper body side to side.'),
 X('Mobility','Ankle circles','None',1,10,'per side',0,'Seated, lift one foot and draw slow circles in both directions.'),
 X('Mobility','Wrist and forearm stretch','None',1,30,'per side',0,'Arm straight, gently pull the fingers back, then down. No bouncing.'),
+X('Warm-up','Arm circles','None',1,30,'sec',0,'Arms out to the sides at shoulder height. Small circles forward, growing bigger, then switch direction halfway.'),
+X('Warm-up','Shoulder rolls','None',1,30,'sec',0,'Stand tall, arms relaxed. Roll your shoulders up, back and down in slow circles.'),
+X('Warm-up','Hip circles','None',1,30,'sec',0,'Hands on hips, feet hip-width. Draw slow, small circles with your hips, then switch direction.'),
+X('Warm-up','Standing torso rotation','None',1,30,'sec',0,'Feet planted, arms bent in front of your chest. Turn your upper body gently side to side. Hips stay facing forward.'),
+X('Warm-up','Leg swings (wall support)','Wall',1,20,'per side',0,'One hand on a wall. Swing the outside leg gently forward and back, small at first. Stand tall, no back arching.'),
+X('Warm-up','Bodyweight hip hinge','None',1,40,'sec',0,'Hands on hips, soft knees. Push your hips back with a flat back, then stand tall and squeeze your glutes.'),
+X('Warm-up','Sit-to-stand','Chair',1,45,'sec',0,'Sit on the front of a chair or bench, feet flat. Stand up without using your hands, then sit down slowly.'),
+X('Warm-up','Pelvic tilt','Floor',1,40,'sec',0,'On your back, knees bent. Gently flatten your lower back into the floor, then relax. Small and slow.'),
+X('Warm-up','Standing knee hug','None',1,30,'sec',0,'Stand tall, lift one knee and hug it toward your chest for a breath. Alternate sides. Hold a wall if needed.'),
+X('Stretch','Standing quad stretch (wall)','Wall',1,30,'per side',0,'One hand on a wall. Bend one knee and hold that ankle behind you. Knees side by side, hips tucked.'),
+X('Stretch','Standing calf stretch (wall)','Wall',1,30,'per side',0,'Hands on a wall, one foot back with the heel down and the leg straight. Lean in until the calf stretches.'),
+X('Stretch','Doorway chest stretch','Wall',1,30,'sec',0,'Forearms on each side of a doorway, elbows at shoulder height. Step one foot through until the chest opens.'),
+X('Stretch','Cross-body shoulder stretch','None',1,30,'per side',0,'Bring one straight arm across your chest and hold it above the elbow with the other hand. Shoulders down.'),
+X('Stretch','Overhead triceps stretch','None',1,30,'per side',0,'Reach one hand down your upper back and gently press that elbow with the other hand. Ribs stay down.'),
+X('Stretch','Neck side stretch','None',1,20,'per side',0,'Sit or stand tall. Tip one ear toward that shoulder and let the other shoulder relax down. Never force it.'),
+X('Stretch','Seated figure-4 stretch','Chair',1,30,'per side',0,'Sit tall on a chair. Cross one ankle over the other knee and lean forward with a long back.'),
+X('Stretch','Seated hamstring stretch','Chair',1,30,'per side',0,'Sit near the front of a chair, one leg straight with the heel down. Hinge forward with a flat back.'),
+X('Stretch','Upper back stretch','None',1,30,'sec',0,'Clasp your hands in front at chest height and push them away, rounding the upper back gently. Breathe into it.'),
 X('Yoga','Mountain pose','None',1,30,'sec',0,"Stand tall, feet hip-width, arms relaxed by your sides. Lengthen the crown of your head up and breathe slowly."),
 X('Yoga','Standing side bend','None',1,20,'per side',0,"Reach one arm overhead and lean gently to the opposite side. Keep both feet grounded and hips level."),
 X('Yoga','Half forward fold','None',1,30,'sec',0,"Soft knees, hinge at the hips and rest your hands on your thighs or shins. Keep your back long, not rounded."),
@@ -89,22 +107,41 @@ const eqNeeds=e=>{const q=String(e.eq||'').toLowerCase(),n=[];if(q.includes('dum
 const eqOK=e=>!e||eqNeeds(e).every(x=>myEq().includes(x));
 const fromLib=n=>({id:nid(),...clone(LBY[n])});
 const ROUTINES=[
-{g:'Yoga',name:'Morning wake-up yoga',mins:10,desc:'Gentle standing poses to wake up the body.',ex:['Mountain pose','Standing side bend','Half forward fold','Low lunge','Warrior II','Tree pose (wall support)','Cat-cow','Child’s pose']},
-{g:'Yoga',name:'Back relief yoga',mins:14,desc:'Slow floor poses that ease a stiff lower back.',ex:['Cat-cow','Child’s pose','Thread the needle','Sphinx pose','Reclined figure-4','Supine twist','Bridge pose','Happy baby','Savasana']},
-{g:'Yoga',name:'Bedtime wind-down yoga',mins:13,desc:'Calm, restful poses to get ready for sleep.',ex:['Easy seat breathing','Puppy pose','Child’s pose','Supine twist','Happy baby','Reclined bound angle','Legs up the wall','Savasana']},
-{g:'Yoga',name:'Desk break yoga',mins:5,desc:'Five minutes, standing, no mat needed.',ex:['Mountain pose','Standing side bend','Half forward fold','Tree pose (wall support)']},
 {g:'Full body',name:'Full Body A',mins:30,desc:'Your starting plan: squat, press, row, bridge, core.',ex:['Goblet box squat','Dumbbell bench press','Chest-supported row','Glute bridge','Dead bug']},
 {g:'Full body',name:'Full Body B',mins:30,desc:'Same muscles, different moves. Alternate with A.',ex:['Split squat (hand on bench)','Incline dumbbell press','Single-arm row (hand on bench)','Hip thrust (back on bench)','Bird dog']},
 {g:'Full body',name:'Full Body C',mins:35,desc:'Adds shoulders and a carry-style core hold.',ex:['Step-up onto bench','Push-up (hands on bench)','Chest-supported row','Seated dumbbell shoulder press','Suitcase hold','Side plank (knees)']},
+{g:'Full body',name:'Full Body D',mins:35,desc:'Neutral-grip pressing and hamstring work. Easy on shoulders and back.',ex:['Goblet box squat','Neutral-grip dumbbell press','Single-arm row (hand on bench)','Hamstring bridge (heels on bench)','Suitcase hold','Dead bug']},
 {g:'Split',name:'Upper Body',mins:35,desc:'Chest, back, shoulders and arms, all seated or supported.',ex:['Dumbbell bench press','Chest-supported row','Seated dumbbell shoulder press','Chest-supported rear-delt fly','Seated dumbbell curl','Lying triceps extension']},
 {g:'Split',name:'Lower Body & Core',mins:35,desc:'Legs and glutes without loading the spine.',ex:['Goblet box squat','Step-up onto bench','Hip thrust (back on bench)','Dumbbell calf raise','Dead bug','Side plank (knees)']},
+{g:'Split',name:'Push Day',mins:30,desc:'Chest, shoulders and triceps, all with back support.',ex:['Dumbbell bench press','Incline dumbbell press','Seated dumbbell shoulder press','Seated lateral raise','Seated overhead triceps extension','Plank on bench']},
+{g:'Split',name:'Pull Day',mins:30,desc:'Back, rear shoulders and biceps. Great for posture.',ex:['Chest-supported row','Single-arm row (hand on bench)','Chest-supported rear-delt fly','Incline Y-raise','Seated hammer curl','Seated dumbbell curl']},
+{g:'Split',name:'Leg Day',mins:30,desc:'Squat, lunge, hinge and calves without a barbell on your back.',ex:['Goblet box squat','Split squat (hand on bench)','Hip thrust (back on bench)','Hamstring bridge (heels on bench)','Dumbbell calf raise','Wall sit']},
+{g:'Split',name:'Arms & Shoulders',mins:25,desc:'A seated pump session for arms and shoulders.',ex:['Seated dumbbell curl','Lying triceps extension','Seated hammer curl','Seated overhead triceps extension','Seated lateral raise','Chest-supported rear-delt fly']},
+{g:'Back-friendly',name:'Back-Friendly Strength',mins:30,desc:'Every move keeps the spine supported or neutral.',ex:['Goblet box squat','Chest-supported row','Neutral-grip dumbbell press','Glute bridge','Bird dog','Side plank (knees)']},
+{g:'Back-friendly',name:'Glutes & Core for Back Support',mins:25,desc:'Strong glutes and core take load off the lower back.',ex:['Glute bridge','Clamshell','Side-lying leg raise','Bird dog','Dead bug','Suitcase hold']},
+{g:'Back-friendly',name:'Sore Back Day',mins:20,desc:'Seated or lying down only, for days the back is grumpy.',ex:['Seated dumbbell shoulder press','Chest-supported row','Seated lateral raise','Seated knee extension (no weight)','Seated marching','Glute bridge']},
+{g:'Core',name:'Core Strength',mins:15,desc:'Anti-twist and anti-arch core work that protects the back.',ex:['Dead bug','Bird dog','Side plank (knees)','Plank on bench','Suitcase hold']},
+{g:'Core',name:'Walk & Core',mins:30,desc:'A brisk walk, then a short core finisher.',ex:['Brisk walk','Dead bug','Bird dog','Side plank (knees)']},
 {g:'Short on time',name:'Quick 15',mins:15,desc:'Four moves, two sets. Better than skipping.',ex:['Goblet box squat','Push-up (hands on bench)','Chest-supported row','Bird dog']},
 {g:'Short on time',name:'Cardio Burst',mins:15,desc:'Gets the heart rate up with low back stress.',ex:['March in place','Bench step-ups (steady pace)','Wall sit','Plank on bench']},
+{g:'Short on time',name:'Upper Body Express',mins:10,desc:'Three upper-body moves in ten minutes.',ex:['Push-up (hands on bench)','Chest-supported row','Seated lateral raise']},
+{g:'Short on time',name:'Lower Body Express',mins:10,desc:'Three lower-body moves in ten minutes.',ex:['Goblet box squat','Glute bridge','Dumbbell calf raise']},
+{g:'Short on time',name:'Step Circuit',mins:20,desc:'Low-impact moves that keep the heart rate up.',ex:['March in place','Bench step-ups (steady pace)','Wall sit','Seated marching','Plank on bench']},
 {g:'Work gym',name:'Work Gym Full Body',mins:30,desc:'For the gym after work, if machines are free.',ex:['Stationary bike','Seated leg extension (band or machine)','Lat pulldown','Incline dumbbell press','Dead bug']},
+{g:'Work gym',name:'Work Gym Upper',mins:30,desc:'Machines and dumbbells for the upper body.',ex:['Lat pulldown','Incline dumbbell press','Chest-supported row','Seated lateral raise','Seated hammer curl']},
+{g:'Work gym',name:'Work Gym Lower',mins:30,desc:'Bike warm-up, then legs and glutes.',ex:['Stationary bike','Seated leg extension (band or machine)','Goblet box squat','Hip thrust (back on bench)','Dumbbell calf raise']},
 {g:'No equipment',name:'Bodyweight Full Body',mins:25,desc:'No weights needed: a chair, a wall and some floor space.',ex:['Chair squat','Wall push-up','Prone Y raise','Glute bridge','Bird dog','Side plank (knees)']},
 {g:'No equipment',name:'Bodyweight Quick 15',mins:15,desc:'Four moves, no equipment. Do it anywhere.',ex:['Chair squat','Wall push-up','Glute bridge','Dead bug']},
+{g:'No equipment',name:'Bodyweight Lower & Core',mins:20,desc:'Legs, glutes and core with just a chair and a wall.',ex:['Chair squat','Wall sit','Glute bridge','Single-leg glute bridge','Clamshell','Dead bug']},
+{g:'No equipment',name:'Bodyweight Upper & Back',mins:20,desc:'Pushing, posture and core with no weights.',ex:['Wall push-up','Prone Y raise','Bird dog','Side plank (knees)','Plank on bench']},
 {g:'Recovery',name:'Back Care & Mobility',mins:20,desc:'For sore days or rest days. Gentle and slow.',ex:['Cat-cow','Bird dog','Dead bug','Glute bridge','Knee-to-chest stretch','Child’s pose']},
-{g:'Recovery',name:'Hips & Hamstrings Stretch',mins:15,desc:'Tight hips and hamstrings often feed lower back pain.',ex:['Half-kneeling hip flexor stretch','Lying hamstring stretch','Clamshell','Knee-to-chest stretch','Child’s pose']}];
+{g:'Recovery',name:'Hips & Hamstrings Stretch',mins:15,desc:'Tight hips and hamstrings often feed lower back pain.',ex:['Half-kneeling hip flexor stretch','Lying hamstring stretch','Clamshell','Knee-to-chest stretch','Child’s pose']},
+{g:'Recovery',name:'Desk Worker Reset',mins:12,desc:'Undo a day of sitting: wrists, upper back, hips and ankles.',ex:['Seated thoracic rotation','Wrist and forearm stretch','Neck side stretch','Ankle circles','Half-kneeling hip flexor stretch','Cat-cow','Child’s pose']},
+{g:'Recovery',name:'Full Body Stretch',mins:15,desc:'A head-to-toe stretch for rest days or after cardio.',ex:['Neck side stretch','Cross-body shoulder stretch','Overhead triceps stretch','Doorway chest stretch','Upper back stretch','Standing quad stretch (wall)','Standing calf stretch (wall)','Seated hamstring stretch','Seated figure-4 stretch']},
+{g:'Yoga',name:'Morning wake-up yoga',mins:10,desc:'Gentle standing poses to wake up the body.',ex:['Mountain pose','Standing side bend','Half forward fold','Low lunge','Warrior II','Tree pose (wall support)','Cat-cow','Child’s pose']},
+{g:'Yoga',name:'Back relief yoga',mins:14,desc:'Slow floor poses that ease a stiff lower back.',ex:['Cat-cow','Child’s pose','Thread the needle','Sphinx pose','Reclined figure-4','Supine twist','Bridge pose','Happy baby','Savasana']},
+{g:'Yoga',name:'Bedtime wind-down yoga',mins:13,desc:'Calm, restful poses to get ready for sleep.',ex:['Easy seat breathing','Puppy pose','Child’s pose','Supine twist','Happy baby','Reclined bound angle','Legs up the wall','Savasana']},
+{g:'Yoga',name:'Desk break yoga',mins:5,desc:'Five minutes, standing, no mat needed.',ex:['Mountain pose','Standing side bend','Half forward fold','Tree pose (wall support)']}];
 const DEF_PLAN={name:ROUTINES[0].name,rest:60,warmup:'5 min: march in place, arm circles, then 10 slow sit-to-stands from the bench.',ex:ROUTINES[0].ex.map(fromLib)};
 const DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:null,days:[],rtime:'16:00',phase:1,phaseAt:null,phaseSnooze:0,rot:null,voice:true,badgesSeen:null};
 

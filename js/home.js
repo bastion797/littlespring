@@ -68,7 +68,7 @@ function vHome(){
 let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
 function startDraft(src){const P0=src||{name:st.plan.name,ex:st.plan.ex};
- draft={mode:st.settings.wmode||'guided',cur:0,start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
+ draft={mode:st.settings.wmode||'guided',cur:0,wu:wuOn()&&wuPick('wu').length?'todo':'done',cd:'todo',start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
   return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
  lsSet(LSD,draft);
 }
@@ -84,12 +84,12 @@ const firstOpen=()=>draft.ex.findIndex(e=>e.sets.some(s=>!s.done));
 const shortN=n=>n.length>20?n.slice(0,18)+'…':n;
 function guidedHTML(u){
  let c=draft.cur??0;if(c<0)c=0;const N=draft.ex.length;if(c>N)c=N;
- const allDone=draft.ex.every(e=>e.sets.every(s=>s.done));
- const pills=`<div class="scrollx gpills">${draft.ex.map((e,i)=>`<button class="chip" data-act="gjump" data-i="${i}" aria-pressed="${i===c}">${e.sets.every(s=>s.done)?'✓ ':''}${i+1}. ${esc(shortN(e.name))}</button>`).join('')}<button class="chip" data-act="gjump" data-i="${N}" aria-pressed="${c>=N}">Finish</button></div>`;
- if(c>=N)return pills+`<h2 style="margin:16px 0 4px">${allDone?'All sets done. Nice work.':'Wrap up'}</h2>${allDone?'':'<p class="mut">Some sets aren’t ticked. You can still save what you did.</p>'}`+finishCard();
+ const allDone=draft.ex.every(e=>e.sets.every(s=>s.done)),wuT=draft.wu==='todo';
+ const pills=`<div class="scrollx gpills">${draft.wu?`<button class="chip" data-act="wuback" aria-pressed="${wuT}">${draft.wu==='done'?'✓ ':''}Warm-up</button>`:''}${draft.ex.map((e,i)=>`<button class="chip" data-act="gjump" data-i="${i}" aria-pressed="${!wuT&&i===c}">${e.sets.every(s=>s.done)?'✓ ':''}${i+1}. ${esc(shortN(e.name))}</button>`).join('')}<button class="chip" data-act="gjump" data-i="${N}" aria-pressed="${c>=N}">Finish</button></div>`;
+ if(wuT)return pills+wuCard('wu');
+ if(c>=N)return pills+`<h2 style="margin:16px 0 4px">${allDone?'All sets done. Nice work.':'Wrap up'}</h2>${allDone?'':'<p class="mut">Some sets aren’t ticked. You can still save what you did.</p>'}`+(wuOn()?wuCard('cd'):'')+finishCard();
  const e=draft.ex[c],j=e.sets.findIndex(s=>!s.done),done=j<0,s=e.sets[done?e.sets.length-1:j];
  return pills+`<section class="ex gex" data-x="${c}"><div class="ex-top"><h2>${esc(e.name)}</h2><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
- ${c===0&&!e.sets.some(x=>x.done)?`<p class="lab" style="margin:6px 0 0"><b>Warm up first:</b> ${esc(st.plan.warmup)}</p>`:''}
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
  ${e.sug&&!done?`<button class="chip" data-act="sug" data-i="${c}">You hit every rep last time. Try ${esc(e.sug)} ${u}</button>`:''}
  ${done?`<div class="gdone"><b>✓ All ${e.sets.length} sets done</b></div>${feelRow(e,c)}<button class="pri wide" data-act="gnext" style="margin-top:12px">${firstOpen()<0?'Finish workout':'Next exercise'} ›</button>`
@@ -101,15 +101,16 @@ function guidedHTML(u){
  <div class="row" style="justify-content:space-between;margin-top:12px"><button class="ghost" data-act="gjump" data-i="${c-1}" ${c?'':'disabled'}>‹ Back</button><div class="row" style="gap:0"><button class="ghost" data-act="addset" data-i="${c}">+ Set</button><button class="ghost" data-act="dswapo" data-i="${c}">⇄ Swap</button><button class="ghost" data-act="gjump" data-i="${c+1}">Skip ›</button></div></div>${swapPanel(c)}</section>`}
 function vWorkout(){
  if(!draft){$('#view').innerHTML=`<div class="wrap"><h1>${esc(st.plan.name||'Today’s workout')}</h1><p class="mut">Rest ${esc(st.plan.rest)} sec between sets. <a href="#library">Pick a different routine</a></p>
- <div class="card"><b>Warm-up.</b> ${esc(st.plan.warmup)}</div>
+ ${wuOn()?wuCard('wu'):''}
  ${st.plan.ex.map(p=>`<div class="hist" style="padding:10px 16px"><div class="ex-top"><b>${esc(p.name)}</b><span class="tgt">${esc(tgtTxt(p))}</span></div></div>`).join('')}
  ${st.plan.ex.length?`<button class="pri wide" data-act="start" style="margin-top:16px">Start workout</button>`:'<p>Your plan is empty. Add exercises from the Library.</p>'}
  ${altHTMLw()}</div>`;if(altScroll){altScroll=false;setTimeout(()=>$('#alt')?.scrollIntoView({block:'start'}),0)}return}
+ if(WU)return vWuPlay();
  const u=esc(st.settings.unit),G=draft.mode!=='list';
  const head=`<div class="wrap"><div class="ex-top" style="align-items:center"><h1>${esc(draft.routine||'Workout')}</h1><button class="ghost del" data-act="discard" style="flex:none">Cancel workout</button></div>
  <div class="prog"><div class="row" style="justify-content:space-between"><b id="progT"></b><span class="mut" id="elapsed"></span></div><div class="bar"><i id="progB"></i></div></div>
  <div class="row" style="justify-content:space-between"><div class="seg"><button data-act="wmode" data-m="guided" aria-pressed="${G}">One at a time</button><button data-act="wmode" data-m="list" aria-pressed="${!G}">Full list</button></div><div class="row" style="gap:6px"><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊':'🔇'}</button><input type="date" data-f="date" value="${esc(draft.date)}" aria-label="Workout date" style="width:auto;flex:none"></div></div>`;
- $('#view').innerHTML=head+(G?guidedHTML(u):`<div class="card"><b>Warm-up.</b> ${esc(st.plan.warmup)}</div>
+ $('#view').innerHTML=head+(G?guidedHTML(u):`${wuOn()?wuCard('wu'):''}
  ${draft.ex.map((e,i)=>`<section class="ex" data-x="${i}"><div class="ex-top"><h3>${esc(e.name)}</h3><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
  ${e.sug?`<button class="chip" data-act="sug" data-i="${i}">You hit every rep last time. Try ${esc(e.sug)} ${u}</button>`:''}
@@ -117,7 +118,7 @@ function vWorkout(){
   ${e.weighted?stp('w',s.w,u,`Set ${j+1} weight`):''}${stp('r',s.r,repLabel(e.unit),`Set ${j+1} ${repLabel(e.unit)}`)}
   <button class="chk" data-act="done" aria-label="Mark set ${j+1} done" aria-pressed="${s.done}">✓</button></div>`).join('')}
  <div class="row" style="margin-top:6px">${e.unit==='sec'?`<button data-act="hold" data-i="${i}">⏱ ${esc(e.treps)}s timer</button>`:''}<button class="ghost" data-act="addset" data-i="${i}">+ Add set</button>${e.sets.length>1?`<button class="ghost" data-act="rmset" data-i="${i}">− Remove set</button>`:''}<button class="ghost" data-act="dswapo" data-i="${i}">⇄ Swap for today</button></div>${swapPanel(i)}
- ${feelRow(e,i)}</section>`).join('')}`+finishCard())+'</div>';
+ ${feelRow(e,i)}</section>`).join('')}`+(wuOn()?wuCard('cd'):'')+finishCard())+'</div>';
  tickElapsed();keepAwake(true);updProg();
 }
 const stp=(f,v,unit,lab)=>`<div class="stp ${f==='w'?'wg':'rg'}"><button data-act="step" data-d="-1" aria-label="Less: ${lab}">−</button><label><input inputmode="${f==='w'?'decimal':'numeric'}" data-f="${f}" value="${esc(v)}" aria-label="${lab}"><small>${unit}</small></label><button data-act="step" data-d="1" aria-label="More: ${lab}">+</button></div>`;
@@ -127,7 +128,7 @@ function tickElapsed(){const e=$('#elapsed');if(e&&draft)e.textContent=Math.floo
 function vLibrary(){
  const sw=swapIdx!=null&&st.plan.ex[swapIdx];
  if(sw)libMode='exercises';
- const groups=[...new Set(ROUTINES.map(r=>r.g))];
+ const groups=[...new Set(ROUTINES.map(r=>r.g))].filter(g=>g!=='Yoga');
  $('#view').innerHTML=`<div class="wrap"><h1>Exercises</h1>
  ${sw?`<div class="banner"><span>Pick a replacement for <b>${esc(sw.name)}</b></span><button data-act="cancelswap">Cancel</button></div>`:
  `<p class="mut">Every exercise here is joint-friendly, works at home and is chosen to go easy on the lower back. Use a ready-made routine, or swap single exercises into your plan.</p>
@@ -269,7 +270,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){

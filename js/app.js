@@ -29,12 +29,12 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <p class="lab" style="margin:8px 0 0">Stay under the limit every day. On days you can, aim for the lower faster-loss target. The calculator fills these for you, or type your own.</p>${st.settings.kcalLo&&st.settings.kcalT&&+st.settings.kcalLo>=+st.settings.kcalT?'<p class="lab" style="color:var(--warn);margin:6px 0 0">The faster-loss target should be lower than the limit.</p>':''}</div>
  ${eatBackHTML()}${meSec('train','🏋️ Training')}
  ${treatSetHTML()}
+ ${wuSetHTML()}
  <div class="card"><div class="lab">Equipment you have</div><div style="margin-top:6px">${eqChips()}</div></div>
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Workouts per week</span><input data-s="target" inputmode="numeric" value="${esc(st.settings.target)}"></label>
   <label class="f" style="margin:0"><span>Rest between sets (sec)</span><input data-s="rest" inputmode="numeric" value="${esc(P.rest)}"></label></div>
  <div class="grid" style="margin-top:10px"><label class="f" style="margin:0"><span>Program phase</span><select data-s="phase">${[1,2,3].map(n=>`<option value="${n}" ${st.settings.phase==n?'selected':''}>${PHASES[n].t}</option>`).join('')}</select></label>
   <label class="f" style="margin:0"><span>After each workout</span><select data-s="rot"><option value="" ${st.settings.rot?'':'selected'}>Keep this plan</option><option value="ab" ${st.settings.rot?'selected':''}>Alternate Full Body A and B</option></select></label></div>
- <label class="f"><span>Warm-up</span><textarea data-s="warmup">${esc(P.warmup)}</textarea></label>
  <label class="f"><span>Your dumbbell weights (${u}), used by the + and − buttons</span><input data-s="dbw" value="${esc(dbList().join(', '))}" inputmode="decimal"></label>
  <div class="row" style="justify-content:space-between"><span>Spoken cues during workouts and timers</span><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊 On':'🔇 Off'}</button></div>
  <p class="lab" style="margin:8px 0 0">Change the exercises themselves in <a href="#plan">Train → Plan</a>.</p></div>
@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='6.4',APP_NOTE='Custom Littlespring emoji everywhere, plus clearer yoga demos';
+const APP_VER='6.5',APP_NOTE='Guided warm-up and cool-down with timers, plus 19 new workout routines';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

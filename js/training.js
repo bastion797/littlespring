@@ -244,7 +244,7 @@ $('#scanX').onclick=closeScan;$('#scanF').onsubmit=e=>{e.preventDefault();stopSc
 V0.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='wmode'){draft.mode=b.dataset.m;st.settings.wmode=b.dataset.m;if(draft.mode==='guided'){const f=firstOpen();draft.cur=f<0?draft.ex.length:f}lsSet(LSD,draft);save();render();return}
- if(a==='gjump'){draft.cur=Math.max(0,Math.min(draft.ex.length,+b.dataset.i));lsSet(LSD,draft);render();scrollTo(0,0);return}
+ if(a==='gjump'){if(draft.wu==='todo')draft.wu='done';draft.cur=Math.max(0,Math.min(draft.ex.length,+b.dataset.i));lsSet(LSD,draft);render();scrollTo(0,0);return}
  if(a==='gdone'){const c=draft.cur??0,e=draft.ex[c];if(!e)return;const j=e.sets.findIndex(x=>!x.done);if(j<0)return;e.sets[j].done=true;lsSet(LSD,draft);render();{const jn=e.sets.findIndex(x=>!x.done);let nx='';if(jn>=0)nx='Set '+(jn+1)+', '+e.name;else{const n2=draft.ex.findIndex((q,i)=>i>c&&q.sets.some(x=>!x.done)),q=draft.ex[n2>=0?n2:firstOpen()];nx=q?'Next up, '+q.name:''}if(firstOpen()>=0)startRest(0,'Rest',nx)}return}
  if(a==='gnext'){const c=draft.cur??0;let n=draft.ex.findIndex((e,i)=>i>c&&e.sets.some(x=>!x.done));if(n<0)n=firstOpen();draft.cur=n<0?draft.ex.length:n;lsSet(LSD,draft);render();scrollTo(0,0);return}
  if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);render();return}
