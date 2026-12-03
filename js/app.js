@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='6.3',APP_NOTE='Sprig comes alive: animations, an opening splash, a moving sunrise and a Sprig that grows with your level';
+const APP_VER='6.4',APP_NOTE='Custom Littlespring emoji everywhere, plus clearer yoga demos';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

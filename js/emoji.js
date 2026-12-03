@@ -6,7 +6,7 @@ const EMO={'😞':'mood-1','😕':'mood-2','😐':'mood-3','🙂':'mood-4','😄
  '🙏':'gratitude','🌬️':'breath','🌬':'breath','📝':'note','🎤':'mic','⚖️':'scale','⚖':'scale','📷':'camera','🩹':'pain','📉':'trend-down','📈':'trend-up','🎯':'goal','⬇️':'down','⬇':'down',
  '🎉':'party','🔥':'streak','🏆':'trophy','🥇':'gold','🥈':'silver','🥉':'bronze','🔟':'ten','🏅':'medal','🏔️':'mountain','🏔':'mountain','📶':'level-up','🏗️':'build','🏗':'build','🔀':'mix','✨':'sparkle','💡':'tip',
  '⚙️':'settings','⚙':'settings','📊':'report','⏰':'alarm','🎨':'palette','💾':'save','🔊':'sound-on','🔇':'sound-off','⛔':'none','👍':'thumbs-up','👎':'thumbs-down','⏱️':'timer','⏱':'timer'};
-const HAVE_EMO=new Set([]);
+const HAVE_EMO=new Set(["alarm", "bike", "breath", "bronze", "build", "camera", "carrot", "cart", "cook", "down", "energy-high", "energy-low", "glass", "goal", "gold", "gratitude", "hike", "leftovers", "level-up", "medal", "mic", "mix", "mood-1", "mood-2", "mood-3", "mood-4", "mood-5", "mountain", "none", "note", "pain", "palette", "pantry", "party", "plate", "receipt", "repeat", "report", "rocket", "run", "salad", "save", "scale", "settings", "silver", "sleep", "sound-off", "sound-on", "sparkle", "sports", "streak", "strong", "swim", "ten", "thumbs-down", "thumbs-up", "timer", "tip", "tough", "treat", "trend-down", "trend-up", "trophy", "walk", "water", "workout", "yoga"]);
 let EMO_RE=null;
 function emoRe(){if(EMO_RE!==null)return EMO_RE;const keys=Object.keys(EMO).filter(k=>HAVE_EMO.has(EMO[k])).sort((a,b)=>b.length-a.length);EMO_RE=keys.length?new RegExp('('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\uFE0F?','g'):false;return EMO_RE}
 const EMO_SKIP=new Set(['OPTION','TEXTAREA','INPUT','SCRIPT','STYLE','TITLE','SELECT']);
