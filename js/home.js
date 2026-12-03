@@ -51,7 +51,6 @@ function vHome(){
  <div class="card"><div class="lab">Pain, last 4 workouts</div><div class="big">${ba==null?'—':ba.toFixed(1)}<span style="font-size:20px"> / 10</span></div><div class="mut" style="font-size:14px">Your worst area each workout, 0 to 10</div></div>
  <div class="card"><div class="lab">Workouts logged</div><div class="big">${S.length}</div><div class="mut" style="font-size:14px">${S.length?'Last: '+fmtD(S[0].date):'Your first one counts the most'}</div></div>
  <div class="card"><div class="lab">Sleep last night</div><div class="big">${sl&&sl.d===today()?sl.h.toFixed(1):'—'}<span style="font-size:20px"> h</span></div><div class="mut" style="font-size:14px"><a href="#body" data-act="gomind" data-m="sleep">${sl&&sl.d===today()?'See sleep trend':'Log last night'}</a></div></div>
- <div class="card"><div class="lab">Calories today</div><div class="big">${kc}<span style="font-size:20px"> kcal</span></div><div class="mut" style="font-size:14px">${st.settings.kcalT?kcalNote(kc)+' · Limit '+esc(+st.settings.kcalT+dayBonus(today()))+(isTreat(today())?' 🍕':kLo()?' · Faster '+kLo():'')+' · ':''}<a href="#food">Log food</a></div></div>
  </div>`};
  $('#view').innerHTML=`<section class="hero">${heroLayers()}<div class="hero-in"><div>
  <div class="eyebrow">This week</div>

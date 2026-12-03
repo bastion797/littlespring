@@ -1,7 +1,7 @@
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-const HOMEK=[['rings','Today rings'],['next','Next workout'],['mood','Mood check-in'],['treat','Treat meal'],['meals','Today’s meals'],['phase','Program phase'],['stats','Stat cards']];
+const HOMEK=[['rings','Today rings'],['next','Next workout'],['meals','Today’s meals'],['mood','Mood check-in'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k])=>{if(!o.includes(k))o.push(k)});return o};
 const homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:[];
 let homeEdit=false;

@@ -62,20 +62,20 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  const recent=[];for(const f of st.food.slice().reverse()){if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
- <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
- <div class="card">${mealChips('data-act')}<button class="pri wide" data-act="voicefood" style="margin:0">🎤 Say what you ate</button></div>${waterHTML()}${fastHTML()}${outHTML()}
- <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length.toLocaleString()} foods and ingredients with calories and protein. Search any ingredient.</p>
- <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Search, e.g. chicken, banana, latte" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
- <div id="fdres"></div></div>
- <form id="ff" class="card"><h3>Add your own</h3><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
+ <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}
+ <div class="row lab" style="justify-content:space-between;margin-top:10px"><span>7-day average: <b>${avg??'—'}</b>${avg!=null?' kcal':''}</span><a href="#me">${kt?'Change targets':'Set your targets'}</a></div></div>
+ <div class="card"><h3 style="margin-bottom:8px">Add food</h3>${mealChips('data-act')}<button class="pri wide" data-act="voicefood" style="margin:0 0 10px">🎤 Say what you ate</button>
+ <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Or search ${FOODS.length.toLocaleString()} foods" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
+ <div id="fdres"></div>
+ ${recent.length?`<div class="lab" style="margin-top:12px">Tap to add again</div><div class="scrollx" style="margin-top:6px">${recent.map((r,i)=>`<button type="button" class="chip" data-act="refood" data-i="${i}">${esc(r.n)} · ${esc(r.k||0)}</button>`).join('')}</div>`:''}
+ <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b style="font-weight:600">Scan a barcode or enter your own</b><span class="mut">▾</span></summary>
+ <form id="ff"><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Calories</span><input id="fk" inputmode="numeric"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="fp" inputmode="decimal"></label></div>
- <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="pri" style="flex:1">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div>
- ${recent.length?`<div class="lab" style="margin-top:14px">Tap to add again</div><div class="scrollx" style="margin-top:6px">${recent.map((r,i)=>`<button type="button" class="chip" data-act="refood" data-i="${i}">${esc(r.n)} · ${esc(r.k||0)}</button>`).join('')}</div>`:''}</form>
- ${mealsHTML()}
- ${F.length?`<div class="card">${foodGroupsHTML(F)}
- <p class="lab" style="margin:10px 0 6px">Tick foods you often eat together to save them as a meal.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></div>`:''}
- <div class="grid"><div class="card"><div class="lab">7-day average</div><div class="big" style="font-size:38px">${avg??'—'}</div><div class="lab">kcal, on days you logged</div></div>
- <div class="card"><div class="lab">Daily targets</div><div style="font-weight:600;margin:6px 0">${kt?esc(kt)+' kcal':'Not set'}${pt?' · '+esc(pt)+' g protein':''}</div><a href="#me">${kt?'Change':'Set your targets'}</a></div></div>
+ <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="pri" style="flex:1">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div></form></details></div>
+ <div class="card"><h3 style="margin-bottom:8px">${d===today()?'Today’s food':'Food on '+fmtD(d)}</h3>${F.length?foodGroupsHTML(F)+`
+ <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><span class="lab">Save foods you often eat together as a meal</span><span class="mut">▾</span></summary>
+ <p class="lab" style="margin:0 0 6px">Tick the foods above, name the meal, then save.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></details>`:'<p class="lab" style="margin:0">Nothing logged yet. Add food above.</p>'}</div>
+ ${outHTML()}${mealsHTML()}${waterHTML()}${fastHTML()}
  <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision.</p>`}
 const T={mode:'count',run:false,paused:false,t0:0,acc:0,laps:[],dur:60,rem:60,end:0,iv:{w:30,r:30,n:5},ph:'w',rd:1,lastS:-1,loop:null};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
