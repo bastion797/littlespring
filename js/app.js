@@ -157,7 +157,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='6.0',APP_NOTE='New art: a new icon, Sprig the seedling, illustrations, badges and gentle animations';
+const APP_VER='6.1',APP_NOTE='Yoga poses now have animated demos';
 st=normalize(lsGet(LS));draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
