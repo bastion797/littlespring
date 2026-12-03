@@ -269,7 +269,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='care'||h==='vitals'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){

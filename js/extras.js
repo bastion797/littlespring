@@ -53,8 +53,8 @@ function vNotesAll(){const J=journal().map(j=>({t:j.t,d:j.d,kind:'j',id:j.id,txt
   :(()=>{const s=x.s,m=MOODS.find(y=>y[0]===s.mood);return `<div class="card"><div class="ex-top"><b>🏋️ ${fmtD(s.date)}${s.routine?' · '+esc(s.routine):''}</b><span class="lab">${m?m[1]+' '+m[2]:''}</span></div><span class="lab">${esc(s.dur||0)} min${s.effort!=null?' · effort '+esc(s.effort)+'/10':''}${painTxt(s)}</span>${s.note?`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(s.note)}</p>`:''}</div>`})()).join(''):emptyArt('journal','Nothing here yet. Write a note above, or add one after your next workout.')}`}
 
 /* ---------- Mind tab ---------- */
-function vMindTab(){if(!['med','grat','sleep','mood','notes'].includes(mindMode))mindMode='med';$('#view').innerHTML=`<div class="wrap"><h1>${{med:'Meditate',grat:'Gratitude',sleep:'Sleep',mood:'Mood',notes:'Journal'}[mindMode]}</h1><div id="bodyc"></div></div>`;
- if(mindMode==='med')vMind();else if(mindMode==='grat')$('#bodyc').innerHTML=vGrat();else if(mindMode==='sleep')vSleep();else if(mindMode==='mood')vMood();else vNotesAll()}
+function vMindTab(){if(!['med','grat','sleep','mood','notes','habits'].includes(mindMode))mindMode='med';$('#view').innerHTML=`<div class="wrap"><h1>${{med:'Meditate',grat:'Gratitude',sleep:'Sleep',mood:'Mood',notes:'Journal',habits:'Habits'}[mindMode]}</h1><div id="bodyc"></div></div>`;
+ if(mindMode==='habits')vHabits();else if(mindMode==='med')vMind();else if(mindMode==='grat')$('#bodyc').innerHTML=vGrat();else if(mindMode==='sleep')vSleep();else if(mindMode==='mood')vMood();else vNotesAll()}
 
 /* ---------- monthly report ---------- */
 let repMonth=null;

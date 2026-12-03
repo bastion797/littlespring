@@ -3,8 +3,8 @@
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
- mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Sleep',nm:'sleep'},{p:'mind',l:'Journal',nm:'notes'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
+ mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Sleep',nm:'sleep'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
  me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
