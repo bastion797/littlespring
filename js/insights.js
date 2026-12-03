@@ -66,6 +66,8 @@ function sprigTips(){const T=[],n=new Date(),hr=n.getHours()+n.getMinutes()/60,d
  if(hr>=16&&hr<21&&Object.keys(HB().steps).length&&stepsOn(d)<stepGoal()*.5)T.push({id:'steps',p:42,t:`${stepsOn(d).toLocaleString()} steps so far today. A 15-minute walk adds about 1,500.`,b:['Track a walk','sprwalk']});
  if(hr>=9&&!(st.moods||[]).some(x=>x.d===d))T.push({id:'mood',p:30,t:'How are you feeling today? A one-tap mood check helps Littlespring spot patterns.',b:['Check in','sprmood']});
  const W=wts(),lw=W[W.length-1];if(hr<11&&(!lw||lw.d<addD(d,-6)))T.push({id:'wt',p:25,t:'It’s been a week since your last weigh-in. Morning, before breakfast, is the best time.',b:['Log weight','qa:weight']});
+ {const P=st.backProg;if(P&&!P.done&&hr>=8&&hr<21){const last=sessions().find(s=>String(s.routine).startsWith('Back-care'));if(!last||last.date<addD(d,-1))T.push({id:'bp',p:58,t:`Back-care week ${P.wk}: time for today’s 15-minute session.`,b:['Start','bpgo']})}}
+ {const A=(st.challenges||[]).filter(c=>!c.end);if(A.length&&hr>=18){const c=A.find(c=>{const X=CHAL.find(x=>x[0]===c.k);return X&&!X[4](d)&&!['work12','yoga10','med10'].includes(c.k)});if(c){const X=CHAL.find(x=>x[0]===c.k);T.push({id:'ch'+c.k,p:44,t:`Challenge check: “${X[1]}” isn’t done today yet. There’s still time!`,b:['Challenges','href','#challenges']})}}}
  const I=insights()[0];if(I)T.push({id:'ins',p:20,t:I.t,b:['More','sprins']});
  const hide=(st.settings.sprigHide||{})[d]||[];return T.filter(x=>!hide.includes(x.id)).sort((a,b)=>b.p-a.p)}
 function sprigGreet(){const h=new Date().getHours(),nm=(st.ecard&&st.ecard.name||'').split(' ')[0];return(h<5?'Up late':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:'')+'!'}

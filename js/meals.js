@@ -112,7 +112,7 @@ function vPicker(){const {d,s}=mealPick;
  <div id="reclist">${recListHTML(recFiltered(),'mset')}</div>`}
 function vRecipes(){$('#mealc').innerHTML=`<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
  <div class="scrollx" style="margin:10px 0 2px">${RF.map(f=>`<button class="chip" data-act="rfil" data-f="${esc(f)}" aria-pressed="${recFilter===f}">${esc(f)}</button>`).join('')}</div>
- <div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about $3 or less.</p>`}
+ ${cookHTML()}<div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about $3 or less.</p>`}
 function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>

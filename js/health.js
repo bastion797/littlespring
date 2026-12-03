@@ -88,7 +88,7 @@ function vCare(){const M=H.meds(),due=medDue(),adh=medAdh(7),C=checkList(),E=H.e
  <form id="chkf" class="row" style="gap:6px;flex-wrap:nowrap"><input id="chkn" placeholder="e.g. Physical therapy" style="flex:1"><select id="chkm" style="width:auto">${[3,6,12,24,36].map(m=>`<option value="${m}" ${m===12?'selected':''}>${m<12?m+' mo':m/12+' yr'}</option>`).join('')}</select><button>Add</button></form>
  ${C.filter(c=>c.skip).map(c=>`<button class="chip" data-act="chkshow" data-k="${esc(c.k)}">+ ${esc(c.name)}</button>`).join('')}</details>
  <div class="lab" style="margin-top:10px">For your age</div><ul style="margin:6px 0 0;padding-left:20px">${ageScreens().map(x=>`<li class="lab" style="margin:3px 0">${esc(x)}</li>`).join('')}</ul></div>
- ${ecardHTML(E)}`}
+ ${ecardHTML(E)}${doctorHTML()}`}
 const EC=[['name','Name'],['dob','Date of birth'],['blood','Blood type'],['allergies','Allergies'],['conditions','Conditions'],['meds','Other medicines'],['c1n','Emergency contact'],['c1p','Contact phone'],['c2n','Second contact'],['c2p','Second phone'],['doc','Doctor'],['docp','Doctor phone'],['notes','Notes for responders']];
 function ecardHTML(E){const meds=medsActive().map(m=>m.name+(m.dose?' '+m.dose:'')).join(', ');const tel=p=>`<a href="tel:${esc(String(p).replace(/[^\d+]/g,''))}">${esc(p)}</a>`;
  if(ecEdit)return`<form id="ecf" class="card"><h3>🆘 Emergency card</h3><p class="lab" style="margin:2px 0 8px">Saved only on this phone.</p>${EC.map(([k,l])=>`<label class="f" style="margin:6px 0 0"><span>${l}</span>${k==='notes'||k==='allergies'||k==='conditions'||k==='meds'?`<textarea data-ec="${k}" rows="2">${esc(E[k]||'')}</textarea>`:`<input data-ec="${k}" value="${esc(E[k]||'')}" ${/p$/.test(k)?'inputmode="tel"':''}>`}</label>`).join('')}

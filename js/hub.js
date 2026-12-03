@@ -131,7 +131,7 @@ function exportAll(){const day=today(),rows=[['date','steps','sleep_hours','rest
 
 /* ---------- hub screen ---------- */
 let hubMsg=null,hubDays=14;
-function vHubPage(){if(!['over','stats','vitals'].includes(hubMode))hubMode='over';$('#view').innerHTML=`<div class="wrap"><h1>${{over:'Health hub',stats:'Stats and reports',vitals:'Vitals'}[hubMode]}</h1><div id="bodyc"></div></div>`;({over:vHub,stats:vStats,vitals:vVitals}[hubMode])()}
+function vHubPage(){if(!['over','stats','vitals','chal'].includes(hubMode))hubMode='over';$('#view').innerHTML=`<div class="wrap"><h1>${{over:'Health hub',stats:'Stats and reports',vitals:'Vitals',chal:'Challenges'}[hubMode]}</h1><div id="bodyc"></div></div>`;({over:vHub,stats:vStats,vitals:()=>{vVitals();$('#bodyc').insertAdjacentHTML('beforeend',doctorHTML())},chal:vChal}[hubMode])()}
 function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
  const days=[...Array(hubDays)].map((_,i)=>addD(d,-i));
  $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>

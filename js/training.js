@@ -55,7 +55,7 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
 
 let bodyMode='weight',foodDay=null;
 function vBody(){if(!['weight','sleep','back','photos','mind','yoga','care'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Mind',yoga:'Yoga',vitals:'Vitals',care:'Care',hub:'Health hub'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:vPain,photos:vPhotos,mind:vMindPage,yoga:vYoga,vitals:vVitals,care:vCare,hub:vHub}[bodyMode]||vWeight)()}
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:()=>{vPain();$('#bodyc').insertAdjacentHTML('afterbegin',backProgHTML());$('#bodyc').insertAdjacentHTML('beforeend',symptomsHTML())},photos:vPhotos,mind:vMindPage,yoga:vYoga,vitals:vVitals,care:vCare,hub:vHub}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
@@ -487,7 +487,7 @@ function altHTMLw(){const P=st.plan.name;
  <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
  <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}
 function mkDraftEx(p){const l=lastFor(p.name),lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
- return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
+ return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
 function swapOpts(e){const cat=(LBY[e.name]||{}).cat,g=GRP[cat]||cat,have=new Set(draft.ex.map(x=>x.name));
  return LIB.filter(x=>cat&&(GRP[x.cat]||x.cat)===g&&!have.has(x.name)&&eqOK(x)).map(x=>({x,sc:(PRI[x.name]??1)*2+(x.cat===cat?1:0)+(!!x.weighted===!!e.weighted?1:0)})).sort((a,b)=>b.sc-a.sc).slice(0,6).map(o=>o.x)}
 function swapPanel(i){if(draft.swapOpen!==i)return '';const e=draft.ex[i],O=swapOpts(e);

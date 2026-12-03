@@ -4,8 +4,6 @@ function weekCount(ws){return sessions().filter(s=>wkStart(s.date)===ws).length}
 function streak(){const tgt=st.settings.target||1;let ws=wkStart(today()),n=weekCount(ws)>=tgt?1:0;
  for(let i=0;i<520;i++){const d=new Date(ws+'T12:00');d.setDate(d.getDate()-7);ws=iso(d);if(weekCount(ws)>=tgt)n++;else break}return n}
 function lastFor(name){for(const s of sessions()){const e=s.ex.find(x=>x.name===name&&x.sets.some(y=>y.done));if(e)return e}return null}
-function suggest(p){if(!p.weighted)return null;const l=lastFor(p.name);if(!l)return null;const d=l.sets.filter(s=>s.done);
- if(d.length>=p.sets&&d.every(s=>(+s.r||0)>=p.reps)){const m=Math.max(...d.map(s=>+s.w||0));return m+(st.settings.unit==='kg'?2.5:5)}return null}
 const wts=()=>st.weights.slice().sort((a,b)=>a.d<b.d?-1:1);
 const sessPain=s=>s.pain&&Object.keys(s.pain).length?Math.max(...Object.values(s.pain)):(s.back??null);
 function backAvg(){const s=sessions().filter(x=>sessPain(x)!=null).slice(0,4);return s.length?s.reduce((a,b)=>a+sessPain(b),0)/s.length:null}
@@ -69,7 +67,7 @@ let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&doc
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
 function startDraft(src){const P0=src||{name:st.plan.name,ex:st.plan.ex};
  draft={mode:st.settings.wmode||'guided',cur:0,wu:wuOn()&&wuPick('wu').length?'todo':'done',cd:'todo',start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
-  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
+  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
  lsSet(LSD,draft);
 }
 const repLabel=u=>u==='sec'?'sec':u==='min'?'min':'reps';
@@ -91,7 +89,7 @@ function guidedHTML(u){
  const e=draft.ex[c],j=e.sets.findIndex(s=>!s.done),done=j<0,s=e.sets[done?e.sets.length-1:j];
  return pills+`<section class="ex gex" data-x="${c}"><div class="ex-top"><h2>${esc(e.name)}</h2><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${e.sug&&!done?`<button class="chip" data-act="sug" data-i="${c}">You hit every rep last time. Try ${esc(e.sug)} ${u}</button>`:''}
+ ${e.sug&&!done?`<button class="chip" data-act="sug" data-i="${c}">${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug)} ${u}</button>`:''}
  ${done?`<div class="gdone"><b>✓ All ${e.sets.length} sets done</b></div>${feelRow(e,c)}<button class="pri wide" data-act="gnext" style="margin-top:12px">${firstOpen()<0?'Finish workout':'Next exercise'} ›</button>`
  :`<div class="gset-h">Set ${j+1} of ${e.sets.length}</div>
   <div class="set gset ${e.weighted?'':'bw'}" data-i="${c}" data-j="${j}">${e.weighted?stp('w',s.w,u,'Weight'):''}${stp('r',s.r,repLabel(e.unit),repLabel(e.unit))}</div>
@@ -113,7 +111,7 @@ function vWorkout(){
  $('#view').innerHTML=head+(G?guidedHTML(u):`${wuOn()?wuCard('wu'):''}
  ${draft.ex.map((e,i)=>`<section class="ex" data-x="${i}"><div class="ex-top"><h3>${esc(e.name)}</h3><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${e.sug?`<button class="chip" data-act="sug" data-i="${i}">You hit every rep last time. Try ${esc(e.sug)} ${u}</button>`:''}
+ ${e.sug?`<button class="chip" data-act="sug" data-i="${i}">${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug)} ${u}</button>`:''}
  ${e.sets.map((s,j)=>`<div class="set ${s.done?'on':''} ${e.weighted?'':'bw'}" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span>
   ${e.weighted?stp('w',s.w,u,`Set ${j+1} weight`):''}${stp('r',s.r,repLabel(e.unit),`Set ${j+1} ${repLabel(e.unit)}`)}
   <button class="chk" data-act="done" aria-label="Mark set ${j+1} done" aria-pressed="${s.done}">✓</button></div>`).join('')}
@@ -270,7 +268,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
