@@ -158,7 +158,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.5',APP_NOTE='Sleep is now under Body, and you can arrange the tabs your way in Me → Appearance and layout';
+const APP_VER='8.6',APP_NOTE='All your stats in the Hub: day, week, month and year reports with bar charts, trend lines, pie breakdowns, insights and suggestions';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

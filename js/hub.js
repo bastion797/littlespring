@@ -130,10 +130,11 @@ function exportAll(){const day=today(),rows=[['date','steps','sleep_hours','rest
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='littlespring-health-'+day+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* ---------- hub screen ---------- */
-let hubMsg=null,hubDays=14;
-function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
+let hubMsg=null,hubDays=14,hubView=null;
+function vHub(){if(hubView==='stats')return vStats();const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
  const days=[...Array(hubDays)].map((_,i)=>addD(d,-i));
- $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>${natStepsHTML()}
+ $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>
+ <button class="pri wide" data-act="hubstats" style="margin:0 0 12px;min-height:56px;font-size:17px">📊 All my stats and reports</button>${natStepsHTML()}
  <div class="card"><div class="ex-top"><h3>Today</h3><span class="lab">${fmtDs(d)}</span></div>
  <div class="sumg" style="margin-top:6px"><div><span class="lab">Steps</span><b>${sn.toLocaleString()}</b><span class="lab">of ${sg.toLocaleString()} · ${stepDist(sn)}</span></div><div><span class="lab">Sleep</span><b>${sl&&sl.d===d?sl.h+' h':'—'}</b></div><div><span class="lab">Resting HR</span><b>${rh?rh.v:'—'}</b><span class="lab">${rh?fmtDs(rh.d):''}</span></div><div><span class="lab">Weight</span><b>${lw?esc(lw.w):'—'}</b><span class="lab">${lw?fmtDs(lw.d):''}</span></div></div>
  <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,sn/sg*100)}%;background:#10b981"></i></div>${burnHTML(d)}
