@@ -13,9 +13,9 @@ function backAvg(){const s=sessions().filter(x=>sessPain(x)!=null).slice(0,4);re
 /* ---------- views ---------- */
 function render(){
  if(!st.settings.welcomed){document.body.classList.add('wz');$('#subnav').innerHTML='';chartFns=[];return vWelcome()}document.body.classList.remove('wz');
- const grp=groupOf(tab);lastPage[grp]=tab;
+ const grp=curGroup();lastPage[grp]=tab;
  document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const S=SUBS[grp],sn=$('#subnav');sn.innerHTML=S?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'';
+ const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'';
  chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport}[tab])();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
@@ -270,7 +270,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='care'||h==='vitals'||h==='hub'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='care'||h==='vitals'||h==='hub'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){

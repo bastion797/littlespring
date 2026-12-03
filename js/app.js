@@ -3,8 +3,8 @@
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Hub',bm:'hub'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
- mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Sleep',nm:'sleep'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Hub',bm:'hub'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
+ mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
  me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
@@ -41,7 +41,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  ${meSec('rem','⏰ Reminders')}${natNotifHTML()}${reminderCard()}${moreRemHTML()}
  ${meSec('eat','🥗 Eating')}
  <div class="card">${planSetHTML(1)}</div>${nutSetHTML()}
- ${meSec('look','🎨 Appearance')}${lookHTML()}${meSec('prog','🏅 Progress')}
+ ${meSec('look','🎨 Appearance and layout')}${lookHTML()}${layoutHTML()}${meSec('prog','🏅 Progress')}
  <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
  ${meSec('data','💾 Your data')}
  <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.</p>
@@ -158,13 +158,13 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.4',APP_NOTE='Faster start and 75% smaller exercise demos';
+const APP_VER='8.5',APP_NOTE='Sleep is now under Body, and you can arrange the tabs your way in Me → Appearance and layout';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if(!st.settings.treatSince){st.settings.treatSince=today();save()}
 if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions().length||st.weights.length||st.food.length);if(st.settings.welcomed&&!Array.isArray(st.settings.equip))st.settings.equip=['dumbbells','bench'];save()}
-applyLook();micSetup();qaSetup();splash();
+applyLook();applyNavOrder();micSetup();qaSetup();splash();
 route();
 setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='food'&&!($('#fdq')||{}).value)render()}),1200);
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
