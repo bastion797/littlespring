@@ -158,7 +158,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.3',APP_NOTE='Calories burned for workouts, yoga, walks and steps, plus automatic walks and background walk tracking in the Android app';
+const APP_VER='8.4',APP_NOTE='Faster start and 75% smaller exercise demos';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -166,7 +166,7 @@ if(!st.settings.treatSince){st.settings.treatSince=today();save()}
 if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions().length||st.weights.length||st.food.length);if(st.settings.welcomed&&!Array.isArray(st.settings.equip))st.settings.equip=['dumbbells','bench'];save()}
 applyLook();micSetup();qaSetup();splash();
 route();
-setTimeout(autoBackup,1500);
+setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='food'&&!($('#fdq')||{}).value)render()}),1200);
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
 picLoadAll().then(()=>{if(Object.keys(PIC.cache).length&&(tab==='library'||(tab==='workout'&&!draft)))render()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});

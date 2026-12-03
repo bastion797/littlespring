@@ -132,7 +132,6 @@ function exportAll(){const day=today(),rows=[['date','steps','sleep_hours','rest
 /* ---------- hub screen ---------- */
 let hubMsg=null,hubDays=14;
 function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
- const src=k=>S.src[k]?`<span class="lab">from ${esc(SRCN[S.src[k].s]||S.src[k].s)}</span>`:'';
  const days=[...Array(hubDays)].map((_,i)=>addD(d,-i));
  $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>${natStepsHTML()}
  <div class="card"><div class="ex-top"><h3>Today</h3><span class="lab">${fmtDs(d)}</span></div>
