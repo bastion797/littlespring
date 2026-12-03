@@ -63,7 +63,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
  <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
- <button class="pri wide" data-act="voicefood" style="margin:4px 0 4px">🎤 Say what you ate</button>${waterHTML()}${fastHTML()}${outHTML()}
+ <div class="card">${mealChips('data-act')}<button class="pri wide" data-act="voicefood" style="margin:0">🎤 Say what you ate</button></div>${waterHTML()}${fastHTML()}${outHTML()}
  <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length.toLocaleString()} foods and ingredients with calories and protein. Search any ingredient.</p>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Search, e.g. chicken, banana, latte" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
  <div id="fdres"></div></div>
@@ -72,7 +72,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="pri" style="flex:1">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div>
  ${recent.length?`<div class="lab" style="margin-top:14px">Tap to add again</div><div class="scrollx" style="margin-top:6px">${recent.map((r,i)=>`<button type="button" class="chip" data-act="refood" data-i="${i}">${esc(r.n)} · ${esc(r.k||0)}</button>`).join('')}</div>`:''}</form>
  ${mealsHTML()}
- ${F.length?`<div class="card"><table><tbody>${F.map(f=>`<tr><td style="width:34px;padding-right:0"><input type="checkbox" class="mchk" value="${esc(f.id)}" aria-label="Select ${esc(f.n)} for a meal"></td><td>${esc(f.n)}</td><td class="r">${esc(f.k||0)} kcal</td><td class="r">${esc(f.p||0)} g</td><td class="r"><button class="ghost del" data-act="delfood" data-id="${esc(f.id)}" aria-label="Delete ${esc(f.n)}">✕</button></td></tr>`).join('')}</tbody></table>
+ ${F.length?`<div class="card">${foodGroupsHTML(F)}
  <p class="lab" style="margin:10px 0 6px">Tick foods you often eat together to save them as a meal.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></div>`:''}
  <div class="grid"><div class="card"><div class="lab">7-day average</div><div class="big" style="font-size:38px">${avg??'—'}</div><div class="lab">kcal, on days you logged</div></div>
  <div class="card"><div class="lab">Daily targets</div><div style="font-weight:600;margin:6px 0">${kt?esc(kt)+' kcal':'Not set'}${pt?' · '+esc(pt)+' g protein':''}</div><a href="#me">${kt?'Change':'Set your targets'}</a></div></div>
@@ -115,7 +115,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='cmon'){const [y,m]=histMonth.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.d),1);histMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');histDay=null;render();return}
  if(a==='bmode'){bodyMode=b.dataset.m;render();return}
  if(a==='fday'){const d=new Date((foodDay||today())+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));foodDay=iso(d)>=today()?null:iso(d);render();return}
- if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p});save();render();U(r.n+' added');return}
+ if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;const U=snap();addFood({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p});save();render();U(r.n+' added');return}
  if(a==='delfood'){const U=snap();st.food=st.food.filter(f=>f.id!==b.dataset.id);save();render();U('Food deleted');return}
  if(a==='tmode'){if(T.run&&!await ask('Stop the running timer?','Stop'))return;T.mode=b.dataset.m;tReset();render();return}
  if(a==='tgo'){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
@@ -149,7 +149,7 @@ V0.addEventListener('change',async ev=>{const t=ev.target;
   if(!T.run){tReset();render()}return}
 });
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='ff')return;ev.preventDefault();
- const n=$('#fn').value.trim();if(!n)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n,k:Math.round(num($('#fk').value)||0),p:Math.round((num($('#fp').value)||0)*10)/10});save();render();U(n+' added');setTimeout(()=>$('#fn')?.focus(),0)});
+ const n=$('#fn').value.trim();if(!n)return;const U=snap();addFood({id:nid(),d:foodDay||today(),n,k:Math.round(num($('#fk').value)||0),p:Math.round((num($('#fp').value)||0)*10)/10});save();render();U(n+' added');setTimeout(()=>$('#fn')?.focus(),0)});
 
 /* ---------- v4 ---------- */
 let undoTm=null;
@@ -238,7 +238,7 @@ async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)ret
 function renderScan(){const s=scanItem;$('#scanR').innerHTML=`<div class="card" style="box-shadow:none;background:var(--page)"><b>${esc(s.name)}</b>
  <p class="lab" style="margin:4px 0 8px">Per ${s.per==='serving'?'serving'+(s.ss?' ('+esc(s.ss)+')':''):'100 g'}: ${Math.round(s.k)} kcal · ${s.p!=null?Math.round(s.p*10)/10+' g protein':'protein unknown'}</p>
  <label class="f"><span>How much? (${s.per==='serving'?'servings':'× 100 g'})</span><input id="scanQ" inputmode="decimal" value="1"></label><button class="pri wide" id="scanAdd">Add to food log</button></div>`;
- $('#scanAdd').onclick=()=>{const q=num($('#scanQ').value)||1;st.food.push({id:nid(),d:foodDay||today(),n:s.name,k:Math.round(s.k*q),p:Math.round((s.p||0)*q*10)/10});save();closeScan();toast('Added '+s.name);if(tab==='body')render()}}
+ $('#scanAdd').onclick=()=>{const q=num($('#scanQ').value)||1;addFood({id:nid(),d:foodDay||today(),n:s.name,k:Math.round(s.k*q),p:Math.round((s.p||0)*q*10)/10});save();closeScan();toast('Added '+s.name);if(tab==='body')render()}}
 $('#scanX').onclick=closeScan;$('#scanF').onsubmit=e=>{e.preventDefault();stopScan();lookup($('#scanC').value)};
 
 V0.addEventListener('click',async ev=>{
@@ -316,7 +316,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='voice'){st.settings.voice=!st.settings.voice;save();render();toast(st.settings.voice?'Voice cues on':'Voice cues off');if(st.settings.voice)say('Voice cues on');return}
  if(a==='seenb'){st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);save();render();return}
  if(a==='gobadges'){st.settings.badgesSeen=progress().badges.filter(x=>x.ok).map(x=>x.id);meOpen='badges';save();if(tab==='me')render();return}
- if(a==='logmeal'){const m=st.meals[+b.dataset.i];if(!m)return;const U=snap();st.food.push({id:nid(),d:foodDay||today(),n:m.n,k:m.k,p:m.p});save();render();U(m.n+' logged');return}
+ if(a==='logmeal'){const m=st.meals[+b.dataset.i];if(!m)return;const U=snap();addFood({id:nid(),d:foodDay||today(),n:m.n,k:m.k,p:m.p});save();render();U(m.n+' logged');return}
  if(a==='delmeal'){const U=snap(),m=st.meals[+b.dataset.i];st.meals.splice(+b.dataset.i,1);save();render();U((m?m.n:'Meal')+' deleted');return}
  if(a==='savemeal'){const ids=[...document.querySelectorAll('.mchk:checked')].map(x=>x.value),items=st.food.filter(f=>ids.includes(f.id)).map(f=>({n:f.n,k:+f.k||0,p:+f.p||0})),n=($('#mname').value||'').trim();
   if(!items.length){toast('Tick at least one food first');return}if(!n){toast('Give the meal a name');$('#mname').focus();return}
