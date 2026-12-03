@@ -18,24 +18,23 @@ function parseMeas(lbl){lbl=String(lbl||'').trim();const m=lbl.match(/^(\d+\s+\d
 /* All units a food can be measured in, each with kcal and protein for ONE unit. Default unit/amount = the food's listed portion. */
 const UCACHE=new WeakMap();
 function unitsFor(f){if(UCACHE.has(f))return UCACHE.get(f);const r=unitsFor0(f);UCACHE.set(f,r);return r}
-function unitsFor0(f){const U=[],add=(u,k,p,g)=>{if(!isFinite(k)||U.some(x=>x.u===u))return;U.push({u,k,p,g:g||0})};
- const b=parseMeas(f[1]),G=f[5]||CURG[f[0]]||(b.kind==='w'?b.g:0),kpg=G?f[2]/G:null,ppg=G?f[3]/G:null;
- const M=[[f[1],G,f[2],f[3]]].concat((f[6]||[]).map(([l,g])=>[l,g,kpg!=null?kpg*g:NaN,ppg!=null?ppg*g:NaN]));
- let kpt=null,ppt=null;
- M.forEach(([l,g,k,p])=>{if(!isFinite(k))return;const m=parseMeas(l);
-  if(m.kind==='v'){if(kpt==null){kpt=k/m.t;ppt=p/m.t}}else if(m.kind==='p')add(m.u,k/m.n,p/m.n,g?g/m.n:0)});
- const dU=b.kind==='p'?b.u:b.u;
- if(kpt!=null){const V=[['cup',48],['tbsp',3],['tsp',1]];if(b.u==='fl oz'||/milk|juice|coffee|tea|water|shake|soda|drink|beer|wine/i.test(f[0]))V.push(['fl oz',6]);V.forEach(([u,t])=>add(u,kpt*t,ppt*t))}
- if(kpg!=null){add('oz',kpg*28.35,ppg*28.35,28.35);add('g',kpg,ppg,1);if(f[4]==='Meat & fish'||/chicken|beef|pork|turkey|salmon|steak/i.test(f[0]))add('lb',kpg*453.6,ppg*453.6,453.6)}
- if(!U.length)add('serving',f[2],f[3]);
- const def=U.find(x=>x.u===dU)?{u:dU,a:b.n}:{u:U[0].u,a:1};
+function unitsFor0(f){const U=[],add=(u,pm,g)=>{if(!isFinite(pm)||pm<=0||U.some(x=>x.u===u))return;U.push({u,pm,k:f[2]*pm,p:f[3]*pm,g:g||0})};
+ const b=parseMeas(f[1]),G=f[5]||CURG[f[0]]||(b.kind==='w'?b.g:0);
+ const M=[[f[1],G,1]].concat((Array.isArray(f[6])?f[6]:[]).map(([l,g])=>[l,g,G?g/G:NaN]));
+ let pt=null;{const cw=String(f[1]).match(/\b(can|bottle|glass|carton|pouch|bar|pack|box|cup)\b/);if(b.kind==='w'&&cw&&cw[1]!=='cup')add(cw[1],1,G)}
+ M.forEach(([l,g,pmM])=>{if(!isFinite(pmM))return;const m=parseMeas(l);
+  if(m.kind==='v'){if(pt==null)pt=pmM/m.t}else if(m.kind==='p')add(m.u,pmM/m.n,g?g/m.n:0)});
+ if(pt!=null){const V=[['cup',48],['tbsp',3],['tsp',1]];if(b.u==='fl oz'||/milk|juice|coffee|tea|water|shake|soda|drink|beer|wine|latte/i.test(f[0]))V.push(['fl oz',6]);V.forEach(([u,t])=>add(u,pt*t))}
+ if(G){add('oz',28.35/G,28.35);add('g',1/G,1);if(f[4]==='Meat & fish'||/chicken|beef|pork|turkey|salmon|steak/i.test(f[0]))add('lb',453.6/G,453.6)}
+ if(!U.length)add('serving',1);
+ const dU=b.u,def=U.find(x=>x.u===dU)?{u:dU,a:b.n}:{u:U[0].u,a:1};
  return{U,def}}
 const unitLabel=(u,a)=>{if(['g','oz','lb','tbsp','tsp','fl oz','medium','large','small'].includes(u))return u;return a>1&&!/s$/.test(u)?(u==='patty'?'patties':u+'s'):u};
 const fmtA=a=>{const r=Math.round(a*100)/100;return typeof fmtQ==='function'?fmtQ(r):String(r)};
 function unitOpts(U,cur){return U.map(x=>`<option value="${esc(x.u)}" ${x.u===cur?'selected':''}>${esc(x.u)}${x.g&&!['g','oz','lb'].includes(x.u)?' ('+Math.round(x.g)+' g)':''}</option>`).join('')}
 const SIZEU=['medium','large','small','serving','regular'];
 function unitName(f,u,a){return SIZEU.includes(u)?`${fmtA(a)} × ${f[0]} (${u})`:`${fmtA(a)} ${unitLabel(u,a)} ${f[0]}`}
-function unitCalc(f,u,a){const{U}=unitsFor(f),x=U.find(y=>y.u===u)||U[0];return{k:Math.round(x.k*a),p:Math.round(x.p*a*10)/10,u:x.u}}
+function unitCalc(f,u,a){const{U}=unitsFor(f),x=U.find(y=>y.u===u)||U[0],m=x.pm*a;return{k:Math.round(f[2]*m),p:Math.round(f[3]*m*10)/10,u:x.u,nut:nutObj(nutOf(f),m)}}
 /* map a spoken unit to one this food supports, converting where possible */
 function spokenToUnit(f,su,sa){const{U,def}=unitsFor(f);if(!su)return null;const s={ounce:'oz',ounces:'oz',gram:'g',grams:'g',lbs:'lb',pound:'lb',pounds:'lb',kg:'kg',cups:'cup',tablespoon:'tbsp',tablespoons:'tbsp',teaspoon:'tsp',teaspoons:'tsp'}[su]||su;
  if(U.some(x=>x.u===s))return{u:s,a:sa};if(s==='kg'&&U.some(x=>x.u==='g'))return{u:'g',a:sa*1000};if(s==='lb'&&U.some(x=>x.u==='oz'))return{u:'oz',a:sa*16};return null}

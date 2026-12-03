@@ -53,8 +53,11 @@ for r in rows('ABBREV.txt'):
       d2=re.sub(r'(?<![\d])\.25\b','1/4',d2);d2=re.sub(r'(?<![\d])\.5\b','1/2',d2);d2=re.sub(r'^1 serving,\s*','',d2);d2=re.sub(r',?\s+\(',' (',d2).strip()
       if d2!=por:ex=[[d2,round(g2,1)]]
   except Exception:pass
-  row=[n,por,round(kc*f),round(pr*f,1),sec,round(gw,1)]
-  if ex:row.append(ex)
+  def fl(i):
+    try:return float(r[i] or 0)
+    except:return 0.0
+  cb,fb,sg,ft,na=fl(7),fl(8),fl(9),fl(5),fl(15)
+  row=[n,por,round(kc*f),round(pr*f,1),sec,round(gw,1),ex or 0,[round(max(0,cb-fb)*f,1),round(sg*f,1),round(ft*f,1),round(fb*f,1),round(na*f)]]
   out.append(row);KD[n.lower()]=(kc,pr);cnt[g]+=1
 print(len(out),dict(cnt),file=sys.stderr)
 S=json.dumps(out,ensure_ascii=False,separators=(',',':'))

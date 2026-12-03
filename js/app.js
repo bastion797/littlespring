@@ -40,7 +40,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <p class="lab" style="margin:8px 0 0">Change the exercises themselves in <a href="#plan">Train → Plan</a>.</p></div>
  ${meSec('rem','⏰ Reminders')}${reminderCard()}${moreRemHTML()}
  ${meSec('eat','🥗 Eating')}
- <div class="card">${planSetHTML(1)}</div>
+ <div class="card">${planSetHTML(1)}</div>${nutSetHTML()}
  ${meSec('look','🎨 Appearance')}${lookHTML()}${meSec('prog','🏅 Progress')}
  <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
  ${meSec('data','💾 Your data')}

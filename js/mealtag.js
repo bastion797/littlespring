@@ -5,7 +5,7 @@ let fdMealPick=null,fdMealAt=0,fdOpen={},fdOpenDay=null;
 function mealByTime(){const n=new Date(),h=n.getHours()+n.getMinutes()/60;return h<10.5?'breakfast':h<15?'lunch':h<21?'dinner':'snack'}
 function curMeal(){return fdMealPick&&Date.now()-fdMealAt<3*36e5?fdMealPick:mealByTime()}
 function pickMeal(k){if(FMEALN[k]){fdMealPick=k;fdMealAt=Date.now()}}
-function addFood(e){if(!e.ml||!FMEALN[e.ml])e.ml=curMeal();fdOpen[e.ml]=true;st.food.push(e);return e}
+function addFood(e){if(!e.t)e.t=Date.now();Object.keys(e).forEach(k=>{if(e[k]===undefined)delete e[k]});if(!e.ml||!FMEALN[e.ml])e.ml=curMeal();fdOpen[e.ml]=true;st.food.push(e);return e}
 function mealChips(attr){const c=curMeal();return`<div class="lab" style="margin:0 0 4px">Adding to</div><div style="margin-bottom:8px">${FMEALS.map(([k,i,l])=>`<button type="button" class="chip" ${attr}="fmeal" data-k="${k}" aria-pressed="${c===k}">${i} ${l}</button>`).join('')}</div>`}
 const SLOTML={b:'breakfast',l:'lunch',d:'dinner',s:'snack'};
 function foodGroupsHTML(F){{const m=mealByTime()+today();if(fdOpenDay!==m){fdOpen={};fdOpenDay=m}}const G=FMEALS.map(([k])=>k).concat(['other']),by={};F.forEach(f=>{const k=FMEALN[f.ml]?f.ml:'other';(by[k]=by[k]||[]).push(f)});
