@@ -16,9 +16,11 @@ for (const f of fs.readdirSync(path.join(__dirname, 'android-src'))) {
 // 2. Permissions
 const mf = path.join(SRC, 'AndroidManifest.xml');
 let m = fs.readFileSync(mf, 'utf8');
-const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED'];
+const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_LOCATION', 'android.permission.FOREGROUND_SERVICE_HEALTH'];
 for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
 if (!m.includes('android:name=".LsApp"')) m = m.replace('<application', '<application\n        android:name=".LsApp"');
+if (!m.includes('WalkService')) m = m.replace('</application>', '    <service android:name=".WalkService" android:exported="false" android:foregroundServiceType="location|health" />\n    </application>');
+if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
 fs.writeFileSync(mf, m);
 
@@ -27,7 +29,7 @@ const bg = path.join(A, 'build.gradle');
 let g = fs.readFileSync(bg, 'utf8');
 must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
-if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"');
+if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"');
 g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);
 

@@ -8,12 +8,21 @@ const NS={steps:null,info:null,upd:null,notif:null,nCount:0};
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
   if(r&&r.available&&!r.permitted&&ask){await nat('LSSteps','requestPermission');r=await nat('LSSteps','getDaily')}
   NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)){S.steps[d]=v;ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
+  if(r&&r.permitted){if(st.settings.autoWalk!==false&&!NS.walkOn){try{const w=await nat('LSSteps','setAutoWalk',{on:true});NS.walkOn=!!(w&&w.on)}catch(e){}}await natWalks()}
   return r}catch(e){NS.steps={err:String(e&&e.message||e)};return null}}
+async function natWalks(){try{const r=await nat('LSSteps','getWalks');NS.walkOn=!!(r&&r.on);const W=(r&&r.walks)||[],S=HB(),L=S.walks||(S.walks=[]);let n=0,mins=0;
+  W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
+   L.push({d,t:s,mins:m,steps:Math.max(0,+w.steps||0),m:Math.round(Math.max(0,+w.steps||0)*strideM()),auto:1,run:!!w.run});const x=st.walks.find(y=>y.d===d);x?x.m+=m:st.walks.push({d,m});n++;mins+=m});
+  if(n){L.sort((a,b)=>a.t-b.t);while(L.length>300)L.shift();save();toast(`👟 Added ${n} walk${n>1?'s':''} (${mins} min) your phone noticed`);if(['home','body','mind'].includes(tab))render()}}catch(e){}}
 function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
  if(!r)return`<div class="card"><b>👣 Background step counting</b><p class="lab" style="margin:4px 0 8px">Your phone can count steps all day, even when Littlespring is closed.</p><button class="pri" data-act="natsteps">Turn on</button></div>`;
  if(r.err||r.available===false)return`<div class="card"><b>👣 Background step counting</b><p class="lab" style="margin:4px 0 0">${r.available===false?'This phone has no step sensor. Use the walk tracker or import from Samsung Health instead.':'Couldn’t read steps: '+esc(r.err)}</p></div>`;
  if(!r.permitted)return`<div class="card"><b>👣 Background step counting</b><p class="lab" style="margin:4px 0 8px">Allow “Physical activity” so Littlespring can count your steps in the background.</p><button class="pri" data-act="natsteps">Allow</button></div>`;
- return`<div class="card"><b>👣 Background step counting is on</b><p class="lab" style="margin:4px 0 0">Your phone counts steps all day, even when the app is closed. Totals update every 15 minutes or so, and when you open Littlespring. Steps before today start counting from when you turned this on.</p></div>`}
+ const AW=(HB().walks||[]).filter(w=>w.auto).slice(-3).reverse();
+ return`<div class="card"><b>👣 Background step counting is on</b><p class="lab" style="margin:4px 0 0">Your phone counts steps all day, even when the app is closed. Totals update every 15 minutes or so, and when you open Littlespring.</p>
+ <label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="natautowalk" ${st.settings.autoWalk!==false?'checked':''} style="width:22px;min-height:22px"><span><b style="font-weight:600">Log walks automatically</b><br><span class="lab">When you walk for 5+ minutes, Littlespring logs the walk with its time and steps. No GPS, very little battery.</span></span></label>
+ ${AW.length?`<div class="lab" style="margin-top:8px">Recent: ${AW.map(w=>`${fmtDs(w.d)} ${new Date(w.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · ${w.mins} min${w.steps?' · '+w.steps.toLocaleString()+' steps':''}${w.run?' 🏃':''}`).join(' &nbsp;|&nbsp; ')}</div>`:''}
+ <p class="lab" style="margin:8px 0 0">On Samsung phones, set Littlespring’s battery to “Unrestricted” (Settings → Apps → Littlespring → Battery) so walks and steps are never missed.</p></div>`}
 
 /* ---------- phone notifications for reminders ---------- */
 const natOn=()=>NATIVE&&st.settings.natNotif!==false;
@@ -47,10 +56,11 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='natsteps'){natSteps(true).then(()=>render());return}
  if(a==='natnon'){natAskNotif();return}
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
+ if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
  if(a==='natupd'&&NS.upd){location.href=NS.upd.url;return}
  if(a==='natchk'){natCheckUpdate(true);return}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
  const s0=save;save=function(){const r=s0.apply(this,arguments);clearTimeout(natT);natT=setTimeout(()=>natReminders(),1500);return r};
- const boot=()=>{natSteps(false);natReminders();natCheckUpdate(false);nat('App','getInfo').then(i=>{NS.info=i}).catch(()=>{})};
- setTimeout(boot,1200);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSteps(false);natCheckUpdate(false)}})}
+ const boot=()=>{natSteps(false);natWalkResult();nat('LSSteps','walkStatus').then(s=>{if(s&&s.running&&!WALK.on){Object.assign(WALK,{on:true,nat:true,t0:+s.t0,steps:+s.steps||0,dist:+s.m||0,gps:!!s.gps,motion:true});WALK.iv=setInterval(async()=>{const x=await nat('LSSteps','walkStatus').catch(()=>null);if(!x)return;if(x.running){WALK.steps=+x.steps||0;WALK.dist=+x.m||0}else{clearInterval(WALK.iv);WALK.on=false;natWalkResult()}const e=$('#walkst');if(e)e.innerHTML=walkStats()},2000);render()}}).catch(()=>{});natReminders();natCheckUpdate(false);nat('App','getInfo').then(i=>{NS.info=i}).catch(()=>{})};
+ setTimeout(boot,1200);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSteps(false);natWalkResult();natCheckUpdate(false)}})}
