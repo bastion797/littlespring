@@ -1,6 +1,6 @@
 /* Littlespring · Your own layout: reorder the bottom tabs, and reorder, move or hide the small tabs inside each one. */
-const NAVG=['home','train','eat','body','mind','me'],NAVN={home:'Home',train:'Train',eat:'Eat',body:'Body',mind:'Mind',me:'Me'};
-const subId=x=>x.p+'|'+(x.mm||x.bm||x.nm||'');
+const NAVG=['home','train','eat','body','mind','hub','me'],NAVN={home:'Home',train:'Train',eat:'Eat',body:'Body',mind:'Mind',hub:'Hub',me:'Me'};
+const subId=x=>x.p+'|'+(x.mm||x.bm||x.nm||x.hm||'');
 const ALLSUBS=()=>Object.entries(SUBS).flatMap(([g,L])=>L.map(x=>({...x,g0:g,id:subId(x)})));
 const LOCKED=new Set(['me|']);
 const lay=()=>{const L=st.settings.layout;return L&&typeof L==='object'?L:{}};
@@ -10,7 +10,7 @@ function subsOf(g,all){const A=ALLSUBS(),L=lay(),O=L.order||{},hid=new Set(all?[
 function navOrder(){const o=(lay().nav||[]).filter(g=>NAVG.includes(g));NAVG.forEach(g=>{if(!o.includes(g))o.push(g)});return o}
 const lastSub={};
 function curGroup(){for(const g of NAVG){const hit=subsOf(g,true).find(x=>subActive(x));if(hit){lastSub[g]=hit.id;return g}}return groupOf(tab)}
-function applySub(x){if(x.mm){mealMode=x.mm;mealRecipe=null;mealPick=null;recEdit=null}if(x.bm)bodyMode=x.bm;if(x.nm)mindMode=x.nm;go(x.p);scrollTo(0,0)}
+function applySub(x){if(x.mm){mealMode=x.mm;mealRecipe=null;mealPick=null;recEdit=null}if(x.bm)bodyMode=x.bm;if(x.nm)mindMode=x.nm;if(x.hm)hubMode=x.hm;go(x.p);scrollTo(0,0)}
 function applyNavOrder(){const nav=document.querySelector('nav.tabs');if(!nav)return;navOrder().forEach(g=>{const a=nav.querySelector(`a[data-t="${g}"]`);if(a)nav.appendChild(a)})}
 /* tapping a bottom tab opens the last small tab you used there (or its first one) */
 document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length)return;

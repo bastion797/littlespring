@@ -77,7 +77,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
  if(a==='sprmed'){const L=H.medLog(),d=today(),nowM=new Date().getHours()*60+new Date().getMinutes();L[d]=L[d]||{};medDue().filter(x=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]}).forEach(x=>{L[d][x.m.id+'_'+x.s]=1});save();render();toast('💊 Marked as taken');return}
  if(a==='sprwat'){const U=snap();waterAdd(1);try{playOnce('anim-water',150)}catch(e){}save();render();U(waterOn()+' glasses today');return}
- if(a==='sprwalk'){bodyMode='hub';go('body');setTimeout(()=>walkStart(true),80);return}
+ if(a==='sprwalk'){hubMode='over';go('hub');setTimeout(()=>walkStart(true),80);return}
  if(a==='hab10'){habAdd('out',10);render();toast('☀️ Daylight logged');return}
  if(a==='sprmood'){const m=document.querySelector('.card [data-act=moodset]');if(m)m.scrollIntoView({block:'center',behavior:'smooth'});else qaOpen('mood');return}
  if(a==='sprins'){const el=document.getElementById('inscard');if(el)el.scrollIntoView({block:'start',behavior:'smooth'});else{go('report')}return}});

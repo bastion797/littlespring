@@ -68,7 +68,7 @@ function applyImport(B){const S=HB(),out={steps:0,sleep:0,weight:0,hr:0,bp:0};co
 /* ---------- Bluetooth heart rate (standard Heart Rate service) ---------- */
 const BLE={dev:null,ch:null,bpm:null,last:0,samples:[],sessT0:0};
 async function bleConnect(){if(!navigator.bluetooth){toast('Bluetooth isn’t available in this browser. Use Chrome on Android.');return}
- try{const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});BLE.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{BLE.ch=null;BLE.bpm=null;hrPill();if(tab==='body'&&bodyMode==='hub')render();toast('Heart rate monitor disconnected')});
+ try{const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});BLE.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{BLE.ch=null;BLE.bpm=null;hrPill();if(tab==='hub')render();toast('Heart rate monitor disconnected')});
   const srv=await dev.gatt.connect(),s=await srv.getPrimaryService('heart_rate'),ch=await s.getCharacteristic('heart_rate_measurement');BLE.ch=ch;BLE.samples=[];BLE.sessT0=Date.now();
   ch.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value,fl=v.getUint8(0),bpm=fl&1?v.getUint16(1,true):v.getUint8(1);if(bpm>25&&bpm<240){BLE.bpm=bpm;BLE.last=Date.now();BLE.samples.push([Date.now(),bpm]);if(BLE.samples.length>20000)BLE.samples.shift();hrPill()}});
   await ch.startNotifications();toast('Connected to '+(dev.name||'heart rate monitor'));render()}catch(e){if(e&&e.name!=='NotFoundError')toast('Couldn’t connect: '+(e.message||e))}}
@@ -130,8 +130,9 @@ function exportAll(){const day=today(),rows=[['date','steps','sleep_hours','rest
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='littlespring-health-'+day+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 /* ---------- hub screen ---------- */
-let hubMsg=null,hubDays=14,hubView=null;
-function vHub(){if(hubView==='stats')return vStats();const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
+let hubMsg=null,hubDays=14;
+function vHubPage(){if(!['over','stats','vitals'].includes(hubMode))hubMode='over';$('#view').innerHTML=`<div class="wrap"><h1>${{over:'Health hub',stats:'Stats and reports',vitals:'Vitals'}[hubMode]}</h1><div id="bodyc"></div></div>`;({over:vHub,stats:vStats,vitals:vVitals}[hubMode])()}
+function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1).pop(),W=wts(),lw=W[W.length-1],rh=(st.vitals||[]).filter(x=>x.t==='hr').sort((a,b)=>a.d<b.d?-1:1).pop(),sg=stepGoal(),sn=stepsOn(d);
  const days=[...Array(hubDays)].map((_,i)=>addD(d,-i));
  $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px">All your health data in one place, from this phone, your other apps and devices. Nothing leaves your phone.</p>
  <button class="pri wide" data-act="hubstats" style="margin:0 0 12px;min-height:56px;font-size:17px">📊 All my stats and reports</button>${natStepsHTML()}

@@ -1,14 +1,16 @@
 /* Littlespring · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
-const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
+const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Hub',bm:'hub'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
+ hub:[{p:'hub',l:'Overview',hm:'over'},{p:'hub',l:'Stats & reports',hm:'stats'},{p:'hub',l:'Vitals',hm:'vitals'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
  me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
-const subActive=x=>x.p===tab&&(!x.mm||x.mm===mealMode)&&(!x.bm||x.bm===bodyMode)&&(!x.nm||x.nm===mindMode);
+let hubMode='over';
+const subActive=x=>x.p===tab&&(!x.mm||x.mm===mealMode)&&(!x.bm||x.bm===bodyMode)&&(!x.nm||x.nm===mindMode)&&(!x.hm||x.hm===hubMode);
 function vFoodPage(){$('#view').innerHTML=`<div class="wrap"><h1>Food log</h1><div id="bodyc"></div></div>`;vFood()}
 function profileDone(){const p=prof();return !!(+p.age&&+p.hcm&&+p.w&&st.settings.kcalT)}
 function meSummary(){const p=prof(),kt=st.settings.kcalT,pt=st.settings.protT,FS=fillSet(),gl=(goals().find(x=>+x[0]===+p.goal)||[0,'Not set'])[1],
@@ -57,10 +59,10 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <button class="ghost" data-act="rewz" style="margin-top:6px">Run the setup again</button></div></div></details></div>`;
  if(meOpen==='badges'){meOpen=null;setTimeout(()=>document.querySelector('details[open]')?.scrollIntoView({block:'start'}),0)}}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sub]');if(!b)return;
- if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;if(b.dataset.nm)mindMode=b.dataset.nm;
+ if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;if(b.dataset.nm)mindMode=b.dataset.nm;if(b.dataset.hm)hubMode=b.dataset.hm;
  go(b.dataset.p);scrollTo(0,0)});
 $('#subnav').addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sub]');if(!b)return;
- if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;if(b.dataset.nm)mindMode=b.dataset.nm;
+ if(b.dataset.mm){mealMode=b.dataset.mm;mealRecipe=null;mealPick=null;recEdit=null}if(b.dataset.bm)bodyMode=b.dataset.bm;if(b.dataset.nm)mindMode=b.dataset.nm;if(b.dataset.hm)hubMode=b.dataset.hm;
  go(b.dataset.p);scrollTo(0,0)});
 /* ---------- v14: updates ---------- */
 let swReg=null,updating=false;const hadCtrl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -158,7 +160,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.6',APP_NOTE='All your stats in the Hub: day, week, month and year reports with bar charts, trend lines, pie breakdowns, insights and suggestions';
+const APP_VER='8.7',APP_NOTE='The Health hub is now its own tab, with Overview, Stats and reports, and Vitals';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
