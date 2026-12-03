@@ -8,7 +8,7 @@ SEC={'0100':'Dairy & eggs','0200':'Pantry','0400':'Pantry','0500':'Meat & fish',
 BAD=re.compile(r"babyfood|baby food|infant|toddler|usda commodity|school lunch|restaurant|fast food|food service|industrial|commercially prepared|mcdonald|burger king|wendy|kfc|subway|taco bell|pizza hut|domino|papa john|denny|applebee|olive garden|chick-fil|carrabba|t\.g\.i|on the border|cracker barrel|popeyes|formulated bar|meal replacement|separable fat|variety meats|by-products|imitation|ns as to|\bnfs\b|leavening|game meat|alaska native|shortening|whale|seal|walrus|caribou|moose|squirrel|beaver|opossum|raccoon|muskrat|bear,|turtle|frog|emu|ostrich|bison,.*(ground|top|rib|chuck)",re.I)
 DROP=[r'broilers or fryers, ',r'meat only, ',r'mature seeds, ',r', without salt',r'separable lean only, ',r'separable lean and fat, ',r', all grades',r'trimmed to 0" fat, ',r', with skin',r', drained solids',r', unenriched',r', enriched',r'fluid, ',r', year round average',r', unprepared']
 PREF=[r'^Beverages, ',r'^Spices, ',r'^Nuts, ',r'^Seeds, ',r'^Fish, ',r'^Crustaceans, ',r'^Mollusks, ',r'^Cereals, ',r'^Alcoholic beverage?s?, ',r'^Snacks, ',r'^Sweeteners, ',r'^Leavening agents, ',r'^Vegetables, ',r'^Game meat, ',r'^Lamb, domestic, ',r'^Veal, ',r'^$^']
-out=[];seen=set();cnt=collections.Counter()
+KD={};out=[];seen=set();cnt=collections.Counter()
 for r in rows('ABBREV.txt'):
   nd=r[0];d=des.get(nd)
   if not d:continue
@@ -37,8 +37,8 @@ for r in rows('ABBREV.txt'):
   gw=r[48] if len(r)>48 else '';gd=r[49] if len(r)>49 else ''
   try:gw=float(gw)
   except:gw=0
-  if gw>0 and gd and len(gd)<30:por=f"{gd} ({round(gw)} g)";f=gw/100
-  else:por='100 g';f=1
+  if gw>0 and gd and len(gd)<30:por=gd;f=gw/100
+  else:por='100 g';f=1;gw=100
   por=re.sub(r'(?<![\d])\.25\b','1/4',por);por=re.sub(r'(?<![\d])\.5\b','1/2',por);por=re.sub(r'(?<![\d])\.33\b','1/3',por);por=re.sub(r'(?<![\d])\.75\b','3/4',por)
   por=re.sub(r'^1 serving,\s*','',por);por=re.sub(r',?\s+\(',' (',por);por=re.sub(r'\s+',' ',por).strip()
   if por.startswith('('):por='1 serving '+por
@@ -46,9 +46,17 @@ for r in rows('ABBREV.txt'):
   if re.search(r'\bfrozen\b',n,re.I) and g in('0900','1100','2200'):sec='Frozen'
   if g=='2200' and sec!='Frozen':sec='Pantry'
   if re.search(r'\bcanned\b',n,re.I) and g in('0900','1100','1500','1600'):sec='Pantry'
-  out.append([n,por,round(kc*f),round(pr*f,1),sec]);cnt[g]+=1
+  ex=[]
+  try:
+    g2=float(r[50]);d2=r[51]
+    if g2>0 and d2 and len(d2)<30:
+      d2=re.sub(r'(?<![\d])\.25\b','1/4',d2);d2=re.sub(r'(?<![\d])\.5\b','1/2',d2);d2=re.sub(r'^1 serving,\s*','',d2);d2=re.sub(r',?\s+\(',' (',d2).strip()
+      if d2!=por:ex=[[d2,round(g2,1)]]
+  except Exception:pass
+  row=[n,por,round(kc*f),round(pr*f,1),sec,round(gw,1)]
+  if ex:row.append(ex)
+  out.append(row);KD[n.lower()]=(kc,pr);cnt[g]+=1
 print(len(out),dict(cnt),file=sys.stderr)
 S=json.dumps(out,ensure_ascii=False,separators=(',',':'))
 open('/tmp/srb/ingredients.js','w').write('/* Littlespring ingredient list from the USDA National Nutrient Database for Standard Reference, Release 28 (public domain). [name, portion, kcal, protein g, grocery section] */\nwindow.THRIVE_FOODS2='+S+';\n')
-import random;random.seed(1)
-for x in random.sample(out,30):print(x)
+json.dump(out,open('/tmp/srb/sr.json','w'))
