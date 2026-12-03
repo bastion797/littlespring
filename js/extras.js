@@ -107,12 +107,18 @@ const STOPW=new Set(['of','the','some','and','with','had','ate','for','my','i','
 function foodCands(){const C=[];FOODS.forEach((f,i)=>C.push({n:f[0],por:f[1],k:f[2],p:f[3],src:'f',i}));TAKEOUT.forEach((t,i)=>C.push({n:t[0],por:'1 order',k:t[1],p:t[2],src:'t',i}));
  const seen=new Set();st.food.slice().reverse().forEach(f=>{const k=String(f.n).toLowerCase();if(seen.has(k)||!f.k)return;seen.add(k);C.push({n:f.n,por:'as before',k:+f.k,p:+f.p||0,src:'h'})});allRecipes().forEach(r=>C.push({n:r.name,por:'1 serving',k:r.k,p:r.p,src:'r'}));return C}
 const stem=w=>w.replace(/(ies)$/,'y').replace(/(oes|ches|shes)$/,m=>m.slice(0,-2)).replace(/s$/,'');
-function parseSpokenFood(txt){const C=foodCands();return String(txt).toLowerCase().replace(/[.?!]/g,'').split(/,|\band then\b|\band\b|\bplus\b|\bwith a\b|\balso\b/).map(x=>x.trim()).filter(Boolean).map(ch=>{
+const UNITG={oz:28.35,ounce:28.35,ounces:28.35,g:1,gram:1,grams:1,lb:453.6,lbs:453.6,pound:453.6,pounds:453.6,kg:1000};
+const UNITT={cup:48,cups:48,tbsp:3,tablespoon:3,tablespoons:3,tsp:1,teaspoon:1,teaspoons:1};
+function porGrams(por){por=String(por);let m=por.match(/\((\d+(?:\.\d+)?)\s*g\)/);if(m)return+m[1];m=por.match(/^(\d+(?:\.\d+)?)\s*(oz|g|lb)\b/);return m?+m[1]*{oz:28.35,g:1,lb:453.6}[m[2]]:0}
+function porTsp(por){const m=String(por).match(/^(\d+\/\d+|\d+(?:\.\d+)?)\s*(cups?|tbsp|tablespoons?|tsp|teaspoons?)\b/);if(!m)return 0;const a=m[1].includes('/')?m[1].split('/').reduce((x,y)=>x/y):+m[1];return a*UNITT[m[2]]}
+function parseSpokenFood(txt){const C=foodCands();return String(txt).toLowerCase().replace(/[.?!]/g,'').split(/,|\band then\b|\band\b|\bplus\b|\bwith\b|\balso\b/).map(x=>x.trim().replace(/^an?\s+(?=\d)/,'')).filter(Boolean).map(ch=>{
   let q=1;const m=ch.match(/^(\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|couple|few|dozen)\b(?:\s+of)?\s*/);if(m){q=isNaN(+m[1])?NUMW[m[1]]:+m[1];ch=ch.slice(m[0].length)}if(/^a half\b|^half a\b/.test(ch)){q=.5;ch=ch.replace(/^(a half|half a)\s*/,'')}
+  let unit=null;{const um=ch.match(/^(oz|ounces?|g|grams?|lbs?|pounds?|kg|cups?|tbsp|tablespoons?|tsp|teaspoons?)\b\.?(?:\s+of)?\s*/);if(um){unit=um[1];ch=ch.slice(um[0].length)}}
   const W=ch.split(/[^a-z0-9']+/).filter(w=>w&&!STOPW.has(w)).map(stem);if(!W.length)return null;let best=null;
   C.forEach(c=>{const N=c.n.toLowerCase().replace(/\(.*?\)/g,'').split(/[^a-z0-9']+/).filter(Boolean).map(stem);if(!N.length)return;const hit=W.filter(w=>N.some(n=>n===w||(w.length>3&&n.startsWith(w))||(n.length>3&&w.startsWith(n)))).length;if(!hit)return;
-   const sc=hit/W.length*.7+hit/N.length*.3+(c.src==='h'?.05:0)+(c.src==='f'?.03:0);if(!best||sc>best.sc)best={...c,sc}});
-  return{said:ch,q,m:best&&best.sc>=.5?best:null,on:!!(best&&best.sc>=.5)}}).filter(Boolean)}
+   const sc=hit/W.length*.7+hit/N.length*.3+(c.src==='h'?.05:0)+(c.src==='f'&&c.i<NFOOD0?.03:0);if(!best||sc>best.sc)best={...c,sc}});
+  const ok=best&&best.sc>=.5;if(ok&&unit){if(UNITG[unit]){const g=porGrams(best.por);if(g)q=Math.round(q*UNITG[unit]/g*100)/100}else if(UNITT[unit]){const t=porTsp(best.por);if(t)q=Math.round(q*UNITT[unit]/t*100)/100;else{const g=porGrams(best.por);const gt={cup:240,cups:240}[unit]||(UNITT[unit]*5);if(g&&!/^1 (medium|large|small|whole)/.test(best.por))q=Math.round(q*gt/g*100)/100}}}
+  return{said:(unit?unit+' ':'')+ch,q,m:ok?best:null,on:!!ok}}).filter(Boolean)}
 
 /* ---------- quick add sheet ---------- */
 let qaMode=null,qaFood=null;

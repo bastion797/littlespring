@@ -295,8 +295,12 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
   const U=snap();if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();U(old?'Recipe saved':'Recipe added');return}
 });
 
-function foodResults(q){q=String(q||'').trim().toLowerCase();if(!q)return '';const ws=q.split(/\s+/);
- const L=FOODS.map((f,i)=>({f,i,sc:f[0].toLowerCase().startsWith(q)?0:ws.every(w=>f[0].toLowerCase().includes(w))?1:9})).filter(x=>x.sc<9).sort((a,b)=>a.sc-b.sc||a.f[0].length-b.f[0].length).slice(0,8);
+const FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;
+function foodScore(f,i,q,ws){const n=f[0].toLowerCase(),T=n.split(/[^a-z0-9]+/).filter(Boolean);
+ if(!ws.every(w=>T.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.replace(/e?s$/,''))))))return ws.every(w=>n.includes(w))?6+n.length/100:99;
+ return(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+(FOODODD.test(n)?.6:0)+n.length/60}
+function foodResults(q){q=String(q||'').trim().toLowerCase();if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
+ const L=FOODS.map((f,i)=>({f,i,sc:foodScore(f,i,q,ws)})).filter(x=>x.sc<99).sort((a,b)=>a.sc-b.sc).slice(0,12);
  return L.length?L.map(({f,i})=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:8px 0"><span>${esc(f[0])}<br><span class="lab">${esc(f[1])} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span><button data-act="fdadd" data-i="${i}">Add</button></div>`).join(''):'<p class="lab" style="margin:8px 0 0">Not in the list. Add it below with your own numbers.</p>'}
 V0.addEventListener('input',ev=>{if(ev.target.id==='fdq')$('#fdres').innerHTML=foodResults(ev.target.value)});
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});

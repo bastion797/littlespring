@@ -64,7 +64,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
  <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}</div>
  <button class="pri wide" data-act="voicefood" style="margin:4px 0 4px">🎤 Say what you ate</button>${waterHTML()}${fastHTML()}${outHTML()}
- <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length} common foods with calories and protein.</p>
+ <div class="card"><h3>Quick add from food list</h3><p class="lab" style="margin:2px 0 8px">${FOODS.length.toLocaleString()} foods and ingredients with calories and protein. Search any ingredient.</p>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Search, e.g. chicken, banana, latte" style="flex:1" aria-label="Search the food list" autocomplete="off"><input id="fdn" inputmode="decimal" value="1" aria-label="How many portions" style="width:64px;text-align:center"></div>
  <div id="fdres"></div></div>
  <form id="ff" class="card"><h3>Add your own</h3><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
@@ -518,4 +518,4 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Drinks','Other'];
 const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snack']],MEALN=Object.fromEntries(MEALS);
-const RX=window.THRIVE_RX||[],FOODS=window.THRIVE_FOODS||[];
+const RX=window.THRIVE_RX||[],FOODS0=window.THRIVE_FOODS||[],NFOOD0=FOODS0.length,FOODS=(()=>{const s=new Set(FOODS0.map(f=>f[0].toLowerCase()));return FOODS0.concat((window.THRIVE_FOODS2||[]).filter(f=>!s.has(f[0].toLowerCase())))})();
