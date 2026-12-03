@@ -65,7 +65,7 @@ const sc = [['logfood', 'Log food', 'sc_food'], ['startwalk', 'Start walk', 'sc_
 W('xml/shortcuts.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">' + sc.map(([go, l, id]) => `<shortcut android:shortcutId="${go}" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/${id}"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.littlespring" android:targetClass="app.littlespring.MainActivity"><extra android:name="go" android:value="${go}"/></intent></shortcut>`).join('') + '</shortcuts>');
 const strf = path.join(res, 'values', 'strings.xml');
 let sx = fs.readFileSync(strf, 'utf8');
-const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_widget_desc">Today\'s steps, calories and protein</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
+const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_widget_desc">Steps, calories and protein for today</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
 sx = sx.replace('</resources>', add2.join('\n') + '\n</resources>');
 fs.writeFileSync(strf, sx);
 console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);
