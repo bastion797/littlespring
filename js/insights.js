@@ -17,6 +17,7 @@ function insights(){const key=st.food.length+'|'+st.sleep.length+'|'+(st.moods||
  // workouts, daylight, meditation → mood
  cmp(D.filter(r=>r.work&&r.mood).map(r=>r.mood),D.filter(r=>!r.work&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'🏋️',t:a>b?`You feel better on workout days (${a.toFixed(1)} vs ${b.toFixed(1)} out of 5).`:`Your mood dips a little on workout days (${a.toFixed(1)} vs ${b.toFixed(1)}). Maybe go easier?`,g:a>b,s:Math.abs(a-b)/.4}));
  cmp(D.filter(r=>r.out>=20&&r.mood).map(r=>r.mood),D.filter(r=>r.out<20&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'☀️',t:a>b?`Days with 20+ minutes outside come with a better mood (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`Outdoor time hasn't lifted your mood so far.`,g:a>b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(r=>HB().steps[r.d]>=stepGoal()&&r.mood).map(r=>r.mood),D.filter(r=>HB().steps[r.d]!=null&&HB().steps[r.d]<stepGoal()&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'👟',t:a>b?`Days you hit your step goal come with a better mood (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`Step-goal days haven't lifted your mood so far.`,g:a>b,s:Math.abs(a-b)/.4}));
  cmp(D.filter(r=>r.med>0&&r.mood).map(r=>r.mood),D.filter(r=>!r.med&&r.mood).map(r=>r.mood),.4,(a,b)=>({i:'🧘',t:a>b?`You rate your mood higher on days you meditate (${a.toFixed(1)} vs ${b.toFixed(1)}).`:`Meditation days haven't shown a mood lift yet.`,g:a>b,s:Math.abs(a-b)/.4}));
  // caffeine, drinks, sugar, screens → next sleep / energy
  cmp(D.filter(r=>r.late>0&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),D.filter(r=>r.late===0&&nx(r)&&nx(r).sleep!=null).map(r=>nx(r).sleep),.4,(a,b)=>({i:'☕',t:a<b?`Late caffeine costs you about ${Math.round((b-a)*60)} minutes of sleep that night.`:`Late caffeine doesn't seem to hurt your sleep so far.`,g:a<b,s:Math.abs(a-b)/.4}));
@@ -30,7 +31,8 @@ function insightsHTML(lim){const L=insights();if(!L.length)return`<div class="ca
 /* ---------- weekly health score ---------- */
 function healthScore(){const D=[];for(let i=0;i<7;i++)D.push(dayRow(addD(today(),-i)));const C=[];
  const tgt=st.settings.target||1,wk=D.filter(r=>r.work).length,walk=st.walks.filter(w=>D.some(r=>r.d===w.d)).reduce((a,w)=>a+(+w.m||0),0);
- C.push({k:'Move',i:'🏃',v:Math.min(1,wk/tgt)*.6+Math.min(1,walk/150)*.4,tip:wk<tgt?`Fit in ${tgt-wk} more workout${tgt-wk>1?'s':''}.`:walk<150?'Add a few walks: 150 minutes a week is the goal.':'Great movement week.'});
+ const stD=D.filter(r=>HB().steps[r.d]!=null),stA=stD.length?avgN(stD.map(r=>HB().steps[r.d])):null;
+ C.push({k:'Move',i:'🏃',v:Math.min(1,wk/tgt)*.6+(stA!=null?Math.min(1,stA/stepGoal()):Math.min(1,walk/150))*.4,tip:wk<tgt?`Fit in ${tgt-wk} more workout${tgt-wk>1?'s':''}.`:stA!=null&&stA<stepGoal()?`You average ${Math.round(stA).toLocaleString()} steps a day. Goal: ${stepGoal().toLocaleString()}.`:stA==null&&walk<150?'Add a few walks: 150 minutes a week is the goal.':'Great movement week.'});
  const F=D.filter(r=>r.food);if(F.length){const kt=+st.settings.kcalT||0,pt=+st.settings.protT||0,sl=+st.settings.sugarT||0;
   const q=avgN(F.map(r=>{let n=0,ok=0;if(kt){n++;if(r.kcal<=kt+dayBonus(r.d))ok++}if(pt){n++;if(r.prot>=pt*.9)ok++}if(sl&&r.sugar!=null){n++;if(r.sugar<=sl)ok++}return n?ok/n:1}));
   C.push({k:'Eat',i:'🥗',v:Math.min(1,F.length/6)*.4+q*.6,tip:F.length<5?'Log food on more days.':q<.7?'Aim to stay under your limits and hit protein.':'Eating on track.'})}
@@ -61,6 +63,7 @@ function sprigTips(){const T=[],n=new Date(),hr=n.getHours()+n.getMinutes()/60,d
  if(hr>=14&&waterOn()<waterGoal()/2)T.push({id:'water',p:45,t:`Only ${waterOn()} of ${waterGoal()} glasses of water so far. Grab one now?`,b:['+1 glass','sprwat']});
  {const[ch,cm]=cafCut().split(':').map(Number),c=ch*60+cm;if(nowM>=c-60&&nowM<c)T.push({id:'caf',p:40,t:`Last call for coffee: caffeine after ${fmtHM(cafCut())} can make it harder to sleep.`})}
  if(typeof outMin==='function'&&hr>=9&&hr<17&&outMin(d)===0)T.push({id:'out',p:35,t:'Try to get 10 minutes of daylight today. It helps your sleep and mood.',b:['I went out','hab10']});
+ if(hr>=16&&hr<21&&Object.keys(HB().steps).length&&stepsOn(d)<stepGoal()*.5)T.push({id:'steps',p:42,t:`${stepsOn(d).toLocaleString()} steps so far today. A 15-minute walk adds about 1,500.`,b:['Track a walk','sprwalk']});
  if(hr>=9&&!(st.moods||[]).some(x=>x.d===d))T.push({id:'mood',p:30,t:'How are you feeling today? A one-tap mood check helps Littlespring spot patterns.',b:['Check in','sprmood']});
  const W=wts(),lw=W[W.length-1];if(hr<11&&(!lw||lw.d<addD(d,-6)))T.push({id:'wt',p:25,t:'It’s been a week since your last weigh-in. Morning, before breakfast, is the best time.',b:['Log weight','qa:weight']});
  const I=insights()[0];if(I)T.push({id:'ins',p:20,t:I.t,b:['More','sprins']});
@@ -74,6 +77,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
  if(a==='sprmed'){const L=H.medLog(),d=today(),nowM=new Date().getHours()*60+new Date().getMinutes();L[d]=L[d]||{};medDue().filter(x=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]}).forEach(x=>{L[d][x.m.id+'_'+x.s]=1});save();render();toast('💊 Marked as taken');return}
  if(a==='sprwat'){const U=snap();waterAdd(1);try{playOnce('anim-water',150)}catch(e){}save();render();U(waterOn()+' glasses today');return}
+ if(a==='sprwalk'){bodyMode='hub';go('body');setTimeout(()=>walkStart(true),80);return}
  if(a==='hab10'){habAdd('out',10);render();toast('☀️ Daylight logged');return}
  if(a==='sprmood'){const m=document.querySelector('.card [data-act=moodset]');if(m)m.scrollIntoView({block:'center',behavior:'smooth'});else qaOpen('mood');return}
  if(a==='sprins'){const el=document.getElementById('inscard');if(el)el.scrollIntoView({block:'start',behavior:'smooth'});else{go('report')}return}});

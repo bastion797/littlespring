@@ -3,7 +3,7 @@
 const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],me:['me','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
- body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
+ body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Hub',bm:'hub'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Vitals',bm:'vitals'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'},{p:'body',l:'Pain',bm:'back'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Sleep',nm:'sleep'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
  me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
@@ -102,6 +102,7 @@ V.addEventListener('click',async ev=>{
   const UF=snap(true);
   const s={id:nid(),t:Date.now(),date:draft.date||today(),routine:draft.routine,dur:Math.max(1,Math.round((Date.now()-draft.start)/6e4)),back:(draft.pain||{})['Lower back']??null,pain:Object.keys(draft.pain||{}).length?{...draft.pain}:null,effort:draft.effort,note:(draft.note||'').trim(),
    ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,feelAreas:e.feel&&e.feel!=='ok'?(e.feelAreas||[]):[],sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
+  if(typeof BLE!=='undefined'&&BLE.samples.length>20){const r=bleSave();if(r)s.hr={avg:r.avg,max:r.max}}
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
   justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs,sid:s.id};
   const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');later(()=>UF('Workout saved'));return}
@@ -157,7 +158,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.0',APP_NOTE='Whole-health update: Sprig’s tips, health score, connections, vitals, meds, checkups, emergency card, habits, and carbs, sugar, fiber, sodium and caffeine';
+const APP_VER='8.1',APP_NOTE='New Health hub: import Samsung Health, Google Fit and Fitbit, Bluetooth heart rate, walk tracker with steps and GPS, camera pulse check, timeline and export';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
