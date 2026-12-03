@@ -104,7 +104,7 @@ V.addEventListener('click',async ev=>{
    ex:draft.ex.map(e=>({name:e.name,unit:e.unit,weighted:e.weighted,feel:e.feel||null,feelAreas:e.feel&&e.feel!=='ok'?(e.feelAreas||[]):[],sets:e.sets.map(x=>({w:e.weighted?num(x.w)??0:0,r:num(x.r)??0,done:x.done}))}))};
   if(typeof BLE!=='undefined'&&BLE.samples.length>20){const r=bleSave();if(r)s.hr={avg:r.avg,max:r.max}}
   let prs=0;s.ex.forEach(e=>{if(!e.weighted)return;const mx=Math.max(0,...e.sets.filter(x=>x.done).map(x=>x.w));let prev=0,seen=false;sessions().forEach(o=>o.ex.forEach(q=>{if(q.name===e.name)q.sets.filter(x=>x.done).forEach(x=>{seen=true;prev=Math.max(prev,+x.w||0)})}));if(seen&&mx>prev)prs++});
-  justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs,sid:s.id};
+  justDone={dur:s.dur,sets:s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0),prs,sid:s.id,kcal:sessKcal(s)};
   const m=s.date.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);if(st.settings.rot)rotate();save();draft=null;lsSet(LSD,null);$('#restStop').click();say('Workout saved. Nice work.');go('home');later(()=>UF('Workout saved'));return}
  if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){const U=snap(true);draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();U('Workout cancelled')}return}
  if(a==='delsess'){const U=snap();for(const m in st.logs){st.logs[m]=st.logs[m].filter(s=>s.id!==b.dataset.id);if(!st.logs[m].length)delete st.logs[m]}save();render();U('Workout deleted');return}
@@ -158,7 +158,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.2',APP_NOTE='Ready for the Android app: background steps, phone notifications and app updates';
+const APP_VER='8.3',APP_NOTE='Calories burned for workouts, yoga, walks and steps, plus automatic walks and background walk tracking in the Android app';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

@@ -62,7 +62,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  const recent=[];for(const f of st.food.slice().reverse()){if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
- <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}${nutMetersHTML(d)}
+ <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}${burnHTML(d)}${nutMetersHTML(d)}
  <div class="row lab" style="justify-content:space-between;margin-top:10px"><span>7-day average: <b>${avg??'—'}</b>${avg!=null?' kcal':''}</span><a href="#me">${kt?'Change targets':'Set your targets'}</a></div></div>
  <div class="card"><h3 style="margin-bottom:8px">Add food</h3>${mealChips('data-act')}<button class="pri wide" data-act="voicefood" style="margin:0 0 10px">🎤 Say what you ate</button>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Or search ${FOODS.length.toLocaleString()} foods" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
@@ -515,7 +515,7 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
  const s={id:nid(),t:Date.now(),date:d,routine:kind,dur:min,effort:eff,note:($('#cnote').value||'').trim(),ex:[],pain:null,back:null,cardio:{kind,min,dist:dist>0?dist:null,du:st.settings.unit==='kg'?'km':'mi'}};
  const m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);
  if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
- save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind,sid:s.id};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
+ save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind,sid:s.id,kcal:sessKcal(s)};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
 
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Drinks','Other'];
