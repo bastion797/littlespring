@@ -1,9 +1,21 @@
 package app.littlespring;
 
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -11,14 +23,22 @@ import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static final int AUTH = BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+    private View lockView;
+    private long pausedAt = 0;
+    private boolean unlocked = false;
+    private boolean authShowing = false;
+
+    public interface Done {
+        void run(boolean ok);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(StepsPlugin.class);
+        registerPlugin(ExtrasPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        // Keep the app below the status bar and above the system navigation buttons,
-        // and fill those strips with the Littlespring color.
         View wv = getBridge().getWebView();
         final View host = (View) wv.getParent();
         host.setBackgroundColor(Color.parseColor("#C2401C"));
@@ -31,5 +51,112 @@ public class MainActivity extends BridgeActivity {
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(false);
         ViewCompat.requestApplyInsets(host);
+        handleShortcut(getIntent(), 2500);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleShortcut(intent, 300);
+    }
+
+    /** Home-screen shortcuts (long-press the icon) open a part of the app. */
+    private void handleShortcut(Intent intent, long delay) {
+        if (intent == null) return;
+        final String go = intent.getStringExtra("go");
+        if (go == null || !go.matches("[a-z]{2,12}")) return;
+        intent.removeExtra("go");
+        final WebView w = getBridge().getWebView();
+        w.postDelayed(() -> w.evaluateJavascript("location.hash='#" + go + "'", null), delay);
+    }
+
+    static boolean canAuth(Context ctx) {
+        return BiometricManager.from(ctx).canAuthenticate(AUTH) == BiometricManager.BIOMETRIC_SUCCESS;
+    }
+
+    private boolean lockOn() {
+        return getSharedPreferences("ls_lock", MODE_PRIVATE).getBoolean("on", false) && canAuth(this);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        pausedAt = SystemClock.elapsedRealtime();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (!lockOn()) {
+            hideLock();
+            return;
+        }
+        boolean away = pausedAt == 0 || SystemClock.elapsedRealtime() - pausedAt > 30000;
+        if (!unlocked || away) {
+            unlocked = false;
+            showLock();
+            if (!authShowing) confirm("Unlock Littlespring", ok -> {
+                if (ok) {
+                    unlocked = true;
+                    hideLock();
+                }
+            });
+        }
+    }
+
+    private void showLock() {
+        if (lockView == null) {
+            LinearLayout l = new LinearLayout(this);
+            l.setOrientation(LinearLayout.VERTICAL);
+            l.setGravity(Gravity.CENTER);
+            l.setBackgroundColor(Color.parseColor("#FFF2E6"));
+            l.setClickable(true);
+            TextView t = new TextView(this);
+            t.setText("🔒 Littlespring is locked");
+            t.setTextSize(22);
+            t.setTextColor(Color.parseColor("#C2401C"));
+            t.setGravity(Gravity.CENTER);
+            l.addView(t);
+            Button b = new Button(this);
+            b.setText("Unlock");
+            b.setOnClickListener(v -> confirm("Unlock Littlespring", ok -> {
+                if (ok) {
+                    unlocked = true;
+                    hideLock();
+                }
+            }));
+            l.addView(b);
+            lockView = l;
+            addContentView(l, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        lockView.setVisibility(View.VISIBLE);
+        lockView.bringToFront();
+    }
+
+    private void hideLock() {
+        if (lockView != null) lockView.setVisibility(View.GONE);
+    }
+
+    /** Asks for fingerprint, face or screen lock. */
+    public void confirm(String title, Done done) {
+        if (!canAuth(this)) {
+            done.run(false);
+            return;
+        }
+        authShowing = true;
+        BiometricPrompt p = new BiometricPrompt(this, ContextCompat.getMainExecutor(this), new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult r) {
+                authShowing = false;
+                done.run(true);
+            }
+
+            @Override
+            public void onAuthenticationError(int code, CharSequence msg) {
+                authShowing = false;
+                done.run(false);
+            }
+        });
+        p.authenticate(new BiometricPrompt.PromptInfo.Builder().setTitle(title).setSubtitle("Use your fingerprint, face or screen lock").setAllowedAuthenticators(AUTH).build());
     }
 }

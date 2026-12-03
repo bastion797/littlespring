@@ -8,7 +8,7 @@ const NS={steps:null,info:null,upd:null,notif:null,nCount:0};
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
   if(r&&r.available&&!r.permitted&&ask){await nat('LSSteps','requestPermission');r=await nat('LSSteps','getDaily')}
   NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)){S.steps[d]=v;ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
-  if(r&&r.permitted){if(st.settings.autoWalk!==false&&!NS.walkOn){try{const w=await nat('LSSteps','setAutoWalk',{on:true});NS.walkOn=!!(w&&w.on)}catch(e){}}await natWalks()}
+  if(r&&r.permitted){if(st.settings.autoWalk!==false&&!NS.walkOn){try{const w=await nat('LSSteps','setAutoWalk',{on:true});NS.walkOn=!!(w&&w.on)}catch(e){}}if(st.settings.autoSleep!==false&&!NS.sleepOn){try{const w=await nat('LSExtras','setSleep',{on:true});NS.sleepOn=!!(w&&w.on)}catch(e){}}await natWalks()}
   return r}catch(e){NS.steps={err:String(e&&e.message||e)};return null}}
 async function natWalks(){try{const r=await nat('LSSteps','getWalks');NS.walkOn=!!(r&&r.on);const W=(r&&r.walks)||[],S=HB(),L=S.walks||(S.walks=[]);let n=0,mins=0;
   W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
@@ -64,3 +64,51 @@ if(NATIVE){document.documentElement.classList.add('native');
  const s0=save;save=function(){const r=s0.apply(this,arguments);clearTimeout(natT);natT=setTimeout(()=>natReminders(),1500);return r};
  const boot=()=>{natSteps(false);natWalkResult();nat('LSSteps','walkStatus').then(s=>{if(s&&s.running&&!WALK.on){Object.assign(WALK,{on:true,nat:true,t0:+s.t0,steps:+s.steps||0,dist:+s.m||0,gps:!!s.gps,motion:true});WALK.iv=setInterval(async()=>{const x=await nat('LSSteps','walkStatus').catch(()=>null);if(!x)return;if(x.running){WALK.steps=+x.steps||0;WALK.dist=+x.m||0}else{clearInterval(WALK.iv);WALK.on=false;natWalkResult()}const e=$('#walkst');if(e)e.innerHTML=walkStats()},2000);render()}}).catch(()=>{});natReminders();natCheckUpdate(false);nat('App','getInfo').then(i=>{NS.info=i}).catch(()=>{})};
  setTimeout(boot,1200);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSteps(false);natWalkResult();natCheckUpdate(false)}})}
+
+/* ---- v8.9: automatic sleep, widget, app lock, encrypted Drive backup ---- */
+const hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+async function natSleep(){if(!NATIVE)return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
+ const S=((r&&r.segs)||[]).map(x=>({s:+x.s,e:+x.e})).filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),B=[];
+ S.forEach(x=>{const l=B[B.length-1];if(l&&x.s-l.e<45*6e4)l.e=Math.max(l.e,x.e);else B.push({...x})});
+ let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60)return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d))return;
+  st.sleep.push({id:nid(),d,bed:hm2(b.s),wake:hm2(b.e),h:Math.round(mins/6)/10,src:'phone'});n++});
+ if(n){save();toast(n===1?'Last night’s sleep was logged for you':n+' nights of sleep logged');if(tab==='body')render()}}catch(e){}}
+function natSleepHTML(){if(!NATIVE)return'';const on=NS.sleepOn&&st.settings.autoSleep!==false;
+ return`<div class="card"><label class="row" style="gap:8px"><input type="checkbox" data-act="natsleep" ${on?'checked':''} style="width:22px;min-height:22px"> <b>Track sleep automatically</b></label><p class="lab" style="margin:6px 0 0">${on?'Your phone notices when you fall asleep and wake up (from stillness, light and screen use) and logs the night when you open the app. You can still edit or log by hand; a night you logged yourself is never replaced.':'Uses Android’s built-in sleep detection. Needs the Physical activity permission. Works best if the phone sits near your bed.'}${NS.sleepErr?' · '+esc(NS.sleepErr):''}</p></div>`}
+let wT=0;function natWidget(){if(!NATIVE)return;clearTimeout(wT);wT=setTimeout(()=>{try{const d=today(),k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0),K=+st.settings.kcalT,P=+st.settings.protT,
+ line=`${k.toLocaleString()}${K?'/'+K.toLocaleString():''} kcal · ${p}${P?'/'+P:''} g protein · 💧${waterOn(d)}/${waterGoal()}`;
+ nat('LSExtras','setWidget',{day:d,line,goal:stepGoal()}).catch(()=>{})}catch(e){}},800)}
+function natLockHTML(){if(!NATIVE)return'';const L=NS.lock||{};
+ return`<div class="card"><label class="row" style="gap:8px"><input type="checkbox" data-act="natlock" ${L.on?'checked':''} ${L.available===false?'disabled':''} style="width:22px;min-height:22px"> <b>🔒 Lock the app</b></label><p class="lab" style="margin:6px 0 0">${L.available===false?'Set up a fingerprint, face or screen lock in Android settings first.':'Asks for your fingerprint, face or phone PIN when you open Littlespring, and again after 30 seconds away.'}</p></div>`}
+// Encrypted backup: AES-GCM 256, key from passphrase via PBKDF2-SHA256 (310k rounds). Key stays on this phone only.
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bkDerive(pass,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function bkKey(){const K=lsGet('ls_bk_key');if(!K)return null;return{salt:K.salt,key:await crypto.subtle.importKey('raw',ub64(K.k),'AES-GCM',false,['encrypt'])}}
+async function bkWrite(manual){try{const K=await bkKey();if(!K){if(manual)toast('Set a passphrase first');return}
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},K.key,new TextEncoder().encode(JSON.stringify(st)));
+ await nat('LSExtras','writeBackup',{data:JSON.stringify({littlespring:1,enc:'AES-GCM/PBKDF2-SHA256',it:310000,salt:K.salt,iv:b64(iv),ct:b64(ct)})});
+ st.settings.encBk=Date.now();markBackup();if(manual){toast('Encrypted backup saved');render()}}catch(e){if(manual)toast(String(e&&e.message||e))}}
+function bkAuto(){if(NATIVE&&NS.bkUri&&lsGet('ls_bk_key')&&Date.now()-(+st.settings.encBk||0)>20*36e5)bkWrite(false)}
+function natBkHTML(){if(!NATIVE)return'';const has=!!lsGet('ls_bk_key'),u=NS.bkUri,last=+st.settings.encBk;
+ return`<div class="card"><h3>🔐 Automatic encrypted backup</h3><p class="lab" style="margin:2px 0 8px">Saves a locked copy of everything once a day to a file you choose. Pick <b>Google Drive</b> in the file picker so it’s off your phone. Only your passphrase can open it, so not even Google can read it. <b>Write the passphrase down</b>: without it the backup can’t be opened.</p>
+ ${has?`<p class="lab" style="margin:0 0 8px">✓ Passphrase set${u?' · ✓ Backup file chosen':''}${last?' · Last saved '+fmtD(iso(new Date(last))):''}</p>`:`<input id="bkpass" type="password" autocomplete="new-password" placeholder="Choose a passphrase (8+ characters)" style="margin-bottom:6px"><input id="bkpass2" type="password" autocomplete="new-password" placeholder="Type it again" style="margin-bottom:8px">`}
+ <div class="row">${has?'':'<button class="pri" data-act="bkset">Set passphrase</button>'}${has?`<button class="${u?'':'pri'}" data-act="bkpick">${u?'Change file':'Choose backup file'}</button>`:''}${has&&u?'<button class="pri" data-act="bknow">Back up now</button>':''}</div>
+ <details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from an encrypted backup</summary><input id="bkrp" type="password" placeholder="Backup passphrase" style="margin:6px 0"><button data-act="bkrestore">Choose file and restore</button></details>
+ ${has?'<button class="ghost lab" data-act="bkforget" style="min-height:32px;padding:0;margin-top:6px">Change passphrase</button>':''}</div>`}
+V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b||!NATIVE)return;const a=b.dataset.act;
+ if(a==='natsleep'){const on=b.checked;st.settings.autoSleep=on;save();if(on){await natSteps(true);if(!(NS.steps&&NS.steps.permitted)){b.checked=false;toast('Allow Physical activity to track sleep');return}}
+  nat('LSExtras','setSleep',{on}).then(r=>{NS.sleepOn=!!(r&&r.on);toast(on?(NS.sleepOn?'Sleep will be tracked automatically':'Couldn’t start sleep tracking'):'Automatic sleep off');render()}).catch(e=>toast(String(e&&e.message||e)));return}
+ if(a==='natlock'){const on=b.checked;nat('LSExtras','setLock',{on}).then(r=>{NS.lock=r||NS.lock;toast(r&&r.on?'App lock on':'App lock off');render()}).catch(e=>{b.checked=!on;toast(String(e&&e.message||e))});return}
+ if(a==='bkset'){const p=$('#bkpass').value,p2=$('#bkpass2').value;if(p.length<8){toast('Use at least 8 characters');return}if(p!==p2){toast('The two passphrases don’t match');return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),k=await bkDerive(p,salt);lsSet('ls_bk_key',{salt:b64(salt),k:b64(await crypto.subtle.exportKey('raw',k))});toast('Passphrase set. Now choose where to save.');render();return}
+ if(a==='bkforget'){if(!await ask('Set a new passphrase? Older backups still need the old one.','Change'))return;lsSet('ls_bk_key',null);render();return}
+ if(a==='bkpick'){try{const r=await nat('LSExtras','pickBackup');NS.bkUri=r&&r.uri;await bkWrite(true)}catch(e){toast(String(e&&e.message||e))}return}
+ if(a==='bknow'){bkWrite(true);return}
+ if(a==='bkrestore'){const pass=$('#bkrp').value;if(!pass){toast('Type the backup passphrase first');return}
+  try{const r=await nat('LSExtras','openBackup'),o=JSON.parse(r.data);if(!o||!o.ct){await restore(o);return}
+   const k=await bkDerive(pass,ub64(o.salt)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},k,ub64(o.ct));await restore(JSON.parse(new TextDecoder().decode(pt)))}
+  catch(e){toast(/Cancel/.test(String(e&&e.message))?'Cancelled':'Wrong passphrase or not a Littlespring backup')}return}});
+if(NATIVE){const s1=save;save=function(){const r=s1.apply(this,arguments);natWidget();return r};
+ const boot2=()=>{natSleep();natWidget();nat('LSExtras','getLock').then(r=>{NS.lock=r}).catch(()=>{});nat('LSExtras','backupInfo').then(r=>{NS.bkUri=r&&r.uri;bkAuto()}).catch(()=>{})};
+ setTimeout(boot2,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSleep();natWidget();bkAuto()}})}

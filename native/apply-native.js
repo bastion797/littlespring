@@ -19,6 +19,8 @@ let m = fs.readFileSync(mf, 'utf8');
 const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_LOCATION', 'android.permission.FOREGROUND_SERVICE_HEALTH'];
 for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
 if (!m.includes('android:name=".LsApp"')) m = m.replace('<application', '<application\n        android:name=".LsApp"');
+if (!m.includes('SleepDetect')) m = m.replace('</application>', '    <receiver android:name=".SleepDetect" android:exported="false" />\n        <receiver android:name=".LsWidget" android:exported="false" android:label="Littlespring"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/ls_widget_info" /></receiver>\n    </application>');
+if (!m.includes('android.app.shortcuts')) m = m.replace(/(<activity[^>]*\.MainActivity[\s\S]*?>)/, '$1\n            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />');
 if (!m.includes('WalkService')) m = m.replace('</application>', '    <service android:name=".WalkService" android:exported="false" android:foregroundServiceType="location|health" />\n    </application>');
 if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
@@ -29,7 +31,7 @@ const bg = path.join(A, 'build.gradle');
 let g = fs.readFileSync(bg, 'utf8');
 must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
-if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"');
+if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "androidx.biometric:biometric:1.1.0"');
 g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);
 
@@ -50,4 +52,20 @@ if (fs.existsSync(icon)) {
 // 6. Warm splash and status bar colors
 const colors = path.join(res, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(colors)) fs.writeFileSync(colors, fs.readFileSync(colors, 'utf8').replace(/#[0-9A-Fa-f]{6}/, '#FFF2E6'));
+// 7. Widget and shortcut resources
+const W = (rel, txt) => { const f = path.join(res, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
+W('drawable/ls_widget_bg.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#FFF2E6"/><corners android:radius="22dp"/></shape>');
+W('layout/ls_widget.xml', '<?xml version="1.0" encoding="utf-8"?>\n<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:background="@drawable/ls_widget_bg">' +
+  '<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Littlespring" android:textColor="#C2401C" android:textSize="13sp" android:textStyle="bold"/>' +
+  '<TextView android:id="@+id/w_steps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 steps" android:textColor="#3B2A20" android:textSize="24sp" android:textStyle="bold"/>' +
+  '<ProgressBar android:id="@+id/w_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="4dp" android:max="100" android:progressTint="#7FA77A"/>' +
+  '<TextView android:id="@+id/w_line" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Tap to log today" android:textColor="#6B5A4E" android:textSize="13sp"/></LinearLayout>');
+W('xml/ls_widget_info.xml', '<?xml version="1.0" encoding="utf-8"?>\n<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="180dp" android:minHeight="90dp" android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="1800000" android:initialLayout="@layout/ls_widget" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:description="@string/ls_widget_desc"/>');
+const sc = [['logfood', 'Log food', 'sc_food'], ['startwalk', 'Start walk', 'sc_walk'], ['workout', 'Start workout', 'sc_work'], ['stats', 'My stats', 'sc_stats']];
+W('xml/shortcuts.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">' + sc.map(([go, l, id]) => `<shortcut android:shortcutId="${go}" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/${id}"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.littlespring" android:targetClass="app.littlespring.MainActivity"><extra android:name="go" android:value="${go}"/></intent></shortcut>`).join('') + '</shortcuts>');
+const strf = path.join(res, 'values', 'strings.xml');
+let sx = fs.readFileSync(strf, 'utf8');
+const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_widget_desc">Today\'s steps, calories and protein</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
+sx = sx.replace('</resources>', add2.join('\n') + '\n</resources>');
+fs.writeFileSync(strf, sx);
 console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);

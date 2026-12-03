@@ -20,6 +20,7 @@ public class StepWorker extends Worker {
     public Result doWork() {
         Float c = StepStore.readOnce(getApplicationContext(), 8000);
         if (c != null) StepStore.record(getApplicationContext(), c);
+        LsWidget.refresh(getApplicationContext());
         return Result.success();
     }
 

@@ -11,5 +11,6 @@ public class BootReceiver extends BroadcastReceiver {
         if (!Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) return;
         Context app = ctx.getApplicationContext();
         if (WalkDetect.isOn(app)) WalkDetect.register(app);
+        if (SleepDetect.isOn(app)) SleepDetect.register(app);
     }
 }

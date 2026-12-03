@@ -1,0 +1,180 @@
+package app.littlespring;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONArray;
+import org.json.JSONException;
+
+/** Sleep detection, home-screen widget data, app lock and encrypted backup files. JS: Capacitor.nativePromise('LSExtras', ...). */
+@CapacitorPlugin(name = "LSExtras")
+public class ExtrasPlugin extends Plugin {
+
+    private SharedPreferences prefs(String n) {
+        return getContext().getSharedPreferences(n, Context.MODE_PRIVATE);
+    }
+
+    @Override
+    public void load() {
+        if (SleepDetect.isOn(getContext())) SleepDetect.register(getContext());
+    }
+
+    // ---------- sleep ----------
+    @PluginMethod
+    public void getSleep(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("on", SleepDetect.isOn(getContext()));
+        try {
+            r.put("segs", new JSONArray(SleepDetect.json(getContext())));
+        } catch (JSONException e) {
+            r.put("segs", new JSONArray());
+        }
+        String err = prefs("ls_sleep").getString("err", null);
+        if (err != null) r.put("err", err);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void setSleep(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", true));
+        if (on) SleepDetect.register(getContext());
+        else SleepDetect.unregister(getContext());
+        JSObject r = new JSObject();
+        r.put("on", SleepDetect.isOn(getContext()));
+        call.resolve(r);
+    }
+
+    // ---------- widget ----------
+    @PluginMethod
+    public void setWidget(PluginCall call) {
+        prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", call.getLong("goal", 7000L)).apply();
+        LsWidget.refresh(getContext());
+        call.resolve();
+    }
+
+    // ---------- app lock ----------
+    @PluginMethod
+    public void getLock(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("on", prefs("ls_lock").getBoolean("on", false));
+        r.put("available", MainActivity.canAuth(getContext()));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void setLock(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        Activity a = getActivity();
+        if (!(a instanceof MainActivity)) {
+            call.reject("Not available");
+            return;
+        }
+        ((MainActivity) a).confirm(on ? "Turn on app lock" : "Turn off app lock", ok -> {
+            if (!ok) {
+                call.reject("Not confirmed");
+                return;
+            }
+            prefs("ls_lock").edit().putBoolean("on", on).apply();
+            JSObject r = new JSObject();
+            r.put("on", on);
+            call.resolve(r);
+        });
+    }
+
+    // ---------- backup files (Google Drive or anywhere the phone can save) ----------
+    @PluginMethod
+    public void pickBackup(PluginCall call) {
+        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("application/octet-stream");
+        i.putExtra(Intent.EXTRA_TITLE, "littlespring-backup.lsb");
+        startActivityForResult(call, i, "pickCb");
+    }
+
+    @ActivityCallback
+    private void pickCb(PluginCall call, ActivityResult res) {
+        if (res.getResultCode() != Activity.RESULT_OK || res.getData() == null || res.getData().getData() == null) {
+            call.reject("Cancelled");
+            return;
+        }
+        Uri u = res.getData().getData();
+        try {
+            getContext().getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (Exception ignored) {}
+        prefs("ls_backup").edit().putString("uri", u.toString()).apply();
+        JSObject r = new JSObject();
+        r.put("uri", u.toString());
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void backupInfo(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("uri", prefs("ls_backup").getString("uri", null));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void writeBackup(PluginCall call) {
+        String u = prefs("ls_backup").getString("uri", null);
+        String data = call.getString("data", "");
+        if (u == null) {
+            call.reject("No backup file chosen");
+            return;
+        }
+        new Thread(() -> {
+            try (OutputStream os = getContext().getContentResolver().openOutputStream(Uri.parse(u), "wt")) {
+                if (os == null) throw new Exception("Couldn't open the backup file");
+                os.write(data.getBytes(StandardCharsets.UTF_8));
+                JSObject r = new JSObject();
+                r.put("ok", true);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Backup failed: " + e.getMessage());
+            }
+        }).start();
+    }
+
+    @PluginMethod
+    public void openBackup(PluginCall call) {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("*/*");
+        startActivityForResult(call, i, "openCb");
+    }
+
+    @ActivityCallback
+    private void openCb(PluginCall call, ActivityResult res) {
+        if (res.getResultCode() != Activity.RESULT_OK || res.getData() == null || res.getData().getData() == null) {
+            call.reject("Cancelled");
+            return;
+        }
+        Uri u = res.getData().getData();
+        new Thread(() -> {
+            try (InputStream is = getContext().getContentResolver().openInputStream(u)) {
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                int n;
+                while (is != null && (n = is.read(buf)) > 0) bo.write(buf, 0, n);
+                JSObject r = new JSObject();
+                r.put("data", bo.toString("UTF-8"));
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Couldn't read the file: " + e.getMessage());
+            }
+        }).start();
+    }
+}
