@@ -276,7 +276,7 @@ function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
  if(!obj||typeof obj!=='object'||!obj.plan){toast('That doesn’t look like a backup');return}
  if(!await ask('Replace everything here with this backup?','Restore'))return;
- const U=snap();st=normalize(obj);save();render();U('Backup restored');
+ const U=snap();st=normalize(obj);loadMyFoods();save();render();U('Backup restored');
 }
 async function applyRoutine(name,ex,mins){
  if(draft&&!await ask('You have a workout in progress. Switch routines anyway? The current workout stays open.','Switch'))return;
