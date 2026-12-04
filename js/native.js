@@ -50,7 +50,7 @@ async function natCheckUpdate(manual){if(!NATIVE)return;try{NS.info=NS.info||awa
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
   NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();if(manual)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual)toast('Couldn’t check for updates')}}
 function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
-function natAboutHTML(){if(!NATIVE)return'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(NS.info?NS.info.version:'')}${NS.info&&NS.info.build?' (build '+esc(NS.info.build)+')':''} · <button class="ghost lab" data-act="natchk" style="min-height:32px;padding:0">Check for app update</button></p>`}
+function natAboutHTML(){if(!NATIVE)return'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(NS.info?NS.info.version:'')}${NS.info&&NS.info.build&&!String(NS.info.version).includes('build')?' (build '+esc(NS.info.build)+')':''} · <button class="ghost lab" data-act="natchk" style="min-height:32px;padding:0">Check for app update</button></p>`}
 
 V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='natsteps'){natSteps(true).then(()=>render());return}
