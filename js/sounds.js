@@ -13,7 +13,8 @@ document.addEventListener('pointerdown',function warm(){try{['anim-cheer','anim-
 /* Startup song: plays with the splash only if sound can start right away (never a late surprise) */
 /* Startup song: starts with the loading screen. If the phone needs a tap before sound can play,
    it plays on that first tap instead (only within the first few seconds, never as a late surprise). */
-const T0=Date.now();let splashDone=false;
+let T0=Date.now(),splashDone=false;
+function splashReset(){T0=Date.now();splashDone=false;splashSound._ok=true}
 function splashPlay(c,b){if(splashDone||Date.now()-T0>5000)return;splashDone=true;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}
 // In the Android app with app lock on, the startup song waits until you've unlocked.
 function splashSound(){if(splashDone||st.settings.startSnd===false||st.settings.appSnd===false)return;

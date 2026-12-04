@@ -11,15 +11,21 @@ function playOnce(n,size,onEnd){if(RM()){onEnd&&onEnd();return}if(!animLayer){an
  preloadSprite(n).then(()=>{const w=document.createElement('div');w.className='animpop';w.innerHTML=spriteDiv(n,size);animLayer.appendChild(w);const el=w.firstChild,a=ANIM[n];let i=0;
   const step=()=>{spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(()=>{w.classList.add('out');setTimeout(()=>{w.remove();onEnd&&onEnd()},380)},a.d[i]);return}setTimeout(()=>{i++;step()},a.d[i])};step()})}
 /* splash once per app launch */
-function splash(){splashSound();let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}
- // The loading screen is already showing (it is the first thing in the page), so nothing else flashes first.
+function splash(){
+ // With app lock on (Android), keep the loading screen still behind the lock and play it once you've unlocked.
+ if(typeof NATIVE!=='undefined'&&NATIVE&&typeof XOK==='function'&&XOK()){nat('LSExtras','getLock').then(r=>{if(!(r&&r.on&&r.locked))splashGo(false)}).catch(()=>splashGo(false));return}
+ splashGo(false)}
+window.addEventListener('lsunlock',()=>splashGo(true));
+function splashGo(force){
+ if(force){try{sessionStorage.removeItem('ls_song')}catch(e){}if(typeof splashReset==='function')splashReset()}
+ splashSound();let seen=false;try{seen=!force&&sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}
  let s=document.getElementById('splash');let done=false;const close=()=>{if(done||!s)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
- if(!s){if(seen||RM())return;s=document.createElement('div');s.id='splash';s.innerHTML='<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s)}
+ if(!s){if(seen||RM()||st.settings.showSplash===false)return;s=document.createElement('div');s.id='splash';s.innerHTML='<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s)}
  if(seen||RM()||st.settings.showSplash===false){setTimeout(close,seen||st.settings.showSplash===false?0:600);return}
  const n='anim-splash',a=ANIM[n],post=document.getElementById('splpost');
  const holder=document.createElement('div');holder.innerHTML=spriteDiv(n,200,'splsp');const el=holder.firstChild;
  s.addEventListener('click',close);let i=0;
- preloadSprite(n).then(()=>{if(done)return;if(post)post.replaceWith(el);else s.prepend(el);const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
+ preloadSprite(n).then(()=>{if(done)return;const old=s.querySelector('.sprite');if(post&&post.isConnected)post.replaceWith(el);else if(old)old.replaceWith(el);else s.prepend(el);const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
 /* meditation sprite synced to the breath */
 function medFrame(B,el){const N=ANIM['anim-meditate'].d.length,H=Math.floor(N/2);if(B){if(B.l==='Breathe in')return Math.round(B.p*H);if(B.l==='Breathe out')return (H+Math.round((1-B.p)*H))%(2*H);return B.p>.5?H:0}return Math.floor((el%8000)/(8000/N))%N}
 /* Sprig grows with your level */
