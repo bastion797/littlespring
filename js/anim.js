@@ -21,9 +21,18 @@ function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if
 const GROW=[[1,'grow-1-seed','Seed'],[2,'grow-2-sprout','Sprout'],[3,'grow-3-sprig','Sprig'],[5,'grow-4-leafy','Leafy'],[8,'grow-5-bud','Budding'],[12,'grow-6-bloom','In bloom']];
 const growStage=l=>GROW.filter(g=>l>=g[0]).pop();
 function growHTML(l,size){const g=growStage(l),nx=GROW.find(x=>x[0]>l);return `<img src="img/art/${g[1]}.webp" alt="Your Sprig: ${g[2]}" class="grow" style="width:${size||56}px" title="${g[2]}${nx?' · grows at level '+nx[0]:''}">`}
-function growCheck(){const p=progress(),last=+st.settings.growLv||0;if(!last){st.settings.growLv=p.level;save();return}if(p.level<=last)return;const a=growStage(last),b=growStage(p.level);st.settings.growLv=p.level;save();try{sfx('sfx-levelup',.8)}catch(e){}
- if(a[1]===b[1]){toast('Level '+p.level+' reached 🎉');return}if(RM()){toast('Your Sprig grew: '+b[2]+'!');return}
- const m=document.createElement('div');m.id='growmodal';m.innerHTML=`<div class="box"><div class="lab">Level ${p.level}</div><h2 style="margin:2px 0 8px">Your Sprig grew!</h2><div class="growswap"><img src="img/art/${a[1]}.webp" alt="" class="g-old"><img src="img/art/${b[1]}.webp" alt="${b[2]}" class="g-new"></div><p class="mut" style="margin:8px 0 12px">${a[2]} → <b>${b[2]}</b>. Keep showing up and it keeps growing.</p><button class="pri wide">Yay!</button></div>`;
- document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('button'))m.remove()})}
+function growCheck(){const p=progress(),last=+st.settings.growLv||0;if(!last){st.settings.growLv=p.level;save();return}if(p.level<=last)return;st.settings.growLv=p.level;save();levelUp(last,p)}
+/* Level up: rays, big number, Sprig cheering (or growing to a new stage), new title, song */
+function levelUp(from,p){const a=growStage(from),b=growStage(p.level),grew=a[1]!==b[1],tNew=lvTitle(p.level),tOld=lvTitle(from);
+ try{sfx('sfx-levelup',.85);navigator.vibrate&&navigator.vibrate([30,50,30,50,80])}catch(e){}
+ const o=document.createElement('div');o.className='lvup';o.setAttribute('role','dialog');o.setAttribute('aria-label','Level up: level '+p.level);
+ const art=typeof HAVE_LVART!=='undefined'&&HAVE_LVART?'img/art/anim-levelup.webp':'img/art/anim-cheer.webp';
+ o.innerHTML=`<div class="lv-in"><div class="lv-rays" aria-hidden="true"></div><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
+ <div class="lv-kick">LEVEL UP</div><div class="lv-num">${p.level}</div>
+ ${grew?`<div class="lv-grow"><img src="img/art/${a[1]}.webp" alt=""><span style="font-size:22px">→</span><img src="img/art/${b[1]}.webp" alt="${esc(b[2])}"></div>`:`<img class="lv-sprig" src="${art}" alt="">`}
+ <div class="lv-title">${tNew!==tOld?'New title: '+esc(tNew):esc(tNew)}</div><p class="lv-sub">${grew?`Your Sprig grew into a <b>${esc(b[2])}</b>!`:`Level ${from} → ${p.level}. Keep showing up and Sprig keeps growing.`}</p>
+ <div class="lv-bar"><i></i></div><button class="pri">Let’s go!</button></div>`;
+ document.body.appendChild(o);requestAnimationFrame(()=>{o.classList.add('on');const bar=o.querySelector('.lv-bar i');setTimeout(()=>{bar.style.width=Math.round((p.xp-p.cur)/(p.next-p.cur)*100)+'%'},50)});
+ const close=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))close()})}
 /* living sunrise header */
 const heroLayers=()=>`<div class="hero-layers" aria-hidden="true"><i class="l-sky"></i><i class="l-sun"></i><i class="l-back"></i><i class="l-front"></i><i class="l-leaves"></i></div>`;

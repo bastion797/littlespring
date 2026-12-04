@@ -384,3 +384,46 @@ summary>span.lab:last-child,summary>.mut:last-child{flex:none;white-space:nowrap
 h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
 .lab,p{text-wrap:pretty}
 .bgrid2{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+/* Sprig on Home: bobbing, tappable, with tips around */
+.sprighero{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding-top:14px;overflow:hidden}
+.sprig-bubble{position:relative;background:light-dark(#FFFFFF,#2E231D);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 14px rgba(60,20,8,.08)}
+.sprig-bubble::after{content:'';position:absolute;left:50%;bottom:-9px;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sb-hi{font-weight:800;font-size:17px;margin-bottom:4px}
+.sb-tip{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.sb-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:16px}
+.sb-act{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.sb-act .btn,.sb-act .pri{margin:0;min-height:40px;padding:0 16px;white-space:nowrap}
+.sprig-stage{position:relative;align-self:center;width:150px;height:150px;border:0;background:none;padding:0;cursor:pointer;margin-top:4px;-webkit-tap-highlight-color:transparent}
+.sprig-live{width:150px;height:150px;position:relative;z-index:1;animation:sprigbob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.sprig-shadow{position:absolute;left:50%;bottom:6px;width:70px;height:12px;margin-left:-35px;border-radius:50%;background:rgba(60,20,8,.18);filter:blur(2px);animation:sprigshadow 3.2s ease-in-out infinite}
+.sprig-glow{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sun,#F5A524) 35%,transparent),transparent 70%);animation:sprigglow 3.2s ease-in-out infinite}
+@keyframes sprigbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@keyframes sprigshadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.8);opacity:.55}}
+@keyframes sprigglow{0%,100%{opacity:.55}50%{opacity:1}}
+.sprig-stage.hop .sprig-live{animation:sprighop .6s cubic-bezier(.3,1.6,.5,1),sprigbob 3.2s ease-in-out .6s infinite}
+@keyframes sprighop{0%{transform:scale(1,1)}25%{transform:scale(1.12,.86)}55%{transform:translateY(-22px) scale(.94,1.08)}100%{transform:none}}
+.sprig-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sprig-fx i{position:absolute;left:50%;top:40%;font-style:normal;font-size:20px;opacity:0;animation:sprigfloat 1.4s ease-out var(--d) forwards}
+@keyframes sprigfloat{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-80px) scale(1.1)}}
+.sprig-dots{display:flex;gap:6px;justify-content:center}.sprig-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.sprig-dots i.on{background:var(--acc)}
+.sprig-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sm-card{background:light-dark(#FFFFFF,#2E231D);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.sm-card p{margin:0;font-size:14px;line-height:1.4}.sm-top{display:flex;justify-content:space-between;align-items:center}.sm-x{min-height:28px;padding:0 6px}
+.sm-card .chip,.sm-card .btn{align-self:flex-start;margin:0}
+@media(prefers-reduced-motion:reduce){.sprig-live,.sprig-shadow,.sprig-glow{animation:none}}
+/* Level up celebration */
+.lvup{position:fixed;inset:0;z-index:61;display:grid;place-items:center;padding:20px;background:rgba(25,12,6,.7);opacity:0;transition:opacity .3s}
+.lvup.on{opacity:1}
+.lv-in{position:relative;overflow:hidden;width:100%;max-width:360px;border-radius:28px;padding:26px 20px 20px;text-align:center;color:#fff;background:linear-gradient(170deg,#FFB547,#F26B2E 55%,#C2401C);transform:scale(.8);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.lvup.on .lv-in{transform:none}
+.lv-rays{position:absolute;left:50%;top:150px;width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:lvspin 18s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 62%);mask:radial-gradient(circle,#000 20%,transparent 62%)}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+.lv-kick{position:relative;font-weight:800;letter-spacing:.18em;font-size:13px;opacity:.9}
+.lv-num{position:relative;font-size:88px;line-height:1;font-weight:900;text-shadow:0 6px 0 rgba(120,30,5,.35);margin:6px 0 2px;animation:lvpop .8s cubic-bezier(.2,1.8,.4,1) .2s both}
+@keyframes lvpop{from{transform:scale(.2)}to{transform:none}}
+.lv-sprig{position:relative;width:170px;height:170px;margin:-4px auto 0;display:block;filter:drop-shadow(0 8px 12px rgba(80,20,0,.35))}
+.lv-title{position:relative;font-size:22px;font-weight:800;margin:6px 0 2px}
+.lv-sub{position:relative;opacity:.9;margin:0 0 12px;font-size:15px}
+.lv-bar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden;margin:0 6px 14px}.lv-bar i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width 1.2s ease-out .5s}
+.lv-in .pri{position:relative;background:#fff;color:#C2401C;min-height:46px;padding:0 28px;font-size:16px}
+.lv-grow{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}.lv-grow img{width:64px;height:64px;object-fit:contain;background:rgba(255,255,255,.85);border-radius:50%;padding:4px}
+@media(prefers-reduced-motion:reduce){.lv-rays,.lv-num{animation:none}}

@@ -32,7 +32,7 @@ function badgeStats(c){const S=c.S,day=d=>new Date(d+'T12:00').getDay(),lift=S.f
   weighs:c.weighs,drop:c.drop,t1:c.t1,kg:c.kg,goalw:c.goalw,waist:(st.waist||[]).length,
   habitN,doses,vitals:(st.vitals||[]).length,checkups:(st.checkups||[]).filter(c=>c.last).length,bpWeeks:st.backProg?Math.max(0,(+st.backProg.wk||1)-1)+(st.backProg.done?1:0):0,symptoms:(st.symptoms||[]).length,
   chal:(st.challenges||[]).filter(x=>x.ok).length,allR,comeback,
-  ny:S.some(s=>s.date.slice(5)==='01-01'),xmas:S.some(s=>s.date.slice(5)==='12-25'),back:S.some(s=>s.routine==='Back Care & Mobility'),level:c.level0}}
+  taps:+st.settings.sprigTaps||0,ny:S.some(s=>s.date.slice(5)==='01-01'),xmas:S.some(s=>s.date.slice(5)==='12-25'),back:S.some(s=>s.routine==='Back Care & Mobility'),level:c.level0}}
 
 /* [family id, category, icon, title(s), description(n), stat key, thresholds, old ids] */
 const BFAM=[
@@ -80,6 +80,7 @@ const BFAM=[
  ['ch','chal','🏆','Challenger',n=>n===1?'Complete a challenge':`Complete ${n} challenges`,'chal',[1,3,5,10,25]],
  ['allr','special','🌈','All-rounder',n=>`${n} day${n>1?'s':''} where you moved, logged food, hit your water goal and took a mindful moment`,'allR',[1,7,30,100]],
  ['cb','special','🔁','Comeback',n=>n===1?'Come back to training after a 2-week break':`${n} comebacks`,'comeback',[1,3]],
+ ['bud','special','💚',['Hi, Sprig!','Best buds','Inseparable'],n=>n===1?'Say hi to Sprig on the Home screen':`Tap Sprig ${n} times`,'taps',[1,25,100]],
  ['lv','special','🌱',['Sprouting','Growing','Blooming','Flourishing','Mighty oak'],n=>`Reach level ${n}`,'level',[5,10,20,30,50]],
 ];
 const BSINGLE=[
