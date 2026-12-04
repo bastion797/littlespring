@@ -31,3 +31,6 @@ Loop sources were taken from the pre-cut versions in github.com/funcoder/omarchy
 All `sfx-*.mp3` files come from SFX Kit by Wyzowl (github.com/wyzowl/sfx-kit), CC0 1.0:
 tone-ding-high (go), tone-ding-low (rest), tone-step-1 (tick), notification-success-soft (done), sting-warm-short (finish),
 shimmer-short-sparkle (sparkle), props-drip (water), time-countdown (countdown), time-timer (timer), celebration-confetti (celebrate).
+
+## Startup chime
+`sfx-splash.mp3` is a mix of SFX Kit `sting-warm-short` and `shimmer-short-soft` (CC0) over a faint `bowl.mp3` (CC0, mttvn).

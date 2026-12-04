@@ -40,6 +40,8 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         View wv = getBridge().getWebView();
+        // Let the startup chime and timer sounds play without waiting for a first tap.
+        try { ((android.webkit.WebView) wv).getSettings().setMediaPlaybackRequiresUserGesture(false); } catch (Exception ignored) {}
         final View host = (View) wv.getParent();
         host.setBackgroundColor(Color.parseColor("#C2401C"));
         ViewCompat.setOnApplyWindowInsetsListener(host, (v, insets) -> {

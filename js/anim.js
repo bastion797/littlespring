@@ -14,7 +14,7 @@ function playOnce(n,size,onEnd){if(RM()){onEnd&&onEnd();return}if(!animLayer){an
 function splash(){let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}if(seen||RM())return;
  const s=document.createElement('div');s.id='splash';s.innerHTML=spriteDiv('anim-splash',200,'splsp')+'<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s);
  const n='anim-splash',a=ANIM[n],el=document.getElementById('splsp');let i=0,done=false;const close=()=>{if(done)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
- s.addEventListener('click',close);preloadSprite(n).then(()=>{const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
+ s.addEventListener('click',close);preloadSprite(n).then(()=>{splashSound();const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
 /* meditation sprite synced to the breath */
 function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if(B.l==='Breathe out')return (12+Math.round((1-B.p)*12))%24;return B.p>.5?12:0}return Math.floor((el%8000)/(8000/24))%24}
 /* Sprig grows with your level */

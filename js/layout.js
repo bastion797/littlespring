@@ -16,7 +16,7 @@ function applyNavOrder(){const nav=document.querySelector('nav.tabs');if(!nav)re
 document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length)return;
  const x=S.find(y=>y.id===lastSub[g])||S[0];ev.preventDefault();applySub(x)},true);
 let layEdit=false;
-function layoutHTML(){if(!layEdit)return`<div class="card"><b>Arrange tabs</b><p class="lab" style="margin:4px 0 8px">Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.</p><button data-act="layon">Arrange tabs</button></div>`;
+function layoutHTML(){if(!layEdit)return`${typeof soundSetHTML==='function'?soundSetHTML():''}<div class="card"><b>Arrange tabs</b><p class="lab" style="margin:4px 0 8px">Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.</p><button data-act="layon">Arrange tabs</button></div>`;
  const O=navOrder(),hid=new Set(lay().hidden||[]);
  return`<div class="card"><div class="ex-top"><b>Arrange tabs</b><button class="pri" data-act="layoff">Done</button></div>
  <p class="lab" style="margin:4px 0 8px">↑ ↓ to reorder. “Move to” puts a small tab under another bottom tab. 👁 hides it (you can show it again here).</p>
