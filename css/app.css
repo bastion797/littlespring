@@ -789,3 +789,5 @@ label.row:has(> input[type=checkbox]) > span,label.row:has(> input[type=radio]) 
 @media (prefers-reduced-motion:reduce){.sh-sprig,.sh-sprig::after{animation:none}}
 @media (min-width:1000px){#sprighelper{left:16px;bottom:16px}.sh-sprig{width:96px;height:96px}.sh-bubble{max-width:260px}}
 body:has(#gscoach) #sprighelper{display:none}
+body.buddy #fab{display:none!important}
+#qa .sph-top{margin-bottom:10px}
