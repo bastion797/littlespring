@@ -160,7 +160,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='9.0',APP_NOTE='All-new custom icons everywhere, smoother Sprig animations, challenge badges and new Sprig poses';
+const APP_VER='9.1',APP_NOTE='All-new custom icons everywhere, smoother Sprig animations, challenge badges and new Sprig poses';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -172,3 +172,9 @@ setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='fo
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
 picLoadAll().then(()=>{if(Object.keys(PIC.cache).length&&(tab==='library'||(tab==='workout'&&!draft)))render()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* keyboard open → give the screen to what you're typing */
+(()=>{const vv=window.visualViewport,full=()=>Math.max(window.screen.height*.6,0);let base=window.innerHeight;
+ const isField=e=>e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|file|color)$/i.test(e.type))||e.isContentEditable);
+ const upd=()=>{const h=vv?vv.height:window.innerHeight;if(!isField(document.activeElement)){base=Math.max(base,h)}const on=isField(document.activeElement)&&h<base*0.8;const was=document.body.classList.contains('kb');document.body.classList.toggle('kb',on);if(on&&!was)try{document.activeElement.scrollIntoView({block:'center'})}catch(e){}};
+ window.addEventListener('resize',upd);if(vv)vv.addEventListener('resize',upd);document.addEventListener('focusin',()=>setTimeout(upd,350));document.addEventListener('focusout',()=>setTimeout(upd,120))})();

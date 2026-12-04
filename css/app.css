@@ -313,3 +313,6 @@ nav.tabs a[aria-current=page] svg{background:rgba(255,255,255,.22)}
 .mlgrp>summary::-webkit-details-marker{display:none}
 .mlgrp .mlcar{display:inline-block;transition:transform .2s}
 .mlgrp[open] .mlcar{transform:rotate(180deg)}
+/* Typing: hide the tab bar and floating buttons while the keyboard is open */
+body.kb nav.tabs,body.kb #fab,body.kb #micfab{display:none!important}
+body.kb main{padding-bottom:16px!important}
