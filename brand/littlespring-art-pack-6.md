@@ -1,4 +1,16 @@
-# Littlespring art pack 6: last custom emoji, badge art, matching Sprig stills
+# Littlespring art pack 6: everything left to make (new art and redraws)
+
+This covers all the remaining art: new pieces, and redraws of every place that still uses the older Sprig drawing.
+
+**Parts, in suggested order:**
+- **A.** 22 custom emoji
+- **B.** 36 badges
+- **C.** 10 Sprig stills
+- **D.** 6 grow stages
+- **E.** 5 animations
+- **F.** 9 scenes
+- **G.** the level-up emblem
+- **H.** the app icon (optional)
 
 Attach your existing art as style references every time:
 - **Emoji:** `img/emo/heart.webp`, `img/emo/shoe.webp` and `img/emo/star.webp`
@@ -93,9 +105,9 @@ Attach your existing art as style references every time:
 
 ---
 
-## Part C (optional): Sprig stills in the new stubby style
+## Part C: Sprig stills in the new stubby style
 
-The animations now use the new stubby Sprig. A few still poses still use the older drawing. They're close, so this part is optional, just for a perfect match.
+These poses appear around the app: small Sprigs on cards, the setup card, Yoga and Sleep pages, challenges and the share cards.
 
 **Format:**
 - 1024 × 1024 px, flat #FF00FF magenta background.
@@ -115,4 +127,88 @@ The animations now use the new stubby Sprig. A few still poses still use the old
 | `sprig-sleep.png` | Asleep under a tiny knitted blanket |
 | `sprig-flag.png` | Holding a little orange flag |
 
-When you upload, zip each part separately. I’ll cut out the magenta, size everything and hook it up.
+
+---
+
+## Part D: Grow stages (6 stills)
+
+These show Sprig growing up as you level, in the level-up popup.
+
+**Format:**
+- 1024 × 1024 px, flat #FF00FF magenta background, stubby style.
+- The **same pot in every stage**: 280 px wide, bottom at y = 980, centered.
+
+| File | Stage |
+|---|---|
+| `grow-1-seed.png` | A pot of soil with a little seed peeking out and a tiny sparkle |
+| `grow-2-sprout.png` | A tiny green sprout with two small leaves, no face yet |
+| `grow-3-sprig.png` | Stubby Sprig, small and new, sleepy smile |
+| `grow-4-leafy.png` | Stubby Sprig with bigger leaves and a third little leaf, proud smile |
+| `grow-5-bud.png` | Stubby Sprig with a closed pink flower bud between the leaves |
+| `grow-6-bloom.png` | Stubby Sprig with a full pink bloom on top, beaming, small sparkles |
+
+---
+
+## Part E: Animations still using the old Sprig (5 sequences)
+
+These use the same rules as before:
+- Separate numbered frames, 1024 × 1024 px, flat #FF00FF magenta.
+- The pot is 280 px wide, its bottom is at y = 980, and it's centered.
+- Thick dark-brown outline, stubby body.
+- The last frame joins back to the first if the animation loops.
+
+Attach `anim-idle-poster.webp` and, each time, the previous frame you made.
+
+| Animation | Frames | Loops? | What happens | Where it shows |
+|---|---|---|---|---|
+| `splash` | 16 | no | 1–3 an empty pot with soil, 4–6 a seed wiggles, 7–9 a sprout pops up, 10–13 Sprig rises up out of the soil, 14–16 Sprig opens its eyes, smiles and a sparkle twinkles by its leaf | The loading screen |
+| `meditate` | 16 | yes | Eyes closed, arms resting on the rim, very slow breathing (the body rises about 10 px). A soft glow pulses around Sprig | During a meditation session |
+| `water` | 16 | yes | A tiny watering can tips over Sprig's head, droplets fall, Sprig shivers happily and its leaves perk up | When you log water |
+| `flag` | 16 | yes | Sprig holds a little orange flag and waves it side to side, cheering | Challenges and goals |
+| `treat` | 16 | yes | Sprig happily nibbles a cookie, crumbs fall, eyes close with joy. **Frame size 1344 × 1008, pot bottom at y = 980, centered at x = 672**, with room for the cookie | Comfort-food and treat meals |
+
+Name the files `<animation>-01.png` … `<animation>-16.png` and zip each animation separately.
+
+---
+
+## Part F: Scenes (redraws with the stubby Sprig)
+
+These use the same cloud-shaped vignette style as the Meditate pond scene (attach `mind.webp`), with flat #FF00FF outside the cloud.
+
+**Keep the Meditate pond scene as it is.** You love it, and its Sprig is already close.
+
+| File | Size | Scene | Where it shows |
+|---|---|---|---|
+| `welcome.png` | 1800 × 1350 | Sprig waving at the start of a winding path of stepping stones through a sunny meadow, each stone with a tiny icon (dumbbell, apple, moon, heart), sunrise behind | First-time welcome screen |
+| `gratitude.png` | 1600 × 1200 | Sprig holding a small glowing heart to its chest in a garden at golden hour, with fireflies | Gratitude journal |
+| `treat.png` | 1600 × 1200 | Sprig at a little picnic blanket with a slice of cake and lemonade, happy | Treat meal card |
+| `empty-workouts.png` | 1440 × 1080 | Sprig stretching beside a neat rack of tiny dumbbells, ready to start | No workouts yet |
+| `empty-meals.png` | 1440 × 1080 | Sprig with an empty plate and a fork, looking hopeful, a cookbook nearby | No meals planned |
+| `empty-grocery.png` | 1440 × 1080 | Sprig peeking into an empty paper grocery bag | Empty grocery list |
+| `empty-journal.png` | 1440 × 1080 | Sprig holding a pencil next to an open blank journal | No journal entries |
+| `empty-mood.png` | 1440 × 1080 | Sprig surrounded by five floating little mood faces, curious | No mood check-ins |
+| `empty-photos.png` | 1440 × 1080 | Sprig holding a tiny camera, posing in front of a mirror | No progress photos |
+
+---
+
+## Part G: Level-up emblem
+
+| File | Size | Content |
+|---|---|---|
+| `levelup-badge.png` | 1024 × 1024 on #FF00FF | Stubby Sprig inside a golden laurel wreath, with a small star on top and sparkles. Same warm gold as the current emblem (attach `levelup-badge.webp`) |
+
+---
+
+## Part H (optional): App icon
+
+| File | Size | Content |
+|---|---|---|
+| `icon.png` | 1024 × 1024, **no transparency** | Stubby Sprig's face and leaves, big and centered, on a rounded orange-to-red gradient square (#FF8A4C → #C2401C). Keep everything inside the middle 70% so Android's round icon crop doesn't cut it. No text |
+
+---
+
+## Uploading
+
+Zip each part separately: `emoji.zip`, `badges.zip`, `stills.zip`, `grow.zip`, one zip per animation, `scenes.zip`, `emblem.zip` and `icon.zip`.
+
+I'll cut out the magenta, size everything, keep Sprig the same size everywhere, and hook it all up.
