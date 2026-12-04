@@ -1,6 +1,7 @@
 # Littlespring art pack 4: tab banners and high-resolution Sprig
 
-Three parts:
+Four parts:
+- **Part D:** the Home scene, which changes with the season and the time of day.
 - **Part C (start here):** section scenes in the same style as the Meditate pond art.
 - **Part A:** six tab banner scenes. These are still images, which ChatGPT can make.
 - **Part B:** Sprig animations redrawn at high resolution with locked framing. These are sprite sheets, not video.
@@ -126,3 +127,100 @@ Attach **mind.webp** (the pond scene) as the style reference along with Sprig.
 Start with **Train, Eat, Body and Hub** so every tab has a scene; Sleep, Yoga, Mood, Habits and Me can follow.
 
 When you upload them, I'll cut out the magenta, size them like the pond scene, and place each one at the top of its section.
+
+---
+
+## Part D: Home scene (seasons × times of day, animated)
+
+Home's top card becomes Sprig's little garden home. It changes with the **season** (spring, summer, autumn, winter) and the **time of day** (morning, day, sunset, night).
+
+Instead of 16 separate paintings, the scene is painted as **stacked layers**. The app mixes them, so:
+- each season only needs its landscape painted once
+- each time of day only needs its sky painted once
+- the layers drift at different speeds, so the scene feels alive
+
+**Animation is handled in the app.** The layers slide gently, the sun and moon float, and the stars twinkle. Seasonal particles also fall or drift: petals in spring, fireflies in summer, leaves in autumn and snow in winter. Window light switches on at sunset. You only make the still layers.
+
+**Format for every layer:**
+- **2400 × 900 px** (8:3), PNG. This is twice the size of the current layers, so it stays sharp.
+- Every layer except the sky has a flat **#FF00FF magenta** background where it's see-through.
+- All layers line up exactly when stacked. The ground line is the same in every season.
+- **Keep it calm in the top-left half.** The card's text ("This week", "Target hit") sits top-left and the progress ring sits on the right. Put the detail in the **bottom 40%** and along the edges.
+- Same soft, hand-painted style as the Meditate pond scene. Attach **mind.webp** and the current **hero-bg.webp** as references.
+
+**Request template** (after the style block):
+
+> Paint ONE layer of a stacked parallax scene, 2400×900. It must line up exactly with the attached previous layers. Same style as the attached pond scene. Everything that isn't part of this layer is flat #FF00FF magenta. Layer: …
+
+Make one season first, check it looks right, then ask ChatGPT to "repaint this exact layer for [season]" using the first one as the reference. Doing it that way keeps everything lined up.
+
+### Sky layers (4, one per time of day; no magenta, fills the whole image)
+
+| File | Sky |
+|---|---|
+| `home-sky-morning.png` | Soft dawn: pale peach at the horizon rising to light blue, a few pink-lit wisps of cloud. |
+| `home-sky-day.png` | Bright clear blue with big soft white clouds. |
+| `home-sky-sunset.png` | Warm orange and coral at the horizon, fading up to dusky purple. This is close to the current Home colors. |
+| `home-sky-night.png` | Deep indigo to navy, a faint milky band, no moon (the moon is its own layer). |
+
+### Sun and moon (4, magenta background)
+
+| File | Content |
+|---|---|
+| `home-sun-morning.png` | Soft pale-gold sun low on the left with a gentle glow. |
+| `home-sun-day.png` | Bright warm sun high on the right with soft rays. |
+| `home-sun-sunset.png` | Large orange sun half-sunk near the horizon on the right, with a glow. |
+| `home-moon-night.png` | Crescent moon high on the right with a soft halo, plus about 30 small stars scattered in the upper half. |
+
+### Far hills (4, one per season, magenta above)
+
+| File | Content |
+|---|---|
+| `home-far-spring.png` | Rolling hills fresh with green and dotted with pink blossom trees. |
+| `home-far-summer.png` | Lush deep-green hills with a winding river and tiny distant trees. |
+| `home-far-autumn.png` | Hills in orange, red and gold with patchwork fields. |
+| `home-far-winter.png` | Snow-covered hills with soft blue shadows and frosted pines. |
+
+### Sprig's home (4, one per season, magenta around it)
+
+This is the middle layer: Sprig's little world, on the **right half**, lower part of the image. It includes:
+- a tiny round-roofed cottage shaped like a flower pot, with a round door and two windows
+- a winding stone path
+- a small fence
+- a garden bed
+- a mailbox
+- one tree beside the cottage
+
+Sprig itself is **not** in this layer; it lives in the card as the tappable avatar.
+
+| File | Season details |
+|---|---|
+| `home-mid-spring.png` | Tree in pink blossom, tulips in the bed, a bird's nest. |
+| `home-mid-summer.png` | Full green tree, sunflowers and tomatoes in the bed, a little watering can. |
+| `home-mid-autumn.png` | Tree in orange and red, pumpkins by the door, a pile of leaves. |
+| `home-mid-winter.png` | Bare tree with snow on branches, snow on the roof, a tiny snow-Sprig by the fence, a wreath on the door. |
+
+Also make **one extra layer**, `home-windows.png`. It shows just the two cottage windows and the door glowing warm yellow (lamp light), with a soft glow around them and magenta everywhere else. The app fades this in at sunset and night.
+
+### Foreground (4, one per season, magenta above)
+
+This layer sits across the very bottom edge, about the bottom 20% of the image. It has grass and plants that frame the card, with a few taller pieces at the far left and far right corners.
+
+| File | Content |
+|---|---|
+| `home-front-spring.png` | Fresh grass, daisies, clover, a small butterfly resting on a flower. |
+| `home-front-summer.png` | Tall lush grass, wildflowers, a ladybug. |
+| `home-front-autumn.png` | Golden grass, fallen leaves, small mushrooms, an acorn. |
+| `home-front-winter.png` | Snow drifts, a few frosted grass tips, small holly sprigs with red berries. |
+
+### Optional particles (4, magenta background)
+
+If you don't make these, I'll draw them in code.
+
+`home-fx-spring.png` (6 petals), `home-fx-summer.png` (6 fireflies), `home-fx-autumn.png` (6 leaves) and `home-fx-winter.png` (6 snowflakes). Each is a single row of 6 separate small items, about 120 px each, with space between them.
+
+**Order to make them in:**
+1. The 4 skies, the 4 suns and moon, and the **winter** set (far, mid, front), since it's December, plus `home-windows.png`.
+2. The other three seasons.
+
+The app picks the season from the date and the time of day from the clock. Late night uses the night set.
