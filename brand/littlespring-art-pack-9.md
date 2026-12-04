@@ -114,3 +114,46 @@ This one is used on the welcome screen and at the top of Help.
 - On phones he shows at about 70 px; on PC at about 100 px. Bold shapes and the thick outline keep him readable at both sizes.
 - The animations are drawn at 1024 px, so they stay sharp on high-resolution screens.
 - Keep him and his leaf inside the middle 80% of every frame. Nothing should touch the frame edges.
+
+---
+
+## Part F: Dewey teaching each part of the app (24 stills)
+
+Dewey shows up beside every tip and every "Show me". Each picture shows him doing or holding the thing he's explaining, so you can tell at a glance what the tip is about.
+
+**Format:** same as Part C:
+- 1024 × 1024, magenta background, leaf bottom at y = 900, centered.
+- Dewey is the same size in every picture.
+- The prop is held up near his face so it reads at small sizes.
+
+Attach `buddy-sheet.png` and `buddy-hello.png` every time.
+
+**Prompt (fill in the pose):**
+> The bookworm from the attached character sheet, on his floating leaf, same size and style: **[pose]**. He's mid-explanation, looking toward the viewer with a friendly, helpful face. Use flat #FF00FF magenta background, no text.
+
+| File | Pose | Used for |
+|---|---|---|
+| `teach-workout.png` | Lifting a tiny dumbbell over his head, proud | Starting a workout |
+| `teach-plan.png` | Holding a small clipboard with a workout list, pencil behind his antenna | Changing your plan, swapping exercises |
+| `teach-progress.png` | Pointing at a little rising bar chart on a card | Strength progress and records |
+| `teach-walk.png` | Wearing tiny sneakers, mid-stride, with a little map pin | Walks and steps |
+| `teach-timer.png` | Holding a round stopwatch | The timer |
+| `teach-food.png` | Holding a fork in one arm and a small bowl of salad in the other | Logging food |
+| `teach-barcode.png` | Holding a phone up to a small cereal box, with a green scan line | Scanning barcodes |
+| `teach-voice.png` | Holding a tiny microphone, mouth open, little sound waves | Say what you ate |
+| `teach-mealplan.png` | Reading an open recipe book with a little calendar page sticking out | Meal plan and recipes |
+| `teach-grocery.png` | Pulling a tiny shopping basket of vegetables, holding a list | Grocery list and pantry |
+| `teach-water.png` | Hugging a glass of water nearly as big as he is, a droplet on his cheek | Water |
+| `teach-weight.png` | Standing on a tiny bathroom scale on his leaf, peering at the number | Logging weight |
+| `teach-sleep.png` | In his nightcap, holding a little crescent-moon pillow, yawning | Logging sleep |
+| `teach-yoga.png` | Balancing in a simple yoga pose on his leaf, eyes closed | Yoga |
+| `teach-care.png` | Holding a small first-aid box with a heart on it | Pain, meds and the emergency card |
+| `teach-photos.png` | Holding a little camera to his eye | Progress photos |
+| `teach-meditate.png` | Floating calmly with eyes closed, a soft glow around him | Meditate and breathing |
+| `teach-mood.png` | Holding up a round smiley-face card, beaming | Mood check-ins |
+| `teach-habits.png` | Ticking a box on a small checklist with a big pencil | Habits |
+| `teach-journal.png` | Writing in a tiny notebook with a leaf bookmark | Gratitude and journal |
+| `teach-stats.png` | Pointing at a little line chart with a stick, like a teacher | Stats, reports and vitals |
+| `teach-garden.png` | Holding a tiny watering can with a few leaves floating up | Sprig's garden and leaves |
+| `teach-settings.png` | Holding a small wrench next to a round gear | Settings, reminders and tabs |
+| `teach-sync.png` | Holding a phone in one arm and a laptop in the other, a little heart between them | Sync and backup |

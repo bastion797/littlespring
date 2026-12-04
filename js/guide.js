@@ -3,6 +3,10 @@
 
 const DEWEY_ART=false;   // set true once Dewey's art is in img/art
 const BUDDY_IMG=DEWEY_ART?'img/art/buddy-idle.webp':'img/art/anim-idle.webp',BUDDY=DEWEY_ART?'Dewey':'Sprig';
+const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',progress:'progress',timer:'timer',food:'food',meals:'mealplan','meals:grocery':'grocery','meals:recipes':'mealplan','meals:cook':'mealplan',
+ 'body:weight':'weight','body:sleep':'sleep','body:yoga':'yoga','body:back':'care','body:care':'care','body:photos':'photos','mind:med':'meditate','mind:mood':'mood','mind:habits':'habits','mind:grat':'journal','mind:notes':'journal',
+ hub:'stats','hub:over':'walk',report:'stats',garden:'garden',me:'settings',help:'workout',home:'water'};
+function teachImg(P){if(!DEWEY_ART)return BUDDY_IMG;if(P&&P.art)return`img/art/teach-${P.art}.webp`;const m=P&&P.m?Object.values(P.m)[0]:null,k=P?(m?P.p+':'+m:P.p):null;const t=(k&&TEACH[k])||(P&&TEACH[P.p]);return t?`img/art/teach-${t}.webp`:BUDDY_IMG}
 /* ---------- finding and pointing at things ---------- */
 // sel: a CSS selector, or 'text:Heading' to find a heading/summary/label by its words (opens a closed section if needed)
 function gsFind(sel){if(!sel)return null;let el;
@@ -11,9 +15,9 @@ function gsFind(sel){if(!sel)return null;let el;
  el=document.querySelector(sel);if(!el)return null;const d=el.closest('details');if(d&&!d.open)d.open=true;
  if(el.matches('input'))return el.closest('.card,form')||el;return el}
 function gsClear(){document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));const c=document.getElementById('gscoach');if(c)c.remove()}
-function gsCoach(text,el){gsClear();if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
+function gsCoach(text,el,img){gsClear();if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
  const c=document.createElement('div');c.id='gscoach';c.setAttribute('role','status');
- c.innerHTML=`<img src="${BUDDY_IMG}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
+ c.innerHTML=`<img src="${img||BUDDY_IMG}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
  document.body.appendChild(c)}
 document.addEventListener('click',e=>{const b=e.target.closest('#gscoach [data-gs]');if(!b)return;const k=b.dataset.gs;gsClear();if(k==='help')go('help')});
 addEventListener('hashchange',()=>setTimeout(()=>{const c=document.getElementById('gscoach');if(c&&c.dataset.h!==location.hash)gsClear()},0));
@@ -22,7 +26,7 @@ function gsShow(P){if(!P)return;gsClear();document.querySelectorAll('#qa,#modal'
  if(P.m)Object.entries(P.m).forEach(([k,v])=>{if(k==='bodyMode')bodyMode=v;if(k==='mindMode')mindMode=v;if(k==='hubMode')hubMode=v;if(k==='mealMode'){mealMode=v;mealRecipe=null;mealPick=null}});
  if(P.flag){st.settings[P.flag]=1;save()}
  if(tab===P.p)render();go(P.p);scrollTo(0,0);
- setTimeout(()=>{if(P.qa&&typeof qaOpen==='function'){qaOpen(P.qa)}const el=P.qa?null:gsFind(P.sel);gsCoach(P.say,el);const c=document.getElementById('gscoach');if(c)c.dataset.h=location.hash},380)}
+ setTimeout(()=>{if(P.qa&&typeof qaOpen==='function'){qaOpen(P.qa)}const el=P.qa?null:gsFind(P.sel);gsCoach(P.say,el,teachImg(P));const c=document.getElementById('gscoach');if(c)c.dataset.h=location.hash},380)}
 
 /* ---------- the getting-started steps ---------- */
 const GSTEPS=[
@@ -34,7 +38,7 @@ const GSTEPS=[
  {id:'food',t:'Log something you ate',d:'Search, scan a barcode, or just say it',done:()=>st.food.length>0,
   p:{p:'food',sel:'#fdq',say:'Pick the meal, then search 4,000+ foods, tap <b>Say what you ate</b>, or <b>Scan barcode</b>. You can also type calories in yourself.'}},
  {id:'water',t:'Add a glass of water',d:'Tap the Water ring on Home',done:()=>Object.values(st.water||{}).some(v=>v>0),
-  p:{p:'home',sel:'[data-act=ringgo][data-to="qa:water"]',say:'Tap the <b>Water</b> ring any time to add a glass. I’ll also ask you on Home now and then.'}},
+  p:{p:'home',art:'water',sel:'[data-act=ringgo][data-to="qa:water"]',say:'Tap the <b>Water</b> ring any time to add a glass. I’ll also ask you on Home now and then.'}},
  {id:'sleep',t:'Log last night’s sleep',d:'Bedtime and wake time',done:()=>st.sleep.length>0,
   p:{p:'body',m:{bodyMode:'sleep'},sel:'#sf',say:'Put in when you went to bed and woke up, then save. On Android with Health Connect on, nights can fill in by themselves.'}},
  {id:'mood',t:'Check in on your mood',d:'One tap a day',done:()=>(st.moods||[]).length>0,
@@ -70,17 +74,17 @@ const HELP=[
   ['Plate calculator','Train → Progress → Plate calculator.',{p:'progress',sel:'text:Plate calculator',say:'Type the weight you want and it shows which plates go on each side.'}],
   ['Streak shields','Train → Progress → Streak shields. Shields protect your streak on a missed week.',{p:'progress',sel:'text:Streak shields',say:'You earn a shield every few weeks. It saves your streak if you miss a week.'}],
   ['Interval or rest timer','Train → Timer.',{p:'timer',say:'Set your work and rest times and start.'}],
-  ['Track a walk with GPS or steps','Hub → Overview → Track a walk. Or tap the Walking ring on Home to add minutes.',{p:'hub',m:{hubMode:'over'},sel:'text:Track a walk',say:'<b>Start with GPS</b> maps the walk; <b>Steps only</b> just counts.'}]]],
+  ['Track a walk with GPS or steps','Hub → Overview → Track a walk. Or tap the Walking ring on Home to add minutes.',{p:'hub',m:{hubMode:'over'},art:'walk',sel:'text:Track a walk',say:'<b>Start with GPS</b> maps the walk; <b>Steps only</b> just counts.'}]]],
  ['Food',[
   ['Log food','Eat → Food log. Search, say it, scan a barcode, or type it in.',{p:'food',sel:'#fdq',say:'Pick the meal, then search or tap <b>Say what you ate</b>.'}],
-  ['Scan a barcode','Eat → Food log → Scan barcode.',{p:'food',sel:'[data-act=scan]',say:'Tap <b>Scan barcode</b> and point the camera at the code.'}],
+  ['Scan a barcode','Eat → Food log → Scan barcode.',{p:'food',art:'barcode',sel:'[data-act=scan]',say:'Tap <b>Scan barcode</b> and point the camera at the code.'}],
   ['Eating out','Eat → Food log, under Today’s food: search restaurants and chains.',{p:'food',sel:'#outq',say:'Search a restaurant or dish and tap <b>Add</b>.'}],
   ['Plan your meals for the week','Eat → Meal plan → Fill empty meals.',{p:'meals',m:{mealMode:'plan'},sel:'[data-act=mauto]',flag:'gsMeals',say:'Tap <b>Fill empty meals</b>, or <b>+ Add</b> on any day to choose yourself.'}],
   ['Cook days and meal prep','Eat → Cook days.',{p:'meals',m:{mealMode:'cook'},say:'See what to cook on which day, and how leftovers carry over.'}],
   ['Find a recipe','Eat → Recipes, including “What can I cook?” from what you have.',{p:'meals',m:{mealMode:'recipes'},sel:'text:Recipe generator',say:'Search 1,000 recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.'}],
   ['Grocery list and pantry','Eat → Grocery list.',{p:'meals',m:{mealMode:'grocery'},say:'Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.'}],
   ['Change your calorie or protein targets','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Update your details in the calculator, or type your own targets.'}],
-  ['Water','Tap the Water ring on Home.',{p:'home',sel:'[data-act=ringgo][data-to="qa:water"]',say:'Tap the <b>Water</b> ring to add a glass.'}]]],
+  ['Water','Tap the Water ring on Home.',{p:'home',art:'water',sel:'[data-act=ringgo][data-to="qa:water"]',say:'Tap the <b>Water</b> ring to add a glass.'}]]],
  ['Body',[
   ['Log your weight and goal weight','Body → Weight.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Type your weight and tap <b>Save</b>. Your goal weight goes here too.'}],
   ['Log sleep, or fix a night','Body → Sleep. Tap Edit on any night to change it, even ones from your phone.',{p:'body',m:{bodyMode:'sleep'},sel:'#sf',say:'Log last night here. Scroll down and tap <b>Edit</b> on a night to fix it.'}],
@@ -106,8 +110,8 @@ const HELP=[
   ['Sprig’s garden','Me → Sprig’s garden.',{p:'garden',sel:'.gscroll',flag:'gsGarden',say:'Spend 🍃 leaves on decorations. New areas open as you make progress.'}],
   ['Seasonal events','On Home, and at the bottom of Sprig’s garden.',{p:'garden',sel:'.evcard',say:'Finish the season’s goals to grow seasonal decorations.'}]]],
  ['Settings and your data',[
-  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',sel:'text:Sync with your other devices',say:'Tap <b>Set up sync</b>. Your data is encrypted before it leaves this device.'}],
-  ['Back up or restore','Me → Settings → Your data.',{p:'me',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
+  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Set up sync</b>. Your data is encrypted before it leaves this device.'}],
+  ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],
   ['Sounds, loading animation and app lock','Me → Settings → Appearance and layout.',{p:'me',sel:'text:Opening the app',say:'Turn the loading animation, song, and app lock on or off here.'}],
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
@@ -115,6 +119,7 @@ const HELP=[
   ['Units (lb/kg)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator.'}],
   ['Check for updates','Me → Settings → About and sharing.',{p:'me',sel:'text:About and sharing',say:'Tap <b>Check for updates</b>.'}]]]];
 let helpQ='';
+const HSART={'Workouts':'workout','Food':'food','Body':'weight','Mind':'meditate','Stats and health data':'stats','Sprig, badges and the garden':'garden','Settings and your data':'settings'};
 function vHelp(){const q=helpQ.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
  const match=e=>!words.length||words.every(w=>(e[0]+' '+e[1]).toLowerCase().includes(w));
  const secs=HELP.map(([h,L],si)=>[h,L.map((e,i)=>[e,si+'.'+i]).filter(([e])=>(!e[3]||NATIVE)&&match(e))]).filter(x=>x[1].length);
@@ -122,7 +127,7 @@ function vHelp(){const q=helpQ.trim().toLowerCase(),words=q.split(/\s+/).filter(
  <div class="card wide helphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
  <label class="f" style="margin:10px 0"><span>Search help</span><input type="search" id="helpq" value="${esc(helpQ)}" placeholder="e.g. weight, barcode, sync" autocomplete="off"></label>
  <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="pri" data-act="gsopen">Getting-started guide</button><button data-act="rewz">Run the setup again</button><button data-act="helpertog" aria-pressed="${!st.settings.noHelper}">${st.settings.noHelper?'Show':'Hide'} ${BUDDY} on each page</button></div>
- <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 style="margin:16px 0 6px">${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div></div>`}
+ <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 class="helph" style="margin:16px 0 6px">${DEWEY_ART?`<img src="img/art/teach-${HSART[h]||'workout'}.webp" alt="" loading="lazy">`:''}${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div></div>`}
 V0.addEventListener('input',e=>{if(e.target.id!=='helpq')return;helpQ=e.target.value;const p=e.target.selectionStart;vHelp();const n=document.getElementById('helpq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='gsgo'){const s=GSTEPS.find(x=>x.id===b.dataset.id);if(!s)return;if(s.run)s.run();else gsShow(s.p);return}
