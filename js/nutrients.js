@@ -15,7 +15,7 @@ function nutOf(f){if(!f)return null;let N=Array.isArray(f[7])?f[7].slice():FN[f[
 function nutObj(N,m){if(!N)return{};const o={};NUTK.forEach(([k],i)=>{const v=+N[i];if(isFinite(v)&&N[i]!=null)o[k]=k==='na'||k==='cf'?Math.round(v*m):Math.round(v*m*10)/10});return o}
 const pickNut=e=>{const o={};NUTK.forEach(([k])=>{if(e&&e[k]!=null&&isFinite(+e[k]))o[k]=+e[k]});return o};
 const scaleNut=(o,m)=>{const r={};Object.keys(o).forEach(k=>{r[k]=k==='na'||k==='cf'?Math.round(o[k]*m):Math.round(o[k]*m*10)/10});return r};
-const recipeNut=(r,m)=>{const o={};if(r.c!=null)o.c=Math.round(r.c*m);if(r.sg!=null)o.sg=Math.round(r.sg*m);if(r.f!=null)o.ft=Math.round(r.f*m);return o};
+const recipeNut=(r,m)=>{const o={};if(r.c!=null)o.c=Math.round(r.c*m);if(r.sg!=null)o.sg=Math.round(r.sg*m);if(r.f!=null)o.ft=Math.round(r.f*m);if(r.fb!=null)o.fb=Math.round(r.fb*m);if(r.na!=null)o.na=Math.round(r.na*m);return o};
 function dayNut(d){const F=st.food.filter(f=>f.d===d),o={},has={};NUTK.forEach(([k])=>{o[k]=0});F.forEach(f=>NUTK.forEach(([k])=>{if(f[k]!=null){o[k]+=+f[k]||0;has[k]=1}}));return{o,has,n:F.length}}
 const fmtN=(k,v)=>k==='na'||k==='cf'?Math.round(v).toLocaleString():String(Math.round(v));
 function nutMetersHTML(d){const{o,has,n}=dayNut(d);if(!n)return'';
