@@ -11,10 +11,15 @@ function playOnce(n,size,onEnd){if(RM()){onEnd&&onEnd();return}if(!animLayer){an
  preloadSprite(n).then(()=>{const w=document.createElement('div');w.className='animpop';w.innerHTML=spriteDiv(n,size);animLayer.appendChild(w);const el=w.firstChild,a=ANIM[n];let i=0;
   const step=()=>{spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(()=>{w.classList.add('out');setTimeout(()=>{w.remove();onEnd&&onEnd()},380)},a.d[i]);return}setTimeout(()=>{i++;step()},a.d[i])};step()})}
 /* splash once per app launch */
-function splash(){splashSound();let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}if(seen||RM())return;
- const s=document.createElement('div');s.id='splash';s.innerHTML=spriteDiv('anim-splash',200,'splsp')+'<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s);
- const n='anim-splash',a=ANIM[n],el=document.getElementById('splsp');let i=0,done=false;const close=()=>{if(done)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
- s.addEventListener('click',close);preloadSprite(n).then(()=>{const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
+function splash(){splashSound();let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}
+ // The loading screen is already showing (it is the first thing in the page), so nothing else flashes first.
+ let s=document.getElementById('splash');let done=false;const close=()=>{if(done||!s)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
+ if(!s){if(seen||RM())return;s=document.createElement('div');s.id='splash';s.innerHTML='<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s)}
+ if(seen||RM()){setTimeout(close,seen?0:600);return}
+ const n='anim-splash',a=ANIM[n],post=document.getElementById('splpost');
+ const holder=document.createElement('div');holder.innerHTML=spriteDiv(n,200,'splsp');const el=holder.firstChild;
+ s.addEventListener('click',close);let i=0;
+ preloadSprite(n).then(()=>{if(done)return;if(post)post.replaceWith(el);else s.prepend(el);const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
 /* meditation sprite synced to the breath */
 function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if(B.l==='Breathe out')return (12+Math.round((1-B.p)*12))%24;return B.p>.5?12:0}return Math.floor((el%8000)/(8000/24))%24}
 /* Sprig grows with your level */
