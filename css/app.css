@@ -635,3 +635,14 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 .sylink{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
 .syqr{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px;flex:none}.syqr svg{width:100%;height:100%;display:block}
 .sycode{width:100%;font:12px/1.4 ui-monospace,monospace;margin:8px 0;min-height:64px;word-break:break-all}
+/* Text colors that follow the Home scene (light text on dark skies, dark text on bright mornings), in light and dark mode */
+.hero:has(.hs){--on:#FFFFFF;--hsh:0 1px 3px rgba(15,10,30,.55),0 0 12px rgba(15,10,30,.35);color:var(--on)}
+.hero:has(.ht-morning){--on:#2B1E3A;--hsh:0 1px 2px rgba(255,250,245,.7),0 0 10px rgba(255,245,235,.6)}
+.hero:has(.hs) .hero-in,.hero:has(.hs) .week,.hero:has(.hs) .legend{color:var(--on);text-shadow:var(--hsh)}
+.hero:has(.hs) .ring{color:var(--on);filter:drop-shadow(0 1px 3px rgba(15,10,30,.35))}
+.hero:has(.ht-morning) .ring{filter:drop-shadow(0 1px 3px rgba(255,245,235,.7))}
+.hs.ht-night::after{background:linear-gradient(105deg,rgba(10,12,40,.5) 0%,rgba(10,12,40,.22) 45%,rgba(10,12,40,0) 72%)!important}
+.hs.ht-sunset::after{background:linear-gradient(105deg,rgba(45,20,50,.55) 0%,rgba(45,20,50,.25) 45%,rgba(45,20,50,0) 72%)!important}
+.hs.ht-day::after{background:linear-gradient(105deg,rgba(20,45,90,.5) 0%,rgba(20,45,90,.22) 45%,rgba(20,45,90,0) 72%)!important}
+.hs.ht-morning::after{background:linear-gradient(105deg,rgba(255,246,236,.72) 0%,rgba(255,246,236,.4) 45%,rgba(255,246,236,0) 72%)!important}
+.hero:has(.hs) .lvl .lbar{background:color-mix(in srgb,var(--on) 28%,transparent)}.hero:has(.hs) .lvl .lbar i{background:var(--on)}
