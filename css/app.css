@@ -330,3 +330,23 @@ body.kb #toast,body.kb #undo{bottom:12px;right:12px}
 @media(prefers-reduced-motion:reduce){#toast,#undo{transition:none}}
 .fin-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .fin-ic{flex:none;width:26px;height:26px;border-radius:50%;background:#7FA77A;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+/* food log rows */
+.frows{display:block}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.frow .mchk{flex:none;width:22px;height:22px;margin:0}
+.fmain{flex:1;min-width:0}
+.fname{display:block;width:100%;background:none;border:0;padding:0;min-height:28px;text-align:left;font:inherit;font-weight:600;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.fsub{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.famt{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);border:0;border-radius:999px;font-size:13px;font-weight:700;min-height:30px;padding:0 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.fsub .mlsel{min-height:30px;padding:2px 26px 2px 8px;font-size:13px;width:auto;margin:0}
+.fnum{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;min-width:72px}
+.fnum b{font-size:17px}.fnum span{font-size:12px;color:var(--mut)}
+.frow .del{flex:none}
+.fedbox{background:light-dark(#FFF6EE,#2A201A);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink)}
+.fedbox input,.fedbox select{color:var(--ink)}
+.nf{border:2px solid currentColor;border-radius:12px;padding:8px 12px;margin-top:10px}
+.nf-h{display:flex;justify-content:space-between;align-items:baseline}.nf-h b{font-size:18px}
+.nf-cal{display:flex;justify-content:space-between;align-items:baseline;border-top:6px solid currentColor;margin-top:6px;padding-top:4px;font-size:18px}.nf-cal b:last-child{font-size:24px}
+.nf-r{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--line)}.nf-i{padding-left:16px}
+.famt{max-width:none}
