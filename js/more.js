@@ -160,3 +160,29 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
 V0.addEventListener('submit',ev=>{const id=ev.target.id;
  if(id==='havef'){ev.preventDefault();const v=$('#haven').value.split(',').map(x=>x.trim().toLowerCase().slice(0,40)).filter(Boolean);if(!v.length)return;st.settings.have=[...new Set([...haveList(),...v])].slice(0,60);cookOpen=true;save();render();setTimeout(()=>$('#haven')?.focus(),30);return}
  if(id==='symf'){ev.preventDefault();const k=$('#symn').value.trim().slice(0,30);if(!k)return;symL().push({id:nid(),d:today(),k,sev:1});save();render()}});
+
+/* ================= Recipe generator ================= */
+const RG_STY={bowl:['Bowl',/bowl/i],tacos:['Tacos',/taco/i],pasta:['Pasta',/pasta|penne|spaghetti|rotini|linguine|rigatoni|orzo|fusilli|farfalle|lasagna|macaroni|mac and|fettuccine|carbonara|noodle/i],stir:['Stir-fry',/stir-fry|fried rice|lo mein|mongolian|beef and broccoli/i],sheet:['Sheet-pan',/sheet-pan|roast/i],soup:['Soup or chili',/soup|chili|stew/i],salad:['Salad',/salad/i],wrap:['Wrap or sandwich',/wrap|sandwich|pita|burger|melt|toast|quesadilla|dip/i],oats:['Oats',/oat/i],smoothie:['Smoothie or shake',/smoothie|shake/i],eggs:['Eggs',/omelet|scramble|frittata|egg muffin|egg/i],pizza:['Pizza',/pizza/i]};
+const RG_PRO={chicken:['Chicken',/chicken/i],beef:['Beef or steak',/\bbeef|steak|burger|cheesesteak/i],turkey:['Turkey',/turkey/i],pork:['Pork',/\bpork|ham\b|bacon|carnitas|sausage/i],salmon:['Salmon',/salmon/i],shrimp:['Shrimp',/shrimp/i],fish:['White fish',/\bcod\b|tilapia|fish|tuna/i],tofu:['Tofu or tempeh',/tofu|tempeh/i],beans:['Beans or lentils',/bean|chickpea|lentil|hummus|falafel/i],egg:['Eggs',/\beggs?\b|omelet|frittata/i]};
+let RG={meal:'',sty:'',pro:'',kc:'',pr:'',treat:'no',pick:null,seen:[]};
+function rgMatches(){return allRecipes().filter(r=>{if(typeof fitsDiet==='function'&&!fitsDiet(r))return false;if(isNope(r)||(typeof hasDislike==='function'&&hasDislike(r)))return false;
+ const T=r.name+' '+r.ing.map(i=>i.n).join(' '),tr=xTags(r.tags).includes('treat');
+ if(RG.treat==='no'&&tr)return false;if(RG.treat==='only'&&!tr)return false;if(RG.meal&&r.meal!==RG.meal)return false;
+ if(RG.sty&&!RG_STY[RG.sty][1].test(r.name))return false;if(RG.pro&&!RG_PRO[RG.pro][1].test(T))return false;
+ if(RG.kc&&r.k>+RG.kc)return false;if(RG.pr&&r.p<+RG.pr)return false;return true})}
+function rgHTML(){const o=(m,v)=>Object.entries(m).map(([k,x])=>`<option value="${k}" ${v===k?'selected':''}>${esc(Array.isArray(x)?x[0]:x)}</option>`).join(''),
+ sel=(id,lab,opts)=>`<label class="lab" style="display:block">${lab}<select id="${id}" data-rg="${id.slice(2)}" style="width:100%;margin-top:2px">${opts}</select></label>`,
+ n=rgMatches().length,r=RG.pick&&recipeById(RG.pick);
+ return`<details class="card" id="rgbox" ${RG.open?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none"><b style="font-size:17px">🎲 Recipe generator</b><span class="lab" style="margin-left:auto">${allRecipes().length.toLocaleString()} recipes</span></summary>
+ <p class="lab" style="margin:4px 0 8px">Pick what you’re in the mood for, or leave it on Any, and get a recipe that fits your diet and dislikes.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${sel('rgmeal','Meal',`<option value="">Any</option>${o({b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snack'},RG.meal)}`)}${sel('rgsty','Style',`<option value="">Any</option>${o(RG_STY,RG.sty)}`)}
+ ${sel('rgpro','Protein',`<option value="">Any</option>${o(RG_PRO,RG.pro)}`)}${sel('rgkc','Calories',`<option value="">Any</option>${o({300:'Up to 300',400:'Up to 400',500:'Up to 500',600:'Up to 600',800:'Up to 800'},RG.kc)}`)}
+ ${sel('rgpr','Protein amount',`<option value="">Any</option>${o({15:'15 g+',25:'25 g+',35:'35 g+',45:'45 g+'},RG.pr)}`)}${sel('rgtreat','Treats',o({no:'Healthy only',any:'Include treats',only:'Treats only'},RG.treat))}</div>
+ <button class="pri" data-act="rggo" style="width:100%;margin-top:10px" ${n?'':'disabled'}>${n?`🎲 Generate (${n} match${n===1?'':'es'})`:'No recipes match. Try Any on something.'}</button>
+ ${r?`<div class="card" style="margin:10px 0 0;background:var(--bg2,#fff6ee)"><div class="lab">${esc(MEALN[r.meal]||'')}${xTags(r.tags).includes('treat')?' · 🍕 Treat':''}</div><h3 style="margin:2px 0 6px">${esc(r.name)}</h3>
+  <div class="lab" style="margin-bottom:8px"><b>${r.k} kcal</b> · ${r.p} g protein${r.c!=null?` · ${r.c} g carbs`:''}${r.f!=null?` · ${r.f} g fat`:''} · ${r.mins} min</div>
+  <div class="row"><button class="pri" data-act="mopen" data-id="${esc(r.id)}">Open recipe</button><button data-act="rggo">Another one</button></div></div>`:''}</details>`}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-rg]');if(!s)return;RG[s.dataset.rg]=s.value;RG.pick=null;RG.seen=[];const b=$('#rgbox');if(b)b.outerHTML=rgHTML()});
+document.addEventListener('toggle',e=>{if(e.target.id==='rgbox')RG.open=e.target.open},true);
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act="rggo"]');if(!b)return;let L=rgMatches();if(!L.length)return;
+ let C=L.filter(r=>!RG.seen.includes(r.id));if(!C.length){RG.seen=[];C=L}const r=C[Math.floor(Math.random()*C.length)];RG.pick=r.id;RG.seen.push(r.id);RG.open=true;const x=$('#rgbox');if(x)x.outerHTML=rgHTML()});

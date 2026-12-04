@@ -110,7 +110,7 @@ function vPicker(){const {d,s}=mealPick;
  <input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="margin-top:8px" aria-label="Search recipes">
  <label class="row" style="margin:8px 0;gap:8px"><input type="checkbox" id="recall" ${recAll?'checked':''} style="width:22px;min-height:22px"> Show every meal type</label>
  <div id="reclist">${recListHTML(recFiltered(),'mset')}</div>`}
-function vRecipes(){$('#mealc').innerHTML=`<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
+function vRecipes(){$('#mealc').innerHTML=`${rgHTML()}<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
  <div class="scrollx" style="margin:10px 0 2px">${RF.map(f=>`<button class="chip" data-act="rfil" data-f="${esc(f)}" aria-pressed="${recFilter===f}">${esc(f)}</button>`).join('')}</div>
  ${cookHTML()}<div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about $3 or less.</p>`}
 function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin-left:auto">${Math.round(v/d*100)}%</span>`,row=(l,v,u,d,b,ind)=>v==null?'':`<div style="display:flex;gap:6px;padding:5px 0;border-top:1px solid var(--line,#e8d9cc);${ind?'padding-left:16px':''}"><span>${b?'<b>'+l+'</b>':l}</span><span>${esc(v)}${u}</span>${d?dv(v,d):''}</div>`;
