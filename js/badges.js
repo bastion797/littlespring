@@ -98,7 +98,7 @@ const BSINGLE=[
  ['ny','special','🎆','Fresh start','Work out on New Year’s Day',x=>x.ny],
  ['xmas','special','🎄','Holiday hustle','Work out on December 25',x=>x.xmas],
 ];
-const BIMG2={wk:'10-workouts',ws:'streak',sl:'good-sleep',gs:'good-sleep',fd:'meal-planner',plan:'meal-planner',wd:'hydrated',gl:'hydrated',med:'mindful',mmin:'mindful',goalw:'goal-weight',lose2:'goal-weight',lose3:'goal-weight',lose4:'goal-weight',back:'mindful',ch:'ch-workouts',sg:'ch-steps',walks:'ch-steps',walk:'ch-steps',pt:'ch-protein',fr:'ch-foodlog',yoga:'ch-yoga',early:'ch-daylight'};
+const BIMG2={'ar':'ar','sets':'sets','tmin':'tmin','late':'late','wkend':'wkend','mix':'mix','pr':'pr','ph':'ph','bigday':'bigday','steps':'steps','grat':'grat','jour':'jour','mood':'mood','fin':'fin','rec':'rec','var':'var','wi':'wi','wst':'wst','hab':'hab','dose':'dose','vit':'vit','chk':'chk','bp':'bp','sym':'sym','allr':'allr','cb':'cb','bud':'bud','lv':'lv','ev-winter':'ev-winter','ev-spring':'ev-spring','ev-summer':'ev-summer','ev-autumn':'ev-autumn','ev-all':'ev-all','lose1':'lose1','ny':'ny','xmas':'xmas',wk:'10-workouts',ws:'streak',sl:'good-sleep',gs:'good-sleep',fd:'meal-planner',plan:'meal-planner',wd:'hydrated',gl:'hydrated',med:'mindful',mmin:'mindful',goalw:'goal-weight',lose2:'goal-weight',lose3:'goal-weight',lose4:'goal-weight',back:'mindful',ch:'ch-workouts',sg:'ch-steps',walks:'ch-steps',walk:'ch-steps',pt:'ch-protein',fr:'ch-foodlog',yoga:'ch-yoga',early:'ch-daylight'};
 
 function allBadges(c){const x=badgeStats(c),out=[];
  BFAM.forEach(([fid,cat,ic,tt,desc,key,th,old])=>{const v=+x[key]||0;th.forEach((t,i)=>{const id=(old&&old[i])||fid+t;const title=Array.isArray(tt)?tt[i]:tt;

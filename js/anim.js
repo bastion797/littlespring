@@ -1,5 +1,5 @@
 /* Littlespring · art animations: Sprig loops, one-shot sprite clips, splash, growth stages, living sunrise header */
-const ANIM={"anim-splash":{w:512,h:512,d:[80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,450]},"anim-meditate":{w:400,h:400,d:[330,340,330,330,340,330,330,340,330,330,340,330,330,340,330,330,340,330,330,340,330,330,340,330]},"anim-water":{w:400,h:400,d:[80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,80,80,90,450]},"anim-treat":{w:560,h:420,d:[100,110,100,110,100,100,110,100,110,100,110,100,100,110,100,110,100,110,100,100,110,100,110,450]},"anim-flag":{w:400,h:400,d:[100,110,100,110,100,100,110,100,110,100,110,100,100,110,100,110,100,110,100,100,110,100,110,450]}};
+const ANIM={"anim-splash":{w:512,h:512,d:[150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,600]},"anim-meditate":{w:400,h:400,d:[360,360,360,360,360,360,360,360,360,360,360,360,360,360,360]},"anim-water":{w:400,h:400,d:[95,95,95,95,95,95,95,95,95,95,95,95,95,95,450]},"anim-treat":{w:560,h:420,d:[115,115,115,115,115,115,115,115,115,115,115,115,115,115,450]},"anim-flag":{w:400,h:400,d:[105,105,105,105,105,105,105,105,105,105,105,105,105,105,450]}};
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const animImg=(n,cls,style,alt)=>`<img src="img/art/${n}${RM()?'-poster':''}.webp" alt="${alt||''}" class="${cls||''}" style="${style||''}" draggable="false">`;
 function spriteDiv(n,size,id){const a=ANIM[n];return `<div ${id?`id="${id}"`:''} class="sprite" style="width:${size}px;height:${Math.round(size*a.h/a.w)}px;background-image:url(img/art/${n}-sprite.webp);background-size:${a.d.length*100}% 100%" aria-hidden="true"></div>`}
@@ -21,7 +21,7 @@ function splash(){splashSound();let seen=false;try{seen=sessionStorage.getItem('
  s.addEventListener('click',close);let i=0;
  preloadSprite(n).then(()=>{if(done)return;if(post)post.replaceWith(el);else s.prepend(el);const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
 /* meditation sprite synced to the breath */
-function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if(B.l==='Breathe out')return (12+Math.round((1-B.p)*12))%24;return B.p>.5?12:0}return Math.floor((el%8000)/(8000/24))%24}
+function medFrame(B,el){const N=ANIM['anim-meditate'].d.length,H=Math.floor(N/2);if(B){if(B.l==='Breathe in')return Math.round(B.p*H);if(B.l==='Breathe out')return (H+Math.round((1-B.p)*H))%(2*H);return B.p>.5?H:0}return Math.floor((el%8000)/(8000/N))%N}
 /* Sprig grows with your level */
 const GROW=[[1,'grow-1-seed','Seed'],[2,'grow-2-sprout','Sprout'],[3,'grow-3-sprig','Sprig'],[5,'grow-4-leafy','Leafy'],[8,'grow-5-bud','Budding'],[12,'grow-6-bloom','In bloom']];
 const growStage=l=>GROW.filter(g=>l>=g[0]).pop();
