@@ -83,7 +83,7 @@ function reportNudge(){const d=new Date();if(d.getDate()>7)return '';const m=pre
 function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content='#C2401C'}
 function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card"><div class="lab">Theme</div><div class="seg" style="margin-top:6px">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>
  <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="bigtx" ${st.settings.bigText?'checked':''} style="width:22px;min-height:22px"> Larger text</label>
- <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"> Show a 🎤 button for voice typing</label>
+ <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"><span>Show a 🎤 button for voice typing</span></label>
  <button class="ghost" data-act="homeedit" style="margin-top:8px">Customize Home cards</button></div>`}
 
 /* ---------- auto-backup ---------- */

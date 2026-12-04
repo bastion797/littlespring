@@ -80,7 +80,11 @@ async function checkUpdate(manual){
  const w=r.installing||r.waiting;
  if(!w){manual&&toast('You’re on the latest version ('+APP_VER+').');return}
  if(manual)applyUpdate(w);else{$('#upd').hidden=false;$('#updB').onclick=()=>{$('#upd').hidden=true;applyUpdate(w)}}}
-V0.addEventListener('click',ev=>{if(ev.target.closest('[data-act=chkupd]'))checkUpdate(true)});
+// One button checks everything: the Android app (if you're in it) and the app's pages.
+async function checkAllUpdates(){if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function'){toast('Checking for updates…');await natCheckUpdate(true,true);
+  if(NS.upd){if(await ask(`A new Android app is ready (build ${NS.upd.b}, you have ${NS.info&&NS.info.build||'an older one'}). Download and install it now? Your data stays.`,'Download')){toast('Downloading. Open the file when it finishes to install.');location.href=NS.upd.url}return}}
+ checkUpdate(true)}
+V0.addEventListener('click',ev=>{if(ev.target.closest('[data-act=chkupd],[data-act=natchk]'))checkAllUpdates()});
 setTimeout(()=>checkUpdate(false),4000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(checkUpdate.t||0)>30*60e3){checkUpdate.t=Date.now();checkUpdate(false)}});
 const V=V0;
@@ -161,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.11',APP_NOTE='Checkboxes now line up with their text everywhere, and app lock no longer crashes';
+const APP_VER='11.12',APP_NOTE='One update button for everything, and the voice-typing switch looks right again';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

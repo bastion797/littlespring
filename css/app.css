@@ -700,4 +700,4 @@ html.nosplash #splash{display:none!important}
 /* Checkbox and radio rows: the box stays at the start of the first line and the words wrap beside it */
 label.row:has(> input[type=checkbox]),label.row:has(> input[type=radio]),label.f:has(> input[type=checkbox]){flex-wrap:nowrap!important;align-items:flex-start!important;line-height:1.4;cursor:pointer}
 label.row > input[type=checkbox],label.row > input[type=radio]{flex:none;margin:.12em 0 0!important}
-label.row:has(> input[type=checkbox]) > :not(input),label.row:has(> input[type=radio]) > :not(input){min-width:0;flex:1 1 auto}
+label.row:has(> input[type=checkbox]) > span,label.row:has(> input[type=radio]) > span{min-width:0;flex:1 1 auto}

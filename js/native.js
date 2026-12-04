@@ -45,12 +45,12 @@ function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='grante
  ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label>`:''}</div>`}
 
 /* ---------- app updates from GitHub releases ---------- */
-async function natCheckUpdate(manual){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
+async function natCheckUpdate(manual,quiet){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
   const r=await fetch('https://api.github.com/repos/bastion797/workout-log/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
-  NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();if(manual)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual)toast('Couldn’t check for updates')}}
+  NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();if(manual&&!quiet)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual&&!quiet)toast('Couldn’t check for updates')}}
 function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
-function natAboutHTML(){if(!NATIVE)return'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(NS.info?NS.info.version:'')}${NS.info&&NS.info.build&&!String(NS.info.version).includes('build')?' (build '+esc(NS.info.build)+')':''} · <button class="ghost lab" data-act="natchk" style="min-height:32px;padding:0">Check for app update</button></p>`}
+function natAboutHTML(){if(!NATIVE)return'';const v=NS.info?String(NS.info.version||''):'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(v)}${NS.info&&NS.info.build&&!v.includes('build')?' (build '+esc(NS.info.build)+')':''}</p>`}
 
 V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='natsteps'){natSteps(true).then(()=>render());return}
@@ -58,7 +58,7 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
  if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
  if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/workout-log/releases/latest','_blank');return}
- if(a==='natchk'){natCheckUpdate(true);return}});
+ });
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
  const s0=save;save=function(){const r=s0.apply(this,arguments);clearTimeout(natT);natT=setTimeout(()=>natReminders(),1500);return r};
