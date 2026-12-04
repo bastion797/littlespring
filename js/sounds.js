@@ -33,4 +33,4 @@ function soundSetHTML(){const S=st.settings;return`<div class="card"><b>Sounds</
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=sndset]');if(!b)return;st.settings[b.dataset.k]=b.checked;save();if(b.checked&&b.dataset.k==='startSnd'){mctx();sndGet('sfx-splash').then(x=>{const c=MD.ctx,s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=x;s.connect(g);g.connect(c.destination);s.start()}).catch(()=>{})}});
 
 /* every save checks for new badges and daily goals */
-{const _sv=save;save=function(){const r=_sv.apply(this,arguments);try{rewardCheck()}catch(e){}return r}}
+{const _sv=save;save=function(){const r=_sv.apply(this,arguments);try{rewardCheck();try{eventCheck()}catch(e){}}catch(e){}return r}}

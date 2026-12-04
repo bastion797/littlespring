@@ -14,7 +14,7 @@ function render(){
  const grp=curGroup();lastPage[grp]=tab;
  document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=(typeof tabHeroHTML==='function'?tabHeroHTML(grp):'')+(S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'');
- chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport}[tab])();
+ chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport,garden:vGarden}[tab])();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
  return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${n} of ${t} workouts this week"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="10"/>${p>0?`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="59" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,sans-serif">${n}/${t}</text></svg>`}
@@ -58,7 +58,7 @@ function vHome(){
  ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>~${justDone.kcal||0}</b>kcal</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>~${justDone.kcal||0}</b>kcal</div>`}</div>${!justDone.cardio&&justDone.prs?`<p class="lab" style="margin:6px 0 0;color:inherit">🏆 ${justDone.prs} new best${justDone.prs===1?'':'s'}!</p>`:''}${reflectHTML()}</div>`:''}
- ${profileDone()?'':`<a class="card setup" href="#me">${animImg('anim-idle','sprig setup-sprig')}<b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${newBadgesHTML(pr)}${weekSummary()}${autopilotHTML()}
+ ${profileDone()?'':`<a class="card setup" href="#me">${animImg('anim-idle','sprig setup-sprig')}<b>Set up your goals</b><span class="lab">2 minutes: your calorie and protein targets, training days and meals.</span><span class="go">›</span></a>`}${typeof recapCardHTML==='function'?recapCardHTML():''}${newBadgesHTML(pr)}${weekSummary()}${typeof eventCardHTML==='function'?eventCardHTML():''}${autopilotHTML()}
  ${needBk?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Weekly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} Send a copy to Google Drive or yourself.</span><button class="pri" data-act="share">Share backup</button></div>`:''}
  ${homeEdit?homeEditHTML():''}${reportNudge()}${homeOrder().filter(k=>k!=='sprig'&&!homeHidden().includes(k)).map(k=>SEC[k]||'').join('')}
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;setTimeout(growCheck,400);
@@ -67,7 +67,7 @@ let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&doc
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
 function startDraft(src){const P0=src||{name:st.plan.name,ex:st.plan.ex};
  draft={mode:st.settings.wmode||'guided',cur:0,wu:wuOn()&&wuPick('wu').length?'todo':'done',cd:'todo',start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
-  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
+  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
  lsSet(LSD,draft);
 }
 const repLabel=u=>u==='sec'?'sec':u==='min'?'min':'reps';
@@ -89,7 +89,7 @@ function guidedHTML(u){
  const e=draft.ex[c],j=e.sets.findIndex(s=>!s.done),done=j<0,s=e.sets[done?e.sets.length-1:j];
  return pills+`<section class="ex gex" data-x="${c}"><div class="ex-top"><h2>${esc(e.name)}</h2><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${e.sug&&!done?`<button class="chip" data-act="sug" data-i="${c}">${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug)} ${u}</button>`:''}
+ ${(e.sug||e.sugR)&&!done?`<button class="chip coachchip" data-act="sug" data-i="${c}">🎯 ${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug||e.sugR)} ${e.sug?u:esc(repLabel(e.unit))}</button>`:''}
  ${done?`<div class="gdone"><b>✓ All ${e.sets.length} sets done</b></div>${feelRow(e,c)}<button class="pri wide" data-act="gnext" style="margin-top:12px">${firstOpen()<0?'Finish workout':'Next exercise'} ›</button>`
  :`<div class="gset-h">Set ${j+1} of ${e.sets.length}</div>
   <div class="set gset ${e.weighted?'':'bw'}" data-i="${c}" data-j="${j}">${e.weighted?stp('w',s.w,u,'Weight'):''}${stp('r',s.r,repLabel(e.unit),repLabel(e.unit))}</div>
@@ -100,7 +100,7 @@ function guidedHTML(u){
 function vWorkout(){
  if(!draft){$('#view').innerHTML=`<div class="wrap"><h1>${esc(st.plan.name||'Today’s workout')}</h1><p class="mut">Rest ${esc(st.plan.rest)} sec between sets. <a href="#library">Pick a different routine</a></p>
  ${wuOn()?wuCard('wu'):''}
- ${st.plan.ex.map(p=>`<div class="hist" style="padding:10px 16px"><div class="ex-top"><b>${esc(p.name)}</b><span class="tgt">${esc(tgtTxt(p))}</span></div></div>`).join('')}
+ ${st.plan.ex.map(p=>`<div class="hist" style="padding:10px 16px"><div class="ex-top"><b>${esc(p.name)}</b><span class="tgt">${esc(tgtTxt(p))}</span></div>${typeof coachLine==='function'?coachLine(p):''}</div>`).join('')}
  ${st.plan.ex.length?`<button class="pri wide" data-act="start" style="margin-top:16px">Start workout</button>`:'<p>Your plan is empty. Add exercises from the Library.</p>'}
  ${altHTMLw()}</div>`;if(altScroll){altScroll=false;setTimeout(()=>$('#alt')?.scrollIntoView({block:'start'}),0)}return}
  if(WU)return vWuPlay();
@@ -111,7 +111,7 @@ function vWorkout(){
  $('#view').innerHTML=head+(G?guidedHTML(u):`${wuOn()?wuCard('wu'):''}
  ${draft.ex.map((e,i)=>`<section class="ex" data-x="${i}"><div class="ex-top"><h3>${esc(e.name)}</h3><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
- ${e.sug?`<button class="chip" data-act="sug" data-i="${i}">${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug)} ${u}</button>`:''}
+ ${e.sug||e.sugR?`<button class="chip coachchip" data-act="sug" data-i="${i}">🎯 ${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug||e.sugR)} ${e.sug?u:esc(repLabel(e.unit))}</button>`:''}
  ${e.sets.map((s,j)=>`<div class="set ${s.done?'on':''} ${e.weighted?'':'bw'}" data-i="${i}" data-j="${j}"><span class="n">${j+1}</span>
   ${e.weighted?stp('w',s.w,u,`Set ${j+1} weight`):''}${stp('r',s.r,repLabel(e.unit),`Set ${j+1} ${repLabel(e.unit)}`)}
   <button class="chk" data-act="done" aria-label="Mark set ${j+1} done" aria-pressed="${s.done}">✓</button></div>`).join('')}
@@ -268,7 +268,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub','garden'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){

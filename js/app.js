@@ -1,12 +1,12 @@
 /* Littlespring · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
-const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','report']};
+const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
  body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
  hub:[{p:'hub',l:'Overview',hm:'over'},{p:'hub',l:'Stats & reports',hm:'stats'},{p:'hub',l:'Challenges',hm:'chal'},{p:'hub',l:'Vitals',hm:'vitals'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
- me:[{p:'me',l:'Settings'},{p:'report',l:'Monthly report'}]};
+ me:[{p:'me',l:'Settings'},{p:'garden',l:'Sprig’s garden'},{p:'report',l:'Monthly report'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
 let hubMode='over';
@@ -96,7 +96,7 @@ V.addEventListener('click',async ev=>{
   if(v==null)v=Math.max(0,Math.round((cur+dir*stepv)*10)/10);
   inp.value=v;e.sets[r.dataset.j][f]=v;lsSet(LSD,draft);return}
  if(a==='dismiss'){justDone=null;render();return}
- if(a==='sug'){const e=draft.ex[b.dataset.i];e.sets.forEach(s=>{if(!s.done)s.w=e.sug});e.sug=null;lsSet(LSD,draft);render();return}
+ if(a==='sug'){const e=draft.ex[b.dataset.i];e.sets.forEach(s=>{if(s.done)return;if(e.sug!=null)s.w=e.sug;if(e.sugR!=null)s.r=e.sugR});e.sug=null;e.sugR=null;lsSet(LSD,draft);render();return}
  if(a==='addset'){const e=draft.ex[b.dataset.i],l=e.sets[e.sets.length-1];e.sets.push({w:l?l.w:'',r:e.treps,done:false});lsSet(LSD,draft);render();return}
  if(a==='rmset'){const U=snap(true);draft.ex[b.dataset.i].sets.pop();lsSet(LSD,draft);render();U('Set removed');return}
  if(a==='finish'){

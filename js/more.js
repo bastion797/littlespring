@@ -2,15 +2,31 @@
 
 /* ================= smarter workout progression ================= */
 function lastSessFor(name){for(const s of sessions()){const e=(s.ex||[]).find(x=>x.name===name&&x.sets.some(y=>y.done));if(e)return{s,e}}return null}
-function suggestInfo(p){const L=lastSessFor(p.name);if(!L)return null;const d=L.e.sets.filter(s=>s.done);if(!d.length)return null;
- const inc=st.settings.unit==='kg'?2.5:5,pain=sessPain(L.s),reps=d.map(s=>+s.r||0),avgR=reps.reduce((a,b)=>a+b,0)/reps.length,hitAll=d.length>=p.sets&&reps.every(r=>r>=p.reps);
- if(!p.weighted){if(pain!=null&&pain>=6)return{r:Math.max(1,p.reps-2),why:`Pain was ${pain}/10 last time. Fewer reps today:`};if(hitAll&&Math.min(...reps)>=p.reps)return{r:Math.max(...reps)+1,why:'You hit every rep last time. Add one:'};return null}
- const w=Math.max(...d.map(s=>+s.w||0));if(!w)return null;const rd=v=>Math.max(0,Math.round(v/inc)*inc);
- if(pain!=null&&pain>=6)return{w:rd(w*.85),why:`Pain was ${pain}/10 last time. Go lighter:`};
+/* Coach: looks at your last few sessions of this exercise (reps, weight, effort, pain, time off) and picks the next step. */
+function histFor(name,n){const H=[];for(const s of sessions()){const e=(s.ex||[]).find(x=>x.name===name&&x.sets.some(y=>y.done));if(e){H.push({s,e});if(H.length>=n)break}}return H}
+function suggestInfo(p){const H=histFor(p.name,4);if(!H.length)return null;const L=H[0],d=L.e.sets.filter(s=>s.done);if(!d.length)return null;
+ const inc=st.settings.unit==='kg'?2.5:5,rd=v=>Math.max(0,Math.round(v/inc)*inc),pain=sessPain(L.s),bad=L.e.feel==='bad',eff=+L.s.effort||0,
+  days=Math.floor((Date.now()-(+L.s.t||Date.now()))/864e5),tr=+p.reps||0,
+  hit=x=>{const q=x.e.sets.filter(s=>s.done);return q.length>=p.sets&&q.every(s=>(+s.r||0)>=tr)},
+  reps=d.map(s=>+s.r||0),avgR=reps.reduce((a,b)=>a+b,0)/reps.length,hitAll=hit(L),beat=hitAll&&reps.every(r=>r>=tr+3);
+ if(!p.weighted){const mx=Math.max(...reps);
+  if((pain!=null&&pain>=6)||bad)return{r:Math.max(1,tr-2),why:`It hurt last time. Fewer reps today:`};
+  if(days>=21)return{r:Math.max(1,Math.round(mx*.8)),why:`It’s been ${Math.round(days/7)} weeks. Ease back in with`};
+  if(beat)return{r:mx+2,why:'You beat every set by 3+ reps. Go for'};
+  if(hitAll)return{r:mx+1,why:'You hit every rep last time. Add one:'};return null}
+ const w=Math.max(...d.map(s=>+s.w||0));if(!w)return null;
+ if((pain!=null&&pain>=6)||bad)return{w:rd(w*.85),why:`It hurt last time. Go lighter:`};
+ if(days>=21)return{w:rd(w*.9),why:`It’s been ${Math.round(days/7)} weeks. Ease back in with`};
  if(pain!=null&&pain>=4)return null;
+ if(beat)return{w:w+2*inc,why:'You beat every set by 3+ reps. Jump to'};
+ if(hitAll&&eff>=9)return{w,why:`Every rep done, but it felt very hard (${eff}/10). Own it at`};
  if(hitAll)return{w:w+inc,why:'You hit every rep last time. Try'};
- if(avgR<p.reps*.7)return{w:rd(w-inc),why:'Those reps were a struggle last time. Drop a little:'};return null}
+ if(H.length>=3&&H.slice(0,3).every(x=>Math.max(...x.e.sets.filter(s=>s.done).map(s=>+s.w||0))===w)&&!H.slice(0,3).some(hit))return{w:rd(w*.9),why:`Stuck at ${w} for 3 workouts. Drop 10% and build back up:`};
+ if(avgR<tr*.7)return{w:rd(w-inc),why:'Those reps were a struggle last time. Drop a little:'};return null}
+function coachLine(p){const i=suggestInfo(p);if(!i)return'';const u=p.weighted?esc(st.settings.unit||'lb'):'';
+ return`<div class="coach"><span aria-hidden="true">🎯</span> ${esc(i.why)} <b>${i.w!=null?esc(i.w)+' '+u+' × '+esc(p.reps):esc(i.r)+' '+esc(repLabel(p.unit))}</b></div>`}
 function suggest(p){const i=suggestInfo(p);return i&&i.w!=null?i.w:null}
+function suggestR(p){const i=suggestInfo(p);return i&&i.r!=null?i.r:null}
 
 /* ================= What can I cook? ================= */
 const STAPLE=/\b(salt|pepper|water|oil|olive oil|cooking spray|spice|seasoning|paprika|cumin|oregano|chili powder|garlic powder|onion powder|cinnamon|thyme|basil|italian|red pepper flakes|vinegar|soy sauce|hot sauce|ice)\b/i;

@@ -84,6 +84,11 @@ const BFAM=[
  ['lv','special','🌱',['Sprouting','Growing','Blooming','Flourishing','Mighty oak'],n=>`Reach level ${n}`,'level',[5,10,20,30,50]],
 ];
 const BSINGLE=[
+ ['ev-winter','chal','❄️','Winter Sprout','Finish the winter event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('winter'))],
+ ['ev-spring','chal','🌸','Spring Bloom','Finish the spring event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('spring'))],
+ ['ev-summer','chal','☀️','Summer Sun','Finish the summer event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('summer'))],
+ ['ev-autumn','chal','🍂','Autumn Harvest','Finish the autumn event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('autumn'))],
+ ['ev-all','chal','🌈','All seasons','Finish all four seasonal events',()=>['winter','spring','summer','autumn'].every(s=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith(s)))],
  ['lose1','body','⬇️',x=>'Down '+x.t1+(x.kg?' kg':' lb'),'From your first weigh-in',x=>x.drop>=x.t1],
  ['lose2','body','🎯',x=>'Down '+x.t1*2+(x.kg?' kg':' lb'),'From your first weigh-in',x=>x.drop>=x.t1*2],
  ['lose3','body','🎯',x=>'Down '+x.t1*4+(x.kg?' kg':' lb'),'From your first weigh-in',x=>x.drop>=x.t1*4],

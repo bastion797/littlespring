@@ -217,13 +217,21 @@ function nextTip(n,t,sh,kcal,bk){const kt=+st.settings.kcalT||0;if(n<t)return (s
 
 /* barcode scanning */
 let scanStream=null,scanTm=null,scanItem=null;
+function loadZX(){return window.ZXing?Promise.resolve(window.ZXing):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/zxing.min.js';sc.onload=()=>res(window.ZXing);sc.onerror=rej;document.head.appendChild(sc)})}
+/* A detector that works everywhere: the built-in one when the browser has it, otherwise the bundled ZXing decoder (PC browsers, the Android app). */
+async function makeDetector(){
+ if('BarcodeDetector' in window){try{const F=await BarcodeDetector.getSupportedFormats();if(F.includes('ean_13')){const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e'].filter(f=>F.includes(f))});return v=>d.detect(v).then(r=>r.length?r[0].rawValue:null)}}catch(e){}}
+ const Z=await loadZX(),H=new Map();H.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);H.set(Z.DecodeHintType.TRY_HARDER,true);
+ const R=new Z.MultiFormatReader();R.setHints(H);const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ return async v=>{const w=v.videoWidth,h=v.videoHeight;if(!w)return null;const sc=Math.min(1,960/w);cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);cx.drawImage(v,0,0,cv.width,cv.height);
+  try{const bm=new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)));return R.decode(bm).getText()}catch(e){return null}}}
 async function openScan(){$('#scan').hidden=false;$('#scanR').innerHTML='';$('#scanC').value='';const Vd=$('#scanV');
- if(!('BarcodeDetector' in window)||!navigator.mediaDevices){Vd.hidden=true;$('#scanS').textContent='Camera scanning isn’t available in this browser. Type the number under the barcode instead.';return}
- $('#scanS').textContent='Point the camera at the barcode.';
- try{const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-  Vd.srcObject=scanStream;Vd.hidden=false;await Vd.play();
-  const loop=async()=>{if(!scanStream)return;try{const r=await det.detect(Vd);if(r.length){const code=r[0].rawValue;stopScan();vib(80);lookup(code);return}}catch(e){}scanTm=setTimeout(loop,250)};loop()}
- catch(e){stopScan();$('#scanS').textContent='Couldn’t open the camera. Allow camera access for this app, or type the barcode number.'}}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){Vd.hidden=true;$('#scanS').textContent='This browser can’t use the camera. Type the number under the barcode instead.';return}
+ $('#scanS').textContent='Starting the camera…';
+ try{const det=await makeDetector();scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false});
+  Vd.srcObject=scanStream;Vd.hidden=false;await Vd.play();$('#scanS').textContent='Point the camera at the barcode. Hold it steady, about a hand’s width away.';
+  const loop=async()=>{if(!scanStream)return;try{const code=await det(Vd);if(code){stopScan();vib(80);try{sfx('sfx-tick',.5)}catch(e){}lookup(code);return}}catch(e){}scanTm=setTimeout(loop,200)};loop()}
+ catch(e){stopScan();$('#scanS').textContent=(e&&e.name==='NotAllowedError')?'Camera access is off. Allow the camera for Littlespring (in Android settings or the browser’s address bar), or type the barcode number.':(e&&e.name==='NotFoundError')?'No camera found. Type the number under the barcode instead.':'Couldn’t open the camera. Type the barcode number instead.'}}
 function stopScan(){clearTimeout(scanTm);if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const Vd=$('#scanV');Vd.srcObject=null;Vd.hidden=true}
 function closeScan(){stopScan();$('#scan').hidden=true}
 async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)return;$('#scanS').textContent='Looking up '+code+'…';$('#scanR').innerHTML='';
@@ -480,7 +488,7 @@ function altHTMLw(){const P=st.plan.name;
  <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
  <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}
 function mkDraftEx(p){const l=lastFor(p.name),lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
- return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
+ return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
 function swapOpts(e){const cat=(LBY[e.name]||{}).cat,g=GRP[cat]||cat,have=new Set(draft.ex.map(x=>x.name));
  return LIB.filter(x=>cat&&(GRP[x.cat]||x.cat)===g&&!have.has(x.name)&&eqOK(x)).map(x=>({x,sc:(PRI[x.name]??1)*2+(x.cat===cat?1:0)+(!!x.weighted===!!e.weighted?1:0)})).sort((a,b)=>b.sc-a.sc).slice(0,6).map(o=>o.x)}
 function swapPanel(i){if(draft.swapOpen!==i)return '';const e=draft.ex[i],O=swapOpts(e);

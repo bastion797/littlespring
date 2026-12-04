@@ -34,3 +34,17 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='layh'){const L=lay(),H=new Set(L.hidden||[]);H.has(b.dataset.id)?H.delete(b.dataset.id):H.add(b.dataset.id);st.settings.layout={...L,hidden:[...H]};save();render();return}
  if(a==='layreset'){st.settings.layout={};save();applyNavOrder();render();toast('Original layout restored');return}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.laymv==null||!t.value)return;const L=layOrders(),id=t.dataset.laymv;Object.keys(L.order).forEach(g=>{L.order[g]=L.order[g].filter(x=>x!==id)});L.order[t.value].push(id);st.settings.layout=L;save();render();toast('Moved to '+NAVN[t.value])});
+
+/* ================= PC: keyboard shortcuts ================= */
+(function(){const TABS=['home','workout','food','body','mind','hub','me'];
+ const wide=()=>matchMedia('(min-width:1000px)').matches;
+ const marks=()=>{document.querySelectorAll('nav.tabs a').forEach((a,i)=>{let k=a.querySelector('.kbd');if(wide()&&i<9){if(!k){k=document.createElement('span');k.className='kbd';k.setAttribute('aria-hidden','true');k.textContent=i+1;a.appendChild(k)}}else if(k)k.remove()})};
+ marks();matchMedia('(min-width:1000px)').addEventListener('change',marks);
+ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  const open=[...document.querySelectorAll('#qa,#modal,#scan,.bcel,.lvup,#recap')].some(x=>!x.hidden&&x.offsetParent!==null);
+  if(e.key==='Escape'){const q=document.getElementById('qa');if(q&&!q.hidden&&typeof qaClose==='function'){qaClose();e.preventDefault()}const s=document.getElementById('scan');if(s&&!s.hidden&&typeof closeScan==='function'){closeScan();e.preventDefault()}return}
+  if(open)return;
+  const L=[...document.querySelectorAll('nav.tabs a')];const n=+e.key;
+  if(n>=1&&n<=L.length){L[n-1].click();e.preventDefault();return}
+  if(e.key==='n'||e.key==='+'){const f=document.getElementById('fab');if(f){f.click();e.preventDefault()}}});
+})();
