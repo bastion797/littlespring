@@ -95,8 +95,8 @@ const BSINGLE=[
 const BIMG2={wk:'10-workouts',ws:'streak',sl:'good-sleep',gs:'good-sleep',fd:'meal-planner',plan:'meal-planner',wd:'hydrated',gl:'hydrated',med:'mindful',mmin:'mindful',goalw:'goal-weight',lose2:'goal-weight',lose3:'goal-weight',lose4:'goal-weight',back:'mindful',ch:'ch-workouts',sg:'ch-steps',walks:'ch-steps',walk:'ch-steps',pt:'ch-protein',fr:'ch-foodlog',yoga:'ch-yoga',early:'ch-daylight'};
 
 function allBadges(c){const x=badgeStats(c),out=[];
- BFAM.forEach(([fid,cat,ic,tt,desc,key,th,old])=>{const v=+x[key]||0;th.forEach((t,i)=>{const id=(old&&old[i])||fid+t;const title=Array.isArray(tt)?tt[i]:tt+' · '+TIERS[i];
-  out.push({id,fam:fid,cat,ic,t:title,d:desc(t),ok:v>=t,v,goal:t,tier:i,xp:TXP[i]||400,img:fid==='wk'&&i===0?'first-workout':BIMG2[fid]})})});
+ BFAM.forEach(([fid,cat,ic,tt,desc,key,th,old])=>{const v=+x[key]||0;th.forEach((t,i)=>{const id=(old&&old[i])||fid+t;const title=Array.isArray(tt)?tt[i]:tt;
+  out.push({id,fam:fid,cat,ic,t:title,tl:Array.isArray(tt)?'':TIERS[i],d:desc(t),ok:v>=t,v,goal:t,tier:i,xp:TXP[i]||400,img:fid==='wk'&&i===0?'first-workout':BIMG2[fid]})})});
  BSINGLE.forEach(([id,cat,ic,t,d,f])=>{const ok=!!f(x);out.push({id,fam:id,cat,ic,t:typeof t==='function'?t(x):t,d,ok,v:ok?1:0,goal:1,tier:id==='goalw'||id==='lose4'?3:1,xp:id==='goalw'?200:75,img:BIMG2[id]})});
  return out}
 
@@ -111,7 +111,7 @@ function badgesPageHTML(p){const B=p.badges,got=B.filter(b=>b.ok).length;
  const near=B.filter(b=>!b.ok&&b.v>0&&b.goal>1).map(b=>({b,r:b.v/b.goal})).sort((a,z)=>z.r-a.r).slice(0,3);
  const recent=(st.settings.badgeLog||[]).slice(-6).reverse().map(e=>B.find(b=>b.id===e.id)).filter(Boolean);
  const L=B.filter(b=>bCat==='all'||b.cat===bCat).sort((a,z)=>(z.ok-a.ok)||(a.cat<z.cat?-1:a.cat>z.cat?1:0)||(a.fam<z.fam?-1:a.fam>z.fam?1:a.goal-z.goal));
- const card=b=>`<div class="badge2${b.ok?'':' lock'}" title="${esc(b.d)}">${badgeFace(b,54)}<b>${esc(b.t)}</b><span>${esc(b.d)}</span>${b.ok?`<em>+${b.xp} XP</em>`:b.goal>1?`<div class="bprog"><i style="width:${Math.min(100,b.v/b.goal*100)}%"></i></div><em>${fmtK(Math.min(b.v,b.goal))} / ${fmtK(b.goal)}</em>`:''}</div>`;
+ const card=b=>`<div class="badge2${b.ok?'':' lock'}" title="${esc(b.d)}">${badgeFace(b,54)}<b>${esc(b.t)}</b>${b.tl?`<i class="btier" style="color:${TCOL[b.tier]}">${b.tl}</i>`:''}<span>${esc(b.d)}</span>${b.ok?`<em>+${b.xp} XP</em>`:b.goal>1?`<div class="bprog"><i style="width:${Math.min(100,b.v/b.goal*100)}%"></i></div><em>${fmtK(Math.min(b.v,b.goal))} / ${fmtK(b.goal)}</em>`:''}</div>`;
  return`<h3 style="margin-top:16px">Badges · ${got} of ${B.length}</h3>
  <div class="lbar" style="margin:4px 0 12px"><i style="width:${Math.round(got/B.length*100)}%"></i></div>
  ${recent.length?`<div class="lab" style="margin-bottom:6px">Recently earned</div><div class="scrollx" style="gap:10px;margin-bottom:12px">${recent.map(b=>`<div style="text-align:center;min-width:84px">${badgeFace(b,52)}<div style="font-size:12px;font-weight:600;margin-top:4px">${esc(b.t)}</div></div>`).join('')}</div>`:''}
