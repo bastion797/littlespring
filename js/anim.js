@@ -21,7 +21,7 @@ function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if
 const GROW=[[1,'grow-1-seed','Seed'],[2,'grow-2-sprout','Sprout'],[3,'grow-3-sprig','Sprig'],[5,'grow-4-leafy','Leafy'],[8,'grow-5-bud','Budding'],[12,'grow-6-bloom','In bloom']];
 const growStage=l=>GROW.filter(g=>l>=g[0]).pop();
 function growHTML(l,size){const g=growStage(l),nx=GROW.find(x=>x[0]>l);return `<img src="img/art/${g[1]}.webp" alt="Your Sprig: ${g[2]}" class="grow" style="width:${size||56}px" title="${g[2]}${nx?' · grows at level '+nx[0]:''}">`}
-function growCheck(){const p=progress(),last=+st.settings.growLv||0;if(!last){st.settings.growLv=p.level;save();return}if(p.level<=last)return;const a=growStage(last),b=growStage(p.level);st.settings.growLv=p.level;save();
+function growCheck(){const p=progress(),last=+st.settings.growLv||0;if(!last){st.settings.growLv=p.level;save();return}if(p.level<=last)return;const a=growStage(last),b=growStage(p.level);st.settings.growLv=p.level;save();try{sfx('sfx-levelup',.8)}catch(e){}
  if(a[1]===b[1]){toast('Level '+p.level+' reached 🎉');return}if(RM()){toast('Your Sprig grew: '+b[2]+'!');return}
  const m=document.createElement('div');m.id='growmodal';m.innerHTML=`<div class="box"><div class="lab">Level ${p.level}</div><h2 style="margin:2px 0 8px">Your Sprig grew!</h2><div class="growswap"><img src="img/art/${a[1]}.webp" alt="" class="g-old"><img src="img/art/${b[1]}.webp" alt="${b[2]}" class="g-new"></div><p class="mut" style="margin:8px 0 12px">${a[2]} → <b>${b[2]}</b>. Keep showing up and it keeps growing.</p><button class="pri wide">Yay!</button></div>`;
  document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('button'))m.remove()})}

@@ -112,7 +112,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='ecx'){ecEdit=false;render();return}
  if(a==='ecshow'){go('body');bodyMode='care';render();setTimeout(()=>$('#ecard')?.scrollIntoView({block:'start'}),60);return}});
 V0.addEventListener('change',ev=>{const t=ev.target;
- if(t.dataset.medk){const L=H.medLog(),d=today(),k=t.dataset.medk+'_'+t.dataset.slot;(L[d]=L[d]||{});if(t.checked)L[d][k]=1;else delete L[d][k];
+ if(t.dataset.medk){const L=H.medLog(),d=today(),k=t.dataset.medk+'_'+t.dataset.slot;(L[d]=L[d]||{});if(t.checked){L[d][k]=1;sfx('sfx-task',.6)}else delete L[d][k];
   Object.keys(L).forEach(x=>{if(x<iso(new Date(Date.now()-120*864e5)))delete L[x]});save();if(t.checked&&medDue().every(x=>x.done))toast('All done for today 💊');return}
  if(t.dataset.chk){const c=checkList().find(x=>x.k===t.dataset.chk);if(c){c.last=/^\d{4}-\d\d-\d\d$/.test(t.value)?t.value:null;save();render()}}});
 V0.addEventListener('submit',ev=>{const id=ev.target.id;
@@ -169,6 +169,6 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='wdbreath'){mindMode='med';go('mind');setTimeout(()=>medBegin({len:3,br:'478',snd:'none'}),60);return}
  if(a==='hdel'){const U=snap();st.habitList=H.hlist().filter(x=>x.id!==b.dataset.id);save();render();U('Habit removed');return}});
 V0.addEventListener('change',ev=>{const t=ev.target;
- if(t.dataset.habchk){const h=hday(today());if(t.checked)h[t.dataset.habchk]=1;else delete h[t.dataset.habchk];save();render();return}
+ if(t.dataset.habchk){const h=hday(today());if(t.checked){h[t.dataset.habchk]=1;sfx('sfx-task',.6)}else delete h[t.dataset.habchk];save();render();return}
  if(t.dataset.hset){const k=t.dataset.hset;let v=t.type==='checkbox'?t.checked:t.value;if(['brkEvery','windMin','drinkLim','outGoal'].includes(k))v=Math.max(0,Math.round(+v)||0);if(['deskStart','deskEnd','bedT'].includes(k)&&!/^\d\d:\d\d$/.test(v))return;st.settings[k]=v;save();render()}});
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='hlf')return;ev.preventDefault();const n=$('#hln').value.trim().slice(0,50);if(!n)return;H.hlist().push({id:hid(),name:n});save();render();setTimeout(()=>$('#hln')?.focus(),30)});
