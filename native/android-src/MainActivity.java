@@ -3,11 +3,13 @@ package app.littlespring;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -39,6 +41,10 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ExtrasPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Make room for the keyboard exactly once. On Android 11+ we do it ourselves from the keyboard
+        // insets, so the window must not also resize (that shrank the page twice and left an orange gap).
+        // On older Android the window resizes itself, so we don't add keyboard padding there.
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
         View wv = getBridge().getWebView();
         // Let the startup chime and timer sounds play without waiting for a first tap.
         try { ((android.webkit.WebView) wv).getSettings().setMediaPlaybackRequiresUserGesture(false); } catch (Exception ignored) {}
@@ -46,8 +52,8 @@ public class MainActivity extends BridgeActivity {
         host.setBackgroundColor(Color.parseColor("#C2401C"));
         ViewCompat.setOnApplyWindowInsetsListener(host, (v, insets) -> {
             Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
-            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, ime.bottom));
+            int imeB = Build.VERSION.SDK_INT >= 30 ? insets.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0;
+            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, imeB));
             return WindowInsetsCompat.CONSUMED;
         });
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
