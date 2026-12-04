@@ -175,7 +175,24 @@ Name the files `<animation>-01.png` … `<animation>-16.png` and zip each animat
 
 These use the same cloud-shaped vignette style as the Meditate pond scene (attach `mind.webp`), with flat #FF00FF outside the cloud.
 
-**Keep the Meditate pond scene as it is.** You love it, and its Sprig is already close.
+**Meditate pond scene (`mind.png`, 1800 × 1200):** a careful restyle, not a new scene.
+
+Attach the current `mind.webp` plus two of the new section scenes (for example `scene-sleep.webp` and `scene-yoga.webp`).
+
+> Repaint the attached pond scene with the SAME composition, keeping every element in the same place and the same size:
+> - the cloud-shaped frame
+> - Sprig meditating on the rock in the same pose and size (redrawn as the stubby Sprig, eyes closed, calm smile)
+> - the lily pads, the flowers on the left, the stones, the hills, the setting sun and the crescent moon
+>
+> Change only the lighting and the painting style, to match the other two attached scenes:
+> - their softer, glowing light
+> - gentle lavender-and-peach dusk colors
+> - warm rim light on Sprig and the rocks
+> - a soft sparkle on the water
+> - their brushwork and texture
+>
+> Flat #FF00FF outside the cloud. No text.
+
 
 | File | Size | Scene | Where it shows |
 |---|---|---|---|
