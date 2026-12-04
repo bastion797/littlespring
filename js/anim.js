@@ -11,10 +11,10 @@ function playOnce(n,size,onEnd){if(RM()){onEnd&&onEnd();return}if(!animLayer){an
  preloadSprite(n).then(()=>{const w=document.createElement('div');w.className='animpop';w.innerHTML=spriteDiv(n,size);animLayer.appendChild(w);const el=w.firstChild,a=ANIM[n];let i=0;
   const step=()=>{spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(()=>{w.classList.add('out');setTimeout(()=>{w.remove();onEnd&&onEnd()},380)},a.d[i]);return}setTimeout(()=>{i++;step()},a.d[i])};step()})}
 /* splash once per app launch */
-function splash(){let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}if(seen||RM())return;
+function splash(){try{if(st.settings.startSnd!==false&&st.settings.appSnd!==false)sndGet('sfx-splash').catch(()=>{})}catch(e){}let seen=false;try{seen=sessionStorage.getItem('ls_splash')==='1';sessionStorage.setItem('ls_splash','1')}catch(e){}if(seen||RM())return;
  const s=document.createElement('div');s.id='splash';s.innerHTML=spriteDiv('anim-splash',200,'splsp')+'<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s);
  const n='anim-splash',a=ANIM[n],el=document.getElementById('splsp');let i=0,done=false;const close=()=>{if(done)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
- s.addEventListener('click',close);preloadSprite(n).then(()=>{splashSound();const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
+ s.addEventListener('click',close);splashSound();preloadSprite(n).then(()=>{const step=()=>{if(done)return;spriteFrame(el,n,i);if(i>=a.d.length-1){setTimeout(close,a.d[i]+150);return}setTimeout(()=>{i++;step()},a.d[i])};step()});setTimeout(close,3500)}
 /* meditation sprite synced to the breath */
 function medFrame(B,el){if(B){if(B.l==='Breathe in')return Math.round(B.p*12);if(B.l==='Breathe out')return (12+Math.round((1-B.p)*12))%24;return B.p>.5?12:0}return Math.floor((el%8000)/(8000/24))%24}
 /* Sprig grows with your level */
@@ -29,7 +29,7 @@ function levelUp(from,p){const a=growStage(from),b=growStage(p.level),grew=a[1]!
  const art=typeof HAVE_LVART!=='undefined'&&HAVE_LVART?'img/art/anim-levelup.webp':'img/art/anim-cheer.webp';
  o.innerHTML=`<div class="lv-in"><img class="lv-rays2" src="img/art/levelup-rays.webp" alt="" aria-hidden="true"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
  <img class="lv-emblem" src="img/art/levelup-badge.webp" alt=""><div class="lv-kick">LEVEL UP</div><div class="lv-num">${p.level}</div>
- ${grew?`<div class="lv-grow"><img src="img/art/${a[1]}.webp" alt=""><span style="font-size:22px">→</span><img src="img/art/${b[1]}.webp" alt="${esc(b[2])}"></div>`:`<div class="lv-sprig">${sprigRigHTML('r-cheer','sparkle','big')}</div>`}
+ ${grew?`<div class="lv-grow"><img src="img/art/${a[1]}.webp" alt=""><span style="font-size:22px">→</span><img src="img/art/${b[1]}.webp" alt="${esc(b[2])}"></div>`:`<img class="lv-sprig" src="img/art/anim-cheer.webp" alt="">`}
  <div class="lv-title">${tNew!==tOld?'New title: '+esc(tNew):esc(tNew)}</div><p class="lv-sub">${grew?`Your Sprig grew into a <b>${esc(b[2])}</b>!`:`Level ${from} → ${p.level}. Keep showing up and Sprig keeps growing.`}</p>
  <div class="lv-bar"><i></i></div><button class="pri">Let’s go!</button></div>`;
  document.body.appendChild(o);requestAnimationFrame(()=>{o.classList.add('on');const bar=o.querySelector('.lv-bar i');setTimeout(()=>{bar.style.width=Math.round((p.xp-p.cur)/(p.next-p.cur)*100)+'%'},50)});

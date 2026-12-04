@@ -11,8 +11,15 @@ function sfx(n,vol,fb){const c=mctx();if(!c){if(fb)fb();return}if(st.settings.ap
 document.addEventListener('pointerdown',function warm(){document.removeEventListener('pointerdown',warm,true);setTimeout(()=>['sfx-tick','sfx-go','sfx-rest','sfx-timer','sfx-finish','sfx-water','sfx-celebrate','sfx-done','sfx-goal','sfx-task','sfx-badge','sfx-workout','sfx-levelup'].forEach(n=>sndGet(n).catch(()=>{})),600)},true);
 
 /* Startup song: plays with the splash only if sound can start right away (never a late surprise) */
-function splashSound(){if(st.settings.startSnd===false||st.settings.appSnd===false)return;try{const c=mctx();if(!c)return;const go=()=>{if(c.state!=='running')return;sndGet('sfx-splash').then(b=>{if(!document.getElementById('splash'))return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}).catch(()=>{})};
- if(c.state==='running')go();else{const p=c.resume&&c.resume();if(p&&p.then)Promise.race([p,new Promise(r=>setTimeout(r,250))]).then(go)}}catch(e){}}
+/* Startup song: starts with the loading screen. If the phone needs a tap before sound can play,
+   it plays on that first tap instead (only within the first few seconds, never as a late surprise). */
+const T0=Date.now();let splashDone=false;
+function splashPlay(c,b){if(splashDone||Date.now()-T0>5000)return;splashDone=true;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}
+function splashSound(){if(st.settings.startSnd===false||st.settings.appSnd===false)return;try{const c=mctx();if(!c)return;const buf=sndGet('sfx-splash');
+ const tryPlay=()=>buf.then(b=>{if(c.state==='running')splashPlay(c,b)}).catch(()=>{});
+ if(c.state==='running'){tryPlay();return}
+ const p=c.resume&&c.resume();if(p&&p.then)p.then(tryPlay).catch(()=>{});setTimeout(tryPlay,600);setTimeout(tryPlay,1500);
+ const onTap=()=>{document.removeEventListener('pointerdown',onTap,true);c.resume&&c.resume().then(tryPlay).catch(()=>{})};document.addEventListener('pointerdown',onTap,true);setTimeout(()=>document.removeEventListener('pointerdown',onTap,true),5000)}catch(e){}}
 function soundSetHTML(){const S=st.settings;return`<div class="card"><b>Sounds</b>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" data-act="sndset" data-k="startSnd" ${S.startSnd!==false?'checked':''} style="width:22px;min-height:22px"> Startup song when the app opens</label>
  <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-act="sndset" data-k="appSnd" ${S.appSnd!==false?'checked':''} style="width:22px;min-height:22px"> Reward sounds: finishing workouts, goals, badges and level-ups</label>

@@ -79,13 +79,13 @@ function sprigHTML(){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length
  const ic=x=>SPRIG_IC[x.id]||SPRIG_IC[(x.id.match(/^[a-z]+/)||[''])[0]]||'🌱';
  return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi">${esc(sprigSay||sprigGreet())}</div>
  ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div>
- <button class="sprig-stage" data-act="sprigtap" aria-label="Tap Sprig"><span class="sprig-glow" aria-hidden="true"></span><span class="sprig-live">${sprigRigHTML()}</span><span class="sprig-shadow" aria-hidden="true"></span><span class="sprig-fx" aria-hidden="true"></span></button>
+ <button class="sprig-stage" data-act="sprigtap" aria-label="Tap Sprig"><span class="sprig-glow" aria-hidden="true"></span><img src="img/art/anim-idle.webp" alt="Sprig" class="sprig-live" draggable="false"><span class="sprig-shadow" aria-hidden="true"></span><span class="sprig-fx" aria-hidden="true"></span></button>
  ${T.length>1?`<div class="sprig-dots" aria-hidden="true">${T.map((x,k)=>`<i class="${x===f?'on':''}"></i>`).join('')}</div><div class="lab" style="text-align:center;margin:-2px 0 8px;font-size:12px">Tap Sprig for the next tip</div>`:''}
  ${rest.length?`<div class="sprig-more">${rest.map(x=>`<div class="sm-card"><div class="sm-top"><span class="sb-ic" aria-hidden="true">${ic(x)}</span><button class="ghost sm-x" data-act="sprx" data-id="${esc(x.id)}" aria-label="Dismiss">✕</button></div><p>${esc(x.t)}</p>${btn(x)}</div>`).join('')}</div>`:''}</div>`}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]');if(!b)return;const img=b.querySelector('.sprig-live'),fx=b.querySelector('.sprig-fx');
  st.settings.sprigTaps=(+st.settings.sprigTaps||0)+1;sprigI++;sprigSay=SPRIG_SAY[Math.floor(Math.random()*SPRIG_SAY.length)];
- const kind=sprigReact(b.querySelector('.rig'));
- if(fx){fx.innerHTML=(kind==='heart'?['💗','💕','💗']:kind==='stretch'?['💤','✨']:['💚','✨','🌱','✨','💛']).map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
+ const R=['cheer','heart','sparkle'],kind=R[Math.floor(Math.random()*R.length)];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');if(img){img.src='img/art/anim-cheer.webp';clearTimeout(b._t);b._t=setTimeout(()=>{img.src='img/art/anim-idle.webp'},2400)}
+ if(fx){fx.innerHTML=(kind==='heart'?['💗','💕','💗']:kind==='sparkle'?['✨','⭐','✨']:['💚','✨','🌱','✨','💛']).map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
  try{sfx('sfx-sparkle',.5);navigator.vibrate&&navigator.vibrate(15)}catch(e){}
  const card=b.closest('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
   // update only the bubble, dots and side cards in place; Sprig and the rest of Home stay as they are
