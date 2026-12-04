@@ -5,7 +5,7 @@
 const HB=()=>st.hub||(st.hub={steps:{},hr:{},src:{}});
 const stepGoal=()=>+st.settings.stepGoal||7000;
 const stepsOn=d=>+(HB().steps[d||today()]||0);
-const SRCN={samsung:'Samsung Health',gfit:'Google Fit',fitbit:'Fitbit',csv:'CSV file',phone:'This phone',ble:'Heart rate monitor',camera:'Camera pulse check',manual:'Typed in'};
+const SRCN={samsung:'Samsung Health',gfit:'Google Fit',fitbit:'Fitbit',csv:'CSV file',phone:'This phone',ble:'Heart rate monitor',camera:'Camera pulse check',manual:'Typed in',hc:'Health Connect'};
 const kgToU=kg=>st.settings.unit==='kg'?Math.round(kg*10)/10:Math.round(kg*2.20462*10)/10;
 
 /* ---------- file import ---------- */
@@ -150,7 +150,7 @@ function vHub(){const S=HB(),d=today(),sl=st.sleep.slice().sort((a,b)=>a.d<b.d?-
  ${PULSE.on?`<video id="pvid" playsinline muted style="width:80px;height:60px;border-radius:12px;object-fit:cover;display:block;margin:8px 0;background:#000"></video><p id="pst" class="lab">Starting…</p><button class="ghost" data-act="pulsex">Cancel</button>`
   :pulseRes?(pulseRes.bpm?`<div class="row" style="gap:10px;align-items:center;margin-top:6px"><b style="font-size:34px">${pulseRes.bpm}<span class="lab" style="font-size:15px"> bpm</span></b><button class="pri" data-act="pulsesave">Save as resting heart rate</button><button class="ghost" data-act="pulsego">Again</button></div>`:`<p class="lab" style="color:var(--warn)">Couldn’t get a steady reading. Rest your fingertip lightly over the back camera and flash, keep still, and try again.</p><button data-act="pulsego">Try again</button>`)
   :`<p class="lab" style="margin:2px 0 8px">Sit still, rest a fingertip over the back camera and flash for 25 seconds. A rough estimate, not a medical reading.</p><button data-act="pulsego">Start pulse check</button>`}</div></div>
- <div class="card"><h3>📥 Import from other apps</h3>
+ ${typeof hcCardHTML==='function'?hcCardHTML():''}<div class="card"><h3>📥 Import from other apps</h3>
  <details ${!Object.keys(S.src).length?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b style="font-weight:600">Samsung Health</b><span class="mut">▾</span></summary>
  <ol class="lab" style="margin:0 0 8px;padding-left:20px;line-height:1.5"><li>In Samsung Health, tap ☰ or your profile, then ⚙ Settings.</li><li>Tap <b>Download personal data</b>, choose CSV if asked, then Download.</li><li>Open the Samsung Health folder it made in My Files. Select the files (or the whole set), then come back here and tap Choose files.</li></ol>
  <p class="lab" style="margin:0 0 8px">Brings in daily steps, sleep, heart rate, weight and blood pressure.</p></details>

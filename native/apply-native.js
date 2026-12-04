@@ -24,6 +24,12 @@ if (!m.includes('android.app.shortcuts')) m = m.replace(/(<activity[^>]*\.MainAc
 if (!m.includes('WalkService')) m = m.replace('</application>', '    <service android:name=".WalkService" android:exported="false" android:foregroundServiceType="location|health" />\n    </application>');
 if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
+// Health Connect: read-only. Drop every write permission and the read permissions we don't use (the plugin declares them all).
+if (!m.includes('xmlns:tools')) m = m.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
+const HC_KEEP = ['READ_STEPS', 'READ_WEIGHT', 'READ_SLEEP', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_BLOOD_PRESSURE', 'READ_EXERCISE', 'READ_DISTANCE', 'READ_ACTIVE_CALORIES_BURNED'];
+const HC_ALL = ['STEPS', 'DISTANCE', 'ACTIVE_CALORIES_BURNED', 'HEART_RATE', 'WEIGHT', 'SLEEP', 'RESPIRATORY_RATE', 'OXYGEN_SATURATION', 'RESTING_HEART_RATE', 'HEART_RATE_VARIABILITY', 'VO2_MAX', 'BLOOD_PRESSURE', 'BLOOD_GLUCOSE', 'BODY_TEMPERATURE', 'HEIGHT', 'FLOORS_CLIMBED', 'BODY_FAT', 'BASAL_BODY_TEMPERATURE', 'BASAL_METABOLIC_RATE', 'TOTAL_CALORIES_BURNED', 'MINDFULNESS', 'HYDRATION', 'NUTRITION', 'EXERCISE'];
+for (const t of HC_ALL) for (const rw of ['READ_', 'WRITE_']) { const p = rw + t; if (HC_KEEP.includes(p)) continue; const tag = `<uses-permission android:name="android.permission.health.${p}" tools:node="remove" />`; if (!m.includes(tag)) m = m.replace('</manifest>', '    ' + tag + '\n</manifest>'); }
+for (const p of HC_KEEP) if (!m.includes('android.permission.health.' + p)) m = m.replace('</manifest>', `    <uses-permission android:name="android.permission.health.${p}" />\n</manifest>`);
 fs.writeFileSync(mf, m);
 
 // 3. Version, WorkManager dependency
@@ -68,7 +74,7 @@ const sc = [['logfood', 'Log food', 'sc_food'], ['startwalk', 'Start walk', 'sc_
 W('xml/shortcuts.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">' + sc.map(([go, l, id]) => `<shortcut android:shortcutId="${go}" android:enabled="true" android:icon="@drawable/${id}" android:shortcutShortLabel="@string/${id}"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.littlespring" android:targetClass="app.littlespring.MainActivity"><extra android:name="go" android:value="${go}"/></intent></shortcut>`).join('') + '</shortcuts>');
 const strf = path.join(res, 'values', 'strings.xml');
 let sx = fs.readFileSync(strf, 'utf8');
-const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_widget_desc">Steps, calories and protein for today</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
+const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_widget_desc">Steps, calories and protein for today</string>', '    <string name="health_connect_privacy_policy_url">https://bastion797.github.io/workout-log/privacy.html</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
 sx = sx.replace('</resources>', add2.join('\n') + '\n</resources>');
 fs.writeFileSync(strf, sx);
 console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);

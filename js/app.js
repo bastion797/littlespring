@@ -161,7 +161,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='10.7',APP_NOTE='Fixed: phones that had the old startup chime saved now get the new startup song';
+const APP_VER='11.0',APP_NOTE='Big update: use it on your PC, sync between devices, Health Connect, a living seasonal Home scene, Sprig’s garden, seasonal events, Sunday recap and a smarter coach';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
