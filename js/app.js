@@ -160,7 +160,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='8.9',APP_NOTE='Automatic sleep, home-screen widget and shortcuts, app lock, encrypted Google Drive backup, plus What can I cook?, back care, doctor report, symptom finder and challenges';
+const APP_VER='9.0',APP_NOTE='All-new custom icons everywhere, smoother Sprig animations, challenge badges and new Sprig poses';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
