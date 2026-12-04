@@ -32,5 +32,5 @@ All `sfx-*.mp3` files come from SFX Kit by Wyzowl (github.com/wyzowl/sfx-kit), C
 tone-ding-high (go), tone-ding-low (rest), tone-step-1 (tick), notification-success-soft (done), sting-warm-short (finish),
 shimmer-short-sparkle (sparkle), props-drip (water), time-countdown (countdown), time-timer (timer), celebration-confetti (celebrate).
 
-## Startup chime
-`sfx-splash.mp3` is a mix of SFX Kit `sting-warm-short` and `shimmer-short-soft` (CC0) over a faint `bowl.mp3` (CC0, mttvn).
+## Startup song
+`sfx-splash.mp3` is a 4-second tune composed for Littlespring from CC0 samples in SFX Kit: the `tone-step-1` marimba note re-pitched for the melody and bass (C · E · G · C, A · G · E · G, A · D, ending on a C chord), a `tone-ding` small-bell strum on the last chord, and a soft `shimmer-short-soft` sparkle. Built by `brand/startup-song.py`.
