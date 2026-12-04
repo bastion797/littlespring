@@ -13,7 +13,7 @@ function render(){
  if(!st.settings.welcomed){document.body.classList.add('wz');$('#subnav').innerHTML='';chartFns=[];return vWelcome()}document.body.classList.remove('wz');
  const grp=curGroup();lastPage[grp]=tab;
  document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'';
+ const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=(typeof tabHeroHTML==='function'?tabHeroHTML(grp):'')+(S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'');
  chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport}[tab])();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
@@ -53,7 +53,7 @@ function vHome(){
  $('#view').innerHTML=`<section class="hero">${heroLayers()}<div class="hero-in"><div>
  <div class="eyebrow">This week</div>
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
- <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${levelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
+ <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${heroLevelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
  ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>

@@ -79,15 +79,15 @@ function sprigHTML(){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length
  const ic=x=>SPRIG_IC[x.id]||SPRIG_IC[(x.id.match(/^[a-z]+/)||[''])[0]]||'🌱';
  return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi">${esc(sprigSay||sprigGreet())}</div>
  ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div>
- <button class="sprig-stage" data-act="sprigtap" aria-label="Tap Sprig"><span class="sprig-glow" aria-hidden="true"></span><img src="img/art/anim-idle.webp" alt="Sprig" class="sprig-live" draggable="false"><span class="sprig-shadow" aria-hidden="true"></span><span class="sprig-fx" aria-hidden="true"></span></button>
- ${T.length>1?`<div class="sprig-dots" aria-hidden="true">${T.map((x,k)=>`<i class="${x===f?'on':''}"></i>`).join('')}</div><div class="lab" style="text-align:center;margin:-2px 0 8px;font-size:12px">Tap Sprig for the next tip</div>`:''}
+
+ ${T.length>1?`<div class="sprig-dots" aria-hidden="true">${T.map((x,k)=>`<i class="${x===f?'on':''}"></i>`).join('')}</div><div class="lab" style="text-align:center;margin:0 0 6px;font-size:12px">Tap Sprig up top for the next tip</div>`:''}
  ${rest.length?`<div class="sprig-more">${rest.map(x=>`<div class="sm-card"><div class="sm-top"><span class="sb-ic" aria-hidden="true">${ic(x)}</span><button class="ghost sm-x" data-act="sprx" data-id="${esc(x.id)}" aria-label="Dismiss">✕</button></div><p>${esc(x.t)}</p>${btn(x)}</div>`).join('')}</div>`:''}</div>`}
-V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]');if(!b)return;const img=b.querySelector('.sprig-live'),fx=b.querySelector('.sprig-fx');
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]');if(!b)return;const img=null,fx=b.querySelector('.sprig-fx');
  st.settings.sprigTaps=(+st.settings.sprigTaps||0)+1;sprigI++;sprigSay=SPRIG_SAY[Math.floor(Math.random()*SPRIG_SAY.length)];
- const R=['cheer','heart','sparkle'],kind=R[Math.floor(Math.random()*R.length)];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');if(img){img.src='img/art/anim-cheer.webp';clearTimeout(b._t);b._t=setTimeout(()=>{img.src='img/art/anim-idle.webp'},2400)}
+ const R=['cheer','heart','sparkle'],kind=R[Math.floor(Math.random()*R.length)];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');sprigPlay(b,'anim-cheer',2400);
  if(fx){fx.innerHTML=(kind==='heart'?['💗','💕','💗']:kind==='sparkle'?['✨','⭐','✨']:['💚','✨','🌱','✨','💛']).map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
  try{sfx('sfx-sparkle',.5);navigator.vibrate&&navigator.vibrate(15)}catch(e){}
- const card=b.closest('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
+ const card=document.querySelector('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
   // update only the bubble, dots and side cards in place; Sprig and the rest of Home stay as they are
   const tmp=document.createElement('div');tmp.innerHTML=sprigHTML();const n=tmp.firstElementChild;
   ['.sprig-bubble','.sprig-dots','.sprig-more'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
@@ -101,3 +101,15 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='hab10'){habAdd('out',10);render();toast('☀️ Daylight logged');return}
  if(a==='sprmood'){const m=document.querySelector('.card [data-act=moodset]');if(m)m.scrollIntoView({block:'center',behavior:'smooth'});else qaOpen('mood');return}
  if(a==='sprins'){const el=document.getElementById('inscard');if(el)el.scrollIntoView({block:'start',behavior:'smooth'});else{go('report')}return}});
+
+/* Sprig avatar: two stacked layers so switching animations is a soft crossfade, never a jump */
+function sprigAvatarHTML(size){return`<button class="sprig-av" data-act="sprigtap" aria-label="Tap Sprig" style="--sz:${size}px"><span class="sprig-glow" aria-hidden="true"></span><span class="sprig-swap"><img class="s-idle" src="img/art/anim-idle.webp" alt="Sprig" draggable="false"><img class="s-act" alt="" draggable="false"></span><span class="sprig-fx" aria-hidden="true"></span></button>`}
+function sprigPlay(b,anim,ms){const a=b.querySelector('.s-act');if(!a)return;a.src='img/art/'+anim+'.webp?r='+Date.now();a.onload=()=>b.classList.add('acting');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('acting'),ms)}
+function heroLevelHTML(p){const pct=Math.round((p.xp-p.cur)/(p.next-p.cur)*100);
+ return`<div class="lvl hero-lvl">${sprigAvatarHTML(92)}<div style="flex:1;min-width:0"><div class="lt">Level ${p.level} · ${lvTitle(p.level)}</div><div class="lbar"><i style="width:${pct}%"></i></div><div class="lx">${p.xp-p.cur} / ${p.next-p.cur} XP to level ${p.level+1}</div></div></div>`}
+
+/* Tab banners: art for each tab (falls back to a Sprig pose until the full scene art arrives) */
+const TABART={train:['Train','Every rep is a little growth','th-sprig-flex'],eat:['Eat','Good food, no rules','sprig-chef'],body:['Body','How you feel, sleep and move','sprig-stretch'],mind:['Mind','Breathe, rest, reflect','th-sprig-meditate'],hub:['Hub','All your health in one place','sprig-doctor'],me:['Me','Your goals, badges and settings','th-sprig-wave']};
+const TABSCENE=new Set([]);   // add 'train','eat',... here once img/art/tab-<name>.webp exists
+function tabHeroHTML(g){const A=TABART[g];if(!A)return'';const scene=TABSCENE.has(g);
+ return`<div class="tabhero th-${g}${scene?' has-scene':''}" ${scene?`style="background-image:url(img/art/tab-${g}.webp)"`:''}><div class="th-t"><b>${A[0]}</b><span>${A[1]}</span></div>${scene?'':`<img src="img/art/${A[2]}.webp" alt="" class="th-sprig">`}</div>`}

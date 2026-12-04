@@ -8,7 +8,7 @@ function sndGet(n){const c=mctx();if(!c)return Promise.reject(new Error('no audi
 function sfx(n,vol,fb){const c=mctx();if(!c){if(fb)fb();return}if(st.settings.appSnd===false&&/^sfx-(water|sparkle|celebrate|done|goal|task|badge|levelup|workout)$/.test(n))return;
  sndGet(n).then(b=>{const s=c.createBufferSource(),g=c.createGain();g.gain.value=vol==null?.8:vol;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}).catch(()=>{if(fb)try{fb()}catch(e){}})}
 /* warm up the short sounds after the first tap so timers play instantly */
-document.addEventListener('pointerdown',function warm(){document.removeEventListener('pointerdown',warm,true);setTimeout(()=>['sfx-tick','sfx-go','sfx-rest','sfx-timer','sfx-finish','sfx-water','sfx-celebrate','sfx-done','sfx-goal','sfx-task','sfx-badge','sfx-workout','sfx-levelup'].forEach(n=>sndGet(n).catch(()=>{})),600)},true);
+document.addEventListener('pointerdown',function warm(){try{new Image().src='img/art/anim-cheer.webp'}catch(e){}document.removeEventListener('pointerdown',warm,true);setTimeout(()=>['sfx-tick','sfx-go','sfx-rest','sfx-timer','sfx-finish','sfx-water','sfx-celebrate','sfx-done','sfx-goal','sfx-task','sfx-badge','sfx-workout','sfx-levelup'].forEach(n=>sndGet(n).catch(()=>{})),600)},true);
 
 /* Startup song: plays with the splash only if sound can start right away (never a late surprise) */
 /* Startup song: starts with the loading screen. If the phone needs a tap before sound can play,
