@@ -160,7 +160,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='10.5',APP_NOTE='Sprig now lives next to your level, the same size in every animation, and each tab has its own banner';
+const APP_VER='10.6',APP_NOTE='The startup song now plays every time you open the app';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
