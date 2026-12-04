@@ -43,7 +43,7 @@ function muscleMapHTML(){const ws=wkStart(today()),S=muscleSets(ws,today()),any=
  <div class="mrow">${muscleSVG(S)}<div class="mside">
   <div class="mleg"><span><i class="ml0"></i>Not yet</span><span><i class="ml1"></i>1–3 sets</span><span><i class="ml2"></i>4–9</span><span><i class="ml3"></i>10+</span></div>
   ${any?`<p style="margin:8px 0 4px"><b>Worked most:</b> ${top.map(([k,v])=>`${MUS[k]} (${Math.round(v*2)/2})`).join(', ')}</p>`:'<p class="lab" style="margin:8px 0">Finish a workout and the muscles you trained light up here.</p>'}
-  ${any&&miss.length?`<p style="margin:6px 0 4px"><b>Not yet this week:</b> ${miss.map(k=>MUS[k]).join(', ')}</p><p class="lab" style="margin:0">Try: ${miss.slice(0,3).map(k=>`<a href="#library" data-act="mpick" data-n="${esc(MUSPICK[k])}">${esc(MUSPICK[k])}</a>`).join(' · ')}</p>`:''}
+  ${any&&miss.length?`<p style="margin:6px 0 4px"><b>Not yet this week:</b> ${miss.map(k=>MUS[k]).join(', ')}</p><p class="lab" style="margin:0">Try: ${miss.slice(0,3).map(k=>`<a href="#library" data-act="muspick" data-n="${esc(MUSPICK[k])}">${esc(MUSPICK[k])}</a>`).join(' · ')}</p>`:''}
   <p class="lab" style="margin:8px 0 0">About 10 sets per muscle a week builds strength well. Half sets count for helper muscles.</p></div></div></div>`}
 
 /* ================= strength progress ================= */
@@ -133,6 +133,6 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
  if(a==='liftsel'){liftSel=b.dataset.n;render();return}
  if(a==='plates'){plateOpen(b.dataset.w||'');return}
  if(a==='sharepr'){shareCard('pr',{kick:'NEW RECORD',big:b.dataset.n,sub:b.dataset.x});return}
- if(a==='mpick'){e.preventDefault();libQ=b.dataset.n;libCat='All';go('library');return}
+ if(a==='muspick'){e.preventDefault();libQ=b.dataset.n;libCat='All';go('library');return}
  if(a==='sspair'){const i=+b.closest('.pe').dataset.i,E=st.plan.ex;if(!E[i+1])return;E[i].ss=!E[i].ss;if(E[i].ss&&i>0&&E[i-1].ss)E[i-1].ss=false;if(E[i].ss&&E[i+1].ss)E[i+1].ss=false;save();render();return}});
 setTimeout(shieldCheck,2500);

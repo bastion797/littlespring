@@ -50,14 +50,14 @@ async function natCheckUpdate(manual){if(!NATIVE)return;try{NS.info=NS.info||awa
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
   NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();if(manual)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual)toast('Couldn’t check for updates')}}
 function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
-function natAboutHTML(){if(!NATIVE)return'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(NS.info?NS.info.version:'')} · <button class="ghost lab" data-act="natchk" style="min-height:32px;padding:0">Check for app update</button></p>`}
+function natAboutHTML(){if(!NATIVE)return'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(NS.info?NS.info.version:'')}${NS.info&&NS.info.build?' (build '+esc(NS.info.build)+')':''} · <button class="ghost lab" data-act="natchk" style="min-height:32px;padding:0">Check for app update</button></p>`}
 
-V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='natsteps'){natSteps(true).then(()=>render());return}
  if(a==='natnon'){natAskNotif();return}
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
  if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
- if(a==='natupd'&&NS.upd){location.href=NS.upd.url;return}
+ if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/workout-log/releases/latest','_blank');return}
  if(a==='natchk'){natCheckUpdate(true);return}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
@@ -67,7 +67,7 @@ if(NATIVE){document.documentElement.classList.add('native');
 
 const hasPl=n=>{try{return !!(window.Capacitor&&(Capacitor.isPluginAvailable?Capacitor.isPluginAvailable(n):Capacitor.PluginHeaders&&Capacitor.PluginHeaders.some(h=>h.name===n)))}catch(e){return false}};
 const XOK=()=>NATIVE&&hasPl('LSExtras');
-function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs the newest version of the app.</p><button class="pri" data-act="natupd">Check for update</button></div>`:''}
+function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs a newer Android app${NS.info&&NS.info.build?` (you have build ${esc(NS.info.build)})`:''}. Tap below, install the update, then open the app again.</p><button class="pri" data-act="natupd">Check for update</button></div>`:''}
 /* ---- v8.9: automatic sleep, widget, app lock, encrypted Drive backup ---- */
 const hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
@@ -116,3 +116,4 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
 if(NATIVE){const s1=save;save=function(){const r=s1.apply(this,arguments);natWidget();return r};
  const boot2=()=>{if(!XOK())return;natSleep();natWidget();nat('LSExtras','getLock').then(r=>{NS.lock=r}).catch(()=>{});nat('LSExtras','backupInfo').then(r=>{NS.bkUri=r&&r.uri;bkAuto()}).catch(()=>{})};
  setTimeout(boot2,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSleep();natWidget();bkAuto()}})}
+

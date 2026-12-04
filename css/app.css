@@ -692,3 +692,6 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 @media (min-width:700px){.gsd img{width:92px!important;height:92px!important}}
 @media(prefers-reduced-motion:reduce){.gsd,.gsc i{animation:none!important}}
 @media (min-width:1000px){.gsc{aspect-ratio:16/7;max-height:520px}.gsc>i{background-position:70% 100%}}
+/* keep the sticky tab buttons below the phone's status bar */
+#subnav{top:env(safe-area-inset-top)}
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--page);z-index:6;pointer-events:none}

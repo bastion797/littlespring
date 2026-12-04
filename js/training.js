@@ -422,7 +422,7 @@ function vPain(){const S=sessions().slice().reverse(),logged=[...new Set(S.flatM
  let exRows=[];if(painChart){const m={};S.forEach(s=>{const v=s.pain&&s.pain[painChart];if(v==null)return;s.ex.filter(e=>e.sets.some(x=>x.done)).forEach(e=>(m[e.name]=m[e.name]||[]).push(v))});
   exRows=Object.entries(m).filter(([,v])=>v.length>=2).map(([k,v])=>({k,a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length})).sort((a,b)=>b.a-a.a)}
  $('#bodyc').innerHTML=`<div class="card"><h3>Something hurting?</h3><p class="lab" style="margin:2px 0 0">Type or tap where, and get exercises that go easier on it.</p>
- <form id="pf" class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pq" placeholder="e.g. my knee hurts on stairs" style="flex:1" aria-label="Where does it hurt?"><button class="pri">Find</button></form>
+ <form id="pf" class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pq" required placeholder="e.g. my knee hurts on stairs" style="flex:1" aria-label="Where does it hurt?"><button class="pri">Find</button></form>
  <div style="margin-top:10px">${allAreas().map(a=>`<button class="chip" data-act="pfocus" data-a="${esc(a)}" aria-pressed="${painFocus===a}">${esc(a)}</button>`).join('')}</div>
  ${(st.settings.customAreas||[]).length?`<div class="lab" style="margin-top:6px">Areas you added: ${(st.settings.customAreas||[]).map(a=>`<button class="chip" data-act="parem" data-a="${esc(a)}" aria-label="Remove ${esc(a)}">${esc(a)} ✕</button>`).join('')}</div>`:''}
  ${painFocus?altHTML(painFocus):''}</div>
