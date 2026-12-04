@@ -103,46 +103,102 @@ public class MainActivity extends BridgeActivity {
         if (!unlocked || away) {
             unlocked = false;
             showLock();
-            if (!authShowing) confirm("Unlock Littlespring", ok -> {
-                if (ok) {
-                    unlocked = true;
-                    hideLock();
-                }
-            });
+            if (!authShowing) unlockNow();
         }
     }
 
+    private boolean isNight() {
+        return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private int dp(float v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    /** Whether the lock screen is covering the app right now (read by the page so the startup song waits). */
+    public boolean isLockedNow() {
+        return lockView != null && lockView.getVisibility() == View.VISIBLE;
+    }
+
+    private void unlockNow() {
+        confirm("Unlock Littlespring", ok -> {
+            if (ok) {
+                unlocked = true;
+                hideLock();
+            }
+        });
+    }
+
     private void showLock() {
+        boolean night = isNight();
+        int bg = Color.parseColor(night ? "#17110E" : "#FFF6EE");
+        int ink = Color.parseColor(night ? "#F6E7DC" : "#3A2216");
+        int sub = Color.parseColor(night ? "#BFA99B" : "#7A5A48");
         if (lockView == null) {
             LinearLayout l = new LinearLayout(this);
             l.setOrientation(LinearLayout.VERTICAL);
             l.setGravity(Gravity.CENTER);
-            l.setBackgroundColor(Color.parseColor("#FFF2E6"));
+            l.setPadding(dp(32), dp(32), dp(32), dp(32));
             l.setClickable(true);
+            l.setFocusable(true);
+            android.widget.ImageView img = new android.widget.ImageView(this);
+            img.setImageResource(getResources().getIdentifier("ls_lock_sprig", "drawable", getPackageName()));
+            img.setAdjustViewBounds(true);
+            img.setContentDescription("Sprig, asleep");
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(170));
+            ip.bottomMargin = dp(18);
+            l.addView(img, ip);
             TextView t = new TextView(this);
-            t.setText("🔒 Littlespring is locked");
-            t.setTextSize(22);
-            t.setTextColor(Color.parseColor("#C2401C"));
+            t.setTag("t");
+            t.setText("Littlespring is locked");
+            t.setTextSize(26);
+            t.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
             t.setGravity(Gravity.CENTER);
             l.addView(t);
+            TextView s2 = new TextView(this);
+            s2.setTag("s");
+            s2.setText("Sprig is keeping your data safe.\nUnlock with your fingerprint, face or screen lock.");
+            s2.setTextSize(16);
+            s2.setLineSpacing(0, 1.25f);
+            s2.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.topMargin = dp(8);
+            sp.bottomMargin = dp(28);
+            l.addView(s2, sp);
             Button b = new Button(this);
             b.setText("Unlock");
-            b.setOnClickListener(v -> confirm("Unlock Littlespring", ok -> {
-                if (ok) {
-                    unlocked = true;
-                    hideLock();
-                }
-            }));
-            l.addView(b);
+            b.setAllCaps(false);
+            b.setTextSize(18);
+            b.setTextColor(Color.WHITE);
+            b.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, new int[]{Color.parseColor("#FF8A4C"), Color.parseColor("#C2401C")});
+            g.setCornerRadius(dp(28));
+            b.setBackground(g);
+            b.setStateListAnimator(null);
+            b.setElevation(dp(3));
+            b.setPadding(dp(40), 0, dp(40), 0);
+            b.setOnClickListener(v -> unlockNow());
+            l.addView(b, new LinearLayout.LayoutParams(dp(220), dp(56)));
             lockView = l;
             addContentView(l, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
+        lockView.setBackgroundColor(bg);
+        ((TextView) lockView.findViewWithTag("t")).setTextColor(ink);
+        ((TextView) lockView.findViewWithTag("s")).setTextColor(sub);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(!night);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(!night);
         lockView.setVisibility(View.VISIBLE);
         lockView.bringToFront();
     }
 
     private void hideLock() {
+        boolean was = isLockedNow();
         if (lockView != null) lockView.setVisibility(View.GONE);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(false);
+        // Tell the page it's unlocked (so the startup song can play now, not before).
+        if (was) try { getBridge().triggerWindowJSEvent("lsunlock"); } catch (Exception ignored) {}
     }
 
     /** Asks for fingerprint, face or screen lock. */

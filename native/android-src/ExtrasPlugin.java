@@ -71,6 +71,8 @@ public class ExtrasPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("on", prefs("ls_lock").getBoolean("on", false));
         r.put("available", MainActivity.canAuth(getContext()));
+        Activity a = getActivity();
+        r.put("locked", a instanceof MainActivity && ((MainActivity) a).isLockedNow());
         call.resolve(r);
     }
 

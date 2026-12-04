@@ -15,7 +15,12 @@ document.addEventListener('pointerdown',function warm(){try{['anim-cheer','anim-
    it plays on that first tap instead (only within the first few seconds, never as a late surprise). */
 const T0=Date.now();let splashDone=false;
 function splashPlay(c,b){if(splashDone||Date.now()-T0>5000)return;splashDone=true;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=b;s.connect(g);g.connect(c.destination);s.start()}
+// In the Android app with app lock on, the startup song waits until you've unlocked.
 function splashSound(){if(splashDone||st.settings.startSnd===false||st.settings.appSnd===false)return;
+ if(typeof NATIVE!=='undefined'&&NATIVE&&typeof XOK==='function'&&XOK()&&!splashSound._ok){
+  nat('LSExtras','getLock').then(r=>{if(r&&r.on&&r.locked){const go=()=>{window.removeEventListener('lsunlock',go);splashSound._ok=true;splashSound()};window.addEventListener('lsunlock',go);setTimeout(()=>window.removeEventListener('lsunlock',go),120000)}else{splashSound._ok=true;splashSound()}}).catch(()=>{splashSound._ok=true;splashSound()});return}
+ splashSound0()}
+function splashSound0(){
  try{if(sessionStorage.getItem('ls_song')==='1')return;sessionStorage.setItem('ls_song','1')}catch(e){}
  const viaWA=()=>{try{const c=mctx();if(!c)return;const buf=sndGet('sfx-splash');
   const tryPlay=()=>buf.then(b=>{if(c.state==='running')splashPlay(c,b)}).catch(()=>{});
