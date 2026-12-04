@@ -629,3 +629,9 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 @media (min-width:1000px){.hero:has(.hs){padding-bottom:150px}.hs i{background-size:auto 100%!important;background-position:70% 100%!important}.hs .l-sky{background-size:cover!important}}
 @media (max-width:999px){.hs i:not(.l-sky){background-size:250% auto!important;background-position:82% 100%!important}.hs .l-sun{background-size:250% auto!important;background-position:82% 0!important}.hs .l-sky{background-position:70% 50%!important}}
 @media (max-width:999px){.hero:has(.hs){padding-bottom:132px}.hs i:not(.l-sky){background-size:215% auto!important}.hs .l-sun{background-size:200% auto!important;background-position:111% 0!important}.ht-morning .l-sun{background-position:8% 10%!important}}
+/* Sync */
+.sycard h3{margin:0}
+.systeps{margin:0 0 10px;padding-left:20px}.systeps li{margin:6px 0;font-size:15px;line-height:1.45}
+.sylink{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.syqr{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px;flex:none}.syqr svg{width:100%;height:100%;display:block}
+.sycode{width:100%;font:12px/1.4 ui-monospace,monospace;margin:8px 0;min-height:64px;word-break:break-all}

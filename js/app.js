@@ -24,6 +24,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <div class="card mesum"><div class="ex-top"><b>Your goals</b>${done?'<span class="lab">✓ Set up</span>':''}</div><div class="sumg">${meSummary().map(([l,v])=>`<div><span class="lab">${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>
   ${done?'':'<p class="lab" style="margin:10px 0 0">Fill in the three steps below. It takes about 2 minutes, and the app uses it everywhere.</p>'}</div>
  ${autopilotHTML()}
+ ${typeof syncCardHTML==='function'?syncCardHTML():''}
  ${meSec('goals','🎯 Goals and calories',1)}
  ${calcHTML()}
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${esc(st.settings.goal??'')}" placeholder="Optional"></label>
