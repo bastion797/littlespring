@@ -21,6 +21,21 @@ The garden becomes one painted place: Sprig’s own little garden. Decorations s
 
 ---
 
+## Works on PC and phone
+
+These paintings are made once and used on both screens:
+
+- **On a PC**, the whole 2400 × 1350 painting shows at once, wide across the page, sharp on large and high-resolution monitors. 2400 px is enough for a 1200 px-wide garden on a 2× screen.
+- **On a phone**, the garden shows at a comfortable height and you **drag sideways to look around**, like a little panorama. Nothing gets cut off; you just pan to it.
+
+To make both work, every painting should follow these rules:
+1. Keep anything important at least **60 px from every edge**.
+2. Spread interesting things across the **whole width**. The phone view starts on the middle third (around Sprig), so the middle should look good on its own.
+3. Keep the horizon at about the same height (around y = 560) in every painting, so swiping between areas feels seamless on both screens.
+4. Paint at the full 2400 × 1350 size. **Don’t upscale a smaller image**, because the PC shows every detail.
+
+---
+
 ## Style block (paste first, every time)
 
 > Littlespring garden art. Soft, cozy, hand-painted children’s-book style, the same as the attached Littlespring scenes. Warm painted light from the upper left, gentle gradients, soft textured brushwork, rounded friendly shapes. No hard black outlines on the scenery; decorations may have a soft dark-brown outline like the Littlespring icons. No text, letters or numbers anywhere.
