@@ -697,3 +697,7 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--page);z-index:6;pointer-events:none}
 #sf.editing{outline:3px solid var(--acc);outline-offset:2px}
 html.nosplash #splash{display:none!important}
+/* Checkbox and radio rows: the box stays at the start of the first line and the words wrap beside it */
+label.row:has(> input[type=checkbox]),label.row:has(> input[type=radio]),label.f:has(> input[type=checkbox]){flex-wrap:nowrap!important;align-items:flex-start!important;line-height:1.4;cursor:pointer}
+label.row > input[type=checkbox],label.row > input[type=radio]{flex:none;margin:.12em 0 0!important}
+label.row:has(> input[type=checkbox]) > :not(input),label.row:has(> input[type=radio]) > :not(input){min-width:0;flex:1 1 auto}
