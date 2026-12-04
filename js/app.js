@@ -1,12 +1,12 @@
 /* Littlespring · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
-const GROUPS={home:['home'],train:['workout','plan','library','history','progress','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report']};
+const GROUPS={home:['home'],train:['workout','plan','library','history','progress','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report','help']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'progress',l:'Progress'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
  body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
  hub:[{p:'hub',l:'Overview',hm:'over'},{p:'hub',l:'Stats & reports',hm:'stats'},{p:'hub',l:'Challenges',hm:'chal'},{p:'hub',l:'Vitals',hm:'vitals'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
- me:[{p:'me',l:'Settings'},{p:'garden',l:'Sprig’s garden'},{p:'report',l:'Monthly report'}]};
+ me:[{p:'me',l:'Settings'},{p:'garden',l:'Sprig’s garden'},{p:'report',l:'Monthly report'},{p:'help',l:'Help'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
 let hubMode='over';
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.15',APP_NOTE='Sprig’s garden is now a painted garden with seasonal and holiday looks, 50 decorations and 10 areas that grow with your progress';
+const APP_VER='11.16',APP_NOTE='New getting-started guide on Home, a Help page in Me, and you can hold Sprig any time for help';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
