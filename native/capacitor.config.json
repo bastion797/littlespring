@@ -11,7 +11,8 @@
   },
   "plugins": {
     "LocalNotifications": {
-      "iconColor": "#C2401C"
+      "iconColor": "#C2401C",
+      "smallIcon": "ls_notif"
     }
   }
 }

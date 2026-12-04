@@ -149,7 +149,8 @@ public class WalkService extends Service {
         Intent stop = new Intent(this, WalkService.class).setAction(STOP);
         PendingIntent ps = PendingIntent.getService(this, 2, stop, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CH) : new Notification.Builder(this);
-        b.setSmallIcon(getApplicationInfo().icon).setContentTitle("👟 Walk in progress").setContentText(text).setOngoing(true).setOnlyAlertOnce(true).setContentIntent(po).addAction(new Notification.Action.Builder(null, "Stop and save", ps).build());
+        int ni = getResources().getIdentifier("ls_notif", "drawable", getPackageName());
+        b.setSmallIcon(ni != 0 ? ni : getApplicationInfo().icon).setColor(0xFFC2401C).setContentTitle("👟 Walk in progress").setContentText(text).setOngoing(true).setOnlyAlertOnce(true).setContentIntent(po).addAction(new Notification.Action.Builder(null, "Stop and save", ps).build());
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
