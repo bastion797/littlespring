@@ -673,3 +673,5 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 .pe.ssa{border-left:4px solid var(--acc);border-bottom-left-radius:0;margin-bottom:0}.pe.ssb2{border-left:4px solid var(--acc);border-top-left-radius:0}
 .sstag{font-size:13px;font-weight:700;color:var(--acc);margin:-4px 0 6px}
 .shl{font-size:.9em;letter-spacing:2px}
+@media (min-width:1000px){.tabhero.has-scene{background-position:center!important;min-height:0;aspect-ratio:2400/520;max-height:260px}.th-train.has-scene{background-image:url(../img/art/tab-wide-train.webp)!important}.th-eat.has-scene{background-image:url(../img/art/tab-wide-eat.webp)!important}.th-body.has-scene{background-image:url(../img/art/tab-wide-body.webp)!important}.th-mind.has-scene{background-image:url(../img/art/tab-wide-mind.webp)!important}.th-hub.has-scene{background-image:url(../img/art/tab-wide-hub.webp)!important}.th-me.has-scene{background-image:url(../img/art/tab-wide-me.webp)!important}}
+.gd img{display:block}

@@ -21,7 +21,7 @@ const GITEMS=[
  ['sunflower','Giant sunflower','🌻',0,'Finish the Summer Sun event','summer'],
  ['pumpkin','Harvest pumpkin','🎃',0,'Finish the Autumn Harvest event','autumn']];
 const GI=id=>GITEMS.find(x=>x[0]===id);
-const HAVE_GART=new Set([]);   // add ids here once img/art/garden-<id>.webp exists
+const HAVE_GART=new Set(GITEMS.map(x=>x[0]));   // add ids here once img/art/garden-<id>.webp exists
 const gFace=(it,sz)=>HAVE_GART.has(it[0])?`<img src="img/art/garden-${it[0]}.webp" alt="" style="width:${sz}px;height:${sz}px;object-fit:contain">`:`<span style="font-size:${Math.round(sz*.8)}px;line-height:1">${it[2]}</span>`;
 function leaves(){let xp=0;try{xp=progress().xp}catch(e){}const g=GD();return Math.max(0,Math.floor(xp/10)+(+g.bonus||0)-(+g.spent||0))}
 const MAXPLACE=6;
@@ -77,7 +77,7 @@ function recapWeek(){const d=new Date(today()+'T12:00'),dow=d.getDay();// Sunday
 function recapShow(){const dow=new Date().getDay();if(dow!==0&&dow!==1)return false;if(dow===0&&new Date().getHours()<12)return false;
  const {ws}=recapWeek();if(st.settings.recapSeen===ws)return false;return sessions().some(s=>s.date>=ws)||st.walks.some(w=>w.d>=ws)||st.food.some(f=>f.d>=ws)}
 function recapCardHTML(){if(!recapShow())return'';const {ws,we}=recapWeek();
- return`<button class="card recapcard" data-act="recap"><span class="rc-sprig">${typeof animImg==='function'?animImg('anim-cheer','rc-img'):''}</span><span style="flex:1;text-align:left"><span class="lab">${fmtD(ws)} – ${fmtD(we)}</span><b>Your week in review</b><span class="lab">A quick look back, with one idea for next week</span></span><span class="go">›</span></button>`}
+ return`<button class="card recapcard" data-act="recap"><span class="rc-sprig">${typeof animImg==='function'?animImg('anim-idle','rc-img'):''}</span><span style="flex:1;text-align:left"><span class="lab">${fmtD(ws)} – ${fmtD(we)}</span><b>Your week in review</b><span class="lab">A quick look back, with one idea for next week</span></span><span class="go">›</span></button>`}
 function recapData(ws,we){const inW=x=>x>=ws&&x<=we,prevS=(()=>{const x=new Date(ws+'T12:00');x.setDate(x.getDate()-7);return iso(x)})(),prevE=(()=>{const x=new Date(ws+'T12:00');x.setDate(x.getDate()-1);return iso(x)})(),inP=x=>x>=prevS&&x<=prevE;
  const S=sessions().filter(s=>inW(s.date)),P=sessions().filter(s=>inP(s.date)),sets=S.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.filter(x=>x.done).length,0),0),mins=S.reduce((a,s)=>a+(+s.dur||0),0);
  const walk=st.walks.filter(w=>inW(w.d)).reduce((a,w)=>a+(+w.m||0),0),steps=Object.entries((st.hub&&st.hub.steps)||{}).filter(([d])=>inW(d)).reduce((a,[,v])=>a+(+v||0),0);
@@ -114,7 +114,7 @@ function recapDraw(){const o=document.getElementById('recap');if(!o||!RC)return;
  o.innerHTML=`<div class="rc-in rc-s${RC.i%4}"><div class="rc-bars">${RC.slides.map((_,j)=>`<i class="${j<RC.i?'d':j===RC.i?'c':''}"></i>`).join('')}</div>
  <button class="rc-x" data-rc="x" aria-label="Close">✕</button>
  <div class="rc-body" data-rc="next"><div class="rc-ic">${s[0]}</div><h2>${esc(s[1])}</h2>${s[2]?`<p class="rc-big">${esc(s[2])}</p>`:''}${s[3]?`<p>${esc(s[3])}</p>`:''}
- ${RC.i===0?`<div class="rc-sprig">${typeof animImg==='function'?animImg('anim-cheer','rc-img'):''}</div>`:''}</div>
+ ${RC.i===0?`<div class="rc-sprig">${typeof animImg==='function'?animImg('anim-idle','rc-img'):''}</div>`:''}</div>
  <div class="rc-nav"><button data-rc="prev" ${RC.i?'':'disabled'} aria-label="Back">‹</button><span class="lab">${RC.i+1} / ${RC.slides.length}</span>${last?`<button data-sharecard="recap">Share</button><button class="pri" data-rc="done">Done</button>${typeof vGarden==='function'?'<button data-rc="garden">Garden</button>':''}`:`<button data-rc="next" aria-label="Next">›</button>`}</div></div>`;
  clearTimeout(RC.t);if(!last&&!(typeof RM==='function'&&RM()))RC.t=setTimeout(()=>{if(RC&&RC.i<RC.slides.length-1){RC.i++;recapDraw()}},6500)}
 function recapClose(){if(RC){clearTimeout(RC.t);st.settings.recapSeen=RC.ws;save()}RC=null;const o=document.getElementById('recap');if(o)o.remove();if(tab==='home')render()}
