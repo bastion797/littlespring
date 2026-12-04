@@ -161,7 +161,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.8',APP_NOTE='Button fixes, the update button always works, and the tab buttons stay clear of the status bar';
+const APP_VER='11.9',APP_NOTE='Edit any night of sleep, including ones your phone tracked';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

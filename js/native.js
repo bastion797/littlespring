@@ -73,7 +73,7 @@ const hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
  const S=((r&&r.segs)||[]).map(x=>({s:+x.s,e:+x.e})).filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),B=[];
  S.forEach(x=>{const l=B[B.length-1];if(l&&x.s-l.e<45*6e4)l.e=Math.max(l.e,x.e);else B.push({...x})});
- let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60)return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d))return;
+ let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60)return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d)||(st.settings.slDel||[]).includes(d))return;
   st.sleep.push({id:nid(),d,bed:hm2(b.s),wake:hm2(b.e),h:Math.round(mins/6)/10,src:'phone'});n++});
  if(n){save();toast(n===1?'Last night’s sleep was logged for you':n+' nights of sleep logged');if(tab==='body')render()}}catch(e){}}
 function natSleepHTML(){if(!XOK())return natOldHTML('Track sleep automatically');const on=NS.sleepOn&&st.settings.autoSleep!==false;
