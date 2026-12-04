@@ -676,3 +676,19 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 @media (min-width:1000px){.tabhero.has-scene{background-position:center!important;min-height:0;aspect-ratio:2400/520;max-height:260px}.th-train.has-scene{background-image:url(../img/art/tab-wide-train.webp)!important}.th-eat.has-scene{background-image:url(../img/art/tab-wide-eat.webp)!important}.th-body.has-scene{background-image:url(../img/art/tab-wide-body.webp)!important}.th-mind.has-scene{background-image:url(../img/art/tab-wide-mind.webp)!important}.th-hub.has-scene{background-image:url(../img/art/tab-wide-hub.webp)!important}.th-me.has-scene{background-image:url(../img/art/tab-wide-me.webp)!important}}
 .gd img{display:block}
 #splash img{display:block;width:200px;height:200px}
+/* Sprig's garden scene */
+.gsc{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:4/3;max-height:460px;margin:0 0 14px;box-shadow:0 6px 22px rgba(60,20,8,.15);grid-column:1/-1}
+.gsc>i{position:absolute;inset:0;background-size:cover;background-position:72% 100%;background-repeat:no-repeat}
+.gsc .l-sun{animation:sunb 9s ease-in-out infinite}.gsc .l-far{animation:drift 30s ease-in-out infinite}.gsc .l-front{inset:0 -3%;animation:drift 20s ease-in-out infinite reverse}
+.gsc .l-win{animation:winglow 5s ease-in-out infinite}
+.gsd{position:absolute;z-index:3;border:0;background:none;padding:0;transform:translateX(-50%) scale(var(--s));transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(40,20,10,.3));animation:gsdb 4s ease-in-out infinite}
+.gsd img{display:block}
+.gsd.hop{animation:gsdhop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gsdb{50%{transform:translateX(-50%) scale(var(--s)) translateY(-3px)}}
+@keyframes gsdhop{40%{transform:translateX(-50%) scale(calc(var(--s)*1.12)) translateY(-14px)}100%{transform:translateX(-50%) scale(var(--s))}}
+.gsprig{position:absolute;z-index:4;left:50%;bottom:6%;transform:translateX(-50%)}
+.gsprig .sprig-av{margin:0}
+.gsc-hint{position:absolute;z-index:4;left:50%;top:12px;transform:translateX(-50%);background:rgba(255,255,255,.85);color:#4A2A1A;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+@media (min-width:700px){.gsd img{width:92px!important;height:92px!important}}
+@media(prefers-reduced-motion:reduce){.gsd,.gsc i{animation:none!important}}
+@media (min-width:1000px){.gsc{aspect-ratio:16/7;max-height:520px}.gsc>i{background-position:70% 100%}}

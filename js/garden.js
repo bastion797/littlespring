@@ -34,7 +34,8 @@ function vGarden(){const g=GD(),L=leaves(),ev=curEvent();
    :locked?`<span class="lab" style="font-weight:700">🔒 Event prize</span>`
    :`<button class="pri" data-act="gbuy" data-id="${it[0]}" ${L<it[3]?'disabled':''}>🍃 ${it[3]}</button>`}</div>`};
  $('#view').innerHTML=`<div class="wrap"><h1>Sprig’s garden</h1>
- <div class="card wide gbank"><div><div class="lab">Your leaves</div><div class="gleaves">🍃 ${L.toLocaleString()}</div></div><p class="lab" style="margin:0;flex:1;min-width:180px">You earn 1 leaf for every 10 XP: workouts, walks, logging food, sleep, badges and events all count. Put up to ${MAXPLACE} decorations in Sprig’s garden on Home.</p></div>
+ ${gardenSceneHTML()}
+ <div class="card wide gbank"><div><div class="lab">Your leaves</div><div class="gleaves">🍃 ${L.toLocaleString()}</div></div><p class="lab" style="margin:0;flex:1;min-width:180px">You earn 1 leaf for every 10 XP: workouts, walks, logging food, sleep, badges and events all count. Put up to ${MAXPLACE} decorations in Sprig’s garden. They show here and on Home.</p></div>
  ${ev?eventCardHTML(true):''}
  <h2 style="margin:18px 0 8px">Decorations</h2><div class="gshop">${GITEMS.filter(it=>!it[5]).map(card).join('')}</div>
  <h2 style="margin:18px 0 8px">Event prizes</h2><div class="gshop">${GITEMS.filter(it=>it[5]).map(card).join('')}</div>
@@ -129,3 +130,13 @@ V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(
  if(a==='gbuy'){const it=GI(b.dataset.id),g=GD();if(!it||g.own.includes(it[0]))return;if(leaves()<it[3]){toast('Not enough leaves yet');return}
   if(!await ask(`Get the ${it[1]} for 🍃 ${it[3]}?`,'Get it'))return;g.spent=(+g.spent||0)+it[3];g.own.push(it[0]);if(g.placed.length<MAXPLACE)g.placed.push(it[0]);save();try{sfx('sfx-sparkle',.7)}catch(x){}toast(`${it[2]} ${it[1]} added to Sprig’s garden`);render();return}
  if(a==='gplace'){const g=GD(),id=b.dataset.id,i=g.placed.indexOf(id);if(i>=0)g.placed.splice(i,1);else{if(g.placed.length>=MAXPLACE){toast(`The garden fits ${MAXPLACE}. Take one out first.`);return}g.placed.push(id)}save();render();return}});
+
+/* ================= the living garden scene (garden page) ================= */
+const GSLOT=[[7,5,1],[21,15,.85],[35,3,1.05],[66,4,1.05],[80,14,.85],[93,5,1]];   // x %, bottom %, scale
+function gardenSceneHTML(){const g=GD(),t=typeof homeTime==='function'?homeTime():'day',s=typeof homeSeason==='function'?homeSeason():'spring',u=n=>`style="background-image:url(img/home/${n}.webp)"`,sun=t==='night'?'moon-night':'sun-'+t;
+ const fx=RM()?'':[...Array(8)].map((_,i)=>`<b class="fxp" style="left:${(i*13+5)%100}%;animation-delay:-${(i*2.1).toFixed(1)}s;animation-duration:${(12+i%3*2.5).toFixed(1)}s;--dx:${(i%2?1:-1)*(20+i*5)}px;background-image:url(img/home/fx-${s}-${i%6}.webp)"></b>`).join('');
+ const deco=g.placed.slice(0,MAXPLACE).map((id,i)=>{const it=GI(id),sl=GSLOT[i];return it?`<button class="gsd" data-act="gtap" style="left:${sl[0]}%;bottom:${sl[1]}%;--s:${sl[2]};animation-delay:-${i*.7}s" aria-label="${esc(it[1])}">${gFace(it,72)}</button>`:''}).join('');
+ return`<div class="gsc hs-${s} ht-${t}"><i class="l-sky" ${u('sky-'+t)}></i><i class="l-sun" ${u(sun)}></i><i class="l-far" ${u('far-'+s)}></i><i class="l-mid" ${u('mid-'+s)}></i>${t==='sunset'||t==='night'?`<i class="l-win" ${u('windows')}></i>`:''}<i class="l-front" ${u('front-'+s)}></i><div class="l-fx">${fx}</div>
+ ${deco}${typeof sprigAvatarHTML==='function'?`<div class="gsprig">${sprigAvatarHTML(118)}</div>`:''}
+ ${g.placed.length?'':'<div class="gsc-hint">Get a decoration below and it appears here</div>'}</div>`}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gtap]');if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');try{sfx('sfx-tick',.4)}catch(x){}});

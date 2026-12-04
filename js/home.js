@@ -13,7 +13,7 @@ function render(){
  if(!st.settings.welcomed){document.body.classList.add('wz');$('#subnav').innerHTML='';chartFns=[];return vWelcome()}document.body.classList.remove('wz');
  const grp=curGroup();lastPage[grp]=tab;
  document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=(typeof tabHeroHTML==='function'?tabHeroHTML(grp):'')+(S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'');
+ const S=subsOf(grp),sn=$('#subnav');{const th=document.getElementById('tabhero');if(th)th.innerHTML=typeof tabHeroHTML==='function'?tabHeroHTML(grp):''}sn.innerHTML=(S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'');
  chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport,garden:vGarden,progress:vProgress}[tab])();if(typeof sceneInsert==='function')sceneInsert();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
