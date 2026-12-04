@@ -27,13 +27,13 @@ function vWuPlay(){const S=WU.steps,s=S[WU.i],e=LBY[s.n]||{},nx=S[WU.i+1],left=W
  ${nx?`<p class="lab" style="margin:12px 0 0">Next: ${esc(nx.n)}${nx.side?' · '+nx.side:''}</p>`:`<p class="lab" style="margin:12px 0 0">Last one.${WU.k==='wu'&&draft&&draft.ex[0]?' Then: '+esc(draft.ex[0].name):''}</p>`}</div></div>`}
 
 function wuStep(i){const S=WU.steps;if(i>=S.length)return wuFinish();WU.i=Math.max(0,i);WU.paused=0;const s=S[WU.i];WU.end=Date.now()+s.sec*1000;
- if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.05,440,.12,3);say(s.n+(s.side?', '+s.side:'')+'. '+((LBY[s.n]||{}).cue||'').split('.')[0]);if(tab==='workout')render()}
+ if(MD.ctx)sfx('sfx-go',.6,()=>bell(MD.ctx,MD.ctx.currentTime+.05,440,.12,3));say(s.n+(s.side?', '+s.side:'')+'. '+((LBY[s.n]||{}).cue||'').split('.')[0]);if(tab==='workout')render()}
 function wuTick(){clearInterval(wuIv);wuIv=setInterval(()=>{if(!WU)return clearInterval(wuIv);if(WU.paused)return;const s=WU.steps[WU.i],left=WU.end-Date.now();
  const c=$('#wuclock'),b=$('#wubar');if(c)c.textContent=fmtClock(left);if(b)b.style.width=Math.min(100,(1-left/(s.sec*1000))*100)+'%';
- if(left<=3000&&left>2750&&MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.02,660,.06,1);if(left<=0)wuStep(WU.i+1)},250)}
+ if(left<=3000&&left>2750&&MD.ctx)sfx('sfx-tick',.5,()=>bell(MD.ctx,MD.ctx.currentTime+.02,660,.06,1));if(left<=0)wuStep(WU.i+1)},250)}
 function wuStart(k){const steps=wuSteps(wuPick(k));if(!steps.length||!draft)return;mctx();WU={k,steps,i:0};keepAwake(true);wuStep(0);wuTick();render();scrollTo(0,0)}
 function wuFinish(){const k=WU.k;clearInterval(wuIv);WU=null;if(draft){draft[k]='done';if(k==='wu')draft.cur=0;lsSet(LSD,draft)}
- if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.1,330,.25,5);
+ if(MD.ctx)sfx('sfx-finish',.8,()=>bell(MD.ctx,MD.ctx.currentTime+.1,330,.25,5));
  say(k==='wu'?'Warm-up done.'+(draft&&draft.ex[0]?' First up: '+draft.ex[0].name+'.':''):'Stretch done. Save your workout when ready.');render();scrollTo(0,0)}
 
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;

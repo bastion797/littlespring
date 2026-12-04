@@ -87,12 +87,12 @@ function tState(){if(T.mode==='sw')return{disp:fmtT(T.acc+(T.run?Date.now()-T.t0
 function tStop(){clearInterval(T.loop);T.loop=null;T.paused=false;tPaint()}
 function tLoop(){if(!T.run)return;
  if(T.mode!=='sw'){const left=T.end-Date.now(),sec=Math.ceil(left/1000);
-  if(sec<=3&&sec>0&&sec!==T.lastS){T.lastS=sec;beep(660,.1)}
+  if(sec<=3&&sec>0&&sec!==T.lastS){T.lastS=sec;sfx('sfx-tick',.7,()=>beep(660,.1))}
   if(left<=0){T.lastS=-1;
-   if(T.mode==='count'){T.run=false;T.rem=T.dur;beep(880,.6);say('Time.');vib([300,100,300]);tStop()}
-   else if(T.ph==='w'&&T.iv.r>0&&T.rd<T.iv.n){T.ph='r';T.end=Date.now()+T.iv.r*1000;beep(520,.35);say('Rest.');vib(200)}
-   else if(T.rd<T.iv.n){T.rd++;T.ph='w';T.end=Date.now()+T.iv.w*1000;beep(880,.35);say('Round '+T.rd+'. Work.');vib(200)}
-   else{T.run=false;T.ph='w';T.rd=1;T.rem=T.iv.w;beep(880,.6);say('All rounds done. Nice work.');vib([300,100,300]);tStop()}}}
+   if(T.mode==='count'){T.run=false;T.rem=T.dur;sfx('sfx-timer',.8,()=>beep(880,.6));say('Time.');vib([300,100,300]);tStop()}
+   else if(T.ph==='w'&&T.iv.r>0&&T.rd<T.iv.n){T.ph='r';T.end=Date.now()+T.iv.r*1000;sfx('sfx-rest',.8,()=>beep(520,.35));say('Rest.');vib(200)}
+   else if(T.rd<T.iv.n){T.rd++;T.ph='w';T.end=Date.now()+T.iv.w*1000;sfx('sfx-go',.8,()=>beep(880,.35));say('Round '+T.rd+'. Work.');vib(200)}
+   else{T.run=false;T.ph='w';T.rd=1;T.rem=T.iv.w;sfx('sfx-finish',.8,()=>beep(880,.6));say('All rounds done. Nice work.');vib([300,100,300]);tStop()}}}
  tPaint()}
 function tPaint(){const d=$('#tdisp');if(!d)return;const s=tState();d.textContent=s.disp;$('#tsub').textContent=s.sub;$('#tgo').textContent=T.run?'Pause':T.paused?'Resume':'Start';$('#tcard').classList.toggle('rest',T.mode==='iv'&&T.ph==='r')}
 function tReset(){T.run=false;T.paused=false;T.acc=0;T.laps=[];T.ph='w';T.rd=1;T.rem=T.mode==='iv'?T.iv.w:T.dur;T.lastS=-1;clearInterval(T.loop);T.loop=null}

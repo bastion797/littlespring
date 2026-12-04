@@ -285,7 +285,7 @@ let restLab='Rest',restMsg=null;
 function startRest(sec,lab,msg){restLab=lab||'Rest';restMsg=msg||null;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
  $('#restL').textContent=lab||'Rest';tEnd=Date.now()+(sec||(+st.plan.rest||60))*1000;{const n=Math.round((tEnd-Date.now())/1000);say(restLab==='Hold'?'Hold for '+n+' seconds':'Rest '+n+' seconds')}$('#rest').hidden=false;clearInterval(tmr);tmr=setInterval(tick,250);tick()}
 function tick(){const l=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$('#restT').textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');
- if(l<=0){clearInterval(tmr);tmr=null;$('#restT').textContent='Go';beep();say(restLab==='Hold'?'Done.':restMsg?'Go. '+restMsg:'Go.');try{navigator.vibrate&&navigator.vibrate(250)}catch(e){}setTimeout(()=>{if(!tmr)$('#rest').hidden=true},4000)}}
+ if(l<=0){clearInterval(tmr);tmr=null;$('#restT').textContent='Go';sfx('sfx-go',.8,()=>beep());say(restLab==='Hold'?'Done.':restMsg?'Go. '+restMsg:'Go.');try{navigator.vibrate&&navigator.vibrate(250)}catch(e){}setTimeout(()=>{if(!tmr)$('#rest').hidden=true},4000)}}
 function beep(f=880,dur=.25){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}catch(e){}}
 $('#restAdd').onclick=()=>{tEnd+=15000;if(!tmr){$('#rest').hidden=false;tmr=setInterval(tick,250)}tick()};
 $('#restStop').onclick=()=>{clearInterval(tmr);tmr=null;$('#rest').hidden=true};

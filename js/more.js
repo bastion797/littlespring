@@ -93,7 +93,7 @@ const CHAL=[['steps8k','8,000 steps a day','👟',30,d=>(((st.hub||{}).steps||{}
 const chL=()=>st.challenges||(st.challenges=[]);
 function chProg(c){const T=CHAL.find(x=>x[0]===c.k);if(!T)return null;const win=T[5]||Math.round(T[3]*1.25);let n=0,days=0;for(let i=0;i<win;i++){const d=addD(c.start,i);if(d>today())break;days++;if(T[4](d))n++}
  const left=win-days;return{T,n,goal:T[3],win,days,left,done:n>=T[3],failed:n<T[3]&&n+left<T[3]}}
-function chCheck(){let ch=false;chL().forEach(c=>{if(c.end)return;const p=chProg(c);if(!p)return;if(p.done){c.end=today();c.ok=true;ch=true;try{playOnce('anim-flag',260)}catch(e){}toast(`🏆 Challenge complete: ${p.T[1]}!`)}else if(p.failed){c.end=today();c.ok=false;ch=true}});if(ch)save()}
+function chCheck(){let ch=false;chL().forEach(c=>{if(c.end)return;const p=chProg(c);if(!p)return;if(p.done){c.end=today();c.ok=true;ch=true;try{playOnce('anim-flag',260);sfx('sfx-celebrate',.7)}catch(e){}toast(`🏆 Challenge complete: ${p.T[1]}!`)}else if(p.failed){c.end=today();c.ok=false;ch=true}});if(ch)save()}
 function vChal(){chCheck();const A=chL().filter(c=>!c.end),D=chL().filter(c=>c.end).slice(-8).reverse();
  $('#bodyc').innerHTML=`<p class="mut" style="margin:0 0 10px;overflow:hidden">${sprigPose('flag',64)}Pick a challenge. Days count automatically from what you log, and you get a little slack for missed days.</p>
  ${A.map(c=>{const p=chProg(c);return`<div class="card"><div class="ex-top"><h3>${chBadge(c.k,40)||p.T[2]+' '}${esc(p.T[1])}</h3><span class="lab">${p.n}/${p.goal}</span></div><div class="bar" style="margin:8px 0"><i style="width:${Math.round(p.n/p.goal*100)}%;background:var(--ok)"></i></div>

@@ -28,11 +28,11 @@ function vYogaPlay(){const S=YG.steps,s=S[YG.i],e=LBY[s.n]||{},nx=S[YG.i+1],left
  <div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button data-act="yprev" ${YG.i?'':'disabled'} aria-label="Previous pose">⏮</button><button class="pri" data-act="ypause">${YG.paused?'▶ Resume':'⏸ Pause'}</button><button data-act="ynext" aria-label="Next pose">⏭</button></div>
  ${nx?`<p class="lab" style="margin:12px 0 0">Next: ${esc(nx.n)}${nx.side?' · '+nx.side:''}</p>`:'<p class="lab" style="margin:12px 0 0">Last pose. Nice work.</p>'}</div>`}
 function yStep(i){const S=YG.steps;if(i>=S.length)return yFinish();YG.i=Math.max(0,i);YG.paused=0;const s=S[YG.i];YG.end=Date.now()+s.sec*1000;
- if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.05,330,.12,4);say(s.n+(s.side?', '+s.side:'')+'. '+((LBY[s.n]||{}).cue||'').split('.')[0]);if(tab==='body'&&bodyMode==='yoga')render()}
+ if(MD.ctx)sfx('sfx-rest',.6,()=>bell(MD.ctx,MD.ctx.currentTime+.05,330,.12,4));say(s.n+(s.side?', '+s.side:'')+'. '+((LBY[s.n]||{}).cue||'').split('.')[0]);if(tab==='body'&&bodyMode==='yoga')render()}
 function yTick(){clearInterval(yIv);yIv=setInterval(()=>{if(!YG)return clearInterval(yIv);if(YG.paused)return;const s=YG.steps[YG.i],left=YG.end-Date.now();const c=$('#yclock'),b=$('#ybar');if(c)c.textContent=fmtClock(left);if(b)b.style.width=Math.min(100,(1-left/(s.sec*1000))*100)+'%';if(left<=0)yStep(YG.i+1)},250)}
 function yStart(f){mctx();if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}const steps=ySteps(f);if(!steps.length){toast('This flow has no poses');return}YG={f,steps,i:0,t0:Date.now()};MD.run=true;soundStart(st.settings.yogaSnd||'drone');keepAwake(true);yStep(0);yTick();render()}
 function yStop(){clearInterval(yIv);MD.run=false;soundStop();keepAwake(false)}
-function yFinish(){const f=YG.f,min=Math.max(1,Math.round((Date.now()-YG.t0)/6e4));yStop();if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,8);YG=null;
+function yFinish(){const f=YG.f,min=Math.max(1,Math.round((Date.now()-YG.t0)/6e4));yStop();if(MD.ctx)sfx('bowl',.9,()=>bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,8));YG=null;
  const d=today(),s={id:nid(),t:Date.now(),date:d,routine:f.name,dur:min,effort:null,note:'',ex:[],pain:null,back:null,cardio:{kind:'Yoga',min,dist:null,du:null}};(st.logs[d.slice(0,7)]=st.logs[d.slice(0,7)]||[]).push(s);save();
  justDone={dur:min,sets:0,prs:0,cardio:'Yoga',sid:s.id,kcal:sessKcal(s)};say('Flow complete. Nice work.');go('home');scrollTo(0,0)}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
