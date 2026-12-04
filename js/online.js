@@ -4,7 +4,7 @@ const ALIASQ=[['spring mix','mixed greens'],['mesclun','mixed greens'],['salad m
 const aliasQ=q=>{q=String(q).toLowerCase();for(const[a,b]of ALIASQ)if(q.includes(a))return q.replace(a,b);return null};
 let offBusy=false,offLast=0,offRes=null;
 function offFood(p){const N=p.nutriments||{};let k100=+N['energy-kcal_100g'];if(!(k100>=0)&&+N.energy_100g>0)k100=+N.energy_100g/4.184;if(!(k100>=0))return null;
- const pr100=+N.proteins_100g||0,name=String([p.brands&&String(p.brands).split(',')[0].trim(),p.product_name].filter(Boolean).join(' ')).replace(/\s+/g,' ').trim().slice(0,90);if(!name)return null;
+ const pr100=+N.proteins_100g||0,name=cleanName(String([p.brands&&String(p.brands).split(',')[0].trim(),p.product_name].filter(Boolean).join(' ')).replace(/\s+/g,' ').trim().slice(0,90));if(!name)return null;
  const sq=+p.serving_quantity,ss=String(p.serving_size||'').replace(/\s+/g,' ').trim().slice(0,40);
  const g=sq>0&&sq<2000?sq:100,por=sq>0&&ss?ss.replace(/\s*\(.*\)\s*$/,'')||ss:'100 g';
  const nv=x=>N[x]!=null&&isFinite(+N[x])?+N[x]*g/100:null,cb=nv('carbohydrates_100g'),fb=nv('fiber_100g'),na=nv('sodium_100g');

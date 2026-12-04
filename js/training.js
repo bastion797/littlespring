@@ -59,7 +59,7 @@ function vBody(){if(!['weight','sleep','back','photos','mind','yoga','care'].inc
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
- const recent=[];for(const f of st.food.slice().reverse()){if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
+ const recent=[];for(const f of st.food.slice().reverse()){tidyEntry(f);if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
  const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?`<div class="bar"><i style="width:${Math.min(100,v/t*100)}%;background:${unit==='kcal'&&v>t?'var(--warn)':'var(--ok)'}"></i></div>`:''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
  <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}${burnHTML(d)}${nutMetersHTML(d)}
@@ -116,7 +116,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='cmon'){const [y,m]=histMonth.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.d),1);histMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');histDay=null;render();return}
  if(a==='bmode'){bodyMode=b.dataset.m;render();return}
  if(a==='fday'){const d=new Date((foodDay||today())+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));foodDay=iso(d)>=today()?null:iso(d);render();return}
- if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;const U=snap();addFood({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p,ml:undefined,...pickNut(r)});save();render();U(r.n+' added');return}
+ if(a==='refood'){const r=vFood.recent[+b.dataset.i];if(!r)return;const U=snap();addFood({id:nid(),d:foodDay||today(),n:r.n,k:r.k,p:r.p,ml:undefined,...pickNut(r),...(r.fk?{fk:r.fk,u:r.u,a:r.a}:{}),...(r.b?{b:r.b,bn:r.bn,q:r.q,rx:r.rx,al:r.al}:{}),nm:r.nm});save();render();U(r.n+' added');return}
  if(a==='delfood'){const U=snap();st.food=st.food.filter(f=>f.id!==b.dataset.id);save();render();U('Food deleted');return}
  if(a==='tmode'){if(T.run&&!await ask('Stop the running timer?','Stop'))return;T.mode=b.dataset.m;tReset();render();return}
  if(a==='tgo'){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}

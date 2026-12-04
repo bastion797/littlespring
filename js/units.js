@@ -58,3 +58,27 @@ function unitCalc(f,u,a){const{U}=unitsFor(f),x=U.find(y=>y.u===u)||U[0],m=x.pm*
 /* map a spoken unit to one this food supports, converting where possible */
 function spokenToUnit(f,su,sa){const{U,def}=unitsFor(f);if(!su)return null;const s={ounce:'oz',ounces:'oz',gram:'g',grams:'g',lbs:'lb',pound:'lb',pounds:'lb',kg:'kg',cups:'cup',tablespoon:'tbsp',tablespoons:'tbsp',teaspoon:'tsp',teaspoons:'tsp'}[su]||su;
  if(U.some(x=>x.u===s))return{u:s,a:sa};if(s==='kg'&&U.some(x=>x.u==='g'))return{u:'g',a:sa*1000};if(s==='lb'&&U.some(x=>x.u==='oz'))return{u:'oz',a:sa*16};return null}
+
+/* ---- clean food names: amounts live in their own fields, not in the name ---- */
+const QCH={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
+function qnum(t){t=String(t).trim();let m=t.match(/^(\d+)\s*([¼½¾⅓⅔⅛])$/);if(m)return +m[1]+QCH[m[2]];if(QCH[t])return QCH[t];m=t.match(/^(\d+)\s+(\d+)\/(\d+)$/);if(m)return +m[1]+m[2]/m[3];m=t.match(/^(\d+)\/(\d+)$/);if(m)return m[1]/m[2];return parseFloat(t)}
+const QRE='(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+\\s*[¼½¾⅓⅔⅛]|[¼½¾⅓⅔⅛]|\\d+(?:\\.\\d+)?)';
+const UWORDS='fl oz|cups?|tbsp|tsp|oz|g|kg|lbs?|ml|l|slices?|pieces?|servings?|scoops?|handfuls?|spoonfuls?|glass(?:es)?|mugs?|bottles?|cans?|shots?|bites?|plates?|(?:small|medium|large) bowls?|palm-size portions?|fist-size portions?|thumb-size portions?|packs?|packets?|pouches?|containers?|cartons?';
+function cleanName(s){let n=String(s||'').replace(/\s+/g,' ').trim();
+ n=n.replace(new RegExp('^'+QRE+'(?:\\s*(?:×|x\\b)\\s*|\\s+(?:('+UWORDS+')\\b\\.?\\s+(?:of\\s+)?)?)(?=\\S)','i'),'');
+ n=n.replace(new RegExp('[\\s,\\-–]*\\(?\\s*'+QRE+'\\s*(?:fl\\.? ?oz|oz|g|kg|ml|l|lb|lbs|ct|count|pk|pack|pieces?|servings?)\\.?\\s*(?:bag|bottle|can|pack|box|cup|container|pouch|bar)?\\s*\\)?$','i'),'');
+ n=n.replace(/[\s,\-–]+$/,'').trim();return n||String(s||'').trim()}
+function amtLabel(e){if(!e)return'';if(e.fk&&e.u){const a=+e.a||1;return SIZEU.includes(e.u)?`${fmtA(a)} ${e.u}`:`${fmtA(a)} ${unitLabel(e.u,a)}`}
+ const q=+e.q||1;if(e.rx)return`${fmtA(q)} serving${q===1?'':'s'}`;if(e.al)return`${fmtA(q)} ${unitLabel(e.al,q)}`;return q===1?'':`× ${fmtA(q)}`}
+function setN(e){const a=amtLabel(e),nm=e.nm||e.n;e.n=a?(a.startsWith('×')?nm+' '+a:a+' '+nm):nm;return e}
+/* turn an old-style entry name like "2 cups White rice (cooked)" into a clean name plus an amount */
+function tidyEntry(e){if(!e||e.nm)return e;
+ if(e.fk){e.nm=cleanName(e.fk);return setN(e)}
+ if(e.bn&&e.b){e.nm=cleanName(e.bn);return setN(e)}
+ const n=String(e.n||'');let m=n.match(new RegExp('^'+QRE+'(?:\\s*(×)\\s*|\\s+(?:('+UWORDS+')\\b\\.?\\s+(?:of\\s+)?)?)(\\S.*)$','i'));
+ if(m){const q=qnum(m[1]);let u=m[3]?m[3].toLowerCase():'',rest=m[4].trim();
+  let sz=rest.match(/^(.*) \((medium|large|small|serving|regular)\)$/);if(m[2]&&sz){rest=sz[1];u=sz[2]}
+  const f=q>0&&FOODS.find(y=>y[0]===rest);
+  if(f&&u){const U=unitsFor(f).U,uu=U.find(x=>x.u===u||x.u+'s'===u||x.u===u.replace(/s$/,'')||x.u===u.replace(/es$/,''));if(uu){e.fk=f[0];e.u=uu.u;e.a=q;e.nm=cleanName(f[0]);return setN(e)}}
+  if(q>0&&isFinite(q)){const b={k:(+e.k||0)/q,p:(+e.p||0)/q};NUTK.forEach(([k])=>{if(e[k]!=null)b[k]=+e[k]/q});e.b=b;e.q=q;e.nm=cleanName(rest);if(u)e.al=u==='glasses'?'glass':/ies$/.test(u)?u.replace(/ies$/,'y'):/(slices|pieces|servings|scoops|cups|links|strips|eggs|wings|sticks|bars|tortillas|nuggets|mugs|cans|bottles|plates|bites|handfuls|spoonfuls|bowls|portions|lbs|packs|packets|pouches|containers|cartons)$/.test(u)?u.replace(/s$/,''):u;e.bn=e.nm;return setN(e)}}
+ e.nm=cleanName(n);if(!e.b){e.b={k:+e.k||0,p:+e.p||0,...pickNut(e)};e.q=1;e.bn=e.nm}return setN(e)}
