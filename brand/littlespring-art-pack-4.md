@@ -1,6 +1,7 @@
 # Littlespring art pack 4: tab banners and high-resolution Sprig
 
-Two parts:
+Three parts:
+- **Part C (start here):** section scenes in the same style as the Meditate pond art.
 - **Part A:** six tab banner scenes. These are still images, which ChatGPT can make.
 - **Part B:** Sprig animations redrawn at high resolution with locked framing. These are sprite sheets, not video.
 
@@ -90,3 +91,38 @@ Zip each animation's frames separately (`idle.zip`, `cheer.zip`, …) and the si
 - consistent framing
 - adding in-between frames to 24–30 fps
 - lossless WebP at 400–512 px display size, sharp on high-density phone screens
+
+---
+
+## Part C: Section scenes like the Meditate art
+
+These match the Meditate pond scene: a full little painted world inside a soft, cloud-shaped vignette, with Sprig as the star. Each one sits at the top of its tab's main section, the way the pond sits on Meditate.
+
+Attach **mind.webp** (the pond scene) as the style reference along with Sprig.
+
+**Format for all of them:**
+- 1800 × 1200 px (3:2), exported as PNG.
+- The scene is painted inside a **soft, puffy cloud-shaped vignette** that fades or rounds off at the edges, exactly like the pond scene. Everything outside the cloud is flat **#FF00FF magenta**, so I can cut it out cleanly.
+- Sprig sits in the **left-center third**, about the same size as in the pond scene. Its pot is about 260 px wide.
+- Warm, glowing light; a few small foreground details (flowers, stones, leaves) overlapping the cloud edge for depth.
+- No text, no words on signs or posters.
+
+**Request template** (after the style block):
+
+> Paint a scene in exactly the same style, framing and cloud-shaped vignette as the attached pond scene, 1800×1200, with flat #FF00FF magenta outside the cloud. Sprig (match the attached reference exactly) is the main character, about the same size and position as in the pond scene. Scene: …
+
+| File name | Where it shows | Scene |
+|---|---|---|
+| `scene-train.png` | Train → Today | Sprig on a grassy hilltop at sunrise beside a tiny wooden dumbbell rack and a coiled jump rope, mid-flex with one leaf raised, a little sweat sparkle. Orange and pink sky, distant hills, a winding path. |
+| `scene-eat.png` | Eat → Food log | Sprig in a tiny chef hat at a wooden kitchen counter by an open window, stirring a steaming pot. Baskets of tomatoes, carrots and herbs, a loaf of bread, warm lamplight, a garden visible outside. |
+| `scene-body.png` | Body → Weight | Sprig doing a gentle side stretch on a small mat in a sunlit greenhouse, surrounded by potted plants and hanging vines, soft morning light through glass panes. |
+| `scene-sleep.png` | Body → Sleep | Sprig asleep in its pot tucked under a tiny knitted blanket on a windowsill, crescent moon and stars outside, a small glowing nightlight mushroom, deep blue and violet tones. |
+| `scene-yoga.png` | Body → Yoga | Sprig balancing in a tree pose (one leaf up) on a mossy rock by a waterfall, mist and ferns, soft green and teal light. |
+| `scene-mood.png` | Mind → Mood | Sprig sitting on a hill under a sky that shifts from a little rain cloud on one side to a rainbow and sun on the other, wildflowers in the grass. |
+| `scene-habits.png` | Mind → Habits | Sprig watering a small row of seedlings in a garden bed, each seedling a little bigger than the last, a watering can and stepping stones, late afternoon gold light. |
+| `scene-hub.png` | Hub → Overview | Sprig as a friendly little doctor with a tiny stethoscope and clipboard on a cozy porch of a small cottage clinic, a heart-shaped wreath on the door (no words), flower boxes, soft coral sunset. |
+| `scene-me.png` | Me → Settings | Sprig waving from a cozy treehouse window, a shelf of small trophies and ribbons inside, a string of warm fairy lights, lavender evening sky. |
+
+Start with **Train, Eat, Body and Hub** so every tab has a scene; Sleep, Yoga, Mood, Habits and Me can follow.
+
+When you upload them, I'll cut out the magenta, size them like the pond scene, and place each one at the top of its section.
