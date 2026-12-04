@@ -308,13 +308,14 @@ V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 let fdSel=null,fdU=null,fdA=null;
 function fdEditor(f,i){const{U,def}=unitsFor(f);if(!fdU||!U.some(x=>x.u===fdU)){fdU=def.u;fdA=def.a}const c=unitCalc(f,fdU,fdA);
- return`<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input id="fda" inputmode="decimal" value="${esc(fmtA(fdA))}" aria-label="Amount" style="width:76px;text-align:center"><select id="fdu" aria-label="Unit" style="flex:1">${unitOpts(U,fdU)}</select></div>
+ return`<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input id="fda" inputmode="decimal" value="${esc(fmtA(fdA))}" aria-label="Amount" style="width:76px;text-align:center"><select id="fdu" aria-label="Unit" style="flex:1">${unitOpts(U,fdU)}</select></div><div class="row" style="gap:4px;margin-top:6px;flex-wrap:wrap">${[[.25,'¼'],[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2'],[3,'3']].map(([v,l])=>`<button class="chip${+fdA===v?' on':''}" data-act="fdqa" data-v="${v}" style="min-width:44px;min-height:36px;padding:0 10px">${l}</button>`).join('')}</div>
  <div class="row" style="justify-content:space-between;margin-top:6px"><b id="fdc">${c.k} kcal · ${c.p} g protein</b><span class="row" style="gap:4px"><button class="ghost" data-act="fdx">Cancel</button><button class="pri" data-act="fdadd" data-i="${i}">Add</button></span></div>`}
 function fdCalcShow(){const f=FOODS[fdSel],e=$('#fdc');if(f&&e){const c=unitCalc(f,fdU,fdA);e.textContent=c.k+' kcal · '+c.p+' g protein'}}
 V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='fda'){fdA=Math.max(0,num(t.value)||0);fdCalcShow()}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='fdu'){const f=FOODS[fdSel],{U}=unitsFor(f),o=U.find(x=>x.u===fdU),nw=U.find(x=>x.u===t.value);
  if(o&&nw&&o.g&&nw.g)fdA=Math.round(fdA*o.g/nw.g*100)/100;else if(nw){const{def}=unitsFor(f);fdA=nw.u===def.u?def.a:1}fdU=t.value;const a=$('#fda');if(a)a.value=fmtA(fdA);fdCalcShow()}});
-V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdsel],[data-act=fdx],[data-act=fdadd]');if(!b)return;const a=b.dataset.act,q=($('#fdq')||{}).value||'';
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fdsel],[data-act=fdx],[data-act=fdadd],[data-act=fdqa]');if(!b)return;const a=b.dataset.act,q=($('#fdq')||{}).value||'';
+ if(a==='fdqa'){fdA=+b.dataset.v;const x=$('#fda');if(x)x.value=fmtA(fdA);document.querySelectorAll('[data-act=fdqa]').forEach(y=>y.classList.toggle('on',+y.dataset.v===fdA));fdCalcShow();return}
  if(a==='fdsel'){fdSel=+b.dataset.i;fdU=null;fdA=null}else if(a==='fdx'){fdSel=null}
  else{const f=FOODS[+b.dataset.i];if(!f||!(fdA>0)){toast('Enter an amount');return}const c=unitCalc(f,fdU,fdA),U=snap();rememberFood(f);addFood({id:nid(),d:foodDay||today(),n:unitName(f,c.u,fdA),k:c.k,p:c.p,...c.nut});save();fdSel=null;render();const i=$('#fdq');if(i){i.value=q}U(f[0]+' logged')}
  const r=$('#fdres');if(r)r.innerHTML=foodResults(q);if(a==='fdsel')setTimeout(()=>{const x=$('#fda');x&&x.focus();x&&x.select()},30)});

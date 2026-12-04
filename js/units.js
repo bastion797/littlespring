@@ -17,6 +17,25 @@ function parseMeas(lbl){lbl=String(lbl||'').trim();const m=lbl.match(/^(\d+\s+\d
  return{kind:'p',n:n||1,u:p}}
 /* All units a food can be measured in, each with kcal and protein for ONE unit. Default unit/amount = the food's listed portion. */
 const UCACHE=new WeakMap();
+/* Everyday portions (estimates), offered alongside real measurements */
+const EVR=[
+ ['palm-size portion',100,/chicken|beef|steak|pork|turkey|salmon|tuna steak|fish|cod|tilapia|shrimp|tofu|tempeh|lamb|ham\b|meatball|chop|fillet|breast|thigh/i],
+ ['fist-size portion',150,/rice|pasta|noodle|spaghetti|quinoa|couscous|potato|oat|cereal|grain|farro|barley|beans|lentil|chickpea|mashed|fries/i],
+ ['small bowl',150,/soup|stew|chili|cereal|oatmeal|oats|yogurt|rice|pasta|noodle|salad|curry|porridge|berries|fruit|ice cream|beans|lentil/i],
+ ['medium bowl',250,/soup|stew|chili|cereal|oatmeal|oats|yogurt|rice|pasta|noodle|salad|curry|porridge|ramen|pho|poke|bowl/i],
+ ['large bowl',400,/soup|stew|chili|rice|oatmeal|pasta|noodle|salad|ramen|pho|poke|bowl|curry|cereal/i],
+ ['plate',350,/pasta|rice|noodle|curry|stir|fried|lasagna|casserole|enchilada|burrito|stew|dinner|meal|mac|risotto|paella|salad|spaghetti/i],
+ ['handful',30,/nut|almond|cashew|peanut|pistachio|walnut|pecan|trail mix|seed|berr|grape|cherr|chip|pretzel|popcorn|cracker|raisin|dried|spinach|greens|lettuce|arugula|spring mix|cereal|granola|candy|m&m|olive|tomato|carrot/i],
+ ['slice',30,/bread|toast|loaf|baguette|sourdough|rye|brioche/i],['slice',110,/pizza/i],['slice',80,/cake|pie|cheesecake|banana bread|brownie|quiche/i],['slice',20,/cheese|cheddar|swiss|provolone|american|gouda|mozzarella|pepper jack/i],['slice',15,/turkey breast|deli|ham|salami|bologna|roast beef|pepperoni|prosciutto|bacon/i],['slice',150,/watermelon|cantaloupe|melon|honeydew/i],
+ ['scoop',70,/ice cream|gelato|sorbet|frozen yogurt|sherbet/i],
+ ['thumb-size portion',15,/butter|peanut butter|almond butter|nut butter|cheese|oil|mayo|cream cheese|nutella|hummus/i],
+ ['spoonful',15,/sauce|dressing|jam|jelly|honey|syrup|ketchup|salsa|guacamole|hummus|sour cream|dip|pesto|mayo|sugar|nut butter|peanut butter/i],
+ ['bite',10,/.*/]];
+const EVV=[['glass',240,/milk|juice|water|soda|tea|lemonade|smoothie|shake|kombucha|beer|wine|drink|kefir|coconut water/i],['mug',300,/coffee|tea|latte|cocoa|hot chocolate|cappuccino|broth|chai|matcha/i],['bottle',500,/water|soda|juice|kombucha|drink|tea|sports|gatorade/i],['can',355,/soda|beer|seltzer|sparkling|energy|cola|sprite|red bull|monster|coke|pepsi/i],['shot',30,/espresso|liquor|vodka|whiskey|tequila|rum|gin/i]];
+function everyday(f,G,pt,add){const n=f[0],sec=f[4]||'',T=n+' '+sec;
+ if(pt!=null){EVV.forEach(([u,ml,re])=>{if(re.test(n))add(u,pt*ml/5,0)});if(/Drinks/.test(sec)||/milk|juice|coffee|tea|water|soda|beer|wine/i.test(n))return}
+ const done=new Set();EVR.forEach(([u,g,re])=>{if(done.has(u))return;const meat=/Meat & fish/.test(sec);if(u==='palm-size portion'&&(!(meat||re.test(n))||/soup|stew|salad|sandwich|pizza|wrap|burger|nugget|broth|sauce|bowl|noodle|rice|pie|dip/i.test(n)))return;if(u!=='palm-size portion'&&!re.test(u==='handful'&&/Produce/.test(sec)&&/greens|lettuce|spinach|berr|grape|tomato|carrot/i.test(n)?n:n))return;
+  if(u==='thumb-size portion'&&/pizza|sandwich|burger|pasta|cake|soup|salad|toast|bagel|wrap|taco|burrito|mac/i.test(n))return;if(u==='handful'&&/butter|oil|sauce|milk|juice|flour|soup/i.test(n))return;if(u==='bite'&&/soup|stew|broth|milk|juice|drink|sauce|oil/i.test(n))return;if(u==='bite'&&!/cake|cookie|pie|brownie|candy|chocolate|cheese|pizza|bread|sandwich|burger|bar|muffin|donut|steak|chicken/i.test(n))return;done.add(u);add(u,g/G,g)})}
 function unitsFor(f){if(UCACHE.has(f))return UCACHE.get(f);const r=unitsFor0(f);UCACHE.set(f,r);return r}
 function unitsFor0(f){const U=[],add=(u,pm,g)=>{if(!isFinite(pm)||pm<=0||U.some(x=>x.u===u))return;U.push({u,pm,k:f[2]*pm,p:f[3]*pm,g:g||0})};
  const b=parseMeas(f[1]),G=f[5]||CURG[f[0]]||(b.kind==='w'?b.g:0);
@@ -26,12 +45,13 @@ function unitsFor0(f){const U=[],add=(u,pm,g)=>{if(!isFinite(pm)||pm<=0||U.some(
   if(m.kind==='v'){if(pt==null)pt=pmM/m.t}else if(m.kind==='p')add(m.u,pmM/m.n,g?g/m.n:0)});
  if(pt!=null){const V=[['cup',48],['tbsp',3],['tsp',1]];if(b.u==='fl oz'||/milk|juice|coffee|tea|water|shake|soda|drink|beer|wine|latte/i.test(f[0]))V.push(['fl oz',6]);V.forEach(([u,t])=>add(u,pt*t))}
  if(G){add('oz',28.35/G,28.35);add('g',1/G,1);if(f[4]==='Meat & fish'||/chicken|beef|pork|turkey|salmon|steak/i.test(f[0]))add('lb',453.6/G,453.6)}
+ if(G)everyday(f,G,pt,add);
  if(!U.length)add('serving',1);
  const dU=b.u,def=U.find(x=>x.u===dU)?{u:dU,a:b.n}:{u:U[0].u,a:1};
  return{U,def}}
-const unitLabel=(u,a)=>{if(['g','oz','lb','tbsp','tsp','fl oz','medium','large','small'].includes(u))return u;return a>1&&!/s$/.test(u)?(u==='patty'?'patties':u+'s'):u};
+const unitLabel=(u,a)=>{if(['g','oz','lb','tbsp','tsp','fl oz','medium','large','small'].includes(u))return u;if(/portion$/.test(u))return a>1?u.replace(/portion$/,'portions'):u;if(/bowl$|glass$|^bite$|^scoop$|^slice$|^plate$|^mug$|^bottle$|^shot$/.test(u))return a>1?(u==='glass'?'glasses':u+'s'):u;if(u==='handful')return a>1?'handfuls':u;if(u==='spoonful')return a>1?'spoonfuls':u;return a>1&&!/s$/.test(u)?(u==='patty'?'patties':u+'s'):u};
 const fmtA=a=>{const r=Math.round(a*100)/100;return typeof fmtQ==='function'?fmtQ(r):String(r)};
-function unitOpts(U,cur){return U.map(x=>`<option value="${esc(x.u)}" ${x.u===cur?'selected':''}>${esc(x.u)}${x.g&&!['g','oz','lb'].includes(x.u)?' ('+Math.round(x.g)+' g)':''}</option>`).join('')}
+function unitOpts(U,cur){return U.map(x=>`<option value="${esc(x.u)}" ${x.u===cur?'selected':''}>${esc(x.u)}${x.g&&!['g','oz','lb'].includes(x.u)?(EVR.some(e=>e[0]===x.u)?' (~'+Math.round(x.g)+' g)':' ('+Math.round(x.g)+' g)'):''}</option>`).join('')}
 const SIZEU=['medium','large','small','serving','regular'];
 function unitName(f,u,a){return SIZEU.includes(u)?`${fmtA(a)} × ${f[0]} (${u})`:`${fmtA(a)} ${unitLabel(u,a)} ${f[0]}`}
 function unitCalc(f,u,a){const{U}=unitsFor(f),x=U.find(y=>y.u===u)||U[0],m=x.pm*a;return{k:Math.round(f[2]*m),p:Math.round(f[3]*m*10)/10,u:x.u,nut:nutObj(nutOf(f),m)}}
