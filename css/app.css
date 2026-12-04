@@ -718,7 +718,7 @@ label.row:has(> input[type=checkbox]) > span,label.row:has(> input[type=radio]) 
 .gtint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
 .gt-dawn{background:linear-gradient(#ffd7b8,transparent 60%);opacity:.35}.gt-sunset{background:linear-gradient(#ffa070,#ffcfa0);opacity:.32}
 .gt-night{background:#2a3570;opacity:.5}.gt-day{display:none}
-.gsprig2{position:absolute;left:49%;top:74%;z-index:2;width:calc(var(--gh)*.17);transform:translate(-50%,-100%);pointer-events:auto}
+.gsprig2{position:absolute;left:49%;top:77%;z-index:2;width:calc(var(--gh)*.24);transform:translate(-50%,-100%);pointer-events:auto}
 .gsprig2 .sprig-av{width:100%!important;height:auto!important;aspect-ratio:1;margin:0;display:block}
 .m-sway{animation:gsway 4.5s ease-in-out infinite}.m-bob{animation:gbob 3.2s ease-in-out infinite}.m-breath{animation:gbreath 4s ease-in-out infinite}
 .m-drift{animation:gdrift 7s ease-in-out infinite}.m-float{animation:gfloat 6s ease-in-out infinite}.m-kite{transform-origin:20% 100%;animation:gkite 5s ease-in-out infinite}
