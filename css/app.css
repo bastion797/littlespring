@@ -427,3 +427,5 @@ h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
 .lv-in .pri{position:relative;background:#fff;color:#C2401C;min-height:46px;padding:0 28px;font-size:16px}
 .lv-grow{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}.lv-grow img{width:64px;height:64px;object-fit:contain;background:rgba(255,255,255,.85);border-radius:50%;padding:4px}
 @media(prefers-reduced-motion:reduce){.lv-rays,.lv-num{animation:none}}
+.sprig-bubble.pop{animation:bubpop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bubpop{from{transform:scale(.96);opacity:.6}to{transform:none;opacity:1}}

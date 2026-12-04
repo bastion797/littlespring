@@ -88,8 +88,10 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]'
  if(fx){fx.innerHTML=['💚','✨','🌱','✨','💛'].map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
  try{sfx('sfx-sparkle',.5);navigator.vibrate&&navigator.vibrate(15)}catch(e){}
  const card=b.closest('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
-  clearTimeout(sprigHTML._r);sprigHTML._r=setTimeout(()=>{if(tab==='home'){const y=scrollY;render();scrollTo(0,y)}},2500);
-  bub.querySelector('.sb-hi').textContent=sprigSay}
+  // update only the bubble, dots and side cards in place; Sprig and the rest of Home stay as they are
+  const tmp=document.createElement('div');tmp.innerHTML=sprigHTML();const n=tmp.firstElementChild;
+  ['.sprig-bubble','.sprig-dots','.sprig-more'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
+  bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}
  save()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
