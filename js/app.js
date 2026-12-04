@@ -1,7 +1,7 @@
 /* Littlespring · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
-const GROUPS={home:['home'],train:['workout','plan','library','history','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report']};
-const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'timer',l:'Timer'}],
+const GROUPS={home:['home'],train:['workout','plan','library','history','progress','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report']};
+const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'progress',l:'Progress'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
  body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
  hub:[{p:'hub',l:'Overview',hm:'over'},{p:'hub',l:'Stats & reports',hm:'stats'},{p:'hub',l:'Challenges',hm:'chal'},{p:'hub',l:'Vitals',hm:'vitals'}],
@@ -161,7 +161,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.1',APP_NOTE='Home text now changes color with the scene so it’s easy to read at any time of day';
+const APP_VER='11.2',APP_NOTE='New in Train → Progress: muscle map, strength charts, records, streak shields and a plate calculator. Plus supersets and share cards';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

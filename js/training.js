@@ -255,7 +255,7 @@ V0.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='wmode'){draft.mode=b.dataset.m;st.settings.wmode=b.dataset.m;if(draft.mode==='guided'){const f=firstOpen();draft.cur=f<0?draft.ex.length:f}lsSet(LSD,draft);save();render();return}
  if(a==='gjump'){if(draft.wu==='todo')draft.wu='done';draft.cur=Math.max(0,Math.min(draft.ex.length,+b.dataset.i));lsSet(LSD,draft);render();scrollTo(0,0);return}
- if(a==='gdone'){const c=draft.cur??0,e=draft.ex[c];if(!e)return;const j=e.sets.findIndex(x=>!x.done);if(j<0)return;e.sets[j].done=true;lsSet(LSD,draft);render();{const jn=e.sets.findIndex(x=>!x.done);let nx='';if(jn>=0)nx='Set '+(jn+1)+', '+e.name;else{const n2=draft.ex.findIndex((q,i)=>i>c&&q.sets.some(x=>!x.done)),q=draft.ex[n2>=0?n2:firstOpen()];nx=q?'Next up, '+q.name:''}if(firstOpen()>=0)startRest(0,'Rest',nx)}return}
+ if(a==='gdone'){const c=draft.cur??0,e=draft.ex[c];if(!e)return;const j=e.sets.findIndex(x=>!x.done);if(j<0)return;e.sets[j].done=true;lsSet(LSD,draft);if(typeof ssPartner==='function'){const pi=ssPartner(draft.ex,c);if(pi!=null&&draft.ex[pi].sets.some(x=>!x.done)){draft.cur=pi;lsSet(LSD,draft);render();if(e.ss)toast('Superset: straight to '+draft.ex[pi].name);else startRest(0,'Rest','Superset: back to '+draft.ex[pi].name);return}}render();{const jn=e.sets.findIndex(x=>!x.done);let nx='';if(jn>=0)nx='Set '+(jn+1)+', '+e.name;else{const n2=draft.ex.findIndex((q,i)=>i>c&&q.sets.some(x=>!x.done)),q=draft.ex[n2>=0?n2:firstOpen()];nx=q?'Next up, '+q.name:''}if(firstOpen()>=0)startRest(0,'Rest',nx)}return}
  if(a==='gnext'){const c=draft.cur??0;let n=draft.ex.findIndex((e,i)=>i>c&&e.sets.some(x=>!x.done));if(n<0)n=firstOpen();draft.cur=n<0?draft.ex.length:n;lsSet(LSD,draft);render();scrollTo(0,0);return}
  if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);render();return}
  if(a==='scan'){openScan();return}
@@ -488,7 +488,7 @@ function altHTMLw(){const P=st.plan.name;
  <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
  <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}
 function mkDraftEx(p){const l=lastFor(p.name),lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
- return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
+ return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,ss:!!p.ss,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}}
 function swapOpts(e){const cat=(LBY[e.name]||{}).cat,g=GRP[cat]||cat,have=new Set(draft.ex.map(x=>x.name));
  return LIB.filter(x=>cat&&(GRP[x.cat]||x.cat)===g&&!have.has(x.name)&&eqOK(x)).map(x=>({x,sc:(PRI[x.name]??1)*2+(x.cat===cat?1:0)+(!!x.weighted===!!e.weighted?1:0)})).sort((a,b)=>b.sc-a.sc).slice(0,6).map(o=>o.x)}
 function swapPanel(i){if(draft.swapOpen!==i)return '';const e=draft.ex[i],O=swapOpts(e);

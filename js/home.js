@@ -14,7 +14,7 @@ function render(){
  const grp=curGroup();lastPage[grp]=tab;
  document.querySelectorAll('nav.tabs a').forEach(a=>{const g=a.dataset.t;a.setAttribute('href','#'+(lastPage[g]||GROUPS[g][0]));if(g===grp)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const S=subsOf(grp),sn=$('#subnav');sn.innerHTML=(typeof tabHeroHTML==='function'?tabHeroHTML(grp):'')+(S.length?`<div class="subnav"><div class="scrollx">${S.map(x=>`<button class="chip" data-act="sub" data-p="${x.p}" data-mm="${x.mm||''}" data-bm="${x.bm||''}" data-nm="${x.nm||''}" data-hm="${x.hm||''}" aria-pressed="${subActive(x)}">${x.l}</button>`).join('')}</div></div>`:'');
- chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport,garden:vGarden}[tab])();if(typeof sceneInsert==='function')sceneInsert();
+ chartFns=[];({home:vHome,workout:vWorkout,library:vLibrary,meals:vMeals,history:vHistory,body:vBody,hub:vHubPage,timer:vTimer,plan:vPlan,food:vFoodPage,me:vMe,mind:vMindTab,report:vReport,garden:vGarden,progress:vProgress}[tab])();if(typeof sceneInsert==='function')sceneInsert();
 }
 function ring(n,t){const p=Math.min(1,n/t),C=2*Math.PI*42;
  return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${n} of ${t} workouts this week"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="10"/>${p>0?`<circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="59" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="Barlow Condensed,Arial Narrow,sans-serif">${n}/${t}</text></svg>`}
@@ -53,7 +53,7 @@ function vHome(){
  $('#view').innerHTML=`<section class="hero">${heroLayers()}<div class="hero-in"><div>
  <div class="eyebrow">This week</div>
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
- <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}</p>${heroLevelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
+ <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}${(()=>{try{const I=streakInfo();return I.shields?` <span class="shl" title="Streak shields">${'🛡️'.repeat(I.shields)}</span>`:''}catch(e){return''}})()}</p>${heroLevelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
  ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
@@ -67,7 +67,7 @@ let wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&doc
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&draft&&tab==='workout')keepAwake(true)});
 function startDraft(src){const P0=src||{name:st.plan.name,ex:st.plan.ex};
  draft={mode:st.settings.wmode||'guided',cur:0,wu:wuOn()&&wuPick('wu').length?'todo':'done',cd:'todo',start:Date.now(),date:today(),routine:P0.name||'',back:null,effort:null,note:'',ex:P0.ex.map(p=>{const l=lastFor(p.name);const lw=l?Math.max(...l.sets.filter(s=>s.done).map(s=>+s.w||0)):p.w;
-  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
+  return{name:p.name,unit:p.unit,weighted:p.weighted,tsets:p.sets,treps:p.reps,cue:p.cue,ss:!!p.ss,sug:suggest(p),sugR:suggestR(p),sugWhy:(suggestInfo(p)||{}).why,sets:Array.from({length:p.sets},()=>({w:p.weighted?lw:'',r:p.reps,done:false}))}})};
  lsSet(LSD,draft);
 }
 const repLabel=u=>u==='sec'?'sec':u==='min'?'min':'reps';
@@ -87,11 +87,11 @@ function guidedHTML(u){
  if(wuT)return pills+wuCard('wu');
  if(c>=N)return pills+`<h2 style="margin:16px 0 4px">${allDone?'All sets done. Nice work.':'Wrap up'}</h2>${allDone?'':'<p class="mut">Some sets aren’t ticked. You can still save what you did.</p>'}`+(wuOn()?wuCard('cd'):'')+finishCard();
  const e=draft.ex[c],j=e.sets.findIndex(s=>!s.done),done=j<0,s=e.sets[done?e.sets.length-1:j];
- return pills+`<section class="ex gex" data-x="${c}"><div class="ex-top"><h2>${esc(e.name)}</h2><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>
+ return pills+`<section class="ex gex" data-x="${c}"><div class="ex-top"><h2>${esc(e.name)}</h2><span class="tgt">${esc(tgtTxt({sets:e.tsets,reps:e.treps,unit:e.unit}))}</span></div>${typeof ssLabel==='function'?ssLabel(draft.ex,c):''}
  ${picHTML(e.name)}<p class="cue">${esc(e.cue)} <a href="${yt(e.name)}" target="_blank" rel="noopener">Demo video</a></p>
  ${(e.sug||e.sugR)&&!done?`<button class="chip coachchip" data-act="sug" data-i="${c}">🎯 ${esc(e.sugWhy||'You hit every rep last time. Try')} ${esc(e.sug||e.sugR)} ${e.sug?u:esc(repLabel(e.unit))}</button>`:''}
  ${done?`<div class="gdone"><b>✓ All ${e.sets.length} sets done</b></div>${feelRow(e,c)}<button class="pri wide" data-act="gnext" style="margin-top:12px">${firstOpen()<0?'Finish workout':'Next exercise'} ›</button>`
- :`<div class="gset-h">Set ${j+1} of ${e.sets.length}</div>
+ :`<div class="gset-h">Set ${j+1} of ${e.sets.length}${e.weighted?`<button class="ghost plbtn" data-act="plates" data-w="${esc(s.w)}">🏋️ Plates</button>`:''}</div>
   <div class="set gset ${e.weighted?'':'bw'}" data-i="${c}" data-j="${j}">${e.weighted?stp('w',s.w,u,'Weight'):''}${stp('r',s.r,repLabel(e.unit),repLabel(e.unit))}</div>
   ${e.unit==='sec'?`<button class="wide" data-act="hold" data-i="${c}" style="margin-top:10px">⏱ Start ${esc(num(s.r)||e.treps)} s timer</button>`:''}
   <button class="pri wide" data-act="gdone" style="margin-top:10px">✓ Done with set ${j+1}</button>`}
@@ -252,13 +252,13 @@ function vPlan(){
  $('#view').innerHTML=`<div class="wrap"><h1>Your plan</h1>
  <label class="f"><span>Routine name</span><input data-s="name" value="${esc(P.name||'')}"></label>
  <p class="mut" style="font-size:14px">Changes apply to your next workout. Past workouts stay as logged.</p>
- ${P.ex.map((e,i)=>`<div class="pe" data-i="${i}"><label class="f" style="margin-top:0"><span>Exercise</span><input data-p="name" value="${esc(e.name)}"></label>
+ ${P.ex.map((e,i)=>`<div class="pe${e.ss?' ssa':''}${i>0&&P.ex[i-1].ss?' ssb2':''}" data-i="${i}">${i>0&&P.ex[i-1].ss?'<div class="sstag">⇄ Superset with the one above: do one set of each, then rest</div>':''}<label class="f" style="margin-top:0"><span>Exercise</span><input data-p="name" value="${esc(e.name)}"></label>
  <div class="g3"><label class="f"><span>Sets</span><input data-p="sets" inputmode="numeric" value="${esc(e.sets)}"></label><label class="f"><span>Reps / time</span><input data-p="reps" inputmode="numeric" value="${esc(e.reps)}"></label>
  <label class="f"><span>Counted as</span><select data-p="unit">${['reps','per side','sec','min'].map(o=>`<option ${o===e.unit?'selected':''}>${o}</option>`).join('')}</select></label></div>
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
  <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
- <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label><button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
+ <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${i<P.ex.length-1?`<button class="ghost" data-act="sspair" aria-pressed="${!!e.ss}">${e.ss?'⇄ Paired with next':'⇄ Pair with next'}</button>`:''}<button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
  <button class="ghost del" data-act="reset" style="margin-top:12px">Reset plan to Full Body A</button>
@@ -268,7 +268,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub','garden'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub','garden','progress'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){

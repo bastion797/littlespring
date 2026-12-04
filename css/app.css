@@ -646,3 +646,30 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 .hs.ht-day::after{background:linear-gradient(105deg,rgba(20,45,90,.5) 0%,rgba(20,45,90,.22) 45%,rgba(20,45,90,0) 72%)!important}
 .hs.ht-morning::after{background:linear-gradient(105deg,rgba(255,246,236,.72) 0%,rgba(255,246,236,.4) 45%,rgba(255,246,236,0) 72%)!important}
 .hero:has(.hs) .lvl .lbar{background:color-mix(in srgb,var(--on) 28%,transparent)}.hero:has(.hs) .lvl .lbar i{background:var(--on)}
+/* Muscle map */
+.mrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.musvg{width:min(320px,100%);flex:none}
+.musvg .msil *{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.musvg .mu{stroke:var(--bg);stroke-width:1.5;transition:fill .3s}
+.mu.ml0{fill:color-mix(in srgb,var(--ink) 16%,transparent)}.mu.ml1{fill:#F6C19B}.mu.ml2{fill:#EE8B52}.mu.ml3{fill:#C2401C}
+.mlab{font-size:11px;fill:var(--mut);font-weight:600}
+.mside{flex:1;min-width:200px;font-size:15px}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut)}.mleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.mleg i.ml0{background:color-mix(in srgb,var(--ink) 16%,transparent)}.mleg i.ml1{background:#F6C19B}.mleg i.ml2{background:#EE8B52}.mleg i.ml3{background:#C2401C}
+/* strength chart */
+.lchart{width:100%;height:auto;margin-top:8px}.lax{stroke:var(--line)}.ltx{font-size:10px;fill:var(--mut)}
+.lline{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.lfill{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.ldot{fill:var(--acc)}
+.prr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.prr:first-of-type{border-top:0}
+.prr>span{display:flex;flex-direction:column;min-width:0}.prr .lab{font-size:13px}
+/* plate calculator */
+#plates{position:fixed;inset:0;z-index:55;background:rgba(20,8,4,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.plbox{background:var(--bg);color:var(--ink);border-radius:20px;padding:16px;width:100%;max-width:440px}
+.plviz{display:flex;align-items:center;gap:3px;margin-top:12px;min-height:140px;overflow-x:auto}
+.plbar{width:64px;height:14px;border-radius:4px;background:linear-gradient(#bbb,#888);flex:none}
+.plate{flex:none;width:24px;height:var(--h);border-radius:5px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.plbtn{min-height:32px;padding:0 10px;font-size:13px;margin-left:10px}
+/* supersets */
+.ssb{display:inline-block;margin:2px 0 6px;font-size:13px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:3px 10px}
+.pe.ssa{border-left:4px solid var(--acc);border-bottom-left-radius:0;margin-bottom:0}.pe.ssb2{border-left:4px solid var(--acc);border-top-left-radius:0}
+.sstag{font-size:13px;font-weight:700;color:var(--acc);margin:-4px 0 6px}
+.shl{font-size:.9em;letter-spacing:2px}
