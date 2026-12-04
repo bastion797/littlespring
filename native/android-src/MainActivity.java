@@ -147,6 +147,15 @@ public class MainActivity extends BridgeActivity {
 
     /** Asks for fingerprint, face or screen lock. */
     public void confirm(String title, Done done) {
+        // The fingerprint prompt must be shown from the main (screen) thread; plugin calls arrive on a background thread.
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            runOnUiThread(() -> confirm(title, done));
+            return;
+        }
+        if (isFinishing() || isDestroyed()) {
+            done.run(false);
+            return;
+        }
         if (!canAuth(this)) {
             done.run(false);
             return;
@@ -165,6 +174,11 @@ public class MainActivity extends BridgeActivity {
                 done.run(false);
             }
         });
-        p.authenticate(new BiometricPrompt.PromptInfo.Builder().setTitle(title).setSubtitle("Use your fingerprint, face or screen lock").setAllowedAuthenticators(AUTH).build());
+        try {
+            p.authenticate(new BiometricPrompt.PromptInfo.Builder().setTitle(title).setSubtitle("Use your fingerprint, face or screen lock").setAllowedAuthenticators(AUTH).build());
+        } catch (Exception e) {
+            authShowing = false;
+            done.run(false);
+        }
     }
 }
