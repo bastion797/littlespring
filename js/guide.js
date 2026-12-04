@@ -1,6 +1,8 @@
 /* Littlespring · Getting started guide, Help page, and hold-Sprig-for-help.
    "Show me" takes you to the right page and Sprig points at the thing to tap. */
 
+const DEWEY_ART=false;   // set true once Dewey's art is in img/art
+const BUDDY_IMG=DEWEY_ART?'img/art/buddy-idle.webp':'img/art/anim-idle.webp',BUDDY=DEWEY_ART?'Dewey':'Sprig';
 /* ---------- finding and pointing at things ---------- */
 // sel: a CSS selector, or 'text:Heading' to find a heading/summary/label by its words (opens a closed section if needed)
 function gsFind(sel){if(!sel)return null;let el;
@@ -54,7 +56,7 @@ function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();con
  return`<div class="card wide gscard"><div class="ex-top"><div><div class="lab">Getting started · ${done.length} of ${L.length}</div><h3 style="margin:2px 0 0">${next?'Let’s set things up':'All set up! 🎉'}</h3></div><button class="ghost" data-act="gshide" aria-label="Hide the guide">Hide</button></div>
  <div class="lbar" style="margin:8px 0 6px"><i style="width:${Math.round(done.length/L.length*100)}%"></i></div>
  <ol class="gslist">${L.map(s=>{const ok=done.includes(s);return`<li class="${ok?'ok':''}${s===next?' nx':''}"><span class="gsck" aria-hidden="true">${ok?'✓':''}</span><div><b>${esc(s.t)}</b>${ok?'':`<span class="lab">${esc(s.d)}</span>`}</div>${ok?'':`<button class="${s===next?'pri':''}" data-act="gsgo" data-id="${s.id}">Show me</button>`}</li>`}).join('')}</ol>
- <p class="lab" style="margin:8px 0 0">Each step earns 10 🍃 leaves. Hold Sprig any time for help, or find everything in <a href="#help">Help</a>.</p></div>`}
+ <p class="lab" style="margin:8px 0 0">Each step earns 10 🍃 leaves. Tap ${BUDDY} in the corner any time for help, or find everything in <a href="#help">Help</a>.</p></div>`}
 
 /* ---------- Help: where to find things ---------- */
 const HELP=[
@@ -117,10 +119,10 @@ function vHelp(){const q=helpQ.trim().toLowerCase(),words=q.split(/\s+/).filter(
  const match=e=>!words.length||words.every(w=>(e[0]+' '+e[1]).toLowerCase().includes(w));
  const secs=HELP.map(([h,L],si)=>[h,L.map((e,i)=>[e,si+'.'+i]).filter(([e])=>(!e[3]||NATIVE)&&match(e))]).filter(x=>x[1].length);
  $('#view').innerHTML=`<div class="wrap"><h1>Help</h1>
- <div class="card wide helphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and Sprig points at it. You can also hold Sprig anywhere for help.</p></div></div>
+ <div class="card wide helphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
  <label class="f" style="margin:10px 0"><span>Search help</span><input type="search" id="helpq" value="${esc(helpQ)}" placeholder="e.g. weight, barcode, sync" autocomplete="off"></label>
- <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="pri" data-act="gsopen">Getting-started guide</button><button data-act="rewz">Run the setup again</button><button data-act="helpertog" aria-pressed="${!st.settings.noHelper}">${st.settings.noHelper?'Show':'Hide'} the little Sprig on each page</button></div>
- <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 style="margin:16px 0 6px">${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or hold Sprig and ask.</p>`}</div></div>`}
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="pri" data-act="gsopen">Getting-started guide</button><button data-act="rewz">Run the setup again</button><button data-act="helpertog" aria-pressed="${!st.settings.noHelper}">${st.settings.noHelper?'Show':'Hide'} ${BUDDY} on each page</button></div>
+ <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 style="margin:16px 0 6px">${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div></div>`}
 V0.addEventListener('input',e=>{if(e.target.id!=='helpq')return;helpQ=e.target.value;const p=e.target.selectionStart;vHelp();const n=document.getElementById('helpq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='gsgo'){const s=GSTEPS.find(x=>x.id===b.dataset.id);if(!s)return;if(s.run)s.run();else gsShow(s.p);return}
@@ -130,7 +132,6 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
 
 /* ---------- hold Sprig for help ---------- */
 let spH=null,spHeld=0,bView='menu';
-const BUDDY_IMG='img/art/anim-idle.webp';   // swap to the bookworm art when it arrives
 function buddySay(view){const L=gsSteps(),next=L.find(s=>{try{return!s.done()}catch(e){return false}});
  if(view==='next')return next?`Next up: <b>${esc(next.t)}</b>. ${esc(next.d)}.`:`You’ve done every getting-started step. Nice! Try a seasonal event or decorate Sprig’s garden.`;
  if(view==='today'){const t=[];if(!st.food.some(f=>f.d===today()))t.push('log what you eat');if(!(st.water||{})[today()])t.push('drink some water');if(!(st.moods||[]).some(m=>m.d===today()))t.push('check in on your mood');const ws=wkStart(today());if(sessions().filter(s=>wkStart(s.date)===ws).length<(st.settings.target||1))t.push('fit in a workout this week');
@@ -143,7 +144,7 @@ function sprigHelpClose(){if(typeof qaClose==='function')qaClose()}
  b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${BUDDY_IMG}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
  b.insertAdjacentHTML('beforeend',`<div class="lab" style="margin:14px 0 6px">Need help?</div><div class="sph-grid"><button data-sp="next">What should I do next?</button><button data-sp="today">What should I do today?</button><button data-sp="guide">Getting-started guide</button><button data-sp="help">Where do I find…?</button></div>
  <div class="lab" style="margin:12px 0 6px">Show me how to</div><div class="scrollx" style="gap:6px">${[['Log food','food'],['Log weight','weight'],['Start a workout','workout'],['Log sleep','sleep'],['Add a habit','habit'],['Plan meals','meals']].map(([l,id])=>`<button class="chip" data-sp="step" data-id="${id}">${l}</button>`).join('')}</div>
- ${st.settings.noHelper?'':'<button class="ghost wide" data-sp="hidehelper" style="margin-top:10px">Hide the little helper (use the + button instead)</button>'}`);bView='menu'}}
+ ${st.settings.noHelper?'':`<button class="ghost wide" data-sp="hidehelper" style="margin-top:10px">Hide ${BUDDY} (use a + button instead)</button>`}`);bView='menu'}}
 document.addEventListener('click',e=>{const b=e.target.closest('#qa [data-sp]');if(!b)return;const k=b.dataset.sp;
  if(k==='next'||k==='today')return sprigHelpOpen(k);
  sprigHelpClose();if(k==='help')return go('help');if(k==='guide'){delete st.settings.gsHide;delete st.settings.gsFin;save();go('home');setTimeout(()=>{const c=document.querySelector('.gscard');c&&c.scrollIntoView({block:'center',behavior:'smooth'})},350);return}
@@ -175,7 +176,7 @@ const HTIPS={
 function hKey(){const m={meals:typeof mealMode!=='undefined'&&mealMode,body:typeof bodyMode!=='undefined'&&bodyMode,mind:typeof mindMode!=='undefined'&&mindMode}[tab];return m?tab+':'+m:tab}
 let hT=null,hLast=0,hKeyPrev='';
 function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h=document.createElement('div');h.id='sprighelper';
- h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="Sprig, tap for help"><img src="${BUDDY_IMG}" alt="" draggable="false"></button>`;document.body.appendChild(h);
+ h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${BUDDY_IMG}" alt="" draggable="false"></button>`;document.body.appendChild(h);
  h.addEventListener('click',e=>{if(e.target.closest('.sh-sprig,.sh-bubble')){helperSay(null);sprigHelpOpen()}});return h}
 function helperSay(t){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';hT=setTimeout(()=>{b.hidden=true},7000)}
 function helperUpdate(){const S=st.settings,h=helperEl();
@@ -183,8 +184,8 @@ function helperUpdate(){const S=st.settings,h=helperEl();
  const k=hKey();if(k===hKeyPrev)return;hKeyPrev=k;
  const seen=S.hlpSeen||(S.hlpSeen={}),first=!seen[k],now=Date.now();
  if(document.getElementById('gscoach'))return;
- if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const t=first&&!S.hlpIntro?'Hi! Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
+ if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const t=first&&!S.hlpIntro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
   if(first&&!S.hlpIntro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t),900);save()}}
 {const _render=render;render=function(){const r=_render.apply(this,arguments);try{helperUpdate()}catch(e){}return r}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sp=hidehelper]');if(!b)return;st.settings.noHelper=1;save();sprigHelpClose();helperUpdate();toast('Okay! The + button is back. Turn me on again in Help.')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sp=hidehelper]');if(!b)return;st.settings.noHelper=1;save();sprigHelpClose();helperUpdate();toast(`Okay! The + button is back. Turn ${BUDDY} on again in Help.`)});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=helpertog]');if(!b)return;st.settings.noHelper=st.settings.noHelper?0:1;save();render()});

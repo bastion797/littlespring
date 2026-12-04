@@ -1,8 +1,8 @@
-# Littlespring art pack 9: Sprig's bookworm friend (the helper)
+# Littlespring art pack 9: Dewey, Sprig's bookworm friend (the helper)
 
 A new character: a little bookworm caterpillar who is Sprig's best friend. He floats in the corner of every page on a tiny leaf. Tapping him opens quick add and help, and he points at things when he shows you around. On Home and in the garden, Sprig stays the star.
 
-**Name:** he needs one. Some ideas are Pip, Inky, Page and Noodle. The prompts below just say "the bookworm."
+**Name:** Dewey. The prompts call him "the bookworm" so the art AI doesn't try to write his name.
 
 **Parts, in order:**
 - **A.** Character sheet. Make this first; every later prompt attaches it.
