@@ -113,7 +113,7 @@ function soundStart(kind){const c=mctx();if(!c||kind==='none')return;const t=c.c
  if(kind==='brown'){const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.7;s.connect(g);g.connect(master)}
  if(kind==='drone'){[[110,.12],[164.8,.08],[220,.05],[277.2,.03]].forEach(([f,a],i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();o.frequency.value=f;o.type='sine';g.gain.value=a;l.frequency.value=.05+i*.03;lg.gain.value=a*.5;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();l.start();MD.nodes.push(o,l)});
   const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.08;s.connect(g);g.connect(master)}
- if(kind==='bowls'){const fs=[196,220,261.6,293.7,329.6];let k=0;const ring=()=>{const cc=MD.ctx;if(!MD.run||!cc)return;bell(cc,cc.currentTime+.05,fs[(k++*3)%fs.length],.12*(+st.settings.medVol||.6),10)};ring();MD.bowlIv=setInterval(ring,9000);
+ if(kind==='bowls'){const fs=[196,220,261.6,293.7,329.6];let k=0;const ring=()=>{const cc=MD.ctx;if(!(MD.run||MD.prev)||!cc)return;bell(cc,cc.currentTime+.05,fs[(k++*3)%fs.length],.12*(+st.settings.medVol||.6),10)};ring();MD.bowlIv=setInterval(ring,9000);
   const s=src(noiseBuf(c,'brown')),g=c.createGain();g.gain.value=.06;s.connect(g);g.connect(master)}}
 function soundStop(){const c=MD.ctx;clearInterval(MD.bowlIv);MD.nodes.forEach(n=>{try{if(n.gain&&c){n.gain.cancelScheduledValues(c.currentTime);n.gain.setValueAtTime(n.gain.value,c.currentTime);n.gain.linearRampToValueAtTime(0,c.currentTime+1.5)}}catch(e){}});const N=MD.nodes;MD.nodes=[];setTimeout(()=>N.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}}),1700)}
 const medLog=()=>st.medit||(st.medit=[]);
@@ -129,7 +129,7 @@ function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.s
  $('#bodyc').innerHTML=`<img src="img/art/mind.webp" alt="Sprig meditating by a pond at dusk" class="banner-art fadein">`+breathCardHTML()+`<div class="card"><h3>🧘 Meditate</h3><div class="sumg" style="margin:8px 0"><div><span class="lab">This week</span><b>${M.wk} min</b></div><div><span class="lab">Streak</span><b>${M.streak} day${M.streak===1?'':'s'}</b></div><div><span class="lab">All time</span><b>${M.total} min</b></div><div><span class="lab">Sessions</span><b>${M.n}</b></div></div>
  <div class="lab" style="margin-top:6px">Length</div><div style="margin-top:6px">${[3,5,10,15,20,30].map(m=>`<button class="chip" data-act="mlen" data-m="${m}" aria-pressed="${len===m}">${m} min</button>`).join('')}</div>
  <div class="lab" style="margin-top:10px">Sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="msnd" data-k="${k}" aria-pressed="${snd===k}">${l}</button>`).join('')}</div>
- <div class="row" style="gap:8px;margin-top:6px;align-items:center"><span class="lab">Volume</span><input type="range" id="mvol" min="0.1" max="1" step="0.05" value="${+S.medVol||.6}" style="flex:1" aria-label="Volume"><button class="ghost" data-act="mprev">▶ Preview</button></div>
+ <div class="row" style="gap:8px;margin-top:6px;align-items:center"><span class="lab">Volume</span><input type="range" id="mvol" min="0.1" max="1" step="0.05" value="${+S.medVol||.6}" style="flex:1" aria-label="Volume"><button class="ghost" data-act="mprev">${MD.prev?'■ Stop':'▶ Preview'}</button></div>
  <div class="lab" style="margin-top:10px">Breathing guide</div><div style="margin-top:6px">${MBREATH.map(([k,l])=>`<button class="chip" data-act="mbrth" data-k="${k}" aria-pressed="${br===k}">${l}</button>`).join('')}</div>
  <div class="lab" style="margin-top:10px">Interval bell</div><div style="margin-top:6px">${[[0,'Off'],[1,'Every minute'],[5,'Every 5 min']].map(([v,l])=>`<button class="chip" data-act="mbell" data-v="${v}" aria-pressed="${bl===v}">${l}</button>`).join('')}</div>
  <button class="pri wide" data-act="mgo" style="margin-top:14px">Begin · ${len} min</button><p class="lab" style="margin:8px 0 0">A bell starts and ends each session. Sounds are made by your phone, so they work offline. Keep the app open: the screen stays on while you meditate.</p></div>
@@ -138,7 +138,10 @@ function medTick(){clearInterval(MD.iv);MD.iv=setInterval(()=>{if(!MD.run)return
   const bl=+st.settings.medBell||0;if(bl&&MD.ctx){const mins=Math.floor(el/6e4);if(mins>0&&mins%bl===0&&mins!==MD.bell&&left>5000){MD.bell=mins;bell(MD.ctx,MD.ctx.currentTime+.05,330,.15,4)}}
   const B=breathPhase(MD.ov?MD.ov.br:st.settings.medBr||'none',el),ci=$('#msprite'),bt=$('#mbr');if(ci)spriteFrame(ci,'anim-meditate',medFrame(B,el));if(bt)bt.textContent=B?B.l+' · '+B.left:'';
   if(left<=0)medEnd(true)},250)}
-function medBegin(ov){preloadSprite('anim-meditate');ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)bell(c,c.currentTime+.1,220,.3,8);soundStart(ov?ov.snd:st.settings.medSnd||'rain');keepAwake(true);render()}
+/* Preview plays the sound only: it never starts or ends a session */
+function prevStart(k){soundStart(k);MD.prev=setTimeout(prevStop,8000);const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='■ Stop'}
+function prevStop(){if(!MD.prev)return;clearTimeout(MD.prev);MD.prev=null;if(!MD.run)soundStop();const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='▶ Preview'}
+function medBegin(ov){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}preloadSprite('anim-meditate');ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)bell(c,c.currentTime+.1,220,.3,8);soundStart(ov?ov.snd:st.settings.medSnd||'rain');keepAwake(true);render()}
 function medEnd(done){if(!MD.run)return;const el=MD.paused?MD.len*6e4-MD.paused:Date.now()-MD.start,m=done?MD.len:Math.round(el/6e4);MD.run=false;clearInterval(MD.iv);soundStop();if(MD.ctx)bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,9);keepAwake(false);
  if(m>=1){medLog().push({d:today(),m,s:MD.ov?'breath':st.settings.medSnd||'rain'});MD.ov=null;save();toast(done?'Session complete. '+m+' min 🧘':'Saved '+m+' min')}else toast('Session ended');render()}
 /* ---------- treat meals ---------- */
@@ -259,10 +262,10 @@ V0.addEventListener('click',async ev=>{
  if(a==='grdel'){const U=snap();st.grat=grat().filter(g=>g.id!==b.dataset.id);save();render();U('Entry deleted');return}
  if(a==='smood'){const x=sessById(b.dataset.id);if(!x)return;x.mood=x.mood===b.dataset.v?null:b.dataset.v;save();const det=b.closest('details');const op=det&&det.open;render();if(op){const d2=[...document.querySelectorAll('details.hist')].find(e=>e.querySelector(`[data-id="${CSS.escape(x.id)}"]`));if(d2)d2.open=true}return}
  if(a==='mlen'){st.settings.medLen=+b.dataset.m;save();render();return}
- if(a==='msnd'){st.settings.medSnd=b.dataset.k;save();render();return}
+ if(a==='msnd'){st.settings.medSnd=b.dataset.k;save();if(MD.prev){soundStop();if(b.dataset.k==='none')prevStop();else{soundStart(b.dataset.k);clearTimeout(MD.prev);MD.prev=setTimeout(prevStop,8000)}}render();return}
  if(a==='mbrth'){st.settings.medBr=b.dataset.k;save();render();return}
  if(a==='mbell'){st.settings.medBell=+b.dataset.v;save();render();return}
- if(a==='mprev'){const k=st.settings.medSnd||'rain';if(MD.prev){clearTimeout(MD.prev);soundStop();MD.prev=null;MD.run=false;b.textContent='▶ Preview';return}if(k==='none'){toast('Silence: nothing to preview');return}MD.run=true;soundStart(k);b.textContent='■ Stop';MD.prev=setTimeout(()=>{soundStop();MD.run=false;MD.prev=null;const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='▶ Preview'},8000);return}
+ if(a==='mprev'){const k=st.settings.medSnd||'rain';if(MD.prev){prevStop();return}if(k==='none'){toast('Silence: nothing to preview');return}if(MD.run)return;prevStart(k);return}
  if(a==='mgo'){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}medBegin();return}
  if(a==='mpause'){if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(MD.ov?MD.ov.snd:st.settings.medSnd||'rain')}else{MD.paused=MD.end-Date.now();soundStop()}render();return}
  if(a==='mstop'){medEnd(false);return}
