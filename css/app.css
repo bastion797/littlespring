@@ -601,3 +601,31 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 .rc-sprig .rc-img{width:150px;height:150px}
 .rc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.rc-nav button{background:rgba(255,255,255,.2);color:#fff;border:0;min-width:48px}.rc-nav .pri{background:#fff;color:#C2401C}.rc-nav .lab{color:#fff;opacity:.85}
 @media(prefers-reduced-motion:reduce){.gd,.rc-in,.rc-ic{animation:none}.rc-bars i.c{animation:none;background:#fff}}
+/* Living Home scene */
+.hs i{inset:0!important;background-size:cover!important;background-position:72% 100%!important}
+.hs .l-sky{animation:none}
+.hs .l-sun{animation:sunb 9s ease-in-out infinite}
+.hs .l-far{animation:drift 30s ease-in-out infinite}
+.hs .l-mid{animation:none}
+.hs .l-win{animation:winglow 5s ease-in-out infinite}
+.hs .l-front{animation:drift 20s ease-in-out infinite reverse;inset:0 -3%!important}
+.ht-night .l-sun{animation:twinkle 4s ease-in-out infinite}
+@keyframes winglow{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.9}50%{opacity:1;filter:brightness(1.15)}}
+.l-fx{position:absolute;inset:0;overflow:hidden}
+.fxp{position:absolute;top:-30px;width:22px;height:22px;background-size:contain;background-repeat:no-repeat;opacity:.9;animation:fxfall 13s linear infinite}
+.hs-summer .fxp{top:auto;bottom:10%;width:14px;height:14px;animation-name:fxfloat}
+@keyframes fxfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),420px) rotate(320deg)}}
+@keyframes fxfloat{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(var(--dx),-80px);opacity:1}}
+.hs::after{background:linear-gradient(105deg,rgba(40,24,30,.55) 0%,rgba(40,24,30,.28) 42%,rgba(40,24,30,0) 70%)!important}
+.ht-day.hs::after,.ht-morning.hs::after{background:linear-gradient(105deg,rgba(30,40,70,.55) 0%,rgba(30,40,70,.25) 45%,rgba(30,40,70,0) 72%)!important}
+.hero .hero-in,.hero .week,.hero .legend{text-shadow:0 1px 3px rgba(20,10,20,.45)}
+.tabhero.has-scene{background-position:85% 50%}
+.tabhero.has-scene .th-t{background:linear-gradient(90deg,rgba(30,15,20,.35),transparent);padding:6px 12px 6px 0;border-radius:12px}
+.scene-art{max-width:560px}
+@media (min-width:1000px){.hs i{background-position:80% 100%!important}.tabhero.has-scene{min-height:200px}}
+.hero:has(.hs){padding-bottom:118px}
+.hero:has(.hs) .legend{position:relative;z-index:1}
+@media (min-width:1000px){.hero:has(.hs){padding-bottom:150px}.hs i{background-size:auto 100%!important;background-position:70% 100%!important}.hs .l-sky{background-size:cover!important}}
+@media (max-width:999px){.hs i:not(.l-sky){background-size:250% auto!important;background-position:82% 100%!important}.hs .l-sun{background-size:250% auto!important;background-position:82% 0!important}.hs .l-sky{background-position:70% 50%!important}}
+@media (max-width:999px){.hero:has(.hs){padding-bottom:132px}.hs i:not(.l-sky){background-size:215% auto!important}.hs .l-sun{background-size:200% auto!important;background-position:111% 0!important}.ht-morning .l-sun{background-position:8% 10%!important}}

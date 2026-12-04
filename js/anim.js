@@ -35,4 +35,11 @@ function levelUp(from,p){const a=growStage(from),b=growStage(p.level),grew=a[1]!
  document.body.appendChild(o);requestAnimationFrame(()=>{o.classList.add('on');const bar=o.querySelector('.lv-bar i');setTimeout(()=>{bar.style.width=Math.round((p.xp-p.cur)/(p.next-p.cur)*100)+'%'},50)});
  const close=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))close()})}
 /* living sunrise header */
-const heroLayers=()=>`<div class="hero-layers" aria-hidden="true"><i class="l-sky"></i><i class="l-sun"></i><i class="l-back"></i><i class="l-front"></i><i class="l-leaves"></i>${typeof gardenDecoHTML==='function'?gardenDecoHTML():''}</div>`;
+const heroLayersOld=()=>`<div class="hero-layers" aria-hidden="true"><i class="l-sky"></i><i class="l-sun"></i><i class="l-back"></i><i class="l-front"></i><i class="l-leaves"></i>${typeof gardenDecoHTML==='function'?gardenDecoHTML():''}</div>`;
+
+/* Living Home scene: season from the date, time of day from the clock. */
+function homeTime(){const h=new Date().getHours();return h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'sunset':'night'}
+function homeSeason(){const m=new Date().getMonth()+1;return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
+function heroLayers(){const t=homeTime(),s=homeSeason(),u=n=>`style="background-image:url(img/home/${n}.webp)"`,sun=t==='night'?'moon-night':'sun-'+t;
+ const fx=RM()?'':[...Array(9)].map((_,i)=>`<b class="fxp" style="left:${(i*11+7)%100}%;animation-delay:-${(i*2.3).toFixed(1)}s;animation-duration:${(11+i%4*2.5).toFixed(1)}s;--dx:${(i%2?1:-1)*(20+i*6)}px;background-image:url(img/home/fx-${s}-${i%6}.webp)"></b>`).join('');
+ return`<div class="hero-layers hs hs-${s} ht-${t}" aria-hidden="true"><i class="l-sky" ${u('sky-'+t)}></i><i class="l-sun" ${u(sun)}></i><i class="l-far" ${u('far-'+s)}></i><i class="l-mid" ${u('mid-'+s)}></i>${t==='sunset'||t==='night'?`<i class="l-win" ${u('windows')}></i>`:''}<i class="l-front" ${u('front-'+s)}></i><div class="l-fx">${fx}</div>${typeof gardenDecoHTML==='function'?gardenDecoHTML():''}</div>`}

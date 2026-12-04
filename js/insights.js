@@ -110,6 +110,13 @@ function heroLevelHTML(p){const pct=Math.round((p.xp-p.cur)/(p.next-p.cur)*100);
 
 /* Tab banners: art for each tab (falls back to a Sprig pose until the full scene art arrives) */
 const TABART={train:['Train','Every rep is a little growth','th-sprig-flex'],eat:['Eat','Good food, no rules','sprig-chef'],body:['Body','How you feel, sleep and move','sprig-stretch'],mind:['Mind','Breathe, rest, reflect','th-sprig-meditate'],hub:['Hub','All your health in one place','sprig-doctor'],me:['Me','Your goals, badges and settings','th-sprig-wave']};
-const TABSCENE=new Set([]);   // add 'train','eat',... here once img/art/tab-<name>.webp exists
+const TABSCENE=new Set(['train','eat','body','mind','hub','me']);   // add 'train','eat',... here once img/art/tab-<name>.webp exists
 function tabHeroHTML(g){const A=TABART[g];if(!A)return'';const scene=TABSCENE.has(g);
  return`<div class="tabhero th-${g}${scene?' has-scene':''}" ${scene?`style="background-image:url(img/art/tab-${g}.webp)"`:''}><div class="th-t"><b>${A[0]}</b><span>${A[1]}</span></div>${scene?'':`<img src="img/art/${A[2]}.webp" alt="" class="th-sprig">`}</div>`}
+
+/* Section scenes (same style as the Meditate pond art), placed under the page title */
+const SCENES={'workout':'train','food':'eat','hub:over':'hub','me':'me','body:weight':'body','body:sleep':'sleep','body:yoga':'yoga','mind:mood':'mood','mind:habits':'habits'};
+const SCENE_ALT={train:'Sprig flexing on a hilltop at sunrise',eat:'Sprig cooking in a cozy kitchen',hub:'Sprig the little doctor on a cottage porch',me:'Sprig waving from a treehouse',body:'Sprig stretching in a greenhouse',sleep:'Sprig asleep under a blanket by the window',yoga:'Sprig in tree pose by a waterfall',mood:'Sprig on a hill between rain and a rainbow',habits:'Sprig watering a row of seedlings'};
+function sceneInsert(){try{const k=tab==='workout'?(draft?null:'workout'):tab==='hub'?'hub:'+hubMode:tab==='body'?'body:'+bodyMode:tab==='mind'?'mind:'+mindMode:tab;const n=k&&SCENES[k];if(!n)return;
+ const w=document.querySelector('#view>.wrap');if(!w||w.querySelector('.scene-art'))return;const h=w.querySelector('h1');const im=document.createElement('img');im.className='banner-art scene-art fadein';im.src='img/art/scene-'+n+'.webp';im.alt=SCENE_ALT[n]||'';im.decoding='async';
+ if(h)h.after(im);else w.prepend(im)}catch(e){}}
