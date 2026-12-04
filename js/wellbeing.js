@@ -200,7 +200,7 @@ const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b
 const cookEvery=()=>[1,2,3].includes(+st.settings.cookEvery)?+st.settings.cookEvery:2;
 let costW=8;
 function autoFillB(){const B=+st.settings.budget||0;if(!B)return autoFill();const before=clone(st.mealPlan);let n=0;for(const w of [8,25,60,140]){st.mealPlan=clone(before);costW=w;n=autoFill();if(weekStats(mealWeek).cost<=B)break}costW=8;return n}
-function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)&&(st.settings.planTreats||!xTags(r.tags).includes('treat'))),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{const U=used.filter(x=>x.s===s).slice(CE===1?-5:-2).map(x=>x.id);let O=R.filter(r=>r.meal===s&&!U.includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
  const days=weekDays(ws),have=new Set();days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r)r.keys.forEach(k=>have.add(k))}));
  const B={};// current batch per slot: {r,sv,left}
