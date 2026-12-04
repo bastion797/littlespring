@@ -26,7 +26,9 @@ function splashSound(){if(splashDone||st.settings.startSnd===false||st.settings.
   document.addEventListener('pointerdown',onTap,true);setTimeout(()=>document.removeEventListener('pointerdown',onTap,true),5000)}catch(e){}};
  try{const a=new Audio('snd/sfx-splash.mp3');a.volume=.55;a.preload='auto';window._lsSong=a;
   a.play().then(()=>{splashDone=true}).catch(viaWA)}catch(e){viaWA()}}
-function soundSetHTML(){const S=st.settings;return`<div class="card"><b>Sounds</b>
+function soundSetHTML(){const S=st.settings;return`<div class="card"><b>Opening the app</b>
+ <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" data-act="sndset" data-k="showSplash" ${S.showSplash!==false?'checked':''} style="width:22px;min-height:22px"> Show the Sprig loading animation</label>
+ <p class="lab" style="margin:4px 0 0">Turn off to go straight to the app. The startup song has its own switch below.</p></div><div class="card"><b>Sounds</b>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" data-act="sndset" data-k="startSnd" ${S.startSnd!==false?'checked':''} style="width:22px;min-height:22px"> Startup song when the app opens</label>
  <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" data-act="sndset" data-k="appSnd" ${S.appSnd!==false?'checked':''} style="width:22px;min-height:22px"> Reward sounds: finishing workouts, goals, badges and level-ups</label>
  <p class="lab" style="margin:6px 0 0">Timer and meditation sounds always play. They follow your phone’s media volume.</p></div>`}

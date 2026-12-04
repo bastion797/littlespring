@@ -15,7 +15,7 @@ function splash(){splashSound();let seen=false;try{seen=sessionStorage.getItem('
  // The loading screen is already showing (it is the first thing in the page), so nothing else flashes first.
  let s=document.getElementById('splash');let done=false;const close=()=>{if(done||!s)return;done=true;s.classList.add('out');setTimeout(()=>s.remove(),450)};
  if(!s){if(seen||RM())return;s=document.createElement('div');s.id='splash';s.innerHTML='<div class="spl-name">Littlespring</div><div class="spl-tag">Grow a little every day</div>';document.body.appendChild(s)}
- if(seen||RM()){setTimeout(close,seen?0:600);return}
+ if(seen||RM()||st.settings.showSplash===false){setTimeout(close,seen||st.settings.showSplash===false?0:600);return}
  const n='anim-splash',a=ANIM[n],post=document.getElementById('splpost');
  const holder=document.createElement('div');holder.innerHTML=spriteDiv(n,200,'splsp');const el=holder.firstChild;
  s.addEventListener('click',close);let i=0;
