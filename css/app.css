@@ -316,3 +316,17 @@ nav.tabs a[aria-current=page] svg{background:rgba(255,255,255,.22)}
 /* Typing: hide the tab bar and floating buttons while the keyboard is open */
 body.kb nav.tabs,body.kb #fab,body.kb #micfab{display:none!important}
 body.kb main{padding-bottom:16px!important}
+/* Snackbar: one clear bar above the tab bar, left of the + button */
+#toast,#undo{position:fixed;top:auto;left:12px;right:84px;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateY(12px);max-width:none;margin:0;z-index:30;
+ background:light-dark(#2A1E17,#3A2B22);color:#FFF6EE;border:1px solid light-dark(transparent,#55412F);border-radius:14px;box-shadow:0 10px 28px rgba(30,12,4,.35);
+ font-size:15px;line-height:1.3;font-weight:500;min-height:48px;padding:12px 16px;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#toast.show{opacity:1;transform:none;pointer-events:auto}
+#undo{opacity:1;transform:none;pointer-events:auto;padding:4px 4px 4px 14px}#undo[hidden]{display:none}
+#undo::before{content:'✓';flex:none;width:22px;height:22px;border-radius:50%;background:#7FA77A;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+#undoT,#toast{overflow:hidden}#undoT{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#undo button{flex:none;background:none;color:light-dark(#FFB38A,#FFA474);border:0;font-weight:800;text-decoration:none;font-size:15px;min-height:40px;padding:0 14px;border-radius:10px;letter-spacing:.02em}
+#undo button:active{background:rgba(255,255,255,.08)}
+body.kb #toast,body.kb #undo{bottom:12px;right:12px}
+@media(prefers-reduced-motion:reduce){#toast,#undo{transition:none}}
+.fin-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fin-ic{flex:none;width:26px;height:26px;border-radius:50%;background:#7FA77A;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}

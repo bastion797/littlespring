@@ -154,6 +154,6 @@ function normalize(o){o=o?clone(o):{};o.settings=cleanSettings(o.settings);if(o.
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
+function toast(t){const e=$('#toast'),u=$('#undo');if(u&&!u.hidden)u.hidden=true;e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
 const sessions=()=>Object.values(st.logs).flat().sort((a,b)=>b.t-a.t);
 

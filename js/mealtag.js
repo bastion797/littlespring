@@ -41,3 +41,40 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=fedit],[da
 V0.addEventListener('input',ev=>{if(ev.target.id==='fea'&&fEd){fEd.a=Math.max(0,num(ev.target.value)||0);feShow()}});
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='feu'||!fEd)return;const e=st.food.find(x=>x.id===fEd.id),f=feFood(e);if(!f)return;const{U}=unitsFor(f),o=U.find(x=>x.u===fEd.u),nw=U.find(x=>x.u===t.value);
  if(o&&nw&&o.g&&nw.g)fEd.a=Math.round(fEd.a*o.g/nw.g*100)/100;else if(nw)fEd.a=1;fEd.u=t.value;const x=$('#fea');if(x)x.value=fmtA(fEd.a);feShow()});
+
+/* ---- Finish your day: walk through each meal, fill gaps, close the day ---- */
+let fdFin=false;
+const fdDone=d=>!!((st.settings.dayDone||{})[d]);
+function fdSkip(d){return((st.settings.daySkip||{})[d])||[]}
+function usualFor(ml){const cut=new Date();cut.setDate(cut.getDate()-45);const c=iso(cut),cnt={};
+ st.food.forEach(f=>{if(f.ml!==ml||f.d<c)return;tidyEntry(f);const k=f.n;cnt[k]=cnt[k]||{n:0,f};cnt[k].n++;cnt[k].f=f});
+ return Object.values(cnt).sort((a,b)=>b.n-a.n).slice(0,4).map(x=>x.f)}
+function finishDayHTML(d){const F=st.food.filter(f=>f.d===d),done=fdDone(d),hr=new Date().getHours(),isT=d===today();
+ if(!isT&&!done&&!fdFin)return F.length?`<button class="ghost" data-act="finopen" style="margin:0 0 8px">🌙 Finish this day ›</button>`:'';
+ const k=Math.round(F.reduce((a,f)=>a+(+f.k||0),0)),p=Math.round(F.reduce((a,f)=>a+(+f.p||0),0)),kt=+st.settings.kcalT,pt=+st.settings.protT;
+ if(done&&!fdFin)return`<div class="card" style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">🌙</span><div style="flex:1"><b>Day finished</b><div class="lab">${k.toLocaleString()}${kt?' of '+kt.toLocaleString():''} kcal · ${p}${pt?' of '+pt:''} g protein</div></div><button class="ghost" data-act="finopen">Edit</button></div>`;
+ if(!fdFin)return isT&&hr>=17?`<button class="card wide" data-act="finopen" style="display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:0;cursor:pointer"><span style="font-size:24px">🌙</span><span style="flex:1"><b style="font-size:17px">Finish your day</b><br><span class="lab">Check each meal and fill in anything you missed</span></span><span class="lab">›</span></button>`:'';
+ const sk=fdSkip(d),slots=FMEALS.filter(([m])=>['breakfast','lunch','dinner','snack'].includes(m)||F.some(f=>f.ml===m));
+ const rows=slots.map(([m,i,l])=>{const L=F.filter(f=>f.ml===m),kk=Math.round(L.reduce((a,f)=>a+(+f.k||0),0)),skp=sk.includes(m);
+  if(L.length)return`<div class="fin-row"><span class="fin-ic">✓</span><div style="flex:1"><b>${i} ${l}</b><div class="lab">${L.length} item${L.length>1?'s':''} · ${kk.toLocaleString()} kcal</div></div><button class="ghost" data-act="finadd" data-m="${m}">+ Add</button></div>`;
+  if(skp)return`<div class="fin-row"><span class="fin-ic" style="background:var(--line);color:var(--mut)">–</span><div style="flex:1"><b>${i} ${l}</b><div class="lab">Didn’t have ${l.toLowerCase()}</div></div><button class="ghost" data-act="finskip" data-m="${m}">Undo</button></div>`;
+  const U=usualFor(m);
+  return`<div class="fin-row" style="align-items:flex-start"><span class="fin-ic" style="background:var(--sun,#F5A524)">?</span><div style="flex:1;min-width:0"><b>${i} ${l}</b><div class="lab">Nothing logged yet</div>
+   ${U.length?`<div class="lab" style="margin:6px 0 2px">Your usual:</div><div style="display:flex;flex-wrap:wrap;gap:4px">${U.map(f=>`<button type="button" class="chip" data-act="finusual" data-m="${m}" data-id="${esc(f.id)}" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.n)} · ${esc(f.k||0)}</button>`).join('')}</div>`:''}
+   <div class="row" style="gap:6px;margin-top:8px"><button data-act="finadd" data-m="${m}">+ Add food</button><button class="ghost" data-act="finskip" data-m="${m}">Didn’t have it</button></div></div></div>`}).join('');
+ const open=slots.filter(([m])=>!F.some(f=>f.ml===m)&&!sk.includes(m)).length;
+ const bar=(v,t)=>t?`<div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,v/t*100)}%"></i></div>`:'';
+ return`<div class="card" id="fincard"><div class="ex-top" style="align-items:center"><h3 style="margin:0">🌙 Finish ${isT?'your day':fmtD(d)}</h3><button class="ghost" data-act="finclose" aria-label="Close">✕</button></div>
+ <p class="lab" style="margin:4px 0 8px">Go through each meal. Add anything you missed, or mark meals you didn’t have.</p>${rows}
+ <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><span class="lab">Calories</span><b>${k.toLocaleString()}${kt?' / '+kt.toLocaleString():''} kcal</b></div>${bar(k,kt)}
+ <div class="row" style="justify-content:space-between;margin-top:8px"><span class="lab">Protein</span><b>${p}${pt?' / '+pt:''} g</b></div>${bar(p,pt)}
+ ${typeof waterOn==='function'?`<div class="row" style="justify-content:space-between;margin-top:8px"><span class="lab">Water</span><b>${waterOn(d)} / ${waterGoal()} glasses</b></div>`:''}</div>
+ <button class="pri wide" data-act="findone" style="margin-top:12px;width:100%">${open?`Finish day (${open} meal${open>1?'s':''} left open)`:'✓ Finish day'}</button></div>`}
+V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^=fin]');if(!b)return;const a=b.dataset.act,d=foodDay||today();
+ if(a==='finopen'){fdFin=true;render();setTimeout(()=>{const c=$('#fincard');c&&c.scrollIntoView({block:'start',behavior:'smooth'})},50);return}
+ if(a==='finclose'){fdFin=false;render();return}
+ if(a==='finskip'){const S=st.settings.daySkip=st.settings.daySkip||{},L=S[d]=S[d]||[],m=b.dataset.m,i=L.indexOf(m);if(i<0)L.push(m);else L.splice(i,1);
+  Object.keys(S).sort().slice(0,-60).forEach(x=>delete S[x]);save();render();return}
+ if(a==='finusual'){const r=st.food.find(x=>x.id===b.dataset.id);if(!r)return;const U=snap();const e=clone(r);e.id=nid();e.d=d;e.ml=b.dataset.m;delete e.t;addFood(e);e.ml=b.dataset.m;save();render();U(e.n+' added to '+FMEALN[b.dataset.m]);return}
+ if(a==='finadd'){pickMeal(b.dataset.m);render();setTimeout(()=>{document.querySelectorAll('[data-act=fmeal]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b.dataset.m));const q=$('#fdq');if(q){q.scrollIntoView({block:'center',behavior:'smooth'});q.focus()}},60);return}
+ if(a==='findone'){const D=st.settings.dayDone=st.settings.dayDone||{};D[d]=true;Object.keys(D).sort().slice(0,-120).forEach(x=>delete D[x]);fdFin=false;save();render();scrollTo({top:0,behavior:'smooth'});toast('Day finished. Nice work logging it.');return}});
