@@ -241,9 +241,35 @@ public class ExtrasPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("on", prefs("ls_lock").getBoolean("on", false));
         r.put("available", MainActivity.canAuth(getContext()));
+        r.put("grace", prefs("ls_lock").getLong("grace", 30000L));
         Activity a = getActivity();
         r.put("locked", a instanceof MainActivity && ((MainActivity) a).isLockedNow());
         call.resolve(r);
+    }
+
+    @PluginMethod
+    public void setLockGrace(PluginCall call) {
+        final long ms = call.getLong("ms", 30000L);
+        if (ms < 0 || ms > 4L * 3600000L) {
+            call.reject("Bad value");
+            return;
+        }
+        Activity a = getActivity();
+        if (!(a instanceof MainActivity)) {
+            call.reject("Not available");
+            return;
+        }
+        // changing how long the app stays unlocked needs your fingerprint, face or PIN too
+        ((MainActivity) a).confirm("Change app lock timing", ok -> {
+            if (!ok) {
+                call.reject("Not confirmed");
+                return;
+            }
+            prefs("ls_lock").edit().putLong("grace", ms).apply();
+            JSObject r = new JSObject();
+            r.put("grace", ms);
+            call.resolve(r);
+        });
     }
 
     @PluginMethod

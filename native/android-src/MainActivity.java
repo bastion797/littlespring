@@ -90,6 +90,13 @@ public class MainActivity extends BridgeActivity {
     public void onPause() {
         super.onPause();
         pausedAt = SystemClock.elapsedRealtime();
+        // remembered across app restarts, so "stay unlocked for a while" also works if Android closed the app
+        if (unlocked) getSharedPreferences("ls_lock", MODE_PRIVATE).edit().putLong("pausedAt", pausedAt).apply();
+    }
+
+    /** How long the app stays unlocked after you leave it (chosen in Settings; 30 seconds by default). */
+    private long graceMs() {
+        return getSharedPreferences("ls_lock", MODE_PRIVATE).getLong("grace", 30000L);
     }
 
     @Override
@@ -99,7 +106,10 @@ public class MainActivity extends BridgeActivity {
             hideLock();
             return;
         }
-        boolean away = pausedAt == 0 || SystemClock.elapsedRealtime() - pausedAt > 30000;
+        long last = pausedAt != 0 ? pausedAt : getSharedPreferences("ls_lock", MODE_PRIVATE).getLong("pausedAt", 0L);
+        long now = SystemClock.elapsedRealtime();
+        boolean away = last == 0 || last > now || now - last > graceMs();
+        if (!unlocked && !away && last != 0) unlocked = true; // unlocked recently, even if the app was restarted
         if (!unlocked || away) {
             unlocked = false;
             showLock();
