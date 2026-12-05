@@ -98,7 +98,7 @@ function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').split(/\s+/).fi
 
 // put every food name we know into the page translator so names show up translated wherever they appear
 let flN=0;function flInject(){if(!FOODL||typeof I18N==='undefined'||!I18N)return;const add=n=>{if(n&&I18N[n]==null){const r=foodName(n);if(r!==n)I18N[n]=r}};
- Object.entries(FOODL.full).forEach(([k,v])=>{if(I18N[k]==null)I18N[k]=v});
+ Object.entries(FOODL.full).forEach(([k,v])=>{if(I18N[k]==null)I18N[k]=v});Object.entries(FOODL.steps||{}).forEach(([k,v])=>{if(I18N[k]==null)I18N[k]=v});
  if(FOODS.length!==flN){FOODS.forEach(f=>add(f[0]));flN=FOODS.length}
  try{(st.food||[]).forEach(e=>{add(e.n);add(e.nm)})}catch(e){}
  try{i18nNode(document.body)}catch(e){}}
@@ -107,5 +107,11 @@ async function flLoad(code){FOODL=null;FLC.clear();FTOK=new Map();flN=0;flUndo()
  FOODL.agree=FLAGREE[code]||null;FOODL.lang=code;
  flApply(code);flInject();try{render()}catch(e){}}
 {const _il=i18nLoad;i18nLoad=async function(c){await _il(c);await flLoad(c)}}
+// recipe ingredient lines and grocery items: "2 cups baby spinach" → "2 tazas de espinaca baby"
+const FLPL={es:w=>/[sxz]$/i.test(w)?w:/[aeiouáéó]$/i.test(w)?w+'s':w.replace(/ón$/,'on')+'es'};
+{const _it=ingTxt;ingTxt=function(i,sc){if(!FOODL)return _it(i,sc);const q=i.q!=null?i.q*sc:null,pl=q!=null&&q>1;let u=i.u||'';
+ const b=u.split(' ')[0];if(pl&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=foodName(i.n);
+ if(pl&&!u&&FLPL[FOODL.lang]&&!/[()]/.test(n)){const W=n.split(' ');W[0]=FLPL[FOODL.lang](W[0]);n=W.join(' ')}
+ return [q!=null?fmtQ(q):'',u?fU(u)+' de':'',n].filter(Boolean).join(' ')}}
 {const _lb=loadBigFoods;loadBigFoods=function(){return _lb().then(r=>{flInject();return r})}}
 (window.__i18nP||Promise.resolve()).then(()=>flLoad(I18L));

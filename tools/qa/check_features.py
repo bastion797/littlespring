@@ -114,6 +114,8 @@ def phone(R, browser, base, quick=False):
       name:foodName('Bananas, raw'),unit:fU('2 large'),s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults('frijoles negros');return d.textContent})()}})()""")
     R.check('Spanish voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['b'] == ['Al pastor-style pork tacos×3', 'Soft drink, cola×1']
             and r['c'][0].startswith('Brown rice') and r['d'][0].startswith('Pupusa, cheese'), r)
+    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0]),ingTxt({q:2,u:'',n:'banana'},1)]})()")
+    R.check('recipe ingredients and steps read in Spanish', r2 == ['1 taza de espinaca baby', 'Corta el pimiento en cubitos y suavízalo en el aceite a fuego medio, 2 a 3 minutos.', '2 plátanos'], r2)
     R.check('food names, amounts and search work in Spanish', r['name'] == 'Plátanos, crudos' and r['unit'] == '2 grandes' and 'Black beans' in r['s'], r)
     pg.select_option('#langsel', 'en'); pg.wait_for_timeout(2500); clean(pg)
     R.check('back to English after switching back', ev("document.querySelector('nav.tabs').textContent.includes('Home')"))

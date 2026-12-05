@@ -2,6 +2,7 @@
 """List every food-related name that needs translating.
 Writes tools/i18n/food/keys.json:
   full: whole names (common foods, recipe names, recipe ingredients, takeout)
+  steps: recipe steps (each sentence group as written)
   seg:  comma pieces of the big USDA lists (ingredients.js, dishes.js); the app joins translated pieces at run time.
 Translations go in tools/i18n/food/<lang>/{full,seg}-N.tsv as "index<TAB>translation"."""
 import json, subprocess, os, re
@@ -34,5 +35,11 @@ for n in D['big']:
     for s in n.split(','):
         k = s.strip().lower()
         if k and k not in ss: ss[k] = 1; seg.append(k)
-json.dump({'full': full, 'seg': seg}, open(R + '/tools/i18n/food/keys.json', 'w'), ensure_ascii=False, indent=0)
-print('full', len(full), 'seg', len(seg), 'ingredients', len(set(ing)))
+steps, sseen = [], set()
+for r in rx:
+    if isinstance(r, list) and len(r) > 9:
+        for st in str(r[9]).split('|'):
+            st = st.strip()
+            if st and st not in sseen: sseen.add(st); steps.append(st)
+json.dump({'full': full, 'seg': seg, 'steps': steps}, open(R + '/tools/i18n/food/keys.json', 'w'), ensure_ascii=False, indent=0)
+print('full', len(full), 'seg', len(seg), 'steps', len(steps), 'ingredients', len(set(ing)))

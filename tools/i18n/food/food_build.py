@@ -15,12 +15,12 @@ def load(pat, keys):
             if not i.isdigit() or not t.strip(): sys.exit(f'{f}:{ln} bad line: {l!r}')
             out[keys[int(i)]] = t.strip()
     return out
-full = load('full', K['full']); seg = load('seg', K['seg'])
+full = load('full', K['full']); seg = load('seg', K['seg']); steps = load('steps', K.get('steps', []))
 # UI dictionary already has some (takeout, a few foods); include them so the food file is complete on its own
 ui = json.load(open(f'{D}/../{lang}/done.json'))
 for n in K['full']:
     if n not in full and n in ui: full[n] = ui[n]
 mf = [n for n in K['full'] if n not in full]; ms = [s for s in K['seg'] if s not in seg]
-json.dump({'full': full, 'seg': seg}, open(f'{R}/i18n/{lang}-food.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(f'{lang}: full {len(full)}/{len(K["full"])} seg {len(seg)}/{len(K["seg"])}; missing full {mf[:10]} seg {ms[:10]}')
+json.dump({'full': full, 'seg': seg, 'steps': steps}, open(f'{R}/i18n/{lang}-food.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(f'{lang}: full {len(full)}/{len(K["full"])} seg {len(seg)}/{len(K["seg"])} steps {len(steps)}/{len(K.get("steps",[]))}; missing full {mf[:10]} seg {ms[:10]}')
 print('size', os.path.getsize(f'{R}/i18n/{lang}-food.json'))
