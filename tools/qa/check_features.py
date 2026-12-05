@@ -7,7 +7,7 @@ SWIPE = """(sel,dx,dy)=>{const el=typeof sel==='string'?document.querySelector(s
  el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[mk(x,y)]}));for(let i=1;i<=6;i++)el.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[mk(x+dx*i/6,y+dy*i/6)]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[]}))}"""
 DRAG = """([a,b])=>{const dt=new DataTransfer();a.dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:dt}));b.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,dataTransfer:dt}));b.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));a.dispatchEvent(new DragEvent('dragend',{bubbles:true}))}"""
 VOICE = [('scrambled eggs', ['scrambled']), ('two eggs a banana and black coffee', ['egg', 'banana', 'coffee']),
-         ('eggs toast coffee', ['egg', 'toast', 'coffee']), ('chicken and rice', ['chicken breast', 'white rice']), ('half a sandwich', ['sandwich'])]
+         ('eggs toast coffee', ['egg', 'toast', 'coffee']), ('chicken and rice', ['chicken breast', 'white rice']), ('half a sandwich', ['sandwich']), ('two pupusas', ['pupusa']), ('chicken biryani', ['biryani'])]
 
 
 def phone(R, browser, base, quick=False):

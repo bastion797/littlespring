@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.21','2026-12-05','Foods from around the world',['Over 5,000 more foods and dishes from the USDA’s dietary survey database: pupusas, tamales, arepas, empanadas, plantains, pho, biryani, curries, dumplings, sushi, injera, falafel, kimchi and lots more, each with calories, protein, carbs and sensible portions']],
  ['12.20','2026-12-05','Español',['Littlespring speaks Spanish (Latin American)! Me → Settings → Language. Every screen, Dewey and Sprig, reminders, dates and the spoken workout cues switch over','Voice logging listens in Spanish too (Android build 27). Food names, recipes and older What’s new notes are still in English for now']],
  ['12.19','2026-12-05','Search filters',['Search has filters (Foods, Exercises, Recipes, Pages, Settings, Help) that fold away when you don’t need them','The voice button no longer flashes when you close search']],
  ['12.18','2026-12-05','Dewey makes more sense',['In the garden, Dewey talks about what you tapped in proper sentences: “Oh, that’s your badge, “First Workout”!”, “That’s your Floss plant! It grows every week you keep that habit.”']],
