@@ -207,7 +207,7 @@ function helperUpdate(){const S=st.settings,h=helperEl();
  const seen=S.hlpSeen||(S.hlpSeen={}),first=!seen[k],now=Date.now();
  if(document.getElementById('gscoach'))return;
  if(k==='home'&&S.tipBub!==today()&&typeof deweyTip==='function'){S.tipBub=today();hLast=now;const T=deweyTip();setTimeout(()=>helperSay(T.t),900);save();return}
- if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const intro=first&&!S.hlpIntro,t=intro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
+ if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const intro=first&&!S.hlpIntro,t=intro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help. Hold and drag me to move me anywhere.':L[Math.floor(Math.random()*L.length)];
   if(intro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t,intro?'wave':null),900);save()}}
 {const _render=render;render=function(){const r=_render.apply(this,arguments);try{helperUpdate()}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp=hidehelper]');if(!b)return;st.settings.noHelper=1;save();sprigHelpClose();helperUpdate();toast(`Okay! The + button is back. Turn ${BUDDY} on again in Help.`)});

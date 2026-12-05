@@ -1029,3 +1029,14 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 /* iPhone notes */
 .iosnote{margin:6px 0 0;font-size:13px;line-height:1.4}
 .iosinstall{border:2px solid var(--acc)}
+
+/* Dewey can be held and dragged anywhere; his bubble opens toward the middle of the screen */
+#sprighelper .sh-sprig{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#sprighelper.dw-right{align-items:flex-end}
+#sprighelper.dw-top{flex-direction:column-reverse}
+#sprighelper.dw-right .sh-bubble{margin:0 22px -4px 0;border-radius:16px 16px 4px 16px}
+#sprighelper.dw-top .sh-bubble{margin:-4px 0 0 22px;border-radius:4px 16px 16px 16px}
+#sprighelper.dw-top.dw-right .sh-bubble{margin:-4px 22px 0 0;border-radius:16px 4px 16px 16px}
+#sprighelper.dw-drag .sh-sprig{animation:none;transform:scale(1.12);filter:drop-shadow(0 12px 14px rgba(40,20,8,.35));cursor:grabbing}
+#sprighelper.dw-drag .sh-sprig::after{animation:none;opacity:.5}
+@media (min-width:1000px){#sprighelper.dw-top,#sprighelper.dw-right{bottom:auto}}

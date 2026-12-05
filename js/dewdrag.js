@@ -1,0 +1,36 @@
+/* Dewey, the floating helper: hold and drag him anywhere on screen and he stays there.
+   He starts at the top right, just under the header. His speech bubble opens toward the middle of the screen. */
+const DW={on:false,id:null,t:null,sx:0,sy:0,bx:0,by:0,just:0};
+function dwBounds(){const h=document.getElementById('sprighelper'),b=h&&h.querySelector('.sh-sprig');if(!b)return null;
+ const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,hd=document.querySelector('header.top'),nav=document.querySelector('nav.tabs');
+ const bw=b.offsetWidth||74,bh=b.offsetHeight||74,top=(hd?hd.offsetHeight:56)+6,navH=nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0;
+ return{W,H,bw,bh,x0:8,x1:Math.max(8,W-bw-8),y0:8,y1:Math.max(8,H-navH-bh-10),top}}
+// put Dewey's picture at (x, y); without numbers, use the saved spot or the default
+function dwPlace(x,y){const h=document.getElementById('sprighelper');if(!h||h.hidden)return;const B=dwBounds();if(!B)return;
+ const btn=h.querySelector('.sh-sprig');if(btn.classList.contains('sprig-hold'))btn.classList.remove('sprig-hold'); // holding him now moves him
+ if(x==null){const P=st.settings.dwPos;if(P){x=B.x0+P.fx*(B.x1-B.x0);y=B.y0+P.fy*(B.y1-B.y0)}else{x=B.x1-2;y=B.top}}
+ x=Math.min(B.x1,Math.max(B.x0,x));y=Math.min(B.y1,Math.max(B.y0,y));DW.bx=x;DW.by=y;
+ const right=x+B.bw/2>B.W/2,topH=y+B.bh/2<B.H/2,s=h.style;
+ h.classList.toggle('dw-right',right);h.classList.toggle('dw-top',topH);
+ s.left=right?'auto':x+'px';s.right=right?(B.W-x-B.bw)+'px':'auto';s.top=topH?y+'px':'auto';s.bottom=topH?'auto':(B.H-y-B.bh)+'px'}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#sprighelper .sh-sprig');if(!b||e.button>0)return;
+ DW.id=e.pointerId;DW.sx=e.clientX;DW.sy=e.clientY;DW.ox=DW.bx;DW.oy=DW.by;DW.on=false;clearTimeout(DW.t);
+ DW.t=setTimeout(()=>dwStart(b),280)},true);
+function dwStart(b){if(DW.on||DW.id==null)return;DW.on=true;clearTimeout(DW.t);try{clearTimeout(spH)}catch(e){}try{b.setPointerCapture(DW.id)}catch(e){}
+ document.getElementById('sprighelper').classList.add('dw-drag');try{buzz(15)}catch(e){}try{helperSay(null)}catch(e){}}
+document.addEventListener('pointermove',e=>{if(DW.id!==e.pointerId)return;const dx=e.clientX-DW.sx,dy=e.clientY-DW.sy;
+ if(!DW.on){if(Math.abs(dx)+Math.abs(dy)>8)dwStart(document.querySelector('#sprighelper .sh-sprig'));else return}
+ e.preventDefault();dwPlace(DW.ox+dx,DW.oy+dy)},{passive:false});
+function dwEnd(e){if(DW.id!==e.pointerId)return;clearTimeout(DW.t);DW.id=null;if(!DW.on)return;DW.on=false;DW.just=Date.now();
+ document.getElementById('sprighelper').classList.remove('dw-drag');const B=dwBounds();
+ if(B){st.settings.dwPos={fx:B.x1>B.x0?(DW.bx-B.x0)/(B.x1-B.x0):0,fy:B.y1>B.y0?(DW.by-B.y0)/(B.y1-B.y0):0};save()}}
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,dwEnd,true));
+// a drag isn't a tap
+document.addEventListener('click',e=>{if(Date.now()-DW.just<450&&e.target.closest('#sprighelper')){e.stopPropagation();e.preventDefault()}},true);
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!DW.on)dwPlace()}catch(e){}return x}}
+addEventListener('resize',()=>{if(!DW.on)dwPlace()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(!DW.on)dwPlace()});
+// Help → put him back in his usual spot
+V0.addEventListener('click',e=>{if(e.target.closest('[data-act=dwreset]')){delete st.settings.dwPos;save();dwPlace();toast(`${BUDDY} is back at the top right`)}});
+{const _h=vHelp;vHelp=function(){const x=_h.apply(this,arguments);const t=document.querySelector('#view [data-act=helpertog]');if(t&&!document.querySelector('#view [data-act=dwreset]'))t.insertAdjacentHTML('afterend',`<button data-act="dwreset">Move ${BUDDY} back to the top right</button>`);return x}}
+{const _u=helperUpdate;helperUpdate=function(){const x=_u.apply(this,arguments);try{if(!DW.on)dwPlace()}catch(e){}return x}}
+setTimeout(()=>{try{dwPlace()}catch(e){}},1500);

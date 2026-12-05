@@ -346,3 +346,25 @@ def iphone(R, browser, base):
             R.check('on the Home Screen: no install tip, same notes', not tip and me[0] and snd, [tip, me, snd])
         R.check('no errors on iPhone' + (' (Home Screen)' if home else ''), not errs, errs)
         ctx.close()
+
+
+def dewey(R, browser, base):
+    """Dewey floats at the top right under the header, can be held and dragged anywhere, and stays there."""
+    R.sec('Dewey helper (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("st.settings.noHelper=0;delete st.settings.dwPos;save()"); show(pg, "go('home')", 1200)
+    bb = pg.locator('#sprighelper .sh-sprig').bounding_box(); hd = pg.evaluate("document.querySelector('header.top').offsetHeight")
+    R.check('starts at the top right, just under the header', bb['x'] > 250 and hd <= bb['y'] <= hd + 20, [bb, hd])
+    x, y = bb['x'] + 37, bb['y'] + 37
+    pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(400)
+    for i in range(1, 11): pg.mouse.move(x - 22 * i, y + 40 * i); pg.wait_for_timeout(15)
+    pg.mouse.up(); pg.wait_for_timeout(300)
+    b2 = pg.locator('#sprighelper .sh-sprig').bounding_box()
+    R.check('hold and drag moves him, without opening the menu', b2['x'] < 120 and b2['y'] > 350 and pg.evaluate("document.getElementById('qa').hidden"), b2)
+    pg.reload(); pg.wait_for_timeout(2500); clean(pg)
+    b3 = pg.locator('#sprighelper .sh-sprig').bounding_box()
+    R.check('he stays where you put him after reopening', abs(b3['x'] - b2['x']) < 4 and abs(b3['y'] - b2['y']) < 12, [b2, b3])
+    pg.locator('#sprighelper .sh-sprig').click(force=True); pg.wait_for_timeout(400)
+    R.check('a tap still opens his menu', not pg.evaluate("document.getElementById('qa').hidden"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
