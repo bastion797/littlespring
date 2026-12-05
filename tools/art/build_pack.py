@@ -14,7 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'img/art'
-MOVES = {'idle': 140, 'talk': 110, 'wave': 110, 'point': 110, 'cheer': 100, 'read': 180, 'think': 150, 'sleep': 220, 'popin': 80}
+MOVES = {'idle': 140, 'talk': 110, 'wave': 110, 'point': 110, 'cheer': 100, 'read': 180, 'think': 150, 'sleep': 220, 'popin': 80,
+         'talk-sleepy': 170, 'talk-train': 100, 'talk-eat': 110, 'talk-body': 110, 'talk-mind': 140, 'talk-hub': 110, 'talk-me': 120, 'talk-garden': 110}
+# Dewey's crop from pack 9, so every later pack lines up with it exactly (same size, same spot)
+CROP = (202, 339, 796, 933)
 HOLD = {'idle': {0: 900}, 'read': {0: 600}, 'sleep': {0: 600}, 'popin': {11: 1200}}
 
 
@@ -73,13 +76,20 @@ def main(pack):
     pack = Path(pack); ART.mkdir(parents=True, exist_ok=True); made = []
     frames = {m: steady([key(f) for f in sorted((pack / m).glob('*.png'))]) for m in MOVES if (pack / m).is_dir()}
     if frames:
-        crop = square(bbox_union([f for L in frames.values() for f in L]), frames[next(iter(frames))][0].width)
+        crop = CROP if frames[next(iter(frames))][0].width == 1024 else square(bbox_union([f for L in frames.values() for f in L]), frames[next(iter(frames))][0].width)
         for m, L in frames.items():
             F = [f.crop(crop).resize((256, 256), Image.LANCZOS) for f in L]
             d = [HOLD.get(m, {}).get(i, MOVES[m]) for i in range(len(F))]
             F[0].save(ART / f'buddy-{m}.webp', 'WEBP', save_all=True, append_images=F[1:], duration=d, loop=0, quality=80, method=6)
             save_still(F[0] if m != 'popin' else F[-1], f'buddy-{m}-poster')
             made.append(f'buddy-{m} ({len(F)} frames)')
+    # switch on the new talking poses in the app
+    tp = sorted(m for m in frames if m.startswith('talk-'))
+    if tp:
+        g = ROOT / 'js/guide.js'; import re as _re
+        cur = set(_re.findall(r"'(talk-[a-z]+)'", _re.search(r'BUDDY_HAVE=new Set\(\[(.*?)\]\)', g.read_text()).group(1)))
+        allp = sorted(cur | set(tp))
+        g.write_text(_re.sub(r'BUDDY_HAVE=new Set\(\[.*?\]\)', 'BUDDY_HAVE=new Set([' + ','.join(f"'{x}'" for x in allp) + '])', g.read_text(), count=1))
     for f in sorted((pack / 'stills').glob('*.png')) if (pack / 'stills').is_dir() else []:
         if 'sheet' in f.stem: continue          # character reference sheet, not used in the app
         im = key(f)

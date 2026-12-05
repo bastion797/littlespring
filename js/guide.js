@@ -6,6 +6,10 @@ const DEWEY_ART=true;   // Dewey's art (pack 9) is in img/art
 const buddyArt=m=>DEWEY_ART?`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-poster':''}.webp`:'img/art/anim-idle.webp';
 const BUDDY_IMG=buddyArt('idle'),BUDDY=DEWEY_ART?'Dewey':'Sprig';
 const buddyNight=()=>{const h=new Date().getHours();return h>=23||h<5};
+// Talking poses for each part of the app (art pack 11). Only poses listed here are used; the rest fall back to the plain talk.
+const BUDDY_HAVE=new Set([]);
+const TALKAREA={home:'',workout:'train',plan:'train',library:'train',history:'train',progress:'train',timer:'train',food:'eat',meals:'eat',body:'body',mind:'mind',hub:'hub',report:'hub',me:'me',help:'me',changes:'me',garden:'garden'};
+function talkPose(){const v=buddyNight()?'talk-sleepy':TALKAREA[typeof tab!=='undefined'?tab:'home']?'talk-'+TALKAREA[tab]:'';return v&&BUDDY_HAVE.has(v)?v:'talk'}
 const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',progress:'progress',timer:'timer',food:'food',meals:'mealplan','meals:grocery':'grocery','meals:recipes':'mealplan','meals:cook':'mealplan',
  'body:weight':'weight','body:sleep':'sleep','body:yoga':'yoga','body:back':'care','body:care':'care','body:photos':'photos','mind:med':'meditate','mind:mood':'mood','mind:habits':'habits','mind:grat':'journal','mind:notes':'journal',
  hub:'stats','hub:over':'walk',report:'stats',garden:'garden',me:'settings',help:'workout',home:'water'};
@@ -20,7 +24,7 @@ function gsFind(sel){if(!sel)return null;let el;
 function gsClear(){document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));const c=document.getElementById('gscoach');if(c)c.remove()}
 function gsCoach(text,el,img){gsClear();if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
  const c=document.createElement('div');c.id='gscoach';c.setAttribute('role','status');
- c.innerHTML=`<img src="${img||(el?buddyArt('point'):buddyArt('talk'))}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
+ c.innerHTML=`<img src="${img||(el?buddyArt('point'):buddyArt(talkPose()))}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
  document.body.appendChild(c)}
 document.addEventListener('click',e=>{const b=e.target.closest('#gscoach [data-gs]');if(!b)return;const k=b.dataset.gs;gsClear();if(k==='help')go('help')});
 addEventListener('hashchange',()=>setTimeout(()=>{const c=document.getElementById('gscoach');if(c&&c.dataset.h!==location.hash)gsClear()},0));
@@ -150,7 +154,7 @@ function sprigHelpOpen(view){bView=view||'menu';if(typeof qaOpen==='function')qa
 function sprigHelpClose(){if(typeof qaClose==='function')qaClose()}
 {const _qr=qaRender;qaRender=function(){_qr.apply(this,arguments);if(qaMode!=='menu')return;const b=document.getElementById('qabox');if(!b)return;
  const L=gsSteps(),next=L.find(s=>{try{return!s.done()}catch(e){return false}});
- b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${buddyArt(bView==='menu'?'talk':'think')}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
+ b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${buddyArt(bView==='menu'?talkPose():'think')}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
  b.insertAdjacentHTML('beforeend',`<div class="lab" style="margin:14px 0 6px">Need help?</div><div class="sph-grid"><button data-sp="next">What should I do next?</button><button data-sp="today">What should I do today?</button><button data-sp="guide">Getting-started guide</button><button data-sp="help">Where do I find…?</button></div>
  <div class="lab" style="margin:12px 0 6px">Show me how to</div><div class="scrollx" style="gap:6px">${[['Log food','food'],['Log weight','weight'],['Start a workout','workout'],['Log sleep','sleep'],['Add a habit','habit'],['Plan meals','meals']].map(([l,id])=>`<button class="chip" data-sp="step" data-id="${id}">${l}</button>`).join('')}</div>
  ${st.settings.noHelper?'':`<button class="ghost wide" data-sp="hidehelper" style="margin-top:10px">Hide ${BUDDY} (use a + button instead)</button>`}`);bView='menu'}}
@@ -191,7 +195,7 @@ function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h
 function helperRest(){return buddyArt(buddyNight()?'sleep':'idle')}
 let hPop=0;
 function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i||!DEWEY_ART)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src}
-function helperSay(t,pose){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;helperPose();return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';helperPose(pose||'talk');hT=setTimeout(()=>{b.hidden=true;helperPose()},7000)}
+function helperSay(t,pose){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;helperPose();return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';helperPose(pose||talkPose());hT=setTimeout(()=>{b.hidden=true;helperPose()},7000)}
 function helperUpdate(){const S=st.settings,h=helperEl();
  document.body.classList.toggle('buddy',!S.noHelper&&!!S.welcomed);const off=S.noHelper||!S.welcomed||(typeof draft!=='undefined'&&draft&&tab==='workout')||(tab==='garden'&&typeof gArea!=='undefined'&&gArea==='main');h.hidden=!!off;if(off)return;
  const k=hKey();if(k===hKeyPrev)return;hKeyPrev=k;helperSay(null);
