@@ -41,3 +41,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 {let mo=null;const watch=()=>{const h=document.getElementById('sprighelper');if(!h){setTimeout(watch,200);return}
  mo=new MutationObserver(()=>{if(!h.hidden&&!h.style.top&&!h.style.bottom)dwSoon()});mo.observe(h,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(dwSoon).observe(document.body,{attributes:true,attributeFilter:['class']})};watch()}
+
+// his speech bubble always fits on screen: flip it above/below if needed, and nudge it sideways
+function dwBubbleFit(){const h=document.getElementById('sprighelper'),q=h&&h.querySelector('.sh-bubble');if(!q||q.hidden)return;q.style.setProperty('--bx','0px');
+ const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,nav=document.querySelector('nav.tabs'),nb=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().top:H;
+ let r=q.getBoundingClientRect();
+ if(r.bottom>nb-6||r.top<6){h.classList.toggle('dw-top');const s=h.style;if(h.classList.contains('dw-top')){s.top=DW.by+'px';s.bottom='auto'}else{s.top='auto';s.bottom=(H-DW.by-(h.querySelector('.sh-sprig').offsetHeight||74))+'px'}r=q.getBoundingClientRect()}
+ let dx=0;if(r.left<8)dx=8-r.left;else if(r.right>W-8)dx=W-8-r.right;q.style.setProperty('--bx',Math.round(dx)+'px')}
+{const _s=helperSay;helperSay=function(){const x=_s.apply(this,arguments);requestAnimationFrame(()=>{try{dwBubbleFit()}catch(e){}});return x}}

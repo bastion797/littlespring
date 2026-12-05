@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.29','2026-12-05','Bigger Sprig, bubbles that fit',['Sprig is bigger on Home.','Sprig’s and Dewey’s speech bubbles always stay on screen, wherever Dewey is.']],
  ['12.28','2026-12-05','Singing bowls and a tidier Sounds page',['7 new singing bowls: a bowl singing around the rim, a crystal bowl singing, a low bowl hum for sleep, three bowls one at a time, and crystal, large low and small bright bowls that ring now and then.','New mixes: Bowl meditation and Bowls for sleep. The bowls are also in Meditate and yoga.','The player stays at the top of Sounds while you scroll, with each sound’s volume right there. Ready-made mixes scroll sideways.']],
  ['12.27','2026-12-05','Journal highlights',['Search your journal, and filter by notes, workouts, gratitude, pivotal moments or year.','Tap ☆ on any entry to pin it as a pivotal moment and give it a name. Highlights shows your big moments as a timeline.','Sounds are now compact buttons; the volume for each sound in your mix is in the top card.']],
  ['12.26','2026-12-05','Move Dewey anywhere',['Dewey now starts at the top right, under the header. Hold and drag him to put him anywhere on the screen, and he stays there.','Help → “Move Dewey back to the top right” puts him back.']],

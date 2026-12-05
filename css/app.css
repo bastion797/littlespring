@@ -978,8 +978,8 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 @media (prefers-reduced-motion:reduce){#gcard.in{animation:none}}
 
 /* Sprig's speech bubble, and no blue tap flash on the garden or the characters */
-.sprig-say{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,6px);width:max-content;max-width:min(220px,60vw);background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.3;text-align:center;white-space:normal;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:5}
-.sprig-say::after{content:'';position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.sprig-say{position:absolute;left:calc(50% + var(--dx,0px));bottom:calc(100% - 6px);transform:translate(-50%,6px);width:max-content;max-width:min(220px,60vw);background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.3;text-align:center;white-space:normal;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:5}
+.sprig-say::after{content:'';position:absolute;left:calc(50% - var(--dx,0px));bottom:-7px;width:10px;height:10px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
 .sprig-say.on{opacity:1;transform:translate(-50%,0)}
 .gscroll,.gpanel,.gpanel *,.gdewey,.sprig-av,#gcard{-webkit-tap-highlight-color:transparent}
 .gpanel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1088,3 +1088,6 @@ details.scmine{margin:2px 4px}details.scmine summary{min-height:36px;display:fle
 .scbar .scx{min-height:32px;min-width:32px;padding:0 4px}
 .scbar2 .scmini{flex:none;min-height:36px;min-width:36px;padding:0 6px}
 .scmixes.scroll-x .scmix{min-height:0}
+
+/* Dewey's bubble: nudged sideways or flipped above/below so it always fits */
+#sprighelper .sh-bubble{position:relative;left:var(--bx,0px)}

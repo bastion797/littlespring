@@ -95,4 +95,9 @@ let sprigSayT=null;
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=sprigtap]');if(!b||b.closest('.sprighero'))return;
  const night=typeof lsNight==='function'&&lsNight(),L=night?SPRIGN:tab==='garden'?SPRIGG:SPRIG_SAY;let q=b.querySelector('.sprig-say');
  if(!q){q=document.createElement('span');q.className='sprig-say';q.setAttribute('role','status');b.appendChild(q)}
- q.textContent=L[Math.floor(Math.random()*L.length)];q.classList.remove('on');void q.offsetWidth;q.classList.add('on');clearTimeout(sprigSayT);sprigSayT=setTimeout(()=>q.classList.remove('on'),3800)});
+ q.textContent=L[Math.floor(Math.random()*L.length)];q.style.setProperty('--dx','0px');q.classList.remove('on');void q.offsetWidth;q.classList.add('on');requestAnimationFrame(()=>bubbleFit(q));clearTimeout(sprigSayT);sprigSayT=setTimeout(()=>q.classList.remove('on'),3800)});
+
+/* keep a speech bubble on screen: slide it sideways (its tail stays pointing at the speaker) */
+function bubbleFit(q){if(!q)return;q.style.setProperty('--dx','0px');const r=q.getBoundingClientRect(),W=document.documentElement.clientWidth;
+ let lo=8,hi=W-8;const box=q.closest('.hero,.card,.gscroll');if(box&&getComputedStyle(box).overflow!=='visible'){const b=box.getBoundingClientRect();lo=Math.max(lo,b.left+6);hi=Math.min(hi,b.right-6)}
+ let dx=0;if(r.left<lo)dx=lo-r.left;else if(r.right>hi)dx=hi-r.right;q.style.setProperty('--dx',Math.round(dx)+'px')}
