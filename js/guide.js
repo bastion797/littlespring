@@ -198,6 +198,8 @@ function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h
 function helperRest(){return buddyArt(buddyNight()?'sleep':'idle')}
 let hPop=0;
 function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i||!DEWEY_ART)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src}
+// fall asleep (or wake up) at bedtime even if you stay on the same page
+setInterval(()=>{const b=document.querySelector('#sprighelper .sh-bubble');if(b&&b.hidden)helperPose()},60000);
 function helperSay(t,pose){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;helperPose();return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';helperPose(pose||talkPose());hT=setTimeout(()=>{b.hidden=true;helperPose()},7000)}
 function helperUpdate(){const S=st.settings,h=helperEl();
  document.body.classList.toggle('buddy',!S.noHelper&&!!S.welcomed);const off=S.noHelper||!S.welcomed||(typeof draft!=='undefined'&&draft&&tab==='workout')||(tab==='garden'&&typeof gArea!=='undefined'&&gArea==='main');h.hidden=!!off;if(off)return;
