@@ -41,7 +41,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <label class="f"><span>Your dumbbell weights (${u}), used by the + and − buttons</span><input data-s="dbw" value="${esc(dbList().join(', '))}" inputmode="decimal"></label>
  <div class="row" style="justify-content:space-between"><span>Spoken cues during workouts and timers</span><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊 On':'🔇 Off'}</button></div>
  <p class="lab" style="margin:8px 0 0">Change the exercises themselves in <a href="#plan">Train → Plan</a>.</p></div>
- ${meSec('rem','⏰ Reminders')}${typeof notifHTML==='function'?notifHTML():natNotifHTML()}${reminderCard()}${moreRemHTML()}
+ ${meSec('vac','🎒 Vacation mode')}${typeof vacHTML==='function'?vacHTML():''}${meSec('rem','⏰ Reminders')}${typeof notifHTML==='function'?notifHTML():natNotifHTML()}${reminderCard()}${moreRemHTML()}
  ${meSec('eat','🥗 Eating')}
  <div class="card">${planSetHTML(1)}</div>${nutSetHTML()}
  ${meSec('look','🎨 Appearance and layout')}${lookHTML()}${layoutHTML()}${meSec('prog','🏅 Progress')}
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='12.14',APP_NOTE='New spots in the garden';
+const APP_VER='12.15',APP_NOTE='Vacation mode';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

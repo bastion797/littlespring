@@ -86,6 +86,23 @@ def phone(R, browser, base, quick=False):
     R.check('tap Sprig in the garden: he says something in a bubble', ev("(()=>{const q=document.querySelector('.gsprig2 .sprig-say.on');return !!(q&&q.textContent)})()"))
     R.check('no blue tap flash in the garden', ev("getComputedStyle(document.querySelector('.gpanel')).webkitTapHighlightColor") in ('rgba(0, 0, 0, 0)', 'transparent'), ev("getComputedStyle(document.querySelector('.gpanel')).webkitTapHighlightColor"))
 
+    R.sec('Vacation mode (phone)')
+    show(pg, "meSecOpen.vac=true;go('me')"); pg.wait_for_timeout(300)
+    nb = ev("(()=>{nfSet('water',true);nfSet('meals',true);return natPlan().length})()")
+    pg.fill('#vacfrom', ev("today()")); pg.fill('#vacto', ev("(()=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+6);return iso(x)})()"))
+    pg.click('[data-act=vacsave]'); pg.wait_for_timeout(400)
+    R.check('starting vacation shows the “Enjoy your break” screen first', ev("(()=>{const o=document.getElementById('vacov');return !!(o&&!o.hidden&&/Enjoy your break/.test(o.textContent))})()"))
+    r = ev("natPlan()")
+    R.check('no reminders while on vacation (just one “welcome back” the day you return)', nb > 1 and len(r) == 1 and r[0]['id'] == 990, [nb, len(r)])
+    pg.click('#vacov [data-vac=skip]'); pg.wait_for_timeout(200)
+    R.check('you can tap past it and use the app', ev("document.getElementById('vacov').hidden"))
+    r = ev("""(()=>{const keep=st.logs,keepV=st.settings.vacs;st.logs={};const W=i=>{const x=new Date(wkStart(today())+'T12:00');x.setDate(x.getDate()-7*i+1);return iso(x)};
+      [5,4,3,1,0].forEach(i=>{const d=W(i);st.logs[d]=[{id:'v'+i,t:Date.parse(d),date:d,ex:[]}]});const a=streakInfo().n;
+      st.settings.vacs=[{from:W(2),to:(()=>{const x=new Date(W(2)+'T12:00');x.setDate(x.getDate()+5);return iso(x)})()}];const b=streakInfo().n;st.logs=keep;st.settings.vacs=keepV;return [a,b]})()""")
+    R.check('a week away on vacation pauses the workout streak instead of breaking it', r[1] > r[0], r)
+    show(pg, "meSecOpen.vac=true;go('me')"); pg.wait_for_timeout(300); pg.click('[data-act=vacoff]'); pg.wait_for_timeout(300)
+    R.check('“I’m back” ends vacation and reminders come back', not ev("vacNow()") and ev("natPlan().length") == nb)
+
     R.sec('Sleeping time (phone)')
     r = ev("""(()=>{const R={};const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
       const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};

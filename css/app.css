@@ -989,3 +989,10 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
    Dewey naps on the big tree branch (placed in guide2.js). */
 .gsprig2{left:52.9%;top:54.8%}
 .gsprig2.gs-side{left:46%;top:53.3%}
+
+/* vacation screen */
+#vacov{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;animation:gsup .3s ease-out}
+#vacov[hidden]{display:none}
+.vac-box{max-width:440px;width:100%;text-align:center}
+.vac-art{width:min(320px,80%);height:auto;border-radius:22px;display:block;margin:0 auto 12px}
+.vac-box h1{margin:0 0 6px}.vac-box p{margin:0 0 10px;font-size:17px}.vac-box .lab{font-size:14px;margin-bottom:16px}

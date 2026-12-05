@@ -35,3 +35,15 @@ Name the files `<animation>-01.png` and so on, and zip each animation in a folde
 ## Sending them back
 
 Zip the 3 folders together, for example `littlespring-pack-12.zip`, and send it. The frames are color-matched automatically so they don't flicker.
+
+---
+
+## Bonus still: vacation screen
+
+Shown full screen when Vacation mode is on ("Enjoy your break!"). Until it arrives, the app uses the reading-nook picture of Sprig and Dewey.
+
+**`stills/vacation.png` (1800 × 1200, magenta background, a rounded cloud-shaped scene like `buddy-and-sprig`)**
+
+> [Sprig block above] Sprig and the bookworm from the attached references on a cozy little vacation: a sunny beach cove with gentle turquoise water and a striped umbrella. Sprig sits in his pot on a tiny beach towel wearing small round sunglasses, holding a little drink with a paper umbrella. The bookworm lounges on his floating leaf like a pool float, reading a paperback, wearing a tiny sun hat over his round glasses. A small suitcase with travel stickers sits in the sand nearby. Warm golden afternoon light, soft painted storybook style, thick warm dark-brown outlines. The scene is shaped like a soft rounded cloud with magenta #FF00FF around it, no text.
+
+Put it in a `stills` folder in the zip, together with the 3 animations.
