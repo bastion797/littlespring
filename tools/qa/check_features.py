@@ -59,6 +59,8 @@ def phone(R, browser, base, quick=False):
     show(pg, "go('home')")
     r = ev("(()=>{const r=document.querySelector('.brand img').getBoundingClientRect();return [r.width,r.height]})()")
     R.check('the logo in the header is square, not squished', abs(r[0] - r[1]) < 1, r)
+    r = ev("(()=>{const s=document.getElementById('sync');const R=document.createRange();R.selectNodeContents(s);const L=[...R.getClientRects()].map(x=>Math.round(x.width));return L})()")
+    R.check('the header tagline wraps into even lines (no single word left alone)', len(r) < 2 or min(r) > max(r) * 0.45, r)
     r = ev("[...document.querySelectorAll('.hero-layers i,.gsc i')].filter(e=>getComputedStyle(e).animationName==='drift').map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return Math.min(p.left-r.left,r.right-p.right)})")
     R.check('drifting hills are wide enough that no gap shows at the edges', r and min(r) >= 18, r)
 

@@ -1003,3 +1003,6 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 #fbsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
 .fb-top{display:flex;align-items:center;gap:10px;margin-top:6px}.fb-dew{width:56px;height:56px;object-fit:contain;flex:none}
 #fbsheet textarea{width:100%;min-height:110px}
+/* header tagline: break into two even lines ("Grow a little / every day") instead of leaving one word alone */
+header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
+@media (max-width:340px){header.top #sync{display:none}}
