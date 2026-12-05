@@ -873,3 +873,60 @@ body.qaopen,html:has(body.qaopen){overflow:hidden}
 #fselbar[hidden]{display:none}#fselbar b{white-space:nowrap}#fselbar select{flex:1;min-width:0;min-height:40px}#fselbar button{min-height:40px;padding:0 10px;flex:none}
 @media (min-width:1000px){#fselbar{bottom:24px}}
 #view{margin-bottom:var(--kbc,0px)}
+/* ===== ease of use ===== */
+/* snap sideways lists to an item */
+.scrollx,.subnav,.garea-chips,.gpills{scroll-snap-type:x proximity;scroll-padding-inline:12px}
+.scrollx>*,.subnav>*,.garea-chips>*,.gpills>*{scroll-snap-align:start}
+.gscroll{scroll-snap-type:x proximity}
+/* just added: a soft highlight */
+.uxnew{animation:uxnew 1.6s ease-out}@keyframes uxnew{0%{background:color-mix(in srgb,var(--acc) 28%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.uxnext{animation:uxnext 1.4s ease-out}@keyframes uxnext{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+/* swipe feedback */
+.frow,#view tr{transition:transform .18s ease}
+.uxswiping{transition:none!important;background:linear-gradient(90deg,transparent 60%,color-mix(in srgb,var(--warn,#c0392b) 22%,transparent))}
+.uxgone{transform:translateX(-110%)!important;opacity:0;transition:transform .18s ease,opacity .18s ease}
+body.uxslide-l #view .wrap{animation:uxsl .28s ease-out}body.uxslide-r #view .wrap{animation:uxsr .28s ease-out}
+@keyframes uxsl{0%{opacity:.4;transform:translateX(24px)}100%{opacity:1;transform:none}}@keyframes uxsr{0%{opacity:.4;transform:translateX(-24px)}100%{opacity:1;transform:none}}
+/* + / − steppers */
+.uxstp{display:flex;align-items:stretch;gap:6px;width:100%}.uxstp>input{flex:1;min-width:0;text-align:center}
+.uxstp>button{flex:none;width:44px;min-height:44px;padding:0;font-size:22px;font-weight:700;border-radius:12px}
+#qabox .uxstp{width:auto}#qabox .uxstp>input{width:64px;flex:none}
+/* bottom-sheet pickers */
+#uxpick,#uxsearch,#uxkeys{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:35;display:flex;align-items:flex-end;justify-content:center}
+#uxpick[hidden],#uxsearch[hidden],#uxkeys[hidden]{display:none}
+#uxpick .box,#uxsearch .box,#uxkeys .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh)*.8);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease both}
+.uxopts{display:grid;gap:4px;margin-top:6px}.uxopt{text-align:left;min-height:50px;padding:0 14px;border-radius:12px;font-size:16px;background:transparent;border:1px solid var(--line)}
+.uxopt[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc);font-weight:700}
+/* search everything */
+#uxsearch{align-items:flex-start;padding-top:calc(10px + env(safe-area-inset-top))}
+#uxsearch .box{border-radius:20px;margin:0 10px;max-height:calc(var(--vvh,100dvh) - 30px)}
+#uxq{flex:1;min-width:0;font-size:17px;min-height:48px}
+.uxr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:transparent;border:0;min-height:52px}
+.uxr>span:first-child{font-size:22px;flex:none}.uxr>span:last-child{display:flex;flex-direction:column;min-width:0}.uxr .lab{font-size:13px}
+.uxr.on,.uxr:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.uxkb{margin:8px 4px 0;font-size:12px}
+@media (min-width:1000px){#uxsearch{align-items:flex-start;padding-top:12vh}#uxsearch .box{max-width:640px}#uxpick,#uxkeys{align-items:center}#uxpick .box,#uxkeys .box{border-radius:20px}}
+#uxsbtn{margin-left:10px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;flex:none}
+header.top .wrap{display:flex;align-items:center}header.top #sync{margin-left:auto}
+.uxkrow{display:flex;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.uxkrow kbd{min-width:120px;font:600 13px/1.2 ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:5px 8px}
+/* drag and drop on a computer */
+.uxdrag{cursor:grab}.uxdragging{opacity:.45}.uxover{outline:2px dashed var(--acc);outline-offset:2px;border-radius:12px}
+/* main buttons stay in reach on long forms */
+#qabox [data-q=vadd],#view [data-act=fesave],#view [data-act=finish]{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#view [data-act=fesave],#view [data-act=finish]{bottom:calc(var(--navh,84px) + 10px)}
+body.kb #view [data-act=fesave],body.kb #view [data-act=finish]{bottom:calc(var(--kbc,0px) + 10px)}
+/* instant feedback */
+button,.chip,.btn,a.card{transition:transform .08s ease}
+button:active:not(:disabled),.chip:active,.btn:active{transform:scale(.97)}
+.uxshim{display:grid;gap:8px;margin-top:10px}.uxshim i{display:block;height:38px;border-radius:10px;background:linear-gradient(90deg,var(--card) 0%,color-mix(in srgb,var(--ink) 8%,var(--card)) 50%,var(--card) 100%);background-size:200% 100%;animation:uxshim 1.1s linear infinite}
+@keyframes uxshim{0%{background-position:200% 0}100%{background-position:-200% 0}}.uxshim-t{margin:6px 0 0}
+/* wide screens: food totals beside the log, workout demo beside the sets */
+@media (min-width:1100px){
+ body[data-tab=workout] #view .gex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+ body[data-tab=workout] #view .gex>*{grid-column:2}
+ body[data-tab=workout] #view .gex>.expic{grid-column:1;grid-row:1/span 30;position:sticky;top:16px;width:100%;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.uxnew,.uxnext,body.uxslide-l #view .wrap,body.uxslide-r #view .wrap,.uxshim i{animation:none!important}}
+span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;align-items:stretch;gap:6px;width:100%;font-size:inherit;margin:0}
+.uxstp>input{width:auto!important}
+#wf .g3>label:first-child{grid-column:1/-1}
