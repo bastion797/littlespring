@@ -1,8 +1,9 @@
 /* Littlespring · on iPhone and iPad (Safari, or added to the Home Screen).
    Apple limits what web apps can do, so a few features work differently there. Nothing is removed:
    settings that can't work are greyed out with a note, and the rest say what to expect. */
-const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const IOS_HOME=IOS&&(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const IOS_FAKE=(()=>{try{return localStorage.getItem('ls_debug')==='1'&&localStorage.getItem('ls_fakeios')||''}catch(e){return''}})(); // debug mode: pretend to be an iPhone
+const IOS=!!IOS_FAKE||/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IOS_HOME=IOS&&(IOS_FAKE?IOS_FAKE==='home':(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)));
 const IOS_VIB='vibrate' in navigator;
 const IOS_DEV=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':'iPhone';
 // text in the app's language; {d} becomes iPhone or iPad, {add} the Home Screen steps

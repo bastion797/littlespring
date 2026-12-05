@@ -886,7 +886,8 @@ body.qaopen,html:has(body.qaopen){overflow:hidden}
 .uxswiping{transition:none!important;background:linear-gradient(90deg,transparent 60%,color-mix(in srgb,var(--warn,#c0392b) 22%,transparent))}
 .uxgone{transform:translateX(-110%)!important;opacity:0;transition:transform .18s ease,opacity .18s ease}
 body.uxslide-l #view .wrap{animation:uxsl .28s ease-out}body.uxslide-r #view .wrap{animation:uxsr .28s ease-out}
-@keyframes uxsl{0%{opacity:.4;transform:translateX(24px)}100%{opacity:1;transform:none}}@keyframes uxsr{0%{opacity:.4;transform:translateX(-24px)}100%{opacity:1;transform:none}}
+@keyframes uxsl{0%{transform:translateX(18px)}100%{transform:none}}@keyframes uxsr{0%{transform:translateX(-18px)}100%{transform:none}}
+body.uxslide-l #view .fadein,body.uxslide-r #view .fadein{animation:none}
 /* + / − steppers */
 .uxstp{display:flex;align-items:stretch;gap:6px;width:100%}.uxstp>input{flex:1;min-width:0;text-align:center}
 .uxstp>button{flex:none;width:44px;min-height:44px;padding:0;font-size:22px;font-weight:700;border-radius:12px}
@@ -1096,3 +1097,22 @@ details.scmine{margin:2px 4px}details.scmine summary{min-height:36px;display:fle
 .mmon .scnm{font-size:13px;white-space:nowrap;flex:0 1 38%}
 .mmon .mmv{flex:1;min-width:80px}
 .mmon .scx{min-height:32px;min-width:32px;padding:0 4px}
+/* debug mode */
+#dbgbtn{position:fixed;left:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:34;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:20px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.85}
+#dbgbtn.bad{border:2px solid #d33;opacity:1}
+#dbgbtn .dbgn{position:absolute;top:-4px;right:-4px;background:#d33;color:#fff;font-size:11px;font-weight:700;border-radius:9px;min-width:18px;height:18px;line-height:18px;padding:0 4px}
+#dbgsheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:37;display:flex;align-items:flex-end;justify-content:center}
+#dbgsheet[hidden]{display:none}
+#dbgsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));height:min(86vh,calc(var(--vvh,100dvh) - 20px));display:flex;flex-direction:column}
+#dbgsheet .dbgtabs{gap:6px;margin:8px 0;flex-wrap:nowrap}
+#dbgsheet .dbgbody{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}
+.dbgt{width:100%;border-collapse:collapse;font-size:13px}.dbgt th{text-align:left;font-weight:600;padding:6px 8px 6px 0;vertical-align:top;width:38%;color:var(--mut,inherit)}.dbgt td{padding:6px 0;word-break:break-word}.dbgt tr{border-top:1px solid var(--line)}
+.dbgf{gap:6px;margin-bottom:6px}
+.dbgl{display:flex;gap:8px;border-top:1px solid var(--line);padding:5px 0;font-size:12px}.dbgl>span{flex:none;opacity:.7;font-variant-numeric:tabular-nums}
+.dbgl pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;flex:1;min-width:0}
+.dbgl.error pre{color:#d33}.dbgl.warn pre{color:#b8730a}.dbgl.nav pre{opacity:.75}.dbgl.old{opacity:.8}
+.dbgh{margin:12px 0 4px;font-weight:600}
+.dbgtool{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;margin:0 0 6px;padding:10px 12px;min-height:44px;border-radius:12px;background:var(--card2,rgba(0,0,0,.04));border:1px solid var(--line);color:inherit;white-space:normal}
+.dbgtool .lab{font-size:12px;font-weight:400}
+.dbgios{justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.dbgios>span{display:flex;flex-direction:column}.dbgios .lab{font-size:12px}.dbgios select{flex:none;max-width:46%}
+body.dbg-outline *{outline:1px solid rgba(255,0,120,.45)!important}

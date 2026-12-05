@@ -38,7 +38,9 @@ V0.addEventListener('click',e=>{if(!e.target.closest('[data-act=gdone],[data-act
 
 /* ---------- swipe between sub-tabs, swipe a row to delete ---------- */
 if(COARSE){let T=null;
- const noSwipe=el=>el.closest('input,textarea,select,.scrollx,.gscroll,.subnav,canvas,svg,.chart,#qa,#modal,.gpanel,[data-noswipe],.hdots,.seg,.stp');
+ // anything that scrolls sideways by itself (rows of cards or chips) keeps the swipe instead of switching pages
+ const hScroll=el=>{for(let n=el;n&&n!==V0&&n.nodeType===1;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+ const noSwipe=el=>hScroll(el)||el.closest('input,textarea,select,.scrollx,.scroll-x,.gscroll,.subnav,canvas,svg,.chart,#qa,#modal,.gpanel,[data-noswipe],.hdots,.seg,.stp');
  const rowOf=el=>{const r=el.closest('.frow,#view tr,.slrow');return r&&r.querySelector('.del[data-act^=del]')?r:null};
  V0.addEventListener('touchstart',e=>{if(e.touches.length!==1){T=null;return}const t=e.touches[0];T={x:t.clientX,y:t.clientY,t:Date.now(),row:rowOf(e.target),skip:!!noSwipe(e.target),dx:0,lock:null}},{passive:true});
  V0.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];T.dx=t.clientX-T.x;const dy=t.clientY-T.y;if(T.lock==null&&(Math.abs(T.dx)>12||Math.abs(dy)>12))T.lock=Math.abs(T.dx)>Math.abs(dy)*1.6?'x':'y';

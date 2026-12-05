@@ -149,6 +149,28 @@ def phone(R, browser, base, quick=False):
     R.check('and taken out again', 'chimes' not in ev("Object.keys(MD.mm.on)") and ev("Object.keys(st.settings.mix)") == ['white'])
     ev("prevStop();st.settings.mix={};save()")
 
+    R.sec('Debug mode (phone)')
+    show(pg, "meSecOpen.about=true;go('me')", 600)
+    for i in range(7): pg.click('[data-act=dbgtap]'); pg.wait_for_timeout(60)
+    pg.wait_for_timeout(400)
+    R.check('tapping the version 7 times turns on debug mode and shows the bug button', ev("DBG.on&&localStorage.getItem('ls_debug')==='1'&&!!document.getElementById('dbgbtn')"))
+    pg.click('#dbgbtn'); pg.wait_for_timeout(800)
+    r = ev("[...document.querySelectorAll('#dbgsheet .dbgt th')].map(x=>x.textContent)")
+    R.check('the panel shows phone and app details', 'App version' in r and 'Running as' in r and 'Offline copy' in r, r)
+    ev("dbgAdd('error','QA pretend error');history.replaceState(null,'','#me')"); pg.wait_for_timeout(400)
+    R.check('errors show a red count on the bug button', ev("document.querySelector('#dbgbtn .dbgn')?.textContent") == '1')
+    pg.click('[data-dbt=log]'); pg.wait_for_timeout(500)
+    R.check('the log lists the error and page changes', ev("[...document.querySelectorAll('.dbgl.error pre')].some(x=>x.textContent.includes('QA pretend error'))") and not ev("document.querySelector('#dbgbtn .dbgn')"))
+    r = ev("dbgReport()")
+    R.check('the debug report has the details and the log', 'App version: ' in r and 'QA pretend error' in r, r[:200])
+    pg.click('[data-dbt=tools]'); pg.wait_for_timeout(400)
+    R.check('the tools are there', ev("document.querySelectorAll('#dbgsheet [data-dbg]').length") >= 9 and ev("!!document.getElementById('dbgios')"))
+    pg.select_option('#dbgios', 'home'); pg.wait_for_timeout(2500); clean(pg)
+    R.check('“Pretend to be an iPhone” shows the iPhone version after reloading', ev("IOS&&IOS_HOME&&DBG.on"))
+    ev("localStorage.removeItem('ls_fakeios')"); pg.reload(); pg.wait_for_timeout(2500); clean(pg)
+    ev("dbgOpen('tools')"); pg.wait_for_timeout(300); pg.click('[data-dbg=off]'); pg.wait_for_timeout(400)
+    R.check('debug mode turns off again', not ev("DBG.on||!!document.getElementById('dbgbtn')||localStorage.getItem('ls_debug')"))
+
     R.sec('Vacation mode (phone)')
     show(pg, "meSecOpen.vac=true;go('me')"); pg.wait_for_timeout(300)
     nb = ev("(()=>{nfSet('water',true);nfSet('meals',true);return natPlan().length})()")
@@ -229,6 +251,14 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "mindMode='sounds';go('mind')", 600)
+    swipe = """(sel=>{const el=document.querySelector(sel),r=el.getBoundingClientRect(),x=r.left+r.width*.7,y=r.top+r.height/2;
+      const mk=(type,cx)=>{const t=new Touch({identifier:1,target:el,clientX:cx,clientY:y});el.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type==='touchend'?[]:[t],changedTouches:[t]}))};
+      mk('touchstart',x);mk('touchmove',x-60);mk('touchmove',x-160);mk('touchend',x-160);return COARSE})"""
+    coarse = ev(swipe + "('.scmixes .scmix')"); pg.wait_for_timeout(500)
+    R.check('swiping the ready-made mixes row scrolls it instead of switching to another tab', mindMode_ok := ev("mindMode") == 'sounds', [coarse, ev("mindMode")])
+    ev(swipe + "('#view h1')"); pg.wait_for_timeout(500)
+    R.check('swiping elsewhere on the page still switches tabs', (not coarse) or ev("mindMode") != 'sounds', ev("mindMode"))
     show(pg, "go('garden')")
     ev("GD().bonus=500;save()"); ev("(()=>{const g=gstate();g.own.push('koi');g.spot.pond='koi';g.spent=(+g.spent||0)+90;save()})()")
     pg.reload(); pg.wait_for_timeout(1500); clean(pg)

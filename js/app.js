@@ -53,8 +53,8 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste" aria-label="Paste backup text here"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
  <div class="card"><label class="row" style="gap:8px"><input type="checkbox" id="autobk" ${st.settings.autoBk?'checked':''} style="width:22px;min-height:22px"> Save a backup file to Downloads automatically once a week</label><p class="lab" style="margin:6px 0 0">Happens when you open the app. Move the file to Google Drive now and then so it survives a lost phone.</p></div>
  ${natBkHTML()}${natLockHTML()}<div class="card"><a href="#report" data-act="sub" data-p="report">📊 Monthly report</a></div>
- ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button> <a class="btn" href="#changes">What’s new</a>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p>
- <p class="lab" style="margin:8px 0 0">The app also checks by itself each time you open it.</p></div>
+ ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b data-act="dbgtap" style="cursor:default;-webkit-user-select:none;user-select:none">Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button> <a class="btn" href="#changes">What’s new</a>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p>
+ <p class="lab" style="margin:8px 0 0">The app also checks by itself each time you open it.</p>${typeof DBG!=='undefined'&&DBG.on?'<button class="ghost" data-act="dbgopen" style="margin-top:8px">🐞 Debug mode is on · Open</button>':''}</div>
  <div class="card"><h3>Share Littlespring</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
  <details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:36px;display:flex;align-items:center">How to install it on a phone</summary><p style="margin:6px 0"><b>Android (Chrome):</b> open the link, tap ⋮ then <i>Add to Home screen</i> or <i>Install app</i>.</p><p style="margin:6px 0"><b>iPhone (Safari):</b> open the link, tap the Share button then <i>Add to Home Screen</i>.</p></details>
  <button class="ghost" data-act="rewz" style="margin-top:6px">Run the setup again</button></div></div></details></div>`;
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='12.30',APP_NOTE='Meditation sounds, separate from sleep';
+const APP_VER='12.31',APP_NOTE='Debug mode, smoother swipes';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

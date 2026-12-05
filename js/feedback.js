@@ -15,7 +15,7 @@ function fbDetails(){const ua=navigator.userAgent,android=(ua.match(/Android [\d
  const errs=(()=>{try{return JSON.parse(localStorage.getItem('ls_errs')||'[]')}catch(e){return[]}})();
  return[`App: Littlespring ${APP_VER}${typeof NATIVE!=='undefined'&&NATIVE?' (Android app'+(typeof NS!=='undefined'&&NS.build?', build '+NS.build:'')+')':' (web)'}`,
   `Phone: ${[dev,android].filter(Boolean).join(', ')||(navigator.platform||'unknown')} · screen ${screen.width}×${screen.height}`,
-  `Page: ${location.hash||'#home'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none'].join('\n')}
+  `Page: ${location.hash||'#home'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
 
 let fbKind='bug';
 function fbOpen(kind){if(kind)fbKind=kind;let o=document.getElementById('fbsheet');if(!o){o=document.createElement('div');o.id='fbsheet';document.body.appendChild(o)}
