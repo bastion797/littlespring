@@ -124,6 +124,13 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
   micRec=listen(txt=>{if(!txt)return;const v=t.value,sep=v&&!/\s$/.test(v)?' ':'';const cap=!v||/[.!?]\s*$/.test(v)?txt.charAt(0).toUpperCase()+txt.slice(1):txt;t.value=v+sep+cap;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));t.focus()},()=>{micRec=null;micEl.classList.remove('on');micEl.innerHTML=MICI;micEl.setAttribute('aria-label','Voice typing')})});
  document.addEventListener('focusin',e=>{const t=e.target;if(st.settings.noMic||(!SR&&!(typeof NATIVE!=='undefined'&&NATIVE)))return;if(t.matches('textarea,input:not([type]),input[type=text],input[type=search]')&&!/numeric|decimal/.test(t.getAttribute('inputmode')||'')&&!t.closest('#modal')){micTarget=t;micEl.hidden=false}});
  document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(a!==micTarget&&!micRec){micEl.hidden=true;micTarget=null}},150)})}
+/* whenever you type, keep the box you're typing in visible above the on-screen keyboard (pages, sheets and pop-ups) */
+{const vv=window.visualViewport,typing=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]),textarea,select,[contenteditable=true]');
+ const show=el=>{if(!typing(el))return;const r=el.getBoundingClientRect(),H=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0,nav=document.querySelector('nav.tabs'),navH=nav&&getComputedStyle(nav).display!=='none'&&!document.body.classList.contains('kb')?nav.offsetHeight:0;
+  if(r.top<top+70||r.bottom>top+H-navH-16)el.scrollIntoView({block:'center',behavior:'smooth'})};
+ const set=()=>{const h=vv?vv.height:innerHeight;document.documentElement.style.setProperty('--vvh',h+'px');setTimeout(()=>show(document.activeElement),80)};
+ if(vv){vv.addEventListener('resize',set)}addEventListener('resize',set);set();
+ document.addEventListener('focusin',e=>{const t=e.target;setTimeout(()=>show(t),120);setTimeout(()=>show(t),450)})}
 /* voice food logging */
 const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,couple:2,few:3,dozen:12};
 const STOPW=new Set(['of','the','some','and','with','had','ate','for','my','i','a','an','cup','cups','piece','pieces','slice','slices','bowl','plate','glass','serving','servings','large','small','medium','big','little','bit','breakfast','lunch','dinner','snack','today','just']);
@@ -175,8 +182,8 @@ function bestHeard(L){let best=null;(L||[]).filter(Boolean).slice(0,5).forEach(t
 
 /* ---------- quick add sheet ---------- */
 let qaMode=null,qaFood=null,qaRec=null;
-function qaOpen(mode){qaMode=mode||'menu';qaRender();$('#qa').hidden=false}
-function qaClose(){$('#qa').hidden=true;qaMode=null;qaFood=null}
+function qaOpen(mode){qaMode=mode||'menu';qaRender();$('#qa').hidden=false;document.body.classList.add('qaopen')}
+function qaClose(){$('#qa').hidden=true;document.body.classList.remove('qaopen');qaMode=null;qaFood=null}
 function qaRender(){const b=$('#qabox');if(!b)return;const back='<button class="ghost" data-q="menu" style="padding:0 6px">‹ Back</button>',hd=(t)=>`<div class="ex-top" style="margin-bottom:8px">${qaMode==='menu'?'<h3>Quick add</h3>':back+`<h3 style="margin-left:auto;margin-right:auto">${t}</h3>`}<button class="ghost" data-q="close" aria-label="Close">✕</button></div>`;
  if(qaMode==='menu')b.innerHTML=hd()+`<div class="qagrid">${[['weight','⚖️','Weight'],['voice','🎤','Say what you ate'],['food','🍽️','Food'],['walk','🚶','Walk'],['water','💧','Water'],['mood','🙂','Mood'],['grat','🙏','Gratitude'],['note','📝','Note']].map(([k,i,l])=>`<button data-q="${k}"><span style="font-size:26px">${i}</span>${l}</button>`).join('')}</div>`;
  else if(qaMode==='weight'){const W=wts(),lw=W[W.length-1];b.innerHTML=hd('Weight')+`<form data-qf="weight"><input id="qaw" inputmode="decimal" placeholder="${lw?esc(lw.w):''} ${esc(st.settings.unit)}" aria-label="Weight in ${esc(st.settings.unit)}" autofocus><button class="pri wide" style="margin-top:8px">Save for today</button></form>`}

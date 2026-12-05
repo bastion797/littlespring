@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['11.24','2026-12-04','Typing fixes',['The box you’re typing in always scrolls into view above the keyboard','Quick add and other pop-ups fit above the keyboard and scroll inside, not the page behind']],
  ['11.23','2026-12-04','What’s new and app lock timing',['This list of changes, in Me → What’s new, and a card on Home after each update','Android: choose how long the app stays unlocked after you leave it (lock right away up to 4 hours)','Weigh-ins from Health Connect or imports now say where they came from']],
  ['11.22','2026-12-04','Smarter meal planner',['Plan for any mix of calories, protein, carbs & fat, budget, variety and fewer ingredients','Presets: All goals, Hit my macros, Save money, Keep it simple','↻ Re-plan replaces meals you haven’t eaten yet using your goals']],
  ['11.21','2026-12-04','Private voice and better food matching',['Android: voice turns into text on your phone, so nothing you say leaves it','“Not this?” under each spoken food to pick a different match or search','Say several foods at once, even without “and”']],

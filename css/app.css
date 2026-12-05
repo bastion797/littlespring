@@ -860,3 +860,8 @@ a{color:light-dark(#B03A12,var(--acc))}
 .valts .chip{white-space:normal;text-align:left}
 .chg ul,.wncard ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}.chg li,.wncard li{line-height:1.4}
 .wncard a{display:inline-block;margin-top:8px}
+/* quick add sheet: fit above the keyboard, scroll inside, never scroll the page behind */
+#qa{height:var(--vvh,100dvh);bottom:auto;overscroll-behavior:contain}
+#qa .box{max-height:calc(var(--vvh,100dvh) - 16px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+body.qaopen,html:has(body.qaopen){overflow:hidden}
+#modal{height:var(--vvh,100dvh);bottom:auto}#modal .box{max-height:calc(var(--vvh,100dvh) - 32px);overscroll-behavior:contain}
