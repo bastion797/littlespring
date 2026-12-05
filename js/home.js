@@ -225,7 +225,7 @@ function vWeight(){
  <div class="fig" id="wfig"><svg id="wchart" role="img" aria-label="Body weight over time"></svg></div>
  <p class="mut" style="font-size:14px">Daily weight swings a few pounds with water and food. Weigh at the same time of day and watch the trend.</p>
  ${waistHTML()}
- <table><tbody>${W.slice().reverse().slice(0,30).map(e=>`<tr><td>${fmtD(e.d)}</td><td class="r">${esc(e.w)} ${u}</td><td class="r"><button class="ghost del" data-act="delw" data-d="${esc(e.d)}" aria-label="Delete entry">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+ <table><tbody>${W.slice().reverse().slice(0,30).map(e=>`<tr><td>${fmtD(e.d)}${e.src?`<span class="lab" style="display:block;font-size:12px">from ${esc(({hc:'Health Connect',samsung:'Samsung Health import',fitbit:'Fitbit import',csv:'file import',phone:'phone'})[e.src]||e.src)}</span>`:''}</td><td class="r">${esc(e.w)} ${u}</td><td class="r"><button class="ghost del" data-act="delw" data-d="${esc(e.d)}" aria-label="Delete entry">✕</button></td></tr>`).join('')}</tbody></table></div>`;
  regChart(drawChart);regChart(()=>lineChart($('#wachart'),wsts().map(e=>({d:e.d,y:e.v})),{color:'#0ea5a4',empty:'Log your waist twice to see a trend'}));
 }
 let chartFns=[];function regChart(f){chartFns.push(f);f()}
