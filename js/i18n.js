@@ -1,0 +1,52 @@
+/* Littlespring · Languages. The app is written in English; this swaps every piece of text on screen for the chosen
+   language as it appears, using i18n/<lang>.json ({"English text": "translation"}). Keys use {n} for numbers and {x} for
+   anything else filled in at run time; a translation can reorder them as {1}, {2}… Untranslated text stays in English.
+   Dates and numbers follow the chosen language too. Tools: tools/i18n/extract.py (keys) and tools/i18n/check.py (gaps). */
+
+const LANGS={en:['English','en-US'],es:['Español','es-419']};
+// languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
+const I18N_READY=['en'];
+const langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
+let I18N=null,I18P={byFirst:{},any:[]},I18L='en';
+function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
+function speechLang(){return(LANGS[I18L]||LANGS.en)[1]}
+
+/* ---------- looking up a translation ---------- */
+const i18nNum=/(?<![\w{])\d[\d,.]*/g;
+function i18nFill(tr,vals){let k=0;return tr.replace(/\{(\d+|n|x)\}/g,(m,g)=>{const v=/\d/.test(g)?vals[+g-1]:vals[k++];return v==null?m:v})}
+function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return raw;
+ let r=I18N[core];
+ if(r==null){const nums=core.match(i18nNum);if(nums){const k=core.replace(i18nNum,'{n}');if(I18N[k]!=null)r=i18nFill(I18N[k],nums)}}
+ if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1));break}}}
+ return r==null?raw:m[1]+r+m[3]}
+function i18nCompile(D){const P={byFirst:{},any:[]};
+ for(const[k,v]of Object.entries(D)){if(!/\{[xn]\}/.test(k)||!v)continue;const esc=k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{x\}/g,'(.+?)').replace(/\{n\}/g,'(\\d[\\d,.]*)').replace(/\\\{/g,'{');
+  let re;try{re=new RegExp('^'+esc+'$')}catch(e){continue}const first=k.slice(0,k.search(/\s|$/)),o={re,tr:v};if(/\{[xn]\}/.test(first))P.any.push(o);else(P.byFirst[first]=P.byFirst[first]||[]).push(o)}
+ return P}
+
+/* ---------- translating the page as it changes ---------- */
+const I18O=new WeakMap(),I18A=['placeholder','aria-label','title','alt'];
+function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p.closest('script,style,textarea,[data-notr],[contenteditable=true]'))return;const o=I18O.has(n)?I18O.get(n):n.nodeValue;
+  if(!/[A-Za-z]/.test(o))return;const tr=t(o);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
+ if(n.nodeType!==1||n.closest('[data-notr]'))return;
+ const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const tr=t(v);if(tr!==v)e.setAttribute(a,tr)}}
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())i18nNode(x)}
+let i18nMO=null;
+function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(document.body);document.title=t('Littlespring');
+ i18nMO=new MutationObserver(R=>{for(const r of R){if(r.type==='characterData')i18nNode(r.target);else if(r.type==='attributes'){if(I18A.includes(r.attributeName))i18nNode(r.target.ownerElement||r.target)}else r.addedNodes.forEach(i18nNode)}});
+ i18nMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18A})}
+
+/* dates and numbers in the chosen language (code that asks for "the phone's default" gets the app's language) */
+{const loc=()=>(LANGS[I18L]||LANGS.en)[1];for(const[P,fs]of[[Date.prototype,['toLocaleDateString','toLocaleTimeString','toLocaleString']],[Number.prototype,['toLocaleString']]])for(const f of fs){const o=P[f];P[f]=function(l,opt){return o.call(this,l===undefined&&I18L!=='en'?loc():l,opt)}}}
+
+async function i18nLoad(code){I18L=code;document.documentElement.lang=(LANGS[code]||LANGS.en)[1];
+ if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();return}
+ try{const r=await fetch('i18n/'+code+'.json');const D=await r.json();I18N=D;I18P=i18nCompile(D)}catch(e){I18N=null;return}
+ i18nStart()}
+// reminders: titles and texts in the chosen language
+{const _np=natPlan;natPlan=function(){const L=_np();return I18N?L.map(n=>({...n,title:t(n.title),body:t(n.body)})):L}}
+
+/* ---------- the setting (Me → Settings, at the top) ---------- */
+function langHTML(){if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label></div>`}
+V0.addEventListener('change',async e=>{if(e.target.id!=='langsel')return;st.settings.lang=e.target.value;save();if(st.settings.lang==='en'){location.reload();return}await i18nLoad(st.settings.lang);render();try{natReminders(true)}catch(x){}});
+i18nLoad(appLang());

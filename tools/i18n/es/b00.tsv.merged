@@ -1,0 +1,319 @@
+1	% del valor diario
+6	(Yo → Ajustes → Metas).
+7	(Licencia Open Database).
+8	(sigue la temporada y los días festivos)
+10	({n} fácil, {n} máximo)
+11	({n} para sin límite)
+12	+ Agregar
+13	+ Agregar básicos comunes
+14	+ Agregar comida
+15	+ Agregar de la biblioteca
+16	+ Agregar serie
+17	+ Agregar al plan
+18	+ Crea tu propia secuencia
+19	+ Ejercicio personalizado
+20	+ Nuevo
+21	+ Otro
+22	+ Serie
+24	+{n} pausa hecha
+25	+{n} bebida
+26	+{n} vaso
+27	+{x} XP
+28	+{x} min
+29	+{x} por descubrir
+30	, elige CSV si te lo pide y luego Descargar.
+31	, o
+33	, luego escanea este código o pégalo.
+34	. Cambiar esto te pide tu huella, cara o PIN.
+36	. Luego copia el token.
+37	. Luego escanea su código QR o pega el código aquí.
+39	/ {n} ({n} nada, {n} lo peor)
+40	: sin ella la copia de seguridad no se puede abrir.
+41	Un PDF con tu presión arterial, frecuencia cardíaca, análisis, medicamentos, peso, sueño, actividad, dolor y síntomas. Llévalo a tus citas o envíalo al consultorio de tu médico.
+42	Una campana inicia y termina cada sesión. Los sonidos los hace tu teléfono, así que funcionan sin conexión. Mantén la app abierta: la pantalla se queda encendida mientras meditas.
+43	Un poco
+44	¡Una hoja extra! Tócala para atraparla
+45	Una caminata rápida y luego un breve final de abdomen.
+46	Un anillo diario. Se llena a medida que avanzas. Tócalo para registrar más.
+47	Un día de comidas registrado
+48	Un día con {n}+ min de caminata cuenta como ½ entrenamiento
+49	Una hamburguesa doble con queso sin pan tiene unas {n} kcal.
+50	Una comida que disfrutaste
+51	Una meta para la próxima semana
+52	Un estiramiento de pies a cabeza para días de descanso o después del cardio.
+53	Dormir un poco más ayuda en todo lo demás.
+54	Un momento de calma que notaste
+55	Hay una nueva app de Android lista (versión {x}, tienes la {x}). ¿Descargarla e instalarla ahora? Tus datos se conservan.
+56	Un nuevo mejor peso
+57	Una noche de sueño registrada
+58	Un empujoncito para salir unos minutos
+59	Un ritmo en el que puedes hablar pero no cantar.
+60	Un lugar privado para notas.
+61	Un lugar privado para tus pensamientos.
+62	Un problema que al final salió bien
+63	Un repaso rápido, con una idea para la próxima semana
+64	Una nota rápida: qué se sintió bien y qué cambiar la próxima vez
+65	Una sesión sentada para brazos y hombros.
+66	Una pausa corta para respirar o meditar
+67	Una respiración guiada corta para bajar el estrés. Sin sonido, solo sigue el círculo.
+68	Una caminata corta después de cenar
+69	Una habilidad que te alegra tener
+70	Algo pequeño que normalmente das por hecho
+71	Te espera un pequeño consejo.
+72	Una estrella por cada buena noche ({n}+ horas): {x} hasta ahora.
+73	Una semana de comidas y una lista de compras
+74	Una semana cumpliendo la meta
+75	Un pesaje
+76	Un año entero
+77	Un año hidratado
+78	Un año de comidas
+79	Un año de noches
+80	Una meditación de {n}+ min cuenta como ¼ de entrenamiento
+81	Una caminata de {n} minutos después de cenar es buenísima para la digestión.
+82	Una caminata de {n} minutos después de comer ayuda a la digestión y al azúcar en la sangre.
+83	¿Una pausa de yoga de {n} minutos?
+84	Una racha de entrenamiento de {n} semanas
+85	¡Un {x}! Es por tus récords personales.
+86	Acerca de y compartir
+87	Acerca de esto
+88	Sobre ti
+89	Unas {n} series por músculo a la semana desarrollan bien la fuerza. Los músculos de apoyo cuentan media serie.
+90	Unos {n} a {n}
+91	Al otro lado del estado
+92	Al otro lado de la ciudad
+93	Tiempo activo
+94	Tiempo activo por tipo
+95	Agregar GIF
+96	Agregar una comida
+97	Agregar un vaso de agua
+98	Agregar un artículo de compras
+99	Agregar un hábito
+100	Agrega un medicamento y elige cuándo lo tomas.
+101	Agrega un nombre
+102	Agrega una foto cada pocas semanas. Se quedan privadas en este dispositivo.
+103	Agrega un hábito pequeño
+104	Agrega una caminata de {n} minutos después del almuerzo. Las caminatas cortas suman rápido.
+105	Agrega un artículo, p. ej. {n} lb de pechuga de pollo
+106	Agrega otro o recupera los ocultos
+107	Agrega lo que quieras hacer a diario, como “usar hilo dental”, “leer {n} páginas” o “nada de teléfono en la cama”.
+108	Agregar recordatorio de día de cocina
+109	Agregar recordatorio diario de estiramiento
+110	Agregar comida
+111	Agrega los ingredientes que tienes para ver ideas.
+112	Primero agrega comidas a esta semana
+113	Agrega medicamentos y recordatorios, lleva tus chequeos y llena tu tarjeta de emergencia.
+114	Agrega un refrigerio rico en proteína al día (yogur griego, huevos, un batido) para acercarte a {x} g.
+115	Agregar artículos de despensa
+116	Agregar posturas
+117	Agregar recordatorio
+118	Agrega los medicamentos y suplementos que tomas para tener una lista diaria.
+119	Agregar a la pantalla de inicio
+120	Agregar a la pantalla de inicio
+121	Agregar a favoritos
+122	Agregar al registro de comidas
+123	Agregar al plan de comidas
+124	Agregar al registro de hoy
+125	Agregar agua
+126	Agrega recordatorios de lunes a viernes a Google Calendar (toca cada uno):
+127	Agregar recordatorio semanal de copia de seguridad (domingos, {n} p. m.)
+128	Agregar recordatorio semanal de compras
+129	Agregar recordatorio semanal de pesaje
+130	Agregar recordatorios de entrenamiento a Google Calendar
+131	Agrega tu edad en Yo → Metas y calorías para ver los chequeos para tu edad.
+132	Agrega tu primer hábito
+133	Agrega tus medicamentos y la app te recuerda tomarlos.
+134	Agrega tus propios hábitos al final.
+135	Agregado a
+136	Agregado a favoritos. Llenar comidas vacías lo elegirá más seguido
+137	Agregado a tu plan de comidas
+138	Agregado a tu plan
+139	Se agregaron {x} GIF{x}.
+140	Agregando a
+141	Agrega una serie más a este ejercicio.
+142	Suma hombros y un agarre de abdomen tipo carga.
+143	Ajustar las reglas
+144	Después del desayuno, almuerzo y cena
+145	Después de cada entrenamiento
+146	Después de {n}+ horas de sueño comes unas {x} calorías menos que después de noches cortas.
+147	Después, {x}
+148	Intenta acostarte {n} minutos antes entre semana.
+149	Días sin alcohol
+150	Todo listo por hoy 💊
+151	Todo listo. ¡Dulces sueños! 🌙
+152	Todas las metas
+153	Todas las fotos ({x})
+154	Todas las mediciones ({x})
+155	Todas las temporadas
+156	Todas las series hechas. Buen trabajo.
+157	Todo el tiempo
+158	Todos tus datos de salud en un solo lugar, de este teléfono, tus otras apps y dispositivos. Nada sale de tu teléfono.
+159	Toda tu salud en un solo lugar
+160	Todas tus estadísticas e informes
+161	Los {x} ejercicios que son más suaves con tu {x} ▾
+162	Alergias, medicamentos, tipo de sangre y a quién llamar, en una pantalla que funciona sin conexión.
+163	Alergias:
+164	Permite Actividad física para registrar el sueño
+165	Permite el acceso al micrófono para usar la voz
+166	Permite las notificaciones para recibir recordatorios mientras Littlespring está abierta en una pestaña. La app de Android las envía incluso cerrada.
+167	Permite el micrófono para usar la voz.
+168	Permite el micrófono para usar la voz. No se graba ni se guarda nada.
+169	Permite “Actividad física” para que Littlespring cuente tus pasos en segundo plano.
+170	Mantequilla de almendra
+171	Leche de almendra (sin azúcar)
+172	Con leche de almendra baja a unas {n} kcal y {n} g de carbohidratos.
+173	Ya casi
+174	Ya es baja en carbohidratos. Omite la vinagreta ({n} kcal).
+175	Alterna Cuerpo completo A y B
+176	Alterna las piernas a un ritmo constante.
+177	Una idea
+178	Un plan de {n} semanas, {n} sesiones cortas por semana (unos {n} minutos). Avanza cuando tu dolor se mantiene bajo y retrocede cuando aumenta. Habla primero con tu médico si tu dolor es fuerte, nuevo o viene con entumecimiento o debilidad.
+179	Una racha de entrenamiento de {n} semanas
+180	Android (Chrome):
+181	App de Android {x}{x}
+182	Prado de animales
+183	Círculos de tobillo
+184	Tobillos y pies
+185	Otra idea
+186	Otro más
+187	Trabajo de abdomen anti-giro y anti-arco que protege la espalda.
+188	Cualquier CSV:
+189	¿Algún dolor hoy? Toca cada zona que te duela y califícala.
+190	Lo que tengas en mente
+191	Lo que tengas en mente hoy
+192	Algo que se sintió raro, o que salió bien
+193	El bloqueo de la app necesita la versión {n} de la app de Android. Primero actualiza en Yo → Acerca de.
+194	Bloqueo desactivado
+195	Bloqueo activado
+196	Hay una actualización de la app
+197	App: Littlespring {x}{x}
+198	Apariencia y diseño
+199	Zonas por descubrir
+200	Círculos de brazos
+201	Brazo recto, jala suavemente los dedos hacia atrás y luego hacia abajo. Sin rebotar.
+202	Brazos y hombros
+203	Brazos a los lados a la altura de los hombros. Círculos pequeños hacia adelante, cada vez más grandes, y cambia de dirección a la mitad.
+204	Alrededor de la cuadra
+205	Ordenar pestañas
+206	Pide pollo sobre ensalada con carne extra y poca salsa blanca: unas {n} kcal, {n} g de carbohidratos.
+207	Pide la mitad del aderezo.
+208	Pídelo envuelto en lechuga o en ensalada: unas {n} kcal.
+209	Pídelo sin jarabe de azúcar y con un chorrito de leche: unas {n} kcal.
+210	Pídelos en tazón sin tortillas.
+211	Pide la salsa blanca aparte.
+212	Pide tu huella, cara o PIN del teléfono al abrir Littlespring.
+213	A este ritmo tu meta está a más de {n} años.
+214	A tu ritmo actual ({x} {x}/semana) llegarás a {x} {x} alrededor del {x}.
+215	El llenado automático planeará
+216	El llenado automático planeará las comidas
+217	Sueño automático desactivado
+218	Caminatas automáticas desactivadas
+219	Cosecha de otoño
+220	Promedio de los últimos {n} registros
+221	Salsa BBQ
+223	Zanahorias baby
+224	Cuidado de espalda y movilidad
+225	Cuidado de espalda
+226	Cuidado de espalda y registro del dolor
+227	Espalda plana contra la pared, rodillas sobre los tobillos, baja solo hasta donde se sienta bien.
+228	De vuelta en la rotación
+229	Rodilla de atrás apoyada en algo suave, rodilla de adelante sobre el tobillo. Levanta el pecho y baja la cadera hacia adelante con suavidad.
+230	De vuelta al camino
+231	Yoga para aliviar la espalda
+232	De vuelta a las pesas
+233	Copia de seguridad de Littlespring
+234	Respaldar ahora
+235	Respaldar o restaurar
+236	¡Respalda tus datos de vez en cuando!
+237	Espalda, hombros posteriores y bíceps. Excelente para la postura.
+238	Fuerza cuidando la espalda
+239	Cuidado de espalda · Semana
+240	Sonido de fondo
+241	Copia copiada. Pégala en un lugar seguro.
+242	Frase de la copia de seguridad
+243	Copia restaurada
+244	Copia compartida
+245	Paseo de insignias
+246	Insignias y niveles
+247	Insignias · {x} de {x}
+248	Pan bagel delgado
+249	Bagel con queso crema
+250	Barra de equilibrio
+251	Vinagre balsámico
+252	Frijoles o lentejas
+253	Supera un peso o número de repeticiones que ya hayas hecho y aparece aquí.
+254	Supera tu mejor peso en un ejercicio
+255	A la cama a las {x}
+256	Hora de dormir y de despertar
+257	Se acerca la hora de dormir a las {x}. Deja las pantallas y prueba el yoga para dormir o la respiración {n}-{n}-{n}.
+258	Yoga para relajarte antes de dormir
+259	Yoga para dormir
+260	Res o bistec
+261	Cerveza ({n} oz)
+262	Antes, {x}
+263	Empezar · {x} min
+264	Pimiento
+265	Rincón del banco
+266	Banco con poca inclinación, empuja hacia arriba y un poco hacia atrás.
+267	Banco inclinado, pecho apoyado, rema ambas mancuernas hacia la cadera.
+268	Subidas al banco (ritmo constante)
+269	Banco vertical, espalda apoyada, empuja por encima de la cabeza sin arquear.
+270	Banco vertical, una mancuerna con ambas manos, bájala detrás de la cabeza.
+271	Mejores amigos
+272	Mejores repeticiones
+273	Mejor serie
+274	Lo mejor: siéntate en calma {n} minutos, brazo a la altura del corazón, toma {n} mediciones con un minuto de diferencia. El pulso en reposo se mide mejor justo al despertar.
+275	Día de muchos pasos
+276	Árbol grande
+277	Mayor levantamiento:
+278	Calentamiento en bici, luego piernas y glúteos.
+279	Perro de caza
+280	Comedero de pájaros
+281	Nido de pájaros
+282	Globos de cumpleaños
+283	Frijoles negros
+284	Presión arterial (abajo)
+285	Presión arterial (arriba)
+286	Presión arterial y frecuencia cardíaca
+287	Revisa tu presión arterial al menos una vez al año.
+288	Presión arterial con el tiempo
+289	Presión arterial, frecuencia cardíaca y análisis
+290	Tipo de sangre
+291	Arco de flores
+292	Columpio de flores
+293	Bluetooth no está disponible en este navegador. Usa Chrome en Android.
+294	Sándwich de pavo de la bodega
+295	Detective del cuerpo
+296	Peso corporal
+297	Peso corporal con el tiempo
+298	Cuerpo → Cuidado.
+299	Cuerpo → Dolor.
+300	Cuerpo → Fotos.
+301	Cuerpo → Sueño. Toca Editar en cualquier noche para cambiarla, incluso las de tu teléfono.
+302	Cuerpo → Peso.
+303	Cuerpo → Yoga.
+304	Cuerpo: peso, sueño, yoga, dolor, cuidado y fotos.
+305	Cuerpo completo sin pesas
+306	Piernas y abdomen sin pesas
+307	Rápido sin pesas {n}
+308	Tren superior y espalda sin pesas
+309	Bisagra de cadera sin pesas
+310	Comprado en la tienda por {x} 🍃
+311	Respiración cuadrada {n}-{n}-{n}-{n}
+312	Cuadrada {n}-{n}-{n}-{n}
+313	Mente nublada
+314	Hojuelas de salvado
+315	Productos de marca de Open Food Facts, una base de datos pública y gratuita. Solo se envían tus palabras de búsqueda.
+316	Pan de trigo tostado
+317	Inhala
+318	Exhala
+319	Respira, descansa, reflexiona
+320	Guía de respiración
+321	Postura del puente
+322	Lleva un brazo recto frente a tu pecho y sujétalo arriba del codo con la otra mano. Hombros abajo.
+323	Trae pasos diarios, sueño, frecuencia cardíaca, peso y presión arterial.
+324	Caminata rápida
+325	Arroz integral (cocido)
+326	Ver GIF de ejercicios
+327	Coles de Bruselas
+328	Presupuesto eliminado
+329	Crear una secuencia

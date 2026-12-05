@@ -155,6 +155,7 @@ public class ExtrasPlugin extends Plugin {
                 final Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
                 i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
                 i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                { String lg = call.getString("lang", ""); if (lg != null && !lg.isEmpty()) { i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, lg); i.putExtra("android.speech.extra.LANGUAGE_PREFERENCE", lg); } }
                 i.putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
                 sr.setRecognitionListener(new android.speech.RecognitionListener() {
                     private boolean done = false;
@@ -218,6 +219,7 @@ public class ExtrasPlugin extends Plugin {
         i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, call.getString("prompt", "Say what you ate"));
         i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        { String lg = call.getString("lang", ""); if (lg != null && !lg.isEmpty()) { i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, lg); i.putExtra("android.speech.extra.LANGUAGE_PREFERENCE", lg); } }
         i.putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
         if (i.resolveActivity(getContext().getPackageManager()) == null) {
             call.reject("unavailable");

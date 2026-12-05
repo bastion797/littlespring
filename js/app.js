@@ -25,7 +25,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
   ${done?'':'<p class="lab" style="margin:10px 0 0">Fill in the three steps below. It takes about 2 minutes, and the app uses it everywhere.</p>'}</div>
  ${autopilotHTML()}
  ${typeof syncCardHTML==='function'?syncCardHTML():''}
- ${meSec('goals','🎯 Goals and calories',1)}
+ ${typeof langHTML==='function'?langHTML():''}${meSec('goals','🎯 Goals and calories',1)}
  ${calcHTML()}
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${esc(st.settings.goal??'')}" placeholder="Optional"></label>
  <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${esc(st.settings.kcalT??'')}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${esc(st.settings.kcalLo??'')}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${esc(st.settings.protT??'')}"></label></div>

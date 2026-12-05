@@ -108,7 +108,7 @@ const VERR={1:'Voice timed out. Try again.',2:'Voice needs a connection right no
 // Newer Chrome can turn speech into text on the computer itself; use that when it's ready.
 let webLocal=false;
 function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=false;const fin=g=>{if(done)return;done=true;onEnd&&onEnd(g)};
-  nat('LSExtras','speech',{prompt:'Say what you ate',strict:st.settings.voiceCloud!==true}).then(r=>{r=r||{};const t=(r.text||'').trim();
+  nat('LSExtras','speech',{prompt:typeof t==='function'?t('Say what you ate'):'Say what you ate',lang:typeof speechLang==='function'?speechLang():'',strict:st.settings.voiceCloud!==true}).then(r=>{r=r||{};const t=(r.text||'').trim();
    if(r.blocked){toast(r.downloading?'Your phone is downloading its private speech model. Try again in a minute.':'Private voice isn’t available on this phone. Type it instead, or allow Google’s voice in Me → Settings → Appearance and layout.');fin(false);return}
    if(t){onText(t,(r.alts||[]).slice(1));if(r.onDevice&&!st.settings.voiceToldPrivate){st.settings.voiceToldPrivate=1;save();setTimeout(()=>toast('🔒 Voice stayed on your phone: nothing was sent anywhere'),1200)}}
    else toast(VERR[r.error]||'Didn’t catch that. Try again.');fin(!!t)})
@@ -116,7 +116,7 @@ function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=f
   return{stop(){nat('LSExtras','speechStop').catch(()=>{})}}}
  if(SR&&!webLocal&&st.settings.voiceCloud!==true){toast('Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');onEnd&&onEnd();return null}
  if(!SR){toast('Voice input isn’t supported in this browser. Use the mic on your keyboard instead.');onEnd&&onEnd();return null}
- const r=new SR();r.lang=navigator.language||'en-US';if(webLocal)try{r.processLocally=true}catch(e){}r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
+ const r=new SR();r.lang=(typeof speechLang==='function'&&speechLang())||navigator.language||'en-US';if(webLocal)try{r.processLocally=true}catch(e){}r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
  r.onresult=e=>{got=true;onText(Array.from(e.results).map(x=>x[0].transcript).join(' ').trim())};r.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='no-speech'?'Didn’t catch that. Try again.':'Voice input stopped')};let ended=false;const end=()=>{if(ended)return;ended=true;clearTimeout(wd);onEnd&&onEnd(got)};const wd=setTimeout(()=>{try{r.abort()}catch(e){}end()},15000);r.onend=end;try{r.start()}catch(e){end()}return r}
 let micEl=null,micTarget=null,micRec=null;
 function micSetup(){micEl=document.createElement('button');micEl.id='micfab';micEl.type='button';micEl.innerHTML=MICI;micEl.setAttribute('aria-label','Voice typing');micEl.hidden=true;document.body.appendChild(micEl);
