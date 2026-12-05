@@ -7,7 +7,7 @@ const buddyArt=m=>DEWEY_ART?`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-
 const BUDDY_IMG=buddyArt('idle'),BUDDY=DEWEY_ART?'Dewey':'Sprig';
 const buddyNight=()=>{const h=new Date().getHours();return h>=23||h<5};
 // Talking poses for each part of the app (art pack 11). Only poses listed here are used; the rest fall back to the plain talk.
-const BUDDY_HAVE=new Set([]);
+const BUDDY_HAVE=new Set(['talk-body','talk-eat','talk-garden','talk-hub','talk-me','talk-mind','talk-sleepy','talk-train']);
 const TALKAREA={home:'',workout:'train',plan:'train',library:'train',history:'train',progress:'train',timer:'train',food:'eat',meals:'eat',body:'body',mind:'mind',hub:'hub',report:'hub',me:'me',help:'me',changes:'me',garden:'garden'};
 function talkPose(){const v=buddyNight()?'talk-sleepy':TALKAREA[typeof tab!=='undefined'?tab:'home']?'talk-'+TALKAREA[tab]:'';return v&&BUDDY_HAVE.has(v)?v:'talk'}
 const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',progress:'progress',timer:'timer',food:'food',meals:'mealplan','meals:grocery':'grocery','meals:recipes':'mealplan','meals:cook':'mealplan',
