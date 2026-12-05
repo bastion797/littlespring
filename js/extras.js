@@ -86,7 +86,7 @@ function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card">
  <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="hicon" ${st.settings.hiCon?'checked':''} style="width:22px;min-height:22px"><span>High contrast (stronger text and outlines)</span></label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="lessmo" ${st.settings.lessMo?'checked':''} style="width:22px;min-height:22px"><span>Less motion (calmer animations)</span></label>
  <div class="lab" style="margin-top:14px">Voice</div><p class="lab" style="margin:2px 0 6px">${typeof NATIVE!=='undefined'&&NATIVE?'Voice turns into text right on your phone when it can, so nothing you say leaves it. Littlespring never records or saves audio, only the foods you add.':'Littlespring never records or saves audio, only the foods you add. Online voice in a browser is processed by the browser maker (Google for Chrome).'}</p>
- <label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="vcloud" ${st.settings.voiceCloud?'checked':''} style="width:22px;min-height:22px"><span>If private voice isn’t available, use Google’s online voice (your audio goes to Google)</span></label>
+ ${typeof NATIVE!=='undefined'&&NATIVE?`<p class="lab" id="vstat" style="margin:0 0 6px">${vStat()}</p>`:''}<label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="vcloud" ${st.settings.voiceCloud?'checked':''} style="width:22px;min-height:22px"><span>If private voice isn’t available, use Google’s online voice (your audio goes to Google)</span></label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"><span>Show a 🎤 button for voice typing</span></label>
  <button class="ghost" data-act="homeedit" style="margin-top:8px">Customize Home cards</button></div>`}
 
@@ -99,6 +99,10 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const MICI='<img class="mici" src="img/emo/mic.webp" alt="" aria-hidden="true">';
 const LISTENI='<span class="lsn" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 // On the Android app, use Android's own speech dialog: the in-app browser can't reach the microphone.
+let VINFO=null;
+function vStat(){if(VINFO===null){VINFO=false;nat('LSExtras','speechInfo').then(r=>{VINFO=r||{};const e=document.getElementById('vstat');if(e)e.innerHTML=vStat()}).catch(()=>{VINFO={old:1};const e=document.getElementById('vstat');if(e)e.innerHTML=vStat()})}
+ if(!VINFO)return'Checking voice on this phone…';if(VINFO.old)return'⚠️ This app version still uses Google’s online voice. Install the latest update (Me → Settings → About → Check for updates) for private voice.';
+ return VINFO.onDevice?'🔒 Private voice is available on this phone'+(VINFO.mic?'.':'. It will ask for the microphone the first time.'):'Private voice isn’t available on this phone yet. Android needs an on-device speech model: Settings → General management → Language → Speech recognition → download “English (US)”, or turn on the switch below.'}
 const VERR={1:'Voice timed out. Try again.',2:'Voice needs a connection right now.',3:'Couldn’t use the microphone.',5:'Voice input stopped.',6:'Didn’t hear anything. Try again.',7:'Didn’t catch that. Try again.',8:'Voice is busy. Try again in a moment.',9:'Allow the microphone to use voice.'};
 // Newer Chrome can turn speech into text on the computer itself; use that when it's ready.
 let webLocal=false;
