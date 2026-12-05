@@ -104,7 +104,7 @@ recapCardHTML=function(){return checkinHTML()+goalCardHTML()};
 /* ---------- garden visits ---------- */
 let gvT=0;
 function gardenVisitAdd(){if(tab!=='garden'||typeof gArea==='undefined'||gArea!=='main')return;clearTimeout(gvT);gvT=setTimeout(()=>{const P=document.querySelector('#gscroll .gpanel[data-area=main]');if(!P||P.querySelector('.gbonus,.gdewey'))return;
- if(DEWEY_ART)P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="${buddyArt(buddyNight()?'sleep':'read')}" alt="${esc(BUDDY)} ${buddyNight()?'asleep':'reading'}" style="left:18%;top:56%;width:9%">`);
+ if(DEWEY_ART)P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="${buddyArt(buddyNight()?'sleep':'read')}" alt="${esc(BUDDY)} ${buddyNight()?'asleep':'reading'}" style="left:23.33%;top:16.44%;width:8.33%">`);
  const S=st.settings;if(S.gLeafDay===today())return;let r=S.gLeafRoll;if(!r||r.d!==today()){r={d:today(),y:Math.random()<.6};S.gLeafRoll=r;save()}if(!r.y)return;
  const x=12+Math.random()*70,y=18+Math.random()*40;P.insertAdjacentHTML('beforeend',`<button class="gbonus" data-act="gleaf" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="A bonus leaf! Tap to catch it">🍃</button>`)},500)}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gleaf]');if(!b)return;const S=st.settings;if(S.gLeafDay===today())return;const n=3+Math.floor(Math.random()*6);S.gLeafDay=today();const G=GD();G.bonus=(+G.bonus||0)+n;save();

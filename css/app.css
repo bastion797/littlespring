@@ -984,3 +984,8 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 .gscroll,.gpanel,.gpanel *,.gdewey,.sprig-av,#gcard{-webkit-tap-highlight-color:transparent}
 .gpanel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gpanel:focus,.gscroll:focus{outline:none}
+
+/* Sprig stands on the step in front of his door; on Halloween he steps aside so the jack-o'-lantern shows.
+   Dewey naps on the big tree branch (placed in guide2.js). */
+.gsprig2{left:52.9%;top:54.8%}
+.gsprig2.gs-side{left:46%;top:53.3%}

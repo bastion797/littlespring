@@ -133,7 +133,7 @@ function gtint(){const t=typeof homeTime==='function'?homeTime():'day';return`<i
 function mainPanel(small){const g=gstate(),look=lookNow(),snow=SNOWY.has(look),fresh=new Set(g.fresh);
  const L=Object.values(g.spot).filter(Boolean).map(id=>{const n='deco-'+id+(snow&&GDATA.layers['deco-'+id]?'':'');return glayer('deco-'+id,fresh.has(id)?'grow':'').replace(`img/garden/deco-${id}.webp`,`img/garden/deco-${id}${snow?'-snow':''}.webp`)}).join('');
  return`<div class="gpanel" data-area="main" role="group" aria-label="Sprig’s garden, ${esc(LOOKN[look]||look)} look"><img class="gbase" src="img/garden/garden-${look}.webp" alt="" draggable="false">${L}${small?'':gtint()}
-  ${small?'':`${sprigLightSVG(look)}<div class="gsprig2">${typeof sprigAvatarHTML==='function'?(typeof lsNight==='function'&&lsNight()?sprigAvatarHTML(120).replace('anim-idle.webp',SPRIG_NIGHT):sprigAvatarHTML(120)):''}</div>`}</div>`}
+  ${small?'':`${sprigLightSVG(look)}<div class="gsprig2${g.spot.porch==='jackolantern'?' gs-side':''}">${typeof sprigAvatarHTML==='function'?(typeof lsNight==='function'&&lsNight()?sprigAvatarHTML(120).replace('anim-idle.webp',SPRIG_NIGHT):sprigAvatarHTML(120)):''}</div>`}</div>`}
 function areaPanel(a,c){const L=a.show(c).map(n=>glayer(n)).join('');
  return`<div class="gpanel" data-area="${a.id}" role="img" aria-label="${esc(a.n)}"><img class="gbase" src="img/garden/exp-${a.id}.webp" alt="" draggable="false" loading="lazy">${L}${a.extra?a.extra(c):''}${a.id==='meadow'?'':gtint()}</div>`}
 // Sprig's lighting in the garden: a gentle color cast measured from each look's painting, plus the time of day
