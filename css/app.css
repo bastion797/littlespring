@@ -831,3 +831,15 @@ a{color:light-dark(#B03A12,var(--acc))}
 /* Sprig picks up the garden's light (garden only) */
 .gsprig2 .sprig-swap img{filter:url(#glight)}
 .gsprig2::after{content:'';position:absolute;left:22%;right:22%;bottom:4%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,15,.32),transparent);z-index:-1;pointer-events:none}
+.hdots{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle;flex:none}
+.hdot{width:22px;height:28px;min-height:0!important;padding:0!important;border:0!important;background:none!important;display:inline-grid;place-items:center;cursor:pointer}
+.hdot::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--line);box-shadow:0 0 0 1px color-mix(in srgb,var(--mut) 40%,transparent)}
+.hdot.on::before{background:var(--ok)}
+/* notifications card */
+.nf-g{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.nf-row{padding:8px 0;border-top:1px solid var(--line)}
+.nf-x{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:8px 0 0 32px}
+.nf-t{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut)}.nf-t input,.nf-t select{width:auto;min-height:38px}
+.nf-n{margin:6px 0 0 32px}
+.wdck{cursor:pointer;padding:0;min-height:24px!important;background:none}
+.gslist li.ok .wdck{background:var(--ok,#2E8B57);border-color:var(--ok,#2E8B57)}

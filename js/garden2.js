@@ -79,7 +79,7 @@ function gstats(){const S=sessions(),days=new Set(st.food.map(f=>f.d));
  let streakW=0;try{streakW=streakInfo().n}catch(e){}
  const pt=+st.settings.protT||0;let protWeek=false;if(pt){const ws=wkStart(today()),F=st.food.filter(f=>f.d>=addD(ws,-7)&&f.d<ws),fd=new Set(F.map(f=>f.d)).size;protWeek=fd>=3&&F.reduce((a,f)=>a+(+f.p||0),0)/fd>=pt*.9}
  const hl=st.habitList||[],H=st.habits||{};
- const habitWeeks=hl.map(h=>{const id=h.id||h.k||h;let w=0;for(let i=1;i<=12;i++){const ws=addD(wkStart(today()),-7*i);let n=0;for(let j=0;j<7;j++)if((H[addD(ws,j)]||{})[id])n++;if(n>=3)w++;else if(i>1)break}return{name:h.n||h.name||String(id),w}});
+ const habitWeeks=hl.map(h=>{const id=h.id||h.k||h;let w=0;for(let i=1;i<=12;i++){const ws=addD(wkStart(today()),-7*i);let n=0;for(let j=0;j<7;j++){const o=H[addD(ws,j)]||{};if(o['u_'+id]||o[id])n++}if(n>=3)w++;else if(i>1)break}return{name:h.n||h.name||String(id),w}});
  const c={workouts:S.length,miles,foodDays:days.size,sleepN,good,sleepRun:best,medN:med.length,medH:medMin/60,waterDays,calmWeeks,badges,prs,streakW,protWeek,habitWeeks,events:Object.keys(GD().ev||{})};
  return c}
 
