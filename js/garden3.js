@@ -37,11 +37,23 @@ function gPick(panel,x,y){const C=[...panel.querySelectorAll('img.gl,.gpc,.gdewe
  return null}
 
 /* ---------- the card: Dewey tells you about it, with things you can do ---------- */
-const DEWSAY=[t=>`Ooh, that’s your ${t}!`,t=>`Look, the ${t}!`,t=>`I love the ${t}.`,t=>`That’s the ${t}. Sprig likes it too.`],DEWSAYN=[t=>`*yawn*… that’s your ${t}…`,t=>`Mm… the ${t}… so cozy…`];
+// Dewey's line about what you tapped: a proper sentence for each kind of thing, with its name capitalized
+const gTC=t=>String(t).replace(/(^|[\s(“"-])([a-z])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\b(And|Of|The|In|On|For|To|A|An)\b(?!$)/g,(w,x,i)=>i?w.toLowerCase():w);
+const GAREAN={trail:'walking trail',orchard:'orchard',greenhouse:'greenhouse',meadow:'starry meadow',zen:'zen pond',yard:'training yard',well:'water well',plaza:'festival plaza',animals:'animal meadow',badgewalk:'badge walk'};
+function dewLine(o){const N=gTC(o.title||''),pick=L=>L[Math.floor(Math.random()*L.length)],night=typeof buddyNight==='function'&&buddyNight();
+ if(night)return pick([`*yawn*… that’s your ${N}… so cozy…`,`Mm… your ${N}… I love it… zzz…`]);
+ switch(o.kind){
+  case'badge':return pick([`Oh, that’s your badge, “${N}”! You earned it.`,`Look, it’s your “${N}” badge! That one took work.`]);
+  case'plant':return pick([`That’s your ${N} plant! It grows every week you keep that habit.`,`Your ${N} plant is coming along nicely!`]);
+  case'trophy':return pick([`A ${N}! That’s for your personal records.`,`Look at that shine: your ${N} for personal records!`]);
+  case'flag':return`That’s your ${N}, a keepsake from the holiday!`;
+  case'deco':return pick([`Oh, that’s your ${N}! It looks great here.`,`I love your ${N}. Good choice!`]);
+  case'animal':return pick([`Oh look, it’s your ${N}! It came to visit.`,`Shh… your ${N} is here! Isn’t it cute?`]);
+  default:return pick([`That’s your ${N} in the ${GAREAN[o.area]||'garden'}!`,`Oh, the ${N}! You earned that in the ${GAREAN[o.area]||'garden'}.`])}}
 let gCardT=null;
 function gCard(o){let c=document.getElementById('gcard');const V=document.getElementById('view');if(!c||!V.contains(c)){c=document.createElement('div');c.id='gcard';c.setAttribute('role','dialog');c.setAttribute('aria-label','About this');V.appendChild(c)}
  const night=typeof buddyNight==='function'&&buddyNight(),pose=night?'talk-sleepy':(typeof BUDDY_HAVE!=='undefined'&&BUDDY_HAVE.has('talk-garden')?'talk-garden':'talk');
- const say=o.say||(o.title?(night?DEWSAYN:DEWSAY)[Math.floor(Math.random()*(night?2:4))](o.title.charAt(0).toLowerCase()+o.title.slice(1)):'');
+ const say=o.say||(o.title?dewLine(o):'');
  c.innerHTML=`<div class="gc-top"><img src="${buddyArt(pose)}" alt="" class="gc-dew"><div class="gc-say"><span class="gc-who">${esc(BUDDY)}</span>${esc(say)}</div><button type="button" class="ghost gc-x" data-gc="x" aria-label="Close">✕</button></div>
   ${o.title?`<div class="gc-body"><b>${esc(o.title)}</b>${o.how?`<span>${esc(o.how)}</span>`:''}</div>`:''}${o.acts?`<div class="gc-acts">${o.acts}</div>`:''}`;
  c.hidden=false;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');clearTimeout(gCardT);if(!o.acts)gCardT=setTimeout(()=>{c.hidden=true;helperRestDew()},9000)}
@@ -55,7 +67,7 @@ const GGO={trail:['Track a walk','startwalk'],orchard:['Log food','food'],greenh
 function gPoke(el){el.classList.remove('gpoke');void el.offsetWidth;el.classList.add('gpoke');el.addEventListener('animationend',()=>el.classList.remove('gpoke'),{once:true});try{buzz(8)}catch(e){}}
 
 /* ---------- Dewey in the garden ---------- */
-const DEWG=['Look how much your garden has grown!','I’m reading about rare flowers. Sprig wants a sunflower.','Every leaf here came from something you did.','Tap the things you’ve earned and I’ll tell you about them.','Shh… I think the frog is napping.','Sprig and I love it here.'];
+const DEWG=['Hi! Look how much your garden has grown!','I’m reading about rare flowers. Sprig really wants a sunflower.','Every leaf in this garden came from something you did.','Tap anything you’ve earned and I’ll tell you about it.','This branch is my favorite reading spot.','Sprig and I love it here. Thanks for growing it!'];
 const DEWN=['Mmm… five more minutes…','Zzz… is it morning yet?','*yawn* The stars are pretty tonight…','Sprig’s asleep too. Shh…'];
 let dewT=null;
 function dewTap(el,x,y){const night=typeof buddyNight==='function'&&buddyNight(),moves=night?['talk-sleepy']:['wave','cheer','talk-garden','think'],m=moves[Math.floor(Math.random()*moves.length)];
@@ -70,7 +82,7 @@ V0.addEventListener('click',e=>{if(tab!=='garden')return;const panel=e.target.cl
  if(!title&&el.tagName==='IMG'){const n=(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,'');const I=gInfo(n,gstats());if(I){title=I[0];how=I[1]}}
  if(!title)return gTipHide();gPoke(el);
  const n=el.tagName==='IMG'?(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''):'',m=n.match(/^deco-(.+?)(-snow)?$/),area=panel.dataset.area,go=GGO[area];
- gCard({title,how,acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
+ gCard({title,how,area,kind:el.dataset.gk||(m?'deco':/^animal-/.test(n)?'animal':'area'),acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
 document.addEventListener('click',e=>{const b=e.target.closest('#gcard [data-gc=go]');if(!b)return;gTipHide();location.hash=b.dataset.h});
 {const _r=render;render=function(){gTipHide();return _r.apply(this,arguments)}}
 // Back closes the card (backInside is defined by a script that loads later)

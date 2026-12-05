@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.18','2026-12-05','Dewey makes more sense',['In the garden, Dewey talks about what you tapped in proper sentences: “Oh, that’s your badge, “First Workout”!”, “That’s your Floss plant! It grows every week you keep that habit.”']],
  ['12.17','2026-12-05','Send feedback',['Help → Send feedback (or tap Dewey). Pick what it’s about, write a few words, and it opens your email with the app version and phone details filled in, so problems are easy to fix']],
  ['12.16','2026-12-05','Sprig’s bedtime',['In the garden, Sprig gets drowsy and yawns during your wind-down time, then sleeps in his nightcap and blanket from bedtime until morning','Tap him while he sleeps and he half-wakes, mumbles and dozes off again']],
  ['12.15','2026-12-05','Vacation mode',['Going away? Me → Settings → Vacation mode. Pick your dates (or leave the end open) and every reminder stops, your workout streak is paused instead of broken, and you’ll get one “welcome back” the morning you return','While you’re away, the first thing you see is an “Enjoy your break” screen. Tap past it to use the app, change the dates, or come back early']],
