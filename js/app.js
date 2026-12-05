@@ -50,7 +50,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.</p>
  <div class="row"><button class="pri" data-act="share">Share backup</button><button data-act="download">Download</button><button data-act="copy">Copy</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
  <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
- <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
+ <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste" aria-label="Paste backup text here"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
  <div class="card"><label class="row" style="gap:8px"><input type="checkbox" id="autobk" ${st.settings.autoBk?'checked':''} style="width:22px;min-height:22px"> Save a backup file to Downloads automatically once a week</label><p class="lab" style="margin:6px 0 0">Happens when you open the app. Move the file to Google Drive now and then so it survives a lost phone.</p></div>
  ${natBkHTML()}${natLockHTML()}<div class="card"><a href="#report" data-act="sub" data-p="report">📊 Monthly report</a></div>
  ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p>
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.17',APP_NOTE='The little helper now opens quick add and help in one place';
+const APP_VER='11.18',APP_NOTE='Tip of the day, “Explain something on this screen”, Sunday check-in with a weekly goal, bonus leaves in the garden, and new text size and contrast options';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

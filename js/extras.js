@@ -80,9 +80,11 @@ function nextMonth(m){const d=new Date(m+'-15T12:00');d.setMonth(d.getMonth()+1)
 function reportNudge(){const d=new Date();if(d.getDate()>7)return '';const m=prevMonth(today().slice(0,7));if(st.settings.repSeen===m)return '';const X=monthStats(m);if(!X.work&&!X.days&&X.w1==null)return '';return `<a class="card setup" href="#report" data-act="repopen"><b>📊 Your ${new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long'})} report is ready</b><span class="lab">Weight, calories, workouts, sleep, mood and spending in one page.</span><span class="go">›</span></a>`}
 
 /* ---------- appearance ---------- */
-function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;r.classList.toggle('bigtext',!!st.settings.bigText);const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content='#C2401C'}
+function applyLook(){const r=document.documentElement,t=st.settings.theme||'auto';if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;{const b=+st.settings.bigText||0;r.classList.toggle('bigtext',b===1);r.classList.toggle('bigtext2',b>=2);r.classList.toggle('hicon',!!st.settings.hiCon);r.classList.toggle('lessmo',!!st.settings.lessMo)}const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content='#C2401C'}
 function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card"><div class="lab">Theme</div><div class="seg" style="margin-top:6px">${[['auto','Match phone'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-act="theme" data-k="${k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>
- <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="bigtx" ${st.settings.bigText?'checked':''} style="width:22px;min-height:22px"> Larger text</label>
+ <div class="lab" style="margin-top:12px">Text size</div><div class="seg" style="margin-top:6px" role="group" aria-label="Text size">${[[0,'Normal'],[1,'Large'],[2,'Largest']].map(([k,l])=>`<button data-act="txsize" data-k="${k}" aria-pressed="${(+st.settings.bigText||0)===k}">${l}</button>`).join('')}</div>
+ <label class="row" style="gap:8px;margin-top:12px"><input type="checkbox" id="hicon" ${st.settings.hiCon?'checked':''} style="width:22px;min-height:22px"><span>High contrast (stronger text and outlines)</span></label>
+ <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="lessmo" ${st.settings.lessMo?'checked':''} style="width:22px;min-height:22px"><span>Less motion (calmer animations)</span></label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"><span>Show a 🎤 button for voice typing</span></label>
  <button class="ghost" data-act="homeedit" style="margin-top:8px">Customize Home cards</button></div>`}
 
@@ -175,10 +177,11 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='repm'){repMonth=b.dataset.d==='1'?nextMonth(repMonth):prevMonth(repMonth);render();return}
  if(a==='repopen'){st.settings.repSeen=prevMonth(today().slice(0,7));repMonth=st.settings.repSeen;save();return}
  if(a==='repshare'){const m=repMonth,L=repLines(m,monthStats(m)),t='Littlespring report · '+new Date(m+'-15T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})+'\n'+L.map(([k,v])=>k+': '+v).join('\n');if(navigator.share)navigator.share({title:'Littlespring report',text:t}).catch(()=>{});else{const ok=()=>toast('Report copied. Paste it anywhere to share.'),no=()=>toast('Couldn’t copy. Take a screenshot of the report instead.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,no);else no()}return}
+ if(a==='txsize'){st.settings.bigText=+b.dataset.k;save();applyLook();render();return}
  if(a==='theme'){st.settings.theme=b.dataset.k;save();applyLook();render();return}
  if(a==='voicefood'){qaOpen('voice');setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},80);return}
 });
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.hk){const H=homeHidden().filter(k=>k!==t.dataset.hk);if(!t.checked)H.push(t.dataset.hk);st.settings.homeHide=H;save();render()}
- if(t.id==='wgoal'){st.settings.waterGoal=+t.value;save();render()}if(t.id==='bigtx'){st.settings.bigText=t.checked;save();applyLook()}if(t.id==='micon'){st.settings.noMic=!t.checked;save()}if(t.id==='autobk'){st.settings.autoBk=t.checked;if(t.checked)st.settings.lastAutoBk=0;save();if(t.checked)autoBackup();render()}});
+ if(t.id==='wgoal'){st.settings.waterGoal=+t.value;save();render()}if(t.id==='hicon'){st.settings.hiCon=t.checked;save();applyLook()}if(t.id==='lessmo'){st.settings.lessMo=t.checked;save();applyLook()}if(t.id==='micon'){st.settings.noMic=!t.checked;save()}if(t.id==='autobk'){st.settings.autoBk=t.checked;if(t.checked)st.settings.lastAutoBk=0;save();if(t.checked)autoBackup();render()}});
 V0.addEventListener('toggle',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('mesec'))meSecOpen[t.dataset.sec]=t.open},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='jf')return;ev.preventDefault();const t=($('#jt').value||'').trim();if(!t)return;const U=snap();journal().push({id:nid(),d:today(),t:Date.now(),x:t.slice(0,4000)});save();render();U('Note saved')});

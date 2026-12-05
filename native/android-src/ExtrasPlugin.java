@@ -60,9 +60,22 @@ public class ExtrasPlugin extends Plugin {
     // ---------- widget ----------
     @PluginMethod
     public void setWidget(PluginCall call) {
-        prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", call.getLong("goal", 7000L)).apply();
+        SharedPreferences.Editor e = prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", call.getLong("goal", 7000L));
+        e.putLong("k", call.getLong("k", 0L)).putLong("kt", call.getLong("kt", 0L)).putLong("p", call.getLong("p", 0L)).putLong("pt", call.getLong("pt", 0L))
+         .putLong("w", call.getLong("w", 0L)).putLong("wt", call.getLong("wt", 8L)).putString("tip", call.getString("tip", ""));
+        e.apply();
         LsWidget.refresh(getContext());
         call.resolve();
+    }
+
+    @PluginMethod
+    public void takeWidgetWater(PluginCall call) {
+        String[] d = new String[1];
+        int n = LsWidget.takeWater(getContext(), d);
+        JSObject r = new JSObject();
+        r.put("n", n);
+        r.put("day", d[0]);
+        call.resolve(r);
     }
 
     // ---------- app lock ----------

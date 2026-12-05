@@ -186,9 +186,10 @@ function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h
 function helperSay(t){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';hT=setTimeout(()=>{b.hidden=true},7000)}
 function helperUpdate(){const S=st.settings,h=helperEl();
  document.body.classList.toggle('buddy',!S.noHelper&&!!S.welcomed);const off=S.noHelper||!S.welcomed||(typeof draft!=='undefined'&&draft&&tab==='workout')||(tab==='garden'&&typeof gArea!=='undefined'&&gArea==='main');h.hidden=!!off;if(off)return;
- const k=hKey();if(k===hKeyPrev)return;hKeyPrev=k;
+ const k=hKey();if(k===hKeyPrev)return;hKeyPrev=k;helperSay(null);
  const seen=S.hlpSeen||(S.hlpSeen={}),first=!seen[k],now=Date.now();
  if(document.getElementById('gscoach'))return;
+ if(k==='home'&&S.tipBub!==today()&&typeof deweyTip==='function'){S.tipBub=today();hLast=now;const T=deweyTip();setTimeout(()=>helperSay(T.t),900);save();return}
  if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const t=first&&!S.hlpIntro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
   if(first&&!S.hlpIntro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t),900);save()}}
 {const _render=render;render=function(){const r=_render.apply(this,arguments);try{helperUpdate()}catch(e){}return r}}

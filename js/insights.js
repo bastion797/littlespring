@@ -42,10 +42,10 @@ function healthScore(){const D=[];for(let i=0;i<7;i++)D.push(dayRow(addD(today()
  const care=[];if(ad!=null)care.push(ad);if(od>0||D.some(r=>r.out>0))care.push(Math.min(1,od/5));if(care.length||checkList().some(c=>c.last)){const cv=(care.length?avgN(care):1)*(ov?.85:1);C.push({k:'Care',i:'💊',v:cv,tip:ad!=null&&ad<.9?'Keep up with your meds checklist.':od<5?'Get outside a bit most days.':ov?'Book your overdue checkup.':'Taking good care.'})}
  const score=Math.round(avgN(C.map(c=>c.v))*100),low=C.slice().sort((a,b)=>a.v-b.v)[0];return{score,C,low}}
 const avgN=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-function scoreHTML(){const{score,C,low}=healthScore(),col=score>=75?'var(--ok)':score>=50?'#d97706':'var(--warn)';
+function scoreHTML(){const{score,C,low}=healthScore(),col=score>=75?'var(--ok)':score>=50?'light-dark(#B45309,#F59E0B)':'var(--warn)';
  return`<div class="card"><div class="ex-top"><b>🌱 Health score</b><span class="lab">last 7 days</span></div>
  <div class="row" style="gap:16px;flex-wrap:nowrap;align-items:center;margin-top:6px"><div style="position:relative;width:84px;height:84px;flex:none">${ringSvg(score/100,col).replace('width="64" height="64"','width="84" height="84" style="display:block"')}<b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1">${score}</b></div>
- <div style="flex:1;min-width:0">${C.map(c=>`<div class="row lab" style="gap:6px;flex-wrap:nowrap;margin:2px 0"><span style="width:62px">${c.i} ${c.k}</span><div class="bar" style="flex:1;height:6px;margin:0"><i style="width:${Math.round(c.v*100)}%;background:${c.v>=.75?'var(--ok)':c.v>=.5?'#d97706':'var(--warn)'}"></i></div></div>`).join('')}</div></div>
+ <div style="flex:1;min-width:0">${C.map(c=>`<div class="row lab" style="gap:6px;flex-wrap:nowrap;margin:2px 0"><span style="width:62px">${c.i} ${c.k}</span><div class="bar" style="flex:1;height:6px;margin:0"><i style="width:${Math.round(c.v*100)}%;background:${c.v>=.75?'var(--ok)':c.v>=.5?'light-dark(#B45309,#F59E0B)':'var(--warn)'}"></i></div></div>`).join('')}</div></div>
  <p class="lab" style="margin:8px 0 0">Biggest lift: <b>${low.k}</b>. ${esc(low.tip)}</p></div>`}
 
 /* ---------- Sprig's suggestions ---------- */

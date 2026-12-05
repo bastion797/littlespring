@@ -18,7 +18,7 @@ const LABS=[['chol','Total cholesterol','mg/dL',v=>v<200?['Desirable','ok']:v<24
  ['b12','Vitamin B12','pg/mL',v=>v<200?['Low','bad']:v<300?['Borderline','mid']:['Normal','ok'],'Over 300']];
 const LABN=Object.fromEntries(LABS.map(l=>[l[0],l]));
 function bpCat(s,d){if(s>180||d>120)return['Very high: get medical help now','bad'];if(s>=140||d>=90)return['High (stage 2)','bad'];if(s>=130||d>=80)return['High (stage 1)','mid'];if(s>=120)return['Elevated','mid'];if(s<90||d<60)return['Low','mid'];return['Normal','ok']}
-const tone=t=>t==='ok'?'var(--ok)':t==='mid'?'#d97706':'var(--warn)';
+const tone=t=>t==='ok'?'var(--ok)':t==='mid'?'light-dark(#B45309,#F59E0B)':'var(--warn)';
 const pill=([l,t])=>`<span class="pill" style="background:transparent;border:1px solid ${tone(t)};color:${tone(t)}">${esc(l)}</span>`;
 let labPick='chol';
 function vVitals(){const V=H.vitals(),BP=V.filter(x=>x.t==='bp').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.id<b.id?-1:1)),HR=V.filter(x=>x.t==='hr'||(x.t==='bp'&&x.hr)).map(x=>({d:x.d,y:x.t==='hr'?x.v:x.hr})).sort((a,b)=>a.d<b.d?-1:1),lb=BP[BP.length-1];
@@ -85,7 +85,7 @@ function vCare(){const M=H.meds(),due=medDue(),adh=medAdh(7),C=checkList(),E=H.e
   <input type="date" data-chk="${esc(c.k)}" value="${esc(c.last||'')}" aria-label="Last ${esc(c.name)}" style="width:auto;max-width:150px"></div>
   <div class="row" style="gap:12px;margin-top:2px">${S.due?`<a class="lab" target="_blank" rel="noopener" href="${esc(gcalOnce('🩺 Book: '+c.name,'Littlespring reminder to book your '+c.name.toLowerCase()+'.',S.due<today()?today():S.due,'09:00'))}">Add reminder</a>`:''}<button class="ghost lab" data-act="chkhide" data-k="${esc(c.k)}" style="min-height:32px;padding:0">${CHK_DEF.some(d=>d[0]===c.k)?'Don’t track':'Remove'}</button></div></div>`}).join('')}
  <details style="margin-top:6px"><summary class="lab" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Add another or restore hidden ones</summary>
- <form id="chkf" class="row" style="gap:6px;flex-wrap:nowrap"><input id="chkn" placeholder="e.g. Physical therapy" style="flex:1"><select id="chkm" style="width:auto">${[3,6,12,24,36].map(m=>`<option value="${m}" ${m===12?'selected':''}>${m<12?m+' mo':m/12+' yr'}</option>`).join('')}</select><button>Add</button></form>
+ <form id="chkf" class="row" style="gap:6px;flex-wrap:nowrap"><input id="chkn" placeholder="e.g. Physical therapy" style="flex:1"><select id="chkm" aria-label="How often" style="width:auto">${[3,6,12,24,36].map(m=>`<option value="${m}" ${m===12?'selected':''}>${m<12?m+' mo':m/12+' yr'}</option>`).join('')}</select><button>Add</button></form>
  ${C.filter(c=>c.skip).map(c=>`<button class="chip" data-act="chkshow" data-k="${esc(c.k)}">+ ${esc(c.name)}</button>`).join('')}</details>
  <div class="lab" style="margin-top:10px">For your age</div><ul style="margin:6px 0 0;padding-left:20px">${ageScreens().map(x=>`<li class="lab" style="margin:3px 0">${esc(x)}</li>`).join('')}</ul></div>
  ${ecardHTML(E)}${doctorHTML()}`}

@@ -86,7 +86,7 @@ function gcalEvery(title,details,start,time,mins,rrule){const [h,m]=(time||'18:0
 function moreRemHTML(){const S=st.settings,app=location.href.split('#')[0].split('?')[0],D=[['MO','Mon'],['TU','Tue'],['WE','Wed'],['TH','Thu'],['FR','Fri'],['SA','Sat'],['SU','Sun']];
  const wd=S.remWd||'MO',wt=S.remWt||'07:30',gd=S.remGd||'SU',gt=S.remGt||'11:00',ct=S.remCt||'18:00',ce=cookEvery();
  const B=cookBatches(wkStart(today())),nextCook=Object.keys(B).sort().find(d=>d>=today())||today();
- const sel=(k,v)=>`<select data-rem="${k}" style="width:auto">${D.map(([c,l])=>`<option value="${c}" ${c===v?'selected':''}>${l}</option>`).join('')}</select>`,tm=(k,v)=>`<input type="time" data-rem="${k}" value="${esc(v)}" style="width:auto">`;
+ const RN={remWd:'Weigh-in day',remWt:'Weigh-in time',remGd:'Grocery day',remGt:'Grocery time',remCt:'Cooking time'},sel=(k,v)=>`<select data-rem="${k}" aria-label="${RN[k]||'Day'}" style="width:auto">${D.map(([c,l])=>`<option value="${c}" ${c===v?'selected':''}>${l}</option>`).join('')}</select>`,tm=(k,v)=>`<input type="time" data-rem="${k}" aria-label="${RN[k]||'Time'}" value="${esc(v)}" style="width:auto">`;
  return `<div class="card"><h3>More reminders</h3><p class="lab" style="margin:2px 0 8px">Each button opens Google Calendar with a repeating reminder ready to save.</p>
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">⚖️ Weigh-in</b>${sel('remWd',wd)}${tm('remWt',wt)}</div>
  <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Weigh in','Step on the scale before eating, then log it in Littlespring: '+app,[wd],wt,5))}">Add weekly weigh-in reminder</a>

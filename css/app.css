@@ -792,3 +792,39 @@ body:has(#gscoach) #sprighelper{display:none}
 body.buddy #fab{display:none!important}
 #qa .sph-top{margin-bottom:10px}
 .helph{display:flex;align-items:center;gap:8px}.helph img{width:56px;height:56px;object-fit:contain}
+/* ===== accessibility: text size, high contrast, less motion ===== */
+html.bigtext2{zoom:1.3}
+html.hicon{--ink:light-dark(#000,#fff);--mut:light-dark(#3a2a20,#e6dcd4);--line:light-dark(#7a5a46,#c9b5a6);--acc:light-dark(#A3300F,#FFB08C)}
+html.hicon .lab,html.hicon .lab *{color:var(--mut)!important}
+html.hicon .card,html.hicon .chip,html.hicon button,html.hicon input,html.hicon select,html.hicon textarea{border-color:var(--line)!important;border-width:2px!important}
+html.hicon a{text-decoration:underline}
+html.hicon .tabhero .th-t,html.hicon .tabhero h1{background:rgba(0,0,0,.62);padding:2px 8px;border-radius:8px;color:#fff!important}
+html.lessmo *,html.lessmo *::before,html.lessmo *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* ===== Dewey extras ===== */
+.tipcard,.cicard .ci-top{display:flex;gap:12px;align-items:flex-start}
+.tipimg{width:64px;height:64px;object-fit:contain;flex:none}
+.cilines{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}.cilines li{line-height:1.4}
+.cigoal{margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);display:flex;flex-direction:column;gap:2px}
+#exbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 16px);font-size:14px}
+#exbar[hidden]{display:none}#exbar img{width:34px;height:34px;object-fit:contain}#exbar button{min-height:34px;padding:0 12px}
+body.explaining #view,body.explaining nav.tabs{cursor:help}
+body.explaining #view *:hover{outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+.gbonus{position:absolute;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,250,200,.95),rgba(255,240,150,.4) 60%,transparent 70%);font-size:26px;cursor:pointer;animation:gleaf 5s ease-in-out infinite;pointer-events:auto}
+.gbonus.got{animation:gleafgot .9s ease-out forwards;font-size:18px;font-weight:800;color:#2E6B2E}
+@keyframes gleaf{0%,100%{transform:translate(0,0) rotate(-10deg)}25%{transform:translate(14px,10px) rotate(12deg)}50%{transform:translate(0,22px) rotate(-6deg)}75%{transform:translate(-14px,10px) rotate(10deg)}}
+@keyframes gleafgot{to{transform:translateY(-40px) scale(1.4);opacity:0}}
+.gdewey{position:absolute;height:auto;pointer-events:none;animation:gbob 3.6s ease-in-out infinite}
+html.bigtext2 .hero-in,html.bigtext .hero-in{flex-wrap:wrap}html.bigtext2 .hero-in>*{min-width:0}
+/* contrast fixes (WCAG AA) */
+nav.tabs a{color:rgba(255,255,255,.93)}
+#sync{color:#fff}
+.chip:not([aria-pressed=true]){color:light-dark(#A3330F,var(--acc))}
+a{color:light-dark(#B03A12,var(--acc))}
+.evn{color:light-dark(#2C5F9E,#9EC3F0)}
+.mut,p.mut{color:var(--mut)}
+:root{--mut:light-dark(#6F5D51,#B9A79C)}
+#sync{opacity:1}
+.badge.lock{opacity:1}.badge.lock>*:not(em):not(b):not(span){opacity:.45}.badge.lock em,.badge.lock b,.badge.lock span{color:var(--mut)}
+.madd{opacity:1!important;color:var(--mut)}
+.badge2 em{color:light-dark(#A3330F,var(--acc))}

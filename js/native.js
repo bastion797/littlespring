@@ -26,13 +26,15 @@ function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
 
 /* ---------- phone notifications for reminders ---------- */
 const natOn=()=>NATIVE&&st.settings.natNotif!==false;
+const NB=()=>typeof BUDDY!=='undefined'?BUDDY:'Sprig';
 function natPlan(){const L=[],hm=t=>t.split(':').map(Number),add=(id,title,body,t,wd)=>{const[h,m]=hm(t);L.push({id,title,body,schedule:{on:wd?{weekday:wd,hour:h,minute:m}:{hour:h,minute:m},allowWhileIdle:true}})};
  if(typeof SLOTS!=='undefined')SLOTS.forEach(([s,l,t],i)=>{const M=medsActive().filter(m=>(m.when||['am']).includes(s));if(M.length)add(100+i,'💊 '+l+' meds',M.map(m=>m.name+(m.dose?' '+m.dose:'')).join(', '),t)});
- if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,'🌙 Time to wind down','Screens down. Bedtime yoga or 4-7-8 breathing in Littlespring.',String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
- if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(300+i*10+wd,'🧍 Move break','Stand up and stretch for 2 minutes.',t,wd)});
- const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],'🏋️ Workout today',(st.plan.name||'Your workout')+' · warm-up included',st.settings.rtime||'16:00',DW[d])});
- if(st.settings.remSt&&st.settings.natStretch)add(600,'🧘 Stretch break','5-minute desk break yoga',st.settings.remSt);
- return L.filter(n=>n.body)}
+ if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,`🌙 ${NB()}: time to wind down`,'Screens down soon! Want to try bedtime yoga or a little 4-7-8 breathing with me?',String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
+ if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(300+i*10+wd,`🧍 ${NB()}: move break!`,'Stand up and stretch with me for 2 minutes. Your back will thank you.',t,wd)});
+ const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],`🏋️ ${NB()}: workout day!`,'Today is '+(st.plan.name||'your workout')+'. Warm-up included, and I’ll cheer you on.',st.settings.rtime||'16:00',DW[d])});
+ if(st.settings.remSt&&st.settings.natStretch)add(600,`🧘 ${NB()}: stretch break`,'5 minutes of desk yoga? Let’s do it together.',st.settings.remSt);
+ if(st.settings.remCheckin!==false)add(700,`📖 ${NB()}: your week is ready`,'I wrote up your week in three lines, plus one small goal for next week.','10:00',1);
+ L.forEach(n=>{if(n.id>=200)n.largeIcon='ls_buddy'});return L.filter(n=>n.body)}
 let natSig=null,natT=0;
 async function natReminders(force){if(!NATIVE)return;try{const P=await nat('LocalNotifications','checkPermissions');NS.notif=P&&P.display;
   const pend=await nat('LocalNotifications','getPending').catch(()=>({notifications:[]}));const ids=((pend&&pend.notifications)||[]).map(n=>({id:n.id}));
@@ -78,9 +80,10 @@ async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','get
  if(n){save();toast(n===1?'Last night’s sleep was logged for you':n+' nights of sleep logged');if(tab==='body')render()}}catch(e){}}
 function natSleepHTML(){if(!XOK())return natOldHTML('Track sleep automatically');const on=NS.sleepOn&&st.settings.autoSleep!==false;
  return`<div class="card"><label class="row" style="gap:8px"><input type="checkbox" data-act="natsleep" ${on?'checked':''} style="width:22px;min-height:22px"> <b>Track sleep automatically</b></label><p class="lab" style="margin:6px 0 0">${on?'Your phone notices when you fall asleep and wake up (from stillness, light and screen use) and logs the night when you open the app. You can still edit or log by hand; a night you logged yourself is never replaced.':'Uses Android’s built-in sleep detection. Needs the Physical activity permission. Works best if the phone sits near your bed.'}${NS.sleepErr?' · '+esc(NS.sleepErr):''}</p></div>`}
-let wT=0;function natWidget(){if(!XOK())return;clearTimeout(wT);wT=setTimeout(()=>{try{const d=today(),k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0),K=+st.settings.kcalT,P=+st.settings.protT,
- line=`${k.toLocaleString()}${K?'/'+K.toLocaleString():''} kcal · ${p}${P?'/'+P:''} g protein · 💧${waterOn(d)}/${waterGoal()}`;
- nat('LSExtras','setWidget',{day:d,line,goal:stepGoal()}).catch(()=>{})}catch(e){}},800)}
+let wT=0;function natWidget(){if(!XOK())return;clearTimeout(wT);wT=setTimeout(()=>{try{const d=today(),k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0),K=+st.settings.kcalT||0,P=+st.settings.protT||0,w=waterOn(d),W=waterGoal(),
+ line=`${k.toLocaleString()}${K?'/'+K.toLocaleString():''} kcal · ${p}${P?'/'+P:''} g protein · 💧${w}/${W}`;let tip='';try{tip=typeof deweyTip==='function'?deweyTip().short:''}catch(e){}
+ nat('LSExtras','setWidget',{day:d,line,goal:stepGoal(),k,kt:K,p,pt:P,w,wt:W,tip}).catch(()=>{})}catch(e){}},800)}
+async function natWidgetWater(){if(!XOK())return;try{const r=await nat('LSExtras','takeWidgetWater');if(r&&r.n>0){waterAdd(r.n,r.day||today());save();toast(`💧 ${r.n} glass${r.n>1?'es':''} added from your home screen`);render()}}catch(e){}}
 function natLockHTML(){if(!XOK())return natOldHTML('🔒 Lock the app');const L=NS.lock||{};
  return`<div class="card"><label class="row" style="gap:8px"><input type="checkbox" data-act="natlock" ${L.on?'checked':''} ${L.available===false?'disabled':''} style="width:22px;min-height:22px"> <b>🔒 Lock the app</b></label><p class="lab" style="margin:6px 0 0">${L.available===false?'Set up a fingerprint, face or screen lock in Android settings first.':'Asks for your fingerprint, face or phone PIN when you open Littlespring, and again after 30 seconds away.'}</p></div>`}
 // Encrypted backup: AES-GCM 256, key from passphrase via PBKDF2-SHA256 (310k rounds). Key stays on this phone only.
@@ -114,6 +117,6 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
    const k=await bkDerive(pass,ub64(o.salt)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},k,ub64(o.ct));await restore(JSON.parse(new TextDecoder().decode(pt)))}
   catch(e){toast(/Cancel/.test(String(e&&e.message))?'Cancelled':'Wrong passphrase or not a Littlespring backup')}return}});
 if(NATIVE){const s1=save;save=function(){const r=s1.apply(this,arguments);natWidget();return r};
- const boot2=()=>{if(!XOK())return;natSleep();natWidget();nat('LSExtras','getLock').then(r=>{NS.lock=r}).catch(()=>{});nat('LSExtras','backupInfo').then(r=>{NS.bkUri=r&&r.uri;bkAuto()}).catch(()=>{})};
- setTimeout(boot2,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natSleep();natWidget();bkAuto()}})}
+ const boot2=()=>{if(!XOK())return;natWidgetWater();natSleep();natWidget();nat('LSExtras','getLock').then(r=>{NS.lock=r}).catch(()=>{});nat('LSExtras','backupInfo').then(r=>{NS.bkUri=r&&r.uri;bkAuto()}).catch(()=>{})};
+ setTimeout(boot2,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natWidgetWater();natSleep();natWidget();bkAuto()}})}
 
