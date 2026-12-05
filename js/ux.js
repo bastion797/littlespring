@@ -62,10 +62,13 @@ function uxSteppers(root){(root||document).querySelectorAll(STEPF.map(x=>x[0]).j
 if(COARSE){const open=sel=>{if(sel.disabled||sel.multiple)return;let o=document.getElementById('uxpick');if(!o){o=document.createElement('div');o.id='uxpick';document.body.appendChild(o)}
   const lab=sel.getAttribute('aria-label')||(sel.closest('label')&&sel.closest('label').querySelector('span')?.textContent)||'Choose';
   o.innerHTML=`<div class="box" role="dialog" aria-label="${esc(lab)}"><div class="ex-top"><b>${esc(lab)}</b><button type="button" class="ghost" data-uxp="x" aria-label="Close">✕</button></div><div class="uxopts">${[...sel.options].map((op,i)=>`<button type="button" class="uxopt" data-uxp="${i}" aria-pressed="${op.selected}" ${op.disabled?'disabled':''}>${esc(op.textContent)}${op.selected?' <span aria-hidden="true">✓</span>':''}</button>`).join('')}</div></div>`;
-  o.hidden=false;o._sel=sel;o._t=Date.now();const cur=o.querySelector('[aria-pressed=true]');cur&&cur.scrollIntoView({block:'center'})};
+  o.hidden=false;o._sel=sel;o._t=Date.now();o._dn=null;const cur=o.querySelector('[aria-pressed=true]');cur&&cur.scrollIntoView({block:'center'})};
+ document.addEventListener('pointerdown',e=>{const o=document.getElementById('uxpick');if(o&&!o.hidden&&e.target.closest('#uxpick')){o._dn={at:Date.now(),el:e.target.closest('[data-uxp]')||(e.target===o?o:null)}}},true);
  document.addEventListener('pointerdown',e=>{const s=e.target.closest('select');if(!s||e.pointerType==='mouse'||s.closest('#uxpick'))return;e.preventDefault();s.blur();open(s)},true);
  document.addEventListener('click',e=>{const s=e.target.closest('select');if(s&&!s.closest('#uxpick')&&e.detail!==0)e.preventDefault();
-  const b=e.target.closest('[data-uxp]'),o=document.getElementById('uxpick');if(!o||o.hidden)return;if(e.target===o&&Date.now()-(o._t||0)<500)return;if(e.target===o||(b&&b.dataset.uxp==='x')){o.hidden=true;return}
+  const b=e.target.closest('[data-uxp]'),o=document.getElementById('uxpick');if(!o||o.hidden)return;
+  // only a fresh tap inside the sheet counts: the finger that opened it must not pick an option or close it as it lifts
+  if(e.detail!==0&&(!o._dn||o._dn.at<o._t||(b||o)!==o._dn.el)){if(e.target.closest('#uxpick')){e.preventDefault();e.stopPropagation()}return}if(e.target===o||(b&&b.dataset.uxp==='x')){o.hidden=true;return}
   if(b){const i=+b.dataset.uxp,s2=o._sel;o.hidden=true;if(s2&&s2.selectedIndex!==i){s2.selectedIndex=i;s2.dispatchEvent(new Event('input',{bubbles:true}));s2.dispatchEvent(new Event('change',{bubbles:true}));buzz(6)}}},true)}
 
 /* ---------- search everything ---------- */
