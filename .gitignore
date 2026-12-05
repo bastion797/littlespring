@@ -1,2 +1,5 @@
 native/node_modules/
 native/android/
+tools/qa/out/
+tools/qa/node_modules/
+__pycache__/

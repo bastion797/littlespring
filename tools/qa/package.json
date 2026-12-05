@@ -1,0 +1,1 @@
+{ "name": "littlespring-qa", "private": true, "devDependencies": { "axe-core": "^4.10.0" } }

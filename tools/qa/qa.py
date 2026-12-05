@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Littlespring QA — one command checks the app on a phone-sized and a PC-sized browser.
+
+  python3 tools/qa/qa.py quick     # about 2 minutes: code checks, every page, features, fixed bugs
+  python3 tools/qa/qa.py full      # before a release: quick + accessibility + tap every button
+  python3 tools/qa/qa.py static    # just the code checks (no browser)
+
+Report: tools/qa/out/report.md · Screenshots: tools/qa/out/*.png
+Exit code is 0 when everything passed, 1 when anything failed.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import OUT, Results, start_server
+import check_static, traceback
+
+
+def step(R, name, fn, *a):
+    """Run one group of checks; if it crashes, record that as a failure and keep going."""
+    try:
+        fn(R, *a)
+    except Exception as e:
+        R.check(f'{name} finished without crashing', False, (str(e).strip().splitlines() or [''])[0] + ' at ' + ', '.join(f'{os.path.basename(f.filename)}:{f.lineno}' for f in traceback.extract_tb(e.__traceback__) if 'check_' in f.filename))
+
+
+def main():
+    mode = (sys.argv[1] if len(sys.argv) > 1 else 'quick').lower()
+    ci = bool(os.environ.get('CI'))
+    R = Results()
+    check_static.run(R, ci=ci)
+    if mode != 'static':
+        from playwright.sync_api import sync_playwright
+        import check_pages, check_features
+        base = start_server(int(os.environ.get('QA_PORT', 8765)))
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            step(R, 'pages', check_pages.run, b, base)
+            step(R, 'phone features', check_features.phone, b, base)
+            step(R, 'PC features', check_features.pc, b, base)
+            step(R, 'data checks', check_features.data, b, base)
+            step(R, 'Android settings', check_features.native_ui, b, base)
+            if mode == 'full':
+                import check_a11y, check_buttons
+                step(R, 'accessibility', check_a11y.run, b, base)
+                step(R, 'button crawl', check_buttons.run, b, base)
+            b.close()
+    R.report(OUT / 'report.md')
+    n, f = len(R.rows), len(R.failed)
+    print(f'\n{"✅ All" if not f else "❌"} {n - f} of {n} checks passed.  Report: tools/qa/out/report.md')
+    for s, name, _, info in R.failed:
+        print(f'   ✗ {s} · {name}  {info[:200]}')
+    sys.exit(1 if f else 0)
+
+
+if __name__ == '__main__':
+    main()

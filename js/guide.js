@@ -1,8 +1,11 @@
 /* Littlespring · Getting started guide, Help page, and hold-Sprig-for-help.
    "Show me" takes you to the right page and Sprig points at the thing to tap. */
 
-const DEWEY_ART=false;   // set true once Dewey's art is in img/art
-const BUDDY_IMG=DEWEY_ART?'img/art/buddy-idle.webp':'img/art/anim-idle.webp',BUDDY=DEWEY_ART?'Dewey':'Sprig';
+const DEWEY_ART=true;   // Dewey's art (pack 9) is in img/art
+// Dewey's moves: idle talk wave point cheer read think sleep popin. Still pictures when motion is turned off.
+const buddyArt=m=>DEWEY_ART?`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-poster':''}.webp`:'img/art/anim-idle.webp';
+const BUDDY_IMG=buddyArt('idle'),BUDDY=DEWEY_ART?'Dewey':'Sprig';
+const buddyNight=()=>{const h=new Date().getHours();return h>=23||h<5};
 const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',progress:'progress',timer:'timer',food:'food',meals:'mealplan','meals:grocery':'grocery','meals:recipes':'mealplan','meals:cook':'mealplan',
  'body:weight':'weight','body:sleep':'sleep','body:yoga':'yoga','body:back':'care','body:care':'care','body:photos':'photos','mind:med':'meditate','mind:mood':'mood','mind:habits':'habits','mind:grat':'journal','mind:notes':'journal',
  hub:'stats','hub:over':'walk',report:'stats',garden:'garden',me:'settings',help:'workout',home:'water'};
@@ -17,7 +20,7 @@ function gsFind(sel){if(!sel)return null;let el;
 function gsClear(){document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));const c=document.getElementById('gscoach');if(c)c.remove()}
 function gsCoach(text,el,img){gsClear();if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
  const c=document.createElement('div');c.id='gscoach';c.setAttribute('role','status');
- c.innerHTML=`<img src="${img||BUDDY_IMG}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
+ c.innerHTML=`<img src="${img||(el?buddyArt('point'):buddyArt('talk'))}" alt="" class="gscoach-sprig"><div class="gscoach-b"><p>${text}</p><div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button data-gs="help">More help</button><button class="pri" data-gs="ok">Got it</button></div></div>`;
  document.body.appendChild(c)}
 document.addEventListener('click',e=>{const b=e.target.closest('#gscoach [data-gs]');if(!b)return;const k=b.dataset.gs;gsClear();if(k==='help')go('help')});
 addEventListener('hashchange',()=>setTimeout(()=>{const c=document.getElementById('gscoach');if(c&&c.dataset.h!==location.hash)gsClear()},0));
@@ -57,7 +60,7 @@ function gsReward(){const S=st.settings,D=S.gsDone||(S.gsDone=[]);let n=0;gsStep
 function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();const L=gsSteps(),done=L.filter(s=>{try{return s.done()}catch(e){return false}});
  if(done.length===L.length){if(!S.gsFin){S.gsFin=today();save()}if(S.gsFin!==today())return'';}
  const next=L.find(s=>!done.includes(s));
- return`<div class="card wide gscard"><div class="ex-top"><div><div class="lab">Getting started · ${done.length} of ${L.length}</div><h3 style="margin:2px 0 0">${next?'Let’s set things up':'All set up! 🎉'}</h3></div><button class="ghost" data-act="gshide" aria-label="Hide the guide">Hide</button></div>
+ return`<div class="card wide gscard"><div class="ex-top">${DEWEY_ART?`<img src="img/art/buddy-${next?'checklist':'party'}.webp" alt="" class="gsimg">`:''}<div style="flex:1;min-width:0"><div class="lab">Getting started · ${done.length} of ${L.length}</div><h3 style="margin:2px 0 0">${next?'Let’s set things up':'All set up! 🎉'}</h3></div><button class="ghost" data-act="gshide" aria-label="Hide the guide">Hide</button></div>
  <div class="lbar" style="margin:8px 0 6px"><i style="width:${Math.round(done.length/L.length*100)}%"></i></div>
  <ol class="gslist">${L.map(s=>{const ok=done.includes(s);return`<li class="${ok?'ok':''}${s===next?' nx':''}"><span class="gsck" aria-hidden="true">${ok?'✓':''}</span><div><b>${esc(s.t)}</b>${ok?'':`<span class="lab">${esc(s.d)}</span>`}</div>${ok?'':`<button class="${s===next?'pri':''}" data-act="gsgo" data-id="${s.id}">Show me</button>`}</li>`}).join('')}</ol>
  <p class="lab" style="margin:8px 0 0">Each step earns 10 🍃 leaves. Tap ${BUDDY} in the corner any time for help, or find everything in <a href="#help">Help</a>.</p></div>`}
@@ -125,10 +128,10 @@ function vHelp(){const q=helpQ.trim().toLowerCase(),words=q.split(/\s+/).filter(
  const match=e=>!words.length||words.every(w=>(e[0]+' '+e[1]).toLowerCase().includes(w));
  const secs=HELP.map(([h,L],si)=>[h,L.map((e,i)=>[e,si+'.'+i]).filter(([e])=>(!e[3]||NATIVE)&&match(e))]).filter(x=>x[1].length);
  $('#view').innerHTML=`<div class="wrap"><h1>Help</h1>
- <div class="card wide helphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
+ <div class="card wide helphead">${DEWEY_ART?'<img src="img/art/buddy-and-sprig.webp" alt="Dewey the bookworm reading with Sprig" class="helpart">':typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
  <label class="f" style="margin:10px 0"><span>Search help</span><input type="search" id="helpq" value="${esc(helpQ)}" placeholder="e.g. weight, barcode, sync" autocomplete="off"></label>
  <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="pri" data-act="gsopen">Getting-started guide</button><button data-act="rewz">Run the setup again</button><button data-act="helpertog" aria-pressed="${!st.settings.noHelper}">${st.settings.noHelper?'Show':'Hide'} ${BUDDY} on each page</button></div>
- <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 class="helph" style="margin:16px 0 6px">${DEWEY_ART?`<img src="img/art/teach-${HSART[h]||'workout'}.webp" alt="" loading="lazy">`:''}${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div></div>`}
+ <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 class="helph" style="margin:16px 0 6px">${DEWEY_ART?`<img src="img/art/teach-${HSART[h]||'workout'}.webp" alt="" loading="lazy">`:''}${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`${DEWEY_ART?'<img src="img/art/buddy-magnify.webp" alt="" class="emptyart">':''}<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div></div>`}
 V0.addEventListener('input',e=>{if(e.target.id!=='helpq')return;helpQ=e.target.value;const p=e.target.selectionStart;vHelp();const n=document.getElementById('helpq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='gsgo'){const s=GSTEPS.find(x=>x.id===b.dataset.id);if(!s)return;if(s.run)s.run();else gsShow(s.p);return}
@@ -147,7 +150,7 @@ function sprigHelpOpen(view){bView=view||'menu';if(typeof qaOpen==='function')qa
 function sprigHelpClose(){if(typeof qaClose==='function')qaClose()}
 {const _qr=qaRender;qaRender=function(){_qr.apply(this,arguments);if(qaMode!=='menu')return;const b=document.getElementById('qabox');if(!b)return;
  const L=gsSteps(),next=L.find(s=>{try{return!s.done()}catch(e){return false}});
- b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${BUDDY_IMG}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
+ b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${buddyArt(bView==='menu'?'talk':'think')}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
  b.insertAdjacentHTML('beforeend',`<div class="lab" style="margin:14px 0 6px">Need help?</div><div class="sph-grid"><button data-sp="next">What should I do next?</button><button data-sp="today">What should I do today?</button><button data-sp="guide">Getting-started guide</button><button data-sp="help">Where do I find…?</button></div>
  <div class="lab" style="margin:12px 0 6px">Show me how to</div><div class="scrollx" style="gap:6px">${[['Log food','food'],['Log weight','weight'],['Start a workout','workout'],['Log sleep','sleep'],['Add a habit','habit'],['Plan meals','meals']].map(([l,id])=>`<button class="chip" data-sp="step" data-id="${id}">${l}</button>`).join('')}</div>
  ${st.settings.noHelper?'':`<button class="ghost wide" data-sp="hidehelper" style="margin-top:10px">Hide ${BUDDY} (use a + button instead)</button>`}`);bView='menu'}}
@@ -175,24 +178,28 @@ const HTIPS={
  timer:['Set work and rest, then start.'],
  food:['Try “Say what you ate”, it’s quick!','Scan a barcode for packaged food.','Eating out? Search restaurants below.'],
  'meals:plan':['“Fill empty meals” plans the week for you.','Then make a grocery list from it.'],'meals:recipes':['Try “What can I cook?” with what you have.'],'meals:grocery':['Things you keep at home go in the pantry.'],'meals:cook':['Cook once, eat leftovers. Smart!'],
- 'body:weight':['Weigh in once or twice a week.','The trend line matters more than any one day.'],'body:sleep':['Tap Edit on a night to fix it.','7+ hours puts a star in my meadow.'],'body:yoga':['Something sore? Tell me and I’ll pick gentle yoga.'],'body:back':['Log pain and I’ll go easier on it.'],'body:care':['Fill in your emergency card, just in case.'],'body:photos':['Photos stay private on this device.'],
+ 'body:weight':['Weigh in once or twice a week.','The trend line matters more than any one day.'],'body:sleep':['Tap Edit on a night to fix it.','7+ hours puts a star in Sprig’s meadow.'],'body:yoga':['Something sore? Tell me and I’ll pick gentle yoga.'],'body:back':['Log pain and I’ll go easier on it.'],'body:care':['Fill in your emergency card, just in case.'],'body:photos':['Photos stay private on this device.'],
  'mind:med':['Even one minute of breathing helps.'],'mind:mood':['One tap a day is all it takes.'],'mind:grat':['What made you smile today?'],'mind:habits':['Add your own habits at the bottom.'],'mind:notes':['A private place for your thoughts.'],
  hub:['Connect your phone’s health data here.','Track a walk with GPS.'],me:['Settings live in these sections.','Back up your data now and then!'],
  garden:['Drag sideways to look around!','New areas open as you make progress.'],report:['Your month, compared with the last one.'],help:['Tap “Show me” and I’ll point at it.']};
 function hKey(){const m={meals:typeof mealMode!=='undefined'&&mealMode,body:typeof bodyMode!=='undefined'&&bodyMode,mind:typeof mindMode!=='undefined'&&mindMode}[tab];return m?tab+':'+m:tab}
 let hT=null,hLast=0,hKeyPrev='';
 function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h=document.createElement('div');h.id='sprighelper';
- h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${BUDDY_IMG}" alt="" draggable="false"></button>`;document.body.appendChild(h);
+ h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${DEWEY_ART&&!sessionStorage.getItem('ls_pop')?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
+ if(DEWEY_ART&&!sessionStorage.getItem('ls_pop')){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
  h.addEventListener('click',e=>{if(e.target.closest('.sh-sprig,.sh-bubble')){helperSay(null);sprigHelpOpen()}});return h}
-function helperSay(t){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';hT=setTimeout(()=>{b.hidden=true},7000)}
+function helperRest(){return buddyArt(buddyNight()?'sleep':'idle')}
+let hPop=0;
+function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i||!DEWEY_ART)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src}
+function helperSay(t,pose){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;helperPose();return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';helperPose(pose||'talk');hT=setTimeout(()=>{b.hidden=true;helperPose()},7000)}
 function helperUpdate(){const S=st.settings,h=helperEl();
  document.body.classList.toggle('buddy',!S.noHelper&&!!S.welcomed);const off=S.noHelper||!S.welcomed||(typeof draft!=='undefined'&&draft&&tab==='workout')||(tab==='garden'&&typeof gArea!=='undefined'&&gArea==='main');h.hidden=!!off;if(off)return;
  const k=hKey();if(k===hKeyPrev)return;hKeyPrev=k;helperSay(null);
  const seen=S.hlpSeen||(S.hlpSeen={}),first=!seen[k],now=Date.now();
  if(document.getElementById('gscoach'))return;
  if(k==='home'&&S.tipBub!==today()&&typeof deweyTip==='function'){S.tipBub=today();hLast=now;const T=deweyTip();setTimeout(()=>helperSay(T.t),900);save();return}
- if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const t=first&&!S.hlpIntro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
-  if(first&&!S.hlpIntro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t),900);save()}}
+ if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const intro=first&&!S.hlpIntro,t=intro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help.':L[Math.floor(Math.random()*L.length)];
+  if(intro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t,intro?'wave':null),900);save()}}
 {const _render=render;render=function(){const r=_render.apply(this,arguments);try{helperUpdate()}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp=hidehelper]');if(!b)return;st.settings.noHelper=1;save();sprigHelpClose();helperUpdate();toast(`Okay! The + button is back. Turn ${BUDDY} on again in Help.`)});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=helpertog]');if(!b)return;st.settings.noHelper=st.settings.noHelper?0:1;save();render()});

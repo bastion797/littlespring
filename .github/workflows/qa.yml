@@ -1,0 +1,49 @@
+name: QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'quick or full'
+        default: 'full'
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install test tools
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          cd tools/qa && npm install --no-audit --no-fund
+
+      - name: Run QA
+        run: python tools/qa/qa.py ${{ github.event.inputs.mode || 'quick' }}
+
+      - name: Save report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: tools/qa/out/
+          retention-days: 14

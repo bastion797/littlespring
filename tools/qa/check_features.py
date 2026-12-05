@@ -1,0 +1,180 @@
+"""Feature checks on a phone and a PC, plus one check for every bug that was fixed (so it can't quietly come back).
+To add a check: write a few lines in the right section with R.check('what should be true', condition)."""
+import json
+from lib import OUT, open_app, show, clean
+
+SWIPE = """(sel,dx,dy)=>{const el=typeof sel==='string'?document.querySelector(sel):sel;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+Math.min(r.height/2,20);const mk=(cx,cy)=>new Touch({identifier:1,target:el,clientX:cx,clientY:cy});
+ el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[mk(x,y)]}));for(let i=1;i<=6;i++)el.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[mk(x+dx*i/6,y+dy*i/6)]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[]}))}"""
+DRAG = """([a,b])=>{const dt=new DataTransfer();a.dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:dt}));b.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,dataTransfer:dt}));b.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));a.dispatchEvent(new DragEvent('dragend',{bubbles:true}))}"""
+VOICE = [('scrambled eggs', ['scrambled']), ('two eggs a banana and black coffee', ['egg', 'banana', 'coffee']),
+         ('eggs toast coffee', ['egg', 'toast', 'coffee']), ('chicken and rice', ['chicken breast', 'white rice']), ('half a sandwich', ['sandwich'])]
+
+
+def phone(R, browser, base, quick=False):
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = lambda js: pg.evaluate(js)
+
+    R.sec('Food and voice (phone)')
+    ev('loadBigFoods()'); pg.wait_for_timeout(2500)
+    for said, want in VOICE:
+        got = ev(f"parseSpokenFood({json.dumps(said)}).map(i=>i.m?i.m.n.toLowerCase():'?')")
+        R.check(f'“{said}” → {", ".join(want)}', len(got) == len(want) and all(w in g for w, g in zip(want, got)), got)
+    show(pg, "go('food')"); ev("document.querySelectorAll('details.mlgrp').forEach(d=>d.open=true)")
+    ids = ev("[...document.querySelectorAll('#view .mchk')].slice(0,2).map(c=>c.value)")
+    for i in ids: pg.locator(f'#view .mchk[value="{i}"]').check()
+    pg.select_option('#fselto', 'dinner'); pg.wait_for_timeout(300)
+    R.check('tick several foods and move them to another meal', all(ev(f"st.food.find(f=>f.id==='{i}').ml") == 'dinner' for i in ids))
+
+    R.sec('Meal planner (phone)')
+    r = ev("(()=>{st.settings.kcalT=2680;st.settings.protT=220;st.settings.planFor=['cal','pro'];st.settings.fillMeals=['b','l','d','s'];st.mealPlan={};mealWeek=wkStart(today());autoFillB();const D=weekDays(mealWeek).filter(d=>d>=today()).map(d=>dayTotals(d));return D.map(t=>[t.k,t.p])})()")
+    R.check('plans reach the protein goal (≥ 200 of 220 g)', all(p >= 200 for k, p in r), r)
+    R.check('plans stay near the calorie goal (± 150 kcal)', all(abs(k - 2680) <= 150 for k, p in r), r)
+
+    R.sec('Guide, help and Dewey (phone)')
+    miss = ev("""(()=>{const out=[];GSTEPS.filter(s=>s.p&&(!s.native||NATIVE)).forEach(s=>{gsShow(s.p)});return out})()""")
+    pg.wait_for_timeout(300)
+    bad = []
+    for si in range(ev('HELP.length')):
+        for i in range(ev(f'HELP[{si}][1].length')):
+            e = ev(f'HELP[{si}][1][{i}]')
+            if len(e) > 3 and e[3]: continue
+            if not e[2].get('sel'): continue
+            ev(f'gsShow(HELP[{si}][1][{i}][2])'); pg.wait_for_timeout(450)
+            if not ev("!!document.querySelector('.gs-hl')"): bad.append(e[0])
+    R.check('every Help “Show me” points at something', not bad, bad)
+    clean(pg)
+    R.check('tip of the day exists', ev('!!deweyTip().t'))
+    show(pg, "go('home');st.settings.tipDone=null")
+    ev("qaOpen('menu')"); pg.wait_for_timeout(200)
+    R.check('tapping the helper opens quick add + help', ev("!!document.querySelector('#qabox .sph-grid')"))
+    ev('qaClose()')
+
+    R.sec('Notifications (phone)')
+    r = ev("""(()=>{['water','meals','bed','mood','weigh'].forEach(k=>nfSet(k,true));st.settings.deskOn=true;st.settings.brkEvery=15;save();const L=natPlan(),ids=L.map(n=>n.id);return {n:L.length,dupes:ids.length-new Set(ids).size,move:L.filter(n=>n.id>=1000&&n.id<1500).length}})()""")
+    R.check('reminder ids never clash', r['dupes'] == 0, r)
+    R.check('move breaks every 15 min on weekdays', r['move'] >= 150, r)
+    R.check('stays under Android’s alarm limit', r['n'] <= 400, r)
+
+    R.sec('Easier to use (phone)')
+    show(pg, "go('food')"); ev('scrollTo(0,700)'); pg.wait_for_timeout(250)
+    pg.click('nav.tabs a[data-t=home]'); pg.wait_for_timeout(350); pg.click('nav.tabs a[data-t=eat]'); pg.wait_for_timeout(500)
+    R.check('each page remembers where you scrolled', abs(ev('scrollY') - 700) < 60, ev('scrollY'))
+    ev("addFood({id:'qa1',d:today(),n:'Banana',k:105,p:1,ml:'snack'});save();render()"); pg.wait_for_timeout(300)
+    R.check('a food you just added gets highlighted', ev("!!document.querySelector('.uxnew')"))
+    show(pg, "go('food')"); ev("document.querySelectorAll('details.mlgrp').forEach(d=>d.open=true)")
+    n0 = ev('st.food.length'); ev(f"({SWIPE})('.frow .fname',-170,0)"); pg.wait_for_timeout(600)
+    R.check('swipe a food left to delete it (with Undo)', ev('st.food.length') == n0 - 1 and ev("!document.getElementById('undo').hidden"))
+    show(pg, "go('food')"); ev(f"({SWIPE})('#view .wrap h1',-220,4)"); pg.wait_for_timeout(600)
+    R.check('swipe left moves to the next sub-tab', ev('tab') == 'meals', ev('tab'))
+    show(pg, "bodyMode='weight';go('body')")
+    R.check('weight box has + and − buttons', pg.locator('#wf .uxstp button').count() == 2)
+    show(pg, "go('food')"); ev("document.querySelectorAll('details.mlgrp').forEach(d=>d.open=true)")
+    s = pg.locator('#view select.mlsel').first; s.scroll_into_view_if_needed(); s.tap(); pg.wait_for_timeout(300)
+    R.check('choices open from the bottom of the screen', ev("!document.getElementById('uxpick').hidden"))
+    ev("document.getElementById('uxpick').hidden=true")
+    R.check('small vibrations happen', ev('__vib') > 0)
+    pg.click('#uxsbtn'); pg.fill('#uxq', 'squat'); pg.wait_for_timeout(250)
+    R.check('search finds exercises', pg.locator('.uxr').count() > 0)
+    pg.fill('#uxq', 'sync'); pg.wait_for_timeout(200)
+    R.check('search finds settings and help', pg.locator('.uxr').count() > 0)
+    ev('backInside()')
+    R.check('Back closes search', ev("document.getElementById('uxsearch').hidden"))
+    show(pg, "go('workout')"); pg.click('[data-act=start]'); pg.wait_for_timeout(400)
+    if pg.locator('[data-act=wuskip]').count(): pg.click('[data-act=wuskip]'); pg.wait_for_timeout(300)
+    pg.click('[data-act=wmode][data-m=list]'); pg.wait_for_timeout(300)
+    pg.locator('#view [data-act=done]').first.click(); pg.wait_for_timeout(300)
+    R.check('workout: the next set is shown after you finish one', ev("!!document.querySelector('.uxnext')"))
+    ev("draft=null;lsSet(LSD,null)")
+
+    R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "go('garden')")
+    ev("GD().bonus=500;save()"); ev("(()=>{const g=gstate();g.own.push('koi');g.spot.pond='koi';g.spent=(+g.spent||0)+90;save()})()")
+    pg.reload(); pg.wait_for_timeout(1500); clean(pg)
+    R.check('garden decorations survive a restart', ev("st.garden&&st.garden.own.includes('koi')"))
+    ev("HB().hcAt=12345;save()"); pg.reload(); pg.wait_for_timeout(1200); clean(pg)
+    R.check('Health Connect last-read time survives a restart', ev('HB().hcAt') == 12345)
+    d = ev("(()=>{const w=st.weights.find(w=>w.d===today());w.src='hc';save();bodyMode='weight';go('body');render();return w.d})()"); pg.wait_for_timeout(300)
+    ev(f"document.querySelector('[data-act=delw][data-d=\"{d}\"]').click()"); pg.wait_for_timeout(200)
+    R.check('deleted imported weigh-ins stay deleted', d in ev("st.settings.wDel||[]"))
+    ev("go('food')"); pg.wait_for_timeout(400); ev("qaOpen('voice')"); pg.wait_for_timeout(200); pg.locator('#qabox [data-q=close]').first.click()
+    R.check('“‹ Back” in a quick add form opened from a page closes it', ev("document.getElementById('qa').hidden"))
+    ev("qaOpen('voice');qaFood={txt:'x',items:parseSpokenFood('eggs with hash browns and avocado')};qaRender()")
+    pg.locator('#qabox [data-qa]').nth(1).focus(); ev('lsKb(330,true)'); pg.wait_for_timeout(700)
+    r = ev("(()=>{const i=document.activeElement.getBoundingClientRect();return [i.top,i.bottom]})()")
+    R.check('the box you type in moves above the keyboard', r[1] <= 844 - 330, r)
+    ev('lsKb(0,false);qaClose()')
+    for name, nav, js, closed in [('quick add', 'home', "qaOpen('menu')", "document.getElementById('qa').hidden"),
+                                  ('meal picker', 'meals', "st.mealPlan={};mealWeek=wkStart(today());autoFillB();mealMode='plan';render();document.querySelector('[data-act=mpick]').click()", "!document.querySelector('[data-act=mpickx]')"),
+                                  ('garden area', 'garden', "gArea='trail';render()", "gArea==='main'"),
+                                  ('Customize Home', 'home', "homeEdit=true;render()", '!homeEdit')]:
+        ev(f"go('{nav}')"); pg.wait_for_timeout(450); ev(js); pg.wait_for_timeout(300); h = ev('location.hash')
+        opened = not ev(closed); ev('backInside()'); pg.wait_for_timeout(250)
+        R.check(f'Back closes the {name} and stays on the tab', opened and ev(closed) and ev('location.hash') == h, f'opened={opened}')
+    ev("go('home');scrollTo(0,0)"); pg.wait_for_timeout(400)
+    R.check('opening a page from code isn’t overridden by remembered scrolling', ev('scrollY') < 5, ev('scrollY'))
+    R.check('no errors on the phone', not errs, errs[:3])
+    ctx.close()
+
+
+def pc(R, browser, base):
+    ctx, pg, errs = open_app(browser, 'pc', base)
+    ev = lambda js: pg.evaluate(js)
+    R.sec('PC')
+    show(pg, "go('home')")
+    pg.keyboard.press('Control+k'); pg.wait_for_timeout(200)
+    R.check('Ctrl+K opens search', ev("!document.getElementById('uxsearch').hidden"))
+    pg.keyboard.type('water'); pg.keyboard.press('ArrowDown'); pg.wait_for_timeout(100)
+    R.check('arrow keys move through results', pg.locator('.uxr.on').count() == 1)
+    pg.keyboard.press('Escape'); ev('document.activeElement.blur()'); pg.keyboard.press('?'); pg.wait_for_timeout(150)
+    R.check('? shows keyboard shortcuts', ev("!document.getElementById('uxkeys').hidden"))
+    pg.keyboard.press('Escape')
+    show(pg, "go('plan')"); n = ev('st.plan.ex.map(e=>e.name)')
+    ev(f"({DRAG})([document.querySelectorAll('#view .pe')[0],document.querySelectorAll('#view .pe')[2]])"); pg.wait_for_timeout(250)
+    n2 = ev('st.plan.ex.map(e=>e.name)')
+    R.check('drag to reorder the workout plan', n2[2] == n[0], f'{n[:3]} → {n2[:3]}')
+    show(pg, "st.mealPlan={};mealWeek=wkStart(today());autoFillB();save();mealMode='plan';go('meals')")
+    a = ev('JSON.stringify(st.mealPlan)')
+    ev(f"(()=>{{const R=[...document.querySelectorAll('#view .mrow')].filter(r=>r.querySelector('[data-act=mopen]'));({DRAG})([R[0],R[1]])}})()"); pg.wait_for_timeout(250)
+    R.check('drag to move meals between days', ev('JSON.stringify(st.mealPlan)') != a)
+    show(pg, "go('workout')"); pg.click('[data-act=start]'); pg.wait_for_timeout(400)
+    if pg.locator('[data-act=wuskip]').count(): pg.click('[data-act=wuskip]'); pg.wait_for_timeout(400)
+    R.check('workout demo sits beside the sets', ev("(()=>{const i=document.querySelector('.gex .expic'),s=document.querySelector('.gex .set');return !!(i&&s&&i.getBoundingClientRect().right<=s.getBoundingClientRect().left+5)})()"))
+    pg.screenshot(path=str(OUT / 'pc-workout.png'))
+    R.check('icon buttons show a hint on hover', ev("[...document.querySelectorAll('button[aria-label]')].filter(b=>b.textContent.trim().length<3).every(b=>b.title)"))
+    R.check('no errors on the PC', not errs, errs[:3])
+    ctx.close()
+
+
+def data(R, browser, base):
+    """Everything the app stores survives a restart."""
+    R.sec('Your data survives restarts and updates')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("""()=>{const d=today();GD().bonus=300;gstate();st.garden.own.push('koi');st.garden.spot.pond='koi';
+     (st.vitals=st.vitals||[]).push({id:'v1',t:'hr',d,v:70,src:'camera'});HB().hcAt=Date.now();(HB().walks=HB().walks||[]).push({d,t:1,mins:20,steps:2000,m:1500,auto:1});
+     st.badgeLog=[{id:'b',d}];st.settings.nf={water:{on:true,every:2,from:'09:00',to:'20:00'}};st.settings.planFor=['cal','pro'];st.settings.wDel=['2026-11-06'];save()}""")
+    lost = pg.evaluate("""()=>{const a=JSON.parse(JSON.stringify(st)),b=JSON.parse(JSON.stringify(normalize(JSON.parse(localStorage.getItem('wlog_v1')))));const out=[];
+     const walk=(x,y,p)=>{if(x===y)return;if(typeof x!=='object'||x===null){if(JSON.stringify(x)!==JSON.stringify(y))out.push(p);return}if(y==null||typeof y!=='object'){out.push(p);return}Object.keys(x).forEach(k=>walk(x[k],y[k],p+'.'+k))};walk(a,b,'st');return out}""")
+    R.check('nothing is lost or changed when the app restarts', not lost, lost[:8])
+    ctx.close()
+
+
+LOCK_MOCK = """window.__g=30000;window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:()=>true,Plugins:{},addListener(){},
+ nativePromise(p,m,o){if(p==='LSExtras'&&m==='getLock')return Promise.resolve({on:true,available:true,locked:false,grace:__g});
+  if(p==='LSExtras'&&m==='setLockGrace')return new Promise(r=>setTimeout(()=>{__g=o.ms;r({grace:o.ms})},300));
+  if(p==='App'&&m==='getInfo')return Promise.resolve({build:'99',version:'1'});return Promise.reject(new Error('not implemented'))}};"""
+
+
+def native_ui(R, browser, base):
+    """The Android-only settings, with a pretend Android underneath."""
+    R.sec('Android settings (simulated phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base, seed=False, init=LOCK_MOCK)
+    pg.wait_for_timeout(2500)
+    pg.evaluate("go('me')"); pg.wait_for_timeout(500)
+    pg.evaluate("NS.lock={on:true,available:true,grace:30000};render();document.querySelectorAll('#view details').forEach(d=>d.open=true)"); pg.wait_for_timeout(300)
+    if pg.locator('#lockgrace').count():
+        pg.select_option('#lockgrace', '900000'); pg.wait_for_timeout(1200)
+        pg.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)")
+        R.check('app lock timing shows what was saved', pg.evaluate("document.getElementById('lockgrace').value") == '900000')
+    else:
+        R.check('app lock timing control is shown', False, 'no #lockgrace')
+    ctx.close()

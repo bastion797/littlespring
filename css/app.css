@@ -930,3 +930,12 @@ button:active:not(:disabled),.chip:active,.btn:active{transform:scale(.97)}
 span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;align-items:stretch;gap:6px;width:100%;font-size:inherit;margin:0}
 .uxstp>input{width:auto!important}
 #wf .g3>label:first-child{grid-column:1/-1}
+
+/* Dewey art (pack 9) */
+.gsimg{width:64px;height:64px;object-fit:contain;flex:none;margin-right:10px}
+.helpart{width:132px;height:auto;flex:none;border-radius:14px}
+.emptyart{display:block;width:96px;height:96px;object-fit:contain;margin:8px auto 0}
+.chgart{display:block;width:120px;height:120px;object-fit:contain;margin:-4px auto 6px}
+@media (min-width:700px){.chgart{float:right;margin:-60px 0 0 12px}}
+.gscard .ex-top{align-items:center}
+.famt{color:light-dark(#A9341A,var(--acc))}
