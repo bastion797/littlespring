@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.11','2026-12-05','Little visual fixes',['The scene at the top of Home no longer shows a gap at the edge as the hills drift','The Littlespring logo in the header isn’t squished anymore']],
  ['12.10','2026-12-05','Bedtime for Dewey and Sprig',['From your bedtime until 6 AM, Dewey naps everywhere in the app and talks sleepily if he has something to say','Sprig sleeps in his garden at night too, and Dewey curls up next to him instead of reading','Bedtime comes from Mind → Habits → Evening wind-down (11 PM if you haven’t set one)']],
  ['12.9','2026-12-05','Dewey talks his own way everywhere',['Dewey has a talking pose for each part of the app: a dumbbell in Train, a fork in Eat, a measuring tape in Body, tea in Mind, a clipboard in Hub, a book in Me and a watering can in the garden','Late at night he talks sleepily from his nap instead of popping up']],
  ['12.8','2026-12-05','Typing fix, take two',['Android: the box you type in moves above the keyboard even when the phone doesn’t say how big the keyboard is','Android (build 26): the app measures the keyboard a more reliable way','Help → Troubleshooting: keyboard shows what the phone reports, in case it still misbehaves']],

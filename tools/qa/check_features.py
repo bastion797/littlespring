@@ -55,6 +55,13 @@ def phone(R, browser, base, quick=False):
     R.check('tapping the helper opens quick add + help', ev("!!document.querySelector('#qabox .sph-grid')"))
     ev('qaClose()')
 
+    R.sec('Looks right (phone)')
+    show(pg, "go('home')")
+    r = ev("(()=>{const r=document.querySelector('.brand img').getBoundingClientRect();return [r.width,r.height]})()")
+    R.check('the logo in the header is square, not squished', abs(r[0] - r[1]) < 1, r)
+    r = ev("[...document.querySelectorAll('.hero-layers i,.gsc i')].filter(e=>getComputedStyle(e).animationName==='drift').map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return Math.min(p.left-r.left,r.right-p.right)})")
+    R.check('drifting hills are wide enough that no gap shows at the edges', r and min(r) >= 18, r)
+
     R.sec('Sleeping time (phone)')
     r = ev("""(()=>{const R={};const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
       const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};
