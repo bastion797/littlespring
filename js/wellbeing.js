@@ -203,21 +203,27 @@ function planGroceries(ws){const sc={};weekDays(ws).forEach(d=>{const Pd=st.meal
 const fillSet=()=>Array.isArray(st.settings.fillMeals)?st.settings.fillMeals:['b','l','d','s'];
 const cookEvery=()=>[1,2,3].includes(+st.settings.cookEvery)?+st.settings.cookEvery:2;
 let costW=8;
-function autoFillB(){const B=+st.settings.budget||0;if(!B)return autoFill();const before=clone(st.mealPlan);let n=0;for(const w of [8,25,60,140]){st.mealPlan=clone(before);costW=w;n=autoFill();if(weekStats(mealWeek).cost<=B)break}costW=8;return n}
-function autoFill(){const FS=fillSet(),ws=mealWeek,kt=(st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0,base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)&&(st.settings.planTreats||!xTags(r.tags).includes('treat'))),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
- const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{const U=used.filter(x=>x.s===s).slice(CE===1?-5:-2).map(x=>x.id);let O=R.filter(r=>r.meal===s&&!U.includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
+// what the planner aims for; any mix can be on at once
+const PGOALS=[['cal','Calories'],['pro','Protein'],['mac','Carbs & fat'],['bud','Budget'],['var','Variety'],['easy','Fewer ingredients']];
+const PPRESETS=[['all','All goals',['cal','pro','mac','bud','var']],['macro','Hit my macros',['cal','pro','mac']],['money','Save money',['cal','bud','easy']],['simple','Keep it simple',['cal','pro','easy']]];
+function planFor(){const S=st.settings;if(Array.isArray(S.planFor))return S.planFor;const L=['cal','pro','var'];if(+S.budget)L.push('bud');return L}
+const pfOn=k=>planFor().includes(k);
+function autoFillB(){const B=+st.settings.budget||0;if(!B||!pfOn('bud'))return autoFill();const before=clone(st.mealPlan);let n=0;for(const w of [8,25,60,140]){st.mealPlan=clone(before);costW=w;n=autoFill();if(weekStats(mealWeek).cost<=B)break}costW=8;return n}
+function autoFill(){const FS=fillSet(),ws=mealWeek,kt=pfOn('cal')?((st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0):0,PT=pfOn('pro')?(+st.settings.protT||0):0,CT=pfOn('mac')?(+st.settings.carbT||0):0,FT=pfOn('mac')?(+st.settings.fatT||0):0,VAR=pfOn('var'),EASY=pfOn('easy'),base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)&&(st.settings.planTreats||!xTags(r.tags).includes('treat'))),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+ const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{const U=used.filter(x=>x.s===s).slice(VAR?(CE===1?-5:-2):-1).map(x=>x.id);let O=R.filter(r=>r.meal===s&&!U.includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
  const days=weekDays(ws),have=new Set();days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r)r.keys.forEach(k=>have.add(k))}));
  const B={};// current batch per slot: {r,sv,left}
- const pick=(s,d,aim,room)=>{let best=null;const O0=opts(s),FV=O0.filter(r=>isFav(r)&&!used.some(u=>u.id===r.id));for(const O of [FV,O0]){best=null;O.forEach(r=>{const nw=r.keys.filter(k=>!have.has(k)&&!inPantry(k)).length;(s==='s'?[1,1.5,2]:[1,1.5,2,2.5,3]).forEach(sv=>{const kc=r.k*sv;if(room!=null&&kc>room)return;
-   const sc=(aim!=null?Math.abs(kc-aim):0)+h(d+s+r.id)%50+(sv>1?20*sv+(sv>2?40:0):0)+nw*(CE===1?10:18)+recCost(r,1)*sv*costW-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
+ const pick=(s,d,aim,room,pa,ca,fa)=>{let best=null;const O0=opts(s),FV=O0.filter(r=>isFav(r)&&!used.some(u=>u.id===r.id));for(const O of [FV,O0]){best=null;O.forEach(r=>{const nw=r.keys.filter(k=>!have.has(k)&&!inPantry(k)).length;(s==='s'?[1,1.5,2]:[1,1.5,2,2.5,3]).forEach(sv=>{const kc=r.k*sv;if(room!=null&&kc>room)return;
+   const pg=r.p*sv,cg=(r.c||0)*sv,fg=(r.f||0)*sv;const sc=(aim!=null?Math.abs(kc-aim):0)+(pa!=null?(pg<pa?(pa-pg)*9:(pg-pa)*.8):0)+(ca!=null&&r.c!=null?Math.abs(cg-ca)*2.5:0)+(fa!=null&&r.f!=null?Math.abs(fg-fa)*5:0)+(VAR?h(d+s+r.id)%50:h(d+s+r.id)%8)+(sv>1?20*sv+(sv>2?40:0):0)+nw*(EASY?40:(CE===1?10:18))+(EASY?r.keys.length*6:0)+recCost(r,1)*sv*(pfOn('bud')?costW:0)-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
   if(!best&&room!=null){const O=opts(s);if(O.length){const r=O.reduce((a,b)=>b.k<a.k?b:a);best={r,sv:1,kc:r.k}}}return best};
  const place=(Pd,s,c,lo)=>{Pd[s]=lo?{r:c.r.id,s:c.sv,lo:1}:{r:c.r.id,s:c.sv};if(!lo){used.push({s,id:c.r.id});c.r.keys.forEach(k=>have.add(k));B[s]={r:c.r,sv:c.sv,kc:c.r.k*c.sv,left:CE-1}}else B[s].left--;n++};
  days.filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
-  let left=kt?kt-dayTotals(d).k:null;
+  let left=kt?kt-dayTotals(d).k:null;const T0=dayTotals(d);let pl=PT?PT-T0.p:null,cl=CT?CT-T0.c:null,fl=FT?FT-T0.f:null;const sub=r=>{if(pl!=null)pl-=r.p*r.sv;if(cl!=null)cl-=(r.c||0)*r.sv;if(fl!=null)fl-=(r.f||0)*r.sv};
   main.forEach((s,i)=>{const rest=main.slice(i).reduce((a,x)=>a+W[x],0)+(snack?W.s:0),aim=kt?left*W[s]/rest:null,room=kt?left-main.slice(i+1).length*300:null,b=B[s];
-   if(b&&b.left>0&&(room==null||b.kc<=room+50)){place(Pd,s,{r:b.r,sv:b.sv},1);if(kt)left-=b.kc;return}
-   const c=pick(s,d,aim,room);if(!c)return;place(Pd,s,c,0);if(kt)left-=c.kc});
-  if(snack&&(!kt||left>=150)){const c=pick('s',d,kt?Math.min(left,450):null,kt?left:null);if(c){Pd.s={r:c.r.id,s:c.sv};n++}}});
+   const sh=W[s]/rest,pa=pl!=null?Math.max(0,pl*sh):null,ca=cl!=null?Math.max(0,cl*sh):null,fa=fl!=null?Math.max(0,fl*sh):null;
+   if(b&&b.left>0&&(room==null||b.kc<=room+50)){place(Pd,s,{r:b.r,sv:b.sv},1);if(kt)left-=b.kc;sub({p:b.r.p,c:b.r.c,f:b.r.f,sv:b.sv});return}
+   const c=pick(s,d,aim,room,pa,ca,fa);if(!c)return;place(Pd,s,c,0);if(kt)left-=c.kc;sub({p:c.r.p,c:c.r.c,f:c.r.f,sv:c.sv})});
+  if(snack&&(!kt||left>=150)){const c=pick('s',d,kt?Math.min(left,450):null,kt?left:null,pl!=null?Math.max(0,pl):null,null,null);if(c){Pd.s={r:c.r.id,s:c.sv};n++}}});
  return n}
 function weekStats(ws){const keys=new Set();let cooks=0,lo=0;weekDays(ws).forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(!r)return;x.lo?lo++:cooks++;r.keys.forEach(k=>keys.add(k))}));
  const cost=planGroceries(ws).map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).filter(i=>!inPantry(i.n)).reduce((a,i)=>a+ingCost(i),0);return{cooks,lo,keys:[...keys].filter(k=>!inPantry(k)).length,cost}}
@@ -232,6 +238,9 @@ V0.addEventListener('click',async ev=>{
  if(a==='mmode'){mealMode=b.dataset.m;mealRecipe=null;mealPick=null;recEdit=null;render();return}
  if(a==='mweek'){const d=new Date(mealWeek+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));mealWeek=iso(d);render();return}
  if(a==='mauto'){const U=snap(),n=autoFillB();save();render();const B=+st.settings.budget||0,c=weekStats(mealWeek).cost;n?U('Added '+n+' meal'+(n===1?'':'s')+(B?(c<=B?' · within budget':' · '+money(c-B)+' over budget, the cheapest fit'):'')):toast(mealWeek<wkStart(today())?'That week is already over':'No empty meals to fill');return}
+ if(a==='mreplan'){const U=snap();weekDays(mealWeek).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d];if(Pd)MEALS.forEach(([s])=>{if(Pd[s]&&!Pd[s].e)delete Pd[s]})});const n=autoFillB();save();render();U('Re-planned '+n+' meal'+(n===1?'':'s')+' with your goals');return}
+ if(a==='pgoal'){const k=b.dataset.k,L=planFor().slice(),i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);st.settings.planFor=L;save();render();return}
+ if(a==='ppreset'){const P=PPRESETS.find(x=>x[0]===b.dataset.k);if(P){st.settings.planFor=P[2].slice();save();render();toast('Planner set to “'+P[1]+'”. Tap ↻ Re-plan to apply it.')}return}
  if(a==='mclear'){const U=snap();weekDays(mealWeek).forEach(d=>{const Pd=st.mealPlan[d];if(Pd)MEALS.forEach(([s])=>{if(Pd[s]&&!Pd[s].e)delete Pd[s]})});save();render();U('Week cleared (eaten meals kept)');return}
  if(a==='mgroc'){const U=snap(),src='plan:'+mealWeek;st.grocery=st.grocery.filter(g=>g.done||g.src!==src);const all=planGroceries(mealWeek);if(!all.length){toast('Add meals to this week first');return}const items=all.filter(i=>!inPantry(i.n)),sk=new Set(all.filter(i=>inPantry(i.n)).map(i=>i.n.toLowerCase())).size;
   grocAdd(items,src);save();mealMode='grocery';mealRecipe=null;mealPick=null;if(tab!=='meals')go('meals');else render();U('Grocery list updated'+(sk?' · skipped '+sk+' pantry item'+(sk===1?'':'s'):''));return}

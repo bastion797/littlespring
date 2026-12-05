@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.21',APP_NOTE='Private voice: speech is turned into text on your phone. Better food matching, “Not this?” to pick another food, and several foods said in one go';
+const APP_VER='11.22',APP_NOTE='Meal planner now aims for your protein (and carbs and fat if you want), with presets and any mix of goals, plus ↻ Re-plan';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
