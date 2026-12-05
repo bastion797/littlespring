@@ -60,7 +60,7 @@ def phone(R, browser, base, quick=False):
       const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};
       R.a=test(1,0,'23:00');R.b=test(12,0,'23:00');R.c=test(22,0,'21:30');R.d=test(7,0,'21:30');R.e=test(23,30,'23:00');delete st.settings.bedT;return R})()""")
     R.check('sleeping time follows your bedtime until 6 AM', r == {'a': True, 'b': False, 'c': True, 'd': False, 'e': True}, r)
-    ev("window.__night=lsNight;lsNight=()=>true"); show(pg, "go('food')"); pg.wait_for_timeout(2500); h = ev("document.querySelector('#sprighelper .sh-sprig img').src.split('/').pop()")
+    ev("window.__night=lsNight;lsNight=()=>true"); ev("helperEl();helperPose()"); pg.wait_for_timeout(100); h = ev("document.querySelector('#sprighelper .sh-sprig img').src.split('/').pop()")
     show(pg, "go('garden')"); pg.wait_for_timeout(1800)
     r = ev("[" + repr(h) + ",(document.querySelector('.gdewey')||{}).src,(document.querySelector('.gsprig2 .s-idle')||{}).src]")
     ev("lsNight=__night")
