@@ -1050,3 +1050,17 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 .scnm{flex:0 1 42%;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .scon .scv{flex:1;min-width:80px}
 .scx{flex:none;min-height:36px;padding:0 8px}
+
+/* Journal: pivotal moments and filters */
+.jpin{min-height:36px;min-width:36px;padding:0 6px;font-size:20px;line-height:1}
+.jpin[aria-pressed=false]{color:var(--mut,#8a7a70)}
+.jcard.pinned{border:2px solid color-mix(in srgb,var(--acc) 60%,transparent)}
+.jttl{font-weight:700;margin:4px 0 0}
+.jgr{margin:6px 0 0;padding-left:20px}.jgr li{margin:2px 0}
+.jname summary{cursor:pointer;min-height:36px;display:flex;align-items:center;margin-top:4px}
+.jtl{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid color-mix(in srgb,var(--acc) 50%,transparent)}
+.jtl li{position:relative;margin:2px 0}
+.jtl li::before{content:'⭐';position:absolute;left:-24px;top:10px;font-size:13px}
+.jtl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;padding:6px 8px;min-height:auto;white-space:normal;width:100%}
+.jflash{animation:jflash 1.6s ease}
+@keyframes jflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--acc)}}

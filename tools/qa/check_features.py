@@ -368,3 +368,20 @@ def dewey(R, browser, base):
     R.check('a tap still opens his menu', not pg.evaluate("document.getElementById('qa').hidden"))
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def journal(R, browser, base):
+    """Journal: pin pivotal moments, name them, see them in Highlights, filter and search."""
+    R.sec('Journal (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("""(()=>{journal().push({id:'q1',d:'2025-06-02',t:Date.parse('2025-06-02T20:00'),x:'Got the job offer today.'},{id:'q2',d:today(),t:Date.now(),x:'Ran my first 5K!'});save()})()""")
+    show(pg, "mindMode='notes';go('mind')", 700)
+    pg.click('[data-act=jpin][data-id=q2]'); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('details.jname').open=true"); pg.fill('.jttlf[data-id=q2] input', 'First 5K'); pg.click('.jttlf[data-id=q2] button'); pg.wait_for_timeout(300)
+    R.check('pin a note as a pivotal moment and name it; it shows in Highlights', pg.evaluate("!!journal().find(j=>j.id==='q2').pin&&journal().find(j=>j.id==='q2').ttl==='First 5K'&&document.querySelector('.jtl').textContent.includes('First 5K')"))
+    pg.fill('#jq', 'job'); pg.wait_for_timeout(200)
+    a = pg.evaluate("document.getElementById('jcount').textContent")
+    pg.fill('#jq', ''); pg.click('[data-act=jkind][data-k=pin]'); pg.wait_for_timeout(300)
+    b = pg.evaluate("document.getElementById('jcount').textContent")
+    R.check('search and the Pivotal filter narrow the list', a.startswith('1 ') and b.startswith('1 '), [a, b])
+    R.check('no errors', not errs, errs); ctx.close()

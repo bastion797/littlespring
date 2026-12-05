@@ -40,6 +40,7 @@ def main():
             step(R, 'Android settings', check_features.native_ui, b, base)
             step(R, 'iPhone', check_features.iphone, b, base)
             step(R, 'Dewey', check_features.dewey, b, base)
+            step(R, 'Journal', check_features.journal, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
