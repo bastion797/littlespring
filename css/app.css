@@ -828,3 +828,6 @@ a{color:light-dark(#B03A12,var(--acc))}
 .badge.lock{opacity:1}.badge.lock>*:not(em):not(b):not(span){opacity:.45}.badge.lock em,.badge.lock b,.badge.lock span{color:var(--mut)}
 .madd{opacity:1!important;color:var(--mut)}
 .badge2 em{color:light-dark(#A3330F,var(--acc))}
+/* Sprig picks up the garden's light (garden only) */
+.gsprig2 .sprig-swap img{filter:url(#glight)}
+.gsprig2::after{content:'';position:absolute;left:22%;right:22%;bottom:4%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,15,.32),transparent);z-index:-1;pointer-events:none}
