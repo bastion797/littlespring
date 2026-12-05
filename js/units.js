@@ -51,7 +51,7 @@ function unitsFor0(f){const U=[],add=(u,pm,g)=>{if(!isFinite(pm)||pm<=0||U.some(
  return{U,def}}
 const unitLabel=(u,a)=>{if(['g','oz','lb','tbsp','tsp','fl oz','medium','large','small'].includes(u))return u;if(/portion$/.test(u))return a>1?u.replace(/portion$/,'portions'):u;if(/bowl$|glass$|^bite$|^scoop$|^slice$|^plate$|^mug$|^bottle$|^shot$/.test(u))return a>1?(u==='glass'?'glasses':u+'s'):u;if(u==='handful')return a>1?'handfuls':u;if(u==='spoonful')return a>1?'spoonfuls':u;return a>1&&!/s$/.test(u)?(u==='patty'?'patties':u+'s'):u};
 const fmtA=a=>{const r=Math.round(a*100)/100;return typeof fmtQ==='function'?fmtQ(r):String(r)};
-function unitOpts(U,cur){return U.map(x=>`<option value="${esc(x.u)}" ${x.u===cur?'selected':''}>${esc(x.u)}${x.g&&!['g','oz','lb'].includes(x.u)?(EVR.some(e=>e[0]===x.u)?' (~'+Math.round(x.g)+' g)':' ('+Math.round(x.g)+' g)'):''}</option>`).join('')}
+function unitOpts(U,cur){return U.map(x=>`<option value="${esc(x.u)}" ${x.u===cur?'selected':''}>${esc(typeof fU==='function'?fU(x.u):x.u)}${x.g&&!['g','oz','lb'].includes(x.u)?(EVR.some(e=>e[0]===x.u)?' (~'+Math.round(x.g)+' g)':' ('+Math.round(x.g)+' g)'):''}</option>`).join('')}
 const SIZEU=['medium','large','small','serving','regular'];
 function unitName(f,u,a){return SIZEU.includes(u)?`${fmtA(a)} × ${f[0]} (${u})`:`${fmtA(a)} ${unitLabel(u,a)} ${f[0]}`}
 function unitCalc(f,u,a){const{U}=unitsFor(f),x=U.find(y=>y.u===u)||U[0],m=x.pm*a;return{k:Math.round(f[2]*m),p:Math.round(f[3]*m*10)/10,u:x.u,nut:nutObj(nutOf(f),m)}}

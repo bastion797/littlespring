@@ -309,14 +309,16 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
 });
 
 const FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;
-function foodScore(f,i,q,ws){const n=f[0].toLowerCase(),T=n.split(/[^a-z0-9]+/).filter(Boolean);
+// a food matches by its English name or, in another language, by its translated name (accents ignored)
+function foodScore(f,i,q,ws){const a=foodScore1(f[0].toLowerCase(),i,q,ws),alt=typeof foodAlt==='function'?foodAlt(f[0]):'';return alt?Math.min(a,foodScore1(alt,i,q,ws)):a}
+function foodScore1(n,i,q,ws){const T=n.split(/[^a-z0-9]+/).filter(Boolean);
  if(!ws.every(w=>T.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.replace(/e?s$/,''))))))return ws.every(w=>n.includes(w))?6+n.length/100:99;
  return(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+(FOODODD.test(n)?.6:0)+n.length/60}
-function foodResults(q){q=String(q||'').trim().toLowerCase();if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
+function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='function')q=fold(q);if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
  const qa=aliasQ(q),wa=qa?qa.split(/[\s,]+/).filter(Boolean):null,OR=new Set(offRes||[]);
  const L=FOODS.map((f,i)=>({f,i,sc:Math.min(foodScore(f,i,q,ws),qa?foodScore(f,i,qa,wa):99)})).filter(x=>x.sc<99&&!OR.has(x.i)).sort((a,b)=>a.sc-b.sc).slice(0,12);
  const more=q.length>=3?offHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words are sent.</p>`:'';
- return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
+ return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
 V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null;$('#fdres').innerHTML=foodResults(ev.target.value);if(!window.THRIVE_FOODS2)loadBigFoods().then(()=>{const q=$('#fdq');if(q&&q.value)$('#fdres').innerHTML=foodResults(q.value)})}});
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
 let fdSel=null,fdU=null,fdA=null;

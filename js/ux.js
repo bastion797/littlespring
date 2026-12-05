@@ -80,8 +80,10 @@ function uxIndex(){const L=[];
 let UXI=null;
 // filters: which kinds of results to show (one picked = more of that kind)
 const UXF=[['all','All'],['food','Foods'],['ex','Exercises'],['rec','Recipes'],['page','Pages'],['set','Settings'],['help','Help']];let uxF='all';
-function uxSearch(q){q=q.trim().toLowerCase();if(!q)return[];const W=q.split(/\s+/),hit=s=>W.every(w=>s.toLowerCase().includes(w)),out=[],on=k=>uxF==='all'||uxF===k,n=k=>uxF===k?25:k==='food'?6:5;
- UXI=UXI||uxIndex();UXI.filter(x=>on(x.k)&&hit(x.t+' '+x.d)).slice(0,uxF==='all'?6:25).forEach(x=>out.push(x));
+function uxSearch(q){q=q.trim().toLowerCase();if(!q)return[];if(typeof fold==='function')q=fold(q);const W=q.split(/\s+/),hit0=s=>{s=s.toLowerCase();return W.every(w=>s.includes(w))},
+ // in another language, also match the translated words (accents ignored) and food names
+ hit=s=>hit0(s)||(typeof I18N!=='undefined'&&I18N&&typeof fold==='function'&&hit0(fold(s.split(' · ').map(x=>t(x)).join(' ')+' '+(typeof foodAlt==='function'?foodAlt(s):'')))),out=[],on=k=>uxF==='all'||uxF===k,n=k=>uxF===k?25:k==='food'?6:5;
+ UXI=UXI||uxIndex();UXI.filter(x=>on(x.k)&&(hit0(x.t+' '+x.d)||hit(x.t)||hit(x.d))).slice(0,uxF==='all'?6:25).forEach(x=>out.push(x));
  if(on('ex'))LIB.filter(e=>hit(e.name+' '+e.cat)).slice(0,n('ex')).forEach(e=>out.push({k:'ex',t:e.name,d:'Exercise · '+e.cat,go:()=>{libMode='exercises';libQ=e.name;libCat='All';go('library');render()}}));
  if(on('rec'))allRecipes().filter(r=>hit(r.name)).slice(0,n('rec')).forEach(r=>out.push({k:'rec',t:r.name,d:'Recipe · '+Math.round(r.k)+' kcal',go:()=>{mealMode='recipes';mealRecipe=r.id;go('meals');render();scrollTo(0,0)}}));
  const F=[];if(on('food'))for(let i=0;i<FOODS.length&&F.length<n('food');i++){if(hit(FOODS[i][0]))F.push(FOODS[i])}

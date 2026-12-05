@@ -107,6 +107,14 @@ def phone(R, browser, base, quick=False):
     r = ev("[document.querySelector('nav.tabs').textContent.includes('Inicio'),document.documentElement.lang,speechLang(),new Date(2026,11,5).toLocaleDateString(undefined,{weekday:'long'}),sayT('Rest 60 seconds')]")
     R.check('in Spanish: tabs, dates, voice and spoken cues all switch', r[0] and r[1] == 'es-419' and r[2] == 'es-419' and r[3] == 'sábado' and r[4] == 'Descansa 60 segundos', r)
     r = ev("natPlan().slice(0,3).map(n=>n.title)")
+    pg.wait_for_function("typeof FOODL!=='undefined'&&!!FOODL", timeout=8000)
+    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS3&&FOODS.length>9000", timeout=15000)
+    r = ev("""(()=>{const say=s=>parseSpokenFood(s).filter(i=>i.m).map(i=>i.m.n+'×'+i.q);return {
+      a:say('dos huevos revueltos, un plátano y un café'),b:say('tres tacos al pastor y una coca'),c:say('una taza de arroz integral'),d:say('dos pupusas de queso'),
+      name:foodName('Bananas, raw'),unit:fU('2 large'),s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults('frijoles negros');return d.textContent})()}})()""")
+    R.check('Spanish voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['b'] == ['Al pastor-style pork tacos×3', 'Soft drink, cola×1']
+            and r['c'][0].startswith('Brown rice') and r['d'][0].startswith('Pupusa, cheese'), r)
+    R.check('food names, amounts and search work in Spanish', r['name'] == 'Plátanos, crudos' and r['unit'] == '2 grandes' and 'Black beans' in r['s'], r)
     pg.select_option('#langsel', 'en'); pg.wait_for_timeout(2500); clean(pg)
     R.check('back to English after switching back', ev("document.querySelector('nav.tabs').textContent.includes('Home')"))
 

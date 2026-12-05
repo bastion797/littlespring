@@ -1,0 +1,667 @@
+4400	cubierto de anguila
+4401	cubierto de salmón
+4402	cubierto de camarón
+4403	cubierto de atún
+4404	cubierto de huevo
+4405	paella de mariscos
+4406	arroz caldoso con pollo
+4407	arroz caldoso con pollo y papas
+4408	arroz guisado
+4409	arroz con calamares
+4410	arroz con salchichas viena
+4411	arroz con chorizo
+4412	arroz con habichuelas guisadas
+4413	y/o mariscos
+4414	con huevo
+4415	biryani de verduras
+4416	frijoles con arroz
+4417	frijoles rojos con arroz
+4418	frijoles negros con arroz
+4419	frijoles pintos con arroz
+4420	frijoles con arroz blanco
+4421	frijoles rojos con arroz blanco
+4422	frijoles negros con arroz blanco
+4423	frijoles pintos con arroz blanco
+4424	con elote
+4425	con chícharos
+4426	con zanahorias
+4427	con chícharos y zanahorias
+4428	con tomate y/o salsa de tomate
+4429	con verduras de hoja verde oscuro
+4430	con zanahorias y tomate y/o salsa de tomate
+4431	con verduras de hoja verde oscuro y tomate y/o salsa de tomate
+4432	con zanahorias y verduras de hoja verde oscuro
+4433	verduras de hoja verde oscuro
+4434	y tomate y/o salsa de tomate
+4435	con otras verduras
+4436	con lentejas
+4437	cocido con leche de coco
+4438	frijoles con arroz integral
+4439	frijoles rojos con arroz integral
+4440	frijoles negros con arroz integral
+4441	frijoles pintos con arroz integral
+4442	con tomate y/o salsa de tomate
+4443	hojas de parra rellenas de arroz
+4444	croqueta de arroz
+4445	pimiento relleno
+4446	con arroz y carne
+4447	tomate relleno
+4448	arroz pilaf
+4449	arroz sucio (dirty rice)
+4450	mezcla de arroz con sabor
+4451	mezcla de arroz con sabor y queso
+4452	arroz con sabor
+4453	mezcla de arroz y pasta con sabor
+4454	arroz a la mexicana
+4455	arroz a la mexicana con carne molida
+4456	relleno de arroz
+4457	arroz con pasas
+4458	postre o ensalada de arroz con fruta
+4459	con queso y/o salsa de crema
+4460	queso y/o salsa de crema
+4461	con verduras y gravy
+4462	upma
+4463	vada
+4464	tabule
+4465	sándwich de verduras en pan blanco
+4466	sándwich de verduras en pan de trigo
+4467	wrap de verduras
+4468	sándwich de mermelada
+4469	fideos con verduras en salsa de tomate
+4470	cena de espagueti con albóndigas
+4471	panqueques con salchicha
+4472	fideos
+4473	bolas de matzá
+4474	fideos ramen
+4475	con agua añadida
+4476	bowl de ramen
+4477	bowl de ramen con res
+4478	bowl de ramen con pollo
+4479	bowl de ramen con pescado
+4480	bowl de ramen con carne y huevo
+4481	vegetariano con huevo
+4482	sopa de fideo aguada
+4483	sustituto de carne
+4484	a base de cereales y proteína vegetal
+4485	clementina
+4486	kumquat
+4487	relleno para pay de limón
+4488	en almíbar
+4489	mandarina
+4490	recién exprimido
+4491	sin especificar la forma
+4492	embotellado o en cartón
+4493	con calcio añadido
+4494	mezcla de jugos de fruta
+4495	100% jugo
+4496	higo
+4497	pera
+4498	caqui
+4499	ciruela pasa
+4500	relleno para pay de manzana
+4501	melón
+4502	carambola
+4503	marrasquino
+4504	relleno para pay de cereza
+4505	pitaya
+4506	guayaba
+4507	kiwi
+4508	lichi
+4509	nectarina
+4510	maracuyá
+4511	granada
+4512	frutos rojos
+4513	arándanos
+4514	relleno para pay de arándano
+4515	ambrosía
+4516	ensalada de frutas
+4517	fresco o crudo
+4518	sin cítricos
+4519	con cítricos
+4520	mezcla de frutas
+4521	ensalada de manzana con aderezo
+4522	con aderezo o mayonesa
+4523	con cobertura batida no láctea
+4524	con malvaviscos
+4525	con pudín
+4526	con cítricos
+4527	soufflé de limón
+4528	guacamole
+4529	guacamole con tomate
+4530	chutney
+4531	ensalada de piña con aderezo
+4532	paleta helada de jugo de fruta
+4533	sorbete
+4534	jugo de fruta
+4535	mezcla de jugo de arándano
+4536	sidra de manzana
+4537	jugo de arándano
+4538	sin mezclar
+4539	jugo de papaya
+4540	jugo de maracuyá
+4541	jugo de fresa
+4542	jugo de sandía
+4543	con fruta entera
+4544	sin lácteos
+4545	néctar de fruta
+4546	néctar de plátano
+4547	néctar de melón
+4548	néctar de maracuyá
+4549	néctar
+4550	sin comer la cáscara
+4551	de fresco
+4552	con cáscara comida
+4553	papas guisadas
+4554	solo la papa de platos mixtos puertorriqueños
+4555	gravy y otros componentes registrados por separado
+4556	papa de carne mechada rellena estilo puertorriqueño
+4557	papa de carne guisada puertorriqueña
+4558	papa de fricasé de pollo puertorriqueño
+4559	sabor crema agria y cebolla
+4560	otros sabores
+4561	onduladas
+4562	infladas
+4563	en forma de papa a la francesa
+4564	chips de verduras
+4565	de comida rápida o restaurante
+4566	de mezcla seca
+4567	papas a la francesa
+4568	sin especificar si es fresca o congelada
+4569	con chili
+4570	con chili y queso
+4571	papas caseras salteadas
+4572	de restaurante / comida rápida
+4573	cáscaras de papa sin cobertura
+4574	cáscaras de papa
+4575	con queso y tocino
+4576	tortita de papa
+4577	bolitas de papa
+4578	fritas u horneadas
+4579	sin especificar si son fritas u horneadas
+4580	con crema agria
+4581	estilo alemán
+4582	tortita de papa
+4583	lefse
+4584	papas guisadas con tomate
+4585	papa con carne
+4586	plátano macho
+4587	cocido con aceite
+4588	cocido con mantequilla o margarina
+4589	chips de plátano macho
+4590	yuca frita
+4591	casabe
+4592	pan de yuca
+4593	fufú
+4594	ensalada César
+4595	con lechuga romana
+4596	hojas verdes
+4597	quelites
+4598	hojas de hierba carmín
+4599	cacerola de espinaca con queso
+4600	palak paneer
+4601	chana saag
+4602	hojas de nabo
+4603	melón amargo
+4604	u hojas de rábano
+4605	crisantemo
+4606	u hojas de frijol
+4607	cacerola de brócoli con fideos
+4608	cacerola de brócoli con arroz
+4609	brócoli frito
+4610	ensalada
+4611	ensalada con manzana
+4612	jugo de betabel
+4613	calabaza de invierno
+4614	soufflé
+4615	en cacerola o puré
+4616	camotes fritos
+4617	chips de camote
+4618	bolitas de camote
+4619	tomates verdes fritos
+4620	tomates deshidratados
+4621	coctel de jugo de tomate
+4622	cátsup
+4623	salsa de chile y tomate
+4624	pico de gallo
+4625	salsa para enchiladas
+4626	salsa verde o salsa
+4627	salsa picante tailandesa
+4628	salsa para espagueti
+4629	salsa para espagueti con verduras
+4630	salsa de vodka con tomate y crema
+4631	salsa barbecue
+4632	salsa búfalo
+4633	salsa para carne
+4634	salsa cóctel
+4635	sazón puertorriqueño con jamón
+4636	sazón puertorriqueño sin jamón ni salsa de tomate
+4637	ensalada de tomate y pepino hecha con tomate
+4638	y vinagre
+4639	crema de tomate
+4640	en lata / cartón
+4641	verdura cruda
+4642	germinados
+4643	germinado de alfalfa
+4644	alcachofa
+4645	germinado de soya
+4646	ejotes
+4647	brocoflor
+4648	nopal
+4649	bulbo de hinojo
+4650	berenjena
+4651	jícama
+4652	Boston
+4653	hojas verdes mixtas
+4654	chícharos
+4655	rábano
+4656	colinabo
+4657	chícharos chinos
+4658	calabaza de verano
+4659	nabo
+4660	jugo de verduras mixtas
+4661	jugo de apio
+4662	ensalada de brócoli con coliflor
+4663	y aderezo
+4664	ensalada de tiras de brócoli
+4665	ensalada de repollo
+4666	namasu de pepino y verduras
+4667	ensalada de pepino
+4668	hecha con aderezo de crema agria
+4669	ensalada de pepino con vinagre
+4670	ensalada de verduras surtidas con tomate y/o zanahorias
+4671	ensalada de verduras surtidas sin tomate ni zanahorias
+4672	ensalada con aguacate
+4673	y/o zanahorias
+4674	con o sin otras verduras
+4675	ensalada con queso
+4676	ensalada con huevo
+4677	marchita
+4678	con aderezo de tocino
+4679	ensalada de siete capas
+4680	ensalada de lechuga con una combinación de cebolla
+4681	pimiento verde
+4682	y/o tocino
+4683	ensalada griega
+4684	ensalada de espinaca
+4685	ensalada Cobb
+4686	ejotes fritos
+4687	ejotes amarillos
+4688	bardana
+4689	chayote
+4690	flores de sesbania
+4691	o de lirio
+4692	palmitos
+4693	pimiento morrón
+4694	amarillo o verde
+4695	calabaza espagueti
+4696	castaña de agua
+4697	melón de invierno
+4698	levadura
+4699	habas y elote
+4700	ensalada de frijoles
+4701	ejotes amarillos y/o verdes
+4702	pimientos y cebolla
+4703	verduras mixtas clásicas
+4704	chícharos y elote
+4705	ratatouille
+4706	tipo guisado
+4707	brócoli y coliflor
+4708	coliflor y zanahorias
+4709	verduras asiáticas salteadas
+4710	jai
+4711	comida de monje
+4712	mezcla de verduras
+4713	cacerola de ejotes
+4714	estilo Sichuan
+4715	coliflor frita
+4716	chiles rellenos
+4717	rellenos de carne y queso
+4718	jalapeño relleno
+4719	gratinado o en pudín
+4720	berenjena frita
+4721	dip de berenjena
+4722	cacerola de berenjena a la parmesana
+4723	berenjena con queso y salsa de tomate
+4724	champiñones fritos
+4725	okra frita
+4726	aros de cebolla fritos
+4727	ensalada de chícharos
+4728	ensalada de chícharos con queso
+4729	calabaza de verano frita
+4730	cacerola con tomate y queso
+4731	cacerola
+4732	con arroz y salsa de tomate
+4733	con salsa de queso
+4734	tempura de verduras
+4735	pakora
+4736	curry de verduras
+4737	curry de verduras con arroz
+4738	relish
+4739	pepinillo
+4740	dip de miel y mostaza
+4741	tapenade de aceitunas
+4742	salsa de chile picante
+4743	jalapeños
+4744	pasta de wasabi
+4745	borscht
+4746	gazpacho
+4747	gratinada de cebolla
+4748	papas rellenas fritas
+4749	plátano verde con chicharrón
+4750	pastelón de plátano maduro
+4751	pasteles puertorriqueños
+4752	repollo relleno
+4753	con carne y arroz
+4754	plato sirio
+4755	cacerola de berenjena y carne
+4756	jugo de verduras y fruta
+4757	licuado de fruta y verduras
+4758	licuado de verduras
+4759	grasa de mesa
+4760	aceite o grasa de mesa
+4761	grasa animal o de carne
+4762	manteca vegetal
+4763	sin especificar si es vegetal o animal
+4764	ghee
+4765	mantequilla clarificada
+4766	salsa de ajo
+4767	salsa de limón y mantequilla
+4768	salsa holandesa
+4769	salsa tártara
+4770	salsa de rábano picante
+4771	salsa pesto
+4772	salsa para papas fritas
+4773	salsa de curry
+4774	mantequilla con miel
+4775	para ensaladas
+4776	para sándwiches
+4777	aderezo de tocino y tomate
+4778	aderezo francés o catalina
+4779	hecho con vinagre y aceite
+4780	mayonesa vegana
+4781	aderezo tipo mayonesa
+4782	aderezo de aguacate
+4783	aderezo italiano cremoso
+4784	aderezo de semilla de amapola
+4785	aderezo de ajonjolí
+4786	aderezo de fruta
+4787	aderezo o marinada coreana
+4788	para usar con verduras
+4789	salsa de crema
+4790	salsa a base de soya
+4791	para usar en sándwich
+4792	granulado o en terrón
+4793	glas
+4794	mezcla de azúcar y sustituto de azúcar
+4795	sucralosa
+4796	estevia
+4797	fruta del monje
+4798	sacarina
+4799	aspartame
+4800	jarabe para panqueques
+4801	jarabe de maíz
+4802	jarabe de arándano
+4803	jarabe simple
+4804	jarabe para bebida de fresa
+4805	endulzante líquido de agave
+4806	cobertura
+4807	nueces y jarabe
+4808	crema de avellana y chocolate
+4809	glaseado
+4810	dip de caramelo
+4811	dip de chocolate
+4812	dip de postre
+4813	salsa agridulce
+4814	salsa para postre
+4815	salsa de pato
+4816	mermelada o jalea
+4817	mermelada
+4818	crema de fruta
+4819	endulzado con jugo de fruta
+4820	ate de guayaba
+4821	ate de camote
+4822	pasta de frijol
+4823	postre de gelatina
+4824	postre de gelatina con fruta
+4825	ensalada de gelatina con verduras
+4826	haupia
+4827	nieve italiana
+4828	paleta helada
+4829	paleta de hielo
+4830	raspado
+4831	dulce
+4832	dulce cubierto de chocolate
+4833	dulce de chocolate
+4834	dulce de chocolate con nueces
+4835	dulce de chocolate con cereal
+4836	relleno de galleta
+4837	chispas de chocolate
+4838	chispas de colores
+4839	dulce de chocolate amargo
+4840	dulce de chocolate amargo con nueces
+4841	dulce de chocolate blanco
+4842	relleno de caramelo
+4843	relleno de caramelo con nueces
+4844	relleno de coco
+4845	relleno de crema
+4846	relleno de turrón
+4847	relleno de turrón con nueces
+4848	dulce de chocolate con fruta seca
+4849	que no es chocolate
+4850	ladoo
+4851	bolita
+4852	regaliz
+4853	caramelo
+4854	turrón con nueces
+4855	menta
+4856	gomita
+4857	paleta
+4858	pastillas para la tos
+4859	algodón de azúcar
+4860	trocitos sabor fruta
+4861	cubierta de caramelo
+4862	cubierta de caramelo con nueces
+4863	tira de fruta
+4864	sin especificar si es de grano o instantáneo
+4865	mezcla de normal y descafeinado
+4866	turco
+4867	espresso
+4868	macchiato
+4869	café con leche
+4870	latte
+4871	con leche no láctea
+4872	bebida de café congelada
+4873	con leche no láctea y crema batida
+4874	café moca
+4875	bebida de café moca congelada
+4876	café helado
+4877	ya con leche y endulzado
+4878	latte helado
+4879	café moca helado
+4880	50% menos cafeína
+4881	ya con leche y endulzado con azúcar
+4882	reconstituido
+4883	ya endulzado con azúcar
+4884	ya con leche y endulzado bajo en calorías
+4885	ya con leche
+4886	ya endulzado con endulzante bajo en calorías
+4887	café con achicoria
+4888	capuchino
+4889	embotellado/enlatado
+4890	bebida de achicoria
+4891	de hoja
+4892	de hierbas
+4893	bebida de maíz
+4894	de burbujas
+4895	kombucha
+4896	ya endulzado
+4897	bebida de té helado / limonada
+4898	refresco
+4899	tónica
+4900	tipo pepper
+4901	sin cafeína
+4902	con cafeína
+4903	sabor fruta o vainilla
+4904	no cítrico
+4905	agua de tamarindo
+4906	ponche de frutas
+4907	hecho con jugo de fruta y refresco
+4908	sin alcohol
+4909	mezcla para margarita
+4910	bebida frappé congelada
+4911	bebida de jugo de arándano
+4912	bebida de jugo de verduras y fruta
+4913	bebida de jugo de fruta (Sunny D)
+4914	bebida de jugo de naranja
+4915	40-50% jugo
+4916	bebida de jugo de manzana
+4917	bebida de jugo de granada
+4918	bebida de jugo de fruta (Capri Sun)
+4919	con calcio añadido (Sunny D)
+4920	frescavena
+4921	atole de avena
+4922	bebida de caña de azúcar
+4923	atole
+4924	atole de chocolate
+4925	Shirley Temple
+4926	bebida deportiva
+4927	concentrado seco
+4928	bebida alcohólica de malta
+4929	sidra con alcohol
+4930	seltzer con alcohol
+4931	sabor café
+4932	brandy alexander
+4933	bloody mary
+4934	cape cod
+4935	shot de gelatina
+4936	con alcohol
+4937	gimlet
+4938	gin tonic
+4939	greyhound
+4940	jagerbomb
+4941	kamikaze
+4942	margarita
+4943	martini
+4944	michelada
+4945	mimosa
+4946	mint julep
+4947	mojito
+4948	moscow mule
+4949	old fashioned
+4950	orange blossom
+4951	rob roy
+4952	rusty nail
+4953	desarmador
+4954	sea breeze
+4955	seven and seven
+4956	tom collins
+4957	whiskey con soda
+4958	whiskey con agua
+4959	whiskey con cola
+4960	whiskey con cola de dieta
+4961	whiskey con ginger ale
+4962	ron con cola
+4963	ron con cola de dieta
+4964	brandy con cola
+4965	vodka con soda
+4966	vodka con limonada
+4967	vodka con cola
+4968	vodka con cola de dieta
+4969	vodka con bebida energética
+4970	vodka con agua
+4971	vodka tonic
+4972	sloe gin fizz
+4973	ruso negro
+4974	ruso blanco
+4975	ponche de champaña
+4976	singapore sling
+4977	mai tai
+4978	long island iced tea
+4979	fuzzy navel
+4980	bebida de café con alcohol
+4981	daiquiri congelado
+4982	margarita congelada
+4983	gin fizz
+4984	caliente con mantequilla
+4985	espumoso
+4986	wine cooler
+4987	sangría
+4988	spritzer de vino
+4989	glögg
+4990	brandy
+4991	tequila
+4992	bebida de agua
+4993	bebida o batido nutricional
+4994	listo para tomar (Boost)
+4995	listo para tomar (Boost Plus)
+4996	listo para tomar (Carnation Instant Breakfast)
+4997	listo para tomar (Ensure)
+4998	listo para tomar (Ensure Plus)
+4999	sin azúcar (Glucerna)
+5000	listo para tomar (Muscle Milk)
+5001	light (Muscle Milk)
+5002	listo para tomar (Slim Fast)
+5003	sin azúcar (Slim Fast)
+5004	a base de soya
+5005	mezcla nutricional en polvo (Carnation Instant Breakfast)
+5006	mezcla nutricional en polvo
+5007	sin azúcar (Carnation Instant Breakfast)
+5008	mezcla nutricional en polvo (EAS proteína de suero)
+5009	mezcla nutricional en polvo (EAS proteína de soya)
+5010	alto en proteína (Herbalife)
+5011	mezcla nutricional en polvo (Isopure)
+5012	mezcla nutricional en polvo (Muscle Milk)
+5013	mezcla nutricional en polvo (Slim Fast)
+5014	alto en proteína (Slim Fast)
+5015	a base de suero
+5016	a base de soya
+5017	bebida energética (Full Throttle)
+5018	bebida energética (Monster)
+5019	bebida energética (Mountain Dew Amp)
+5020	bebida energética (No Fear)
+5021	bebida energética (No Fear Motherload)
+5022	bebida energética (NOS)
+5023	bebida energética (Red Bull)
+5024	bebida energética (Rockstar)
+5025	bebida energética (SoBe Energize)
+5026	bebida energética (Vault)
+5027	bajo en calorías (Monster)
+5028	sin azúcar (Monster)
+5029	sin azúcar (Mountain Dew Amp)
+5030	sin azúcar (No Fear)
+5031	sin azúcar (NOS)
+5032	bebida energética (Ocean Spray Cran-Energy)
+5033	sin azúcar (Red Bull)
+5034	sin azúcar (Rockstar)
+5035	sin azúcar (Vault)
+5036	bebida energética (XS)
+5037	bebida energética (XS Gold Plus)
+5038	bebida deportiva (Gatorade G)
+5039	bebida deportiva (Powerade)
+5040	bajo en calorías (Gatorade G2)
+5041	bajo en calorías (Powerade Zero)
+5042	reposición de líquidos
+5043	suero oral
+5044	glucosa al 5% en agua
+5045	mezcla de açaí
+5046	queso como ingrediente en sándwiches
+5047	queso como ingrediente
+5048	res como ingrediente en recetas
+5049	carne de desayuno como ingrediente en omelet
+5050	pollo como ingrediente en recetas
+5051	como ingrediente
+5052	filete de pescado
+5053	frito como ingrediente en sándwiches
+5054	empanizado o rebozado como ingrediente
+5055	pan de trigo como ingrediente en sándwiches
+5056	pan de trigo para hamburguesa como ingrediente
+5057	pimiento rojo
+5058	verduras de hoja verde oscuro como ingrediente en omelet
+5059	tomate como ingrediente en omelet
+5060	otras verduras como ingrediente en omelet
+5061	mirepoix
+5062	verduras como ingrediente en curry
+5063	verduras como ingrediente en sopas
+5064	verduras como ingrediente en guisados
+5065	salsa como ingrediente en hamburguesas
+5066	aceite industrial como ingrediente

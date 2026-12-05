@@ -1,0 +1,673 @@
+3727	con tomate
+3728	con verduras de hoja verde oscuro
+3729	con tomate y verduras de hoja verde oscuro
+3730	sin grasa añadida
+3731	con verduras que no son de hoja verde oscuro ni tomate
+3732	con queso y tomate
+3733	con queso y verduras de hoja verde oscuro
+3734	y verduras de hoja verde oscuro
+3735	con queso y verduras que no son de hoja verde oscuro ni tomate
+3736	con carne y tomate
+3737	con carne y verduras de hoja verde oscuro
+3738	con carne y verduras que no son de hoja verde oscuro ni tomate
+3739	y tomate
+3740	y verduras que no son de hoja verde oscuro ni tomate
+3741	con papas y/o cebolla
+3742	sándwich de ensalada de huevo en pan blanco
+3743	sándwich de ensalada de huevo en pan de trigo
+3744	sopa de huevo
+3745	omelet de claras
+3746	clara de huevo
+3747	con queso y verduras
+3748	con carne y verduras
+3749	merengues
+3750	sándwich de huevo en pan blanco
+3751	con carne y queso
+3752	sándwich de huevo en pan de trigo
+3753	sándwich de huevo en muffin inglés
+3754	con salchicha
+3755	con tocino
+3756	con jamón
+3757	sándwich de huevo en cuernito
+3758	sándwich de huevo en bísquet
+3759	con salchicha y queso
+3760	con tocino y queso
+3761	sándwich de huevo en bagel
+3762	sándwich de huevo en panqueque
+3763	sándwich de claras
+3764	sándwich de bísquet con tocino
+3765	sándwich de bísquet con jamón
+3766	sándwich de bísquet con salchicha
+3767	sándwich de muffin inglés con salchicha
+3768	sándwich de panqueque con salchicha
+3769	burrito de huevo
+3770	de secos
+3771	de lata
+3772	frijoles blancos
+3773	frijoles negros
+3774	frijoles negros con carne
+3775	habas
+3776	frijoles rosados
+3777	frijoles pintos
+3778	frijoles pintos con carne
+3779	frijoles rojos
+3780	frijoles rojos con carne
+3781	frijoles peruanos
+3782	frijoles horneados
+3783	frijoles horneados de comida rápida / restaurante
+3784	frijoles con tomate
+3785	ensalada de frijoles negros
+3786	frijoles refritos con carne
+3787	dip de frijoles
+3788	hecho con frijoles refritos
+3789	dip en capas
+3790	salsa de frijol negro
+3791	frijoles con salchichas
+3792	frijoles con cerdo
+3793	frijoles con carne
+3794	tortita de frijol
+3795	frijoles de ojo negro
+3796	garbanzos
+3797	chícharos partidos
+3798	chícharos con wasabi
+3799	dal
+3800	chips de frijol
+3801	a la parrilla o asado
+3802	sambar
+3803	guisado de verduras
+3804	curry de lentejas
+3805	curry de lentejas con arroz
+3806	soya tostada
+3807	chips de soya
+3808	cuajada de soya
+3809	queso de cuajada de soya
+3810	salsa de miso
+3811	salsa hoisin
+3812	salsa teriyaki
+3813	salsa inglesa
+3814	frito en abundante aceite
+3815	hecho de soya
+3816	proteína vegetal texturizada
+3817	postre congelado
+3818	no lácteo
+3819	miso o tofu
+3820	chícharo partido
+3821	lentejas
+3822	mulligatawny
+3823	tira de tocino
+3824	salchicha para desayuno
+3825	tortita
+3826	o rebanada
+3827	rebanada de carne fría
+3828	tipo res sin carne
+3829	salami o pavo
+3830	hamburguesa vegetal
+3831	tofu con verduras incluidas zanahorias
+3832	en salsa de soya
+3833	tofu con verduras sin zanahorias
+3834	filete
+3835	guisado vegetariano
+3836	stroganoff vegetariano
+3837	hamburguesa vegetal
+3838	sándwich de falafel
+3839	sin tostar
+3840	nueces de Brasil
+3841	nueces de la India
+3842	avellanas
+3843	excepto tostado con miel
+3844	más bajo en sodio y azúcar
+3845	más bajo en azúcar
+3846	crema de maní y mermelada
+3847	crema de maní y chocolate
+3848	crema de soya
+3849	salsa de maní
+3850	con crema de maní normal
+3851	con crema de maní reducida en grasa
+3852	sándwich de crema de maní y mermelada
+3853	mermelada normal
+3854	mermelada reducida en azúcar
+3855	producto comercial congelado sin orillas
+3856	sándwich de crema de almendras
+3857	sándwich de crema de almendras y mermelada
+3858	sándwich de Nutella en pan blanco
+3859	sándwich de Nutella en pan de trigo
+3860	usado para cocinar
+3861	mezcla de frutos secos
+3862	mezcla de frutos secos con nueces
+3863	mezcla de frutos secos con nueces y fruta
+3864	mezcla de frutos secos con chocolate
+3865	mezcla de frutos secos con pretzels
+3866	cereal
+3867	o granola
+3868	semillas de calabaza
+3869	semillas de girasol
+3870	semillas de linaza
+3871	semillas mixtas
+3872	sin especificar la harina principal
+3873	de receta casera o de panadería
+3874	salvado
+3875	sin especificar el tipo de salvado
+3876	blanco con remolino de trigo integral
+3877	cubano
+3878	naan
+3879	griego
+3880	armenio
+3881	pita con fruta
+3882	harina de maíz y melaza
+3883	jalá
+3884	con queso parmesano
+3885	con queso derretido
+3886	reducido en calorías y/o alto en fibra
+3887	blanco o sin especificar
+3888	con fruta y/o nueces
+3889	fórmula especial
+3890	con fibra añadida
+3891	masa madre
+3892	bruschetta
+3893	masa
+3894	pan para hot dog
+3895	pan para hamburguesa
+3896	pan de huevo
+3897	hoagie
+3898	submarino
+3899	bolillo
+3900	sin betún
+3901	rollo de canela
+3902	glaseado
+3903	sin cobertura
+3904	con cobertura de azúcar
+3905	con pasas y glaseado
+3906	pastel para café
+3907	tipo levadura
+3908	cuernito
+3909	brioche
+3910	café español
+3911	bagel
+3912	con fruta que no son pasas
+3913	relleno de pan hecho con huevo
+3914	palitos de pan
+3915	comida rápida / restaurante
+3916	relleno o cubierto de queso derretido
+3917	muffin
+3918	pan tostado de anís
+3919	panettone
+3920	pan tostado zwieback
+3921	de receta casera o de panadería
+3922	chapati o roti
+3923	puri
+3924	paratha
+3925	trigo germinado
+3926	trigo o trigo quebrado
+3927	con fruta y nueces
+3928	centeno marmoleado y pumpernickel
+3929	harina de girasol
+3930	injera
+3931	pan etíope
+3932	sin gluten
+3933	bísquet
+3934	de masa refrigerada
+3935	bísquet con fruta
+3936	scone
+3937	de receta casera
+3938	relleno de pan de maíz
+3939	muffin de maíz
+3940	tortita o tarta de harina de maíz
+3941	pan de maíz pone
+3942	base para gordita/sope
+3943	sin relleno
+3944	hush puppy
+3945	johnnycake
+3946	pan de maíz en cuchara
+3947	tortilla
+3948	tostada para taco
+3949	arepa dominicana
+3950	salvado con fruta
+3951	popover
+3952	nuez
+3953	pastel o cupcake
+3954	ángel
+3955	selva negra
+3956	pay de crema Boston
+3957	pay de queso
+3958	de chocolate con betún blanco
+3959	de panadería
+3960	de mezcla
+3961	de chocolate con betún de chocolate
+3962	sin betún
+3963	sin harina
+3964	pastelito
+3965	pastel de frutas
+3966	pastel de helado
+3967	brazo de gitano
+3968	panqué
+3969	red velvet
+3970	de especias
+3971	torta
+3972	tres leches
+3973	volteado
+3974	blanco con betún blanco
+3975	blanco con betún de chocolate
+3976	shortcake de fresa
+3977	masa líquida o masa
+3978	almendra
+3979	biscotti
+3980	brownie
+3981	sin especificar el betún
+3982	sin betún
+3983	con betún o relleno
+3984	barra
+3985	con chocolate
+3986	hecho con avena y coco
+3987	sin hornear
+3988	chocolate o fudge
+3989	pay de malvavisco
+3990	con relleno extra
+3991	sándwich de chocolate y vainilla
+3992	galleta graham con chocolate y malvavisco
+3993	barra de galleta
+3994	y galletas graham
+3995	barra rellena de fruta
+3996	barra de higo
+3997	cono
+3998	oblea o pastel
+3999	granola
+4000	soleta
+4001	barra de limón
+4002	macarrón
+4003	con coco
+4004	malvavisco y crema de maní
+4005	con cereal de avena
+4006	merengue
+4007	lebkuchen
+4008	alto en fibra
+4009	sin especificar si lleva pasas
+4010	con chispas de chocolate
+4011	con relleno de crema de maní y mermelada
+4012	con chocolate y crema de maní
+4013	crema de maní con cereal de arroz
+4014	pfeffernüsse
+4015	pizzelle
+4016	sándwich de pasas
+4017	relleno de crema
+4018	bolita de ron
+4019	que no es de chocolate ni vainilla
+4020	Pocky
+4021	barra de toffee
+4022	relleno extra
+4023	con betún o relleno que no es de chocolate
+4024	rugelach
+4025	de azúcar o natural
+4026	frutos rojos
+4027	limón key
+4028	crema de chocolate
+4029	pizza de postre
+4030	crema de maní
+4031	crema de piña
+4032	base para pay
+4033	cobbler
+4034	crujiente
+4035	buñuelo
+4036	sin glaseado
+4037	sin relleno ni betún
+4038	sopaipilla
+4039	sin jarabe ni miel
+4040	sopaipilla con jarabe o miel
+4041	crepa
+4042	rellena de chocolate
+4043	rellena de fruta
+4044	tamal
+4045	baklava
+4046	basbousa
+4047	relleno de fruta
+4048	con relleno de pasta de frijol o semilla de loto
+4049	con relleno de pasta de frijol y yema salada
+4050	hecho con harina de arroz
+4051	tipo galleta
+4052	hojaldrado
+4053	glaseado o sin glaseado
+4054	bocaditos de hojaldre con queso
+4055	principalmente harina y agua
+4056	empanada
+4057	pan de desayuno
+4058	natural o con especias
+4059	dona
+4060	tipo pastel
+4061	azúcar glas
+4062	con glaseado
+4063	glaseado de chocolate
+4064	con glaseado de chocolate
+4065	donitas
+4066	churros
+4067	beignet
+4068	mermelada
+4069	rellena de natilla
+4070	tipo migaja o pan rápido
+4071	barra de cereal o granola (General Mills Fiber One chewy)
+4072	barra de cereal o granola (Kellogg's Nutri-Grain)
+4073	barra de cereal o granola (Kellogg's Nutri-Grain de yogur)
+4074	barra de cereal o granola (Kellogg's Nutri-Grain de fruta y nuez)
+4075	barra de leche y cereal
+4076	barra de cereal o granola (Kellogg's Special K)
+4077	barra de cereal o granola (Kashi chewy)
+4078	barra de cereal o granola (Kashi crunchy)
+4079	barra de cereal o granola (KIND de fruta y nuez)
+4080	barra de cereal o granola (Nature Valley chewy trail mix)
+4081	barra de cereal o granola
+4082	con cubierta de yogur (Nature Valley chewy)
+4083	barra de cereal o granola (Nature Valley dulce y salada)
+4084	barra de cereal o granola (Nature Valley crunchy)
+4085	barra de cereal o granola (Quaker chewy)
+4086	barra de cereal o granola (Quaker chewy 90 calorías)
+4087	barra de cereal o granola (Quaker chewy 25% menos azúcar)
+4088	barra de cereal o granola (Quaker chewy Dipps)
+4089	barra de cereal o granola (Quaker granola bites)
+4090	barra de botana
+4091	fruta y nuez
+4092	barra de cereal o granola con nueces
+4093	con cubierta que no es de chocolate
+4094	con cubierta de yogur que no es de chocolate
+4095	dátil
+4096	con cubierta de yogur
+4097	base de cereal con relleno de fruta
+4098	barra nutricional (Balance original)
+4099	barra nutricional (Clif Bar)
+4100	barra nutricional (Clif Kids orgánica Zbar)
+4101	barra nutricional (PowerBar)
+4102	barra nutricional (Slim Fast original)
+4103	barra nutricional (Snickers Marathon de proteína)
+4104	barra nutricional (South Beach Living)
+4105	barra nutricional (South Beach Living alta en proteína)
+4106	barra nutricional (Tiger's Milk)
+4107	barra nutricional (Zone Perfect Classic Crunch)
+4108	barra nutricional o sustituto de comida
+4109	galletas graham (Teddy Grahams)
+4110	con relleno
+4111	galleta de desayuno
+4112	galleta salada
+4113	trigo tejido
+4114	de mantequilla (Ritz)
+4115	de queso (Cheez-It)
+4116	de queso (Goldfish)
+4117	pan plano
+4118	chips
+4119	arroz y nueces
+4120	tortita de palomitas
+4121	papel de arroz
+4122	rellena de crema de maní (Ritz)
+4123	rellena de queso
+4124	rellena de queso (Ritz)
+4125	wonton
+4126	natural (Triscuit)
+4127	con sabor (Triscuit)
+4128	natural (Wheat Thins)
+4129	con sabor (Wheat Thins)
+4130	maíz tostado
+4131	chips de maíz
+4132	natural (Fritos)
+4133	con sabor (Fritos)
+4134	botanas de maíz sabor queso
+4135	botanas de maíz sabor queso (Cheetos)
+4136	sabor queso nacho (Doritos)
+4137	sabor cool ranch (Doritos)
+4138	otros sabores (Doritos)
+4139	mezcla de botanas
+4140	reestructurado
+4141	chips de pita
+4142	estilo cine
+4143	con mantequilla añadida
+4144	sin mantequilla añadida
+4145	hechas con aire
+4146	hechas en aceite
+4147	sabor mantequilla
+4148	sabor queso
+4149	kettle
+4150	cubiertas de caramelo
+4151	chips de palomitas
+4152	otros sabores
+4153	sabores dulces
+4154	aros sabor cebolla
+4155	chips de camarón
+4156	chips de pretzel
+4157	cubierto de chocolate blanco
+4158	cubierto de yogur
+4159	con mantequilla
+4160	sin mantequilla
+4161	cubierto de azúcar y canela
+4162	cubierto o con sabor
+4163	cubierto de carne
+4164	cubierto de queso
+4165	relleno de queso
+4166	chips multigrano (Sun Chips)
+4167	natural (Chex Mix)
+4168	chips de bagel
+4169	chips de galleta
+4170	escolar
+4171	palitos de pan francés
+4172	panqueque chino
+4173	pastel de arroz glutinoso
+4174	idli
+4175	dosa
+4176	pastel de arroz glutinoso y frijoles secos
+4177	funnel cake con azúcar
+4178	funnel cake con azúcar y fruta
+4179	fideos de arroz largos
+4180	hecho de frijol mungo
+4181	sémola de maíz (grits)
+4182	normal o rápida
+4183	atole de harina de maíz
+4184	masa harina
+4185	hecho con leche
+4186	sabor maple
+4187	crema de arroz
+4188	con leche
+4189	cocido con miel
+4190	congee
+4191	arroz amarillo
+4192	100%
+4193	integral y salvaje
+4194	cocido con grasa
+4195	crema de trigo
+4196	cereal de trigo integral
+4197	cereal de trigo
+4198	sabor chocolate
+4199	cereal de salvado de avena
+4200	aritos
+4201	crujiente
+4202	bolitas de chocolate
+4203	pan tostado con canela
+4204	crujiente de chocolate
+4205	cuadritos de maíz
+4206	hojuelas de maíz
+4207	bolitas de maíz
+4208	arroz inflado
+4209	hojuelas de salvado
+4210	trigo rallado
+4211	aritos de fruta
+4212	crujiente de fruta
+4213	racimos de avena
+4214	miel y nuez
+4215	cuadritos de avena
+4216	avena glaseada con malvaviscos
+4217	cuadritos de arroz
+4218	tipo K
+4219	bolitas con sabor
+4220	cuadritos de trigo
+4221	bolitas naturales
+4222	hojuelas de trigo
+4223	otro
+4224	chilaquiles
+4225	frito pie
+4226	pizza mexicana
+4227	ensalada de taco o tostada con carne
+4228	ensalada de taco o tostada con pollo
+4229	ensalada de taco o tostada
+4230	ensalada de taco o tostada con carne y crema agria
+4231	ensalada de taco o tostada con pollo y crema agria
+4232	sin carne con crema agria
+4233	tortilla de maíz
+4234	con frijoles
+4235	tortilla de harina
+4236	sin queso
+4237	solo queso
+4238	con frijoles y arroz
+4239	burrito bowl
+4240	res o cerdo
+4241	cacerola de tamal con carne
+4242	nachos
+4243	gordita
+4244	chimichanga
+4245	quesadilla
+4246	taquito
+4247	fajita
+4248	pupusa
+4249	masa delgada
+4250	masa gruesa
+4251	de restaurante o comida rápida
+4252	sin especificar el tipo de masa
+4253	masa mediana
+4254	orilla rellena
+4255	queso extra
+4256	queso con verduras
+4257	pizza con queso y verduras extra
+4258	pizza de pepperoni
+4259	con pepperoni
+4260	pizza con carne que no es pepperoni
+4261	con carne que no es pepperoni
+4262	pizza con carne extra
+4263	pizza con carne y verduras
+4264	pizza con carne extra y verduras extra
+4265	pizza con carne y fruta
+4266	pizza con frijoles y verduras
+4267	pizza blanca
+4268	calzone
+4269	masa delgada integral
+4270	masa gruesa integral
+4271	queso y verduras
+4272	masa delgada sin gluten
+4273	masa gruesa sin gluten
+4274	pizza de desayuno con huevo
+4275	rollo primavera
+4276	con camarones
+4277	con res y/o cerdo
+4278	con pollo o pavo
+4279	rollo con carne y/o camarones
+4280	verduras y papel de arroz
+4281	sin freír
+4282	dumpling o potsticker
+4283	bocaditos
+4284	rellenos de cangrejo y queso crema
+4285	palito de harina de maíz
+4286	kibbe
+4287	bacalaítos fritos
+4288	hallacas
+4289	pierogi
+4290	ñoquis
+4291	knish
+4292	bao
+4293	relleno de huevo y queso
+4294	relleno de carne / aves
+4295	spanakopita
+4296	samosa
+4297	quiche con carne
+4298	aves o pescado
+4299	quiche de espinaca
+4300	quiche de queso
+4301	empanada o hot pocket
+4302	pizza pocket
+4303	mariscos
+4304	empanada o Lean Pocket
+4305	empanada o pocket de desayuno
+4306	bísquet con gravy
+4307	pan de maíz con pollo
+4308	relleno de harina de maíz con pollo o pavo y verduras
+4309	relleno con ostiones
+4310	relleno con pollo o pavo y verduras
+4311	relleno con carne y verduras
+4312	lasaña con carne
+4313	lasaña con carne y espinaca
+4314	lasaña con pollo o pavo
+4315	y espinaca
+4316	sin especificar el relleno
+4317	con salsa de tomate
+4318	con salsa de crema
+4319	con salsa de carne
+4320	rellenos de queso y espinaca
+4321	rellenos de queso y espinaca
+4322	manicotti
+4323	rellenos de verduras y queso
+4324	conchas rellenas
+4325	rellenos de queso y espinaca
+4326	con pollo
+4327	con pescado y/o mariscos
+4328	tortellini
+4329	con vinagreta
+4330	rellenos de espinaca
+4331	canelones
+4332	rellenos de queso y espinaca
+4333	chow fun con carne y verduras
+4334	chow fun con verduras
+4335	lo mein
+4336	pad thai
+4337	pad thai de pollo
+4338	pad thai de mariscos
+4339	pad thai de carne
+4340	adobo
+4341	macarrones con atún
+4342	hecho de mezcla empacada
+4343	tipo Easy Mac
+4344	macarrones o fideos con queso y atún
+4345	macarrones o fideos con queso y carne
+4346	preparado con mezcla Hamburger Helper
+4347	macarrones o fideos con queso y tomate
+4348	macarrones o fideos con queso y salchichas
+4349	macarrones o fideos con queso y huevo
+4350	macarrones o fideos con queso y pollo o pavo
+4351	pasta en salsa de tomate
+4352	queso y carne
+4353	pasta en salsa de tomate con queso
+4354	pasta con verduras
+4355	sin salsa ni aderezo
+4356	pasta con salsa
+4357	comida escolar
+4358	y verduras añadidas
+4359	pasta con salsa y carne
+4360	pasta en salsa de tomate con carne
+4361	pasta en salsa de tomate con aves
+4362	pasta en salsa de tomate con mariscos
+4363	pasta en salsa de crema
+4364	pasta en salsa de crema con verduras
+4365	de receta casera
+4366	pasta en salsa de crema con carne
+4367	pasta en salsa de crema con aves
+4368	pasta en salsa de crema con mariscos
+4369	en salsa de tomate con verduras
+4370	en salsa de tomate con carne
+4371	en salsa de tomate con aves
+4372	en salsa de tomate con mariscos
+4373	en salsa de crema con carne
+4374	en salsa de crema con aves
+4375	en salsa de crema con mariscos
+4376	pasta en salsa de tomate con frijoles o lentejas
+4377	macarrones o fideos
+4378	con queso y atún
+4379	pasta con sabor
+4380	yat ga mein con carne
+4381	o aves
+4382	ensalada de macarrones o pasta
+4383	ensalada de macarrones o pasta con huevo
+4384	ensalada de macarrones o pasta con atún
+4385	ensalada de macarrones o pasta con cangrejo
+4386	ensalada de macarrones o pasta con camarones
+4387	ensalada de macarrones o pasta con atún y huevo
+4388	ensalada de macarrones o pasta con pollo
+4389	ensalada de macarrones o pasta con queso
+4390	ensalada de macarrones o pasta con carne
+4391	pudín de fideos
+4392	bibimbap
+4393	coreano
+4394	tteokbokki
+4395	sushi
+4396	rollo de sushi
+4397	aguacate
+4398	rollo de sushi de atún
+4399	cubierto de cangrejo

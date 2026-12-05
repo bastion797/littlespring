@@ -1,0 +1,410 @@
+0	Manzana
+1	Plátano
+2	Naranja
+3	Pera
+4	Uvas
+5	Fresas
+6	Arándanos
+7	Frambuesas
+9	Piña
+10	Mango
+11	Sandía
+12	Melón cantalupo
+13	Durazno
+14	Kiwi
+15	Mandarina clementina
+16	Cerezas
+17	Aguacate
+18	Pasas
+19	Dátiles
+20	Brócoli
+22	Kale
+25	Zanahorias
+28	Pepino
+29	Tomate
+31	Calabacita
+32	Coliflor
+34	Espárragos
+36	Champiñones
+37	Cebolla
+38	Apio
+39	Repollo
+41	Papa
+42	Maíz
+43	Chícharos
+47	Salsa
+51	Muslo de pollo (sin piel)
+52	Pollo rostizado (sin piel)
+53	Pavo molido 93%
+54	Pechuga de pavo (fiambre)
+55	Carne molida de res 93%
+56	Carne molida de res 80%
+58	Falda de res
+59	Lomo de cerdo
+60	Chuleta de cerdo
+61	Tocino
+64	Jamón (fiambre)
+65	Salmón
+67	Bacalao
+68	Tilapia
+69	Camarones
+70	Salmón ahumado
+72	Carne seca de res
+74	Tempeh
+76	Garbanzos
+80	Hummus
+82	Seitán
+83	Huevo
+86	Yogur griego (2%, natural)
+90	Leche 2%
+95	Queso cheddar
+96	Mozzarella (semidescremada)
+98	Queso feta
+101	Mantequilla
+105	Kéfir
+108	Bagel
+111	Tortilla de harina integral (20 cm)
+112	Tortilla de harina (25 cm)
+123	Granola
+124	Cheerios
+130	Pretzels
+134	Panqueques
+137	Almendras
+138	Nueces
+139	Nueces de la India
+140	Maní
+141	Nueces mixtas
+146	Mayonesa
+148	Tahini
+149	Pesto
+150	Cátsup
+151	Mostaza
+156	Miel
+159	Mermelada
+163	Guacamole
+166	Chocolate amargo
+167	Papas fritas de bolsa
+168	Totopos
+169	Galleta
+173	Batido de proteína (listo para tomar)
+175	Latte (leche 2%)
+177	Refresco
+178	Refresco de dieta
+179	Bebida deportiva
+180	Cerveza
+181	Cerveza light
+182	Vino
+183	Agua con gas
+184	Sándwich de pavo
+185	Hamburguesa con queso
+187	Burrito de pollo
+188	Bowl de burrito (pollo)
+189	Ensalada César con pollo
+192	Rollo de sushi (California)
+193	Pad thai
+195	Comida congelada (ligera)
+198	Espagueti con salsa de carne
+199	Bowl de yogur griego con frutos rojos
+200	Huevos revueltos con verduras y pan tostado
+201	Avena remojada con proteína
+202	Panqueques de plátano y queso cottage
+203	Burritos de desayuno para congelar
+204	Licuado de crema de maní y plátano
+205	Muffins de huevo con espinaca y feta
+206	Bowl salado de queso cottage
+207	Pan tostado con aguacate y huevo
+208	Pudín de chía con frutos rojos
+209	Tofu revuelto con verduras
+210	Vasitos de avena horneada
+211	Picadillo de pavo y camote
+212	Shakshuka con pan tostado
+213	Licuado de proteína con frutos rojos
+214	Bowl de huevos rancheros
+215	Avena de manzana y canela
+216	Bagel delgado con salmón ahumado
+217	Omelet de claras con verduras
+218	Quesadilla de desayuno
+219	Bowls de pollo y quinoa para la semana
+220	Wrap de pavo y hummus
+221	Sándwich ligero de ensalada de atún
+222	Sopa de lentejas abundante
+223	Ensalada griega de garbanzos
+224	Bowls de burrito de pollo
+225	Tacos de lechuga con pollo estilo asiático
+226	Ensalada de quinoa y frijoles negros
+227	Ensalada mediterránea de atún y frijoles blancos
+228	Wrap César de pollo ligero
+229	Sándwich de ensalada de huevo con yogur griego
+230	Sopa minestrone de verduras
+231	Sopa de tortilla con pollo
+232	Buddha bowl de camote y garbanzos
+233	Ensalada de pavo y aguacate
+234	Ensalada de camarones y aguacate
+235	Ensalada de pasta con pollo al pesto
+236	Pita de hummus y verduras
+237	Ensalada Cobb ligera
+238	Bowl de soba con edamame y sésamo
+239	Arroz frito con pollo y verduras
+240	Salmón y verduras a la bandeja
+241	Chili de pavo y frijoles
+242	Salteado de pollo y verduras
+243	Tacos de res magra
+244	Pasta de calabacita con camarones al ajo
+245	Pollo al pimentón con camote y ejotes
+246	Curry de tofu y verduras
+247	Albóndigas de pavo con calabaza espagueti
+248	Bowls griegos de souvlaki de pollo
+249	Bacalao al horno con tomates y aceitunas
+250	Pimientos rellenos de pavo
+251	Enchiladas de frijoles negros y camote
+252	Pollo al limón y ajo con espárragos en un sartén
+253	Res con brócoli
+254	Curry de garbanzos y espinaca
+255	Hamburguesas de pavo con papas de camote
+256	Lomo de cerdo con manzanas y ejotes
+257	Bowls de arroz con salmón teriyaki
+258	Lasaña de pavo y calabacita
+259	Fajitas de pollo a la bandeja
+260	Boloñesa de lentejas
+261	Sartén de camarones y salchicha cajún
+262	Pollo a la parmesana al horno ligero
+263	Fideos con pollo al maní estilo tailandés
+264	Salteado de tofu crujiente
+265	Cena a la bandeja con salchicha de pollo
+266	Chili blanco de pollo
+267	Sopa de pollo con verduras
+268	Tilapia al limón y pimienta con arroz y chícharos
+269	Bistec con camote y brócoli
+270	Quesadillas de frijoles negros y verduras
+271	Egg roll en bowl
+272	Manzana con crema de maní
+273	Queso cottage con frutos rojos
+274	Hummus con verduras crujientes
+275	Huevos duros y zanahorias
+276	Dip ranch de yogur griego con verduras
+277	Garbanzos rostizados crujientes
+278	Edamame con sal de mar
+279	Rollitos de pavo y queso
+280	Bocaditos energéticos sin horno
+281	Plátano con crema de almendras
+282	Galletas de arroz con queso cottage y tomate
+283	Mezcla de frutos secos (porción pequeña)
+284	Batido de proteína de chocolate
+285	Pera y queso de hebra
+286	Barra de yogur congelado con frutos rojos
+287	Bistec con huevos y espinaca al ajo
+288	Omelet grande de verduras con salchicha de pollo y aguacate
+289	Plato de desayuno con salmón ahumado y aguacate
+290	Sartén de desayuno con pavo picante y huevo
+291	Panqueques de harina de almendra
+292	Bowl grande de ensalada de pollo y aguacate
+293	Ensalada niçoise de salmón
+294	Bowl de hamburguesa sin pan
+295	Ensalada de atún y aguacate
+296	Bowl de shawarma de pollo con arroz de coliflor
+297	Ensalada tailandesa de res
+298	Bistec con chimichurri y verduras asadas
+299	Salmón crujiente con salsa de aguacate
+300	Muslos de pollo al limón con aceitunas y coliflor
+301	Chuletas de cerdo con ejotes con almendras
+302	Arroz frito de coliflor con camarones
+303	Res con brócoli baja en carbohidratos
+304	Kofta de pavo con salsa de tahini y ensalada
+305	Curry de pollo con coco sobre arroz de coliflor
+306	Salchicha de pollo con pimientos y cebolla
+307	Bowl de fajitas de pollo, sin arroz
+308	Boloñesa de pavo con fideos de calabacita
+309	Guacamole con palitos de verdura
+310	Puñado de nueces mixtas
+311	Huevos duros con aguacate
+312	Rollitos de pavo y aguacate
+313	Tacos de pollo con ensalada de col al limón
+314	Tacos de pollo en salsa a la olla lenta
+315	Tacos de pescado crujiente al horno
+316	Tacos de camarón con chile y limón
+317	Tacos de frijoles negros y camote
+318	Bowls de tacos de pollo
+319	Tacos de lechuga con pavo estilo taco
+320	Tacos de carnitas fáciles
+321	Tacos de desayuno con huevo y frijoles negros
+322	Pan francés con proteína
+323	Sándwich de huevo con tocino de pavo
+324	Picadillo de camote y huevo
+325	Panqueques esponjosos de queso cottage
+326	Parfait de yogur con granola
+327	Frittata de espinaca y champiñones
+328	Avena con crema de maní y plátano
+329	Wrap de desayuno con huevo y verduras
+330	Licuado de proteína de mango y matcha
+331	Huevos revueltos con salmón ahumado
+332	Sándwich caprese de pollo
+333	Ensalada asiática crujiente de pollo
+334	Pita de falafel al horno
+335	Wrap club de pavo
+336	Sopa cremosa de tomate y albahaca
+337	Sándwich de queso a la plancha con tomate
+338	Bowl de salmón estilo poke
+339	Sopa clásica de pollo con fideos
+340	Ensalada mediterránea de quinoa
+341	Wrap de pollo búfalo
+342	Arroz frito con huevo y verduras
+343	Ensalada tibia de lentejas con feta
+344	Pollo tikka masala ligero
+345	Espagueti con salsa de carne magra
+346	Salmón con miel y ajo con arroz
+347	Wraps de shawarma de pollo a la bandeja
+348	Lo mein de res y verduras
+349	Camotes rellenos de pollo a la barbacoa
+350	Camarones al ajillo (scampi)
+351	Salteado de cerdo al jengibre con ejotes
+352	Sartén de pollo a la enchilada
+353	Salmón al pesto con tomates asados
+354	Sloppy joes de pavo
+355	Pollo a la marsala ligero
+356	Chili de verduras con tres frijoles
+357	Bowls coreanos de carne molida de res
+358	Macarrones con queso de coliflor
+359	Alitas de pollo crujientes al horno
+360	Chuletas de cerdo al limón y hierbas con papas
+361	Pescado con papas al horno
+362	Pollo teriyaki con piña
+363	Pollo a la mantequilla ligero
+364	Lasaña de verduras con espinaca y ricotta
+365	Res mongol con brócoli
+366	Hamburguesas griegas de pavo
+367	Ratatouille con pollo
+368	Pad thai de pollo ligero
+369	Muffins de plátano con proteína
+370	Queso cottage con piña
+371	Huevos rellenos con yogur griego
+372	Bocaditos de pepino con atún
+373	Pudín de proteína de chocolate
+374	Nachos de manzana
+375	Palomitas con parmesano
+376	Caja de botana con hummus y pavo
+377	Fresas con chocolate amargo
+378	Manzanas al horno con canela y yogur
+379	Helado de plátano con chocolate
+380	Pastel en taza de proteína de chocolate
+381	Bocaditos de yogur congelado con frutos rojos
+382	Panqueques clásicos con buttermilk
+383	Rollos de canela caseros
+384	Bísquets con gravy de salchicha
+385	Bagel con tocino, huevo y queso
+386	Pan francés clásico
+387	Waffles con chispas de chocolate
+388	Philly cheesesteak
+389	Sándwich clásico de queso a la plancha
+390	Sándwich BLT clásico
+391	Tiras de pollo frito con papas fritas
+392	Nachos de res bien cargados
+393	Hot dogs con chili y queso
+394	Pizza de pepperoni casera
+395	Hamburguesa clásica con queso y papas fritas
+396	Pollo frito sureño
+397	Macarrones con queso al horno
+398	Fettuccine Alfredo
+399	Espagueti a la carbonara
+400	Lasaña clásica de carne
+401	Pollo a la naranja estilo comida para llevar
+402	Pollo a la parmesana clásico
+403	Costillas baby back BBQ al horno
+404	Burritos grandes de res y queso
+405	Canasta de camarones fritos
+406	Galletas con chispas de chocolate
+407	Brownies húmedos
+408	Pastel de chocolate en capas
+409	Pay de manzana clásico
+410	Pan de plátano
+411	Sundae con chocolate caliente
+412	Malteada de chocolate
+413	Palitos de mozzarella
+414	Cáscaras de papa rellenas
+415	Palomitas con mantequilla estilo cine
+416	Carne seca de res y almendras
+417	Bowls de pollo teriyaki con arroz integral
+418	Bowls de muslo de pollo teriyaki con arroz jazmín
+419	Bowls de pavo teriyaki con arroz de coliflor
+420	Bowls de res teriyaki con quinoa
+421	Bowls de cerdo teriyaki con arroz jazmín
+422	Bowls de salmón teriyaki con arroz de coliflor
+423	Bowls de camarones teriyaki con quinoa
+424	Bowls de tofu teriyaki con arroz integral
+425	Bowls de bacalao teriyaki con arroz de coliflor
+426	Bowls de burrito de pollo con quinoa
+427	Bowls de burrito de muslo de pollo con arroz integral
+428	Bowls de ensalada estilo burrito con res
+429	Bowls de burrito de bistec con quinoa
+430	Bowls de burrito de cerdo con arroz integral
+431	Bowls de burrito de salmón con arroz de coliflor
+432	Bowls de burrito de tofu con quinoa
+433	Bowls de burrito de garbanzos con arroz integral
+434	Bowls de burrito de tempeh con arroz de coliflor
+435	Bowls griegos de pollo con arroz integral
+436	Bowls griegos de muslo de pollo con quinoa
+437	Bowls griegos de pavo con farro
+438	Bowls de ensalada griega con res
+439	Bowls griegos de salmón con quinoa
+440	Bowls griegos de camarones con farro
+441	Bowls de ensalada griega con tofu
+442	Bowls griegos de huevo con quinoa
+443	Bowls griegos de lentejas con farro
+444	Bowls de ensalada griega con bacalao
+445	Bowls tailandeses de pollo al maní con arroz de coliflor
+446	Bowls tailandeses de pavo al maní con arroz integral
+447	Bowls tailandeses de res al maní con quinoa
+448	Bowls tailandeses de bistec al maní con arroz de coliflor
+449	Bowls tailandeses de fideos con cerdo al maní
+450	Bowls tailandeses de camarones al maní con quinoa
+451	Bowls tailandeses de tofu al maní con arroz de coliflor
+452	Bowls tailandeses de fideos con garbanzos al maní
+453	Bowls tailandeses de huevo al maní con quinoa
+454	Bowls tailandeses de lentejas al maní con arroz de coliflor
+455	Bowls coreanos de pollo con arroz jazmín
+456	Bowls coreanos de muslo de pollo con arroz integral
+457	Bowls coreanos de res con arroz jazmín
+458	Bowls coreanos de bistec con arroz integral
+459	Bowls coreanos de cerdo con arroz de coliflor
+460	Bowls coreanos de camarones con arroz integral
+461	Bowls coreanos de tofu con arroz de coliflor
+462	Bowls coreanos de tempeh con arroz jazmín
+463	Bowls coreanos de huevo con arroz integral
+464	Bowls de muslo de pollo BBQ con camote
+465	Bowls de pavo BBQ con arroz integral
+466	Bowls de res BBQ con quinoa
+467	Bowls de cerdo BBQ con camote
+468	Bowls de camarones BBQ con arroz integral
+469	Bowls de tofu BBQ con quinoa
+470	Bowls de ensalada BBQ con garbanzos
+471	Bowls de frijoles negros BBQ con arroz integral
+472	Bowls de pollo al pesto con farro
+473	Bowls de ensalada con muslo de pollo al pesto
+474	Bowls de bistec al pesto con quinoa
+475	Bowls de ensalada con salmón al pesto
+476	Bowls de camarones al pesto con quinoa
+477	Bowls de tofu al pesto con farro
+478	Bowls de huevo al pesto con quinoa
+479	Bowls de bacalao al pesto con farro
+480	Bowls de pollo al curry de coco con arroz jazmín
+481	Bowls de muslo de pollo al curry de coco con arroz integral
+482	Bowls de res al curry de coco con quinoa
+483	Bowls de cerdo al curry de coco con arroz jazmín
+484	Bowls de salmón al curry de coco con arroz integral
+485	Bowls de tofu al curry de coco con quinoa
+486	Bowls de garbanzos al curry de coco con arroz jazmín
+487	Bowls de tempeh al curry de coco con arroz integral
+488	Bowls de huevo al curry de coco con arroz de coliflor
+489	Bowls de lentejas al curry de coco con arroz jazmín
+490	Bowls de bacalao al curry de coco con arroz integral
+491	Bowls de ensalada mediterránea con pollo
+492	Bowls mediterráneos de pavo con quinoa
+493	Bowls mediterráneos de res con farro
+494	Bowls de ensalada mediterránea con bistec
+495	Bowls mediterráneos de cerdo con arroz integral
+496	Bowls mediterráneos de camarones con farro
+497	Bowls de ensalada mediterránea con tofu
+498	Bowls mediterráneos de garbanzos con arroz integral
+499	Bowls mediterráneos de tempeh con quinoa
+500	Bowls de ensalada mediterránea con frijoles negros
+501	Bowls mediterráneos de lentejas con arroz integral
+502	Bowls mediterráneos de bacalao con quinoa
