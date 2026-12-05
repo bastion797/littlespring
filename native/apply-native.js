@@ -16,7 +16,7 @@ for (const f of fs.readdirSync(path.join(__dirname, 'android-src'))) {
 // 2. Permissions
 const mf = path.join(SRC, 'AndroidManifest.xml');
 let m = fs.readFileSync(mf, 'utf8');
-const perms = ['android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_LOCATION', 'android.permission.FOREGROUND_SERVICE_HEALTH', 'android.permission.CAMERA'];
+const perms = ['android.permission.RECORD_AUDIO', 'android.permission.ACTIVITY_RECOGNITION', 'android.permission.POST_NOTIFICATIONS', 'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_LOCATION', 'android.permission.FOREGROUND_SERVICE_HEALTH', 'android.permission.CAMERA'];
 for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
 // Package visibility: let the app find Android's speech-to-text dialog (voice food logging)
 if (!m.includes('android.speech.action.RECOGNIZE_SPEECH')) { if (m.includes('<queries>')) m = m.replace('<queries>', '<queries>\n        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>'); else m = m.replace('<application', '<queries>\n        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>\n    </queries>\n    <application'); }

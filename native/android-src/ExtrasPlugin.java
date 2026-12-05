@@ -12,6 +12,9 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import com.getcapacitor.PermissionState;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -20,7 +23,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 /** Sleep detection, home-screen widget data, app lock and encrypted backup files. JS: Capacitor.nativePromise('LSExtras', ...). */
-@CapacitorPlugin(name = "LSExtras")
+@CapacitorPlugin(name = "LSExtras", permissions = { @Permission(alias = "mic", strings = { android.Manifest.permission.RECORD_AUDIO }) })
 public class ExtrasPlugin extends Plugin {
 
     private SharedPreferences prefs(String n) {
@@ -78,13 +81,133 @@ public class ExtrasPlugin extends Plugin {
         call.resolve(r);
     }
 
-    // ---------- voice input: Android's own speech dialog (no microphone permission needed in the app) ----------
+    // ---------- voice input ----------
+    // Private first: on Android 13+ with an on-device speech model, speech is turned into text on the phone and
+    // never leaves it. Otherwise (only if the user allows it) Android's speech dialog, asked to prefer offline.
+    private android.speech.SpeechRecognizer sr;
+
+    private boolean onDeviceOk() {
+        return android.os.Build.VERSION.SDK_INT >= 33 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(getContext());
+    }
+
+    @PluginMethod
+    public void speechInfo(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("onDevice", onDeviceOk());
+        r.put("mic", getPermissionState("mic") == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void speech(PluginCall call) {
+        if (onDeviceOk()) {
+            if (getPermissionState("mic") != PermissionState.GRANTED) {
+                requestPermissionForAlias("mic", call, "micCb");
+                return;
+            }
+            onDevice(call);
+            return;
+        }
+        if (call.getBoolean("strict", true)) {
+            JSObject r = new JSObject();
+            r.put("text", "");
+            r.put("blocked", true);
+            call.resolve(r);
+            return;
+        }
+        dialog(call);
+    }
+
+    @PermissionCallback
+    private void micCb(PluginCall call) {
+        if (getPermissionState("mic") == PermissionState.GRANTED) onDevice(call);
+        else call.reject("mic-denied");
+    }
+
+    @PluginMethod
+    public void speechStop(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            try {
+                if (sr != null) sr.stopListening();
+            } catch (Exception ignored) {}
+        });
+        call.resolve();
+    }
+
+    private void onDevice(PluginCall call) {
+        call.setKeepAlive(true);
+        final boolean strict = call.getBoolean("strict", true);
+        getActivity().runOnUiThread(() -> {
+            try {
+                if (sr != null) sr.destroy();
+                sr = android.speech.SpeechRecognizer.createOnDeviceSpeechRecognizer(getContext());
+                final Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                i.putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+                sr.setRecognitionListener(new android.speech.RecognitionListener() {
+                    private boolean done = false;
+                    private void finish(JSObject r) {
+                        if (done) return;
+                        done = true;
+                        call.setKeepAlive(false);
+                        call.resolve(r);
+                        try { sr.destroy(); } catch (Exception ignored) {}
+                        sr = null;
+                    }
+                    @Override public void onReadyForSpeech(android.os.Bundle b) {}
+                    @Override public void onBeginningOfSpeech() {}
+                    @Override public void onRmsChanged(float v) {}
+                    @Override public void onBufferReceived(byte[] b) {}
+                    @Override public void onEndOfSpeech() {}
+                    @Override public void onPartialResults(android.os.Bundle b) {}
+                    @Override public void onEvent(int t, android.os.Bundle b) {}
+                    @Override public void onError(int e) {
+                        // no on-device model for this language yet: fall back only if the user allows it
+                        if ((e == 12 || e == 13) && !strict) {
+                            done = true;
+                            try { sr.destroy(); } catch (Exception ignored) {}
+                            sr = null;
+                            call.setKeepAlive(false);
+                            dialog(call);
+                            return;
+                        }
+                        JSObject r = new JSObject();
+                        if (e == 13 && android.os.Build.VERSION.SDK_INT >= 34) {
+                            try { sr.triggerModelDownload(i); r.put("downloading", true); } catch (Exception ignored) {}
+                        }
+                        r.put("text", "");
+                        r.put("error", e);
+                        r.put("onDevice", true);
+                        if (e == 12 || e == 13) r.put("blocked", true);
+                        finish(r);
+                    }
+                    @Override public void onResults(android.os.Bundle b) {
+                        java.util.ArrayList<String> L = b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                        JSObject r = new JSObject();
+                        JSONArray a = new JSONArray();
+                        if (L != null) for (String x : L) if (x != null) a.put(x);
+                        r.put("text", L != null && !L.isEmpty() && L.get(0) != null ? L.get(0) : "");
+                        r.put("alts", a);
+                        r.put("onDevice", true);
+                        finish(r);
+                    }
+                });
+                sr.startListening(i);
+            } catch (Exception ex) {
+                call.setKeepAlive(false);
+                if (!strict) dialog(call);
+                else call.reject("unavailable");
+            }
+        });
+    }
+
+    private void dialog(PluginCall call) {
         Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, call.getString("prompt", "Say what you ate"));
-        i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
         if (i.resolveActivity(getContext().getPackageManager()) == null) {
             call.reject("unavailable");
             return;
@@ -100,11 +223,15 @@ public class ExtrasPlugin extends Plugin {
     private void speechCb(PluginCall call, ActivityResult res) {
         JSObject r = new JSObject();
         String txt = "";
+        JSONArray a = new JSONArray();
         if (res.getResultCode() == Activity.RESULT_OK && res.getData() != null) {
             java.util.ArrayList<String> L = res.getData().getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+            if (L != null) for (String x : L) if (x != null) a.put(x);
             if (L != null && !L.isEmpty() && L.get(0) != null) txt = L.get(0);
         }
         r.put("text", txt);
+        r.put("alts", a);
+        r.put("onDevice", false);
         call.resolve(r);
     }
 
