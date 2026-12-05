@@ -116,7 +116,7 @@ V.addEventListener('click',async ev=>{
  if(a==='discard'){if(await ask('Cancel this workout? Nothing from it will be saved.','Cancel workout','Keep going')){const U=snap(true);draft=null;lsSet(LSD,null);$('#restStop').click();keepAwake(false);render();U('Workout cancelled')}return}
  if(a==='delsess'){const U=snap();for(const m in st.logs){st.logs[m]=st.logs[m].filter(s=>s.id!==b.dataset.id);if(!st.logs[m].length)delete st.logs[m]}save();render();U('Workout deleted');return}
  if(a==='range'){range=b.dataset.r;render();return}
- if(a==='delw'){const U=snap();st.weights=st.weights.filter(w=>w.d!==b.dataset.d);save();render();U('Weight entry deleted');return}
+ if(a==='delw'){const U=snap(),e=st.weights.find(w=>w.d===b.dataset.d);if(e&&e.src){const D=st.settings.wDel||(st.settings.wDel=[]);if(!D.includes(e.d))D.push(e.d)}st.weights=st.weights.filter(w=>w.d!==b.dataset.d);save();render();U('Weight entry deleted');return}
  if(a==='mode'){libMode=b.dataset.m;render();return}
  if(a==='cat'){libCat=b.dataset.c;document.querySelectorAll('[data-act=cat]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c===libCat));renderLibList();return}
  if(a==='userout'){const r=b.dataset.k==='lib'?ROUTINES[b.dataset.i]:st.routines[b.dataset.i];
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.26',APP_NOTE='Garden purchases are kept after restarts, and app lock timing is fixed';
+const APP_VER='11.27',APP_NOTE='More of your data is kept on restart, and deleted weigh-ins stay deleted';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

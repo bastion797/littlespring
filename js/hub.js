@@ -58,7 +58,7 @@ function applyImport(B){const S=HB(),out={steps:0,sleep:0,weight:0,hr:0,bp:0};co
  Object.entries(B.steps).forEach(([d,c])=>{if(d>today0||!(c>=0))return;S.steps[d]=Math.round(c);out.steps++});
  Object.entries(B.sleep).forEach(([d,h])=>{if(d>today0||st.sleep.some(x=>x.d===d&&!x.src))return;st.sleep=st.sleep.filter(x=>x.d!==d);const T=B.sleepT&&B.sleepT[d],hm=x=>String(x.getUTCHours()).padStart(2,'0')+':'+String(x.getUTCMinutes()).padStart(2,'0');st.sleep.push({id:nid(),d,h:Math.round(h*10)/10,src:B.src.sleep||'csv',...(T?{bed:hm(T[0]),wake:hm(T[1])}:{})});out.sleep++});
  const isKg=B.weightUnit==='kg'||(B.weightUnit!=='lb'&&Object.values(B.weight).every(w=>w<150)&&st.settings.unit!=='kg'&&B.src.weight==='samsung');
- Object.entries(B.weight).forEach(([d,w])=>{if(d>today0||st.weights.some(x=>x.d===d))return;st.weights.push({d,w:isKg?kgToU(w):Math.round(w*10)/10,src:B.src.weight});out.weight++});
+ Object.entries(B.weight).forEach(([d,w])=>{if(d>today0||st.weights.some(x=>x.d===d)||(st.settings.wDel||[]).includes(d))return;st.weights.push({d,w:isKg?kgToU(w):Math.round(w*10)/10,src:B.src.weight});out.weight++});
  const V=H.vitals();Object.entries(B.hr).forEach(([d,h])=>{if(!h.n)return;S.hr[d]={avg:Math.round(h.s/h.n),min:h.min,max:h.max,src:B.src.hr}});
  Object.entries(B.rhr).forEach(([d,v])=>{if(V.some(x=>x.t==='hr'&&x.d===d))return;V.push({id:nid(),t:'hr',d,v,src:B.src.hr});out.hr++});
  Object.entries(B.hr).forEach(([d,h])=>{if(B.rhr[d]||V.some(x=>x.t==='hr'&&x.d===d)||h.n<20)return;V.push({id:nid(),t:'hr',d,v:h.min,src:B.src.hr,est:1});out.hr++});
