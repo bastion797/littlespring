@@ -26,6 +26,17 @@ import org.json.JSONException;
 @CapacitorPlugin(name = "LSExtras", permissions = { @Permission(alias = "mic", strings = { android.Manifest.permission.RECORD_AUDIO }) })
 public class ExtrasPlugin extends Plugin {
 
+    /** Read a number sent from the page. (getLong ignores whole numbers that arrive as Integer, so read any Number.) */
+    private static long num(PluginCall c, String k, long def) {
+        Object v = c.getData().opt(k);
+        if (v instanceof Number) return ((Number) v).longValue();
+        try {
+            return v == null ? def : (long) Double.parseDouble(String.valueOf(v));
+        } catch (Exception e) {
+            return def;
+        }
+    }
+
     private SharedPreferences prefs(String n) {
         return getContext().getSharedPreferences(n, Context.MODE_PRIVATE);
     }
@@ -63,9 +74,9 @@ public class ExtrasPlugin extends Plugin {
     // ---------- widget ----------
     @PluginMethod
     public void setWidget(PluginCall call) {
-        SharedPreferences.Editor e = prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", call.getLong("goal", 7000L));
-        e.putLong("k", call.getLong("k", 0L)).putLong("kt", call.getLong("kt", 0L)).putLong("p", call.getLong("p", 0L)).putLong("pt", call.getLong("pt", 0L))
-         .putLong("w", call.getLong("w", 0L)).putLong("wt", call.getLong("wt", 8L)).putString("tip", call.getString("tip", ""));
+        SharedPreferences.Editor e = prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", num(call, "goal", 7000L));
+        e.putLong("k", num(call, "k", 0L)).putLong("kt", num(call, "kt", 0L)).putLong("p", num(call, "p", 0L)).putLong("pt", num(call, "pt", 0L))
+         .putLong("w", num(call, "w", 0L)).putLong("wt", num(call, "wt", 8L)).putString("tip", call.getString("tip", ""));
         e.apply();
         LsWidget.refresh(getContext());
         call.resolve();
@@ -249,7 +260,7 @@ public class ExtrasPlugin extends Plugin {
 
     @PluginMethod
     public void setLockGrace(PluginCall call) {
-        final long ms = call.getLong("ms", 30000L);
+        final long ms = num(call, "ms", 30000L);
         if (ms < 0 || ms > 4L * 3600000L) {
             call.reject("Bad value");
             return;
