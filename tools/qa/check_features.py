@@ -24,6 +24,12 @@ def phone(R, browser, base, quick=False):
     for i in ids: pg.locator(f'#view .mchk[value="{i}"]').check()
     pg.select_option('#fselto', 'dinner'); pg.wait_for_timeout(300)
     R.check('tick several foods and move them to another meal', all(ev(f"st.food.find(f=>f.id==='{i}').ml") == 'dinner' for i in ids))
+    ev("document.querySelectorAll('details.mlgrp').forEach(d=>d.open=true)")
+    for i in ids: pg.locator(f'#view .mchk[value="{i}"]').check()
+    y = ev("(()=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()-1);return iso(x)})()")
+    pg.select_option('#fselto', 'day:' + y); pg.wait_for_timeout(300)
+    R.check('tick foods and move them to another day', all(ev(f"st.food.find(f=>f.id==='{i}').d") == y for i in ids) and ev("st.food.find(f=>f.id===" + repr(ids[0]) + ").ml") == 'dinner')
+    ev(f"st.food.forEach(f=>{{if({ids!r}.includes(f.id))f.d=today()}});save();render()")
 
     R.sec('Meal planner (phone)')
     r = ev("(()=>{st.settings.kcalT=2680;st.settings.protT=220;st.settings.planFor=['cal','pro'];st.settings.fillMeals=['b','l','d','s'];st.mealPlan={};mealWeek=wkStart(today());autoFillB();const D=weekDays(mealWeek).filter(d=>d>=today()).map(d=>dayTotals(d));return D.map(t=>[t.k,t.p])})()")
