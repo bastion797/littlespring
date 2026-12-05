@@ -5,11 +5,13 @@ const SCG=[['water','💧','Water'],['rain','🌧️','Rain'],['wind','🌬️',
 // id, name, group, kind (''=loop, ring=plays now and then, gen=made on the phone), credit
 const SCAPES=[
  ['waves','Waves on the shore','water'],['rowboat','Water lapping a rowboat','water'],['sailboat','Sailboat on calm water','water'],['underwater','Underwater','water'],['whale','Whale song','water'],
+ ['pacific','Crashing Pacific waves','water','','SecureSubset · freesound 817075 · CC0'],['luftrum','Rolling sea waves','water','','Luftrum · freesound 48412 · CC BY 3.0'],['stormsea','Storm at sea','water','','Layered: SecureSubset (CC0) waves, Moodist wind and thunder'],['coast','Windy coast with seagulls','water','','Layered: Luftrum (CC BY 3.0) waves, Moodist wind and seagulls'],
  ['waterfall','Small waterfall','water','','ali-k · freesound 155940 · CC0'],['mstream','Mountain stream','water','','Wikimedia Commons · public domain'],['weir','River weir','water','','Wikimedia Commons · public domain'],
  ['river','River','water'],['droplets','Cave droplets','water'],['fishtank','Fish tank','water','','7778 · freesound 197804 · CC0'],['shower','Shower','water','','Wikimedia Commons · public domain'],
  ['nightrain','Spring night rain','rain','','ali-k · freesound 156049 · CC0'],['heavyrain','Heavy rain','rain'],['heavyrain2','Downpour','rain','','D W · freesound 136971 · CC BY 3.0'],['raintent','Rain on a tent','rain'],
  ['raincar','Rain on a car roof','rain'],['rainumb','Rain on an umbrella','rain'],['rainwin','Rain on a window','rain'],['rainleaves','Rain on leaves','rain'],['gutter','Rain in a gutter','rain','','aldor · Wikimedia Commons · public domain'],
  ['howl','Howling desert wind','wind'],['wind1','Open wind','wind'],['windtrees2','Wind in the trees','wind'],['quietforest','Quiet forest breeze','wind','','Wikimedia Commons · public domain'],
+ ['bushwind','Breeze through bushes','wind','','felix.blume · freesound 711106 · CC0'],['grasswind','Soft wind in the grass','wind','','felix.blume · freesound 217506 · CC0'],['meadowday','Summer meadow','wind','','Layered: felix.blume (CC0) wind and birds, Moodist bees'],['meadownight','Meadow at night','wind','','Layered: felix.blume (CC0) wind, Lisa Redfern crickets (public domain)'],
  ['storm2','Summer thunderstorm','wind','','stephan · Wikimedia Commons · public domain'],['thunder','Distant thunder','wind'],
  ['birds','Forest birds','nature','','sonidosreales245 · freesound 517042 · CC0'],['frogs','Frogs and crickets','nature','','greysound · freesound 32655 · CC0'],['owl','Owl at night','nature','ring'],['jungle','Jungle','nature'],
  ['campfire','Campfire','cozy','','cagancelik · freesound 433783 · CC0'],['fireplace','Fireplace','cozy','','inchadney · freesound 132534 · CC0'],['purr','Cat purring','cozy','','yetcop · freesound 252645 · CC0'],['train','Train ride','cozy','','Wikimedia Commons · public domain'],
@@ -23,7 +25,7 @@ const SC_CREDIT_DEF='Moodist sound library · Pixabay Content License or CC0';
 const SCMIX=[['🏕️','Rainy tent',{raintent:.7,thunder:.25,frogs:.2}],['🌊','Ocean night',{waves:.7,nightrain:.25,brown:.2}],['🌲','Forest morning',{birds:.6,mstream:.45,windtrees2:.3}],
  ['😴','Deep sleep',{brown:.55,nightrain:.45}],['🛕','Temple calm',{bowldeep:.5,voices:.3,chimes:.2}],['🔥','Campfire under the stars',{campfire:.6,frogs:.4,owl:.35}],
  ['🐋','Underwater dream',{underwater:.6,whale:.45}],['🏜️','Desert night',{howl:.45,wind1:.35,campfire:.2}],['⛈️','Storm on the roof',{heavyrain2:.6,storm2:.5,raincar:.25}],
- ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}]];
+ ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}],['🌬️','Stormy coast',{stormsea:.6,coast:.35}],['🌾','Summer meadow',{meadowday:.6,grasswind:.3}]];
 const SX={run:false,master:null,on:{},end:0,iv:null,el:null};
 const scMix=()=>st.settings.mix||(st.settings.mix={});
 const scName=id=>SCAPE[id]?t(SCAPE[id][1]):id;

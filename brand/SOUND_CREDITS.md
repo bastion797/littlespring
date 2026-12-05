@@ -80,3 +80,10 @@ Seamless loops made by `tools/sound/build_scapes.py` (cut, cross-faded end into 
 - Soft choir (`choir.mp3`): jjbbllkk · freesound 530715 · CC0
 
 CC BY 3.0 credit: "Heavy Rain" by D W, freesound.org/s/136971 (via the Muges ambientsounds library). Shown in the app under Mind → Sounds → Sound credits.
+
+### Added in round 3
+- Crashing Pacific waves (`pacific.mp3`): "Crashing Waves - Pacific Ocean" by SecureSubset, freesound.org/s/817075, CC0 (via omarchy-ambient)
+- Rolling sea waves (`luftrum.mp3`): "Waves" by Luftrum, freesound.org/s/48412, CC BY 3.0 (via Blanket)
+- Breeze through bushes (`bushwind.mp3`): felix.blume, freesound.org/s/711106, CC0
+- Soft wind in the grass (`grasswind.mp3`): felix.blume, freesound.org/s/217506, CC0 (via Blanket)
+- Storm at sea, Windy coast with seagulls, Summer meadow, Meadow at night: layered from the sounds above plus Moodist wind, thunder, seagulls and bees, felix.blume birds (freesound 414098, CC0) and "Crickets Chirping At Night" by Lisa Redfern (soundbible, public domain)
