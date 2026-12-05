@@ -33,4 +33,11 @@ addEventListener('resize',()=>{if(!DW.on)dwPlace()});if(window.visualViewport)vi
 V0.addEventListener('click',e=>{if(e.target.closest('[data-act=dwreset]')){delete st.settings.dwPos;save();dwPlace();toast(`${BUDDY} is back at the top right`)}});
 {const _h=vHelp;vHelp=function(){const x=_h.apply(this,arguments);const t=document.querySelector('#view [data-act=helpertog]');if(t&&!document.querySelector('#view [data-act=dwreset]'))t.insertAdjacentHTML('afterend',`<button data-act="dwreset">Move ${BUDDY} back to the top right</button>`);return x}}
 {const _u=helperUpdate;helperUpdate=function(){const x=_u.apply(this,arguments);try{if(!DW.on)dwPlace()}catch(e){}return x}}
-setTimeout(()=>{try{dwPlace()}catch(e){}},1500);
+// put him in his spot as soon as he exists and whenever he reappears (startup, unlocking, coming back to the app)
+const dwSoon=()=>{try{if(!DW.on)dwPlace()}catch(e){}};
+dwSoon();[0,300,1000,2500,5000].forEach(t=>setTimeout(dwSoon,t));
+['load','pageshow','lsunlock','orientationchange'].forEach(t=>addEventListener(t,()=>setTimeout(dwSoon,50)));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(dwSoon,50)});
+{let mo=null;const watch=()=>{const h=document.getElementById('sprighelper');if(!h){setTimeout(watch,200);return}
+ mo=new MutationObserver(()=>{if(!h.hidden&&!h.style.top&&!h.style.bottom)dwSoon()});mo.observe(h,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(dwSoon).observe(document.body,{attributes:true,attributeFilter:['class']})};watch()}
