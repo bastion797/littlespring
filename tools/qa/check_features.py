@@ -86,6 +86,18 @@ def phone(R, browser, base, quick=False):
     R.check('tap Sprig in the garden: he says something in a bubble', ev("(()=>{const q=document.querySelector('.gsprig2 .sprig-say.on');return !!(q&&q.textContent)})()"))
     R.check('no blue tap flash in the garden', ev("getComputedStyle(document.querySelector('.gpanel')).webkitTapHighlightColor") in ('rgba(0, 0, 0, 0)', 'transparent'), ev("getComputedStyle(document.querySelector('.gpanel')).webkitTapHighlightColor"))
 
+    R.sec('Feedback (phone)')
+    show(pg, "go('help')"); pg.wait_for_timeout(300)
+    pg.click('#view [data-act=feedback]'); pg.wait_for_timeout(300)
+    R.check('Help has a feedback button that opens the form', ev("!document.getElementById('fbsheet').hidden"))
+    pg.fill('#fbmsg', 'The garden froze when I tapped the koi')
+    t = ev("fbText()")
+    R.check('feedback includes the message, app version and phone details (no health data)', 'koi' in t['body'] and ev('APP_VER') in t['body'] and 'Phone:' in t['body'] and 'kcal' not in t['body'], t['subject'])
+    ev("FB_TO='test@example.com';fbOpen()"); pg.wait_for_timeout(200)
+    R.check('with an address set, it offers to write the email', pg.locator('#fbsheet [data-fb=send]').count() == 1)
+    ev("FB_TO='';backInside()")
+    R.check('Back closes the feedback form', ev("document.getElementById('fbsheet').hidden"))
+
     R.sec('Vacation mode (phone)')
     show(pg, "meSecOpen.vac=true;go('me')"); pg.wait_for_timeout(300)
     nb = ev("(()=>{nfSet('water',true);nfSet('meals',true);return natPlan().length})()")

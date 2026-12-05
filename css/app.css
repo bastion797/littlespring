@@ -996,3 +996,10 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 .vac-box{max-width:440px;width:100%;text-align:center}
 .vac-art{width:min(320px,80%);height:auto;border-radius:22px;display:block;margin:0 auto 12px}
 .vac-box h1{margin:0 0 6px}.vac-box p{margin:0 0 10px;font-size:17px}.vac-box .lab{font-size:14px;margin-bottom:16px}
+
+/* feedback sheet */
+#fbsheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:36;display:flex;align-items:flex-end;justify-content:center}
+#fbsheet[hidden]{display:none}
+#fbsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
+.fb-top{display:flex;align-items:center;gap:10px;margin-top:6px}.fb-dew{width:56px;height:56px;object-fit:contain;flex:none}
+#fbsheet textarea{width:100%;min-height:110px}
