@@ -406,9 +406,13 @@ def dewey(R, browser, base):
     pg.mouse.up(); pg.wait_for_timeout(300)
     b2 = pg.locator('#sprighelper .sh-sprig').bounding_box()
     R.check('hold and drag moves him, without opening the menu', b2['x'] < 120 and b2['y'] > 350 and pg.evaluate("document.getElementById('qa').hidden"), b2)
+    # watch every frame from the very start, to catch him showing anywhere else first
+    pg.add_init_script("""window.__dwSeen=[];(function f(){const h=document.getElementById('sprighelper');if(h&&!h.hidden&&getComputedStyle(h).visibility!=='hidden'&&getComputedStyle(h).display!=='none'){const r=h.querySelector('.sh-sprig').getBoundingClientRect();if(r.width)__dwSeen.push([Math.round(r.x),Math.round(r.y)])}if(__dwSeen.length<400)requestAnimationFrame(f)})()""")
     pg.reload(); pg.wait_for_timeout(2500); clean(pg)
     b3 = pg.locator('#sprighelper .sh-sprig').bounding_box()
     R.check('he stays where you put him after reopening', abs(b3['x'] - b2['x']) < 4 and abs(b3['y'] - b2['y']) < 12, [b2, b3])
+    seen = pg.evaluate("__dwSeen")
+    R.check('after reopening he never shows in another spot first, even for a moment', bool(seen) and all(abs(sx - b3['x']) < 4 and abs(sy - b3['y']) < 12 for sx, sy in seen), seen[:5])
     pg.locator('#sprighelper .sh-sprig').click(force=True); pg.wait_for_timeout(400)
     R.check('a tap still opens his menu', not pg.evaluate("document.getElementById('qa').hidden"))
     R.check('no errors', not errs, errs)

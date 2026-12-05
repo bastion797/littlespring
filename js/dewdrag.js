@@ -8,11 +8,11 @@ function dwBounds(){const h=document.getElementById('sprighelper'),b=h&&h.queryS
 // put Dewey's picture at (x, y); without numbers, use the saved spot or the default
 function dwPlace(x,y){const h=document.getElementById('sprighelper');if(!h||h.hidden)return;const B=dwBounds();if(!B)return;
  const btn=h.querySelector('.sh-sprig');if(btn.classList.contains('sprig-hold'))btn.classList.remove('sprig-hold'); // holding him now moves him
- if(x==null){const P=st.settings.dwPos;if(P){x=B.x0+P.fx*(B.x1-B.x0);y=B.y0+P.fy*(B.y1-B.y0)}else{x=B.x1-2;y=B.top}}
+ if(x==null){let P=st.settings&&st.settings.dwPos;if(!P)try{P=JSON.parse(localStorage.getItem('ls_dwpos')||'null')}catch(e){}if(P){x=B.x0+P.fx*(B.x1-B.x0);y=B.y0+P.fy*(B.y1-B.y0)}else{x=B.x1-2;y=B.top}}
  x=Math.min(B.x1,Math.max(B.x0,x));y=Math.min(B.y1,Math.max(B.y0,y));DW.bx=x;DW.by=y;
  const right=x+B.bw/2>B.W/2,topH=y+B.bh/2<B.H/2,s=h.style;
  h.classList.toggle('dw-right',right);h.classList.toggle('dw-top',topH);
- s.left=right?'auto':x+'px';s.right=right?(B.W-x-B.bw)+'px':'auto';s.top=topH?y+'px':'auto';s.bottom=topH?'auto':(B.H-y-B.bh)+'px'}
+ s.left=right?'auto':x+'px';s.right=right?(B.W-x-B.bw)+'px':'auto';s.top=topH?y+'px':'auto';s.bottom=topH?'auto':(B.H-y-B.bh)+'px';h.classList.add('dw-ok')}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('#sprighelper .sh-sprig');if(!b||e.button>0)return;
  DW.id=e.pointerId;DW.sx=e.clientX;DW.sy=e.clientY;DW.ox=DW.bx;DW.oy=DW.by;DW.on=false;clearTimeout(DW.t);
  DW.t=setTimeout(()=>dwStart(b),280)},true);
@@ -23,7 +23,7 @@ document.addEventListener('pointermove',e=>{if(DW.id!==e.pointerId)return;const 
  e.preventDefault();dwPlace(DW.ox+dx,DW.oy+dy)},{passive:false});
 function dwEnd(e){if(DW.id!==e.pointerId)return;clearTimeout(DW.t);DW.id=null;if(!DW.on)return;DW.on=false;DW.just=Date.now();
  document.getElementById('sprighelper').classList.remove('dw-drag');const B=dwBounds();
- if(B){st.settings.dwPos={fx:B.x1>B.x0?(DW.bx-B.x0)/(B.x1-B.x0):0,fy:B.y1>B.y0?(DW.by-B.y0)/(B.y1-B.y0):0};save()}}
+ if(B){st.settings.dwPos={fx:B.x1>B.x0?(DW.bx-B.x0)/(B.x1-B.x0):0,fy:B.y1>B.y0?(DW.by-B.y0)/(B.y1-B.y0):0};save();try{localStorage.setItem('ls_dwpos',JSON.stringify(st.settings.dwPos))}catch(e){}}}
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,dwEnd,true));
 // a drag isn't a tap
 document.addEventListener('click',e=>{if(Date.now()-DW.just<450&&e.target.closest('#sprighelper')){e.stopPropagation();e.preventDefault()}},true);
@@ -38,6 +38,9 @@ const dwSoon=()=>{try{if(!DW.on)dwPlace()}catch(e){}};
 dwSoon();[0,300,1000,2500,5000].forEach(t=>setTimeout(dwSoon,t));
 ['load','pageshow','lsunlock','orientationchange'].forEach(t=>addEventListener(t,()=>setTimeout(dwSoon,50)));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(dwSoon,50)});
+// place him the moment he's made, before he's drawn, so he never shows in the old corner first
+{const _he=helperEl;helperEl=function(){const had=document.getElementById('sprighelper'),h=_he.apply(this,arguments);if(!had)try{dwPlace()}catch(e){}return h}}
+setTimeout(()=>{const h=document.getElementById('sprighelper');if(h)h.classList.add('dw-ok')},4000); // never stay invisible
 {let mo=null;const watch=()=>{const h=document.getElementById('sprighelper');if(!h){setTimeout(watch,200);return}
  mo=new MutationObserver(()=>{if(!h.hidden&&!h.style.top&&!h.style.bottom)dwSoon()});mo.observe(h,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(dwSoon).observe(document.body,{attributes:true,attributeFilter:['class']})};watch()}

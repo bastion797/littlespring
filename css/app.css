@@ -1116,3 +1116,6 @@ details.scmine{margin:2px 4px}details.scmine summary{min-height:36px;display:fle
 .dbgtool .lab{font-size:12px;font-weight:400}
 .dbgios{justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.dbgios>span{display:flex;flex-direction:column}.dbgios .lab{font-size:12px}.dbgios select{flex:none;max-width:46%}
 body.dbg-outline *{outline:1px solid rgba(255,0,120,.45)!important}
+
+/* Dewey stays invisible until he's in his saved spot */
+#sprighelper:not(.dw-ok){visibility:hidden}
