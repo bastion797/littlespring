@@ -34,3 +34,49 @@ shimmer-short-sparkle (sparkle), props-drip (water), time-countdown (countdown),
 
 ## Startup song
 `sfx-splash.mp3` is a 4-second tune composed for Littlespring from CC0 samples in SFX Kit: the `tone-step-1` marimba note re-pitched for the melody and bass (C · E · G · C, A · G · E · G, A · D, ending on a C chord), a `tone-ding` small-bell strum on the last chord, and a soft `shimmer-short-soft` sparkle. Built by `brand/startup-song.py`.
+
+## Sounds mixer (snd/scape/)
+Seamless loops made by `tools/sound/build_scapes.py` (cut, cross-faded end into start, levels matched). Noise and binaural tones are generated in the app.
+
+- Waves on the shore (`waves.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Water lapping a rowboat (`rowboat.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Sailboat on calm water (`sailboat.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Underwater (`underwater.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Whale song (`whale.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Small waterfall (`waterfall.mp3`): ali-k · freesound 155940 · CC0
+- Mountain stream (`mstream.mp3`): Wikimedia Commons · public domain
+- River weir (`weir.mp3`): Wikimedia Commons · public domain
+- River (`river.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Cave droplets (`droplets.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Fish tank (`fishtank.mp3`): 7778 · freesound 197804 · CC0
+- Shower (`shower.mp3`): Wikimedia Commons · public domain
+- Spring night rain (`nightrain.mp3`): ali-k · freesound 156049 · CC0
+- Heavy rain (`heavyrain.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Downpour (`heavyrain2.mp3`): D W · freesound 136971 · CC BY 3.0
+- Rain on a tent (`raintent.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Rain on a car roof (`raincar.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Rain on an umbrella (`rainumb.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Rain on a window (`rainwin.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Rain on leaves (`rainleaves.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Rain in a gutter (`gutter.mp3`): aldor · Wikimedia Commons · public domain
+- Howling desert wind (`howl.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Open wind (`wind1.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Wind in the trees (`windtrees2.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Quiet forest breeze (`quietforest.mp3`): Wikimedia Commons · public domain
+- Summer thunderstorm (`storm2.mp3`): stephan · Wikimedia Commons · public domain
+- Distant thunder (`thunder.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Forest birds (`birds.mp3`): sonidosreales245 · freesound 517042 · CC0
+- Frogs and crickets (`frogs.mp3`): greysound · freesound 32655 · CC0
+- Owl at night (`owl.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Jungle (`jungle.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Campfire (`campfire.mp3`): cagancelik · freesound 433783 · CC0
+- Fireplace (`fireplace.mp3`): inchadney · freesound 132534 · CC0
+- Cat purring (`purr.mp3`): yetcop · freesound 252645 · CC0
+- Train ride (`train.mp3`): Wikimedia Commons · public domain
+- Deep singing bowl (`bowldeep.mp3`): buddhassoundofsilence · freesound 521549 · CC0
+- Singing bowl (`bowl2.mp3`): Moodist sound library (github.com/remvze/moodist), Pixabay Content License or CC0
+- Wind chimes (`chimes.mp3`): smand · freesound 525052 · CC0
+- Ethereal voices (`voices.mp3`): sanctuarymuch · freesound 273643 · CC0
+- Soft choir (`choir.mp3`): jjbbllkk · freesound 530715 · CC0
+
+CC BY 3.0 credit: "Heavy Rain" by D W, freesound.org/s/136971 (via the Muges ambientsounds library). Shown in the app under Mind → Sounds → Sound credits.
