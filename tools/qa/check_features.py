@@ -111,8 +111,11 @@ def phone(R, browser, base, quick=False):
     ev("window.__night=lsNight;lsNight=()=>true"); ev("helperEl();helperPose()"); pg.wait_for_timeout(100); h = ev("document.querySelector('#sprighelper .sh-sprig img').src.split('/').pop()")
     show(pg, "go('garden')"); pg.wait_for_timeout(1800)
     r = ev("[" + repr(h) + ",(document.querySelector('.gdewey')||{}).src,(document.querySelector('.gsprig2 .s-idle')||{}).src]")
+    ev("document.querySelector('.gsprig2 .sprig-av').click()"); pg.wait_for_timeout(300)
+    zz = ev("(document.querySelector('.gsprig2 .s-act')||{}).src||''")
     ev("lsNight=__night")
-    R.check('at night Dewey sleeps (helper and garden) and Sprig sleeps in the garden', 'buddy-sleep' in r[0] and 'buddy-sleep' in (r[1] or '') and 'anim-sleep' in (r[2] or ''), r)
+    R.check('tap sleeping Sprig: he mumbles in his sleep instead of cheering', 'anim-sleeptalk' in zz, zz)
+    R.check('at night Dewey sleeps (helper and garden) and Sprig sleeps in the garden', 'buddy-sleep' in r[0] and 'buddy-sleep' in (r[1] or '') and 'anim-sleepnight' in (r[2] or ''), r)
 
     R.sec('Notifications (phone)')
     r = ev("""(()=>{['water','meals','bed','mood','weigh'].forEach(k=>nfSet(k,true));st.settings.deskOn=true;st.settings.brkEvery=15;save();const L=natPlan(),ids=L.map(n=>n.id);return {n:L.length,dupes:ids.length-new Set(ids).size,move:L.filter(n=>n.id>=1000&&n.id<1500).length}})()""")

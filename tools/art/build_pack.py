@@ -72,6 +72,11 @@ def save_still(im, name, q=82):
     im.save(ART / f'{name}.webp', 'WEBP', quality=q, method=6)
 
 
+# Sprig's animations (same framing as his existing anim-*.webp: 400 px, pot 280 px wide at y = 980 in the 1024 frames)
+SPRIG = {'yawn': ('anim-yawn', 140), 'sleep-night': ('anim-sleepnight', 200), 'sleep-talk': ('anim-sleeptalk', 140)}
+SPRIG_CROP = (14, 22, 1009, 1017)
+
+
 def main(pack):
     pack = Path(pack); ART.mkdir(parents=True, exist_ok=True); made = []
     frames = {m: steady([key(f) for f in sorted((pack / m).glob('*.png'))]) for m in MOVES if (pack / m).is_dir()}
@@ -83,6 +88,11 @@ def main(pack):
             F[0].save(ART / f'buddy-{m}.webp', 'WEBP', save_all=True, append_images=F[1:], duration=d, loop=0, quality=80, method=6)
             save_still(F[0] if m != 'popin' else F[-1], f'buddy-{m}-poster')
             made.append(f'buddy-{m} ({len(F)} frames)')
+    for folder, (name, ms) in SPRIG.items():
+        if not (pack / folder).is_dir(): continue
+        F = [f.crop(SPRIG_CROP).resize((400, 400), Image.LANCZOS) for f in steady([key(x) for x in sorted((pack / folder).glob('*.png'))])]
+        F[0].save(ART / f'{name}.webp', 'WEBP', save_all=True, append_images=F[1:], duration=ms, loop=0, quality=80, method=6)
+        save_still(F[0], f'{name}-poster'); made.append(f'{name} ({len(F)} frames)')
     # switch on the new talking poses in the app
     tp = sorted(m for m in frames if m.startswith('talk-'))
     if tp:
