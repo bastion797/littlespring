@@ -30,7 +30,7 @@ const GTIPS=[['Drink a glass of water before each meal. Easy win!','Water before
 function deweyTip(){const v=st.settings.pv||{},n=Math.floor(new Date(today()+'T12:00')/864e5),fresh=DTIPS.filter(t=>!v[t[0]]);
  if(fresh.length){const t=fresh[n%fresh.length];return{t:t[1],short:t[2],p:t[3]}}const g=GTIPS[n%GTIPS.length];return{t:g[0],short:g[1],p:null}}
 function tipCardHTML(){if(st.settings.noTip||!st.settings.welcomed)return'';const T=deweyTip();if(st.settings.tipDone===today())return'';
- return`<div class="card wide tipcard"><img src="${T.p?teachImg(T.p):BUDDY_IMG}" alt="" class="tipimg"><div style="flex:1;min-width:0"><div class="lab">${esc(BUDDY)}’s tip of the day</div><p style="margin:2px 0 6px">${esc(T.t)}</p>
+ return`<div class="card wide tipcard"><img src="${buddyNight()&&DEWEY_ART?buddyArt('sleep'):T.p?teachImg(T.p):BUDDY_IMG}" alt="" class="tipimg"><div style="flex:1;min-width:0"><div class="lab">${esc(BUDDY)}’s tip of the day</div><p style="margin:2px 0 6px">${esc(T.t)}</p>
  <div class="row" style="gap:6px;flex-wrap:wrap">${T.p?`<button class="pri" data-act="tipgo">Show me</button>`:''}<button class="ghost" data-act="tipok">${T.p?'Later':'Thanks!'}</button></div></div></div>`}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
  if(a==='tipgo'){const T=deweyTip();st.settings.tipDone=today();save();gsShow(T.p);return}
@@ -90,7 +90,7 @@ function checkinHTML(){if(!recapShow()||st.settings.ciSeen===wgNextWs())return''
  const l2=R.sh!=null?`🌙 ${R.sh.toFixed(1)} hours of sleep a night${R.mood!=null?`, mood mostly ${MOODW[Math.round(R.mood)]}`:''}.`:R.mood!=null?`🙂 Mood mostly ${MOODW[Math.round(R.mood)]}.`:'🌙 No sleep logged. Try it this week!';
  const l3=R.fd?`🥗 Food logged on ${R.fd} day${R.fd===1?'':'s'}${R.prot!=null?`, ${R.prot} g protein a day`:''}.`:'🥗 No food logged yet. Even rough logging helps.';
  const S=wgSuggest(),g=S[(+st.settings.wgPick||0)%S.length];
- return`<div class="card wide cicard"><div class="ci-top"><img src="${DEWEY_ART?'img/art/buddy-read.webp':BUDDY_IMG}" alt="" class="tipimg"><div><div class="lab">${fmtD(ws)} – ${fmtD(we)}</div><h3 style="margin:2px 0 0">${esc(BUDDY)}’s weekly check-in</h3></div></div>
+ return`<div class="card wide cicard"><div class="ci-top"><img src="${DEWEY_ART?buddyArt(buddyNight()?'sleep':'read'):BUDDY_IMG}" alt="" class="tipimg"><div><div class="lab">${fmtD(ws)} – ${fmtD(we)}</div><h3 style="margin:2px 0 0">${esc(BUDDY)}’s weekly check-in</h3></div></div>
  <ul class="cilines"><li>${esc(l1)}</li><li>${esc(l2)}</li><li>${esc(l3)}</li></ul>
  <div class="cigoal"><span class="lab">A goal for next week</span><b>🎯 ${esc(g.t)}</b></div>
  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button class="pri" data-act="wgset">Make it my goal</button><button data-act="wgother">Another idea</button><button class="ghost" data-act="recap">Full week in review</button><button class="ghost" data-act="wgskip">Not now</button></div></div>`}
@@ -104,7 +104,7 @@ recapCardHTML=function(){return checkinHTML()+goalCardHTML()};
 /* ---------- garden visits ---------- */
 let gvT=0;
 function gardenVisitAdd(){if(tab!=='garden'||typeof gArea==='undefined'||gArea!=='main')return;clearTimeout(gvT);gvT=setTimeout(()=>{const P=document.querySelector('#gscroll .gpanel[data-area=main]');if(!P||P.querySelector('.gbonus,.gdewey'))return;
- if(DEWEY_ART)P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="img/art/buddy-read.webp" alt="${esc(BUDDY)} reading" style="left:18%;top:56%;width:9%">`);
+ if(DEWEY_ART)P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="${buddyArt(buddyNight()?'sleep':'read')}" alt="${esc(BUDDY)} ${buddyNight()?'asleep':'reading'}" style="left:18%;top:56%;width:9%">`);
  const S=st.settings;if(S.gLeafDay===today())return;let r=S.gLeafRoll;if(!r||r.d!==today()){r={d:today(),y:Math.random()<.6};S.gLeafRoll=r;save()}if(!r.y)return;
  const x=12+Math.random()*70,y=18+Math.random()*40;P.insertAdjacentHTML('beforeend',`<button class="gbonus" data-act="gleaf" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="A bonus leaf! Tap to catch it">🍃</button>`)},500)}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gleaf]');if(!b)return;const S=st.settings;if(S.gLeafDay===today())return;const n=3+Math.floor(Math.random()*6);S.gLeafDay=today();const G=GD();G.bonus=(+G.bonus||0)+n;save();

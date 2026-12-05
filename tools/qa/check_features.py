@@ -55,6 +55,16 @@ def phone(R, browser, base, quick=False):
     R.check('tapping the helper opens quick add + help', ev("!!document.querySelector('#qabox .sph-grid')"))
     ev('qaClose()')
 
+    R.sec('Sleeping time (phone)')
+    r = ev("""(()=>{const R={};const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
+      const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};
+      R.a=test(1,0,'23:00');R.b=test(12,0,'23:00');R.c=test(22,0,'21:30');R.d=test(7,0,'21:30');R.e=test(23,30,'23:00');delete st.settings.bedT;return R})()""")
+    R.check('sleeping time follows your bedtime until 6 AM', r == {'a': True, 'b': False, 'c': True, 'd': False, 'e': True}, r)
+    ev("window.__night=lsNight;lsNight=()=>true"); show(pg, "go('garden')"); pg.wait_for_timeout(1800)
+    r = ev("[document.querySelector('#sprighelper .sh-sprig img').src.split('/').pop(),(document.querySelector('.gdewey')||{}).src,(document.querySelector('.gsprig2 .s-idle')||{}).src]")
+    ev("lsNight=__night")
+    R.check('at night Dewey sleeps (helper and garden) and Sprig sleeps in the garden', 'buddy-sleep' in r[0] and 'buddy-sleep' in (r[1] or '') and 'anim-sleep' in (r[2] or ''), r)
+
     R.sec('Notifications (phone)')
     r = ev("""(()=>{['water','meals','bed','mood','weigh'].forEach(k=>nfSet(k,true));st.settings.deskOn=true;st.settings.brkEvery=15;save();const L=natPlan(),ids=L.map(n=>n.id);return {n:L.length,dupes:ids.length-new Set(ids).size,move:L.filter(n=>n.id>=1000&&n.id<1500).length}})()""")
     R.check('reminder ids never clash', r['dupes'] == 0, r)

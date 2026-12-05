@@ -133,11 +133,12 @@ function gtint(){const t=typeof homeTime==='function'?homeTime():'day';return`<i
 function mainPanel(small){const g=gstate(),look=lookNow(),snow=SNOWY.has(look),fresh=new Set(g.fresh);
  const L=Object.values(g.spot).filter(Boolean).map(id=>{const n='deco-'+id+(snow&&GDATA.layers['deco-'+id]?'':'');return glayer('deco-'+id,fresh.has(id)?'grow':'').replace(`img/garden/deco-${id}.webp`,`img/garden/deco-${id}${snow?'-snow':''}.webp`)}).join('');
  return`<div class="gpanel" data-area="main" role="group" aria-label="Sprig’s garden, ${esc(LOOKN[look]||look)} look"><img class="gbase" src="img/garden/garden-${look}.webp" alt="" draggable="false">${L}${small?'':gtint()}
-  ${small?'':`${sprigLightSVG(look)}<div class="gsprig2">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(120):''}</div>`}</div>`}
+  ${small?'':`${sprigLightSVG(look)}<div class="gsprig2">${typeof sprigAvatarHTML==='function'?(typeof lsNight==='function'&&lsNight()?sprigAvatarHTML(120).replace('anim-idle.webp',SPRIG_NIGHT):sprigAvatarHTML(120)):''}</div>`}</div>`}
 function areaPanel(a,c){const L=a.show(c).map(n=>glayer(n)).join('');
  return`<div class="gpanel" data-area="${a.id}" role="img" aria-label="${esc(a.n)}"><img class="gbase" src="img/garden/exp-${a.id}.webp" alt="" draggable="false" loading="lazy">${L}${a.extra?a.extra(c):''}${a.id==='meadow'?'':gtint()}</div>`}
 // Sprig's lighting in the garden: a gentle color cast measured from each look's painting, plus the time of day
 const GLIGHT={"autumn": [1.0, 0.867, 0.727], "birthday": [1.0, 0.994, 0.809], "default": [0.999, 1.0, 0.836], "halloween": [1.0, 0.878, 0.747], "holidays": [1.0, 0.932, 0.957], "july4": [1.0, 0.946, 0.803], "lunarny": [1.0, 0.945, 0.779], "newyear": [1.0, 0.931, 0.964], "spring": [1.0, 0.971, 0.85], "springfest": [1.0, 0.988, 0.818], "stpatricks": [0.971, 1.0, 0.796], "summer": [0.941, 1.0, 0.785], "thanksgiving": [1.0, 0.89, 0.718], "valentines": [1.0, 0.92, 0.773], "winter": [1.0, 0.981, 0.996]};   // light color per look, measured from each painting (multipliers for R, G, B)
+const SPRIG_NIGHT='anim-sleep.webp';   // Sprig asleep in the garden at night (art pack 12 replaces this)
 const GTIME={dawn:[1,.94,.9],day:[1,1,1],sunset:[1,.84,.72],night:[.58,.64,.86]};
 function sprigLight(look){const t=typeof homeTime==='function'?homeTime():'day',a=GLIGHT[look]||GLIGHT.default||[1,1,1],m=GTIME[t]||[1,1,1];return a.map((v,i)=>+(v*m[i]).toFixed(3))}
 function sprigLightSVG(look){const[r,g,b]=sprigLight(look);return`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="glight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0"/></filter></svg>`}

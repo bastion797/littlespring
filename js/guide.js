@@ -5,7 +5,9 @@ const DEWEY_ART=true;   // Dewey's art (pack 9) is in img/art
 // Dewey's moves: idle talk wave point cheer read think sleep popin. Still pictures when motion is turned off.
 const buddyArt=m=>DEWEY_ART?`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-poster':''}.webp`:'img/art/anim-idle.webp';
 const BUDDY_IMG=buddyArt('idle'),BUDDY=DEWEY_ART?'Dewey':'Sprig';
-const buddyNight=()=>{const h=new Date().getHours();return h>=23||h<5};
+// Sleeping time: from your bedtime (Mind → Habits → Evening wind-down, 11 PM if not set) until 6 AM
+let lsNight=()=>{const b=(typeof bedT==='function'?bedT():'23:00').split(':').map(Number),bt=b[0]*60+b[1],n=new Date(),now=n.getHours()*60+n.getMinutes(),span=(360-bt+1440)%1440||1440;return (now-bt+1440)%1440<span};
+let buddyNight=()=>lsNight();
 // Talking poses for each part of the app (art pack 11). Only poses listed here are used; the rest fall back to the plain talk.
 const BUDDY_HAVE=new Set(['talk-body','talk-eat','talk-garden','talk-hub','talk-me','talk-mind','talk-sleepy','talk-train']);
 const TALKAREA={home:'',workout:'train',plan:'train',library:'train',history:'train',progress:'train',timer:'train',food:'eat',meals:'eat',body:'body',mind:'mind',hub:'hub',report:'hub',me:'me',help:'me',changes:'me',garden:'garden'};
@@ -155,7 +157,7 @@ function sprigHelpOpen(view){bView=view||'menu';if(typeof qaOpen==='function')qa
 function sprigHelpClose(){if(typeof qaClose==='function')qaClose()}
 {const _qr=qaRender;qaRender=function(){_qr.apply(this,arguments);if(qaMode!=='menu')return;const b=document.getElementById('qabox');if(!b)return;
  const L=gsSteps(),next=L.find(s=>{try{return!s.done()}catch(e){return false}});
- b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${buddyArt(bView==='menu'?talkPose():'think')}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
+ b.insertAdjacentHTML('afterbegin',`<div class="sph-top"><img src="${buddyArt(bView==='menu'||buddyNight()?talkPose():'think')}" alt="" class="sph-sprig"><div class="sph-bubble">${buddySay(bView)}</div></div>${bView==='next'&&next?`<button class="pri wide" data-sp="step" data-id="${next.id}" style="margin-bottom:10px">Show me</button>`:''}`);
  b.insertAdjacentHTML('beforeend',`<div class="lab" style="margin:14px 0 6px">Need help?</div><div class="sph-grid"><button data-sp="next">What should I do next?</button><button data-sp="today">What should I do today?</button><button data-sp="guide">Getting-started guide</button><button data-sp="help">Where do I find…?</button></div>
  <div class="lab" style="margin:12px 0 6px">Show me how to</div><div class="scrollx" style="gap:6px">${[['Log food','food'],['Log weight','weight'],['Start a workout','workout'],['Log sleep','sleep'],['Add a habit','habit'],['Plan meals','meals']].map(([l,id])=>`<button class="chip" data-sp="step" data-id="${id}">${l}</button>`).join('')}</div>
  ${st.settings.noHelper?'':`<button class="ghost wide" data-sp="hidehelper" style="margin-top:10px">Hide ${BUDDY} (use a + button instead)</button>`}`);bView='menu'}}
@@ -190,8 +192,8 @@ const HTIPS={
 function hKey(){const m={meals:typeof mealMode!=='undefined'&&mealMode,body:typeof bodyMode!=='undefined'&&bodyMode,mind:typeof mindMode!=='undefined'&&mindMode}[tab];return m?tab+':'+m:tab}
 let hT=null,hLast=0,hKeyPrev='';
 function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h=document.createElement('div');h.id='sprighelper';
- h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${DEWEY_ART&&!sessionStorage.getItem('ls_pop')?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
- if(DEWEY_ART&&!sessionStorage.getItem('ls_pop')){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
+ h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
+ if(DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
  h.addEventListener('click',e=>{if(e.target.closest('.sh-sprig,.sh-bubble')){helperSay(null);sprigHelpOpen()}});return h}
 function helperRest(){return buddyArt(buddyNight()?'sleep':'idle')}
 let hPop=0;
