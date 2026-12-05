@@ -1119,3 +1119,8 @@ body.dbg-outline *{outline:1px solid rgba(255,0,120,.45)!important}
 
 /* Dewey stays invisible until he's in his saved spot */
 #sprighelper:not(.dw-ok){visibility:hidden}
+/* barcode scanner (and Dewey's help sheet): fit above the keyboard so the box you type in stays in view */
+#scan{height:var(--vvh,100dvh);bottom:auto;overscroll-behavior:contain}
+#scan .box{max-height:calc(var(--vvh,100dvh) - 32px);overscroll-behavior:contain}
+#sphelp{height:var(--vvh,100dvh);bottom:auto}
+#sphelp .box{max-height:min(85vh,calc(var(--vvh,100dvh) - 16px))}

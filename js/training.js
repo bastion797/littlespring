@@ -249,7 +249,7 @@ async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)ret
 function renderScan(){const s=scanItem;$('#scanR').innerHTML=`<div class="card" style="box-shadow:none;background:var(--page)"><b>${esc(s.name)}</b>
  <p class="lab" style="margin:4px 0 8px">Per ${s.per==='serving'?'serving'+(s.ss?' ('+esc(s.ss)+')':''):'100 g'}: ${Math.round(s.k)} kcal · ${s.p!=null?Math.round(s.p*10)/10+' g protein':'protein unknown'}</p>
  <label class="f"><span>How much? (${s.per==='serving'?'servings':'× 100 g'})</span><input id="scanQ" inputmode="decimal" value="1"></label><button class="pri wide" id="scanAdd">Add to food log</button></div>`;
- $('#scanAdd').onclick=()=>{const q=num($('#scanQ').value)||1;addFood({id:nid(),d:foodDay||today(),n:s.name,k:Math.round(s.k*q),p:Math.round((s.p||0)*q*10)/10,...(s.nm?nutObj(s.n100,s.nm*q):{})});save();closeScan();toast('Added '+s.name);if(tab==='body')render()}}
+ $('#scanAdd').onclick=()=>{const q=num($('#scanQ').value)||1;addFood({id:nid(),d:foodDay||today(),n:s.name,k:Math.round(s.k*q),p:Math.round((s.p||0)*q*10)/10,...(s.nm?nutObj(s.n100,s.nm*q):{})});save();closeScan();toast('Added '+s.name);render()}}
 $('#scanX').onclick=closeScan;$('#scanF').onsubmit=e=>{e.preventDefault();stopScan();lookup($('#scanC').value)};
 
 V0.addEventListener('click',async ev=>{

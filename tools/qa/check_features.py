@@ -251,6 +251,13 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "go('food')", 700)
+    ev("openScan();scanItem={name:'QA Tortillas',per:'serving',k:100,p:2.9,ss:'1 tortilla',nm:.32,n100:[50,2,8,1,500,0]};renderScan()")
+    pg.fill('#scanQ', '2'); pg.click('#scanAdd'); pg.wait_for_timeout(500)
+    R.check('a scanned barcode food is added and shows in the food log right away', ev("st.food.some(f=>f.n==='QA Tortillas'&&f.k===200)") and 'QA Tortillas' in ev("document.getElementById('view').textContent"))
+    ev("document.documentElement.style.setProperty('--vvh','400px');openScan()"); pg.wait_for_timeout(200)
+    R.check('the barcode window fits above the keyboard', ev("document.getElementById('scan').getBoundingClientRect().height") == 400, ev("document.getElementById('scan').getBoundingClientRect().height"))
+    ev("closeScan();document.documentElement.style.removeProperty('--vvh');st.food=st.food.filter(f=>f.n!=='QA Tortillas');save()")
     show(pg, "mindMode='sounds';go('mind')", 600)
     swipe = """(sel=>{const el=document.querySelector(sel),r=el.getBoundingClientRect(),x=r.left+r.width*.7,y=r.top+r.height/2;
       const mk=(type,cx)=>{const t=new Touch({identifier:1,target:el,clientX:cx,clientY:y});el.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type==='touchend'?[]:[t],changedTouches:[t]}))};
