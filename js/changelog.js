@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['11.29','2026-12-04','App lock setting shows correctly',['The “stay unlocked” box now shows the time you saved, plus a line confirming what’s saved on the phone']],
  ['11.28','2026-12-04','Move several foods at once',['Tick foods in your log, then move them all to another meal or delete them together']],
  ['11.27','2026-12-04','Fixes: data kept on restart',['Health Connect remembers when it last read, so it doesn’t re-read everything each time you open the app','Weigh-ins you delete stay deleted, even if they came from Health Connect or an import','Heart-rate readings taken with the camera keep their source']],
  ['11.26','2026-12-04','Fixes: garden and app lock',['Garden decorations you buy are kept after the app restarts (they were being lost on every restart)','Android: “stay unlocked” timing fixed, and the lock can no longer be skipped by leaving while the fingerprint or PIN screen is open','The app lock timing you pick shows correctly after saving']],
