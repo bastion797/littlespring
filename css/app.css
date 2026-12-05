@@ -1006,3 +1006,8 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 /* header tagline: break into two even lines ("Grow a little / every day") instead of leaving one word alone */
 header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 @media (max-width:340px){header.top #sync{display:none}}
+
+/* search filters (fold away) */
+.uxfil{margin:8px 0 2px}.uxfil>summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.uxfil>summary::after{content:'▾';font-size:12px;opacity:.7}.uxfil[open]>summary::after{content:'▴'}
+.uxfil .row{gap:6px;flex-wrap:wrap;margin:4px 0 6px}.uxfil .chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}

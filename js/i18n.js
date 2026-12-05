@@ -21,6 +21,8 @@ function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)
  return r==null?raw:m[1]+r+m[3]}
 function i18nCompile(D){const P={byFirst:{},any:[]};
  for(const[k,v]of Object.entries(D)){if(!/\{[xn]\}/.test(k)||!v)continue;const esc=k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{x\}/g,'(.+?)').replace(/\{n\}/g,'(\\d[\\d,.]*)').replace(/\\\{/g,'{');
+  // a pattern needs enough real words of its own, so “{x} of {x}” can't grab any sentence that has “of” in it
+  const lit=k.replace(/\{[xn]\}/g,'').replace(/[^A-Za-z]/g,''),xs=(k.match(/\{x\}/g)||[]).length;if(xs&&lit.length<(xs>1||/^\{x\}.*\{x\}$/.test(k)?10:5))continue;
   let re;try{re=new RegExp('^'+esc+'$')}catch(e){continue}const first=k.slice(0,k.search(/\s|$/)),o={re,tr:v};if(/\{[xn]\}/.test(first))P.any.push(o);else(P.byFirst[first]=P.byFirst[first]||[]).push(o)}
  return P}
 

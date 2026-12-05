@@ -13,11 +13,14 @@ done = D / 'done.json'
 M = json.loads(done.read_text()) if done.exists() else {}
 keys = json.loads((ROOT / 'tools/i18n/keys.json').read_text())
 for f in sorted(D.glob('*.tsv')):
+    km = keys
+    if f.stem.startswith('miss-'):  # batch against a leftover list from check.py: miss-N.tsv uses miss-keys-N.json
+        km = json.loads((D / f'miss-keys-{f.stem.split("-")[1]}.json').read_text())
     for line in f.read_text().splitlines():
         if '\t' not in line: continue
         i, tr = line.split('\t', 1)
         if tr.strip() in ('', '-'): continue
-        M[keys[int(i)]] = tr
+        M[km[int(i)]] = tr
     f.rename(f.with_suffix('.tsv.merged'))
 done.write_text(json.dumps(M, ensure_ascii=False, indent=0, sort_keys=True))
 (ROOT / 'i18n' / f'{lang}.json').write_text(json.dumps(M, ensure_ascii=False, separators=(',', ':'), sort_keys=True))

@@ -1,0 +1,432 @@
+1	{n} semanas seguidas cumpliendo la meta
+3	¡Buenos días!
+5	Más tarde
+6	{n} insignias nuevas
+7	Cumpliste tu meta.
+8	Entrenamientos
+9	Caminata
+10	{n} min
+11	Peso
+12	Calorías prom.
+13	{n} kcal
+14	Sueño prom.
+15	Agua prom.
+16	{n} vasos
+19	○ Camina {n} minutos
+22	○ Duerme {n}+ horas {n} noches
+24	Tu peso se ha mantenido casi igual las últimas semanas (+{n} lb/semana). Bajar tus calorías {n} debería reactivar el progreso.
+25	Nuevo límite {n} kcal
+26	Bajar {n}
+27	Hoy
+28	Calorías
+29	Proteína
+30	{n}/{n} min
+31	Agua
+32	Mente
+33	~{n} min · ~{n} kcal
+34	{n} × {n} por lado
+35	Movimiento
+36	Comer
+37	Sueño
+38	Cuidado
+39	Ánimo
+40	Energía
+43	min
+44	Agregar
+45	Hoy: {n} min
+46	Ver tendencia de sueño
+47	Inicio
+48	Entrenar
+49	Cuerpo
+50	Centro
+51	Descanso
+52	Saltar
+53	Cancelar
+54	Actualización lista
+55	Hay funciones nuevas esperando
+56	Actualizar
+57	Deshacer
+58	Buscar
+59	Datos de comida de Open Food Facts, una base de datos libre y compartida. Compara los números con el empaque.
+60	Caminar
+61	Entrenamiento
+62	Cerrar
+63	Calorías: {n}/{n}
+64	Proteína: {n}/{n} g
+65	Entrenamientos: {n}/{n} sem
+66	Caminata: {n}/{n} min
+67	Agua: {n}/{n}
+68	Mente: {n} min
+69	Minutos
+70	Secciones
+71	Cerrar
+72	O escribe el número del código de barras
+73	Número del código de barras
+74	Plan
+75	Ejercicios
+76	Historial
+77	Progreso
+78	Temporizador
+83	Ejercicio
+84	Series
+85	reps
+86	seg
+87	Sí
+89	Cambiar
+90	Bajar
+91	Quitar
+92	Rutinas
+93	Plan actual · recargar
+94	Divididas
+95	Cuida la espalda
+96	Almeja
+97	Abdomen
+98	Necesita máquinas de gimnasio
+99	Recuperación
+100	Gato-vaca
+101	Lista
+102	Calendario
+103	Sentadilla goblet
+106	Genial
+107	Bien
+108	Regular
+109	Difícil
+118	Hombros: {n} series
+119	Pecho: {n} series
+120	Bíceps: {n} series
+121	Antebrazos: {n} series
+122	Abdomen: {n} series
+123	Cuádriceps: {n} series
+124	Pantorrillas: {n} series
+125	Espalda alta: {n} series
+126	Espalda baja: {n} series
+127	Tríceps: {n} series
+128	Glúteos: {n} series
+129	Isquiotibiales: {n} series
+130	Frente
+131	Espalda
+134	Prueba:
+136	Sesiones
+144	Máximo estimado a {n} repetición: lo máximo que probablemente podrías levantar una vez, calculado con tu mejor serie de cada sesión. Nunca tienes que probarlo.
+145	{n} escudo
+147	Tendencia
+148	Cuenta regresiva
+149	Intervalos
+150	Cronómetro
+151	Empezar
+152	Reiniciar
+153	Segundos
+154	Recetas
+155	/ {n} kcal
+157	~{n} kcal
+159	Caminatas {n})
+160	Azúcar
+161	Grasa
+162	Fibra
+163	Sodio
+164	Cafeína
+165	kcal
+166	Cambiar metas
+167	Desayuno
+168	Almuerzo
+169	Cena
+170	Refrigerio
+171	Postre
+172	Bebidas
+175	{n} kcal · {n} g
+176	Yogur griego
+192	Todo
+193	Vegetariano
+194	Vegano
+195	Sin gluten
+196	Sin lácteos
+197	Económico
+198	Variedad
+199	Nunca
+200	Menos
+201	Normal
+202	Más
+203	Cocinar
+209	Yoga
+210	Dolor
+211	Fotos
+214	Fecha
+215	Guardar
+217	Meta
+218	Opcional
+219	Editar
+220	Silencio
+221	Lluvia
+222	Tormenta
+223	Arroyo
+224	Toca la zona y recibe una secuencia suave que evita forzarla.
+225	Hombros
+226	Cadera
+227	Rodillas
+229	Savasana
+230	Buscar
+231	Dolor de cabeza
+232	Inflamación
+233	Agruras
+234	Náuseas
+235	Toca otra vez para cambiar qué tan fuerte fue; un cuarto toque lo quita.
+237	· cada año
+238	No registrar
+239	· cada {n} meses
+240	· cada {n} años
+241	Lado
+242	Meditar
+243	Gratitud
+244	Hábitos
+245	Diario
+247	Racha
+248	{n} día
+249	Duración
+250	Sonido
+251	Volumen
+252	Escuchar
+253	Apagado
+255	Recientes
+256	· {n} entradas
+257	Idea: algo pequeño que normalmente das por hecho
+259	+{n} min
+260	La luz de la mañana ayuda al sueño y al ánimo. Las caminatas también cuentan aquí.
+262	Estar sentado mucho tiempo pone rígida la espalda baja.
+263	Hora de dormir
+266	Noches sin pantallas
+268	hoy
+272	{n} nov: no hecho
+273	{n} dic: no hecho
+276	Resumen
+277	Retos
+278	Signos vitales
+279	Centro de salud
+280	Pasos
+283	Toca
+284	takeout.google.com → Fit → exportar, luego elige “Daily activity metrics.csv” (o el zip).
+285	fitbit.com → Ajustes → Exportar datos, luego elige el zip.
+286	Día
+288	Estadísticas e informes
+289	Semana
+290	Mes
+291	Año
+293	Agua {n}% menos que la semana pasada.
+295	La proteína promedió {n} g de tu meta de {n} g. Agrega huevos, yogur griego o pollo al desayuno.
+296	El agua promedió {n} vasos. Ten una botella en tu escritorio.
+298	Caminatas
+299	minutos
+300	Fuerza
+301	Meditación
+302	noches
+303	Movimiento
+304	{n} al día
+305	Comida
+306	vasos
+307	días
+308	+{n} esta semana
+310	Periodo
+316	Registra presión arterial, frecuencia cardíaca y resultados de laboratorio. Los rangos son guías generales para adultos; tu laboratorio y tu médico pueden usar otros.
+317	Abajo
+318	Pulso
+319	Análisis
+320	Colesterol total (mg/dL)
+321	Colesterol LDL (mg/dL)
+322	Colesterol HDL (mg/dL)
+323	Triglicéridos (mg/dL)
+324	Glucosa en ayunas (mg/dL)
+325	Vitamina D (ng/mL)
+326	TSH (tiroides) (mIU/L)
+327	Ferritina (reservas de hierro) (ng/mL)
+328	Vitamina B12 (pg/mL)
+329	opcional
+330	Resultado
+331	Ajustes
+332	Ayuda
+333	Límite de {n}
+334	Entrenamiento
+335	{n}× por semana
+336	Alimentación
+339	English
+340	Unidades
+341	Sexo
+342	Hombre
+343	Mujer
+344	Edad
+345	Actividad
+346	Mantener mi peso
+348	Levantarse de la silla
+349	Mancuernas
+350	Banco
+351	Los ejercicios de piso, pared y silla siempre se incluyen.
+352	Desde
+353	Recordatorios
+355	Permitir
+356	Permite las notificaciones para recibir recordatorios mientras Littlespring está abierta en una pestaña. La app de Android las envía incluso cerrada. {n} activados.
+357	Pesaje
+358	Motivación
+359	Planeación
+360	Hora
+362	Lun
+363	Mar
+364	Mié
+365	Jue
+366	Vie
+367	Sáb
+368	Dom
+370	Tema
+371	Claro
+372	Oscuro
+373	Grande
+374	Muy grande
+375	Voz
+376	Sonidos
+377	Nivel {n} · insignias
+378	En brote
+380	Hierro · {n} XP en total
+383	Creciendo
+386	Entrenamiento {n}/{n}
+387	Fuerza {n}/{n}
+388	Movimiento {n}/{n}
+389	Mente {n}/{n}
+390	Sueño {n}/{n}
+391	Comida {n}/{n}
+392	Agua {n}/{n}
+393	Cuerpo {n}/{n}
+394	Hábitos y salud {n}/{n}
+395	Retos {n}/{n}
+396	Especial {n}/{n}
+397	Registro
+399	Bronce
+400	Plata
+401	Oro
+402	Caminante
+403	Pionero
+405	Brotando
+407	Platino
+408	{n} entrenamiento empezado antes de las {n} a. m.
+409	{n} entrenamientos empezados antes de las {n} a. m.
+410	Bajaste {n} lb
+411	Retador
+413	Diamante
+414	Cumple tu meta de proteína {n} día
+417	Termina {n} semana del programa de cuidado de espalda
+418	Termina {n} semanas del programa de cuidado de espalda
+422	Agradecido
+423	Consciente
+424	Sereno
+425	Zen
+426	Cumple tu meta de pasos {n} día
+429	Vagabundo
+430	Explorador de caminos
+431	Trotamundos
+432	Todoterreno
+434	Inseparables
+435	Regreso
+437	Floreciendo
+438	En plenitud
+439	Imparable
+440	Maestro
+441	{n} entrenamiento después de las {n} p. m.
+442	{n} entrenamientos después de las {n} p. m.
+444	Explorador
+445	Coleccionista
+447	Cincuenta
+448	Cien
+449	Fluir
+450	Copia de seguridad
+451	Descargar
+452	Copiar
+453	Restaurar
+455	Lunes
+456	Martes
+457	Miércoles
+458	Jueves
+459	Viernes
+460	Sábado
+461	Domingo
+462	ninguno
+463	En brote · crece en el nivel {n}
+464	Huerto
+465	Invernadero
+466	Desliza de lado para mirar alrededor y toca las cosas para ver qué son. Aspecto: Invierno (sigue la temporada y los días festivos).
+467	Automático
+468	Normal
+469	Invierno
+470	Estanque
+471	Koi
+472	Camino
+473	Hamaca
+474	Casita para pájaros
+475	Casa del árbol
+476	Tulipanes
+477	Cerca
+478	Molino de viento
+479	Cima de la colina
+480	Telescopio
+481	Rincón
+482	Papalote
+483	Cielo
+484	Conejito
+485	Visitantes
+486	Patitos
+487	Estanque · Evento de primavera
+488	Cumple una meta del evento de primavera
+489	Rincón del banco · Evento de primavera
+490	Mariposas
+491	Visitantes · Evento de primavera
+492	Árbol grande · Evento de primavera
+493	Girasoles
+494	Cama de flores · Evento de verano
+495	Cumple una meta del evento de verano
+496	Porche de la casita · Evento de verano
+497	Cielo · Evento de verano
+498	Erizo
+499	Visitantes · Evento de verano
+500	Huerto de verduras · Evento de otoño
+501	Cumple una meta del evento de otoño
+502	Espantapájaros
+503	Rincón · Evento de otoño
+504	Zorro
+505	Visitantes · Evento de otoño
+506	Sprig de nieve
+507	Rincón · Evento de invierno
+508	Cumple una meta del evento de invierno
+509	Trineo
+510	Rincón del banco · Evento de invierno
+511	Cardenales
+512	Árbol grande · Evento de invierno
+513	Camino · Evento de invierno
+514	Bengalas
+515	Cima de la colina · Año Nuevo
+516	Visita en Año Nuevo
+517	Árbol grande · Año Nuevo Lunar
+518	Visita en Año Nuevo Lunar
+519	Rincón del banco · San Valentín
+520	Visita en San Valentín
+521	Rincón · San Patricio
+522	Visita en San Patricio
+523	Visitantes · Festival de primavera
+524	Visita en el Festival de primavera
+525	Banderines
+526	Cerca · Día de la Independencia
+527	Visita en el Día de la Independencia
+528	Calabaza de Halloween
+529	Porche de la casita · Halloween
+530	Visita en Halloween
+531	Cuerno de la abundancia
+532	Huerto de verduras · Acción de Gracias
+533	Visita en Acción de Gracias
+534	Rincón · Fiestas de invierno
+535	Visita en las Fiestas de invierno
+536	Porche de la casita · Tu cumpleaños
+537	Visita en tu cumpleaños
+538	· Gana tu primera insignia
+539	· Termina un evento de temporada
+540	{n} ({n} min)
+543	Entrenamientos {n}
+544	Caminata {n} min
+545	Sueño {n} h
+546	Entrenar → Hoy → Empezar entrenamiento. Marca las series mientras avanzas; los descansos se cronometran solos.
+547	¡Gracias!
+548	¡Mantenme presionado o tócame si necesitas ayuda! ¿Qué te gustaría hacer?
+549	Nota
