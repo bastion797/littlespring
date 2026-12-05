@@ -956,3 +956,13 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 /* drifting scene layers are wider than the card, so their edges never come into view */
 .hs .l-far,.hs .l-front{inset:0 -26px!important}
 .gsc .l-far,.gsc .l-front{inset:0 -26px}
+
+/* garden: tap things to see what they are */
+.gdewey{pointer-events:auto;cursor:pointer}
+.gpanel{cursor:pointer}
+@keyframes gpoke{0%,100%{scale:1}35%{scale:1.12}65%{scale:.96}}
+.gpoke{animation-name:gpoke!important;animation-duration:.45s!important;animation-iteration-count:1!important;animation-timing-function:ease-out!important;transform-origin:50% 100%}
+#gtip{position:fixed;z-index:30;max-width:min(280px,80vw);background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.25);font-size:14px;line-height:1.35;animation:gsup .18s ease-out;pointer-events:none}
+#gtip[hidden]{display:none}#gtip b{display:block;font-size:15px}#gtip span{display:block;color:var(--mut);margin-top:2px}
+#gtip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-8px;width:12px;height:12px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+#gtip.below::after{bottom:auto;top:-8px;transform:translateX(-50%) rotate(225deg)}

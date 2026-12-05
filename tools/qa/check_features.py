@@ -62,6 +62,24 @@ def phone(R, browser, base, quick=False):
     r = ev("[...document.querySelectorAll('.hero-layers i,.gsc i')].filter(e=>getComputedStyle(e).animationName==='drift').map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return Math.min(p.left-r.left,r.right-p.right)})")
     R.check('drifting hills are wide enough that no gap shows at the edges', r and min(r) >= 18, r)
 
+    R.sec('Garden: tap to see what things are (phone)')
+    ev("(()=>{GD().bonus=900;const g=gstate();['koi','bench'].forEach(id=>{if(!g.own.includes(id))g.own.push(id);g.spot[GD2(id)[1]]=id});save()})()")
+    FIND = """(sel)=>{const el=document.querySelector(sel);if(!el)return null;el.scrollIntoView({block:'center',inline:'center'});const img=el.tagName==='IMG'?el:el.querySelector('img'),r=img.getBoundingClientRect();
+      for(let fy=.5;fy<.95;fy+=.1)for(let fx=.3;fx<.75;fx+=.1){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(x>0&&x<innerWidth&&y>60&&y<innerHeight-100&&gPick(el.closest('.gpanel'),x,y)===el)return [x,y]}return null}"""
+    show(pg, "go('garden')"); pg.wait_for_timeout(1500)
+    pt = pg.evaluate(FIND, 'img.gl[src*="deco-koi"]')
+    if pt: pg.mouse.click(*pt); pg.wait_for_timeout(300)
+    R.check('tap a decoration: it says what it is and how you got it', pt and 'Koi' in ev("(document.getElementById('gtip')||{}).textContent||''") and 'shop' in ev("document.getElementById('gtip').textContent"), [pt, ev("(document.getElementById('gtip')||{}).textContent")])
+    pg.wait_for_timeout(2500)
+    pt = pg.evaluate(FIND, '.gdewey')
+    if pt: pg.mouse.click(*pt); pg.wait_for_timeout(300)
+    R.check('tap Dewey in the garden: he reacts and says something', pt and 'Dewey' in ev("(document.getElementById('gtip')||{}).textContent||''") and 'buddy-read' not in ev("document.querySelector('.gdewey').src"), pt)
+    show(pg, "go('garden');gArea='yard';render()"); pg.wait_for_timeout(1200)
+    pt = pg.evaluate(FIND, 'img.gl[src*="yard-mat"]')
+    if pt: pg.mouse.click(*pt); pg.wait_for_timeout(300)
+    R.check('tap something in an area: it says what earned it', pt and 'workout' in ev("(document.getElementById('gtip')||{}).textContent||''"), [pt, ev("(document.getElementById('gtip')||{}).textContent")])
+    ev("gArea='main'")
+
     R.sec('Sleeping time (phone)')
     r = ev("""(()=>{const R={};const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
       const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};
