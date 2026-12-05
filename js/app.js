@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.19',APP_NOTE='New Notifications settings with 18 optional reminders, move breaks as often as every 15 minutes, a guided wind-down routine, and you can now undo habits and fix past days';
+const APP_VER='11.20',APP_NOTE='Voice food logging fixed on Android (uses the phone’s own speech dialog) with a new mic look';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

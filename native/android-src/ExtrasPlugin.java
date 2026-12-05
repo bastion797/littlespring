@@ -78,6 +78,36 @@ public class ExtrasPlugin extends Plugin {
         call.resolve(r);
     }
 
+    // ---------- voice input: Android's own speech dialog (no microphone permission needed in the app) ----------
+    @PluginMethod
+    public void speech(PluginCall call) {
+        Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, call.getString("prompt", "Say what you ate"));
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        if (i.resolveActivity(getContext().getPackageManager()) == null) {
+            call.reject("unavailable");
+            return;
+        }
+        try {
+            startActivityForResult(call, i, "speechCb");
+        } catch (Exception e) {
+            call.reject("unavailable");
+        }
+    }
+
+    @ActivityCallback
+    private void speechCb(PluginCall call, ActivityResult res) {
+        JSObject r = new JSObject();
+        String txt = "";
+        if (res.getResultCode() == Activity.RESULT_OK && res.getData() != null) {
+            java.util.ArrayList<String> L = res.getData().getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+            if (L != null && !L.isEmpty() && L.get(0) != null) txt = L.get(0);
+        }
+        r.put("text", txt);
+        call.resolve(r);
+    }
+
     // ---------- app lock ----------
     @PluginMethod
     public void getLock(PluginCall call) {
