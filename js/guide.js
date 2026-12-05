@@ -30,7 +30,7 @@ function gsShow(P){if(!P)return;gsClear();document.querySelectorAll('#qa,#modal'
 
 /* ---------- the getting-started steps ---------- */
 const GSTEPS=[
- {id:'goals',t:'Set your goals',d:'Your calories, protein and weekly workouts',done:()=>profileDone(),run:()=>{st.settings.welcomed=false;wzStep=1;save();render();scrollTo(0,0)}},
+ {id:'goals',t:'Set your goals',d:'Your calories, protein and weekly workouts',done:()=>profileDone(),run:()=>{st.settings.welcomed=false;st.settings.wzAgain=1;wzStep=1;save();render();scrollTo(0,0)}},
  {id:'weight',t:'Log your weight',d:'Your starting point for the trend line',done:()=>st.weights.length>0,
   p:{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Type today’s weight here and tap <b>Save</b>. Weigh in once or twice a week, at the same time of day. The trend line smooths out daily ups and downs.'}},
  {id:'workout',t:'Do your first workout',d:'Or log a walk if that’s more your speed',done:()=>sessions().length>0||st.walks.length>0,

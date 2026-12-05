@@ -261,7 +261,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='feel'){const e=draft.ex[+b.dataset.i];e.feel=e.feel===b.dataset.v?null:b.dataset.v;lsSet(LSD,draft);render();return}
  if(a==='scan'){openScan();return}
  if(a==='shareapp'){const url=location.href.split('#')[0].split('?')[0],t='Littlespring: a free all-in-one health app for workouts, meal plans and progress. Open it and add it to your home screen:';if(navigator.share)navigator.share({title:'Littlespring',text:t,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+url);toast('Link copied')}return}
- if(a==='rewz'){st.settings.welcomed=false;wzStep=1;save();render();return}
+ if(a==='rewz'){st.settings.welcomed=false;st.settings.wzAgain=1;wzStep=1;save();render();return}
  if(a==='wz'){const g=b.dataset.g;if(g==='restore'){st.settings.welcomed=true;save();location.hash='#me';tab='me';render();setTimeout(()=>toast('Use Restore from file under Your data'),400);return}
   if(g==='skip')return finishWelcome();if(g==='back'){wzStep=Math.max(0,wzStep-1);render();scrollTo(0,0);return}
   if(wzStep===1){const R=calcRes();if(R){st.settings.kcalT=R.target;st.settings.kcalLo=R.fast<R.target?R.fast:null;st.settings.protT=R.prot}}

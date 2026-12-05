@@ -158,7 +158,7 @@ function vWelcome(){const N=4,dots=`<div class="row" style="gap:6px;justify-cont
   <p class="lab" style="margin:8px 0 0">Starting small is fine. One or two 30-minute workouts a week is a solid start.</p></div>${nav('Next')}`,
  ()=>`<h2>Eating</h2><p class="mut" style="margin:0 0 8px">Used when the app plans your meals. All optional.</p><div class="card">${planSetHTML(1)}</div>${nav('Finish')}`];
  $('#view').innerHTML=`<div class="wrap">${dots}${steps[wzStep]()}</div>`}
-function finishWelcome(){const S=st.settings;S.welcomed=true;try{const P=prof();if(+P.w&&!st.weights.length)st.weights.push({d:today(),w:+P.w})}catch(e){}if(!S.gsTip){S.gsTip=1;setTimeout(()=>{if(typeof gsCoach==='function')gsCoach('Welcome! The <b>Getting started</b> list on Home walks you through everything. And if you ever get lost, <b>tap me in the corner</b> and I’ll help.',document.querySelector('.gscard'))},900)}if(!Array.isArray(S.equip))S.equip=myEq();
+function finishWelcome(){const S=st.settings;S.welcomed=true;delete S.wzAgain;try{const P=prof();if(+P.w&&!st.weights.length)st.weights.push({d:today(),w:+P.w})}catch(e){}if(!S.gsTip){S.gsTip=1;setTimeout(()=>{if(typeof gsCoach==='function')gsCoach('Welcome! The <b>Getting started</b> list on Home walks you through everything. And if you ever get lost, <b>tap me in the corner</b> and I’ll help.',document.querySelector('.gscard'))},900)}if(!Array.isArray(S.equip))S.equip=myEq();
  if(st.plan.name===ROUTINES[0].name&&!sessions().length&&!st.plan.ex.every(e=>eqOK(LBY[e.name]))){const r=ROUTINES.find(r=>r.ex.every(n=>eqOK(LBY[n])))||ROUTINES.find(r=>r.name==='Bodyweight Full Body');if(r){st.plan.name=r.name;st.plan.ex=r.ex.map(fromLib)}}
  save();location.hash='#home';tab='home';render()}
 function routineCard(r,kind,i){

@@ -124,6 +124,14 @@ function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&
  const sc=document.getElementById('scan');if(sc&&!sc.hidden){try{stopScan()}catch(e){sc.hidden=true}sc.hidden=true;return true}
  if(document.getElementById('recap')){try{recapClose()}catch(e){document.getElementById('recap').remove()}return true}
  const lv=document.querySelector('.lvup.on');if(lv){const b=lv.querySelector('button');b?b.click():lv.remove();return true}
+ const bc=document.querySelector('.bcel');if(bc){bc.click();bc.dispatchEvent(new MouseEvent('click',{bubbles:true}));setTimeout(()=>{const x=document.querySelector('.bcel');if(x)x.remove()},400);return true}
+ const pl=document.getElementById('plates');if(pl&&!pl.hidden&&getComputedStyle(pl).display!=='none'){const c=pl.querySelector('[data-act=platesx],[aria-label=Close],.ghost');if(c)c.click();else pl.remove();if(document.getElementById('plates'))document.getElementById('plates').remove();return true}
+ if(typeof homeEdit!=='undefined'&&homeEdit&&tab==='home'){homeEdit=false;render();return true}
+ if(typeof yBuild!=='undefined'&&yBuild){yBuild=null;render();return true}
+ if(typeof YG!=='undefined'&&YG){ask('End this yoga session?','End','Keep going').then(ok=>{if(ok){try{yStop()}catch(e){}YG=null;render()}});return true}
+ if(typeof WU!=='undefined'&&WU){const b=document.querySelector('#view [data-act=wuend],#view [data-act=wuskip]');if(b){b.click();return true}}
+ if(typeof MD!=='undefined'&&MD.run&&tab==='mind'){ask('End this session?','End','Keep going').then(ok=>{if(ok)try{medEnd(false)}catch(e){}});return true}
+ if(!st.settings.welcomed&&typeof wzStep!=='undefined'){if(wzStep>(st.settings.wzAgain?1:0)){wzStep--;render()}else if(st.settings.wzAgain){delete st.settings.wzAgain;st.settings.welcomed=true;save();render()}return true}
  const fb=document.getElementById('fselbar');if(fb&&!fb.hidden){document.querySelectorAll('#view .mchk:checked').forEach(c=>c.checked=false);fselBar();return true}
  if(typeof slEdit!=='undefined'&&slEdit){slEdit=null;render();return true}
  for(const q of INNER_CLOSE){const b=document.querySelector('#view '+q);if(b&&b.offsetParent!==null){b.click();return true}}
