@@ -113,3 +113,23 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
   if(L.includes(3)){const h=hday(addD(d,1));h.scr=1}save();if(a==='wdstep'){try{sfx('sfx-task',.5)}catch(x){}render()}
   if(L.length===WDSTEPS.length&&S.wdFin!==d){S.wdFin=d;save();toast('🌙 Wind-down complete. Sleep well!')}}
  if(a==='wdstart'){S.wdOpen=d;save();mindMode='habits';if(tab==='mind')render();else go('mind');setTimeout(()=>{const r=document.getElementById('wdroutine');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},300)}});
+
+/* ---------- Back (phone button, or Esc on a computer): close whatever is open inside the tab first ---------- */
+const INNER_CLOSE=['[data-act=fecancel]','[data-act=fdx]','[data-act=mpickx]','[data-act=mback]','[data-act=rcancel]','[data-act=cancelswap]','[data-act=syclose]','[data-act=pulsex]','[data-act=ecx]','[data-act=mdx]','[data-act=exclose]','[data-act=finclose]','[data-act=sumx]'];
+function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&&getComputedStyle(el).position==='fixed'&&!el.hidden&&getComputedStyle(el).display!=='none');
+ if(document.getElementById('gscoach')){gsClear();return true}
+ if(typeof EXON!=='undefined'&&EXON){explainStop();return true}
+ const qa=document.getElementById('qa');if(qa&&!qa.hidden){if(typeof qaMode!=='undefined'&&qaMode!=='menu'&&qaFromMenu){qaMode='menu';qaFood=null;qaRender()}else qaClose();return true}
+ const md=document.getElementById('modal');if(md&&!md.hidden){const c=document.getElementById('mno');c?c.click():md.hidden=true;return true}
+ const sc=document.getElementById('scan');if(sc&&!sc.hidden){try{stopScan()}catch(e){sc.hidden=true}sc.hidden=true;return true}
+ if(document.getElementById('recap')){try{recapClose()}catch(e){document.getElementById('recap').remove()}return true}
+ const lv=document.querySelector('.lvup.on');if(lv){const b=lv.querySelector('button');b?b.click():lv.remove();return true}
+ const fb=document.getElementById('fselbar');if(fb&&!fb.hidden){document.querySelectorAll('#view .mchk:checked').forEach(c=>c.checked=false);fselBar();return true}
+ if(typeof slEdit!=='undefined'&&slEdit){slEdit=null;render();return true}
+ for(const q of INNER_CLOSE){const b=document.querySelector('#view '+q);if(b&&b.offsetParent!==null){b.click();return true}}
+ if(tab==='garden'&&typeof gArea!=='undefined'&&gArea!=='main'){gArea='main';render();return true}
+ return false}
+if(typeof NATIVE!=='undefined'&&NATIVE){try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
+ const onBack=e=>{if(backInside())return;if(tab!=='home'){if(e&&e.canGoBack&&history.length>1)history.back();else go('home');return}nat('App','minimizeApp').catch(()=>{})};
+ if(P&&P.addListener)P.addListener('backButton',onBack);else if(Capacitor.addListener)Capacitor.addListener('App','backButton',onBack)}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){if(backInside())e.preventDefault()}});

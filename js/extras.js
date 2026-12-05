@@ -185,9 +185,10 @@ function bestHeard(L){let best=null;(L||[]).filter(Boolean).slice(0,5).forEach(t
 
 /* ---------- quick add sheet ---------- */
 let qaMode=null,qaFood=null,qaRec=null;
-function qaOpen(mode){qaMode=mode||'menu';qaRender();$('#qa').hidden=false;document.body.classList.add('qaopen')}
+let qaFromMenu=false;
+function qaOpen(mode){qaMode=mode||'menu';qaFromMenu=false;qaRender();$('#qa').hidden=false;document.body.classList.add('qaopen')}
 function qaClose(){$('#qa').hidden=true;document.body.classList.remove('qaopen');qaMode=null;qaFood=null}
-function qaRender(){const b=$('#qabox');if(!b)return;const back='<button class="ghost" data-q="menu" style="padding:0 6px">‹ Back</button>',hd=(t)=>`<div class="ex-top" style="margin-bottom:8px">${qaMode==='menu'?'<h3>Quick add</h3>':back+`<h3 style="margin-left:auto;margin-right:auto">${t}</h3>`}<button class="ghost" data-q="close" aria-label="Close">✕</button></div>`;
+function qaRender(){const b=$('#qabox');if(!b)return;const back=qaFromMenu?'<button class="ghost" data-q="menu" style="padding:0 6px">‹ Back</button>':'<button class="ghost" data-q="close" style="padding:0 6px">‹ Back</button>',hd=(t)=>`<div class="ex-top" style="margin-bottom:8px">${qaMode==='menu'?'<h3>Quick add</h3>':back+`<h3 style="margin-left:auto;margin-right:auto">${t}</h3>`}<button class="ghost" data-q="close" aria-label="Close">✕</button></div>`;
  if(qaMode==='menu')b.innerHTML=hd()+`<div class="qagrid">${[['weight','⚖️','Weight'],['voice','🎤','Say what you ate'],['food','🍽️','Food'],['walk','🚶','Walk'],['water','💧','Water'],['mood','🙂','Mood'],['grat','🙏','Gratitude'],['note','📝','Note']].map(([k,i,l])=>`<button data-q="${k}"><span style="font-size:26px">${i}</span>${l}</button>`).join('')}</div>`;
  else if(qaMode==='weight'){const W=wts(),lw=W[W.length-1];b.innerHTML=hd('Weight')+`<form data-qf="weight"><input id="qaw" inputmode="decimal" placeholder="${lw?esc(lw.w):''} ${esc(st.settings.unit)}" aria-label="Weight in ${esc(st.settings.unit)}" autofocus><button class="pri wide" style="margin-top:8px">Save for today</button></form>`}
  else if(qaMode==='food')b.innerHTML=hd('Food')+mealChips('data-q')+`<form data-qf="food"><input id="qafn" placeholder="What did you eat?" aria-label="Food name"><div class="grid" style="margin-top:6px"><input id="qafk" inputmode="numeric" placeholder="Calories" aria-label="Calories"><input id="qafp" inputmode="decimal" placeholder="Protein g" aria-label="Protein grams"></div><button class="pri wide" style="margin-top:8px">Add</button></form><button class="ghost" data-q="voice" style="width:100%;margin-top:6px">🎤 Or say it instead</button>`;
@@ -205,8 +206,8 @@ function qaSetup(){const fab=document.createElement('button');fab.id='fab';fab.t
  q.addEventListener('click',e=>{if(e.target===q){qaClose();return}const b=e.target.closest('[data-q],[data-act=moodset]');if(!b)return;
   if(b.dataset.act==='moodset'){moodSet(b.dataset.k,+b.dataset.v);qaRender();return}const k=b.dataset.q;
   if(k==='fmeal'){pickMeal(b.dataset.k);qaRender();return}
-  if(k==='close')return qaClose();if(k==='menu'){qaMode='menu';qaFood=null;return qaRender()}
-  if(['weight','food','voice','walk','water','mood','grat','note'].includes(k)){qaMode=k;qaFood=null;qaRender();if(k==='voice')setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},50);return}
+  if(k==='close'){try{qaRec&&qaRec.stop()}catch(e){}return qaClose()}if(k==='menu'){try{qaRec&&qaRec.stop()}catch(e){}qaMode='menu';qaFood=null;return qaRender()}
+  if(['weight','food','voice','walk','water','mood','grat','note'].includes(k)){if(qaMode==='menu')qaFromMenu=true;qaMode=k;qaFood=null;qaRender();if(k==='voice')setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},50);return}
   if(k==='listen'||k==='vagain'){qaFood=null;qaMode='voice';qaRender();const x=$('#qabox [data-q=listen]');if(x){x.innerHTML=LISTENI+' Listening… tap to stop';x.classList.add('on');x.dataset.q='vstop'}qaRec=listen((txt,alts)=>{loadBigFoods().then(()=>{const B=bestHeard([txt,...(alts||[])]);qaFood={txt:B?B.t:txt,items:B?B.items:parseSpokenFood(txt)};qaRender()})},()=>{qaRec=null;const x2=$('#qabox [data-q=vstop]');if(x2){x2.innerHTML=MICI+' Tap to talk';x2.classList.remove('on');x2.dataset.q='listen'}});return}
   if(k==='valt'){const i=+b.dataset.i;qaFood.open=qaFood.open===i?null:i;qaRender();return}
   if(k==='vpick'){const i=+b.dataset.i,it=qaFood.items[i],c=(it.alts||[]).find(x=>x.n===b.dataset.n);if(!c)return;qaFood.items[i]=itemFrom(it.said,it.unit,it.q0,{...c,sc:1},it.alts);qaFood.open=null;qaRender();return}
