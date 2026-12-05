@@ -37,7 +37,7 @@ function iosPatch(){if(!IOS)return;const V=document.getElementById('view');if(!V
  // sounds: meditation, yoga and the mixer
  const mv=document.getElementById('mvol');if(mv&&!V.querySelector('#iosmed'))mv.closest('.row').insertAdjacentHTML('afterend',iosNote(IOS_SND,'iosmed'));
  const ys=V.querySelector('[data-act=ysnd]');if(ys&&!V.querySelector('#iosyoga'))ys.parentElement.insertAdjacentHTML('afterend',iosNote(IOS_SND,'iosyoga'));
- const sn=document.getElementById('scnow');if(sn&&!V.querySelector('#iossnd'))sn.insertAdjacentHTML('beforeend',`<div id="iossnd">${iosNote(IOS_SND)}${'wakeLock' in navigator?`<label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" id="iosawake" ${st.settings.mixAwake===false?'':'checked'} style="width:22px;min-height:22px"><span>Keep the screen on while sounds play (it can turn off again when the sleep timer ends)</span></label>`:''}</div>`);
+ const sn=document.getElementById('scnow');if(sn&&!V.querySelector('#iossnd'))sn.insertAdjacentHTML('afterend',`<div id="iossnd" class="card">${iosNote(IOS_SND)}${'wakeLock' in navigator?`<label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" id="iosawake" ${st.settings.mixAwake===false?'':'checked'} style="width:22px;min-height:22px"><span>Keep the screen on while sounds play (it can turn off again when the sleep timer ends)</span></label>`:''}</div>`);
  // voice: say how it works here
  const vc=document.getElementById('vcloud');if(vc&&!V.querySelector('#iosvoice'))vc.closest('label').insertAdjacentHTML('afterend',iosNote('On {d}, voice uses Apple’s online dictation, so it only works with this turned on. You can always tap the 🎤 on your keyboard instead.','iosvoice'))}
 

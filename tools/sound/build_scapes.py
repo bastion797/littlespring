@@ -10,7 +10,7 @@ import json, subprocess, sys, os, numpy as np
 from scipy.io import wavfile
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../snd/scape')
 SR = 44100
-RING = {'bowldeep', 'bowl2', 'owl'}
+RING = {'bowldeep', 'bowl2', 'owl', 'bowlcrystal', 'bowllow', 'bowlbright'}
 SKIP = {'birds': 5, 'waterfall': 5, 'nightrain': 10, 'jungle': 5, 'pacific': 60, 'bushwind': 30, 'luftrum': 5}
 def load(p):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout

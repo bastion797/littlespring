@@ -122,10 +122,10 @@ def phone(R, browser, base, quick=False):
 
     R.sec('Sounds mixer (phone)')
     show(pg, "mindMode='sounds';go('mind')", 600)
-    R.check('Mind has a Sounds page with every sound and the ready-made mixes', ev("document.querySelectorAll('.scchip').length") == 54 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
+    R.check('Mind has a Sounds page with every sound and the ready-made mixes', ev("document.querySelectorAll('.scchip').length") == 61 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
     pg.click('[data-act=scpreset][data-i="0"]'); pg.wait_for_timeout(1500)
     pg.click('.scchip[data-id=pink]'); pg.wait_for_timeout(300)
-    pg.click('[data-act=sctimer][data-v="30"]'); pg.wait_for_timeout(1200)
+    pg.select_option('#sctm','30'); pg.wait_for_timeout(1200)
     r = ev("[SX.run,Object.keys(SX.on).sort(),document.getElementById('sctime').textContent]")
     R.check('a mix plays, sounds can be added to it, and the sleep timer counts down', r[0] and r[1] == ['frogs', 'pink', 'raintent', 'thunder'] and (r[2].startswith('Stops in 29:') or r[2].startswith('Stops in 30:')), r)
     r = ev("Promise.all(SCAPES.filter(s=>s[3]!=='gen').map(s=>fetch('snd/scape/'+s[0]+'.mp3',{method:'HEAD'}).then(x=>x.ok?0:s[0]))).then(a=>a.filter(Boolean))")

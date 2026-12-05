@@ -1,7 +1,7 @@
 /* Littlespring · Sounds: mix nature and calm sounds for meditation and sleep, with a sleep timer that fades out.
    Recordings live in snd/scape/ (seamless loops, see tools/sound/build_scapes.py and brand/SOUND_CREDITS.md).
    Noise and binaural tones are made on the phone, so they need no download. */
-const SCG=[['water','💧','Water'],['rain','🌧️','Rain'],['wind','🌬️','Wind and weather'],['nature','🌿','Nature and night'],['cozy','🔥','Cozy'],['tones','🔔','Calm tones'],['noise','📻','Noise']];
+const SCG=[['water','💧','Water'],['rain','🌧️','Rain'],['wind','🌬️','Wind and weather'],['nature','🌿','Nature and night'],['cozy','🔥','Cozy'],['bowls','🪷','Singing bowls'],['tones','🔔','Calm tones'],['noise','📻','Noise']];
 // id, name, group, kind (''=loop, ring=plays now and then, gen=made on the phone), credit
 const SCAPES=[
  ['waves','Waves on the shore','water'],['rowboat','Water lapping a rowboat','water'],['sailboat','Sailboat on calm water','water'],['underwater','Underwater','water'],['whale','Whale song','water'],
@@ -15,7 +15,9 @@ const SCAPES=[
  ['storm2','Summer thunderstorm','wind','','stephan · Wikimedia Commons · public domain'],['thunder','Distant thunder','wind'],
  ['birds','Forest birds','nature','','sonidosreales245 · freesound 517042 · CC0'],['frogs','Frogs and crickets','nature','','greysound · freesound 32655 · CC0'],['owl','Owl at night','nature','ring'],['jungle','Jungle','nature'],
  ['campfire','Campfire','cozy','','cagancelik · freesound 433783 · CC0'],['fireplace','Fireplace','cozy','','inchadney · freesound 132534 · CC0'],['purr','Cat purring','cozy','','yetcop · freesound 252645 · CC0'],['train','Train ride','cozy','','Wikimedia Commons · public domain'],
- ['bowldeep','Deep singing bowl','tones','ring','buddhassoundofsilence · freesound 521549 · CC0'],['bowl2','Singing bowl','tones','ring'],['chimes','Wind chimes','tones','','smand · freesound 525052 · CC0'],
+ ['bowlsing','Bowl singing around the rim','bowls','','Made for Littlespring'],['bowlcrystalsing','Crystal bowl singing','bowls','','Made for Littlespring'],['bowlsleep','Low bowl hum for sleep','bowls','','Made for Littlespring'],['bowltrio','Three bowls, one at a time','bowls','','Made for Littlespring'],
+ ['bowlcrystal','Crystal bowl','bowls','ring','Made for Littlespring'],['bowllow','Large low bowl','bowls','ring','Made for Littlespring'],['bowlbright','Small bright bowl','bowls','ring','Made for Littlespring'],
+ ['bowldeep','Deep singing bowl','bowls','ring','buddhassoundofsilence · freesound 521549 · CC0'],['bowl2','Singing bowl','bowls','ring'],['chimes','Wind chimes','tones','','smand · freesound 525052 · CC0'],
  ['voices','Ethereal voices','tones','','sanctuarymuch · freesound 273643 · CC0'],['choir','Soft choir','tones','','jjbbllkk · freesound 530715 · CC0'],
  ['theta','Theta waves (headphones)','tones','gen'],['delta','Delta waves for sleep (headphones)','tones','gen'],
  ['white','White noise','noise','gen'],['pink','Pink noise','noise','gen'],['brown','Brown noise','noise','gen'],['fan','Box fan','noise','gen']];
@@ -25,7 +27,7 @@ const SC_CREDIT_DEF='Moodist sound library · Pixabay Content License or CC0';
 const SCMIX=[['🏕️','Rainy tent',{raintent:.7,thunder:.25,frogs:.2}],['🌊','Ocean night',{waves:.7,nightrain:.25,brown:.2}],['🌲','Forest morning',{birds:.6,mstream:.45,windtrees2:.3}],
  ['😴','Deep sleep',{brown:.55,nightrain:.45}],['🛕','Temple calm',{bowldeep:.5,voices:.3,chimes:.2}],['🔥','Campfire under the stars',{campfire:.6,frogs:.4,owl:.35}],
  ['🐋','Underwater dream',{underwater:.6,whale:.45}],['🏜️','Desert night',{howl:.45,wind1:.35,campfire:.2}],['⛈️','Storm on the roof',{heavyrain2:.6,storm2:.5,raincar:.25}],
- ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}],['🌬️','Stormy coast',{stormsea:.6,coast:.35}],['🌾','Summer meadow',{meadowday:.6,grasswind:.3}]];
+ ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}],['🌬️','Stormy coast',{stormsea:.6,coast:.35}],['🌾','Summer meadow',{meadowday:.6,grasswind:.3}],['🪷','Bowl meditation',{bowlsing:.55,bowlcrystal:.35,chimes:.15}],['🌙','Bowls for sleep',{bowlsleep:.6,bowlcrystalsing:.25,nightrain:.25}]];
 const SX={run:false,master:null,on:{},end:0,iv:null,el:null};
 const scMix=()=>st.settings.mix||(st.settings.mix={});
 const scName=id=>SCAPE[id]?t(SCAPE[id][1]):id;
@@ -78,37 +80,41 @@ function scSet(id,v){const M=scMix();v=Math.max(0,Math.min(1,+v||0));if(v>0)M[id
 function scLoad(m,name){const was=SX.run;if(was)scStop(.8);st.settings.mix={...m};st.settings.mixName=name||'';save();setTimeout(()=>{scPlay();scUI()},was?900:0)}
 
 /* the page: Mind → Sounds */
-function vSounds(){const M=scMix(),S=st.settings,on=Object.keys(M).filter(k=>M[k]>0),T=+S.mixTimer||0,mine=S.mixes||[];
- $('#bodyc').innerHTML=`<div class="card" id="scnow"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px"><div style="min-width:0"><h3 style="margin:0">${SX.run?'🎧 Playing':'🎧 Your mix'}</h3>
-  <div class="lab" style="margin-top:2px">${on.length?esc(S.mixName||on.map(scName).join(' · ')):'Tap sounds below to mix them, or start with a ready-made mix.'}</div><div class="lab" id="sctime" aria-live="polite">${SX.run&&SX.end?scLeft():''}</div></div>
-  <button class="pri" data-act="scplay" style="flex:none;min-width:96px" ${on.length?'':'disabled'}>${SX.run?'■ Stop':'▶ Play'}</button></div>
-  <div class="row" style="gap:8px;margin-top:10px;align-items:center"><span class="lab">Volume</span><input type="range" id="scmv" min="0.05" max="1" step="0.05" value="${scMaster()}" style="flex:1" aria-label="Overall volume"></div>
-  <div class="lab" style="margin-top:8px">Sleep timer · fades out at the end</div><div class="row" style="gap:6px;margin-top:4px">${[[0,'Off'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hr'],[90,'1½ hr'],[120,'2 hr']].map(([v,l])=>`<button class="chip" data-act="sctimer" data-v="${v}" aria-pressed="${T===v}">${l}</button>`).join('')}</div>
-  ${on.length?`<div class="scon">${on.map(id=>`<div class="scrow on"><span class="scnm">${esc(scName(id))}</span><input type="range" class="scv" data-id="${id}" min="0.05" max="1" step="0.05" value="${M[id]}" aria-label="${esc(scName(id))} volume"><button class="ghost scx" data-act="sctog" data-id="${id}" aria-label="Remove ${esc(scName(id))}">✕</button></div>`).join('')}</div>`:''}
-  ${on.length?`<div class="row" style="gap:6px;margin-top:10px"><button class="ghost" data-act="scsave">💾 Save this mix</button><button class="ghost" data-act="scclear">Clear</button></div>`:''}</div>
- <div class="card"><h3>Ready-made mixes</h3><div class="scmixes">${SCMIX.map(([e,n,m],i)=>`<button class="scmix" data-act="scpreset" data-i="${i}" aria-pressed="${S.mixName===n}"><span aria-hidden="true">${e}</span><b>${esc(n)}</b><span class="lab">${Object.keys(m).map(scName).join(' · ')}</span></button>`).join('')}</div>
-  ${mine.length?`<h3 style="margin-top:14px">My mixes</h3>${mine.map((x,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0;gap:6px"><button class="ghost" data-act="scmine" data-i="${i}" style="flex:1;text-align:left;justify-content:flex-start"><b>${esc(x.n)}</b>&nbsp;<span class="lab">${Object.keys(x.m).map(scName).join(' · ')}</span></button><button class="ghost" data-act="scdel" data-i="${i}" aria-label="Delete ${esc(x.n)}">✕</button></div>`).join('')}`:''}</div>
- ${SCG.map(([g,e,l])=>`<div class="card"><h3>${e} ${esc(l)}</h3><div class="scchips">${SCAPES.filter(s=>s[2]===g).map(s=>`<button class="scchip" data-act="sctog" data-id="${s[0]}" aria-pressed="${(M[s[0]]||0)>0}">${esc(s[1])}</button>`).join('')}</div></div>`).join('')}
- <details class="card"><summary><b>Sound credits</b></summary><p class="lab">Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.</p>${SCAPES.filter(s=>s[3]!=='gen').map(s=>`<p class="lab" style="margin:4px 0">${esc(s[1])}: ${esc(s[4]||SC_CREDIT_DEF)}</p>`).join('')}<p class="lab" style="margin:4px 0">Noise and binaural tones: made by Littlespring on your phone.</p></details>`}
+function vSounds(){const M=scMix(),S=st.settings,on=Object.keys(M).filter(k=>M[k]>0),T=+S.mixTimer||0,mine=S.mixes||[],vo=S.scVolOpen!==false;
+ const tm=[[0,'Off'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hr'],[90,'1½ hr'],[120,'2 hr']];
+ // the player sticks to the top while you scroll, so you can add sounds and adjust them in one place
+ $('#bodyc').innerHTML=`<div class="card scbar" id="scnow"><div class="scbar1"><button class="pri scpl" data-act="scplay" ${on.length?'':'disabled'} aria-label="${SX.run?'Stop':'Play'}">${SX.run?'■':'▶'}</button>
+  <div class="scsum"><b>${SX.run?'Playing':'Your mix'}</b><span class="lab">${on.length?esc(S.mixName?t(S.mixName):on.map(scName).join(' · ')):'Tap sounds below to start a mix'}</span><span class="lab" id="sctime" aria-live="polite">${SX.run&&SX.end?scLeft():''}</span></div>
+  <label class="sctm"><span aria-hidden="true">⏱</span><select id="sctm" aria-label="Sleep timer, fades out at the end">${tm.map(([v,l])=>`<option value="${v}" ${T===v?'selected':''}>${v?l:'No timer'}</option>`).join('')}</select></label></div>
+  <div class="row scbar2"><span class="lab" aria-hidden="true">🔊</span><input type="range" id="scmv" min="0.05" max="1" step="0.05" value="${scMaster()}" style="flex:1" aria-label="Overall volume">
+   ${on.length?`<button class="ghost scmini" data-act="scsave" aria-label="Save this mix" title="Save this mix">💾</button><button class="ghost scmini" data-act="scclear" aria-label="Clear the mix" title="Clear">🗑</button><button class="ghost scvt" data-act="scvol" aria-expanded="${vo}" aria-label="Volume of each sound">🎚 ${on.length} ${vo?'▴':'▾'}</button>`:''}</div>
+  ${on.length&&vo?`<div class="scon">${on.map(id=>`<div class="scrow on"><span class="scnm">${esc(scName(id))}</span><input type="range" class="scv" data-id="${id}" min="0.05" max="1" step="0.05" value="${M[id]}" aria-label="${esc(scName(id))} volume"><button class="ghost scx" data-act="sctog" data-id="${id}" aria-label="Remove ${esc(scName(id))}">✕</button></div>`).join('')}
+</div>`:''}</div>
+ <h3 class="sch">Ready-made mixes</h3><div class="scmixes scroll-x">${SCMIX.map(([e,n,m],i)=>`<button class="scmix" data-act="scpreset" data-i="${i}" aria-pressed="${S.mixName===n}"><span aria-hidden="true">${e}</span><b>${esc(n)}</b></button>`).join('')}${mine.map((x,i)=>`<button class="scmix mine" data-act="scmine" data-i="${i}" aria-pressed="${S.mixName===x.n}"><span aria-hidden="true">💾</span><b>${esc(x.n)}</b></button>`).join('')}</div>
+ ${mine.length?`<details class="scmine"><summary class="lab">Manage my mixes</summary>${mine.map((x,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:2px 0"><span>${esc(x.n)}</span><button class="ghost" data-act="scdel" data-i="${i}" aria-label="Delete ${esc(x.n)}">✕</button></div>`).join('')}</details>`:''}
+ ${SCG.map(([g,e,l])=>`<h3 class="sch">${e} ${esc(l)}</h3><div class="scchips">${SCAPES.filter(s=>s[2]===g).map(s=>`<button class="scchip" data-act="sctog" data-id="${s[0]}" aria-pressed="${(M[s[0]]||0)>0}">${esc(s[1])}</button>`).join('')}</div>`).join('')}
+ <details class="card" style="margin-top:14px"><summary><b>Sound credits</b></summary><p class="lab">Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.</p>${SCAPES.filter(s=>s[3]!=='gen'&&!s[4]?.startsWith('Made')).map(s=>`<p class="lab" style="margin:4px 0">${esc(s[1])}: ${esc(s[4]||SC_CREDIT_DEF)}</p>`).join('')}<p class="lab" style="margin:4px 0">Noise, binaural tones and the Littlespring singing bowls: made by Littlespring.</p></details>`}
 function scUI(){if(tab==='mind'&&mindMode==='sounds'){const y=scrollY;vSounds();scrollTo(0,y)}}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^=sc]');if(!b)return;const a=b.dataset.act,S=st.settings;
  if(a==='scplay'){SX.run?scStop():scPlay();scUI();return}
  if(a==='sctog'){const id=b.dataset.id,M=scMix(),v=M[id]>0?0:(SX.last&&SX.last[id])||.6;SX.last=SX.last||{};if(M[id])SX.last[id]=M[id];scSet(id,v);if(v>0&&!SX.run)scPlay();scUI();return}
+ if(a==='scvol'){S.scVolOpen=!(S.scVolOpen!==false);save();scUI();return}
  if(a==='sctimer'){S.mixTimer=+b.dataset.v;save();if(SX.run){SX.end=S.mixTimer?Date.now()+S.mixTimer*60000:0;SX.faded=false;const c=MD.ctx;if(c){SX.master.gain.cancelScheduledValues(c.currentTime);SX.master.gain.setValueAtTime(scMaster(),c.currentTime)}}scUI();return}
  if(a==='scpreset'){const p=SCMIX[+b.dataset.i];scLoad(p[2],p[1]);scUI();return}
  if(a==='scmine'){const p=(S.mixes||[])[+b.dataset.i];if(p)scLoad(p.m,p.n);scUI();return}
  if(a==='scdel'){const U=snap();S.mixes.splice(+b.dataset.i,1);save();scUI();U('Mix deleted');return}
  if(a==='scclear'){scStop();S.mix={};S.mixName='';save();scUI();return}
- if(a==='scsave'){const box=document.getElementById('scsavef');if(box){box.remove();return}b.insertAdjacentHTML('afterend',`<form id="scsavef" class="row" style="gap:6px;width:100%;flex-wrap:nowrap"><input id="scname" placeholder="Name this mix" aria-label="Mix name" maxlength="40" style="flex:1"><button class="pri">Save</button></form>`);document.getElementById('scname').focus();return}});
+ if(a==='scsave'){const box=document.getElementById('scsavef');if(box){box.remove();return}(b.closest('.scbar2')||b).insertAdjacentHTML('afterend',`<form id="scsavef" class="row" style="gap:6px;width:100%;flex-wrap:nowrap;margin-top:6px"><input id="scname" placeholder="Name this mix" aria-label="Mix name" maxlength="40" style="flex:1"><button class="pri">Save</button></form>`);document.getElementById('scname').focus();return}});
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='scsavef')return;ev.preventDefault();const n=(document.getElementById('scname').value||'').trim()||'My mix',S=st.settings;S.mixes=S.mixes||[];S.mixes.push({n:n.slice(0,40),m:{...scMix()}});S.mixName=n;save();toast('Saved “'+n+'”');scUI()});
 V0.addEventListener('input',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('scv')){scSet(t.dataset.id,t.value);return}
+ if(t.id==='sctm'){const S=st.settings;S.mixTimer=+t.value;save();if(SX.run){SX.end=S.mixTimer?Date.now()+S.mixTimer*60000:0;SX.faded=false;const c=MD.ctx;if(c){SX.master.gain.cancelScheduledValues(c.currentTime);SX.master.gain.setValueAtTime(scMaster(),c.currentTime)}}scTick();return}
  if(t.id==='scmv'){st.settings.mixVol=+t.value;save();if(SX.run&&!SX.faded){const c=MD.ctx;SX.master.gain.cancelScheduledValues(c.currentTime);SX.master.gain.setTargetAtTime(+t.value,c.currentTime,.1)}}});
 
 /* Mind → Sounds tab, and the same sounds as meditation and yoga backgrounds */
 {const i=SUBS.mind.findIndex(x=>x.nm==='med');SUBS.mind.splice(i+1,0,{p:'mind',l:'Sounds',nm:'sounds'})}
 {const _vm=vMindTab;vMindTab=function(){if(mindMode!=='sounds')return _vm();$('#view').innerHTML=`<div class="wrap"><h1>Sounds</h1><div id="bodyc"></div></div>`;vSounds()}}
 // meditation/yoga background choices: your mix and the favourites from the library (old ones map to the closest new one)
-MSOUNDS.splice(0,MSOUNDS.length,['none','Silence'],['mix','My sounds mix'],['nightrain','Spring night rain'],['waves','Waves on the shore'],['mstream','Mountain stream'],['birds','Forest birds'],['windtrees2','Wind in the trees'],['fireplace','Fireplace'],['bowls','Singing bowls'],['voices','Ethereal voices'],['choir','Soft choir'],['brown','Brown noise']);
+MSOUNDS.splice(0,MSOUNDS.length,['none','Silence'],['mix','My sounds mix'],['nightrain','Spring night rain'],['waves','Waves on the shore'],['mstream','Mountain stream'],['birds','Forest birds'],['windtrees2','Wind in the trees'],['fireplace','Fireplace'],['bowls','Singing bowls'],['bowlsing','Bowl singing around the rim'],['bowlcrystalsing','Crystal bowl singing'],['bowlsleep','Low bowl hum for sleep'],['bowltrio','Three bowls, one at a time'],['voices','Ethereal voices'],['choir','Soft choir'],['brown','Brown noise']);
 const MSMAP={rain:'nightrain','light-rain':'nightrain','rain-window':'rainwin',thunder:'storm2',ocean:'waves',stream:'mstream',forest:'birds',wind:'windtrees2',crickets:'frogs',drone:'voices'};
 {const s=st.settings;if(MSMAP[s.medSnd])s.medSnd=MSMAP[s.medSnd];if(MSMAP[s.yogaSnd])s.yogaSnd=MSMAP[s.yogaSnd]}
 {const _ss=soundStart;soundStart=function(kind,synthOnly){kind=MSMAP[kind]||kind;if(kind!=='mix'&&!(SCAPE[kind]&&kind!=='brown'))return _ss(kind,synthOnly);
@@ -118,3 +124,6 @@ const MSMAP={rain:'nightrain','light-rain':'nightrain','rain-window':'rainwin',t
 // Body → Sleep: a shortcut to sleep sounds
 {const _vs=vSleep;vSleep=function(){_vs();const b=document.getElementById('bodyc');if(b)b.insertAdjacentHTML('afterbegin',`<div class="card row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap"><div><b>🎧 Sleep sounds</b><div class="lab">Rain, waves, fans and more, with a timer that fades out.</div></div><button class="pri" data-act="scgo" style="flex:none">Open</button></div>`)}}
 V0.addEventListener('click',ev=>{if(ev.target.closest('[data-act=scgo]')){mindMode='sounds';go('mind');scrollTo(0,0)}});
+
+// the player sticks just under the page's tab chips
+{const setH=()=>{const n=document.getElementById('subnav');document.documentElement.style.setProperty('--subH',(n?n.offsetHeight:0)+'px')};addEventListener('resize',setH);{const _r=render;render=function(){const x=_r.apply(this,arguments);try{setH()}catch(e){}return x}}setTimeout(setH,500)}

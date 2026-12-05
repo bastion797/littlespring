@@ -1064,3 +1064,27 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 .jtl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:0;padding:6px 8px;min-height:auto;white-space:normal;width:100%}
 .jflash{animation:jflash 1.6s ease}
 @keyframes jflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--acc)}}
+/* Sounds: compact page with a player that stays at the top */
+.scbar{position:sticky;top:calc(var(--subH,0px) + 4px);z-index:4;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.scbar1{display:flex;align-items:center;gap:10px}
+.scpl{flex:none;width:52px;height:52px;min-height:52px;border-radius:50%;padding:0;font-size:20px;display:grid;place-items:center}
+.scsum{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.scsum .lab{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sctm{flex:none;display:flex;align-items:center;gap:2px}.sctm select{min-height:40px;padding:4px 6px;font-size:14px;max-width:112px}
+.scbar2{gap:8px;margin-top:6px;align-items:center;flex-wrap:nowrap}
+.scvt{flex:none;min-height:36px;padding:0 10px;font-size:14px}
+.scbar .scon{max-height:34vh;overflow-y:auto;margin-top:6px}
+.sch{margin:16px 2px 6px;font-size:17px}
+.scmixes.scroll-x{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;grid-template-columns:none}
+.scmixes.scroll-x .scmix{flex:none;width:118px;scroll-snap-align:start;padding:8px 10px}
+.scmixes.scroll-x .scmix b{font-size:14px;line-height:1.2}
+.scmix.mine{border-style:dashed}
+details.scmine{margin:2px 4px}details.scmine summary{min-height:36px;display:flex;align-items:center;cursor:pointer}
+.scchips{margin-top:0}
+
+.scbar .scon .scrow{padding:0;min-height:40px;gap:6px;border-top:1px solid var(--line)}
+.scbar .scnm{font-size:13px;white-space:nowrap;flex:0 1 38%}
+.scbar .scon{max-height:28vh}
+.scbar .scx{min-height:32px;min-width:32px;padding:0 4px}
+.scbar2 .scmini{flex:none;min-height:36px;min-width:36px;padding:0 6px}
+.scmixes.scroll-x .scmix{min-height:0}

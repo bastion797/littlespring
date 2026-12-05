@@ -87,3 +87,6 @@ CC BY 3.0 credit: "Heavy Rain" by D W, freesound.org/s/136971 (via the Muges amb
 - Breeze through bushes (`bushwind.mp3`): felix.blume, freesound.org/s/711106, CC0
 - Soft wind in the grass (`grasswind.mp3`): felix.blume, freesound.org/s/217506, CC0 (via Blanket)
 - Storm at sea, Windy coast with seagulls, Summer meadow, Meadow at night: layered from the sounds above plus Moodist wind, thunder, seagulls and bees, felix.blume birds (freesound 414098, CC0) and "Crickets Chirping At Night" by Lisa Redfern (soundbible, public domain)
+
+### Singing bowls made for Littlespring
+Bowl singing around the rim, Crystal bowl singing, Low bowl hum for sleep, Three bowls one at a time, Crystal bowl, Large low bowl and Small bright bowl are synthesized by `tools/sound/make_bowls.py` (inharmonic partials with beating pairs, struck or rubbed). No recordings, no credit needed.
