@@ -320,3 +320,29 @@ def native_ui(R, browser, base):
     r = pg.evaluate("(()=>{const i=document.activeElement.getBoundingClientRect();return [Math.round(i.bottom),parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vvh'))]})()")
     R.check('Android: the typing box is lifted even if the phone doesn’t report the keyboard', r[0] <= r[1] and r[1] < 600, r)
     ctx.close()
+
+
+IOS_INIT = ("Object.defineProperty(navigator,'userAgent',{get:()=>'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'});"
+            "Object.defineProperty(navigator,'platform',{get:()=>'iPhone'});delete navigator.vibrate;delete Navigator.prototype.vibrate;")
+
+
+def iphone(R, browser, base):
+    """iPhone (Safari tab, then Home Screen): features Apple doesn't allow are greyed out with a note, never removed."""
+    R.sec('iPhone')
+    for home in (False, True):
+        ctx, pg, errs = open_app(browser, 'phone', base, init=IOS_INIT + ("Object.defineProperty(navigator,'standalone',{get:()=>true});" if home else ''))
+        ev = pg.evaluate
+        show(pg, "go('home')", 700)
+        tip = ev("!!document.querySelector('.iosinstall')")
+        show(pg, "meSecOpen.look=1;meSecOpen.data=1;go('me')", 700)
+        me = ev("[!!document.getElementById('ioscard'),document.getElementById('buzzon').disabled,document.getElementById('autobk').disabled,document.querySelectorAll('.iosnote').length]")
+        show(pg, "mindMode='sounds';go('mind')", 700)
+        snd = ev("!!document.getElementById('iossnd')&&document.querySelectorAll('[data-act=sctog]').length>40")
+        if not home:
+            R.check('in Safari: Home asks to add it to the Home Screen', tip)
+            R.check('vibration and auto-backup are greyed out with a note; an “On iPhone” card explains the differences', me[0] and me[1] and me[2] and me[3] >= 2, me)
+            R.check('sounds stay available, with a note that they stop when the screen locks', snd)
+        else:
+            R.check('on the Home Screen: no install tip, same notes', not tip and me[0] and snd, [tip, me, snd])
+        R.check('no errors on iPhone' + (' (Home Screen)' if home else ''), not errs, errs)
+        ctx.close()
