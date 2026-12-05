@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['11.25','2026-12-04','Tidier What’s new',['Older updates are folded up here; tap one to open it']],
  ['11.24','2026-12-04','Typing fixes',['The box you’re typing in always scrolls into view above the keyboard','Quick add and other pop-ups fit above the keyboard and scroll inside, not the page behind']],
  ['11.23','2026-12-04','What’s new and app lock timing',['This list of changes, in Me → What’s new, and a card on Home after each update','Android: choose how long the app stays unlocked after you leave it (lock right away up to 4 hours)','Weigh-ins from Health Connect or imports now say where they came from']],
  ['11.22','2026-12-04','Smarter meal planner',['Plan for any mix of calories, protein, carbs & fat, budget, variety and fewer ingredients','Presets: All goals, Hit my macros, Save money, Keep it simple','↻ Re-plan replaces meals you haven’t eaten yet using your goals']],
@@ -32,7 +33,11 @@ const CHANGES=[
  ['2.0','2026-12-01','Meal planning',['Meal plans, recipes and a grocery list']],
  ['1.0','2026-11-30','The beginning',['Workout log, exercise library with demos, calorie calculator, pain tracking and swaps']]];
 
-function changesHTML(limit){const L=limit?CHANGES.slice(0,limit):CHANGES;return L.map(([v,d,t,B])=>`<div class="card chg"><div class="ex-top"><b>${esc(t)}</b><span class="lab">v${esc(v)} · ${fmtD(d)}</span></div><ul>${B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+// the newest few are open; older updates are folded up (tap one to open it)
+function changesHTML(limit){const L=limit?CHANGES.slice(0,limit):CHANGES,OPEN=3;
+ const one=([v,d,t,B],open)=>open?`<div class="card chg"><div class="ex-top"><b>${esc(t)}</b><span class="lab">v${esc(v)} · ${fmtD(d)}</span></div><ul>${B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`
+  :`<details class="card chg chgold"><summary><b>${esc(t)}</b><span class="lab">v${esc(v)} · ${fmtD(d)}</span></summary><ul>${B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+ return L.slice(0,OPEN).map(c=>one(c,1)).join('')+(L.length>OPEN?`<h2 style="margin:18px 0 8px">Earlier updates</h2><p class="lab" style="margin:0 0 8px">Tap one to see what changed.</p>${L.slice(OPEN).map(c=>one(c,0)).join('')}`:'')}
 function vChanges(){$('#view').innerHTML=`<div class="wrap"><h1>What’s new</h1><p class="lab" style="margin:0 0 12px">Every Littlespring update, newest first. You’re on version ${esc(APP_VER)}.</p>${changesHTML()}</div>`}
 // after an update, a card on Home shows what changed since the version you had
 function whatsNewHTML(){const S=st.settings;if(!S.wnFrom||S.wnSeen===APP_VER)return'';const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||(x[1]||0)-(y[1]||0)};
