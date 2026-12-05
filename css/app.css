@@ -939,3 +939,4 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 @media (min-width:700px){.chgart{float:right;margin:-60px 0 0 12px}}
 .gscard .ex-top{align-items:center}
 .famt{color:light-dark(#A9341A,var(--acc))}
+.gdewey{filter:url(#glight)}

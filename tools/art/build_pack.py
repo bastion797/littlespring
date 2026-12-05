@@ -27,6 +27,22 @@ def key(path, tol=110, soft=60):
     return Image.fromarray(np.dstack([fg, a * 255]).astype(np.uint8), 'RGBA')
 
 
+def steady(frames):
+    """Separately generated frames drift in brightness and warmth, which flickers when the loop restarts.
+    Match every frame's colors (per channel, on the character only) to the average of the whole animation."""
+    arr = [np.asarray(f).astype(np.float32) for f in frames]
+    stats = []
+    for a in arr:
+        m = a[..., 3] > 200; px = a[..., :3][m]
+        stats.append((px.mean(0), px.std(0) + 1e-3))
+    tm = np.mean([s[0] for s in stats], 0); ts = np.mean([s[1] for s in stats], 0)
+    out = []
+    for a, (m, sd) in zip(arr, stats):
+        rgb = (a[..., :3] - m) / sd * ts + tm
+        out.append(Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a[..., 3]]).astype(np.uint8), 'RGBA'))
+    return out
+
+
 def bbox_union(imgs):
     b = [i.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox() for i in imgs]
     b = [x for x in b if x]
@@ -55,7 +71,7 @@ def save_still(im, name, q=82):
 
 def main(pack):
     pack = Path(pack); ART.mkdir(parents=True, exist_ok=True); made = []
-    frames = {m: [key(f) for f in sorted((pack / m).glob('*.png'))] for m in MOVES if (pack / m).is_dir()}
+    frames = {m: steady([key(f) for f in sorted((pack / m).glob('*.png'))]) for m in MOVES if (pack / m).is_dir()}
     if frames:
         crop = square(bbox_union([f for L in frames.values() for f in L]), frames[next(iter(frames))][0].width)
         for m, L in frames.items():
