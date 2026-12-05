@@ -1,6 +1,6 @@
 # Littlespring art pack 10: the last 8 standard emoji
 
-Everything else in the app already uses custom art. These 8 still show the phone's normal emoji. The app is already set up for them: each one swaps in as soon as its file is added.
+Everything else in the app already uses custom art. Done: added in v12.2.
 
 ## How to make them
 
