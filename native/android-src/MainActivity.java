@@ -54,23 +54,14 @@ public class MainActivity extends BridgeActivity {
             Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             int imeB = Build.VERSION.SDK_INT >= 30 ? insets.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0;
             v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, imeB));
-            // Tell the page how much of it the keyboard still covers after layout, so sheets and the field you're
-            // typing in can move above it even if the page itself didn't shrink.
-            final int ime = imeB;
-            wv.post(() -> {
-                try {
-                    int[] loc = new int[2];
-                    wv.getLocationOnScreen(loc);
-                    int screenH = getWindow().getDecorView().getHeight();
-                    int covered = ime > 0 ? Math.max(0, loc[1] + wv.getHeight() - (screenH - ime)) : 0;
-                    float d = getResources().getDisplayMetrics().density;
-                    ((android.webkit.WebView) wv).evaluateJavascript("window.lsKb&&lsKb(" + Math.round(covered / d) + "," + (ime > 0) + ")", null);
-                } catch (Exception ignored) {}
-            });
+            wv.post(() -> reportKb(wv, host));
             return WindowInsetsCompat.CONSUMED;
         });
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightNavigationBars(false);
+        // Keyboard opened, closed, resized or moved focus: after every layout, tell the page how much of it the
+        // keyboard actually covers, so sheets shrink above it and the box you're typing in can scroll into view.
+        host.getViewTreeObserver().addOnGlobalLayoutListener(() -> reportKb(wv, host));
         ViewCompat.requestApplyInsets(host);
         handleShortcut(getIntent(), 2500);
     }
@@ -263,5 +254,24 @@ public class MainActivity extends BridgeActivity {
             authShowing = false;
             done.run(false);
         }
+    }
+
+    private int kbLast = -1;
+    private boolean kbOpenLast = false;
+    private void reportKb(View wv, View host) {
+        try {
+            android.graphics.Rect vis = new android.graphics.Rect();
+            getWindow().getDecorView().getWindowVisibleDisplayFrame(vis);
+            int[] loc = new int[2];
+            wv.getLocationOnScreen(loc);
+            WindowInsetsCompat wi = ViewCompat.getRootWindowInsets(host);
+            boolean open = wi != null && wi.isVisible(WindowInsetsCompat.Type.ime());
+            int covered = open ? Math.max(0, loc[1] + wv.getHeight() - vis.bottom) : 0;
+            float d = getResources().getDisplayMetrics().density;
+            int px = Math.round(covered / d);
+            if (px == kbLast && open == kbOpenLast) return;
+            kbLast = px; kbOpenLast = open;
+            ((WebView) wv).evaluateJavascript("window.lsKb&&lsKb(" + px + "," + open + ")", null);
+        } catch (Exception ignored) {}
     }
 }

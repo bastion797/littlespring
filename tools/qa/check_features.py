@@ -116,6 +116,11 @@ def phone(R, browser, base, quick=False):
     pg.locator('#qabox [data-qa]').nth(1).focus(); ev('lsKb(330,true)'); pg.wait_for_timeout(700)
     r = ev("(()=>{const i=document.activeElement.getBoundingClientRect();return [i.top,i.bottom]})()")
     R.check('the box you type in moves above the keyboard', r[1] <= 844 - 330, r)
+    # keyboard already open, then “Not this?” → typing in its search box
+    ev("document.querySelector('#qabox [data-q=valt]').click()"); pg.wait_for_timeout(300)
+    pg.locator('#qabox [data-qf=vsearch] input').focus(); pg.wait_for_timeout(700)
+    r = ev("(()=>{const i=document.activeElement.getBoundingClientRect();return [Math.round(i.top),Math.round(i.bottom),document.body.classList.contains('kb'),document.activeElement.name]})()")
+    R.check('the “Not this?” search box moves above the keyboard too', r[3] == 'q' and r[1] <= 844 - 330 and r[0] >= 0 and r[2], r)
     ev('lsKb(0,false);qaClose()')
     for name, nav, js, closed in [('quick add', 'home', "qaOpen('menu')", "document.getElementById('qa').hidden"),
                                   ('meal picker', 'meals', "st.mealPlan={};mealWeek=wkStart(today());autoFillB();mealMode='plan';render();document.querySelector('[data-act=mpick]').click()", "!document.querySelector('[data-act=mpickx]')"),

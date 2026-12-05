@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='12.6',APP_NOTE='Move food to another day';
+const APP_VER='12.7',APP_NOTE='Typing fix';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -181,5 +181,5 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
 /* keyboard open → give the screen to what you're typing */
 (()=>{const vv=window.visualViewport,full=()=>Math.max(window.screen.height*.6,0);let base=window.innerHeight;
  const isField=e=>e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|file|color)$/i.test(e.type))||e.isContentEditable);
- const upd=()=>{const h=vv?vv.height:window.innerHeight;if(!isField(document.activeElement)){base=Math.max(base,h)}const on=isField(document.activeElement)&&h<base*0.8;const was=document.body.classList.contains('kb');document.body.classList.toggle('kb',on);if(on&&!was)try{document.activeElement.scrollIntoView({block:'center'})}catch(e){}};
+ const upd=()=>{if(window.__kbNative)return;const h=vv?vv.height:window.innerHeight;if(!isField(document.activeElement)){base=Math.max(base,h)}const on=isField(document.activeElement)&&h<base*0.8;const was=document.body.classList.contains('kb');document.body.classList.toggle('kb',on);if(on&&!was)try{document.activeElement.scrollIntoView({block:'center'})}catch(e){}};
  window.addEventListener('resize',upd);if(vv)vv.addEventListener('resize',upd);document.addEventListener('focusin',()=>setTimeout(upd,350));document.addEventListener('focusout',()=>setTimeout(upd,120))})();
