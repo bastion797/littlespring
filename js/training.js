@@ -290,7 +290,7 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
 });
 
 /* ---------- v5: voice, levels & badges, meals ---------- */
-function say(t){if(!st.settings.voice||!t)return;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.lang='en-US';S.speak(u)}catch(e){}}
+function say(t){if(!st.settings.voice||!t)return;try{const S=window.speechSynthesis;if(!S)return;S.cancel();if(typeof I18N!=='undefined'&&I18N)t=sayT(t);const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.lang=typeof speechLang==='function'?speechLang():'en-US';try{const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v}catch(x){}S.speak(u)}catch(e){}}
 function progress(){const S=sessions().slice().reverse(),best={},routines=new Set(),tgt=st.settings.target||1;let xp=0,prs=0;
  S.forEach(s=>{xp+=50;if(s.routine)routines.add(s.routine);s.ex.forEach(e=>{const d=e.sets.filter(x=>x.done);xp+=d.length*2;
   if(e.weighted&&d.length){const m=Math.max(...d.map(x=>+x.w||0));if(best[e.name]!=null&&m>best[e.name]){prs++;xp+=20}best[e.name]=Math.max(best[e.name]??0,m)}})});

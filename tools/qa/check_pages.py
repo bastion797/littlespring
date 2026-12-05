@@ -2,10 +2,16 @@
 from lib import PAGES, LAYOUT, OUT, open_app, show
 
 
-def run(R, browser, base, shots=True):
+LANG = "st.settings.langBeta=true;st.settings.lang='{0}';save()"
+
+
+def run(R, browser, base, shots=True, lang='en'):
     for kind in ('phone', 'pc'):
-        R.sec(f'Every page on {"a phone" if kind == "phone" else "a PC"}')
+        R.sec(f'Every page on {"a phone" if kind == "phone" else "a PC"}' + ('' if lang == 'en' else f' ({lang})'))
         ctx, pg, errs = open_app(browser, kind, base)
+        if lang != 'en':
+            pg.evaluate(LANG.format(lang)); pg.reload(); pg.wait_for_timeout(2000)
+            from lib import clean; clean(pg)
         bad_layout, broken = [], []
         for label, js in PAGES:
             n0 = len(errs)
@@ -20,7 +26,7 @@ def run(R, browser, base, shots=True):
             if lay:
                 bad_layout.append(f'{label}: {lay[0]}')
             if shots:
-                pg.screenshot(path=str(OUT / f'{kind}-{label.replace(" · ", "-").replace(" ", "").replace("’", "")}.png'))
+                pg.screenshot(path=str(OUT / f'{lang+"-" if lang!="en" else ""}{kind}-{label.replace(" · ", "-").replace(" ", "").replace("’", "")}.png'))
         R.check(f'all {len(PAGES)} pages open without errors', not broken, broken[:5])
         R.check('no text spills out and nothing scrolls sideways', not bad_layout, bad_layout[:5])
         ctx.close()

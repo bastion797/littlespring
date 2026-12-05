@@ -1011,3 +1011,6 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 .uxfil{margin:8px 0 2px}.uxfil>summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
 .uxfil>summary::after{content:'▾';font-size:12px;opacity:.7}.uxfil[open]>summary::after{content:'▴'}
 .uxfil .row{gap:6px;flex-wrap:wrap;margin:4px 0 6px}.uxfil .chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* longer languages: buttons beside a heading or a row keep their words on one line; the text beside them wraps instead */
+.ex-top>button,.ex-top>.btn{flex:none;white-space:nowrap}.ex-top>h3,.ex-top>h2,.ex-top>div{min-width:0}
+#view .card .row[style*="nowrap"]>button{flex:none}

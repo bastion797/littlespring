@@ -100,6 +100,16 @@ def phone(R, browser, base, quick=False):
     ev("FB_TO='';backInside()")
     R.check('Back closes the feedback form', ev("document.getElementById('fbsheet').hidden"))
 
+    R.sec('Spanish (phone)')
+    show(pg, "go('me')"); pg.wait_for_timeout(300)
+    R.check('Settings has a language picker', pg.locator('#langsel').count() == 1)
+    pg.select_option('#langsel', 'es'); pg.wait_for_timeout(1500)
+    r = ev("[document.querySelector('nav.tabs').textContent.includes('Inicio'),document.documentElement.lang,speechLang(),new Date(2026,11,5).toLocaleDateString(undefined,{weekday:'long'}),sayT('Rest 60 seconds')]")
+    R.check('in Spanish: tabs, dates, voice and spoken cues all switch', r[0] and r[1] == 'es-419' and r[2] == 'es-419' and r[3] == 'sábado' and r[4] == 'Descansa 60 segundos', r)
+    r = ev("natPlan().slice(0,3).map(n=>n.title)")
+    pg.select_option('#langsel', 'en'); pg.wait_for_timeout(2500); clean(pg)
+    R.check('back to English after switching back', ev("document.querySelector('nav.tabs').textContent.includes('Home')"))
+
     R.sec('Vacation mode (phone)')
     show(pg, "meSecOpen.vac=true;go('me')"); pg.wait_for_timeout(300)
     nb = ev("(()=>{nfSet('water',true);nfSet('meals',true);return natPlan().length})()")

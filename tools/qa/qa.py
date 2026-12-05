@@ -8,7 +8,7 @@
 Report: tools/qa/out/report.md · Screenshots: tools/qa/out/*.png
 Exit code is 0 when everything passed, 1 when anything failed.
 """
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import OUT, Results, start_server
 import check_static, traceback
@@ -42,6 +42,8 @@ def main():
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
                 step(R, 'button crawl', check_buttons.run, b, base)
+                for lg in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'langs.json'))):
+                    step(R, f'pages in {lg}', check_pages.run, b, base, True, lg)
             b.close()
     R.report(OUT / 'report.md')
     n, f = len(R.rows), len(R.failed)

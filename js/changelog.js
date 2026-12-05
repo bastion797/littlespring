@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.20','2026-12-05','Español',['Littlespring speaks Spanish (Latin American)! Me → Settings → Language. Every screen, Dewey and Sprig, reminders, dates and the spoken workout cues switch over','Voice logging listens in Spanish too (Android build 27). Food names, recipes and older What’s new notes are still in English for now']],
  ['12.19','2026-12-05','Search filters',['Search has filters (Foods, Exercises, Recipes, Pages, Settings, Help) that fold away when you don’t need them','The voice button no longer flashes when you close search']],
  ['12.18','2026-12-05','Dewey makes more sense',['In the garden, Dewey talks about what you tapped in proper sentences: “Oh, that’s your badge, “First Workout”!”, “That’s your Floss plant! It grows every week you keep that habit.”']],
  ['12.17','2026-12-05','Send feedback',['Help → Send feedback (or tap Dewey). Pick what it’s about, write a few words, and it opens your email with the app version and phone details filled in, so problems are easy to fix']],

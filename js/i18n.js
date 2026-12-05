@@ -5,7 +5,7 @@
 
 const LANGS={en:['English','en-US'],es:['Español','es-419']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
-const I18N_READY=['en'];
+const I18N_READY=['en','es'];
 const langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 let I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
@@ -17,8 +17,15 @@ function i18nFill(tr,vals){let k=0;return tr.replace(/\{(\d+|n|x)\}/g,(m,g)=>{co
 function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return raw;
  let r=I18N[core];
  if(r==null){const nums=core.match(i18nNum);if(nums){const k=core.replace(i18nNum,'{n}');if(I18N[k]!=null)r=i18nFill(I18N[k],nums)}}
- if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1));break}}}
+ if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
  return r==null?raw:m[1]+r+m[3]}
+// spoken cues: the whole line if known, otherwise sentence by sentence ("Warm-up done. First up: Goblet squat.")
+let I18F=null;const firstS=x=>x.split(/(?<=[.!?])\s+/)[0];
+function sayT(s){const w=t(s);if(w!==s)return w;
+ // first sentences of longer texts (a spoken form cue is the first sentence of the exercise's how-to)
+ if(!I18F){I18F={};for(const[k,v]of Object.entries(I18N))if(/[.!?]\s/.test(k))I18F[firstS(k)]=firstS(v)}
+ const one=x=>{let y=t(x);if(y!==x)return y;y=I18F[x];if(y)return y;const z=x.replace(/[.!?,]$/,''),e=x.slice(z.length);y=t(z);return y!==z?y+e:null};
+ return s.split(/(?<=[.!?])\s+/).map(x=>one(x)||x.split(/(?<=,)\s+/).map(c=>one(c)||c).join(' ')).join(' ')}
 function i18nCompile(D){const P={byFirst:{},any:[]};
  for(const[k,v]of Object.entries(D)){if(!/\{[xn]\}/.test(k)||!v)continue;const esc=k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{x\}/g,'(.+?)').replace(/\{n\}/g,'(\\d[\\d,.]*)').replace(/\\\{/g,'{');
   // a pattern needs enough real words of its own, so “{x} of {x}” can't grab any sentence that has “of” in it
@@ -41,7 +48,7 @@ function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(docu
 /* dates and numbers in the chosen language (code that asks for "the phone's default" gets the app's language) */
 {const loc=()=>(LANGS[I18L]||LANGS.en)[1];for(const[P,fs]of[[Date.prototype,['toLocaleDateString','toLocaleTimeString','toLocaleString']],[Number.prototype,['toLocaleString']]])for(const f of fs){const o=P[f];P[f]=function(l,opt){return o.call(this,l===undefined&&I18L!=='en'?loc():l,opt)}}}
 
-async function i18nLoad(code){I18L=code;document.documentElement.lang=(LANGS[code]||LANGS.en)[1];
+async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=(LANGS[code]||LANGS.en)[1];
  if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();return}
  try{const r=await fetch('i18n/'+code+'.json');const D=await r.json();I18N=D;I18P=i18nCompile(D)}catch(e){I18N=null;return}
  i18nStart()}
