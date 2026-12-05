@@ -99,6 +99,8 @@ def phone(R, browser, base, quick=False):
     ev("go('food')"); pg.wait_for_timeout(400); ev("qaOpen('voice')"); pg.wait_for_timeout(200); pg.locator('#qabox [data-q=close]').first.click()
     R.check('“‹ Back” in a quick add form opened from a page closes it', ev("document.getElementById('qa').hidden"))
     ev("qaOpen('voice');qaFood={txt:'x',items:parseSpokenFood('eggs with hash browns and avocado')};qaRender()")
+    r = ev("(()=>{const s=document.querySelector('#qabox select[data-qu]'),p=s&&s.parentNode.querySelector('.uxstp button:last-child'),i=s&&s.parentNode.querySelector('[data-qa]');if(!s)return null;const a=s.getBoundingClientRect(),b=p.getBoundingClientRect(),c=i.getBoundingClientRect();return {unit:Math.round(a.width),gap:Math.round(a.left-b.right),num:Math.round(c.width)}})()")
+    R.check('quick add amount row: small number box, + sits apart from a roomy unit menu', r and r['unit'] >= 120 and r['gap'] >= 0 and r['num'] <= 80, r)
     pg.locator('#qabox [data-qa]').nth(1).focus(); ev('lsKb(330,true)'); pg.wait_for_timeout(700)
     r = ev("(()=>{const i=document.activeElement.getBoundingClientRect();return [i.top,i.bottom]})()")
     R.check('the box you type in moves above the keyboard', r[1] <= 844 - 330, r)

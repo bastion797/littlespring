@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.4','2026-12-05','Tidier amounts in quick add',['When checking foods before adding them, the − amount + buttons are compact and the unit menu (cups, oz, pieces) gets its own room']],
  ['12.3','2026-12-05','Dewey in the garden light',['In the garden, Dewey takes on the garden’s lighting like Sprig does','Dewey’s animations no longer flicker: every frame now has the same colors']],
  ['12.2','2026-12-05','Last emoji redrawn',['Search, the garden button, birthdays, Explain, the wind-down steps, phone-tracked walks and the amount pencil now use Littlespring’s own icons']],
  ['12.1','2026-12-05','Meet Dewey',['Dewey the bookworm, Sprig’s friend, is your helper now: he pops in, waves hello, talks when he has a tip, points at things in the guide and naps late at night','Dewey’s pictures on every help topic, the getting-started guide, What’s new and search','Reminders on Android show Dewey (build 24)','Your own habits: long names wrap instead of getting squeezed']],

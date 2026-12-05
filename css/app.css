@@ -940,3 +940,8 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 .gscard .ex-top{align-items:center}
 .famt{color:light-dark(#A9341A,var(--acc))}
 .gdewey{filter:url(#glight)}
+/* quick add amount row: compact − amount + on the left, the unit menu gets the rest of the row */
+#qabox span.uxstp{width:auto!important;flex:none!important;gap:4px}
+#qabox .uxstp>input{width:58px!important;flex:none!important;padding-left:4px;padding-right:4px}
+#qabox .uxstp>button{width:40px;min-height:44px}
+#qabox select[data-qu]{flex:1 1 auto;min-width:0;margin-left:4px}
