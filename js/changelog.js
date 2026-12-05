@@ -1,6 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
- ['12.6','2026-12-05','Move food to another day',['Logged something on the wrong day? Tick it in the food log, then Move to → Another day (the last week, or pick any date). Undo works too']],
+ ['12.6','2026-12-05','Move food to another day',['Logged something on the wrong day? Tick it in the food log, then Move to → Another day (a day from the last week, or any date). Undo works too']],
  ['12.5','2026-12-05','Steadier choice lists',['Lists like “Move to” on the phone wait for you to tap an option, instead of picking one as you lift your finger']],
  ['12.4','2026-12-05','Tidier amounts in quick add',['When checking foods before adding them, the − amount + buttons are compact and the unit menu (cups, oz, pieces) gets its own room']],
  ['12.3','2026-12-05','Dewey in the garden light',['In the garden, Dewey takes on the garden’s lighting like Sprig does','Dewey’s animations no longer flicker: every frame now has the same colors']],
