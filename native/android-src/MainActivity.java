@@ -62,6 +62,11 @@ public class MainActivity extends BridgeActivity {
         // Keyboard opened, closed, resized or moved focus: after every layout, tell the page how much of it the
         // keyboard actually covers, so sheets shrink above it and the box you're typing in can scroll into view.
         host.getViewTreeObserver().addOnGlobalLayoutListener(() -> reportKb(wv, host));
+        // the keyboard sliding in or out doesn't always cause a layout, so also report when its animation ends
+        ViewCompat.setWindowInsetsAnimationCallback(getWindow().getDecorView(), new androidx.core.view.WindowInsetsAnimationCompat.Callback(androidx.core.view.WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+            @Override public WindowInsetsCompat onProgress(WindowInsetsCompat insets, java.util.List<androidx.core.view.WindowInsetsAnimationCompat> running) { return insets; }
+            @Override public void onEnd(androidx.core.view.WindowInsetsAnimationCompat animation) { wv.post(() -> reportKb(wv, host)); }
+        });
         ViewCompat.requestApplyInsets(host);
         handleShortcut(getIntent(), 2500);
     }
@@ -260,13 +265,15 @@ public class MainActivity extends BridgeActivity {
     private boolean kbOpenLast = false;
     private void reportKb(View wv, View host) {
         try {
-            android.graphics.Rect vis = new android.graphics.Rect();
-            getWindow().getDecorView().getWindowVisibleDisplayFrame(vis);
+            // Use the keyboard's real size from the window insets (reliable on Android 11+, including edge-to-edge),
+            // and work out how much of the web view it overlaps.
+            WindowInsetsCompat wi = ViewCompat.getRootWindowInsets(getWindow().getDecorView());
+            boolean open = wi != null && wi.isVisible(WindowInsetsCompat.Type.ime());
+            int imeH = wi != null ? wi.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0;
             int[] loc = new int[2];
             wv.getLocationOnScreen(loc);
-            WindowInsetsCompat wi = ViewCompat.getRootWindowInsets(host);
-            boolean open = wi != null && wi.isVisible(WindowInsetsCompat.Type.ime());
-            int covered = open ? Math.max(0, loc[1] + wv.getHeight() - vis.bottom) : 0;
+            int screenH = getWindow().getDecorView().getHeight();
+            int covered = open ? Math.max(0, loc[1] + wv.getHeight() - (screenH - imeH)) : 0;
             float d = getResources().getDisplayMetrics().density;
             int px = Math.round(covered / d);
             if (px == kbLast && open == kbOpenLast) return;

@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.8','2026-12-05','Typing fix, take two',['Android: the box you type in moves above the keyboard even when the phone doesn’t say how big the keyboard is','Android (build 26): the app measures the keyboard a more reliable way','Help → Troubleshooting: keyboard shows what the phone reports, in case it still misbehaves']],
  ['12.7','2026-12-05','Typing fix',['The “Not this?” search box (and any box you tap while the keyboard is already open) moves above the keyboard','Android (build 25): the app checks how much the keyboard covers after every change, not just when it opens']],
  ['12.6','2026-12-05','Move food to another day',['Logged something on the wrong day? Tick it in the food log, then Move to → Another day (a day from the last week, or any date). Undo works too']],
  ['12.5','2026-12-05','Steadier choice lists',['Lists like “Move to” on the phone wait for you to tap an option, instead of picking one as you lift your finger']],

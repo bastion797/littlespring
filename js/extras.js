@@ -132,9 +132,14 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
  let kbCover=0;
  const set=()=>{const h=(vv?vv.height:innerHeight)-kbCover;document.documentElement.style.setProperty('--vvh',h+'px');document.documentElement.style.setProperty('--kbc',kbCover+'px');setTimeout(()=>show(document.activeElement),80)};
  // Android app: the native side reports how much of the page the keyboard covers
- let kbOpen=false;window.lsKb=(px,open)=>{window.__kbNative=true;kbCover=Math.max(0,+px||0);kbOpen=!!open;document.body.classList.toggle('kb',kbOpen&&typing(document.activeElement));set();setTimeout(()=>show(document.activeElement),250)};
+ let kbOpen=false,kbGuess=false,kbGT=null;window.__kbLog=[];
+ // the phone's report wins; if none comes when you tap a box in the Android app, assume a typical keyboard (about 43% of the screen)
+ const kbGuessOn=()=>{if(!(typeof NATIVE!=='undefined'&&NATIVE)||kbOpen||!typing(document.activeElement))return;kbGuess=true;kbCover=Math.round(innerHeight*.43);__kbLog.push(new Date().toLocaleTimeString()+' guess '+kbCover);document.body.classList.add('kb');set()};
+ const kbGuessOff=()=>{if(!kbGuess||typing(document.activeElement))return;kbGuess=false;kbCover=0;document.body.classList.remove('kb');set()};
+ document.addEventListener('focusout',()=>setTimeout(kbGuessOff,300));
+ window.lsKb=(px,open)=>{window.__kbNative=true;kbGuess=false;__kbLog.push(new Date().toLocaleTimeString()+' phone '+px+' '+(open?'open':'closed'));if(__kbLog.length>8)__kbLog.shift();kbCover=Math.max(0,+px||0);kbOpen=!!open;document.body.classList.toggle('kb',kbOpen&&typing(document.activeElement));set();setTimeout(()=>show(document.activeElement),250)};
  if(vv){vv.addEventListener('resize',set)}addEventListener('resize',set);set();
- document.addEventListener('focusin',e=>{const t=e.target;if(kbOpen&&typing(t))document.body.classList.add('kb');setTimeout(()=>show(t),120);setTimeout(()=>show(t),450)})}
+ document.addEventListener('focusin',e=>{const t=e.target;if(kbOpen&&typing(t))document.body.classList.add('kb');clearTimeout(kbGT);if(!kbOpen&&typing(t))kbGT=setTimeout(kbGuessOn,700);setTimeout(()=>show(t),120);setTimeout(()=>show(t),450)})}
 /* voice food logging */
 const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,couple:2,few:3,dozen:12};
 const STOPW=new Set(['of','the','some','and','with','had','ate','for','my','i','a','an','cup','cups','piece','pieces','slice','slices','bowl','plate','glass','serving','servings','large','small','medium','big','little','bit','breakfast','lunch','dinner','snack','today','just']);

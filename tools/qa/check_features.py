@@ -196,4 +196,12 @@ def native_ui(R, browser, base):
         R.check('app lock timing shows what was saved', pg.evaluate("document.getElementById('lockgrace').value") == '900000')
     else:
         R.check('app lock timing control is shown', False, 'no #lockgrace')
+    # if the phone doesn't report the keyboard, the app assumes one and still lifts the box you're typing in
+    pg.evaluate("loadBigFoods()"); pg.wait_for_timeout(2500)
+    pg.evaluate("go('food')"); pg.wait_for_timeout(500)
+    pg.evaluate("qaOpen('voice');qaFood={txt:'x',items:parseSpokenFood('mozzarella')};qaRender()"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('#qabox [data-q=valt]').click()"); pg.wait_for_timeout(300)
+    pg.locator('#qabox [data-qf=vsearch] input').focus(); pg.wait_for_timeout(1500)
+    r = pg.evaluate("(()=>{const i=document.activeElement.getBoundingClientRect();return [Math.round(i.bottom),parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vvh'))]})()")
+    R.check('Android: the typing box is lifted even if the phone doesn’t report the keyboard', r[0] <= r[1] and r[1] < 600, r)
     ctx.close()
