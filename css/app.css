@@ -1040,3 +1040,13 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 #sprighelper.dw-drag .sh-sprig{animation:none;transform:scale(1.12);filter:drop-shadow(0 12px 14px rgba(40,20,8,.35));cursor:grabbing}
 #sprighelper.dw-drag .sh-sprig::after{animation:none;opacity:.5}
 @media (min-width:1000px){#sprighelper.dw-top,#sprighelper.dw-right{bottom:auto}}
+
+/* Sounds: compact chips; the sounds in your mix get volume sliders in the top card */
+.scchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.scchip{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:500;line-height:1.2;white-space:normal;text-align:left}
+.scchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on,#fff)}
+.scon{margin-top:10px;border-top:1px solid var(--line)}
+.scon .scrow{flex-wrap:nowrap;gap:8px;padding:4px 0}
+.scnm{flex:0 1 42%;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.scon .scv{flex:1;min-width:80px}
+.scx{flex:none;min-height:36px;padding:0 8px}

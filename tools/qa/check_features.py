@@ -122,9 +122,9 @@ def phone(R, browser, base, quick=False):
 
     R.sec('Sounds mixer (phone)')
     show(pg, "mindMode='sounds';go('mind')", 600)
-    R.check('Mind has a Sounds page with every sound and the ready-made mixes', ev("document.querySelectorAll('[data-act=sctog]').length") == 54 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
+    R.check('Mind has a Sounds page with every sound and the ready-made mixes', ev("document.querySelectorAll('.scchip').length") == 54 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
     pg.click('[data-act=scpreset][data-i="0"]'); pg.wait_for_timeout(1500)
-    pg.click('[data-act=sctog][data-id=pink]'); pg.wait_for_timeout(300)
+    pg.click('.scchip[data-id=pink]'); pg.wait_for_timeout(300)
     pg.click('[data-act=sctimer][data-v="30"]'); pg.wait_for_timeout(1200)
     r = ev("[SX.run,Object.keys(SX.on).sort(),document.getElementById('sctime').textContent]")
     R.check('a mix plays, sounds can be added to it, and the sleep timer counts down', r[0] and r[1] == ['frogs', 'pink', 'raintent', 'thunder'] and (r[2].startswith('Stops in 29:') or r[2].startswith('Stops in 30:')), r)
@@ -337,7 +337,7 @@ def iphone(R, browser, base):
         show(pg, "meSecOpen.look=1;meSecOpen.data=1;go('me')", 700)
         me = ev("[!!document.getElementById('ioscard'),document.getElementById('buzzon').disabled,document.getElementById('autobk').disabled,document.querySelectorAll('.iosnote').length]")
         show(pg, "mindMode='sounds';go('mind')", 700)
-        snd = ev("!!document.getElementById('iossnd')&&document.querySelectorAll('[data-act=sctog]').length>40")
+        snd = ev("!!document.getElementById('iossnd')&&document.querySelectorAll('.scchip').length>40")
         if not home:
             R.check('in Safari: Home asks to add it to the Home Screen', tip)
             R.check('vibration and auto-backup are greyed out with a note; an “On iPhone” card explains the differences', me[0] and me[1] and me[2] and me[3] >= 2, me)
