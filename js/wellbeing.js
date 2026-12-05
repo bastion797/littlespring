@@ -121,7 +121,7 @@ const medLog=()=>st.medit||(st.medit=[]);
 function medStats(){const L=medLog(),ws=wkStart(today()),wk=L.filter(x=>x.d>=ws).reduce((a,x)=>a+x.m,0),days=new Set(L.map(x=>x.d));let s=0;const d=new Date();if(!days.has(iso(d)))d.setDate(d.getDate()-1);while(days.has(iso(d))){s++;d.setDate(d.getDate()-1)}return{wk,streak:s,total:L.reduce((a,x)=>a+x.m,0),n:L.length}}
 function breathPhase(kind,el){const P={box:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]],'478':[['Breathe in',4],['Hold',7],['Breathe out',8]],calm:[['Breathe in',5],['Breathe out',5]]}[kind];if(!P)return null;const tot=P.reduce((a,p)=>a+p[1],0);let t=(el/1000)%tot,prev='Breathe out';for(const [l,sec] of P){if(t<sec)return{l,left:Math.ceil(sec-t),p:l==='Breathe in'?t/sec:l==='Breathe out'?1-t/sec:(prev==='Breathe in'?1:0)};t-=sec;prev=l}return null}
 function fmtClock(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.snd:S.medSnd||'rain',br=O?O.br:S.medBr||'none',bl=+S.medBell||0,M=medStats();
+function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.snd:S.medSnd||'medmix',br=O?O.br:S.medBr||'none',bl=+S.medBell||0,M=medStats();
  if(MD.run){const left=MD.end-Date.now();$('#bodyc').innerHTML=`<div class="card" style="text-align:center;padding:24px 16px"><div class="lab">${esc((MSOUNDS.find(x=>x[0]===snd)||[])[1]||'')}${br!=='none'?' · '+esc((MBREATH.find(x=>x[0]===br)||[])[1]):''}</div>
   <div style="position:relative;width:220px;margin:10px auto 0"><div class="medglow" aria-hidden="true"></div>${RM()?'<img src="img/art/anim-meditate-poster.webp" alt="" style="width:200px;display:block;margin:0 auto;position:relative">':'<div style="display:flex;justify-content:center;position:relative">'+spriteDiv('anim-meditate',200,'msprite')+'</div>'}
   <div style="display:flex;flex-direction:column;align-items:center"><div id="mclock" class="big" style="font-size:44px;color:var(--ink)">${fmtClock(MD.paused||left)}</div><div id="mbr" class="lab" style="min-height:1.4em"></div></div></div>
@@ -129,7 +129,7 @@ function vMind(){const S=st.settings,O=MD.run&&MD.ov,len=+S.medLen||10,snd=O?O.s
   <p class="lab" style="margin:12px 0 0">Sit comfortably, let your eyes close, and follow your breath. When your mind wanders, gently come back.</p></div>`;medTick();return}
  $('#bodyc').innerHTML=`<img src="img/art/mind.webp" alt="Sprig meditating by a pond at dusk" class="banner-art fadein">`+breathCardHTML()+`<div class="card"><h3>🧘 Meditate</h3><div class="sumg" style="margin:8px 0"><div><span class="lab">This week</span><b>${M.wk} min</b></div><div><span class="lab">Streak</span><b>${M.streak} day${M.streak===1?'':'s'}</b></div><div><span class="lab">All time</span><b>${M.total} min</b></div><div><span class="lab">Sessions</span><b>${M.n}</b></div></div>
  <div class="lab" style="margin-top:6px">Length</div><div style="margin-top:6px">${[3,5,10,15,20,30].map(m=>`<button class="chip" data-act="mlen" data-m="${m}" aria-pressed="${len===m}">${m} min</button>`).join('')}</div>
- <div class="lab" style="margin-top:10px">Sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="msnd" data-k="${k}" aria-pressed="${snd===k}">${l}</button>`).join('')}</div>
+ ${medSndHTML()}
  <div class="row" style="gap:8px;margin-top:6px;align-items:center"><span class="lab">Volume</span><input type="range" id="mvol" min="0.1" max="1" step="0.05" value="${+S.medVol||.6}" style="flex:1" aria-label="Volume"><button class="ghost" data-act="mprev">${MD.prev?'■ Stop':'▶ Preview'}</button></div>
  <div class="lab" style="margin-top:10px">Breathing guide</div><div style="margin-top:6px">${MBREATH.map(([k,l])=>`<button class="chip" data-act="mbrth" data-k="${k}" aria-pressed="${br===k}">${l}</button>`).join('')}</div>
  <div class="lab" style="margin-top:10px">Interval bell</div><div style="margin-top:6px">${[[0,'Off'],[1,'Every minute'],[5,'Every 5 min']].map(([v,l])=>`<button class="chip" data-act="mbell" data-v="${v}" aria-pressed="${bl===v}">${l}</button>`).join('')}</div>
@@ -140,11 +140,11 @@ function medTick(){clearInterval(MD.iv);MD.iv=setInterval(()=>{if(!MD.run)return
   const B=breathPhase(MD.ov?MD.ov.br:st.settings.medBr||'none',el),ci=$('#msprite'),bt=$('#mbr');if(ci)spriteFrame(ci,'anim-meditate',medFrame(B,el));if(bt)bt.textContent=B?B.l+' · '+B.left:'';
   if(left<=0)medEnd(true)},250)}
 /* Preview plays the sound only: it never starts or ends a session */
-function prevStart(k){soundStart(k);MD.prev=setTimeout(prevStop,8000);const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='■ Stop'}
+function prevStart(k){MD.prev=setTimeout(prevStop,12000);soundStart(k);const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='■ Stop'}
 function prevStop(){if(!MD.prev)return;clearTimeout(MD.prev);MD.prev=null;if(!MD.run)soundStop();const x=document.querySelector('[data-act=mprev]');if(x)x.textContent='▶ Preview'}
-function medBegin(ov){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}preloadSprite('anim-meditate');ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)sfx('bowl',.9,()=>bell(c,c.currentTime+.1,220,.3,8));soundStart(ov?ov.snd:st.settings.medSnd||'rain');keepAwake(true);render()}
+function medBegin(ov){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}preloadSprite('anim-meditate');ov=ov&&ov.len?ov:null;const len=ov?ov.len:+st.settings.medLen||10,c=mctx();MD={...MD,ov,run:true,start:Date.now()+0,end:Date.now()+len*6e4,len,bell:0,paused:0};if(c)sfx('bowl',.9,()=>bell(c,c.currentTime+.1,220,.3,8));soundStart(ov?ov.snd:st.settings.medSnd||'medmix');keepAwake(true);render()}
 function medEnd(done){if(!MD.run)return;const el=MD.paused?MD.len*6e4-MD.paused:Date.now()-MD.start,m=done?MD.len:Math.round(el/6e4);MD.run=false;clearInterval(MD.iv);soundStop();if(MD.ctx)sfx('bell-meditation',.9,()=>bell(MD.ctx,MD.ctx.currentTime+.1,220,.3,9));keepAwake(false);
- if(m>=1){medLog().push({d:today(),m,s:MD.ov?'breath':st.settings.medSnd||'rain'});MD.ov=null;save();toast(done?'Session complete. '+m+' min 🧘':'Saved '+m+' min')}else toast('Session ended');render()}
+ if(m>=1){medLog().push({d:today(),m,s:MD.ov?'breath':st.settings.medSnd||'medmix'});MD.ov=null;save();toast(done?'Session complete. '+m+' min 🧘':'Saved '+m+' min')}else toast('Session ended');render()}
 /* ---------- treat meals ---------- */
 const treatEvery=()=>Math.max(1,+st.settings.treatEvery||3),treatKcal=()=>+st.settings.treatKcal||600;
 const treats=()=>st.treats||(st.treats=[]);
@@ -275,9 +275,9 @@ V0.addEventListener('click',async ev=>{
  if(a==='msnd'){st.settings.medSnd=b.dataset.k;save();if(MD.prev){soundStop();if(b.dataset.k==='none')prevStop();else{soundStart(b.dataset.k);clearTimeout(MD.prev);MD.prev=setTimeout(prevStop,8000)}}render();return}
  if(a==='mbrth'){st.settings.medBr=b.dataset.k;save();render();return}
  if(a==='mbell'){st.settings.medBell=+b.dataset.v;save();render();return}
- if(a==='mprev'){const k=st.settings.medSnd||'rain';if(MD.prev){prevStop();return}if(k==='none'){toast('Silence: nothing to preview');return}if(MD.run)return;prevStart(k);return}
+ if(a==='mprev'){const k=st.settings.medSnd||'medmix';if(MD.prev){prevStop();return}if(k==='none'||(k==='medmix'&&!mmOn().length)){toast('Silence: nothing to preview');return}if(MD.run)return;prevStart(k);return}
  if(a==='mgo'){if(MD.prev){clearTimeout(MD.prev);MD.prev=null;soundStop()}medBegin();return}
- if(a==='mpause'){if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(MD.ov?MD.ov.snd:st.settings.medSnd||'rain')}else{MD.paused=MD.end-Date.now();soundStop()}render();return}
+ if(a==='mpause'){if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(MD.ov?MD.ov.snd:st.settings.medSnd||'medmix')}else{MD.paused=MD.end-Date.now();soundStop()}render();return}
  if(a==='mstop'){medEnd(false);return}
  if(a==='treatuse'){const U=snap();if(!isTreat(today()))treats().push(today());playOnce('anim-treat',240);save();render();U('Enjoy! Today’s limit is up '+treatKcal()+' kcal');return}
  if(a==='treatundo'){const U=snap();st.treats=treats().filter(d=>d!==today());save();render();U('Treat saved for another day');return}

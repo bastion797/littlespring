@@ -1091,3 +1091,8 @@ details.scmine{margin:2px 4px}details.scmine summary{min-height:36px;display:fle
 
 /* Dewey's bubble: nudged sideways or flipped above/below so it always fits */
 #sprighelper .sh-bubble{position:relative;left:var(--bx,0px)}
+/* meditation sound mixer: compact rows like the sleep sounds player */
+.mmon .scrow{padding:0;min-height:40px;gap:6px;flex-wrap:nowrap}
+.mmon .scnm{font-size:13px;white-space:nowrap;flex:0 1 38%}
+.mmon .mmv{flex:1;min-width:80px}
+.mmon .scx{min-height:32px;min-width:32px;padding:0 4px}

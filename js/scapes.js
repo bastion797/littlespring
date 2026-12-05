@@ -1,7 +1,7 @@
 /* Littlespring · Sounds: mix nature and calm sounds for meditation and sleep, with a sleep timer that fades out.
    Recordings live in snd/scape/ (seamless loops, see tools/sound/build_scapes.py and brand/SOUND_CREDITS.md).
    Noise and binaural tones are made on the phone, so they need no download. */
-const SCG=[['water','💧','Water'],['rain','🌧️','Rain'],['wind','🌬️','Wind and weather'],['nature','🌿','Nature and night'],['cozy','🔥','Cozy'],['bowls','🪷','Singing bowls'],['tones','🔔','Calm tones'],['noise','📻','Noise']];
+const SCG=[['sleep','🌙','Best for sleep'],['water','💧','Water'],['rain','🌧️','Rain'],['wind','🌬️','Wind and weather'],['nature','🌿','Nature and night'],['cozy','🔥','Cozy'],['bowls','🪷','Singing bowls'],['tones','🔔','Calm tones'],['noise','📻','Noise']];
 // id, name, group, kind (''=loop, ring=plays now and then, gen=made on the phone), credit
 const SCAPES=[
  ['waves','Waves on the shore','water'],['rowboat','Water lapping a rowboat','water'],['sailboat','Sailboat on calm water','water'],['underwater','Underwater','water'],['whale','Whale song','water'],
@@ -24,10 +24,11 @@ const SCAPES=[
 const SCAPE={};SCAPES.forEach(s=>SCAPE[s[0]]=s);
 const SC_CREDIT_DEF='Moodist sound library · Pixabay Content License or CC0';
 // ready-made mixes
-const SCMIX=[['🏕️','Rainy tent',{raintent:.7,thunder:.25,frogs:.2}],['🌊','Ocean night',{waves:.7,nightrain:.25,brown:.2}],['🌲','Forest morning',{birds:.6,mstream:.45,windtrees2:.3}],
- ['😴','Deep sleep',{brown:.55,nightrain:.45}],['🛕','Temple calm',{bowldeep:.5,voices:.3,chimes:.2}],['🔥','Campfire under the stars',{campfire:.6,frogs:.4,owl:.35}],
+const SCMIX=[['🏕️','Rainy tent',{raintent:.7,thunder:.25,frogs:.2}],['🌊','Ocean night',{waves:.7,nightrain:.25,brown:.2}],
+ ['😴','Deep sleep',{brown:.55,nightrain:.45}],['🔥','Campfire under the stars',{campfire:.6,frogs:.4,owl:.35}],
  ['🐋','Underwater dream',{underwater:.6,whale:.45}],['🏜️','Desert night',{howl:.45,wind1:.35,campfire:.2}],['⛈️','Storm on the roof',{heavyrain2:.6,storm2:.5,raincar:.25}],
- ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}],['🌬️','Stormy coast',{stormsea:.6,coast:.35}],['🌾','Summer meadow',{meadowday:.6,grasswind:.3}],['🪷','Bowl meditation',{bowlsing:.55,bowlcrystal:.35,chimes:.15}],['🌙','Bowls for sleep',{bowlsleep:.6,bowlcrystalsing:.25,nightrain:.25}]];
+ ['🚆','Night train',{train:.6,rainwin:.4}],['🐈','Cozy cat',{purr:.6,fireplace:.45,rainwin:.3}],['🌴','Jungle rain',{jungle:.5,rainleaves:.5}],['🌬️','Stormy coast',{stormsea:.6,coast:.35}],['🌾','Summer meadow',{meadowday:.6,grasswind:.3}],['🌙','Bowls for sleep',{bowlsleep:.6,bowlcrystalsing:.25,nightrain:.25}]];
+const SLEEPPICK=['brown','fan','pink','nightrain','rainwin','raintent','waves','luftrum','bowlsleep','delta','purr','frogs','meadownight','fireplace'];
 const SX={run:false,master:null,on:{},end:0,iv:null,el:null};
 const scMix=()=>st.settings.mix||(st.settings.mix={});
 const scName=id=>SCAPE[id]?t(SCAPE[id][1]):id;
@@ -92,7 +93,7 @@ function vSounds(){const M=scMix(),S=st.settings,on=Object.keys(M).filter(k=>M[k
 </div>`:''}</div>
  <h3 class="sch">Ready-made mixes</h3><div class="scmixes scroll-x">${SCMIX.map(([e,n,m],i)=>`<button class="scmix" data-act="scpreset" data-i="${i}" aria-pressed="${S.mixName===n}"><span aria-hidden="true">${e}</span><b>${esc(n)}</b></button>`).join('')}${mine.map((x,i)=>`<button class="scmix mine" data-act="scmine" data-i="${i}" aria-pressed="${S.mixName===x.n}"><span aria-hidden="true">💾</span><b>${esc(x.n)}</b></button>`).join('')}</div>
  ${mine.length?`<details class="scmine"><summary class="lab">Manage my mixes</summary>${mine.map((x,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:2px 0"><span>${esc(x.n)}</span><button class="ghost" data-act="scdel" data-i="${i}" aria-label="Delete ${esc(x.n)}">✕</button></div>`).join('')}</details>`:''}
- ${SCG.map(([g,e,l])=>`<h3 class="sch">${e} ${esc(l)}</h3><div class="scchips">${SCAPES.filter(s=>s[2]===g).map(s=>`<button class="scchip" data-act="sctog" data-id="${s[0]}" aria-pressed="${(M[s[0]]||0)>0}">${esc(s[1])}</button>`).join('')}</div>`).join('')}
+ ${SCG.map(([g,e,l])=>`<h3 class="sch">${e} ${esc(l)}</h3><div class="scchips">${(g==='sleep'?SLEEPPICK.map(i=>SCAPES.find(s=>s[0]===i)).filter(Boolean):SCAPES.filter(s=>s[2]===g)).map(s=>`<button class="scchip" data-act="sctog" data-id="${s[0]}" aria-pressed="${(M[s[0]]||0)>0}">${esc(s[1])}</button>`).join('')}</div>`).join('')}
  <details class="card" style="margin-top:14px"><summary><b>Sound credits</b></summary><p class="lab">Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.</p>${SCAPES.filter(s=>s[3]!=='gen'&&!s[4]?.startsWith('Made')).map(s=>`<p class="lab" style="margin:4px 0">${esc(s[1])}: ${esc(s[4]||SC_CREDIT_DEF)}</p>`).join('')}<p class="lab" style="margin:4px 0">Noise, binaural tones and the Littlespring singing bowls: made by Littlespring.</p></details>`}
 function scUI(){if(tab==='mind'&&mindMode==='sounds'){const y=scrollY;vSounds();scrollTo(0,y)}}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^=sc]');if(!b)return;const a=b.dataset.act,S=st.settings;
@@ -111,15 +112,15 @@ V0.addEventListener('input',ev=>{const t=ev.target;if(t.classList&&t.classList.c
  if(t.id==='scmv'){st.settings.mixVol=+t.value;save();if(SX.run&&!SX.faded){const c=MD.ctx;SX.master.gain.cancelScheduledValues(c.currentTime);SX.master.gain.setTargetAtTime(+t.value,c.currentTime,.1)}}});
 
 /* Mind → Sounds tab, and the same sounds as meditation and yoga backgrounds */
-{const i=SUBS.mind.findIndex(x=>x.nm==='med');SUBS.mind.splice(i+1,0,{p:'mind',l:'Sounds',nm:'sounds'})}
-{const _vm=vMindTab;vMindTab=function(){if(mindMode!=='sounds')return _vm();$('#view').innerHTML=`<div class="wrap"><h1>Sounds</h1><div id="bodyc"></div></div>`;vSounds()}}
+{const i=SUBS.mind.findIndex(x=>x.nm==='med');SUBS.mind.splice(i+1,0,{p:'mind',l:'Sleep sounds',nm:'sounds'})}
+{const _vm=vMindTab;vMindTab=function(){if(mindMode!=='sounds')return _vm();$('#view').innerHTML=`<div class="wrap"><h1>Sleep sounds</h1><div id="bodyc"></div></div>`;vSounds()}}
 // meditation/yoga background choices: your mix and the favourites from the library (old ones map to the closest new one)
 MSOUNDS.splice(0,MSOUNDS.length,['none','Silence'],['mix','My sounds mix'],['nightrain','Spring night rain'],['waves','Waves on the shore'],['mstream','Mountain stream'],['birds','Forest birds'],['windtrees2','Wind in the trees'],['fireplace','Fireplace'],['bowls','Singing bowls'],['bowlsing','Bowl singing around the rim'],['bowlcrystalsing','Crystal bowl singing'],['bowlsleep','Low bowl hum for sleep'],['bowltrio','Three bowls, one at a time'],['voices','Ethereal voices'],['choir','Soft choir'],['brown','Brown noise']);
 const MSMAP={rain:'nightrain','light-rain':'nightrain','rain-window':'rainwin',thunder:'storm2',ocean:'waves',stream:'mstream',forest:'birds',wind:'windtrees2',crickets:'frogs',drone:'voices'};
 {const s=st.settings;if(MSMAP[s.medSnd])s.medSnd=MSMAP[s.medSnd];if(MSMAP[s.yogaSnd])s.yogaSnd=MSMAP[s.yogaSnd]}
 {const _ss=soundStart;soundStart=function(kind,synthOnly){kind=MSMAP[kind]||kind;if(kind!=='mix'&&!(SCAPE[kind]&&kind!=='brown'))return _ss(kind,synthOnly);
  const c=mctx();if(!c)return;if(SX.run)scStop(.6);const t=c.currentTime,master=c.createGain();master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(+st.settings.medVol||.6,t+4);master.connect(c.destination);MD.nodes.push(master);
- const M=kind==='mix'?scMix():{[kind]:.8},alive=()=>MD.nodes.includes(master);if(kind==='mix'&&!Object.keys(M).length){M.nightrain=.7}
+ const M=kind==='mix'?{...scMix()}:{[kind]:.8},alive=()=>MD.nodes.includes(master);if(kind==='mix'&&!Object.keys(M).length){M.nightrain=.7}
  Object.entries(M).forEach(([id,v])=>{const g=c.createGain();g.gain.value=v;g.connect(master);MD.nodes.push(g);const N=[];scNode(id,c,g,N,alive);const push=setInterval(()=>{if(!alive()){clearInterval(push);N.forEach(n=>{try{n.stop&&n.stop()}catch(e){}})}},1000);MD.nodes.push(...N)})}}
 // Body → Sleep: a shortcut to sleep sounds
 {const _vs=vSleep;vSleep=function(){_vs();const b=document.getElementById('bodyc');if(b)b.insertAdjacentHTML('afterbegin',`<div class="card row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap"><div><b>🎧 Sleep sounds</b><div class="lab">Rain, waves, fans and more, with a timer that fades out.</div></div><button class="pri" data-act="scgo" style="flex:none">Open</button></div>`)}}
