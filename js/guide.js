@@ -117,6 +117,7 @@ const HELP=[
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
   ['Customize Home','Home → Customize Home, at the bottom.',{p:'home',sel:'[data-act=homeedit]',say:'Choose which cards show on Home.'}],
   ['Units (lb/kg)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator.'}],
+  ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
   ['Check for updates','Me → Settings → About and sharing.',{p:'me',sel:'text:About and sharing',say:'Tap <b>Check for updates</b>.'}]]]];
 let helpQ='';
 const HSART={'Workouts':'workout','Food':'food','Body':'weight','Mind':'meditate','Stats and health data':'stats','Sprig, badges and the garden':'garden','Settings and your data':'settings'};

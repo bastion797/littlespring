@@ -1,12 +1,12 @@
 /* Littlespring · Navigation, Me page, updates and startup. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v12: groups, subnav, Me ---------- */
-const GROUPS={home:['home'],train:['workout','plan','library','history','progress','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report','help']};
+const GROUPS={home:['home'],train:['workout','plan','library','history','progress','timer'],eat:['food','meals'],body:['body'],mind:['mind'],hub:['hub'],me:['me','garden','report','changes','help']};
 const SUBS={train:[{p:'workout',l:'Today'},{p:'plan',l:'Plan'},{p:'library',l:'Exercises'},{p:'history',l:'History'},{p:'progress',l:'Progress'},{p:'timer',l:'Timer'}],
  eat:[{p:'food',l:'Food log'},{p:'meals',l:'Meal plan',mm:'plan'},{p:'meals',l:'Cook days',mm:'cook'},{p:'meals',l:'Recipes',mm:'recipes'},{p:'meals',l:'Grocery list',mm:'grocery'}],
  body:[{p:'body',l:'Weight',bm:'weight'},{p:'body',l:'Sleep',bm:'sleep'},{p:'body',l:'Yoga',bm:'yoga'},{p:'body',l:'Pain',bm:'back'},{p:'body',l:'Care',bm:'care'},{p:'body',l:'Photos',bm:'photos'}],
  hub:[{p:'hub',l:'Overview',hm:'over'},{p:'hub',l:'Stats & reports',hm:'stats'},{p:'hub',l:'Challenges',hm:'chal'},{p:'hub',l:'Vitals',hm:'vitals'}],
  mind:[{p:'mind',l:'Meditate',nm:'med'},{p:'mind',l:'Mood',nm:'mood'},{p:'mind',l:'Gratitude',nm:'grat'},{p:'mind',l:'Habits',nm:'habits'},{p:'mind',l:'Journal',nm:'notes'}],
- me:[{p:'me',l:'Settings'},{p:'garden',l:'Sprig’s garden'},{p:'report',l:'Monthly report'},{p:'help',l:'Help'}]};
+ me:[{p:'me',l:'Settings'},{p:'garden',l:'Sprig’s garden'},{p:'report',l:'Monthly report'},{p:'changes',l:'What’s new'},{p:'help',l:'Help'}]};
 const lastPage={};let meOpen=null;
 const groupOf=p=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(p))||'home';
 let hubMode='over';
@@ -53,7 +53,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  <details><summary class="lab" style="cursor:pointer;min-height:40px;display:flex;align-items:center">Restore from pasted text</summary><textarea id="paste" aria-label="Paste backup text here"></textarea><button data-act="paste" style="margin-top:6px">Restore</button></details></div>
  <div class="card"><label class="row" style="gap:8px"><input type="checkbox" id="autobk" ${st.settings.autoBk?'checked':''} style="width:22px;min-height:22px"> Save a backup file to Downloads automatically once a week</label><p class="lab" style="margin:6px 0 0">Happens when you open the app. Move the file to Google Drive now and then so it survives a lost phone.</p></div>
  ${natBkHTML()}${natLockHTML()}<div class="card"><a href="#report" data-act="sub" data-p="report">📊 Monthly report</a></div>
- ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p>
+ ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b>Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button> <a class="btn" href="#changes">What’s new</a>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p>
  <p class="lab" style="margin:8px 0 0">The app also checks by itself each time you open it.</p></div>
  <div class="card"><h3>Share Littlespring</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
  <details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:36px;display:flex;align-items:center">How to install it on a phone</summary><p style="margin:6px 0"><b>Android (Chrome):</b> open the link, tap ⋮ then <i>Add to Home screen</i> or <i>Install app</i>.</p><p style="margin:6px 0"><b>iPhone (Safari):</b> open the link, tap the Share button then <i>Add to Home Screen</i>.</p></details>
@@ -165,7 +165,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='11.22',APP_NOTE='Meal planner now aims for your protein (and carbs and fat if you want), with presets and any mix of goals, plus ↻ Re-plan';
+const APP_VER='11.23',APP_NOTE='A What’s new list of every update, app lock timing, and weigh-ins show where they came from';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -174,7 +174,7 @@ if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions
 applyLook();applyNavOrder();micSetup();qaSetup();splash();
 route();
 setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='food'&&!($('#fdq')||{}).value)render()}),1200);
-if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+': '+APP_NOTE),600)}
+if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;if(!first&&st.settings.ver){st.settings.wnFrom=st.settings.ver;delete st.settings.wnSeen}st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+'. See what’s new on Home.'),600)}
 picLoadAll().then(()=>{if(Object.keys(PIC.cache).length&&(tab==='library'||(tab==='workout'&&!draft)))render()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
