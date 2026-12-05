@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['11.26','2026-12-04','Fixes: garden and app lock',['Garden decorations you buy are kept after the app restarts (they were being lost on every restart)','Android: “stay unlocked” timing fixed, and the lock can no longer be skipped by leaving while the fingerprint or PIN screen is open','The app lock timing you pick shows correctly after saving']],
  ['11.25','2026-12-04','Tidier What’s new',['Older updates are folded up here; tap one to open it']],
  ['11.24','2026-12-04','Typing fixes',['The box you’re typing in always scrolls into view above the keyboard','Quick add and other pop-ups fit above the keyboard and scroll inside, not the page behind']],
  ['11.23','2026-12-04','What’s new and app lock timing',['This list of changes, in Me → What’s new, and a card on Home after each update','Android: choose how long the app stays unlocked after you leave it (lock right away up to 4 hours)','Weigh-ins from Health Connect or imports now say where they came from']],

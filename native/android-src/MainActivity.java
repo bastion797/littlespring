@@ -89,9 +89,12 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onPause() {
         super.onPause();
-        pausedAt = SystemClock.elapsedRealtime();
-        // remembered across app restarts, so "stay unlocked for a while" also works if Android closed the app
-        if (unlocked) getSharedPreferences("ls_lock", MODE_PRIVATE).edit().putLong("pausedAt", pausedAt).apply();
+        // Only a pause while the app was unlocked starts the "stay unlocked" timer. A pause while the lock screen
+        // is up (for example the PIN screen opening) must never count as being unlocked.
+        if (unlocked && !authShowing) {
+            pausedAt = SystemClock.elapsedRealtime();
+            getSharedPreferences("ls_lock", MODE_PRIVATE).edit().putLong("pausedAt", pausedAt).apply();
+        }
     }
 
     /** How long the app stays unlocked after you leave it (chosen in Settings; 30 seconds by default). */
@@ -106,10 +109,11 @@ public class MainActivity extends BridgeActivity {
             hideLock();
             return;
         }
+        if (authShowing) return; // coming back from the fingerprint/PIN screen: let it finish
         long last = pausedAt != 0 ? pausedAt : getSharedPreferences("ls_lock", MODE_PRIVATE).getLong("pausedAt", 0L);
         long now = SystemClock.elapsedRealtime();
         boolean away = last == 0 || last > now || now - last > graceMs();
-        if (!unlocked && !away && last != 0) unlocked = true; // unlocked recently, even if the app was restarted
+        if (!unlocked && !away) unlocked = true; // unlocked recently, even if Android restarted the app
         if (!unlocked || away) {
             unlocked = false;
             showLock();
