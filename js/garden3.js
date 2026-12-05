@@ -36,13 +36,22 @@ function gPick(panel,x,y){const C=[...panel.querySelectorAll('img.gl,.gpc,.gdewe
  for(const el of C){const img=el.tagName==='IMG'?el:el.querySelector('img');if(!img)continue;const r=img.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;if(gOpaque(img,x,y))return el}
  return null}
 
-/* ---------- the little info bubble ---------- */
-let gTipT=null;
-function gTip(x,y,title,how){let t=document.getElementById('gtip');if(!t){t=document.createElement('div');t.id='gtip';t.setAttribute('role','status');document.body.appendChild(t)}
- t.innerHTML=`<b>${esc(title)}</b>${how?`<span>${esc(how)}</span>`:''}`;t.hidden=false;t.style.left='0px';t.style.top='0px';
- const w=t.offsetWidth,h=t.offsetHeight,L=Math.max(8,Math.min(innerWidth-w-8,x-w/2)),T=y-h-18>60?y-h-18:y+22;t.style.left=L+'px';t.style.top=T+'px';t.classList.toggle('below',T>y);
- t.style.setProperty('--ax',Math.max(14,Math.min(w-14,x-L))+'px');clearTimeout(gTipT);gTipT=setTimeout(()=>{t.hidden=true},5500)}
-function gTipHide(){const t=document.getElementById('gtip');if(t)t.hidden=true}
+/* ---------- the card: Dewey tells you about it, with things you can do ---------- */
+const DEWSAY=[t=>`Ooh, that’s your ${t}!`,t=>`Look, the ${t}!`,t=>`I love the ${t}.`,t=>`That’s the ${t}. Sprig likes it too.`],DEWSAYN=[t=>`*yawn*… that’s your ${t}…`,t=>`Mm… the ${t}… so cozy…`];
+let gCardT=null;
+function gCard(o){let c=document.getElementById('gcard');const V=document.getElementById('view');if(!c||!V.contains(c)){c=document.createElement('div');c.id='gcard';c.setAttribute('role','dialog');c.setAttribute('aria-label','About this');V.appendChild(c)}
+ const night=typeof buddyNight==='function'&&buddyNight(),pose=night?'talk-sleepy':(typeof BUDDY_HAVE!=='undefined'&&BUDDY_HAVE.has('talk-garden')?'talk-garden':'talk');
+ const say=o.say||(o.title?(night?DEWSAYN:DEWSAY)[Math.floor(Math.random()*(night?2:4))](o.title.charAt(0).toLowerCase()+o.title.slice(1)):'');
+ c.innerHTML=`<div class="gc-top"><img src="${buddyArt(pose)}" alt="" class="gc-dew"><div class="gc-say"><span class="gc-who">${esc(BUDDY)}</span>${esc(say)}</div><button type="button" class="ghost gc-x" data-gc="x" aria-label="Close">✕</button></div>
+  ${o.title?`<div class="gc-body"><b>${esc(o.title)}</b>${o.how?`<span>${esc(o.how)}</span>`:''}</div>`:''}${o.acts?`<div class="gc-acts">${o.acts}</div>`:''}`;
+ c.hidden=false;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');clearTimeout(gCardT);if(!o.acts)gCardT=setTimeout(()=>{c.hidden=true;helperRestDew()},9000)}
+function gTipHide(){const c=document.getElementById('gcard');if(c&&!c.hidden){c.hidden=true;return true}return false}
+function helperRestDew(){}
+document.addEventListener('click',e=>{if(e.target.closest('#gcard [data-gc=x]'))gTipHide()});
+// actions for a decoration: put it away, or swap in another one you own for the same spot
+function decoActs(id){const d=GD2(id);if(!d)return'';const g=gstate(),alt=GDECO.filter(x=>x[1]===d[1]&&x[0]!==id&&g.own.includes(x[0]));
+ return `${alt.slice(0,3).map(x=>`<button class="chip" data-act="gspot" data-k="${d[1]}" data-id="${x[0]}">Swap for ${esc(x[2])}</button>`).join('')}<button class="chip" data-act="gspot" data-k="${d[1]}" data-id="">Put away</button>`}
+const GGO={trail:['Track a walk','startwalk'],orchard:['Log food','food'],greenhouse:['Your habits','habits'],meadow:['Log sleep','sleep'],zen:['Meditate','breathe'],yard:['Start a workout','workout'],well:['Add water','qawater'],badgewalk:['See your badges','progress']};
 function gPoke(el){el.classList.remove('gpoke');void el.offsetWidth;el.classList.add('gpoke');el.addEventListener('animationend',()=>el.classList.remove('gpoke'),{once:true});try{buzz(8)}catch(e){}}
 
 /* ---------- Dewey in the garden ---------- */
@@ -50,7 +59,7 @@ const DEWG=['Look how much your garden has grown!','I’m reading about rare flo
 const DEWN=['Mmm… five more minutes…','Zzz… is it morning yet?','*yawn* The stars are pretty tonight…','Sprig’s asleep too. Shh…'];
 let dewT=null;
 function dewTap(el,x,y){const night=typeof buddyNight==='function'&&buddyNight(),moves=night?['talk-sleepy']:['wave','cheer','talk-garden','think'],m=moves[Math.floor(Math.random()*moves.length)];
- const L=night?DEWN:DEWG;gTip(x,y,BUDDY,L[Math.floor(Math.random()*L.length)]);gPoke(el);
+ const L=night?DEWN:DEWG;gCard({say:L[Math.floor(Math.random()*L.length)]});gPoke(el);
  const rest=night?'sleep':'read';el.src=buddyArt(m==='talk-garden'&&!(BUDDY_HAVE&&BUDDY_HAVE.has('talk-garden'))?'talk':m);clearTimeout(dewT);dewT=setTimeout(()=>{el.src=buddyArt(rest)},night?3200:2600)}
 
 /* ---------- taps ---------- */
@@ -59,6 +68,19 @@ V0.addEventListener('click',e=>{if(tab!=='garden')return;const panel=e.target.cl
  if(el.classList.contains('gdewey'))return dewTap(el,x,y);
  let title=el.dataset.gt,how=el.dataset.gh;
  if(!title&&el.tagName==='IMG'){const n=(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,'');const I=gInfo(n,gstats());if(I){title=I[0];how=I[1]}}
- if(!title)return gTipHide();gPoke(el);gTip(x,y,title,how)});
-document.addEventListener('scroll',gTipHide,true);
+ if(!title)return gTipHide();gPoke(el);
+ const n=el.tagName==='IMG'?(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''):'',m=n.match(/^deco-(.+?)(-snow)?$/),area=panel.dataset.area,go=GGO[area];
+ gCard({title,how,acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
+document.addEventListener('click',e=>{const b=e.target.closest('#gcard [data-gc=go]');if(!b)return;gTipHide();location.hash=b.dataset.h});
 {const _r=render;render=function(){gTipHide();return _r.apply(this,arguments)}}
+// Back closes the card (backInside is defined by a script that loads later)
+addEventListener('DOMContentLoaded',()=>{const _b=backInside;backInside=function(){return gTipHide()||_b()}});
+
+/* ---------- Sprig talks when you tap him (anywhere but Home, which has its own bubble) ---------- */
+const SPRIGG=['Welcome to my garden!','Dewey reads to me every day.','Every leaf here is from something you did!','Hehe, that tickles!','Look how much we’ve grown!','I wonder what we’ll plant next…','The flowers say hi!','You showed up. That counts.'];
+const SPRIGN=['*yawn*… is it bedtime already?','Zzz… oh! Hi… still up?','Mm… the stars are out…','Night night… see you tomorrow…'];
+let sprigSayT=null;
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=sprigtap]');if(!b||b.closest('.sprighero'))return;
+ const night=typeof lsNight==='function'&&lsNight(),L=night?SPRIGN:tab==='garden'?SPRIGG:SPRIG_SAY;let q=b.querySelector('.sprig-say');
+ if(!q){q=document.createElement('span');q.className='sprig-say';q.setAttribute('role','status');b.appendChild(q)}
+ q.textContent=L[Math.floor(Math.random()*L.length)];q.classList.remove('on');void q.offsetWidth;q.classList.add('on');clearTimeout(sprigSayT);sprigSayT=setTimeout(()=>q.classList.remove('on'),3800)});

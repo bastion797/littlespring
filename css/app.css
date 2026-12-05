@@ -966,3 +966,21 @@ span.uxstp,label .uxstp{display:flex!important;flex-direction:row!important;alig
 #gtip[hidden]{display:none}#gtip b{display:block;font-size:15px}#gtip span{display:block;color:var(--mut);margin-top:2px}
 #gtip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-8px;width:12px;height:12px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
 #gtip.below::after{bottom:auto;top:-8px;transform:translateX(-50%) rotate(225deg)}
+/* garden: Dewey's card about the thing you tapped */
+#gcard{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,84px) + 10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));z-index:24;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:20px;padding:10px 12px 12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+#gcard[hidden]{display:none}#gcard.in{animation:gcup .24s ease-out}
+@keyframes gcup{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.gc-top{display:flex;align-items:flex-end;gap:8px}.gc-dew{width:72px;height:72px;object-fit:contain;flex:none;margin:-30px 0 -4px -4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.gc-say{flex:1;min-width:0;background:var(--card);border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:15px;line-height:1.35}.gc-who{display:block;font-size:12px;font-weight:700;color:var(--acc)}
+.gc-x{flex:none;align-self:flex-start;min-height:36px;padding:0 8px}
+.gc-body{margin:8px 2px 0}.gc-body b{display:block;font-size:16px}.gc-body span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.gc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){#gcard.in{animation:none}}
+
+/* Sprig's speech bubble, and no blue tap flash on the garden or the characters */
+.sprig-say{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,6px);width:max-content;max-width:min(220px,60vw);background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:14px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.3;text-align:center;white-space:normal;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:5}
+.sprig-say::after{content:'';position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--bg);border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateX(-50%) rotate(45deg)}
+.sprig-say.on{opacity:1;transform:translate(-50%,0)}
+.gscroll,.gpanel,.gpanel *,.gdewey,.sprig-av,#gcard{-webkit-tap-highlight-color:transparent}
+.gpanel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gpanel:focus,.gscroll:focus{outline:none}
