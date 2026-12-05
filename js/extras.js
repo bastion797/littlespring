@@ -126,9 +126,12 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
  document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(a!==micTarget&&!micRec){micEl.hidden=true;micTarget=null}},150)})}
 /* whenever you type, keep the box you're typing in visible above the on-screen keyboard (pages, sheets and pop-ups) */
 {const vv=window.visualViewport,typing=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]),textarea,select,[contenteditable=true]');
- const show=el=>{if(!typing(el))return;const r=el.getBoundingClientRect(),H=vv?vv.height:innerHeight,top=vv?vv.offsetTop:0,nav=document.querySelector('nav.tabs'),navH=nav&&getComputedStyle(nav).display!=='none'&&!document.body.classList.contains('kb')?nav.offsetHeight:0;
-  if(r.top<top+70||r.bottom>top+H-navH-16)el.scrollIntoView({block:'center',behavior:'smooth'})};
- const set=()=>{const h=vv?vv.height:innerHeight;document.documentElement.style.setProperty('--vvh',h+'px');setTimeout(()=>show(document.activeElement),80)};
+ const show=el=>{if(!typing(el))return;const r=el.getBoundingClientRect(),H=(vv?vv.height:innerHeight)-kbCover,top=vv?vv.offsetTop:0,nav=document.querySelector('nav.tabs'),navH=nav&&getComputedStyle(nav).display!=='none'&&!document.body.classList.contains('kb')?nav.offsetHeight:0;
+  if(r.top<top+70||r.bottom>top+H-navH-16){el.scrollIntoView({block:'center',behavior:'auto'});if(kbCover){const r2=el.getBoundingClientRect(),want=top+(H-navH)/2,dy=r2.top+r2.height/2-want;let p=el.parentElement;while(p&&p!==document.body){const cs=getComputedStyle(p);if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight){p.scrollTop+=dy;return}p=p.parentElement}scrollBy(0,dy)}}};
+ let kbCover=0;
+ const set=()=>{const h=(vv?vv.height:innerHeight)-kbCover;document.documentElement.style.setProperty('--vvh',h+'px');document.documentElement.style.setProperty('--kbc',kbCover+'px');setTimeout(()=>show(document.activeElement),80)};
+ // Android app: the native side reports how much of the page the keyboard covers
+ window.lsKb=(px,open)=>{kbCover=Math.max(0,+px||0);document.body.classList.toggle('kb',!!open&&typing(document.activeElement));set();setTimeout(()=>show(document.activeElement),250)};
  if(vv){vv.addEventListener('resize',set)}addEventListener('resize',set);set();
  document.addEventListener('focusin',e=>{const t=e.target;setTimeout(()=>show(t),120);setTimeout(()=>show(t),450)})}
 /* voice food logging */

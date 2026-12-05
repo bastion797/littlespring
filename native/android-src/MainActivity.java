@@ -54,6 +54,19 @@ public class MainActivity extends BridgeActivity {
             Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             int imeB = Build.VERSION.SDK_INT >= 30 ? insets.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0;
             v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, imeB));
+            // Tell the page how much of it the keyboard still covers after layout, so sheets and the field you're
+            // typing in can move above it even if the page itself didn't shrink.
+            final int ime = imeB;
+            wv.post(() -> {
+                try {
+                    int[] loc = new int[2];
+                    wv.getLocationOnScreen(loc);
+                    int screenH = getWindow().getDecorView().getHeight();
+                    int covered = ime > 0 ? Math.max(0, loc[1] + wv.getHeight() - (screenH - ime)) : 0;
+                    float d = getResources().getDisplayMetrics().density;
+                    ((android.webkit.WebView) wv).evaluateJavascript("window.lsKb&&lsKb(" + Math.round(covered / d) + "," + (ime > 0) + ")", null);
+                } catch (Exception ignored) {}
+            });
             return WindowInsetsCompat.CONSUMED;
         });
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(false);

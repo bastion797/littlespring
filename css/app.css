@@ -872,3 +872,4 @@ body.qaopen,html:has(body.qaopen){overflow:hidden}
 #fselbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navh,84px) + 12px + env(safe-area-inset-bottom));z-index:22;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:18px;padding:8px 10px;box-shadow:0 8px 26px rgba(0,0,0,.3);width:min(560px,calc(100% - 20px))}
 #fselbar[hidden]{display:none}#fselbar b{white-space:nowrap}#fselbar select{flex:1;min-width:0;min-height:40px}#fselbar button{min-height:40px;padding:0 10px;flex:none}
 @media (min-width:1000px){#fselbar{bottom:24px}}
+#view{margin-bottom:var(--kbc,0px)}

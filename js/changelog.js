@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['11.30','2026-12-04','Keyboard fix for Android',['Android (build 22): the phone tells the app exactly how much the keyboard covers, so Check and add and every other box you type in move above it']],
  ['11.29','2026-12-04','App lock timing actually saves',['Android (build 21): the “stay unlocked” time you pick is really saved (it was quietly kept at 30 seconds)','Android (build 21): the home screen widget shows your real calories, protein, water and step goal','The box shows what’s saved on the phone']],
  ['11.28','2026-12-04','Move several foods at once',['Tick foods in your log, then move them all to another meal or delete them together']],
  ['11.27','2026-12-04','Fixes: data kept on restart',['Health Connect remembers when it last read, so it doesn’t re-read everything each time you open the app','Weigh-ins you delete stay deleted, even if they came from Health Connect or an import','Heart-rate readings taken with the camera keep their source']],
