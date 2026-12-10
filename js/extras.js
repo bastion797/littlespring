@@ -92,7 +92,7 @@ function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card">
  <button class="ghost" data-act="homeedit" style="margin-top:8px">Customize Home cards</button></div>`}
 
 /* ---------- auto-backup ---------- */
-function autoBackup(){const S=st.settings;if(!S.autoBk)return;const last=S.lastAutoBk||0;if(Date.now()-last<7*864e5)return;if(!(sessions().length||st.weights.length||st.food.length))return;
+function autoBackup(){if(typeof bk2Auto==='function')return bk2Auto();const S=st.settings;if(!S.autoBk)return;const last=S.lastAutoBk||0;if(Date.now()-last<7*864e5)return;if(!(sessions().length||st.weights.length||st.food.length))return;
  try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlespring-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastAutoBk=Date.now();S.lastBackup=Date.now();save();setTimeout(()=>toast('Weekly backup saved to your Downloads'),800)}catch(e){}}
 
 /* ---------- voice ---------- */

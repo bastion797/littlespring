@@ -251,6 +251,55 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    ev("st.sleep.push({id:'qasl',d:today(),bed:'23:30',wake:'06:45',h:7.3,src:'phone'});save()")
+    show(pg, "bodyMode='sleep';go('body')", 500)
+    R.check('a night the phone logged asks for your energy and interruptions', ev("!!document.querySelector('.slrate [data-act=slen]')&&!!document.querySelector('.slrate [data-act=slint]')"))
+    pg.click('.slrate [data-act=slen][data-v="4"]'); pg.click('.slrate [data-act=slwk][data-v="2"]'); pg.click('.slrate [data-act=slint][data-k=snore]'); pg.click('.slrate [data-act=slsave]'); pg.wait_for_timeout(300)
+    r = ev("(()=>{const x=st.sleep.find(y=>y.id==='qasl');return [x.q,x.wk,x.int,sleepQ(x)]})()")
+    R.check('energy, wake-ups and interruptions are saved with a sleep quality score', r[0] == 4 and r[1] == 2 and r[2] == ['snore'] and 0 < r[3] < 100, r)
+    ev("st.sleep=st.sleep.filter(x=>x.id!=='qasl');save()")
+    show(pg, "hubMode='stats';stP='month';stExp=(METRICS().find(m=>BARK.has(m[0])&&stRange('month',0).days.some(d=>m[5](d)!=null))||METRICS().find(m=>stRange('month',0).days.some(d=>m[5](d)!=null))||[])[0];go('hub')", 900)
+    has = ev("!!document.querySelector('#stchart [data-ci]')")
+    if has:
+        pg.locator('#stchart [data-ci]').last.click(force=True); pg.wait_for_timeout(300)
+    R.check('tap a bar on a chart to see that day’s number, and the bottom axis is labeled', has and ev("!!document.querySelector('.chtip:not([hidden]) b')") and ev("(document.querySelector('.chaxis')||{}).textContent||''") in ('Day of the month', 'Date', 'Month', 'Date (month and day)'), [has, ev("(document.querySelector('.chtip')||{}).textContent"), ev("(document.querySelector('.chaxis')||{}).textContent")])
+    r = ev("""(()=>{mealWeek=wkStart(today());const d=today(),r1=(()=>{st.mealPlan={};autoFill();return JSON.stringify(st.mealPlan[d])})();st.settings.planSeed=(+st.settings.planSeed||0)+1;st.mealPlan={};autoFill();const r2=JSON.stringify(st.mealPlan[d]);return [r1!=='undefined',r1!==r2||'same']})()""")
+    R.check('Re-plan gives a different plan each time', r == [True, True], r)
+    show(pg, "mealMode='plan';go('meals')", 500)
+    sw = pg.locator('[data-act=mswap]')
+    if sw.count():
+        d, s_ = sw.first.get_attribute('data-d'), sw.first.get_attribute('data-s')
+        before = ev(f"(st.mealPlan['{d}']||{{}})['{s_}'].r"); sw.first.click(); pg.wait_for_timeout(300)
+        after = ev(f"((st.mealPlan['{d}']||{{}})['{s_}']||{{}}).r")
+    R.check('↻ swaps one meal for a different recipe', sw.count() > 0 and after and after != before, [sw.count()])
+    show(pg, "meSecOpen.rem=true;go('me')", 500)
+    pg.fill('#crn', 'Take vitamins'); pg.fill('#crt', '08:15'); pg.click('[data-act=crday][data-v="2"]'); pg.click('#crf button.pri'); pg.wait_for_timeout(300)
+    r = ev("[custRem().some(r=>r.n==='Take vitamins'&&r.t==='08:15'&&r.days.includes(2)),natPlan().some(x=>x.title.includes('Take vitamins')&&x.schedule.on.weekday===2&&x.schedule.on.hour===8)]")
+    R.check('add your own reminder with a time and days; it’s scheduled', r == [True, True], r)
+    ics = ev("remCalICS().ics")
+    R.check('reminders can be added to your calendar (a calendar file with times, repeats and alerts)', 'BEGIN:VCALENDAR' in ics and 'Take vitamins' in ics and 'RRULE:FREQ=WEEKLY;BYDAY=MO' in ics and 'BEGIN:VALARM' in ics)
+    ev("st.settings.custRem=[];save()")
+    r = ev("""(async()=>{st.settings.badgeLog=(st.settings.badgeLog||[]).map(e=>({...e,d:today()}));await rewardsRebuild(true);
+      const L=st.settings.badgeLog,fd=[...new Set(st.food.map(f=>f.d))].sort(),e7=L.find(e=>e.id==='food7'||e.id==='fd7');
+      return [L.length>3,L.some(e=>e.d<today()),e7?e7.d===fd[6]:'no food7',Object.keys((GD().at||{}).area||{}).length>0]})()""")
+    R.check('badges and garden areas get the real day they were earned, worked out from your history', r == [True, True, True, True], r)
+    r = ev("""(async()=>{const keep=JSON.parse(JSON.stringify(st));st.settings.badgeLog=[];st.settings.badgesGot=[];if(st.garden)st.garden.at={area:{},piece:{},own:{}};
+      const a0=ask;ask=()=>Promise.resolve(true);try{await restore(keep)}finally{ask=a0}await new Promise(r=>setTimeout(r,200));while(rwRunning)await new Promise(r=>setTimeout(r,100));
+      return [st.settings.badgeLog.length>3,st.settings.badgeLog.some(e=>e.d<today()),Object.keys((GD().at||{}).area||{}).length>0]})()""")
+    R.check('restoring a backup gives back every reward with its original date', r == [True, True, True], r)
+    r = ev("""(async()=>{await picSet('QA lift','data:image/jpeg;base64,'+btoa('qa-pic'));const db=await phDB();await new Promise(res=>{const tx=db.transaction('p','readwrite');tx.objectStore('p').put({id:'qaph',d:today(),t:Date.now(),v:'Front',b:new Blob(['qa'],{type:'image/jpeg'})});tx.oncomplete=res});PH.loaded=false;
+      const j=JSON.parse(await bkJSON());return [!!j._backup,(j._photos&&j._photos.progress||[]).some(p=>p.id==='qaph'),!!(j._photos&&j._photos.pics['QA lift']),j.food.length===st.food.length]})()""")
+    R.check('backup files include progress photos and exercise pictures', r == [True, True, True, True], r)
+    r = ev("""(async()=>{const j=JSON.parse(await bkJSON());const nf=st.food.length;await picDel('QA lift');const db=await phDB();await new Promise(res=>{const tx=db.transaction('p','readwrite');tx.objectStore('p').delete('qaph');tx.oncomplete=res});
+      st.food=[];save();const a0=ask;ask=()=>Promise.resolve(true);try{await restore(j)}finally{ask=a0}await phLoad();return [st.food.length===nf,PH.list.some(p=>p.id==='qaph'),!!PIC.cache['QA lift'],!st._photos&&!st._backup]})()""")
+    R.check('restoring a backup brings back the data and the photos', r == [True, True, True, True], r)
+    r = ev("""(()=>{const o=JSON.parse(JSON.stringify(st));o._backup={at:Date.parse('2026-01-05T12:00')};return bkSummary(o)})()""")
+    R.check('before restoring, it shows when the backup was made and what’s in it', 'Made Jan 5, 2026' in r and 'Newest entry' in r and 'workout' in r, r)
+    r = ev("""(async()=>{const S=st.settings;S.autoBk=true;S.lastAutoBk=0;let got=0;const b0=bkBrowserDownload;bkBrowserDownload=()=>{got++};try{await bk2Auto()}finally{bkBrowserDownload=b0}const r=[got,S.lastAutoBk>0];S.autoBk=false;save();return r})()""")
+    R.check('automatic backup saves a file when one is due', r == [1, True], r)
+    ev("(async()=>{await picDel('QA lift');const db=await phDB();const tx=db.transaction('p','readwrite');tx.objectStore('p').delete('qaph')})()")
+    show(pg, "meSecOpen.data=true;meSecOpen.backup=true;go('me')", 500)
+    R.check('the backup card says where files go and has the photos option', ev("!!document.getElementById('bkphotos')&&!!document.getElementById('bkauto')"))
     show(pg, "foodDay=addD(today(),-2);go('food')", 600)
     ev("qaOpen&&qaOpen('food')") if ev("typeof qaOpen==='function'") else None
     r = ev("(()=>{const n=st.food.length;qaMode='food';$('#qa').hidden=false;qaRender();$('#qafn').value='QA day test';$('#qafk').value='111';$('#qabox [data-f=food],#qabox form').dispatchEvent?0:0;return [fLogDay(),addD(today(),-2),$('#qabox').textContent.includes('Adding to')]})()")

@@ -1130,3 +1130,12 @@ body.dbg-outline *{outline:1px solid rgba(255,0,120,.45)!important}
 .gi.gsel .gchk{border-color:var(--acc)}
 .gselbar{position:sticky;top:calc(var(--subH,0px) + 4px);z-index:4;padding:10px 12px}
 .gselbar .row button{min-height:38px}
+
+#mmsg{white-space:pre-line}
+.badge2 .bdate{display:block;font-style:normal;font-size:11px;opacity:.75;margin-top:2px}
+/* tappable charts */
+svg.chtap [data-ci]{cursor:pointer}svg.chtap rect.chsel{stroke:var(--ink);stroke-width:2}
+.chmark{stroke:currentColor;stroke-width:1.5;opacity:.45;stroke-dasharray:3 3}
+.chtip{position:absolute;z-index:3;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.3;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.chtip b{font-size:16px}.chtip span{opacity:.8;font-size:12px}
+.chaxis{text-align:center;font-size:12px;color:var(--mut);margin:-4px 0 6px}

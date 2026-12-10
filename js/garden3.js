@@ -80,7 +80,7 @@ V0.addEventListener('click',e=>{if(tab!=='garden')return;const panel=e.target.cl
  if(el.classList.contains('gdewey'))return dewTap(el,x,y);
  let title=el.dataset.gt,how=el.dataset.gh;
  if(!title&&el.tagName==='IMG'){const n=(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,'');const I=gInfo(n,gstats());if(I){title=I[0];how=I[1]}}
- if(!title)return gTipHide();gPoke(el);
+ if(!title)return gTipHide();gPoke(el);if(el.tagName==='IMG'&&typeof gEarned==='function'){const e2=gEarned((el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''));if(e2)how=(how?how+' · ':'')+e2}
  const n=el.tagName==='IMG'?(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''):'',m=n.match(/^deco-(.+?)(-snow)?$/),area=panel.dataset.area,go=GGO[area];
  gCard({title,how,area,kind:el.dataset.gk||(m?'deco':/^animal-/.test(n)?'animal':'area'),acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
 document.addEventListener('click',e=>{const b=e.target.closest('#gcard [data-gc=go]');if(!b)return;gTipHide();location.hash=b.dataset.h});
