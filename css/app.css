@@ -1152,3 +1152,7 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
  #view .banner-art:not(.scene-art){max-height:170px;width:auto;max-width:78%}
  h3{font-size:20px}
 }
+/* Dewey resting in a tab outfit: a still picture with a gentle float instead of the talking animation */
+#sprighelper img.dw-outfit{animation:dwfloat 3.6s ease-in-out infinite}
+@keyframes dwfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#sprighelper img.dw-outfit{animation:none}}

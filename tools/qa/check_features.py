@@ -342,7 +342,8 @@ def phone(R, browser, base, quick=False):
     r = ev("""(()=>{const S=HB().steps,old={...S};for(let i=1;i<=10;i++)S[addD(today(),-i)]=12000;S[addD(today(),-3)]=21000;const B=progress().badges,ok=id=>(B.find(b=>b.id===id)||{}).ok;const out=[ok('sg7'),ok('bigday20000'),ok('steps100000')];HB().steps=old;return out})()""")
     R.check('step badges: step goal days, big step day and total steps', r == [True, True, True], r)
     show(pg, "go('food')", 400)
-    R.check('Dewey wears his outfit for the tab you’re on', 'talk-eat' in (ev("(document.querySelector('#sprighelper img')||{}).src||''") or '') or ev("buddyNight()"))
+    src = ev("(document.querySelector('#sprighelper img')||{}).src||''") or ''
+    R.check('Dewey wears his outfit for the tab you’re on, standing still (not talking) until he says something', ('talk-eat-poster' in src) or ev("buddyNight()"), src)
     show(pg, "go('food')", 700)
     ev("openScan();scanItem={name:'QA Tortillas',per:'serving',k:100,p:2.9,ss:'1 tortilla',nm:.32,n100:[50,2,8,1,500,0]};renderScan()")
     pg.fill('#scanQ', '2'); pg.click('#scanAdd'); pg.wait_for_timeout(500)
