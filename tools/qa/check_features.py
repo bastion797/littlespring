@@ -251,6 +251,21 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    r = ev("""(()=>{nfSet('mood',true);nf('mood').t='20:00';const mon=(()=>{const d=new Date();d.setHours(12,0,0,0);while(d.getDay()!==1)d.setDate(d.getDate()+1);return iso(d)})();
+      rpSet('mood',{f:'week',n:2,days:[1],start:mon});const A=natPlan().filter(x=>x.key==='mood').map(x=>new Date(x.schedule.at));
+      const ok=A.length>=2&&A.every(d=>d.getDay()===1&&d.getHours()===20)&&Math.round((A[1]-A[0])/864e5)===14;
+      rpSet('mood',{f:'month',n:1,dom:'last',start:today()});const B=natPlan().filter(x=>x.key==='mood').map(x=>new Date(x.schedule.at));const okm=B.length>=1&&B.every(d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getDate()===1);
+      rpSet('mood',{f:'month',n:1,mode:'nth',nth:2,wd:2,start:today()});const C=natPlan().filter(x=>x.key==='mood').map(x=>new Date(x.schedule.at));const okn=C.length>=1&&C.every(d=>d.getDay()===2&&Math.ceil(d.getDate()/7)===2);
+      rpSet('mood',{f:'day',n:3,start:today()});const D=natPlan().filter(x=>x.key==='mood').map(x=>new Date(x.schedule.at));const okd=D.length>=10&&D.slice(1).every((d,i)=>Math.round((d-D[i])/864e5)===3);
+      rpSet('mood',{f:'week',n:2,days:[1],start:mon});const ics=remCalICS().ics;
+      return [ok,okm,okn,okd,ics.includes('RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=MO')]})()""")
+    R.check('reminders repeat every 2 weeks, on the last day of the month, on the 2nd Tuesday, or every 3 days, and calendars get the repeat', r == [True, True, True, True, True], r)
+    show(pg, "meSecOpen.rem=true;go('me')", 500)
+    R.check('each reminder that’s on has a 🔁 repeat chip saying how often', 'Every other week' in (ev("(document.querySelector('.rpchip[data-k=mood]')||{}).textContent") or ''), ev("(document.querySelector('.rpchip[data-k=mood]')||{}).textContent"))
+    pg.click('.rpchip[data-k=mood]'); pg.wait_for_timeout(300)
+    pg.click('#rpsheet [data-rpp="5"]'); pg.wait_for_timeout(150); pg.fill('#rpt', '21:15'); pg.dispatch_event('#rpt', 'change'); pg.click('#rpsheet [data-rp=save]'); pg.wait_for_timeout(300)
+    R.check('the repeat sheet: pick “Every 3 weeks” and a time, and it saves', ev("(()=>{const r=rpGet('mood');return r.f==='week'&&r.n===3&&nf('mood').t==='21:15'})()"))
+    ev("rpSet('mood',null);nfSet('mood',false);save();render()")
     r = ev("(()=>{const h=sprigAvatarHTML(100),s=sprigStage();return [s.key,h.includes('grow-')||h.includes('anim-idle-'+s.key)||s.key==='sprig']})()")
     R.check('Sprig on Home shows his growth stage for your level', r[1], r)
     show(pg, "go('food')", 500)

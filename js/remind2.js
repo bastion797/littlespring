@@ -4,7 +4,7 @@ const custRem=()=>Array.isArray(st.settings.custRem)?st.settings.custRem:(st.set
 const RWD=[['MO',2,'Mon'],['TU',3,'Tue'],['WE',4,'Wed'],['TH',5,'Thu'],['FR',6,'Fri'],['SA',7,'Sat'],['SU',1,'Sun']];
 {const _p=natPlan;natPlan=function(){const L=_p.apply(this,arguments)||[];
  custRem().filter(r=>r.on!==false&&r.t).forEach((r,i)=>{const[h,m]=r.t.split(':').map(Number),base=880000+i*10,days=(r.days||[]).length?r.days:[null];
-  days.forEach((wd,j)=>L.push({id:base+j,title:'⏰ '+r.n,body:r.note||'Your reminder from Littlespring',schedule:{on:wd?{weekday:wd,hour:h,minute:m}:{hour:h,minute:m},allowWhileIdle:true},extra:r.go?{go:r.go}:undefined,largeIcon:'ls_buddy'}))});return L}}
+  days.forEach((wd,j)=>L.push({id:base+j,key:'c:'+r.id,title:'⏰ '+r.n,body:r.note||'Your reminder from Littlespring',schedule:{on:wd?{weekday:wd,hour:h,minute:m}:{hour:h,minute:m},allowWhileIdle:true},extra:r.go?{go:r.go}:undefined,largeIcon:'ls_buddy'}))});return L}}
 function remCalICS(){const L=natPlan().filter(x=>x.schedule&&(x.schedule.on||x.schedule.at)),p2=n=>String(n).padStart(2,'0'),d0=today().replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const esc2=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),seen=new Set(),ev=[];
  L.forEach(x=>{const o=x.schedule.on;let start,rule='';

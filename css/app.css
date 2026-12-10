@@ -1156,3 +1156,21 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 #sprighelper img.dw-outfit{animation:dwfloat 3.6s ease-in-out infinite}
 @keyframes dwfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){#sprighelper img.dw-outfit{animation:none}}
+/* reminder repeat: a chip on each reminder, and a roomy sheet to edit it */
+.rpchip{margin:8px 0 0 32px;min-height:32px;font-size:13px;padding:0 12px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.rpchip.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600}
+#custrem .rpchip{margin:0;min-width:40px;justify-content:center}
+#rpsheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:37;display:flex;align-items:flex-end;justify-content:center}
+#rpsheet[hidden]{display:none}
+#rpsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 24px);overflow:auto;overscroll-behavior:contain;animation:gsup .25s ease both}
+.rp-sum{font-size:17px;font-weight:700;margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.rp-h{margin:14px 0 6px;font-weight:600}
+.rp-pre{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.rp-pre .chip{flex:none;margin:0}
+.rp-seg{display:flex;margin:0}.rp-seg button{flex:1}
+.rp-line{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap}.rp-line select{width:auto;min-height:40px}
+.rp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.rp-days .chip{margin:0;justify-content:center;padding:0;min-height:40px}
+.rp-two{gap:12px;align-items:flex-end}.rp-two .nf-t{flex:1}.rp-two input{width:100%}
+.rp-act{margin-top:16px;gap:8px}.rp-act .pri{flex:1;min-height:46px}
+#rpsheet input[type=radio]{width:20px;height:20px;min-height:20px;margin:0;flex:none;accent-color:var(--acc)}
+#rpsheet .rp-line label{white-space:nowrap;font-size:15px}
+.nf-row.rp-own [data-nff=wd]{display:none}.nf-row.rp-own label.nf-t:has([data-nff=wd]){display:none}
