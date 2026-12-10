@@ -87,7 +87,7 @@ function recapData(ws,we){const inW=x=>x>=ws&&x<=we,prevS=(()=>{const x=new Date
  const SL=st.sleep.filter(x=>inW(x.d)),sh=SL.length?SL.reduce((a,x)=>a+x.h,0)/SL.length:null;
  const M=(st.moods||[]).filter(x=>inW(x.d)&&x.m),mood=M.length?M.reduce((a,x)=>a+x.m,0)/M.length:null;
  const F=st.food.filter(f=>inW(f.d)),fd=new Set(F.map(f=>f.d)).size,prot=fd?Math.round(F.reduce((a,f)=>a+(+f.p||0),0)/fd):null;
- const B=(st.badgeLog||[]).filter(b=>inW(b.d)).length,med=(st.medit||[]).filter(x=>inW(x.d)).reduce((a,x)=>a+(+x.m||0),0);
+ const B=(st.settings.badgeLog||st.badgeLog||[]).filter(b=>inW(b.d)).length,med=(st.medit||[]).filter(x=>inW(x.d)).reduce((a,x)=>a+(+x.m||0),0);
  const t=st.settings.target||1,pt=+st.settings.protT;
  // one idea for next week: the weakest area
  const ideas=[];if(S.length<t)ideas.push([1-S.length/t,`Plan your ${t} workout${t>1?'s':''} now: pick the days and the app will remind you.`]);

@@ -1188,3 +1188,15 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 .g2exp{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.5;border-radius:1px}
 .g2st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}.g2st.on{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.g2st.off{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}.g2st.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .g2del{min-height:30px;padding:0;margin-top:2px}.g2form{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+/* garden weather and watering */
+.gpanel .wx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:inherit}
+.wx-rain i,.wx-storm i{position:absolute;top:-10%;width:2px;height:14px;background:linear-gradient(transparent,rgba(170,200,255,.85));animation:wxrain linear infinite}
+@keyframes wxrain{to{transform:translate(-14px,120vh)}}
+.wx-snow i{position:absolute;top:-5%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:wxsnow linear infinite}
+@keyframes wxsnow{to{transform:translate(20px,110vh)}}
+.wx-cloud,.wx-fog{background:linear-gradient(rgba(120,130,150,.28),rgba(120,130,150,.08))}.wx-fog{backdrop-filter:blur(1.5px)}
+.wx-storm{background:rgba(40,40,70,.25);animation:wxflash 7s infinite}@keyframes wxflash{0%,94%,100%{background:rgba(40,40,70,.25)}95%{background:rgba(255,255,255,.55)}96%{background:rgba(40,40,70,.25)}97%{background:rgba(255,255,255,.4)}}
+.gwater{position:absolute;left:8%;bottom:16%;width:40%;height:40%;pointer-events:none;z-index:6}.gwater span{position:absolute;left:0;top:0;font-size:34px;animation:gwtilt 2.4s ease-in-out infinite;transform-origin:20% 80%}
+.gwater i{position:absolute;top:22%;width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#60a5fa;animation:gwdrop 1.4s ease-in infinite}
+@keyframes gwtilt{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}@keyframes gwdrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wx i,.gwater i,.gwater span,.wx-storm{animation:none!important}.wx-rain i,.wx-snow i{display:none}}
