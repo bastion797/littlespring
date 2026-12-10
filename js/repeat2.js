@@ -38,13 +38,20 @@ function rpDefault(k){if(k==='move')return st.settings.brkWkd?'Every day':'Weekd
  if(k==='weigh'||k==='grocery'){const o=nf(k),l=(NWDL.find(x=>x[0]===o.wd)||[0,'Mon'])[1];return'Every '+l}
  if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);return r&&(r.days||[]).length?'Every '+RWD.filter(w=>r.days.includes(w[1])).map(w=>w[2]).join(', '):'Every day'}return'Every day'}
 
+/* smart reminders: skip today's reminder when you've already done that thing (on by default) */
+const smartOn=()=>st.settings.smartRem!==false;
+const SMART={meals:x=>{const k={820:'breakfast',821:'lunch',822:'dinner'}[x.id];return!!k&&st.food.some(f=>f.d===today()&&f.ml===k)},
+ water:()=>{try{return waterOn()>=waterGoal()}catch(e){return false}},mood:()=>{try{return!!moodOn()}catch(e){return false}},
+ grat:()=>(st.grat||[]).some(g=>g.d===today()&&(g.t||[]).some(Boolean)),habits:()=>{const HL=st.habitList||[],HD=(st.habits||{})[today()]||{};return HL.length>0&&HL.every(h=>HD[h.id||h.k||h])},
+ weigh:()=>st.weights.some(w=>w.d===today()),med:()=>{try{return medLog().some(m=>m.d===today())}catch(e){return false}}};
 /* schedule: reminders with their own repeat become exact dates for the next 6 weeks */
 {const _p=natPlan;natPlan=function(){const L=_p.apply(this,arguments)||[],out=[],seen=new Set(),now=new Date();
- L.forEach(x=>{const k=rpKey(x),r=k&&!RPNO.has(k)&&rpGet(k);if(!r||!x.schedule||!x.schedule.on){out.push(x);return}
+ L.forEach(x=>{const k=rpKey(x),own=k&&!RPNO.has(k)&&rpGet(k),r=own||(k&&smartOn()&&SMART[k]?{f:'day',n:1,start:'2000-01-03',auto:1}:null);if(!r||!x.schedule||!x.schedule.on){out.push(x);return}
   const o=x.schedule.on;let h=o.hour,m=o.minute;if(!RPMULTI.has(k)){const[t1,t2]=rpTime(k).split(':').map(Number);h=t1;m=t2}
   const ignoreWd=r.f!=='day'||!o.weekday;let c=0;
-  for(let i=0;i<42&&c<30;i++){const D=new Date();D.setHours(12,0,0,0);D.setDate(D.getDate()+i);if(!ignoreWd&&o.weekday&&D.getDay()+1!==o.weekday)continue;if(!rpMatch(r,D))continue;
-   const at=new Date(D);at.setHours(h,m,0,0);if(at<=now)continue;const sig=k+'|'+at.getTime();if(seen.has(sig))continue;seen.add(sig);
+  for(let i=0;i<(r.auto?8:42)&&c<30;i++){const D=new Date();D.setHours(12,0,0,0);D.setDate(D.getDate()+i);if(!ignoreWd&&o.weekday&&D.getDay()+1!==o.weekday)continue;if(!rpMatch(r,D))continue;
+   const at=new Date(D);at.setHours(h,m,0,0);if(at<=now)continue;if(i===0&&smartOn()&&SMART[k]&&SMART[k](x))continue; // already done today: skip it
+  const sig=k+'|'+at.getTime();if(seen.has(sig))continue;seen.add(sig);
    out.push({...x,id:(x.id%100000)*40+c,schedule:{at,allowWhileIdle:true},rr:rpRule(r),key:k});c++}});
  return out.slice(0,450)}}
 // calendar file: one repeating event per reminder with its own repeat
@@ -98,3 +105,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RP)rpClose()});
   row.classList.toggle('rp-own',!!R);row.insertAdjacentHTML('beforeend',`<button class="chip rpchip${R?' on':''}" data-act="rpopen" data-k="${k}" aria-label="Repeat: ${esc(rpSay(R,k))}. Change">🔁 ${esc(rpSay(R,k))}</button>`)});
  document.querySelectorAll('#custrem .crrow').forEach((row,i)=>{const r=custRem()[i];if(!r||row.querySelector('.rpchip'))return;const k='c:'+r.id,R=rpGet(k);const s=row.querySelector('.lab');if(s)s.textContent=r.t+' · '+rpSay(R,k);
   row.querySelector('label').insertAdjacentHTML('afterend',`<button class="chip rpchip${R?' on':''}" data-act="rpopen" data-k="${k}" aria-label="Repeat for ${esc(r.n)}">🔁</button>`)})}catch(e){}return r}}
+
+// re-check after you log something, so a reminder you no longer need is taken off the phone
+{let t=0;const s0=save;save=function(){const r=s0.apply(this,arguments);clearTimeout(t);t=setTimeout(()=>{try{if(typeof NATIVE!=='undefined'&&NATIVE)natReminders(false)}catch(e){}},4000);return r}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const c=document.querySelector('#view .nfcard');if(c&&!document.getElementById('smartrem')){const p=c.querySelector('p.lab');(p||c).insertAdjacentHTML('afterend',`<label class="row smartrem" style="gap:8px;flex-wrap:nowrap;margin:6px 0 2px"><input type="checkbox" id="smartrem" ${smartOn()?'checked':''} style="width:22px;min-height:22px"><span><b>Smart reminders</b><span class="lab" style="display:block">Skip today’s reminder when you’ve already done it (logged lunch, hit your water goal, and so on)</span></span></label>`)}}catch(e){}return r}}
+document.addEventListener('change',e=>{if(e.target.id==='smartrem'){st.settings.smartRem=e.target.checked;save();try{natReminders(true)}catch(x){}}});

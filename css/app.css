@@ -1181,3 +1181,10 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 .todaycard .tdlist{margin-top:6px}.tdrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.tdrow:first-child{border-top:0}
 .tde{font-size:20px;width:26px;text-align:center;flex:none}.tdl{flex:1;min-width:0;font-weight:600}.tdrow .chip{margin:0;flex:none;min-width:64px;justify-content:center}
 .tdbar{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.tdbar i{display:block;height:100%;background:#38bdf8}
+.fqcard{padding:12px 14px}.fqcopy{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:0;color:inherit;white-space:normal}.fqcopy>span:nth-child(2){flex:1;min-width:0}
+/* goals with dates */
+.g2row{padding:10px 0;border-top:1px solid var(--line)}.g2row:first-of-type{border-top:0}
+.g2bar{position:relative;height:10px;border-radius:6px;background:var(--line);margin:8px 0 6px;overflow:visible}.g2bar>i{display:block;height:100%;border-radius:6px}
+.g2exp{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.5;border-radius:1px}
+.g2st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}.g2st.on{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.g2st.off{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}.g2st.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.g2del{min-height:30px;padding:0;margin-top:2px}.g2form{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}

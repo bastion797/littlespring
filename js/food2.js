@@ -1,0 +1,14 @@
+/* Food shortcuts on the food log: copy a meal from the day before in one tap, and your usual foods for each meal. */
+const FQ=[['breakfast','🍳','breakfast'],['lunch','🥪','lunch'],['dinner','🍽️','dinner'],['snack','🍎','snacks']];
+function fCopyable(e){const o={id:nid(),n:e.n,k:+e.k||0,p:+e.p||0,ml:e.ml,...pickNut(e)};['fk','u','a','q','b','bn'].forEach(k=>{if(e[k]!=null)o[k]=JSON.parse(JSON.stringify(e[k]))});return o}
+function fUsuals(slot,d){const C={};for(let i=1;i<=21;i++){const x=addD(d,-i);const seen=new Set();st.food.filter(f=>f.d===x&&f.ml===slot).forEach(f=>{if(seen.has(f.n))return;seen.add(f.n);(C[f.n]=C[f.n]||{n:0,e:f}).n++})}
+ return Object.values(C).filter(c=>c.n>=3).sort((a,b)=>b.n-a.n).slice(0,4).map(c=>c.e)}
+function foodQuickHTML(){const d=foodDay||today(),y=addD(d,-1),F=st.food.filter(f=>f.d===d),Y=st.food.filter(f=>f.d===y),rows=[];
+ FQ.forEach(([k,e,l])=>{const has=F.some(f=>f.ml===k),yy=Y.filter(f=>f.ml===k);if(!has&&yy.length){const kc=Math.round(yy.reduce((a,f)=>a+(+f.k||0),0));rows.push(`<button class="fqcopy" data-act="fqcopy" data-m="${k}"><span aria-hidden="true">${e}</span><span><b>Same ${l} as ${d===today()?'yesterday':'the day before'}</b><span class="lab"> · ${yy.length} item${yy.length===1?'':'s'} · ${kc.toLocaleString()} kcal</span></span><span class="lab">Copy</span></button>`)}});
+ const slot=typeof curMeal==='function'?curMeal():'breakfast',U=fUsuals(slot,d).filter(u=>!F.some(f=>f.n===u.n&&f.ml===slot));
+ if(!rows.length&&!U.length)return'';
+ return`<div class="card fqcard"><div class="lab" style="margin-bottom:4px">Quick add</div>${rows.join('')}${U.length?`<div class="lab" style="margin:8px 0 4px">Your usual ${(FQ.find(x=>x[0]===slot)||[,,slot])[2]}</div><div class="row" style="gap:6px">${U.map((u,i)=>`<button class="chip" data-act="fqusual" data-i="${i}" data-m="${slot}">+ ${esc(u.n.length>28?u.n.slice(0,26)+'…':u.n)} <span class="lab">${Math.round(+u.k||0)}</span></button>`).join('')}</div>`:''}</div>`}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='food'&&!document.querySelector('#view .fqcard')){const h=foodQuickHTML();if(h){const b=document.querySelector('#bodyc');const first=b&&b.querySelector('.card');if(first)first.insertAdjacentHTML('afterend',h);else if(b)b.insertAdjacentHTML('afterbegin',h)}}}catch(e){}return r}}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=fqcopy],[data-act=fqusual]');if(!b)return;const d=foodDay||today(),U=snap(),m=b.dataset.m;
+ if(b.dataset.act==='fqcopy'){const Y=st.food.filter(f=>f.d===addD(d,-1)&&f.ml===m);Y.forEach(f=>addFood({...fCopyable(f),d,ml:m,t:undefined}));save();render();U(`Copied ${Y.length} item${Y.length===1?'':'s'}`);return}
+ const u=fUsuals(m,d).filter(x=>!st.food.some(f=>f.d===d&&f.n===x.n&&f.ml===m))[+b.dataset.i];if(!u)return;addFood({...fCopyable(u),d,ml:m,t:undefined});save();render();U(u.n+' added')});

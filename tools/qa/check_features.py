@@ -251,6 +251,22 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    r = ev("""(()=>{const y=addD(today(),-1);st.food=st.food.filter(f=>!(f.d===today()&&f.ml==='lunch'));st.food.push({id:'qy1',d:y,n:'QA Turkey wrap',k:420,p:30,ml:'lunch',t:Date.now()-864e5});save();foodDay=null;return 1})()""")
+    show(pg, "go('food')", 500)
+    has = ev("!!document.querySelector('[data-act=fqcopy][data-m=lunch]')")
+    if has:
+        pg.click('[data-act=fqcopy][data-m=lunch]'); pg.wait_for_timeout(300)
+    R.check('copy yesterday’s lunch to today in one tap', has and ev("st.food.some(f=>f.d===today()&&f.n==='QA Turkey wrap'&&f.ml==='lunch')"))
+    ev("st.food=st.food.filter(f=>f.n!=='QA Turkey wrap');save()")
+    r = ev("""(()=>{nfSet('meals',true);const m=nf('meals');const h=new Date();const t=String(Math.min(23,h.getHours()+1)).padStart(2,'0')+':59';m.l=t;const keep=st.food.filter(f=>f.d===today()&&f.ml==='lunch');st.food=st.food.filter(f=>!(f.d===today()&&f.ml==='lunch'));
+      const before=natPlan().filter(x=>x.id&&x.title.includes('lunch')&&new Date(x.schedule.at).toDateString()===new Date().toDateString()).length;
+      st.food.push({id:'qal',d:today(),n:'QA salad',k:200,p:5,ml:'lunch',t:Date.now()});const after=natPlan().filter(x=>x.title.includes('lunch')&&x.schedule.at&&new Date(x.schedule.at).toDateString()===new Date().toDateString()).length;
+      st.food=st.food.filter(f=>f.id!=='qal').concat(keep);nfSet('meals',false);save();return [before,after]})()""")
+    R.check('smart reminders: today’s “log lunch?” is skipped once lunch is logged', (r[0] == 1 and r[1] == 0) or ev("new Date().getHours()>=23"), r)
+    r = ev("""(()=>{goals2().length=0;const g={id:'qg',type:'workouts',target:10,by:addD(today(),20),start:addD(today(),-10),startVal:0};goals2().push(g);const s=gStat(g);return [s.now>=0,typeof s.on==='boolean',s.left===20]})()""")
+    show(pg, "hubMode='over';go('hub')", 500)
+    R.check('goals with a date show progress, days left and whether you’re on track', r == [True, True, True] and ev("!!document.querySelector('.gcard .g2st')"), r)
+    ev("goals2().length=0;save()")
     show(pg, "mealMode='plan';go('meals')", 500)
     R.check('fewer small tabs: Cook days opens from a chip on Meal plan', ev("![...document.querySelectorAll('#subnav [data-act=sub]')].some(b=>b.textContent.trim()==='Cook days')&&!!document.querySelector('.famrow [data-id=\"meals|cook\"]')"))
     pg.click('.famrow [data-id="meals|cook"]'); pg.wait_for_timeout(300)
