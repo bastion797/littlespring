@@ -1174,3 +1174,10 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 #rpsheet input[type=radio]{width:20px;height:20px;min-height:20px;margin:0;flex:none;accent-color:var(--acc)}
 #rpsheet .rp-line label{white-space:nowrap;font-size:15px}
 .nf-row.rp-own [data-nff=wd]{display:none}.nf-row.rp-own label.nf-t:has([data-nff=wd]){display:none}
+/* tidier pages: chip row for related pages, settings search, Home Today checklist */
+.famrow{display:flex;gap:6px;overflow-x:auto;margin:0 0 6px;padding-bottom:2px}.famrow .chip{flex:none;margin:0;min-height:34px;font-size:13px}
+.setsearch{position:sticky;top:calc(var(--subH,0px) + 4px);z-index:3;margin:4px 0 8px}.setsearch input{width:100%;min-height:44px;border-radius:12px}
+.setgo{display:block;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line);white-space:normal}
+.todaycard .tdlist{margin-top:6px}.tdrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.tdrow:first-child{border-top:0}
+.tde{font-size:20px;width:26px;text-align:center;flex:none}.tdl{flex:1;min-width:0;font-weight:600}.tdrow .chip{margin:0;flex:none;min-width:64px;justify-content:center}
+.tdbar{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.tdbar i{display:block;height:100%;background:#38bdf8}

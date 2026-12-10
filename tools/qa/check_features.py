@@ -251,6 +251,21 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "mealMode='plan';go('meals')", 500)
+    R.check('fewer small tabs: Cook days opens from a chip on Meal plan', ev("![...document.querySelectorAll('#subnav [data-act=sub]')].some(b=>b.textContent.trim()==='Cook days')&&!!document.querySelector('.famrow [data-id=\"meals|cook\"]')"))
+    pg.click('.famrow [data-id="meals|cook"]'); pg.wait_for_timeout(300)
+    R.check('…and the Meal plan tab stays lit while you’re there', ev("mealMode==='cook'&&[...document.querySelectorAll('#subnav [aria-pressed=true]')].some(b=>b.textContent.trim()==='Meal plan')"))
+    show(pg, "go('me')", 500)
+    pg.fill('#setq', 'backup'); pg.wait_for_timeout(200)
+    R.check('search settings: only matching sections show, opened', ev("(()=>{const D=[...document.querySelectorAll('details.mesec')];return D.some(d=>!d.hidden&&d.open)&&D.some(d=>d.hidden)})()"))
+    pg.fill('#setq', 'counting voice'); pg.wait_for_timeout(200)
+    R.check('search settings also points to settings elsewhere in the app', ev("!!document.querySelector('#setelse .setgo')"))
+    pg.fill('#setq', ''); pg.wait_for_timeout(100); ev("setQ=''")
+    ev("st.water[today()]=0;save()")
+    show(pg, "go('home')", 500)
+    R.check('Home has one Today checklist with what’s left (like water)', ev("!!document.querySelector('.todaycard [data-act=tdwater]')"))
+    pg.click('.todaycard [data-act=tdwater]'); pg.wait_for_timeout(200)
+    R.check('…and +1 water works from it', ev("waterOn()===1"))
     r = ev("""(()=>{nfSet('mood',true);nf('mood').t='20:00';const mon=(()=>{const d=new Date();d.setHours(12,0,0,0);while(d.getDay()!==1)d.setDate(d.getDate()+1);return iso(d)})();
       rpSet('mood',{f:'week',n:2,days:[1],start:mon});const A=natPlan().filter(x=>x.key==='mood').map(x=>new Date(x.schedule.at));
       const ok=A.length>=2&&A.every(d=>d.getDay()===1&&d.getHours()===20)&&Math.round((A[1]-A[0])/864e5)===14;
