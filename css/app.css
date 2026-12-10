@@ -1200,3 +1200,6 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 .gwater i{position:absolute;top:22%;width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#60a5fa;animation:gwdrop 1.4s ease-in infinite}
 @keyframes gwtilt{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}@keyframes gwdrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(90px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wx i,.gwater i,.gwater span,.wx-storm{animation:none!important}.wx-rain i,.wx-snow i{display:none}}
+/* privacy screen */
+.priv-h{margin:14px 0 4px;font-weight:700}.privrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.privrow .pe{font-size:20px;width:26px;text-align:center;flex:none}.privrow .pt{flex:1;min-width:0}.privrow .pt .lab{display:block}.privrow .pb{display:flex;gap:2px;flex:none}.privrow .pb button{min-height:36px;padding:0 8px;font-size:13px}
