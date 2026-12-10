@@ -1,0 +1,5 @@
+/* Compact layout: hide a page title that only repeats the selected tab button (kept for screen readers). */
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const h=document.querySelector('#view .wrap>h1'),c=document.querySelector('#subnav [aria-pressed=true],#subnav .on');
+ if(h){const a=h.textContent.trim().toLowerCase(),b=c?c.textContent.trim().toLowerCase():'',t=((document.querySelector('.tabhero .th-t b')||{}).textContent||'').trim().toLowerCase(),same=x=>!!x&&(a===x||a.replace(/s$/,'')===x.replace(/s$/,''));h.classList.toggle('dupttl',same(b)||same(t))}}catch(e){}return r}}
+// rows that scroll sideways can be reached and scrolled with a keyboard too
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{document.querySelectorAll('#view .scrollx,#view .scroll-x').forEach(el=>{if(el.hasAttribute('tabindex'))return;if(!el.querySelector('button,a,input,select,[tabindex]')){el.tabIndex=0;if(!el.getAttribute('aria-label'))el.setAttribute('aria-label','Scrolls sideways')}})}catch(e){}return r}}

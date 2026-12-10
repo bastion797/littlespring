@@ -25,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    static volatile MainActivity self;
     private static final int AUTH = BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
     private View lockView;
     private long pausedAt = 0;
@@ -37,6 +38,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        self = this;
         registerPlugin(StepsPlugin.class);
         registerPlugin(ExtrasPlugin.class);
         super.onCreate(savedInstanceState);
@@ -98,6 +100,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onPause() {
         super.onPause();
+        // sounds are playing: keep the page running so they carry on in the background and with the screen off
+        if (SoundService.running) {
+            try { WebView w = (WebView) getBridge().getWebView(); w.onResume(); w.resumeTimers(); } catch (Exception ignored) {}
+        }
         // Only a pause while the app was unlocked starts the "stay unlocked" timer. A pause while the lock screen
         // is up (for example the PIN screen opening) must never count as being unlocked.
         if (unlocked && !authShowing) {
@@ -109,6 +115,20 @@ public class MainActivity extends BridgeActivity {
     /** How long the app stays unlocked after you leave it (chosen in Settings; 30 seconds by default). */
     private long graceMs() {
         return getSharedPreferences("ls_lock", MODE_PRIVATE).getLong("grace", 30000L);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (SoundService.running) {
+            try { WebView w = (WebView) getBridge().getWebView(); w.onResume(); w.resumeTimers(); } catch (Exception ignored) {}
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        if (self == this) self = null;
+        super.onDestroy();
     }
 
     @Override

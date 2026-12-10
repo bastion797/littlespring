@@ -5,6 +5,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import androidx.activity.result.ActivityResult;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -387,5 +390,74 @@ public class ExtrasPlugin extends Plugin {
                 call.reject("Couldn't read the file: " + e.getMessage());
             }
         }).start();
+    }
+
+    // ---------- speaking (counting voice and workout coach) ----------
+    private TextToSpeech tts;
+    private volatile int ttsState = 0; // 0 not started, 1 starting, 2 ready, -1 not available
+    private final java.util.ArrayList<String[]> ttsWait = new java.util.ArrayList<>();
+
+    private void ttsInit() {
+        if (ttsState != 0) return;
+        ttsState = 1;
+        tts = new TextToSpeech(getContext(), status -> {
+            ttsState = status == TextToSpeech.SUCCESS ? 2 : -1;
+            if (ttsState == 2) synchronized (ttsWait) { for (String[] w : ttsWait) say(w[0], w[1], Float.parseFloat(w[2]), true); ttsWait.clear(); }
+        });
+    }
+
+    private void say(String text, String lang, float rate, boolean flush) {
+        try {
+            if (lang != null && !lang.isEmpty()) tts.setLanguage(Locale.forLanguageTag(lang));
+            tts.setSpeechRate(rate);
+            tts.speak(text, flush ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, "ls" + System.nanoTime());
+        } catch (Exception ignored) {}
+    }
+
+    @PluginMethod
+    public void ttsInfo(PluginCall call) {
+        ttsInit();
+        JSObject r = new JSObject();
+        r.put("ok", ttsState != -1);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void ttsSpeak(PluginCall call) {
+        ttsInit();
+        String text = call.getString("text", "");
+        String lang = call.getString("lang", "");
+        double rd = call.getData().optDouble("rate", 1.0);
+        float rate = (float) (rd > 0 && rd < 4 ? rd : 1.0);
+        boolean flush = call.getBoolean("flush", true);
+        if (ttsState == 2) say(text, lang, rate, flush);
+        else if (ttsState == 1) synchronized (ttsWait) { ttsWait.add(new String[] { text, lang, String.valueOf(rate) }); }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void ttsStop(PluginCall call) {
+        try { if (tts != null) tts.stop(); } catch (Exception ignored) {}
+        call.resolve();
+    }
+
+    // ---------- the media player in the notification shade and on the lock screen ----------
+    @PluginMethod
+    public void mediaShow(PluginCall call) {
+        Intent i = new Intent(getContext(), SoundService.class).putExtra("title", call.getString("title", "Sleep sounds")).putExtra("text", call.getString("text", "")).putExtra("playing", call.getBoolean("playing", true));
+        try {
+            if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i); else getContext().startService(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Couldn't show the player: " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void mediaHide(PluginCall call) {
+        if (SoundService.running) {
+            try { getContext().startService(new Intent(getContext(), SoundService.class).putExtra("a", "hide")); } catch (Exception ignored) {}
+        }
+        call.resolve();
     }
 }

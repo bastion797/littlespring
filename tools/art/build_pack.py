@@ -75,6 +75,8 @@ def save_still(im, name, q=82):
 
 # Sprig's animations (same framing as his existing anim-*.webp: 400 px, pot 280 px wide at y = 980 in the 1024 frames)
 SPRIG = {'yawn': ('anim-yawn', 140), 'sleep-night': ('anim-sleepnight', 200), 'sleep-talk': ('anim-sleeptalk', 140)}
+# Sprig's growth stages (folders idle-seed/, idle-sprout/, idle-leafy/, idle-bud/, idle-bloom/) → anim-idle-<stage>.webp
+SPRIG.update({f'idle-{k}': (f'anim-idle-{k}', 140) for k in ['seed', 'sprout', 'leafy', 'bud', 'bloom']})
 SPRIG_CROP = (14, 22, 1009, 1017)
 
 
@@ -95,6 +97,11 @@ def main(pack):
         F = [f.crop(SPRIG_CROP).resize((400, 400), Image.LANCZOS) for f in steady([key(x) for x in sorted((pack / folder).glob('*.png'))])]
         F[0].save(ART / f'{name}.webp', 'WEBP', save_all=True, append_images=F[1:], duration=ms, loop=0, quality=80, method=6)
         save_still(F[0], f'{name}-poster'); made.append(f'{name} ({len(F)} frames)')
+    # switch on Sprig's animated growth stages in the app
+    st_new = sorted(k[5:] for k in SPRIG if k.startswith('idle-') and (pack / k).is_dir())
+    if st_new:
+        import re as _re2; f2 = ROOT / 'js/sprig2.js'; t2 = f2.read_text(); cur2 = set(_re2.findall(r"'([a-z]+)'", _re2.search(r'SPRIG_ANIM=new Set\(\[(.*?)\]\)', t2).group(1)))
+        f2.write_text(_re2.sub(r'SPRIG_ANIM=new Set\(\[.*?\]\)', 'SPRIG_ANIM=new Set([' + ','.join(f"'{x}'" for x in sorted(cur2 | set(st_new))) + '])', t2, count=1))
     # switch on the new talking poses in the app
     tp = sorted(m for m in frames if m.startswith('talk-'))
     if tp:
