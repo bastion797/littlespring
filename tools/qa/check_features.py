@@ -251,6 +251,10 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    so = ev("(()=>{const L=[...document.scripts].map(x=>x.getAttribute('src')||'');return L.indexOf('js/sprig2.js')>=0&&L.indexOf('js/sprig2.js')<L.indexOf('js/app.js')})()")
+    R.check('Sprig shows his growth stage from the very first screen (his stage code loads before the first draw)', so)
+    swt = open(ROOT / 'sw.js').read() if 'ROOT' in globals() else open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'sw.js').read()
+    R.check('an update keeps pictures already on the phone instead of downloading them all again', "includes('/img/')" in swt and 'nc.put(req, r)' in swt)
     ev("st.settings.bigText=2;applyLook();(()=>{const L=[...RECIPES].sort((a,b)=>b.name.length-a.name.length);st.mealPlan[today()]={b:{r:L[0].id,s:3,lo:1},d:{r:L[1].id,s:1.5}};save()})()")
     show(pg, "mealMode='plan';mealRecipe=null;go('meals')", 500)
     mp = ev("""(()=>{const rows=[...document.querySelectorAll('#view .mrow')].filter(r=>r.querySelector('.mbtns'));if(!rows.length)return 'no rows';for(const r of rows){const n=r.querySelector('.mname').getBoundingClientRect(),bs=[...r.querySelectorAll('.mbtns button')].map(b=>b.getBoundingClientRect());if(bs.some(b=>b.top<n.bottom-2&&b.bottom>n.top+2))return 'buttons overlap the name';if(n.width<r.getBoundingClientRect().width*0.8)return 'name squeezed to '+Math.round(n.width)+'px';if(new Set(bs.map(b=>Math.round(b.top))).size>1)return 'buttons wrap'}return ''})()""")
