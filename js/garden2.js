@@ -86,19 +86,19 @@ function gstats(){const S=sessions(),days=new Set(st.food.map(f=>f.d));
 /* ================= the 10 expansion areas ================= */
 // each: id, name, how it opens (text), open test, layers to show (list), extra html (pieces/stars), note shown under it
 const GAREAS=[
- {id:'trail',n:'Walking trail',how:'Go for your first walk',open:c=>c.miles>0,
+ {id:'trail',n:'Walking trail',how:'Walk 10 miles (steps count)',open:c=>c.miles>=10,
   show(c){const L=[];const T=[10,50,150,300,600];let s=0;T.forEach((t,i)=>{if(c.miles>=t)s=i+1});if(s)L.push('trail-'+s);
    const sg=c.miles>=26.2?'marathon':c.miles>=13?'manhattan':c.miles>=10?'10mi':'';if(sg)L.push('trail-sign-'+sg);
    if(c.miles>=250)L.push('trail-picnic');else if(c.miles>=100)L.push('trail-bench');if(c.miles>=500)L.push('trail-lighthouse-lit');return L},
   note:c=>`${c.miles.toFixed(1)} miles walked. ${[[10,'a signpost'],[13,'the Manhattan sign'],[26.2,'the marathon sign'],[100,'a rest bench'],[250,'a picnic'],[500,'the lighthouse lights up']].filter(x=>c.miles<x[0]).slice(0,1).map(x=>`Next at ${x[0]} miles: ${x[1]}.`).join('')}`},
- {id:'badgewalk',n:'Badge walk',how:'Earn your first badge',open:c=>c.badges.length>0,show:()=>[],
+ {id:'badgewalk',n:'Badge walk',how:'Earn 3 badges',open:c=>c.badges.length>=3,show:()=>[],
   extra(c){const P=progress().badges,S=GDATA.slots.stones;return c.badges.slice(0,S.length).map((id,i)=>{const b=P.find(x=>x.id===id)||{},s=S[i],w=s[2]*1.25,v=1+i%3;
    return`<span class="gpc gstone" data-gk="badge" data-gt="${esc((b.t||'Badge')+(b.tl?' · '+b.tl:''))}" data-gh="${esc((b.d||'')+(b.xp?' · +'+b.xp+' XP':''))}" style="${gpos(s[0]-w/2,s[1]-w*.5,w)}"><img src="img/garden/stone-${v}.webp" alt=""><i>${b.img?`<img src="img/art/badge-${b.img}.webp" alt="">`:esc(b.ic||'🏅')}</i></span>`}).join('')},
   note:c=>`${c.badges.length} badge${c.badges.length===1?'':'s'} on the walk${c.badges.length>27?' (the newest 27 show)':''}.`},
- {id:'orchard',n:'Orchard',how:'Log food on 3 days',open:c=>c.foodDays>=3,
+ {id:'orchard',n:'Orchard',how:'Log food on 7 days',open:c=>c.foodDays>=7,
   show(c){const L=[];[['bl',7],['br',30],['fl',60],['fr',120]].forEach(([k,at])=>{if(c.foodDays<at)return;const g=c.foodDays-at;let s=g>=42?3:g>=14?2:1;if(s===3&&c.protWeek)s=4;L.push(`orch-${k}-${s}`)});return L},
   note:c=>`${c.foodDays} days of food logged. Trees are planted at 7, 30, 60 and 120 days, and grow as you keep logging. Fruit shows on weeks you hit your protein goal.`},
- {id:'greenhouse',n:'Greenhouse',how:'Add your first habit',open:c=>c.habitWeeks.length>0,show:()=>[],
+ {id:'greenhouse',n:'Greenhouse',how:'Keep a habit 3+ days in a week',open:c=>c.habitWeeks.some(h=>h.w>=1),show:()=>[],
   extra(c){const sp=['fern','tulip','cactus','herb'],P=GDATA.slots.pots;return c.habitWeeks.slice(0,8).map((h,i)=>{const p=P[i],s=Math.min(4,1+h.w),w=p[2]*.95;return`<span class="gpc gplant" data-gk="plant" title="${esc(h.name)}" data-gt="${esc(h.name)}" data-gh="${esc(h.w?`Your habit · kept ${h.w} week${h.w===1?'':'s'} in a row (3+ days a week)`:'Your habit · grows a stage each week you keep it')}" style="${gpos(p[0]+p[2]/2-w/2,p[1]+18-w*1.05,w)}"><img src="img/garden/plant-${sp[i%4]}-${s}.webp" alt="${esc(h.name)}"></span>`}).join('')},
   note:c=>`One plant per habit. Each grows a stage for every week you keep it (3+ days), and pauses, never dies, when you miss.`},
  {id:'meadow',n:'Starry meadow',how:'Log 7 nights of sleep',open:c=>c.sleepN>=7,
@@ -106,15 +106,15 @@ const GAREAS=[
   extra(c){const n=Math.min(c.good,160);let h='';for(let i=0;i<n;i++){const r=k=>((Math.sin((i+1)*(12.9898+k))*43758.5453)%1+1)%1,x=60+r(1)*2280,y=40+r(2)*(i%3?360:230),z=1.5+r(3)*3.5;h+=`<b class="gstar" style="left:${(x/24).toFixed(2)}%;top:${(y/13.5).toFixed(2)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-delay:-${(r(4)*4).toFixed(2)}s"></b>`}
    for(let i=0;i<Math.min(12,Math.floor(c.good/8));i++){const r=k=>((Math.sin((i+7)*(78.233+k))*43758.5453)%1+1)%1;h+=`<b class="gfly" style="left:${(10+r(1)*80).toFixed(1)}%;top:${(62+r(2)*25).toFixed(1)}%;animation-delay:-${(r(3)*6).toFixed(1)}s"></b>`}return h},
   note:c=>`A star for every good night (7+ hours): ${c.good} so far.`},
- {id:'zen',n:'Zen pond',how:'Meditate once',open:c=>c.medN>0,
+ {id:'zen',n:'Zen pond',how:'Meditate 3 times',open:c=>c.medN>=3,
   show(c){const L=[];const s=Math.min(5,Math.max(1,Math.floor(c.medH/2)+ (c.medH>0?1:0)));L.push('zen-cairn-'+s);const lw=c.calmWeeks>=12?3:c.calmWeeks>=4?2:c.calmWeeks>=1?1:0;if(lw)L.push('zen-lotus-'+lw);if(c.medN>=25)L.push('zen-koi');if(c.medN>=50)L.push('zen-chime');return L},
   note:c=>`${c.medH.toFixed(1)} hours of meditation across ${c.medN} sessions. The stone stack grows every 2 hours; lotus flowers open on calm weeks.`},
- {id:'yard',n:'Training yard',how:'Do your first workout',open:c=>c.workouts>0,
+ {id:'yard',n:'Training yard',how:'Do 3 workouts',open:c=>c.workouts>=3,
   show(c){const n=c.workouts,L=[];if(n>=1)L.push('yard-mat');L.push(n>=150?'yard-sandbag':n>=75?'yard-pullup':null);if(n>=25)L.push('yard-rope');if(n>=200)L.push('yard-wall');L.push(n>=100?'yard-beam':n>=10?'yard-logbench':null);if(n>=50)L.push('yard-tire');return L.filter(Boolean)},
   extra(c){const S=GDATA.slots.shelf;let g=Math.floor(c.prs/100),s=Math.floor((c.prs%100)/10),b=c.prs%10;const T=[...Array(Math.min(g,14)).fill('gold'),...Array(s).fill('silver'),...Array(b).fill('bronze')].slice(0,14);
    return T.map((t,i)=>`<span class="gpc gtrophy" data-gk="trophy" data-gt="${{gold:'Gold',silver:'Silver',bronze:'Bronze'}[t]} trophy" data-gh="${t==='bronze'?'1 personal record':t==='silver'?'10 personal records':'100 personal records'} · ${c.prs} in all" style="${gpos(S[i][0]-26,S[i][1]-84,52)}"><img src="img/garden/trophy-${t}.webp" alt=""></span>`).join('')},
   note:c=>`${c.workouts} workouts and ${c.prs} personal records. New equipment at 10, 25, 50, 75, 100, 150 and 200 workouts; every record adds a trophy (10 bronze make a silver).`},
- {id:'well',n:'Water well',how:'Hit your water goal on 3 days',open:c=>c.waterDays>=3,
+ {id:'well',n:'Water well',how:'Hit your water goal on 5 days',open:c=>c.waterDays>=5,
   show(c){const L=[],s=Math.min(5,Math.floor(c.waterDays/5));if(s)L.push('well-water-'+s);if(s>=5)L.push('well-frog');if(c.waterDays>=30)L.push('well-dragonflies');if(c.waterDays>=60)L.push('well-ducks');if(c.waterDays>=100)L.push('well-fountain');return L},
   note:c=>`${c.waterDays} days at your water goal. The basin fills every 5 days.`},
  {id:'plaza',n:'Festival plaza',how:'Finish a seasonal event',open:c=>c.events.length>0,

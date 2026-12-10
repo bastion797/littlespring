@@ -195,7 +195,9 @@ function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h
  h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
  if(DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
  h.addEventListener('click',e=>{if(e.target.closest('.sh-sprig,.sh-bubble')){helperSay(null);sprigHelpOpen()}});return h}
-function helperRest(){return buddyArt(buddyNight()?'sleep':'idle')}
+// his resting look is his outfit for the tab you're on (asleep at night; plain idle on Home)
+function helperRest(){if(buddyNight())return buddyArt('sleep');const ar=TALKAREA[typeof tab!=='undefined'?tab:'home'];return buddyArt(ar&&BUDDY_HAVE.has('talk-'+ar)?'talk-'+ar:'idle')}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const b=document.querySelector('#sprighelper .sh-bubble');if(b&&b.hidden)helperPose()}catch(e){}return r}}
 let hPop=0;
 function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i||!DEWEY_ART)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src}
 // fall asleep (or wake up) at bedtime even if you stay on the same page

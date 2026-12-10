@@ -1124,3 +1124,9 @@ body.dbg-outline *{outline:1px solid rgba(255,0,120,.45)!important}
 #scan .box{max-height:calc(var(--vvh,100dvh) - 32px);overscroll-behavior:contain}
 #sphelp{height:var(--vvh,100dvh);bottom:auto}
 #sphelp .box{max-height:min(85vh,calc(var(--vvh,100dvh) - 16px))}
+/* grocery list: whole row taps, multi-select */
+.gi[data-gid]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gi.gsel{background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:10px}
+.gi.gsel .gchk{border-color:var(--acc)}
+.gselbar{position:sticky;top:calc(var(--subH,0px) + 4px);z-index:4;padding:10px 12px}
+.gselbar .row button{min-height:38px}

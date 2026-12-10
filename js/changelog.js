@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.35','2026-12-10','Food day, grocery list, garden and Dewey fixes',['Fixed: food you add with quick add or voice while looking at another day now goes on that day, and the sheet shows which day.','Grocery list: tap anywhere on an item to check it off. Checked items stay in place instead of jumping to the bottom.','Grocery list: Select several items at once to check off, uncheck, delete or move to your pantry, and Bought moves everything checked into your pantry.','Garden areas now open after about a week of effort (for example 10 miles walked or 7 days of food logging) instead of right away.','Dewey wears his outfit for the tab you are on, and Sprig is bigger on Home.']],
  ['12.34','2026-12-10','Dewey’s entrance',['Dewey’s pop-in animation now uses his real colors, so he no longer changes color when he settles on his leaf.']],
  ['12.33','2026-12-05','Barcode scanner fixes',['Fixed: food you add from a barcode now shows in the food log right away.','The barcode window now moves above the keyboard so you can see what you type.']],
  ['12.32','2026-12-05','Dewey stays put',['Fixed: Dewey showed in the bottom left for a moment before jumping to the spot you put him. Now he appears right where you left him.']],
