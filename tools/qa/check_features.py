@@ -251,6 +251,13 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    ev("st.settings.bigText=2;applyLook();(()=>{const L=[...RECIPES].sort((a,b)=>b.name.length-a.name.length);st.mealPlan[today()]={b:{r:L[0].id,s:3,lo:1},d:{r:L[1].id,s:1.5}};save()})()")
+    show(pg, "mealMode='plan';mealRecipe=null;go('meals')", 500)
+    mp = ev("""(()=>{const rows=[...document.querySelectorAll('#view .mrow')].filter(r=>r.querySelector('.mbtns'));if(!rows.length)return 'no rows';for(const r of rows){const n=r.querySelector('.mname').getBoundingClientRect(),bs=[...r.querySelectorAll('.mbtns button')].map(b=>b.getBoundingClientRect());if(bs.some(b=>b.top<n.bottom-2&&b.bottom>n.top+2))return 'buttons overlap the name';if(n.width<r.getBoundingClientRect().width*0.8)return 'name squeezed to '+Math.round(n.width)+'px';if(new Set(bs.map(b=>Math.round(b.top))).size>1)return 'buttons wrap'}return ''})()""")
+    R.check('meal plan rows: with the largest text the meal name gets the full width and the buttons sit on one line below it', mp == '', mp)
+    ttl = ev("(()=>{const h=[...document.querySelectorAll('#view .ex-top>h3')].find(x=>x.textContent==='Today');if(!h)return 'none';const g=document.createRange();g.selectNodeContents(h);return g.getClientRects().length})()")
+    R.check('…and day titles like “Today” never split in the middle of the word', ttl == 1, ttl)
+    ev("st.settings.bigText=0;applyLook();delete st.mealPlan[today()];save()")
     ev("(()=>{const i=document.createElement('img');i.className='expic';i.id='qaimg';document.body.appendChild(i);i.dataset.tries=2;i.src='img/__missing__.webp'})()")
     pg.wait_for_timeout(1200)
     R.check('an exercise picture that fails to load shows a tap-to-retry box, not a broken image', ev("document.getElementById('qaimg').classList.contains('exfail')"))

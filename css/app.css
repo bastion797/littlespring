@@ -647,7 +647,7 @@ img.lv-sprig{display:block;width:180px;height:180px;object-fit:contain;filter:dr
 .hs.ht-morning::after{background:linear-gradient(105deg,rgba(255,246,236,.72) 0%,rgba(255,246,236,.4) 45%,rgba(255,246,236,0) 72%)!important}
 .hero:has(.hs) .lvl .lbar{background:color-mix(in srgb,var(--on) 28%,transparent)}.hero:has(.hs) .lvl .lbar i{background:var(--on)}
 /* Muscle map */
-.mrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.msrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .musvg{width:min(320px,100%);flex:none}
 .musvg .msil *{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
 .musvg .mu{stroke:var(--bg);stroke-width:1.5;transition:fill .3s}
@@ -1204,3 +1204,26 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 .priv-h{margin:14px 0 4px;font-weight:700}.privrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .privrow .pe{font-size:20px;width:26px;text-align:center;flex:none}.privrow .pt{flex:1;min-width:0}.privrow .pt .lab{display:block}.privrow .pb{display:flex;gap:2px;flex:none}.privrow .pb button{min-height:36px;padding:0 8px;font-size:13px}
 .expic.exfail{min-height:140px;background:var(--card2,#2a2320) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23b9a89c%27 stroke-width=%272%27%3E%3Cpath d=%27M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5%27/%3E%3C/svg%3E") center/32px no-repeat;cursor:pointer;color:transparent}
+
+/* Meal plan rows: the meal label sits on top, the name gets the full width, and its buttons sit on one line below */
+.mrow:has(.mbtns){display:grid;grid-template-columns:minmax(0,1fr);row-gap:0;align-items:start;padding:8px 0}
+.mrow:has(.mbtns) .mslot{width:auto}
+.mrow .mslot{font-size:.82em;text-transform:uppercase;letter-spacing:.04em}
+.mrow .mname{min-width:0;overflow-wrap:break-word;padding:2px 0 4px;min-height:0}
+.mrow .mbtns{display:flex;gap:6px;flex-wrap:nowrap;align-items:center}
+.mrow .mbtns .mbtn{min-height:40px;flex:none}
+.mrow .mbtns .mbtn[data-act=mdel]{margin-left:auto}
+/* Headings in a title row keep whole words: the row wraps instead of splitting "Today" */
+.ex-top{flex-wrap:wrap;row-gap:2px}
+.ex-top>h3,.ex-top>h2{min-width:min-content}
+/* Segmented buttons: labels wrap inside their button instead of being cut off at the edge */
+.seg{display:inline-flex;flex-wrap:wrap;overflow:hidden;max-width:100%}
+.seg button{flex:1 1 auto;white-space:normal;line-height:1.2;padding:6px 12px;min-width:min-content;text-align:center}
+/* Headings never shrink smaller than their longest word, so words don't split */
+h2,h3,h4{min-width:min-content}
+label.row>a,.row>a{flex:none}
+.banner>span{min-width:0;flex:1 1 auto}.banner>button{flex:none}
+/* The header tagline steps aside when larger text would make it bump into the name */
+header.top .brand{flex:none}header.top #sync{min-width:0}
+html.bigtext2 header.top #sync{display:none}
+@media (max-width:420px){html.bigtext header.top #sync{display:none}}

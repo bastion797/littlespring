@@ -40,7 +40,7 @@ const MUSPICK={chest:'Push-up (hands on bench)',shoulders:'Seated lateral raise'
 function muscleMapHTML(){const ws=wkStart(today()),S=muscleSets(ws,today()),any=Object.values(S).some(v=>v>0);
  const miss=Object.keys(MUS).filter(k=>!S[k]&&k!=='forearms'),top=Object.entries(S).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return`<div class="card wide mcard"><div class="ex-top"><h3>💪 Muscles this week</h3><span class="lab">Since ${fmtD(ws)}</span></div>
- <div class="mrow">${muscleSVG(S)}<div class="mside">
+ <div class="msrow">${muscleSVG(S)}<div class="mside">
   <div class="mleg"><span><i class="ml0"></i>Not yet</span><span><i class="ml1"></i>1–3 sets</span><span><i class="ml2"></i>4–9</span><span><i class="ml3"></i>10+</span></div>
   ${any?`<p style="margin:8px 0 4px"><b>Worked most:</b> ${top.map(([k,v])=>`${MUS[k]} (${Math.round(v*2)/2})`).join(', ')}</p>`:'<p class="lab" style="margin:8px 0">Finish a workout and the muscles you trained light up here.</p>'}
   ${any&&miss.length?`<p style="margin:6px 0 4px"><b>Not yet this week:</b> ${miss.map(k=>MUS[k]).join(', ')}</p><p class="lab" style="margin:0">Try: ${miss.slice(0,3).map(k=>`<a href="#library" data-act="muspick" data-n="${esc(MUSPICK[k])}">${esc(MUSPICK[k])}</a>`).join(' · ')}</p>`:''}
