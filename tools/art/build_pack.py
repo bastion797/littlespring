@@ -18,6 +18,7 @@ MOVES = {'idle': 140, 'talk': 110, 'wave': 110, 'point': 110, 'cheer': 100, 'rea
          'talk-sleepy': 170, 'talk-train': 100, 'talk-eat': 110, 'talk-body': 110, 'talk-mind': 140, 'talk-hub': 110, 'talk-me': 120, 'talk-garden': 110}
 # Dewey's crop from pack 9, so every later pack lines up with it exactly (same size, same spot)
 CROP = (202, 339, 796, 933)
+NO_STEADY = {'popin'}
 HOLD = {'idle': {0: 900}, 'read': {0: 600}, 'sleep': {0: 600}, 'popin': {11: 1200}}
 
 
@@ -79,7 +80,8 @@ SPRIG_CROP = (14, 22, 1009, 1017)
 
 def main(pack):
     pack = Path(pack); ART.mkdir(parents=True, exist_ok=True); made = []
-    frames = {m: steady([key(f) for f in sorted((pack / m).glob('*.png'))]) for m in MOVES if (pack / m).is_dir()}
+    # pop-in changes from a leaf to Dewey, so averaging its colors across frames would tint him; leave it as drawn
+    frames = {m: (lambda L: L if m in NO_STEADY else steady(L))([key(f) for f in sorted((pack / m).glob('*.png'))]) for m in MOVES if (pack / m).is_dir()}
     if frames:
         crop = CROP if frames[next(iter(frames))][0].width == 1024 else square(bbox_union([f for L in frames.values() for f in L]), frames[next(iter(frames))][0].width)
         for m, L in frames.items():

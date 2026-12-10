@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.34','2026-12-10','Dewey’s entrance',['Dewey’s pop-in animation now uses his real colors, so he no longer changes color when he settles on his leaf.']],
  ['12.33','2026-12-05','Barcode scanner fixes',['Fixed: food you add from a barcode now shows in the food log right away.','The barcode window now moves above the keyboard so you can see what you type.']],
  ['12.32','2026-12-05','Dewey stays put',['Fixed: Dewey showed in the bottom left for a moment before jumping to the spot you put him. Now he appears right where you left him.']],
  ['12.31','2026-12-05','Debug mode, smoother swipes',['Debug mode for testing: tap the version number in Me → About 7 times. A 🐞 button shows phone and app details, a log of errors and page changes, and tools: copy or share a debug report, get the newest version, test sound, vibration and notifications, and pretend to be an iPhone.','Fixed: swiping a row of cards (like ready-made mixes) switched to another tab instead of scrolling the row.','Switching tabs by swiping no longer flashes the screen.']],
