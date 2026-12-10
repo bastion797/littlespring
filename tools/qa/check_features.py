@@ -251,6 +251,10 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    ev("(()=>{const i=document.createElement('img');i.className='expic';i.id='qaimg';document.body.appendChild(i);i.dataset.tries=2;i.src='img/__missing__.webp'})()")
+    pg.wait_for_timeout(1200)
+    R.check('an exercise picture that fails to load shows a tap-to-retry box, not a broken image', ev("document.getElementById('qaimg').classList.contains('exfail')"))
+    ev("document.getElementById('qaimg').remove()")
     show(pg, "meSecOpen.priv=true;go('me')", 600)
     R.check('privacy screen lists what’s stored, what leaves the device, with export and delete for each', ev("document.querySelectorAll('details[data-sec=priv] .privrow [data-act=privexp]').length>=8&&document.querySelector('details[data-sec=priv]').textContent.includes('Open Food Facts')"))
     n0 = ev("st.sleep.length")

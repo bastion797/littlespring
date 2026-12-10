@@ -1203,3 +1203,4 @@ body:has(.tabhero.has-scene) #view .scene-art{display:none}
 /* privacy screen */
 .priv-h{margin:14px 0 4px;font-weight:700}.privrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .privrow .pe{font-size:20px;width:26px;text-align:center;flex:none}.privrow .pt{flex:1;min-width:0}.privrow .pt .lab{display:block}.privrow .pb{display:flex;gap:2px;flex:none}.privrow .pb button{min-height:36px;padding:0 8px;font-size:13px}
+.expic.exfail{min-height:140px;background:var(--card2,#2a2320) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23b9a89c%27 stroke-width=%272%27%3E%3Cpath d=%27M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5%27/%3E%3C/svg%3E") center/32px no-repeat;cursor:pointer;color:transparent}

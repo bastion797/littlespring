@@ -528,3 +528,7 @@ const RX=window.THRIVE_RX||[],FOODS0=window.THRIVE_FOODS||[],NFOOD0=FOODS0.lengt
 // the big lists load on first search: USDA ingredients, then USDA dishes from around the world (FNDDS)
 let bigFoodsP=null;function loadBigFoods(){if(bigFoodsP)return bigFoodsP;const load=(src,v)=>window[v]?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
  bigFoodsP=load('data/ingredients.js','THRIVE_FOODS2').then(()=>load('data/dishes.js','THRIVE_FOODS3').catch(()=>{})).then(()=>{const s=new Set(FOODS.map(f=>f[0].toLowerCase()));[...(window.THRIVE_FOODS2||[]),...(window.THRIVE_FOODS3||[])].forEach(f=>{const k=f[0].toLowerCase();if(!s.has(k)){s.add(k);FOODS.push(f)}});return true}).catch(()=>{bigFoodsP=null;return false});return bigFoodsP}
+/* Exercise pictures: if one fails to load (a weak signal while the app updates), try again quietly, then offer a tap to retry instead of a broken-image box. */
+document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.classList.contains('expic'))return;
+ const n=+(im.dataset.tries||0);if(n<2){im.dataset.tries=n+1;setTimeout(()=>{const s=im.getAttribute('src').replace(/[?#].*$/,'');im.src=s+'?r='+Date.now()},1500*(n+1));return}
+ im.classList.add('exfail');im.alt='';im.title='Tap to load the picture again';im.onclick=()=>{im.classList.remove('exfail');im.dataset.tries=0;im.src=im.getAttribute('src').replace(/[?#].*$/,'')+'?r='+Date.now()}},true);

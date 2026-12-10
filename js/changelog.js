@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.47','2026-12-10','Steadier exercise pictures',['If an exercise picture doesn’t load on a weak signal, it tries again by itself, then shows a tap-to-retry box.']],
  ['12.46','2026-12-10','New exercise animations',['All 84 workout, stretch and yoga moves have new, smoother animations.']],
  ['12.45','2026-12-10','Sprig comes alive at every stage',['Sprig now moves at every growth stage on Home and in the garden: the seed wiggles, the sprout sways, and Leafy, Budding and In bloom Sprig breathe, blink and wave.']],
  ['12.44','2026-12-10','Your data, your call',['New in Me: Your data and privacy. It shows everything Littlespring stores on this device, exactly what ever leaves it (and why), and lets you export or delete each kind of data, with Undo.','After a couple of weeks of use, Home offers to set up sync so your phone and computer share the same data, encrypted so only you can read it.']],
