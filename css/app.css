@@ -1227,3 +1227,12 @@ label.row>a,.row>a{flex:none}
 header.top .brand{flex:none}header.top #sync{min-width:0}
 html.bigtext2 header.top #sync{display:none}
 @media (max-width:420px){html.bigtext header.top #sync{display:none}}
+/* Week story: the progress bars stop before the close button, and the bottom buttons stay on one line */
+.rc-bars{margin-right:50px;margin-top:8px}
+.rc-nav{gap:6px;flex-wrap:wrap;row-gap:10px}
+.rc-acts{display:flex;gap:8px;width:100%}.rc-acts button{flex:1 1 0;min-width:0;padding:0 8px}
+.rc-body{min-height:0;overflow-y:auto}
+.rc-nav button{padding:0 12px;flex:0 1 auto;white-space:nowrap}
+.rc-nav .lab{white-space:nowrap;flex:none;font-size:14px}
+.rc-ic .emo{width:1em;height:1em;vertical-align:middle}
+html.bigtext .rc-in{height:min(640px,calc(88vh / 1.15))}html.bigtext2 .rc-in{height:min(640px,calc(88vh / 1.3))}

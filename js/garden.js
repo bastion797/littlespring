@@ -116,7 +116,7 @@ function recapDraw(){const o=document.getElementById('recap');if(!o||!RC)return;
  <button class="rc-x" data-rc="x" aria-label="Close">✕</button>
  <div class="rc-body" data-rc="next"><div class="rc-ic">${s[0]}</div><h2>${esc(s[1])}</h2>${s[2]?`<p class="rc-big">${esc(s[2])}</p>`:''}${s[3]?`<p>${esc(s[3])}</p>`:''}
  ${RC.i===0?`<div class="rc-sprig">${typeof animImg==='function'?animImg('anim-idle','rc-img'):''}</div>`:''}</div>
- <div class="rc-nav"><button data-rc="prev" ${RC.i?'':'disabled'} aria-label="Back">‹</button><span class="lab">${RC.i+1} / ${RC.slides.length}</span>${last?`<button data-sharecard="recap">Share</button><button class="pri" data-rc="done">Done</button>${typeof vGarden==='function'?'<button data-rc="garden">Garden</button>':''}`:`<button data-rc="next" aria-label="Next">›</button>`}</div></div>`;
+ <div class="rc-nav"><button data-rc="prev" ${RC.i?'':'disabled'} aria-label="Back">‹</button><span class="lab">${RC.i+1} / ${RC.slides.length}</span>${last?`<span class="rc-acts"><button data-sharecard="recap">Share</button>${typeof vGarden==='function'?'<button data-rc="garden">Garden</button>':''}<button class="pri" data-rc="done">Done</button></span>`:`<button data-rc="next" aria-label="Next">›</button>`}</div></div>`;
  clearTimeout(RC.t);if(!last&&!(typeof RM==='function'&&RM()))RC.t=setTimeout(()=>{if(RC&&RC.i<RC.slides.length-1){RC.i++;recapDraw()}},6500)}
 function recapClose(){if(RC){clearTimeout(RC.t);st.settings.recapSeen=RC.ws;save()}RC=null;const o=document.getElementById('recap');if(o)o.remove();if(tab==='home')render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b||!RC)return;const k=b.dataset.rc;

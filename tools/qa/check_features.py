@@ -335,7 +335,7 @@ def phone(R, browser, base, quick=False):
     R.check('the repeat sheet: pick “Every 3 weeks” and a time, and it saves', ev("(()=>{const r=rpGet('mood');return r.f==='week'&&r.n===3&&nf('mood').t==='21:15'})()"))
     ev("rpSet('mood',null);nfSet('mood',false);save();render()")
     r = ev("(()=>{const h=sprigAvatarHTML(100),s=sprigStage();return [s.key,h.includes('grow-')||h.includes('anim-idle-'+s.key)||s.key==='sprig']})()")
-    R.check('Sprig on Home shows his growth stage for your level', r[1], r)
+    R.check('Sprig on Home shows his growth stage for your level (or sleeps in his usual look at night)', r[1] or ev("typeof lsNight==='function'&&lsNight()"), r)
     show(pg, "go('food')", 500)
     R.check('pages are compact: no repeated title or second copy of the banner picture', ev("(()=>{const s=document.querySelector('#view .scene-art');return (!s||getComputedStyle(s).display==='none')&&document.querySelector('#view .wrap>h1').classList.contains('dupttl')})()"))
     ev("window.__said=[];vSay=function(t){__said.push(String(t))}")

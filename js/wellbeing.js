@@ -216,7 +216,7 @@ function autoFill(){const FS=fillSet(),ws=mealWeek,kt=pfOn('cal')?((st.settings.
  const days=weekDays(ws),have=new Set();days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r)r.keys.forEach(k=>have.add(k))}));
  const B={};// current batch per slot: {r,sv,left}
  const pick=(s,d,aim,room,pa,ca,fa)=>{let best=null;const O0=opts(s),FV=O0.filter(r=>isFav(r)&&!used.some(u=>u.id===r.id));for(const O of [FV,O0]){best=null;O.forEach(r=>{const nw=r.keys.filter(k=>!have.has(k)&&!inPantry(k)).length;(s==='s'?[1,1.5,2]:[1,1.5,2,2.5,3]).forEach(sv=>{const kc=r.k*sv;if(room!=null&&kc>room)return;
-   const pg=r.p*sv,cg=(r.c||0)*sv,fg=(r.f||0)*sv;const sc=(aim!=null?Math.abs(kc-aim):0)+(pa!=null?(pg<pa?(pa-pg)*9:(pg-pa)*.8):0)+(ca!=null&&r.c!=null?Math.abs(cg-ca)*2.5:0)+(fa!=null&&r.f!=null?Math.abs(fg-fa)*5:0)+h(d+s+r.id+(st.settings.planSeed||''))%(VAR?50:st.settings.planSeed?45:8)+(sv>1?20*sv+(sv>2?40:0):0)+nw*(EASY?40:(CE===1?10:18))+(EASY?r.keys.length*6:0)+recCost(r,1)*sv*(pfOn('bud')?costW:0)-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
+   const pg=r.p*sv,cg=(r.c||0)*sv,fg=(r.f||0)*sv;const sc=(aim!=null?Math.abs(kc-aim):0)+(pa!=null?(pg<pa?(pa-pg)*9:(pg-pa)*.8):0)+(ca!=null&&r.c!=null?Math.abs(cg-ca)*2.5:0)+(fa!=null&&r.f!=null?Math.abs(fg-fa)*5:0)+hmix(d+s+r.id+'|'+(st.settings.planSeed||''))%(VAR?50:st.settings.planSeed?45:8)+(sv>1?20*sv+(sv>2?40:0):0)+nw*(EASY?40:(CE===1?10:18))+(EASY?r.keys.length*6:0)+recCost(r,1)*sv*(pfOn('bud')?costW:0)-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
   if(!best&&room!=null){const O=opts(s);if(O.length){const r=O.reduce((a,b)=>b.k<a.k?b:a);best={r,sv:1,kc:r.k}}}return best};
  const place=(Pd,s,c,lo)=>{Pd[s]=lo?{r:c.r.id,s:c.sv,lo:1}:{r:c.r.id,s:c.sv};if(!lo){used.push({s,id:c.r.id});c.r.keys.forEach(k=>have.add(k));B[s]={r:c.r,sv:c.sv,kc:c.r.k*c.sv,left:CE-1}}else B[s].left--;n++};
  days.filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
@@ -375,3 +375,6 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=parem]');i
 V0.addEventListener('click',ev=>{const r=ev.target.closest('.gi[data-gid]');if(!r||ev.target.closest('button,input,form,a,select'))return;const id=r.dataset.gid;
  if(gSel){gSel.has(id)?gSel.delete(id):gSel.add(id);render();return}
  const g=st.grocery.find(x=>x.id===id);if(g){g.done=!g.done;save();render()}});
+
+// well-mixed hash so Re-plan's seed really reshuffles picks (a plain rolling hash only nudged every score by the same amount)
+function hmix(str){let x=7;for(const c of str)x=(Math.imul(x,31)+c.charCodeAt(0))>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return x>>>0}
