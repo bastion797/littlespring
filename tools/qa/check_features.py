@@ -719,3 +719,37 @@ def body_more(R, browser, base):
     pg.click('[data-act=cyoff]'); pg.wait_for_timeout(300)
     R.check('turning it off hides the tab but keeps the data', not ev("subsOf('body').some(x=>x.bm==='cycle')") and ev("Object.keys(cyDays()).length>10"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def cheers(R, browser, base):
+    """Encouraging messages when you log something (12.59), with a switch in Settings."""
+    R.sec('Encouraging messages (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    shown = lambda: ev("(()=>{const c=document.getElementById('cheer');return c&&c.classList.contains('show')?c.textContent:''})()")
+    show(pg, "bodyMode='weight';go('body')", 500)
+    pg.fill('#wv', '198.6'); pg.click('#wf button.pri'); pg.wait_for_timeout(800)
+    R.check('saving a weigh-in (even replacing today’s) shows an encouraging note from Sprig', 'weigh-in' in shown().lower() or 'trend' in shown().lower(), shown())
+    r = ev("""(async()=>{const out={};const t=async(k,fn)=>{for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show');cheerTouch=Date.now();fn();save();await new Promise(r=>setTimeout(r,500));out[k]=document.getElementById('cheer').classList.contains('show')};
+      await t('food',()=>st.food.push({id:nid(),d:today(),n:'Apple',k:95}));
+      await t('workout',()=>{const d=today();(st.logs[d.slice(0,7)]=st.logs[d.slice(0,7)]||[]).push({id:nid(),t:Date.now(),date:d,routine:'X',ex:[]})});
+      await t('mood',()=>st.moods.push({id:nid(),d:today(),m:4,t:Date.now()}));
+      await t('deleting',()=>st.food.pop());
+      return out})()""")
+    R.check('food, workouts and mood check-ins get one too, but deleting something doesn’t', r == {'food': True, 'workout': True, 'mood': True, 'deleting': False}, r)
+    r2 = ev("""(async()=>{const c=document.getElementById('cheer'),w=()=>new Promise(r=>setTimeout(r,500));for(const x in cheerLast)delete cheerLast[x];cheerTouch=Date.now();st.food.push({id:nid(),d:today(),n:'Pear',k:90});save();await w();const first=c.classList.contains('show');c.classList.remove('show');cheerTouch=Date.now();st.food.push({id:nid(),d:today(),n:'Plum',k:30});save();await w();return [first,c.classList.contains('show')]})()""")
+    R.check('…and logging lots of food in a row doesn’t cheer every single item (the first one does, the next one stays quiet)', r2 == [True, False], r2)
+    r3 = ev("""(async()=>{for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show');cheerTouch=0;st.food.push({id:nid(),d:today(),n:'Synced',k:1});save();await new Promise(r=>setTimeout(r,500));return document.getElementById('cheer').classList.contains('show')})()""")
+    R.check('entries that arrive by sync (not by your tap) stay quiet', r3 is False, r3)
+    show(pg, "meSecOpen.look=true;go('me')", 500)
+    ev("document.querySelectorAll('details.mesec').forEach(d=>d.open=true)")
+    R.check('Me › Settings › Appearance and layout has a switch for encouraging messages, on by default', ev("!!document.getElementById('cheerson')&&document.getElementById('cheerson').checked"))
+    pg.uncheck('#cheerson'); pg.wait_for_timeout(300)
+    show(pg, "bodyMode='weight';go('body')", 400)
+    ev("for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show')")
+    pg.fill('#wv', '198.2'); pg.fill('#wd', '2026-12-01'); pg.click('#wf button.pri'); pg.wait_for_timeout(800)
+    R.check('turn it off and logging stays quiet', st_off := (ev("st.settings.cheers") is False and not shown()), [ev("st.settings.cheers"), shown()])
+    ev("st.settings.lang='es';st.settings.cheers=true;save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    ev("for(const x in cheerLast)delete cheerLast[x]"); pg.fill('#wv', '197.8'); pg.fill('#wd', '2026-12-02'); pg.click('#wf button.pri'); pg.wait_for_timeout(900)
+    R.check('the notes are in Spanish too', any(w in shown() for w in ['Registrado', 'pesajes', 'tendencia', 'Bien']), shown())
+    R.check('no errors', not errs, errs); ctx.close()

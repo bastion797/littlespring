@@ -1290,3 +1290,11 @@ html.bigtext .nutgrid,html.bigtext2 .nutgrid{grid-template-columns:1fr!important
 .chip.fqu{max-width:100%;display:inline-flex;align-items:center;gap:6px;min-width:0}
 .chip.fqu .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .chip.fqu .lab{flex:none}
+/* ---------- 12.59 encouraging messages: a little note from Sprig under the top bar ---------- */
+#cheer{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:60;transform:translate(-50%,-140%);opacity:0;display:flex;align-items:center;gap:10px;
+ width:min(92vw,460px);padding:10px 14px 10px 10px;border-radius:18px;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));
+ box-shadow:0 8px 24px rgba(60,30,10,.18);font-weight:600;font-size:15px;line-height:1.35;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;pointer-events:none;cursor:pointer}
+#cheer.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#cheer img{width:34px;height:34px;object-fit:contain;flex:none}
+@media (prefers-reduced-motion:reduce){#cheer{transition:opacity .2s;transform:translate(-50%,0)}}
+html.lessmo #cheer{transition:opacity .2s;transform:translate(-50%,0)}
