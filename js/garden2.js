@@ -34,7 +34,6 @@ const MOTION={swing:'sway',blossomswing:'sway',hammock:'sway',redlanterns:'sway'
  'animal-bunny':'bob','animal-squirrel':'bob','animal-owl':'bob','animal-hedgehog':'bob','animal-turtle':'bob','animal-fox':'breath','animal-deer':'bob','animal-heron':'bob','animal-badger':'bob','animal-bear':'bob','yard-rope':'sway','yard-sandbag':'sway'};
 
 /* ================= dates: seasons and holidays ================= */
-const ymd=d=>iso(d);
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return `${y}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`}
 const LUNAR={2025:'01-29',2026:'02-17',2027:'02-06',2028:'01-26',2029:'02-13',2030:'02-03',2031:'01-23',2032:'02-11',2033:'01-31',2034:'02-19',2035:'02-08'};
 function thanksgiving(y){const d=new Date(y,10,1);const off=(4-d.getDay()+7)%7;return iso(new Date(y,10,1+off+21))}

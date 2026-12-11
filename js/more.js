@@ -1,7 +1,6 @@
 /* Littlespring · What can I cook?, back-care program, doctor visit report (PDF), symptom finder, challenges, smarter progression. */
 
 /* ================= smarter workout progression ================= */
-function lastSessFor(name){for(const s of sessions()){const e=(s.ex||[]).find(x=>x.name===name&&x.sets.some(y=>y.done));if(e)return{s,e}}return null}
 /* Coach: looks at your last few sessions of this exercise (reps, weight, effort, pain, time off) and picks the next step. */
 function histFor(name,n){const H=[];for(const s of sessions()){const e=(s.ex||[]).find(x=>x.name===name&&x.sets.some(y=>y.done));if(e){H.push({s,e});if(H.length>=n)break}}return H}
 function suggestInfo(p){const H=histFor(p.name,4);if(!H.length)return null;const L=H[0],d=L.e.sets.filter(s=>s.done);if(!d.length)return null;

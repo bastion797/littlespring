@@ -1,10 +1,9 @@
 /* Littlespring · Getting started guide, Help page, and hold-Sprig-for-help.
    "Show me" takes you to the right page and Sprig points at the thing to tap. */
 
-const DEWEY_ART=true;   // Dewey's art (pack 9) is in img/art
 // Dewey's moves: idle talk wave point cheer read think sleep popin. Still pictures when motion is turned off.
-const buddyArt=m=>DEWEY_ART?`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-poster':''}.webp`:'img/art/anim-idle.webp';
-const BUDDY_IMG=buddyArt('idle'),BUDDY=DEWEY_ART?'Dewey':'Sprig';
+const buddyArt=m=>`img/art/buddy-${m}${typeof RM==='function'&&RM()?'-poster':''}.webp`;
+const BUDDY_IMG=buddyArt('idle'),BUDDY='Dewey';
 // Sleeping time: from your bedtime (Mind → Habits → Evening wind-down, 11 PM if not set) until 6 AM
 let lsNight=()=>{const b=(typeof bedT==='function'?bedT():'23:00').split(':').map(Number),bt=b[0]*60+b[1],n=new Date(),now=n.getHours()*60+n.getMinutes(),span=(360-bt+1440)%1440||1440;return (now-bt+1440)%1440<span};
 let buddyNight=()=>lsNight();
@@ -15,7 +14,7 @@ function talkPose(){const v=buddyNight()?'talk-sleepy':TALKAREA[typeof tab!=='un
 const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',progress:'progress',timer:'timer',food:'food',meals:'mealplan','meals:grocery':'grocery','meals:recipes':'mealplan','meals:cook':'mealplan',
  'body:weight':'weight','body:sleep':'sleep','body:yoga':'yoga','body:back':'care','body:care':'care','body:photos':'photos','mind:med':'meditate','mind:mood':'mood','mind:habits':'habits','mind:grat':'journal','mind:notes':'journal',
  hub:'stats','hub:over':'walk',report:'stats',garden:'garden',me:'settings',help:'workout',home:'water'};
-function teachImg(P){if(!DEWEY_ART)return BUDDY_IMG;if(P&&P.art)return`img/art/teach-${P.art}.webp`;const m=P&&P.m?Object.values(P.m)[0]:null,k=P?(m?P.p+':'+m:P.p):null;const t=(k&&TEACH[k])||(P&&TEACH[P.p]);return t?`img/art/teach-${t}.webp`:BUDDY_IMG}
+function teachImg(P){if(P&&P.art)return`img/art/teach-${P.art}.webp`;const m=P&&P.m?Object.values(P.m)[0]:null,k=P?(m?P.p+':'+m:P.p):null;const t=(k&&TEACH[k])||(P&&TEACH[P.p]);return t?`img/art/teach-${t}.webp`:BUDDY_IMG}
 /* ---------- finding and pointing at things ---------- */
 // sel: a CSS selector, or 'text:Heading' to find a heading/summary/label by its words (opens a closed section if needed)
 function gsFind(sel){if(!sel)return null;let el;
@@ -66,7 +65,7 @@ function gsReward(){const S=st.settings,D=S.gsDone||(S.gsDone=[]);let n=0;gsStep
 function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();const L=gsSteps(),done=L.filter(s=>{try{return s.done()}catch(e){return false}});
  if(done.length===L.length){if(!S.gsFin){S.gsFin=today();save()}if(S.gsFin!==today())return'';}
  const next=L.find(s=>!done.includes(s));
- return`<div class="card wide gscard"><div class="ex-top">${DEWEY_ART?`<img src="img/art/buddy-${next?'checklist':'party'}.webp" alt="" class="gsimg">`:''}<div style="flex:1;min-width:0"><div class="lab">Getting started · ${done.length} of ${L.length}</div><h3 style="margin:2px 0 0">${next?'Let’s set things up':'All set up! 🎉'}</h3></div><button class="ghost" data-act="gshide" aria-label="Hide the guide">Hide</button></div>
+ return`<div class="card wide gscard"><div class="ex-top"><img src="img/art/buddy-${next?'checklist':'party'}.webp" alt="" class="gsimg"><div style="flex:1;min-width:0"><div class="lab">Getting started · ${done.length} of ${L.length}</div><h3 style="margin:2px 0 0">${next?'Let’s set things up':'All set up! 🎉'}</h3></div><button class="ghost" data-act="gshide" aria-label="Hide the guide">Hide</button></div>
  <div class="lbar" style="margin:8px 0 6px"><i style="width:${Math.round(done.length/L.length*100)}%"></i></div>
  <ol class="gslist">${L.map(s=>{const ok=done.includes(s);return`<li class="${ok?'ok':''}${s===next?' nx':''}"><span class="gsck" aria-hidden="true">${ok?'✓':''}</span><div><b>${esc(s.t)}</b>${ok?'':`<span class="lab">${esc(s.d)}</span>`}</div>${ok?'':`<button class="${s===next?'pri':''}" data-act="gsgo" data-id="${s.id}">Show me</button>`}</li>`}).join('')}</ol>
  <p class="lab" style="margin:8px 0 0">Each step earns 10 🍃 leaves. Tap ${BUDDY} in the corner any time for help, or find everything in <a href="#help">Help</a>.</p></div>`}
@@ -134,10 +133,10 @@ function vHelp(){const q=helpQ.trim().toLowerCase(),words=q.split(/\s+/).filter(
  const match=e=>!words.length||words.every(w=>(e[0]+' '+e[1]).toLowerCase().includes(w));
  const secs=HELP.map(([h,L],si)=>[h,L.map((e,i)=>[e,si+'.'+i]).filter(([e])=>(!e[3]||NATIVE)&&match(e))]).filter(x=>x[1].length);
  $('#view').innerHTML=`<div class="wrap"><h1>Help</h1>
- <div class="card wide helphead">${DEWEY_ART?'<img src="img/art/buddy-and-sprig.webp" alt="Dewey the bookworm reading with Sprig" class="helpart">':typeof sprigAvatarHTML==='function'?sprigAvatarHTML(76):''}<div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
+ <div class="card wide helphead"><img src="img/art/buddy-and-sprig.webp" alt="Dewey the bookworm reading with Sprig" class="helpart"><div><b>Where do you want to go?</b><p class="lab" style="margin:2px 0 0">Search, or tap <b>Show me</b> and ${BUDDY} points at it. You can also tap ${BUDDY} in the corner any time.</p></div></div>
  <label class="f" style="margin:10px 0"><span>Search help</span><input type="search" id="helpq" value="${esc(helpQ)}" placeholder="e.g. weight, barcode, sync" autocomplete="off"></label>
  <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="pri" data-act="gsopen">Getting-started guide</button><button data-act="rewz">Run the setup again</button><button data-act="helpertog" aria-pressed="${!st.settings.noHelper}">${st.settings.noHelper?'Show':'Hide'} ${BUDDY} on each page</button></div>
- <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 class="helph" style="margin:16px 0 6px">${DEWEY_ART?`<img src="img/art/teach-${HSART[h]||'workout'}.webp" alt="" loading="lazy">`:''}${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`${DEWEY_ART?'<img src="img/art/buddy-magnify.webp" alt="" class="emptyart">':''}<p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div>${kbDiagHTML()}</div>`}
+ <div id="helplist">${secs.length?secs.map(([h,L])=>`<h2 class="helph" style="margin:16px 0 6px"><img src="img/art/teach-${HSART[h]||'workout'}.webp" alt="" loading="lazy">${esc(h)}</h2>${L.map(([e,k])=>`<div class="card helpi"><div><b>${esc(e[0])}</b><p class="lab" style="margin:2px 0 0">${esc(e[1])}</p></div><button data-act="helpgo" data-k="${k}">Show me</button></div>`).join('')}`).join(''):`<img src="img/art/buddy-magnify.webp" alt="" class="emptyart"><p class="lab">Nothing matched “${esc(helpQ)}”. Try another word, or tap ${BUDDY} and ask.</p>`}</div>${kbDiagHTML()}</div>`}
 function kbDiagHTML(){if(!(typeof NATIVE!=='undefined'&&NATIVE))return'';const L=window.__kbLog||[];return`<details class="card" style="margin-top:16px"><summary>Troubleshooting: keyboard</summary><p class="lab" style="margin:6px 0 0">Tap a box so the keyboard opens, close it, then come back here and send a screenshot of this.</p><p style="font-size:13px;margin:6px 0 0;white-space:pre-line">Screen ${innerHeight}px · page ${Math.round(visualViewport?visualViewport.height:innerHeight)}px\n${L.length?L.map(esc).join('\n'):'The phone hasn’t reported the keyboard yet.'}</p></details>`}
 V0.addEventListener('input',e=>{if(e.target.id!=='helpq')return;helpQ=e.target.value;const p=e.target.selectionStart;vHelp();const n=document.getElementById('helpq');n.focus();try{n.setSelectionRange(p,p)}catch(x){}});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
@@ -192,14 +191,14 @@ const HTIPS={
 function hKey(){const m={meals:typeof mealMode!=='undefined'&&mealMode,body:typeof bodyMode!=='undefined'&&bodyMode,mind:typeof mindMode!=='undefined'&&mindMode}[tab];return m?tab+':'+m:tab}
 let hT=null,hLast=0,hKeyPrev='';
 function helperEl(){let h=document.getElementById('sprighelper');if(h)return h;h=document.createElement('div');h.id='sprighelper';
- h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
- if(DEWEY_ART&&!sessionStorage.getItem('ls_pop')&&!buddyNight()){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
+ h.innerHTML=`<div class="sh-bubble" hidden></div><button class="sh-sprig sprig-hold" aria-label="${BUDDY}, tap for quick add and help"><img src="${!sessionStorage.getItem('ls_pop')&&!buddyNight()?buddyArt('popin'):helperRest()}" alt="" draggable="false"></button>`;document.body.appendChild(h);
+ if(!sessionStorage.getItem('ls_pop')&&!buddyNight()){try{sessionStorage.setItem('ls_pop','1')}catch(e){}hPop=Date.now()+2200;setTimeout(()=>helperPose(),2300)}
  h.addEventListener('click',e=>{if(e.target.closest('.sh-sprig,.sh-bubble')){helperSay(null);sprigHelpOpen()}});return h}
 // his resting look is his outfit for the tab you're on, as a still picture that floats gently (his mouth moves only when he talks); asleep at night, plain idle on Home
 function helperRest(){if(buddyNight())return buddyArt('sleep');const ar=TALKAREA[typeof tab!=='undefined'?tab:'home'];return ar&&BUDDY_HAVE.has('talk-'+ar)?`img/art/buddy-talk-${ar}-poster.webp`:buddyArt('idle')}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const b=document.querySelector('#sprighelper .sh-bubble');if(b&&b.hidden)helperPose()}catch(e){}return r}}
 let hPop=0;
-function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i||!DEWEY_ART)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src;i.classList.toggle('dw-outfit',!m&&/-poster\.webp$/.test(src)&&/talk-/.test(src))}
+function helperPose(m){if(Date.now()<hPop)return setTimeout(()=>helperPose(m),hPop-Date.now()+50);const i=document.querySelector('#sprighelper .sh-sprig img');if(!i)return;const src=m?buddyArt(m):helperRest();if(!i.src.endsWith(src))i.src=src;i.classList.toggle('dw-outfit',!m&&/-poster\.webp$/.test(src)&&/talk-/.test(src))}
 // fall asleep (or wake up) at bedtime even if you stay on the same page
 setInterval(()=>{const b=document.querySelector('#sprighelper .sh-bubble');if(b&&b.hidden)helperPose()},60000);
 function helperSay(t,pose){const h=helperEl(),b=h.querySelector('.sh-bubble');clearTimeout(hT);if(!t){b.hidden=true;helperPose();return}b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';helperPose(pose||talkPose());hT=setTimeout(()=>{b.hidden=true;helperPose()},7000)}
@@ -209,7 +208,7 @@ function helperUpdate(){const S=st.settings,h=helperEl();
  const seen=S.hlpSeen||(S.hlpSeen={}),first=!seen[k],now=Date.now();
  if(document.getElementById('gscoach'))return;
  if(k==='home'&&S.tipBub!==today()&&typeof deweyTip==='function'){S.tipBub=today();hLast=now;const T=deweyTip();setTimeout(()=>helperSay(T.t),900);save();return}
- if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const intro=first&&!S.hlpIntro,t=intro?(DEWEY_ART?'Hi, I’m Dewey, Sprig’s friend! ':'Hi! ')+'Tap me to add things quickly, or for help. Hold and drag me to move me anywhere.':L[Math.floor(Math.random()*L.length)];
+ if(first||(now-hLast>180000&&Math.random()<.35)){const L=HTIPS[k]||HTIPS[tab]||['Tap me if you need help!'];const intro=first&&!S.hlpIntro,t=intro?'Hi, I’m Dewey, Sprig’s friend! '+'Tap me to add things quickly, or for help. Hold and drag me to move me anywhere.':L[Math.floor(Math.random()*L.length)];
   if(intro)S.hlpIntro=1;seen[k]=1;hLast=now;setTimeout(()=>helperSay(t,intro?'wave':null),900);save()}}
 {const _render=render;render=function(){const r=_render.apply(this,arguments);try{helperUpdate()}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp=hidehelper]');if(!b)return;st.settings.noHelper=1;save();sprigHelpClose();helperUpdate();toast(`Okay! The + button is back. Turn ${BUDDY} on again in Help.`)});

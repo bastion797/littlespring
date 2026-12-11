@@ -60,7 +60,6 @@ if(typeof NATIVE!=='undefined'&&NATIVE){try{const h=e=>{const g=e&&e.notificatio
  const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(P&&P.addListener)P.addListener('localNotificationActionPerformed',h);else if(Capacitor.addListener)Capacitor.addListener('LocalNotifications','localNotificationActionPerformed',h)}catch(e){}}
 
 /* ---------- on a computer: show them while the app is open ---------- */
-let webNT=0;
 function webNotifTick(){if((typeof NATIVE!=='undefined'&&NATIVE)||!('Notification' in window)||Notification.permission!=='granted'||!st.settings.webNotif)return;
  const n=new Date(),hm=hhmm(n.getHours()*60+n.getMinutes()),wd=n.getDay()+1,key=today()+' '+hm,S=st.settings;if(S.webNLast===key)return;
  let L=[];try{L=natPlan()}catch(e){L=notifExtra()}

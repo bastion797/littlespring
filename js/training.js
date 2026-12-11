@@ -8,12 +8,7 @@ async function picLoadAll(){try{const db=await picDB();await new Promise(res=>{c
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').put(v,n)}catch(e){toast('Couldn’t save the picture')}}
 async function picDel(n){delete PIC.cache[n];try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').delete(n)}catch(e){}}
 function resizeImg(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,640/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
-const ALTV={};
-const altOf=n=>{const b=BUNDLED[n];if(!b)return null;const sl=b.slice(4).replace(/\.(gif|webp)$/,'');return ALTV[sl]?{src:'img/front/'+sl+'.gif',label:ALTV[sl]}:null};
-function picHTML(n){const own=PIC.cache[n],alt=!own&&altOf(n);
- if(alt){const v=((st.settings.gview||{})[n])||'alt',src=v==='alt'?alt.src:BUNDLED[n];
-  return `<div class="pv"><img class="expic" src="${esc(src)}" alt="${esc(n)} demonstration, ${v==='alt'?esc(alt.label.toLowerCase()):'side view'}" loading="lazy"><div class="seg pvt"><button data-act="gview" data-n="${esc(n)}" data-v="alt" aria-pressed="${v==='alt'}">${esc(alt.label)}</button><button data-act="gview" data-n="${esc(n)}" data-v="side" aria-pressed="${v!=='alt'}">Side view</button></div></div>`}
- return picHTML0(n)}
+function picHTML(n){return picHTML0(n)}
 function picHTML0(n){const v=PIC.cache[n]||BUNDLED[n];if(!v)return'';
  if(/^data:video\//.test(v))return `<video class="expic" src="${esc(v)}" autoplay loop muted playsinline aria-label="${esc(n)} demonstration"></video>`;
  if(!(/^data:image\//.test(v)||/^img\//.test(v)))return'';return `<img class="expic" src="${esc(v)}" alt="${esc(n)} demonstration" loading="lazy">`}
@@ -304,7 +299,6 @@ function progress(){const S=sessions().slice().reverse(),best={},routines=new Se
  const level=Math.floor(Math.sqrt(xp/50))+1;return{xp,level,cur:50*(level-1)**2,next:50*level**2,badges:B,longest,prs}}
 const TITLES=[[1,'Rookie'],[3,'Regular'],[5,'Committed'],[8,'Iron'],[12,'Steel'],[16,'Titan'],[20,'Legend']];
 const lvTitle=l=>TITLES.filter(([n])=>l>=n).pop()[1];
-function levelHTML(p){const pct=Math.round((p.xp-p.cur)/(p.next-p.cur)*100);return `<div class="lvl"><div class="lt">${growHTML(p.level,30)}Level ${p.level} · ${lvTitle(p.level)}</div><div class="lbar"><i style="width:${pct}%"></i></div><div class="lx">${p.xp-p.cur} / ${p.next-p.cur} XP to level ${p.level+1}</div></div>`}
 function newBadgesHTML(p){const seen=st.settings.badgesSeen||[],nb=p.badges.filter(b=>b.ok&&!seen.includes(b.id));if(!nb.length)return '';
  return `<div class="card"><div class="ex-top"><div class="lab">${nb.length>1?nb.length+' new badges':'New badge'}</div><button class="ghost" data-act="seenb" aria-label="Dismiss">✕</button></div>${nb.slice(0,3).map(b=>`<div class="newb pop"><span class="ic">${badgeFace(b,44)}</span><div><b>${esc(b.t)}</b><div class="lab">${esc(b.d)}</div></div></div>`).join('')}<a href="#me" data-act="gobadges">See all badges</a></div>`}
 function badgesHTML(){const p=progress(),got=p.badges.filter(b=>b.ok).length;
@@ -331,7 +325,8 @@ V0.addEventListener('click',async ev=>{
 
 /* ---------- v6: units, calorie calculator, walking ---------- */
 const LB=0.45359237,r1=x=>Math.round(x*10)/10;
-function unitSeg(){const m=st.settings.unit==='kg';return `<div class="row" style="justify-content:space-between;margin:10px 0"><span class="lab">Units</span><div class="seg"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial (lb, in)</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric (kg, cm)</button></div></div>`}
+function unitSeg(){const m=st.settings.unit==='kg';return `<div class="row" style="justify-content:space-between;margin:10px 0"><span class="lab">Units</span><div class="seg"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial (lb, in)</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric (kg, cm)</button></div></div><div class="row" style="justify-content:space-between;margin:10px 0"><label class="lab" for="wkstart">Week starts on</label><select id="wkstart" style="width:auto">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((n,i)=>`<option value="${i}" ${i===WS()?'selected':''}>${n}</option>`).join('')}</select></div>`}
+document.addEventListener('change',e=>{if(e.target.id!=='wkstart')return;st.settings.weekStart=+e.target.value;save();if(typeof mealWeek!=='undefined')mealWeek=wkStart(today());render();toast('Weeks now start on '+e.target.selectedOptions[0].textContent)});
 function convertAll(to){const f=to==='kg'?LB:1/LB,fl=to==='kg'?2.54:1/2.54,cw=w=>w==null||w===''?w:r1(+w*f);
  st.weights.forEach(e=>e.w=cw(e.w));st.waist.forEach(e=>e.v=r1(e.v*fl));if(st.settings.goal!=null)st.settings.goal=cw(st.settings.goal);
  const exs=[...st.plan.ex,...st.routines.flatMap(r=>r.ex||[])];exs.forEach(e=>{if(e.w)e.w=Math.round(e.w*f*2)/2});
@@ -520,7 +515,6 @@ V0.addEventListener('submit',ev=>{if(ev.target.id!=='cf')return;ev.preventDefaul
  if(kind==='Walk'){const w=st.walks.find(x=>x.d===d);w?w.m+=min:st.walks.push({d,m:min})}
  save();altMode=null;justDone={dur:min,sets:0,prs:0,cardio:kind,sid:s.id,kcal:sessKcal(s)};say(kind+' saved. Nice work.');go('home');later(()=>UC(kind+' saved'))});
 
-V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=gview]');if(!b)return;st.settings.gview={...(st.settings.gview||{}),[b.dataset.n]:b.dataset.v};save();if(tab==='library')renderLibList();else render()});
 const SECS=['Produce','Meat & fish','Dairy & eggs','Grains & bread','Pantry','Frozen','Drinks','Other'];
 const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snack']],MEALN=Object.fromEntries(MEALS);
 const RX=window.THRIVE_RX||[],FOODS0=window.THRIVE_FOODS||[],NFOOD0=FOODS0.length,FOODS=FOODS0.slice();

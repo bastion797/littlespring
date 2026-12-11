@@ -46,7 +46,6 @@ function levelUp(from,p){const a=growStage(from),b=growStage(p.level),grew=a[1]!
  document.body.appendChild(o);requestAnimationFrame(()=>{o.classList.add('on');const bar=o.querySelector('.lv-bar i');setTimeout(()=>{bar.style.width=Math.round((p.xp-p.cur)/(p.next-p.cur)*100)+'%'},50)});
  const close=()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))close()})}
 /* living sunrise header */
-const heroLayersOld=()=>`<div class="hero-layers" aria-hidden="true"><i class="l-sky"></i><i class="l-sun"></i><i class="l-back"></i><i class="l-front"></i><i class="l-leaves"></i>${typeof gardenDecoHTML==='function'?gardenDecoHTML():''}</div>`;
 
 /* Living Home scene: season from the date, time of day from the clock. */
 function homeTime(){const h=new Date().getHours();return h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'sunset':'night'}

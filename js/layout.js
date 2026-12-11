@@ -8,8 +8,10 @@ function subsOf(g,all){const A=ALLSUBS(),L=lay(),O=L.order||{},hid=new Set(all?[
  const ids=(O[g]||[]).filter(id=>A.some(x=>x.id===id)).concat(A.filter(x=>x.g0===g&&!placed.has(x.id)).map(x=>x.id));
  return ids.map(id=>A.find(x=>x.id===id)).filter(x=>x&&!hid.has(x.id))}
 function navOrder(){const o=(lay().nav||[]).filter(g=>NAVG.includes(g));NAVG.forEach(g=>{if(!o.includes(g))o.push(g)});return o}
-const lastSub={};
-function curGroup(){for(const g of NAVG){const hit=subsOf(g,true).find(x=>subActive(x));if(hit){lastSub[g]=hit.id;return g}}return groupOf(tab)}
+// the last sub-tab you used in each section, remembered between visits (so Eat opens on Meal plan if that's where you were)
+const lastSub=(()=>{try{return JSON.parse(localStorage.getItem('ls_lastSub')||'{}')||{}}catch(e){return{}}})();
+const lastSubSave=()=>{try{localStorage.setItem('ls_lastSub',JSON.stringify(lastSub))}catch(e){}};
+function curGroup(){for(const g of NAVG){const hit=subsOf(g,true).find(x=>subActive(x));if(hit){if(lastSub[g]!==hit.id){lastSub[g]=hit.id;lastSubSave()}return g}}return groupOf(tab)}
 function applySub(x){if(x.mm){mealMode=x.mm;mealRecipe=null;mealPick=null;recEdit=null}if(x.bm)bodyMode=x.bm;if(x.nm)mindMode=x.nm;if(x.hm)hubMode=x.hm;go(x.p);scrollTo(0,0)}
 function applyNavOrder(){const nav=document.querySelector('nav.tabs');if(!nav)return;navOrder().forEach(g=>{const a=nav.querySelector(`a[data-t="${g}"]`);if(a)nav.appendChild(a)})}
 /* tapping a bottom tab opens the last small tab you used there (or its first one) */

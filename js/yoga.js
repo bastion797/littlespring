@@ -95,6 +95,4 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
 });
 
 /* ---------- art helpers ---------- */
-const BIMG={first:'first-workout',w10:'10-workouts',s2:'streak',s4:'streak',s8:'streak',s12:'streak',sleep7:'good-sleep',food7:'meal-planner',plan1:'meal-planner',water7:'hydrated',mind10:'mindful',back:'mindful',goalw:'goal-weight',lose2:'goal-weight'};
-const badgeIc=b=>BIMG[b.id]?`<img src="img/art/badge-${BIMG[b.id]}.webp" alt="" class="bimg">`:b.ic;
 const emptyArt=(k,t)=>`<div class="empty fadein"><img src="img/art/empty-${k}.webp" alt="" class="art"><p class="mut">${esc(t)}</p></div>`;

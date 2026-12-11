@@ -187,13 +187,13 @@ function sessCard(s){const u=st.settings.unit;return `<details class="hist"><sum
  ${s.cardio?`<p style="margin:8px 0">${esc(cardioIcon(s.cardio.kind))} ${esc(s.cardio.kind)} · ${esc(s.cardio.min)} min${s.cardio.dist?' · '+esc(s.cardio.dist)+' '+esc(s.cardio.du||''):''}</p>`:`<table><tbody>${s.ex.map(e=>exLine(e,u)).join('')}</tbody></table>`}${s.note?`<p>${esc(s.note)}</p>`:''}
  <div style="margin:8px 0"><div class="lab">How it went</div><div style="margin-top:4px">${moodChips(s)}</div><textarea data-sn="${esc(s.id)}" rows="2" placeholder="Notes on this workout" style="margin-top:6px;width:100%">${esc(s.note||'')}</textarea></div>
  <button class="ghost del" data-act="delsess" data-id="${esc(s.id)}">Delete this workout</button></details>`}
-function calendarHTML(){const [y,m]=histMonth.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()+6)%7,dim=new Date(y,m,0).getDate(),S=sessions();
+function calendarHTML(){const [y,m]=histMonth.split('-').map(Number),first=new Date(y,m-1,1),lead=(first.getDay()-WS()+7)%7,dim=new Date(y,m,0).getDate(),S=sessions();
  const cells=[];for(let i=0;i<lead;i++)cells.push('<div></div>');
  for(let d=1;d<=dim;d++){const k=`${histMonth}-${String(d).padStart(2,'0')}`,lift=S.some(s=>s.date===k),walk=st.walks.some(w=>w.d===k&&w.m>0);
   cells.push(`<button class="cd${k===today()?' t':''}${k===histDay?' sel':''}" data-act="cday" data-d="${k}" aria-label="${fmtD(k)}${lift?', workout':''}${walk?', walk':''}"><span>${d}</span><i>${lift?'<b class="l"></b>':''}${walk?'<b class="w"></b>':''}</i></button>`)}
  const mc=S.filter(s=>s.date.startsWith(histMonth)).length,daySess=histDay?S.filter(s=>s.date===histDay):[],dw=histDay?st.walks.filter(w=>w.d===histDay).reduce((a,b)=>a+b.m,0):0;
  return `<div class="card"><div class="row" style="justify-content:space-between"><button data-act="cmon" data-d="-1" aria-label="Previous month">‹</button><b>${esc(first.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}</b><button data-act="cmon" data-d="1" aria-label="Next month">›</button></div>
- <div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<div class="ch">${x}</div>`).join('')}${cells.join('')}</div>
+ <div class="cal">${[0,1,2,3,4,5,6].map(i=>['S','M','T','W','T','F','S'][(i+WS())%7]).map(x=>`<div class="ch">${x}</div>`).join('')}${cells.join('')}</div>
  <div class="legend2"><span><b class="l"></b> workout</span><span><b class="w"></b> walk</span><span>${mc} workout${mc===1?'':'s'} this month</span></div></div>
  ${histDay?`<h3 style="margin-top:16px">${fmtD(histDay)}</h3>${dw?`<p class="mut">${dw} min walking</p>`:''}${daySess.map(sessCard).join('')||(dw?'':'<p class="mut">Nothing logged this day.</p>')}`:'<p class="mut">Tap a day to see what you did.</p>'}`}
 function vHistory(){

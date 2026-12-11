@@ -73,9 +73,9 @@ function eventCheck(){try{const e=curEvent(),g=GD();if(!e.done||g.ev[e.id])retur
  setTimeout(()=>toast(`🎉 ${EVN[e.s][0]} complete! ${prize?prize[2]+' '+prize[1]+' added to your garden, ':''}+100 leaves`),300)}catch(x){}}
 
 /* ================= Sunday recap ================= */
-function recapWeek(){const d=new Date(today()+'T12:00'),dow=d.getDay();// Sunday: this week. Monday: last week.
- const ws=dow===0?wkStart(today()):(()=>{const x=new Date(wkStart(today())+'T12:00');x.setDate(x.getDate()-7);return iso(x)})();const e=new Date(ws+'T12:00');e.setDate(e.getDate()+6);return{ws,we:iso(e)}}
-function recapShow(){const dow=new Date().getDay();if(dow!==0&&dow!==1)return false;if(dow===0&&new Date().getHours()<12)return false;
+function recapWeek(){const d=new Date(today()+'T12:00'),dow=d.getDay();// last day of your week: this week. Otherwise: last week.
+ const ws=dow===(WS()+6)%7?wkStart(today()):(()=>{const x=new Date(wkStart(today())+'T12:00');x.setDate(x.getDate()-7);return iso(x)})();const e=new Date(ws+'T12:00');e.setDate(e.getDate()+6);return{ws,we:iso(e)}}
+function recapShow(){const dow=new Date().getDay(),last=(WS()+6)%7;if(dow!==last&&dow!==WS())return false;if(dow===last&&new Date().getHours()<12)return false;
  const {ws}=recapWeek();if(st.settings.recapSeen===ws)return false;return sessions().some(s=>s.date>=ws)||st.walks.some(w=>w.d>=ws)||st.food.some(f=>f.d>=ws)}
 function recapCardHTML(){if(!recapShow())return'';const {ws,we}=recapWeek();
  return`<button class="card recapcard" data-act="recap"><span class="rc-sprig">${typeof animImg==='function'?animImg('anim-idle','rc-img'):''}</span><span style="flex:1;text-align:left"><span class="lab">${fmtD(ws)} – ${fmtD(we)}</span><b>Your week in review</b><span class="lab">A quick look back, with one idea for next week</span></span><span class="go">›</span></button>`}
@@ -141,6 +141,6 @@ function gardenSceneHTML(){const g=GD(),t=typeof homeTime==='function'?homeTime(
  ${g.placed.length?'':'<div class="gsc-hint">Get a decoration below and it appears here</div>'}</div>`}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gtap]');if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');try{sfx('sfx-tick',.4)}catch(x){}});
 /* Monday mornings: open last week's story once by itself (if there's something to show). Turn off with “Show my week story on Mondays” next to Smart reminders. */
-setTimeout(()=>{try{const S=st.settings,n=new Date();if(S.recapAutoOff||n.getDay()!==1||n.getHours()<5||tab!=='home')return;const {ws,we}=recapWeek();if(S.recapAuto===ws)return;
+setTimeout(()=>{try{const S=st.settings,n=new Date();if(S.recapAutoOff||n.getDay()!==WS()||n.getHours()<5||tab!=='home')return;const {ws,we}=recapWeek();if(S.recapAuto===ws)return;
  const R=recapData(ws,we);if(!((R.S&&R.S.length)||R.fd||R.steps||R.med||R.walk))return;
  if(document.querySelector('#recap,.bcel,.bsheet,#splash:not([hidden]),#qa:not([hidden])'))return;S.recapAuto=ws;save();recapOpen()}catch(e){}},3500);

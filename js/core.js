@@ -6,7 +6,9 @@ const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice
 const today=()=>iso(new Date());
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmtD=s=>new Date(s+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-const wkStart=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+// the day your week starts on (0 Sunday … 6 Saturday); Monday unless you pick another in Me › Settings
+const WS=()=>{try{const v=st&&st.settings&&st.settings.weekStart;return v==null||v===''?1:(+v)%7}catch(e){return 1}};
+const wkStart=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()-WS()+7)%7);return iso(d)};
 const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' exercise form');
 const num=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
 const tgtTxt=e=>`${e.sets} × ${e.reps}${e.unit==='reps'?'':e.unit==='sec'?' sec':' '+e.unit}`;
