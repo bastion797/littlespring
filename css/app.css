@@ -1286,3 +1286,7 @@ html.bigtext .nutgrid,html.bigtext2 .nutgrid{grid-template-columns:1fr!important
 .cyd.sym::after{content:'';position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor;opacity:.7}
 .cyk{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .cyk.p2{background:light-dark(#e45a76,#c94a64)}.cyk.pred{border:2px dashed light-dark(#e45a76,#ff8fa3)}.cyk.fert{background:color-mix(in srgb,var(--ok) 30%,transparent)}
+/* food log: “your usual” chips never run past the card, long names end in … */
+.chip.fqu{max-width:100%;display:inline-flex;align-items:center;gap:6px;min-width:0}
+.chip.fqu .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip.fqu .lab{flex:none}
