@@ -1,5 +1,7 @@
 /* Littlespring · Muscle map, strength progress (estimated 1-rep max + records), plate calculator,
    supersets, streak shields and share cards. */
+// a muscle's name in the app's language, for lists built in code ("Chest, Shoulders, Biceps")
+const musT=k=>typeof window.t==='function'?window.t(MUS[k]):MUS[k];
 
 /* ================= muscles ================= */
 const MUS={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',core:'Core',back:'Upper back',lowerback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
@@ -42,8 +44,8 @@ function muscleMapHTML(){const ws=wkStart(today()),S=muscleSets(ws,today()),any=
  return`<div class="card wide mcard"><div class="ex-top"><h3>💪 Muscles this week</h3><span class="lab">Since ${fmtD(ws)}</span></div>
  <div class="msrow">${muscleSVG(S)}<div class="mside">
   <div class="mleg"><span><i class="ml0"></i>Not yet</span><span><i class="ml1"></i>1–3 sets</span><span><i class="ml2"></i>4–9</span><span><i class="ml3"></i>10+</span></div>
-  ${any?`<p style="margin:8px 0 4px"><b>Worked most:</b> ${top.map(([k,v])=>`${MUS[k]} (${Math.round(v*2)/2})`).join(', ')}</p>`:'<p class="lab" style="margin:8px 0">Finish a workout and the muscles you trained light up here.</p>'}
-  ${any&&miss.length?`<p style="margin:6px 0 4px"><b>Not yet this week:</b> ${miss.map(k=>MUS[k]).join(', ')}</p><p class="lab" style="margin:0">Try: ${miss.slice(0,3).map(k=>`<a href="#library" data-act="muspick" data-n="${esc(MUSPICK[k])}">${esc(MUSPICK[k])}</a>`).join(' · ')}</p>`:''}
+  ${any?`<p style="margin:8px 0 4px"><b>Worked most:</b> ${top.map(([k,v])=>`${musT(k)} (${Math.round(v*2)/2})`).join(', ')}</p>`:'<p class="lab" style="margin:8px 0">Finish a workout and the muscles you trained light up here.</p>'}
+  ${any&&miss.length?`<p style="margin:6px 0 4px"><b>Not yet this week:</b> ${miss.map(musT).join(', ')}</p><p class="lab" style="margin:0">Try: ${miss.slice(0,3).map(k=>`<a href="#library" data-act="muspick" data-n="${esc(MUSPICK[k])}">${esc(MUSPICK[k])}</a>`).join(' · ')}</p>`:''}
   <p class="lab" style="margin:8px 0 0">About 10 sets per muscle a week builds strength well. Half sets count for helper muscles.</p></div></div></div>`}
 
 /* ================= strength progress ================= */

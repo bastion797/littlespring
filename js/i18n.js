@@ -18,6 +18,8 @@ function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)
  let r=I18N[core];
  if(r==null){const nums=core.match(i18nNum);if(nums){const k=core.replace(i18nNum,'{n}');if(I18N[k]!=null)r=i18nFill(I18N[k],nums)}}
  if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
+ // a leading emoji or arrow (“😮‍💨 Snoring”, “→ Sled”) keeps its place and the words after it are translated
+ if(r==null){const q=core.match(/^((?:[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]|[→•·✓✔︎]\ufe0f?)+\s*)(\S[\s\S]*)$/u);if(q){const y=t(q[2]);if(y!==q[2])r=q[1]+y}}
  return r==null?raw:m[1]+r+m[3]}
 // spoken cues: the whole line if known, otherwise sentence by sentence ("Warm-up done. First up: Goblet squat.")
 let I18F=null;const firstS=x=>x.split(/(?<=[.!?])\s+/)[0];

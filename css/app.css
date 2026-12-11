@@ -1225,3 +1225,39 @@ summary>b,summary>h3,summary>h2{flex:1 1 auto;min-width:min(100%,12em)}
 .recapcard{background:light-dark(linear-gradient(120deg,#FFE1C7,#FFD0DE),linear-gradient(120deg,#4A2A1E,#4A2235));color:light-dark(#3A2216,#FBEDE4)}
 .recapcard .lab{color:light-dark(#6A4A3A,#E8CFC2)}
 .sprig-av.stage-night .s-idle{animation:none;filter:brightness(.92)}
+
+/* ---------- 12.56 review fixes ---------- */
+/* Home hero: words sit above the falling snow, rain and petals */
+.hero:has(.hs) .hero-in,.hero:has(.hs) .week,.hero:has(.hs) .legend{position:relative;z-index:2}
+.lt .ltt{display:block;font-size:13px;font-weight:600;opacity:.92}
+/* weight form: weight and waist side by side, the date on its own full-width row */
+.g3.wform{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3.wform>label:nth-child(3){grid-column:1/-1}
+/* setup: no Today checklist until it's done */
+body.wz .todaycard,body.wz .syhint{display:none!important}
+/* the + button steps aside while scrolling down */
+#fab{transition:transform .22s ease,opacity .22s ease}
+#fab.fabhide{transform:translateY(110px) scale(.7);opacity:0;pointer-events:none}
+/* chip rows that scroll: soft fade where there is more */
+.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.fade-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px);mask-image:linear-gradient(to right,transparent,#000 36px)}
+.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+/* workout: a quiet Cancel next to the title */
+.wcancel{color:var(--mut);font-weight:600}
+/* food log: the burn breakdown on its own line, never split inside */
+.burnp{display:block}.burnp>span{white-space:nowrap}
+/* sleep: words under the energy faces */
+.slenl{justify-content:space-between;margin:-4px 0 8px;font-size:12px}
+/* help: buttons look like buttons */
+.helpbtns button:not(.pri){border:1.5px solid var(--line);border-radius:12px;padding:8px 14px}
+/* grocery: room between the receipt icon and its words */
+label.btn img.emo,label.btn .emo{margin-right:6px}
+/* dark mode: dimmer page pictures and a deeper top and bottom bar for night-time */
+html[data-theme=dark] .banner-art,html[data-theme=dark] .scene-art{filter:brightness(.72) saturate(.9)}
+html[data-theme=dark] .tabhero.has-scene{box-shadow:inset 0 0 0 999px rgba(16,8,4,.3)}
+html[data-theme=dark]{--brand:#8F2E12}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .banner-art,html:not([data-theme=light]) .scene-art{filter:brightness(.72) saturate(.9)}html:not([data-theme=light]) .tabhero.has-scene{box-shadow:inset 0 0 0 999px rgba(16,8,4,.3)}html:not([data-theme=light]){--brand:#8F2E12}}
+/* Largest text: bottom tab names use the full width of their slot (Spanish “Entrenar” fits) */
+html.bigtext2 nav.tabs a{padding-left:0;padding-right:0;letter-spacing:-.4px}
+/* food log nutrients: one column when text is large, so long names (Carbohidratos netos) aren't squeezed */
+html.bigtext .nutgrid,html.bigtext2 .nutgrid{grid-template-columns:1fr!important}

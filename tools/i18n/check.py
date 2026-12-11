@@ -11,6 +11,11 @@ COL = """()=>{const out=new Set();const w=document.createTreeWalker(document.bod
  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=(e.getAttribute(a)||'').trim();if(v&&/[A-Za-z]{3}/.test(v)&&!/[áéíóúñ¿¡]/i.test(v))out.add(v)}));return [...out]}"""
 D = json.loads((ROOT / f'i18n/{lang}.json').read_text())
 miss = {}
+# text already shown in the target language is not missing: skip values of the dictionary (numbers as {n})
+num = re.compile(r'(?<![\w{])\d[\d,.]*')
+VAL = set(D.values()) | {num.sub('{n}', v) for v in D.values()}
+def shown_translated(t):
+    return t in VAL or num.sub('{n}', t) in VAL or bool(re.search('[áéíóúñ¿¡]', t, re.I))
 base = start_server(8795)
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx, pg, errs = open_app(b, 'phone', base)
@@ -18,6 +23,6 @@ with sync_playwright() as p:
     for label, nav in PAGES + [('Quick add', "go('home');setTimeout(()=>qaOpen('menu'),50)")]:
         show(pg, nav, 600); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); pg.wait_for_timeout(300)
         for t in pg.evaluate(COL):
-            if t not in D: miss.setdefault(t, label)
+            if t not in D and not shown_translated(t): miss.setdefault(t, label)
 print(len(miss), 'strings still in English')
 (ROOT / f'tools/i18n/{lang}-missing.json').write_text(json.dumps(miss, ensure_ascii=False, indent=0))

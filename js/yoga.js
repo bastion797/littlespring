@@ -8,7 +8,7 @@ function vYoga(){if(YG)return vYogaPlay();const F=YFLOWS(),L=yogaLog(),wk=L.filt
  if(yBuild)return vYogaBuild();
  $('#bodyc').innerHTML=`<div class="card"><img src="img/art/sprig-meditate.webp" alt="" class="sprig bob" style="float:right;width:70px;margin:-6px 0 0 8px"><h3>🧘 Yoga</h3><p class="lab" style="margin:2px 0 8px">Pick a flow and follow along: each pose shows a demo, a hold timer and a voice cue, and moves on by itself. Everything is gentle and back-friendly.</p>
  <div class="sumg"><div><span class="lab">This week</span><b>${wk} min</b></div><div><span class="lab">Sessions</span><b>${L.length}</b></div></div>
- <div class="lab" style="margin-top:10px">Background sound</div><div style="margin-top:6px">${MSOUNDS.map(([k,l])=>`<button class="chip" data-act="ysnd" data-k="${k}" aria-pressed="${(st.settings.yogaSnd||'drone')===k}">${l}</button>`).join('')}</div></div>
+ <label class="row" style="gap:10px;margin-top:10px;flex-wrap:nowrap"><span class="lab" style="flex:none">Background sound</span><select id="ysnd" style="flex:1;min-width:0">${MSOUNDS.map(([k,l])=>`<option value="${k}" ${(st.settings.yogaSnd||'drone')===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
  ${soreHTML()}${F.map((f,i)=>`<div class="card"><div class="ex-top"><h3>${esc(f.name)}</h3><span class="lab">~${yMins(f)} min · ~${Math.round(2.5*bodyKg()*yMins(f)/60)} kcal</span></div>${f.desc?`<p class="mut" style="margin:4px 0">${esc(f.desc)}</p>`:''}
   <div style="margin:6px 0">${f.ex.map(n=>`<span class="pill">${esc(n)}</span>`).join('')}</div><div class="row" style="gap:6px"><button class="pri" data-act="ygo" data-i="${i}">▶ Start</button>${f.mine?`<button class="ghost del" data-act="ydel" data-id="${esc(f.id)}">Delete</button>`:''}</div></div>`).join('')}
  <button class="wide" data-act="ynew">+ Build your own flow</button>
@@ -64,7 +64,7 @@ function burnParts(d){const S=sessions().filter(s=>s.date===d),wk=S.filter(s=>!s
  return{wk,yo,ca,wa,mv,ex:wk+yo+ca+wa,all:wk+yo+ca+wa+mv}}
 function burned(d){return burnParts(d).ex}
 function burnHTML(d){const B=burnParts(d);if(!B.all)return'';const L=[['🏋️ Workouts',B.wk],['🧘 Yoga',B.yo],['🏃 Cardio',B.ca],['🚶 Walks',B.wa],['👣 Other steps',B.mv]].filter(x=>x[1]);
- return`<div class="lab" style="margin-top:8px">🔥 Burned today: <b>~${B.all.toLocaleString()} kcal</b> <span>(${L.map(([l,v])=>`${l} ${v}`).join(' · ')})</span></div>`}
+ return`<div class="lab" style="margin-top:8px">🔥 Burned today: <b>~${B.all.toLocaleString()} kcal</b> <span class="burnp">${L.map(([l,v])=>`<span>${l} ${v}</span>`).join(' · ')}</span></div>`}
 const exKcal=d=>st.settings.eatBack?Math.round(burned(d)*(+st.settings.eatBack||0)):0;
 const dayBonus=d=>(isTreat(d)?treatKcal():0)+exKcal(d);
 function eatBackHTML(){const v=+st.settings.eatBack||0;return `<div class="card"><div class="lab">Exercise calories</div><p class="lab" style="margin:2px 0 8px">Workouts, yoga and walks burn extra calories. Choose how much of that to add to the day’s limit. Estimates run high, so adding back half or less is the safer choice for weight loss.</p>

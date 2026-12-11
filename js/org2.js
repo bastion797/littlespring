@@ -3,12 +3,16 @@
 
 /* ---------- fewer small tabs ---------- */
 // families: the main page, and the pages that now open from a chip row on it (unless you show them again in Arrange tabs)
-const FAM=[['workout|',['timer|']],['meals|plan',['meals|cook']],['body|weight',['body|photos']],['body|care',['body|back']],['mind|notes',['mind|mood','mind|grat']],['hub|over',['hub|chal','hub|vitals']],['me|',['report|','changes|']]];
+const FAM=[['workout|',['timer|']],['meals|plan',['meals|cook']],['body|weight',['body|photos']],['body|care',['body|back']],['mind|notes',['mind|grat']],['hub|over',['hub|chal','hub|vitals']],['me|',['report|','changes|']]];
 const FAM_HIDE=FAM.flatMap(f=>f[1]);
+// the first chip in a row names what it shows instead of repeating the tab's name (Train › Today › Workout | Timer)
+const FAM_NAME={'workout|':'Workout','meals|plan':'This week','body|weight':'Weigh-in','body|care':'Meds and checkups','mind|notes':'Write','hub|over':'Summary','me|':'Goals and settings'};
+// Mood is a daily check-in, so it gets its own small tab in Mind again
+(function(){const S=st.settings;if(S.layMood)return;const L=S.layout;if(L&&Array.isArray(L.hidden))L.hidden=L.hidden.filter(x=>x!=='mind|mood');S.layMood=1;try{save0()}catch(e){}})();
 (function(){const S=st.settings;if(S.layTidy)return;const L=S.layout&&typeof S.layout==='object'?S.layout:{};if(!Array.isArray(L.hidden)||!L.hidden.length){S.layout={...L,hidden:FAM_HIDE.slice()}}S.layTidy=1;try{save0()}catch(e){}})();
 function famRow(){const cur=ALLSUBS().find(x=>subActive(x));if(!cur)return'';const f=FAM.find(([p,k])=>p===cur.id||k.includes(cur.id));if(!f)return'';const hid=new Set(lay().hidden||[]);
  const ids=[f[0],...f[1]],shown=ids.filter(id=>id===f[0]||hid.has(id));if(shown.length<2)return'';const A=ALLSUBS();
- return`<div class="famrow scroll-x" role="navigation" aria-label="More on this page">${shown.map(id=>{const x=A.find(y=>y.id===id);return x?`<button class="chip" data-act="famgo" data-id="${esc(id)}" aria-pressed="${id===cur.id}">${esc(x.l)}</button>`:''}).join('')}</div>`}
+ return`<div class="famrow scroll-x" role="navigation" aria-label="More on this page">${shown.map(id=>{const x=A.find(y=>y.id===id);return x?`<button class="chip" data-act="famgo" data-id="${esc(id)}" aria-pressed="${id===cur.id}">${esc(id===f[0]&&FAM_NAME[id]||x.l)}</button>`:''}).join('')}</div>`}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=famgo]');if(!b)return;const x=ALLSUBS().find(y=>y.id===b.dataset.id);if(x)applySub(x)});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const w=document.querySelector('#view .wrap');if(w&&!w.querySelector('.famrow')){const h=famRow();if(h)w.insertAdjacentHTML('afterbegin',h)}}catch(e){}return r}}
 // on a page that opens from a chip, the small tab of its main page stays lit
