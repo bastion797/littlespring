@@ -10,6 +10,9 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Notifications.** Settings → Reminders → send a test. It shows with Dewey's picture and opens the right page when tapped.
 - [ ] **Widget.** The home screen widget shows today's numbers; "+ Water" adds a glass the next time you open the app.
 - [ ] **Health Connect.** Settings → Health Connect → Sync now. Nothing you deleted comes back.
+- [ ] **Medical records stay private.** Body → Care → Medical records → set up and unlock. Try a screenshot: Android blocks it. Open Recents: the app's preview is blank. Switch apps and come back: it's locked again.
+- [ ] **Records: camera and PDFs.** Add a record → Take a photo (you come back to the form, still unlocked) → Add files → a PDF. Save, then View both: the PDF pages show inside the app.
+- [ ] **Checkup reminders.** Set a checkup's Next appointment to tomorrow. A notification comes at 6 PM today and 8 AM tomorrow, and tapping it opens Care.
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.
