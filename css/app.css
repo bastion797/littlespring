@@ -1298,3 +1298,8 @@ html.bigtext .nutgrid,html.bigtext2 .nutgrid{grid-template-columns:1fr!important
 #cheer img{width:34px;height:34px;object-fit:contain;flex:none}
 @media (prefers-reduced-motion:reduce){#cheer{transition:opacity .2s;transform:translate(-50%,0)}}
 html.lessmo #cheer{transition:opacity .2s;transform:translate(-50%,0)}
+/* Home › Today › Log lunch lands on Add food with Lunch picked: a soft glow shows where you are */
+#view .card:has(#fdq){scroll-margin-top:84px}
+.tdflash{animation:tdflash 1.6s ease-out 1}
+@keyframes tdflash{0%,30%{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.tdflash{animation:none}}

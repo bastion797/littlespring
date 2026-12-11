@@ -256,6 +256,10 @@ def phone(R, browser, base, quick=False):
 
     R.sec('Fixed bugs stay fixed (phone)')
     # 12.56 review fixes
+    show(pg, "go('home')", 400)
+    ev("(()=>{const b=document.createElement('button');b.dataset.act='tdmeal';b.dataset.m='lunch';document.querySelector('#view .wrap').appendChild(b);b.click()})()"); pg.wait_for_timeout(700)
+    tm = ev("[tab,curMeal(),(document.querySelector('[data-act=fmeal][aria-pressed=true]')||{}).dataset?.k,Math.round(document.getElementById('fdq').closest('.card').getBoundingClientRect().top)]")
+    R.check('Home › Today › Log lunch opens Eat › Food log with Lunch picked in Add food, scrolled into view', tm[0] == 'food' and tm[1] == 'lunch' and tm[2] == 'lunch' and 0 <= tm[3] < 300, tm)
     show(pg, "repMonth=null;go('report')", 500)
     ov = ev("""(()=>{const bad=[];document.querySelectorAll('#view .reprow').forEach(r=>{const g=document.createRange(),h=document.createRange();g.selectNodeContents(r.children[0]);h.selectNodeContents(r.children[1]);const a=g.getBoundingClientRect(),b=h.getBoundingClientRect();if(a.right>b.left+1&&a.bottom>b.top+1&&a.top<b.bottom-1)bad.push(r.textContent.slice(0,40))});return bad})()""")
     R.check('monthly report: a long value never sits on top of its label (Calories row)', ov == [] and ev("document.querySelectorAll('#view .reprow').length>3"), ov)

@@ -30,6 +30,9 @@ document.addEventListener('input',e=>{if(e.target.id==='setq'){setQ=e.target.val
 V0.addEventListener('click',e=>{const b=e.target.closest('.setgo');if(!b)return;const x=SETELSE[+b.dataset.i];setQ='';typeof x[2]==='function'?x[2]():go(x[2])});
 
 /* ---------- Home: one Today checklist ---------- */
+// Today › Log breakfast/lunch/dinner opens Eat › Food log on today, with that meal picked in Add food
+function tdMealGo(m){try{pickMeal(m);foodDay=null}catch(x){}go('food');
+ setTimeout(()=>{const c=document.getElementById('fdq')?.closest('.card');if(!c)return;c.scrollIntoView({block:'start',behavior:typeof RM==='function'&&RM()?'auto':'smooth'});c.classList.remove('tdflash');void c.offsetWidth;c.classList.add('tdflash')},60)}
 function todayItems(){const d=today(),h=new Date().getHours(),F=st.food.filter(f=>f.d===d),I=[];
  const ml=k=>F.some(f=>f.ml===k);
  [['breakfast','🍳','Log breakfast',7],['lunch','🥪','Log lunch',12],['dinner','🍽️','Log dinner',18]].forEach(([k,e,l,at])=>{if(h>=at&&!ml(k))I.push({k:'meal-'+k,e,l,btn:'Log',act:`data-act="tdmeal" data-m="${k}"`})});
@@ -45,6 +48,6 @@ function todayCardHTML(){const I=todayItems(),done=I.length===0;
  ${done?'<p class="lab" style="margin:6px 0 0">Nothing left for now. Nice work!</p>':`<div class="tdlist">${I.map(x=>`<div class="tdrow"><span class="tde" aria-hidden="true">${x.e}</span><span class="tdl">${esc(x.l)}${x.p!=null?`<i class="tdbar"><i style="width:${Math.round(x.p*100)}%"></i></i>`:''}</span><button class="chip" ${x.act}>${esc(x.btn)}</button></div>`).join('')}</div>`}</div>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'){document.querySelectorAll('#view .slrate').forEach(n=>n.remove());if(!document.querySelector('#view .todaycard')){const h=document.querySelector('#view .hero');(h||document.querySelector('#view .wrap')).insertAdjacentHTML(h?'afterend':'afterbegin',todayCardHTML())}}}catch(e){}return r}}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act^=td]');if(!b)return;const a=b.dataset.act;
- if(a==='tdmeal'){try{fdMealPick=b.dataset.m;fdMealAt=Date.now()}catch(x){}qaOpen('voice');return}
+ if(a==='tdmeal'){tdMealGo(b.dataset.m);return}
  if(a==='tdwater'){const U=snap();waterAdd(1);save();render();U('💧 Water +1');return}
  if(a==='tdweigh'){qaOpen('weight');return}if(a==='tdmood'){qaOpen('mood');return}if(a==='tdhab'){mindMode='habits';go('mind');return}if(a==='tdsleep'){bodyMode='sleep';go('body');return}});

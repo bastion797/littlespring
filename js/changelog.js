@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['12.61','2026-12-11','Log a meal from Home',['Tapping Log next to breakfast, lunch or dinner on Home now opens Eat › Food log with that meal already picked in Add food, ready to search, scan or say what you ate.']],
  ['12.60','2026-12-11','Choose how often Sprig cheers',['Encouraging messages now have three choices in Me › Settings › Appearance and layout: All, A few a day or Off. A few a day is the new default: at most 3 notes a day, one for each kind of entry, and the last one is saved for real progress like a streak or hitting your weekly target.']],
  ['12.59','2026-12-11','Kind words when you log',['When you log a weigh-in, food, a workout, sleep, your mood and more, Sprig cheers you on with a short note at the top of the screen. Turn it off in Me › Settings › Appearance and layout.']],
  ['12.58','2026-12-11','Sprig sleeps at every stage',['At night Sprig sleeps in his own growth stage: Seed, Sprout, Leafy, Budding and In bloom each have a nightcap, a cozy blanket and a slow breathing animation, on Home and in the garden.']],
