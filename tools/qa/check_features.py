@@ -722,34 +722,37 @@ def body_more(R, browser, base):
 
 
 def cheers(R, browser, base):
-    """Encouraging messages when you log something (12.59), with a switch in Settings."""
+    """Encouraging messages when you log something (12.59), with All / A few a day / Off in Settings."""
     R.sec('Encouraging messages (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
     shown = lambda: ev("(()=>{const c=document.getElementById('cheer');return c&&c.classList.contains('show')?c.textContent:''})()")
+    R.check('“A few a day” is the default', ev("cheerMode()") == 'few', ev("cheerMode()"))
+    ev("st.settings.cheerMode='all';save()")
     show(pg, "bodyMode='weight';go('body')", 500)
     pg.fill('#wv', '198.6'); pg.click('#wf button.pri'); pg.wait_for_timeout(800)
-    R.check('saving a weigh-in (even replacing today’s) shows an encouraging note from Sprig', 'weigh-in' in shown().lower() or 'trend' in shown().lower(), shown())
-    r = ev("""(async()=>{const out={};const t=async(k,fn)=>{for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show');cheerTouch=Date.now();fn();save();await new Promise(r=>setTimeout(r,500));out[k]=document.getElementById('cheer').classList.contains('show')};
-      await t('food',()=>st.food.push({id:nid(),d:today(),n:'Apple',k:95}));
-      await t('workout',()=>{const d=today();(st.logs[d.slice(0,7)]=st.logs[d.slice(0,7)]||[]).push({id:nid(),t:Date.now(),date:d,routine:'X',ex:[]})});
-      await t('mood',()=>st.moods.push({id:nid(),d:today(),m:4,t:Date.now()}));
-      await t('deleting',()=>st.food.pop());
-      return out})()""")
-    R.check('food, workouts and mood check-ins get one too, but deleting something doesn’t', r == {'food': True, 'workout': True, 'mood': True, 'deleting': False}, r)
-    r2 = ev("""(async()=>{const c=document.getElementById('cheer'),w=()=>new Promise(r=>setTimeout(r,500));for(const x in cheerLast)delete cheerLast[x];cheerTouch=Date.now();st.food.push({id:nid(),d:today(),n:'Pear',k:90});save();await w();const first=c.classList.contains('show');c.classList.remove('show');cheerTouch=Date.now();st.food.push({id:nid(),d:today(),n:'Plum',k:30});save();await w();return [first,c.classList.contains('show')]})()""")
+    R.check('saving a weigh-in (even replacing today’s) shows an encouraging note from Sprig', 'weigh-in' in shown().lower() or 'trend' in shown().lower() or 'progress' in shown().lower(), shown())
+    T = """const c=document.getElementById('cheer'),w=()=>new Promise(r=>setTimeout(r,450)),t=async(fn,reset=true)=>{if(reset)for(const x in cheerLast)delete cheerLast[x];c.classList.remove('show');cheerTouch=Date.now();fn();save();await w();return c.classList.contains('show')};
+      const F=n=>()=>st.food.push({id:nid(),d:today(),n,k:90}),WO=()=>{const d=today();(st.logs[d.slice(0,7)]=st.logs[d.slice(0,7)]||[]).push({id:nid(),t:Date.now(),date:d,routine:'X',ex:[]})},MO=()=>st.moods.push({id:nid(),d:today(),m:4,t:Date.now()}),JO=()=>st.journal.push({id:nid(),d:today(),t:Date.now(),x:'hi'}),GR=()=>st.grat.push({id:nid(),d:today(),x:'sun'});"""
+    r = ev("(async()=>{" + T + "return {food:await t(F('Apple')),workout:await t(WO),mood:await t(MO),deleting:await t(()=>st.food.pop())}})()")
+    R.check('with “All”: food, workouts and mood check-ins each get a note, but deleting something doesn’t', r == {'food': True, 'workout': True, 'mood': True, 'deleting': False}, r)
+    r2 = ev("(async()=>{" + T + "const a=await t(F('Pear'));const b=await t(F('Plum'),false);return [a,b]})()")
     R.check('…and logging lots of food in a row doesn’t cheer every single item (the first one does, the next one stays quiet)', r2 == [True, False], r2)
-    r3 = ev("""(async()=>{for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show');cheerTouch=0;st.food.push({id:nid(),d:today(),n:'Synced',k:1});save();await new Promise(r=>setTimeout(r,500));return document.getElementById('cheer').classList.contains('show')})()""")
+    r3 = ev("(async()=>{" + T + "for(const x in cheerLast)delete cheerLast[x];c.classList.remove('show');cheerTouch=0;st.food.push({id:nid(),d:today(),n:'Synced',k:1});save();await w();return c.classList.contains('show')})()")
     R.check('entries that arrive by sync (not by your tap) stay quiet', r3 is False, r3)
-    show(pg, "meSecOpen.look=true;go('me')", 500)
+    ev("st.settings.cheerMode='few';save();localStorage.removeItem('ls_cheerday')")
+    r4 = ev("(async()=>{" + T + "const WA=()=>st.walks.push({d:today(),m:15});const o=[];for(const f of [WO,F('Kiwi'),MO,JO,WA,GR,WO])o.push(await t(f));return o})()")
+    R.check('with “A few a day”: at most 3 notes a day, one per kind, and the last one is kept for real progress (like “6 walks this week”)', r4 == [True, True, False, False, True, False, False], r4)
+    show(pg, "go('me')", 500)
     ev("document.querySelectorAll('details.mesec').forEach(d=>d.open=true)")
-    R.check('Me › Settings › Appearance and layout has a switch for encouraging messages, on by default', ev("!!document.getElementById('cheerson')&&document.getElementById('cheerson').checked"))
-    pg.uncheck('#cheerson'); pg.wait_for_timeout(300)
+    R.check('Me › Settings › Appearance and layout has All / A few a day / Off for encouraging messages', ev("document.querySelectorAll('[data-act=cheermode]').length") == 3 and ev("document.querySelector('[data-act=cheermode][data-k=few]').getAttribute('aria-pressed')") == 'true')
+    pg.click('[data-act=cheermode][data-k=off]'); pg.wait_for_timeout(300)
     show(pg, "bodyMode='weight';go('body')", 400)
-    ev("for(const x in cheerLast)delete cheerLast[x];document.getElementById('cheer').classList.remove('show')")
+    ev("for(const x in cheerLast)delete cheerLast[x];localStorage.removeItem('ls_cheerday');document.getElementById('cheer').classList.remove('show')")
     pg.fill('#wv', '198.2'); pg.fill('#wd', '2026-12-01'); pg.click('#wf button.pri'); pg.wait_for_timeout(800)
-    R.check('turn it off and logging stays quiet', st_off := (ev("st.settings.cheers") is False and not shown()), [ev("st.settings.cheers"), shown()])
-    ev("st.settings.lang='es';st.settings.cheers=true;save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    R.check('choose Off and logging stays quiet', ev("cheerMode()") == 'off' and not shown(), [ev("cheerMode()"), shown()])
+    R.check('an older “off” setting is kept as Off', ev("(()=>{const o=st.settings.cheerMode;delete st.settings.cheerMode;st.settings.cheers=false;const r=cheerMode();delete st.settings.cheers;st.settings.cheerMode=o;return r})()") == 'off')
+    ev("st.settings.lang='es';st.settings.cheerMode='all';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
     ev("for(const x in cheerLast)delete cheerLast[x]"); pg.fill('#wv', '197.8'); pg.fill('#wd', '2026-12-02'); pg.click('#wf button.pri'); pg.wait_for_timeout(900)
-    R.check('the notes are in Spanish too', any(w in shown() for w in ['Registrado', 'pesajes', 'tendencia', 'Bien']), shown())
+    R.check('the notes are in Spanish too', any(w in shown() for w in ['Registrado', 'pesajes', 'tendencia', 'Bien', 'progreso']), shown())
     R.check('no errors', not errs, errs); ctx.close()
