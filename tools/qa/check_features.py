@@ -1,7 +1,9 @@
 """Feature checks on a phone and a PC, plus one check for every bug that was fixed (so it can't quietly come back).
 To add a check: write a few lines in the right section with R.check('what should be true', condition)."""
 import json
-from lib import OUT, open_app, show, clean
+from lib import OUT, open_app, show, clean, PAGES
+from pathlib import Path as _P
+OVERFLOW_JS=(_P(__file__).parent/'overflow.js').read_text()
 
 SWIPE = """(sel,dx,dy)=>{const el=typeof sel==='string'?document.querySelector(sel):sel;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+Math.min(r.height/2,20);const mk=(cx,cy)=>new Touch({identifier:1,target:el,clientX:cx,clientY:cy});
  el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[mk(x,y)]}));for(let i=1;i<=6;i++)el.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[mk(x+dx*i/6,y+dy*i/6)]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[]}))}"""
@@ -251,6 +253,27 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "foodDay=addD(today(),-1);go('food')", 400)
+    ev("delete st.water[addD(today(),-1)];save();render()")
+    pg.wait_for_timeout(200)
+    ev("document.querySelector('#view [data-act=wadd][data-n=\"1\"]').click()"); pg.wait_for_timeout(200)
+    wr = ev("[waterOn(addD(today(),-1)),(document.querySelector('#view [data-act=wadd]')||{}).dataset.d===addD(today(),-1),document.body.textContent.includes('1 of '+waterGoal()+' glasses')]")
+    R.check('water on a past day: going back a day in the food log adds water to that day and shows its total', wr[0] == 1 and wr[1] and wr[2], wr)
+    ev("delete st.water[addD(today(),-1)];foodDay=null;save()")
+    # Text fits: every page at a small phone width with the Largest text, in English and Spanish
+    vp0 = pg.viewport_size; pg.set_viewport_size({'width': 360, 'height': 780})
+    ev("st.settings.bigText=2;save();applyLook()")
+    for lng in ('en', 'es'):
+        if lng == 'es': ev("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(400)
+        bad = []
+        for label, js in PAGES:
+            try: show(pg, js, 350)
+            except Exception: continue
+            if lng == 'es': pg.wait_for_timeout(250)
+            bad += [f'{label}: {x}' for x in ev(OVERFLOW_JS)]
+        R.check(f'text fits its boxes and buttons on every page with the Largest text ({"English" if lng=="en" else "Spanish"})', not bad, bad[:40])
+    ev("st.settings.bigText=0;delete st.settings.lang;save();applyLook()")
+    pg.reload(); pg.wait_for_timeout(1200); pg.set_viewport_size(vp0)
     so = ev("(()=>{const L=[...document.scripts].map(x=>x.getAttribute('src')||'');return L.indexOf('js/sprig2.js')>=0&&L.indexOf('js/sprig2.js')<L.indexOf('js/app.js')})()")
     R.check('Sprig shows his growth stage from the very first screen (his stage code loads before the first draw)', so)
     swt = open(ROOT / 'sw.js').read() if 'ROOT' in globals() else open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'sw.js').read()

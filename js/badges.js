@@ -89,10 +89,10 @@ const BSINGLE=[
  ['ev-summer','chal','☀️','Summer Sun','Finish the summer event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('summer'))],
  ['ev-autumn','chal','🍂','Autumn Harvest','Finish the autumn event',()=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith('autumn'))],
  ['ev-all','chal','🌈','All seasons','Finish all four seasonal events',()=>['winter','spring','summer','autumn'].every(s=>Object.keys((st.garden&&st.garden.ev)||{}).some(k=>k.startsWith(s)))],
- ['lose1','body','⬇️',x=>'Down '+x.t1+(x.kg?' kg':' lb'),'Weigh this much less than your first weigh-in',x=>x.drop>=x.t1],
- ['lose2','body','🎯',x=>'Down '+x.t1*2+(x.kg?' kg':' lb'),'Weigh this much less than your first weigh-in',x=>x.drop>=x.t1*2],
- ['lose3','body','🎯',x=>'Down '+x.t1*4+(x.kg?' kg':' lb'),'Weigh this much less than your first weigh-in',x=>x.drop>=x.t1*4],
- ['lose4','body','🏅',x=>'Down '+x.t1*8+(x.kg?' kg':' lb'),'Weigh this much less than your first weigh-in',x=>x.drop>=x.t1*8],
+ ['lose1','body','⬇️',x=>'Down '+x.t1+(x.kg?' kg':' lb'),'Since your first weigh-in',x=>x.drop>=x.t1],
+ ['lose2','body','🎯',x=>'Down '+x.t1*2+(x.kg?' kg':' lb'),'Since your first weigh-in',x=>x.drop>=x.t1*2],
+ ['lose3','body','🎯',x=>'Down '+x.t1*4+(x.kg?' kg':' lb'),'Since your first weigh-in',x=>x.drop>=x.t1*4],
+ ['lose4','body','🏅',x=>'Down '+x.t1*8+(x.kg?' kg':' lb'),'Since your first weigh-in',x=>x.drop>=x.t1*8],
  ['goalw','body','🏔️','Goal reached','Reach your goal weight',x=>x.goalw],
  ['back','health','🧘','Back care','Do the Back Care & Mobility routine',x=>x.back],
  ['ny','special','🎆','Fresh start','Work out on New Year’s Day',x=>x.ny],
@@ -100,9 +100,25 @@ const BSINGLE=[
 ];
 const BIMG2={'ar':'ar','sets':'sets','tmin':'tmin','late':'late','wkend':'wkend','mix':'mix','pr':'pr','ph':'ph','bigday':'bigday','steps':'steps','grat':'grat','jour':'jour','mood':'mood','fin':'fin','rec':'rec','var':'var','wi':'wi','wst':'wst','hab':'hab','dose':'dose','vit':'vit','chk':'chk','bp':'bp','sym':'sym','allr':'allr','cb':'cb','bud':'bud','lv':'lv','ev-winter':'ev-winter','ev-spring':'ev-spring','ev-summer':'ev-summer','ev-autumn':'ev-autumn','ev-all':'ev-all','lose1':'lose1','ny':'ny','xmas':'xmas',wk:'10-workouts',ws:'streak',sl:'good-sleep',gs:'good-sleep',fd:'meal-planner',plan:'meal-planner',wd:'hydrated',gl:'hydrated',med:'mindful',mmin:'mindful',goalw:'goal-weight',lose2:'goal-weight',lose3:'goal-weight',lose4:'goal-weight',back:'mindful',ch:'ch-workouts',sg:'ch-steps',walks:'ch-steps',walk:'ch-steps',pt:'ch-protein',fr:'ch-foodlog',yoga:'ch-yoga',early:'ch-daylight'};
 
+/* the short stat line shown under each badge name (tap a badge for the full "how it counts") */
+const P1=(n,one,many)=>n===1?one:many;
+const BSHORT={wk:n=>P1(n,'First workout',`${n} workouts`),ws:n=>`${n} weeks in a row on target`,ar:n=>`Active ${n} days in a row`,sets:n=>`${n.toLocaleString()} sets`,
+ tmin:n=>`${n.toLocaleString()} workout minutes`,early:n=>P1(n,'A workout before 8 AM',`${n} workouts before 8 AM`),late:n=>P1(n,'A workout after 8 PM',`${n} workouts after 8 PM`),
+ wkend:n=>`${n} weekend workouts`,mix:n=>`${n} different routines`,yoga:n=>P1(n,'First yoga flow',`${n} yoga flows`),pr:n=>P1(n,'Beat a personal best',`${n} personal bests`),
+ walk:n=>`${n.toLocaleString()} walking minutes`,walks:n=>P1(n,'First walk',`${n} walks`),sg:n=>P1(n,'Step goal hit once',`Step goal hit on ${n} days`),
+ bigday:n=>`${n.toLocaleString()} steps in one day`,steps:n=>`${fmtK(n)} total steps`,med:n=>P1(n,'First calm session',`${n} calm sessions`),
+ mmin:n=>`${n.toLocaleString()} meditation minutes`,grat:n=>P1(n,'First gratitude note',`${n} gratitude notes`),jour:n=>P1(n,'First journal entry',`${n} journal entries`),
+ mood:n=>`${n} mood check-ins`,sl:n=>`${n} nights of sleep logged`,gs:n=>`${n} nights of 7+ hours`,fd:n=>`Food logged on ${n} days`,fr:n=>`Food logged ${n} days in a row`,
+ pt:n=>P1(n,'Protein goal hit once',`Protein goal hit on ${n} days`),fin:n=>P1(n,'First day finished',`${n} days finished`),rec:n=>P1(n,'First own recipe',`${n} own recipes`),
+ plan:n=>`${n} days of meals planned`,var:n=>`${n} different foods`,wd:n=>`Water goal hit on ${n} days`,gl:n=>`${n.toLocaleString()} glasses of water`,
+ wi:n=>P1(n,'First weigh-in',`${n} weigh-ins`),wst:n=>P1(n,'First waist measurement',`${n} waist measurements`),hab:n=>`${n.toLocaleString()} habit check-offs`,
+ dose:n=>`${n} doses taken`,vit:n=>P1(n,'First vital sign',`${n} vital signs`),chk:n=>P1(n,'First checkup',`${n} checkups`),bp:n=>P1(n,'1 back-care week',`${n} back-care weeks`),
+ sym:n=>`${n} symptoms logged`,ch:n=>P1(n,'First challenge',`${n} challenges`),allr:n=>P1(n,'1 all-round day',`${n} all-round days`),cb:n=>P1(n,'Back after a 2-week break',`${n} comebacks`),
+ bud:n=>P1(n,'Tap Sprig',`Tap Sprig ${n} times`),lv:n=>`Reach level ${n}`};
+
 function allBadges(c){const x=badgeStats(c),out=[];
  BFAM.forEach(([fid,cat,ic,tt,desc,key,th,old])=>{const v=+x[key]||0;th.forEach((t,i)=>{const id=(old&&old[i])||fid+t;const title=Array.isArray(tt)?tt[i]:tt;
-  out.push({id,fam:fid,cat,ic,t:title,tl:Array.isArray(tt)?'':TIERS[i],d:desc(t),ok:v>=t,v,goal:t,tier:i,xp:TXP[i]||400,img:fid==='wk'&&i===0?'first-workout':BIMG2[fid]})})});
+  out.push({id,fam:fid,cat,ic,t:title,tl:Array.isArray(tt)?'':TIERS[i],d:(BSHORT[fid]||desc)(t),ok:v>=t,v,goal:t,tier:i,xp:TXP[i]||400,img:fid==='wk'&&i===0?'first-workout':BIMG2[fid]})})});
  BSINGLE.forEach(([id,cat,ic,t,d,f])=>{const ok=!!f(x);out.push({id,fam:id,cat,ic,t:typeof t==='function'?t(x):t,d,ok,v:ok?1:0,goal:1,tier:id==='goalw'||id==='lose4'?3:1,xp:id==='goalw'?200:75,img:BIMG2[id]})});
  return out}
 
@@ -117,7 +133,7 @@ function badgesPageHTML(p){const B=p.badges,got=B.filter(b=>b.ok).length;
  const near=B.filter(b=>!b.ok&&b.v>0&&b.goal>1).map(b=>({b,r:b.v/b.goal})).sort((a,z)=>z.r-a.r).slice(0,3);
  const recent=(st.settings.badgeLog||[]).slice(-6).reverse().map(e=>B.find(b=>b.id===e.id)).filter(Boolean);
  const L=B.filter(b=>bCat==='all'||b.cat===bCat).sort((a,z)=>(z.ok-a.ok)||(a.cat<z.cat?-1:a.cat>z.cat?1:0)||(a.fam<z.fam?-1:a.fam>z.fam?1:a.goal-z.goal));
- const card=b=>`<div class="badge2${b.ok?'':' lock'}" title="${esc(b.d)}">${badgeFace(b,54)}<b>${esc(b.t)}</b>${b.tl?`<i class="btier" style="color:light-dark(color-mix(in srgb,${TCOL[b.tier]} 50%,#000),${TCOL[b.tier]})">${b.tl}</i>`:''}<span>${esc(b.d)}</span>${b.ok&&typeof badgeDate==='function'&&badgeDate(b.id)?`<i class="bdate">Earned ${badgeDate(b.id)}</i>`:''}${b.ok?`<em>+${b.xp} XP</em>`:b.goal>1?`<div class="bprog"><i style="width:${Math.min(100,b.v/b.goal*100)}%"></i></div><em>${fmtK(Math.min(b.v,b.goal))} / ${fmtK(b.goal)}</em>`:''}</div>`;
+ const card=b=>`<div class="badge2${b.ok?'':' lock'}" title="${esc(b.d)}" role="button" tabindex="0" data-bid="${esc(b.id)}">${badgeFace(b,54)}<b>${esc(b.t)}</b>${b.tl?`<i class="btier" style="color:light-dark(color-mix(in srgb,${TCOL[b.tier]} 50%,#000),${TCOL[b.tier]})">${b.tl}</i>`:''}<span>${esc(b.d)}</span>${b.ok&&typeof badgeDate==='function'&&badgeDate(b.id)?`<i class="bdate">Earned ${badgeDate(b.id)}</i>`:''}${b.ok?`<em>+${b.xp} XP</em>`:b.goal>1?`<div class="bprog"><i style="width:${Math.min(100,b.v/b.goal*100)}%"></i></div><em>${fmtK(Math.min(b.v,b.goal))} / ${fmtK(b.goal)}</em>`:''}</div>`;
  return`<h3 style="margin-top:16px">Badges · ${got} of ${B.length}</h3>
  <div class="lbar" style="margin:4px 0 12px"><i style="width:${Math.round(got/B.length*100)}%"></i></div>
  ${recent.length?`<div class="lab" style="margin-bottom:6px">Recently earned</div><div class="scrollx" style="gap:10px;margin-bottom:12px">${recent.map(b=>`<div style="text-align:center;min-width:84px">${badgeFace(b,52)}<div style="font-size:12px;font-weight:600;margin-top:4px">${esc(b.t)}</div><div style="font-size:10.5px;color:var(--mut);line-height:1.2;margin-top:2px;max-width:100px">${esc(b.d)}</div></div>`).join('')}</div>`:''}
@@ -150,3 +166,24 @@ function rwNext(){if(rwBusy||!rwQ.length)return;const r=rwQ.shift();
  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));sfx('sfx-badge',.8);try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
  const close=go2=>{if(!o.parentNode)return;o.classList.remove('on');setTimeout(()=>{o.remove();rwBusy=false;if(go2){meOpen='badges';go('me')}rwNext()},250)};
  o.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x)close(x.dataset.x==='all');else if(e.target===o)close()});setTimeout(()=>close(),6000)}
+
+/* ---------- Badge details: tap a badge to see your progress, how it counts and what's next ---------- */
+const BHOW={n:'Every finished workout counts, including yoga.',longest:'Your best run of weeks where you hit your weekly workout target.',actRun:'Days in a row with a workout, yoga or a logged walk.',
+ sets:'Every set you tick off in a workout.',mins:'Workout length from start to finish.',routines:'Different routines you have finished at least once.',prs:'Each time you beat your heaviest weight on an exercise.',
+ walkMin:'Walks you log or track, plus walks imported from Health Connect.',stepDays:'Days where your steps reached your daily step goal. They don’t need to be in a row.',
+ maxSteps:'Your single best day of steps.',totSteps:'Steps added up across every day in the app, including history imported from Health Connect or a file.',
+ med:'Meditation and breathing sessions you finish.',sleep:'Nights with sleep logged, by you or from Health Connect.',goodSleep:'Nights with 7 hours or more.',
+ foodDays:'Days with at least one food logged.',foodRun:'Days in a row with at least one food logged.',protDays:'Days where your protein reached your daily target.',
+ waterDays:'Days where you reached your water goal.',glasses:'Every glass of water you log.',weighs:'Every weigh-in, typed or imported.',habitN:'Each time you check off a habit.',
+ allR:'A day where you moved, logged food, hit your water goal and had a mindful moment (meditation or a gratitude note).',level:'Your level goes up with XP, which you earn from everything you log.',ar0:''};
+function badgeSheet(id){const P=progress(),B=P.badges,b=B.find(x=>x.id===id);if(!b)return;const fam=B.filter(x=>x.fam===b.fam).sort((a,z)=>a.goal-z.goal),nx=fam.find(x=>!x.ok&&x.goal>b.goal);
+ const key=(BFAM.find(f=>f[0]===b.fam)||[])[5],how=BHOW[key],o=document.createElement('div');o.className='bsheet';o.setAttribute('role','dialog');o.setAttribute('aria-label',b.t);
+ o.innerHTML=`<div class="bsheet-in"><button class="bsx" aria-label="Close">✕</button>${badgeFace(b,96)}<h2>${esc(b.t)}</h2>${b.tl?`<div class="lab">${esc(b.tl)} badge</div>`:''}<p class="bsd">${esc(b.d)}</p>
+ ${b.goal>1?`<div class="bprog"><i style="width:${Math.min(100,b.v/b.goal*100)}%"></i></div><div class="lab">${b.ok?'Earned':'So far'}: ${fmtK(Math.min(b.v,b.goal))} / ${fmtK(b.goal)}</div>`:''}
+ ${b.ok?`<div class="lab">${typeof badgeDate==='function'&&badgeDate(b.id)?'Earned '+badgeDate(b.id)+' · ':''}+${b.xp} XP</div>`:''}
+ ${how?`<p class="bshow"><b>How it counts:</b> ${esc(how)}</p>`:''}
+ ${nx?`<div class="bsnext">${badgeFace(nx,40)}<div><b>Next: ${esc(nx.t)}</b><div class="lab">${esc(nx.d)} · ${fmtK(nx.v)} / ${fmtK(nx.goal)}</div></div></div>`:''}</div>`;
+ const close=()=>{o.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.bsx'))close()});document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('.bsx').focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.badge2[data-bid]');if(c)badgeSheet(c.dataset.bid)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.badge2[data-bid]')){e.preventDefault();badgeSheet(e.target.dataset.bid)}});

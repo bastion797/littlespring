@@ -7,3 +7,9 @@ function sprigStage(){try{const g=growStage(progress().level);return{key:g[1].re
  return h.replace('src="img/art/anim-idle.webp" alt="Sprig"',`src="${src}" alt="Sprig, ${esc(s.name.toLowerCase())}"`).replace('class="sprig-av"',`class="sprig-av stage-own stage-${s.key}${SPRIG_ANIM.has(s.key)?'':' stage-still'}"`)}}
 // taps play Sprig's moves; at other growth stages he hops in his own look instead, so it doesn't change mid-tap
 {const _p=sprigPlay;sprigPlay=function(b,anim,ms){if(b&&b.classList.contains('stage-own')){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('hop'),700);return}return _p.apply(this,arguments)}}
+/* After the app opens (and after updates), quietly download the pictures you're about to see:
+   Sprig's current stage and the exercises in your current plan. They go into the offline cache, so they show instantly. */
+setTimeout(()=>{try{if(navigator.connection&&navigator.connection.saveData)return;const s=sprigStage(),L=[];
+ if(SPRIG_ANIM.has(s.key))L.push(`img/art/anim-idle-${s.key}.webp`,`img/art/anim-idle-${s.key}-poster.webp`);else L.push(`img/art/${s.img}.webp`);
+ ((st.plan&&st.plan.ex)||[]).forEach(e=>{const u=typeof BUNDLED!=='undefined'&&BUNDLED[e.name];if(u)L.push(u)});
+ const go=()=>{const u=L.shift();if(!u)return;fetch(u).catch(()=>{}).finally(()=>setTimeout(go,150))};go()}catch(e){}},2500);

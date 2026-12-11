@@ -532,3 +532,6 @@ let bigFoodsP=null;function loadBigFoods(){if(bigFoodsP)return bigFoodsP;const l
 document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.classList.contains('expic'))return;
  const n=+(im.dataset.tries||0);if(n<2){im.dataset.tries=n+1;setTimeout(()=>{const s=im.getAttribute('src').replace(/[?#].*$/,'');im.src=s+'?r='+Date.now()},1500*(n+1));return}
  im.classList.add('exfail');im.alt='';im.title='Tap to load the picture again';im.onclick=()=>{im.classList.remove('exfail');im.dataset.tries=0;im.src=im.getAttribute('src').replace(/[?#].*$/,'')+'?r='+Date.now()}},true);
+/* mark exercise pictures as loaded so the placeholder shimmer stops and the picture fades in */
+document.addEventListener('load',e=>{const im=e.target;if(im instanceof HTMLImageElement&&im.classList.contains('expic'))im.classList.add('ld')},true);
+(function(){const mark=()=>document.querySelectorAll('img.expic:not(.ld)').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});new MutationObserver(mark).observe(document.body,{childList:true,subtree:true})})();

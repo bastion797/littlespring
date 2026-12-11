@@ -207,3 +207,12 @@ function rcSave(){const U=snap(),adj={...(st.settings.priceAdj||{})};let n=0;
  rcpt.lines.forEach(l=>{if(!l.m)return;const g=st.grocery.find(x=>x.id===l.m);if(!g)return;const e=priceOf(g.n),base=rcUnitPrice(l,g);if(e&&base>0){adj[e[0]]=Math.min(10,Math.max(.1,Math.round(l.price/base*100)/100));n++}g.done=true});
  st.settings.priceAdj=adj;const R=st.receipts||(st.receipts=[]);R.push({d:today(),total:rcpt.total||Math.round(rcpt.lines.reduce((a,l)=>a+l.price,0)*100)/100,n:rcpt.lines.length});rcpt=null;save();render();U(n+' price'+(n===1?'':'s')+' learned, items checked off')}
 function spendHTML(){const R=st.receipts||[];if(!R.length)return '';const m=today().slice(0,7),M=R.filter(r=>r.d.slice(0,7)===m),t=M.reduce((a,r)=>a+r.total,0);return `<p class="lab" style="margin:0 0 6px">🧾 Groceries this month: <b>${money(t)}</b> from ${M.length} receipt${M.length===1?'':'s'}</p>`}
+/* Meal plan: swipe a meal left to remove it, or right to swap it for another recipe */
+(function(){let sw=null;const V=document.getElementById('view');if(!V)return;
+ V.addEventListener('touchstart',e=>{const r=e.target.closest('.mrow');if(!r||!r.querySelector('.mbtns')||e.touches.length>1||e.target.closest('button,input,select'))return;sw={r,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}},{passive:true});
+ V.addEventListener('touchmove',e=>{if(!sw)return;const dx=e.touches[0].clientX-sw.x,dy=e.touches[0].clientY-sw.y;if(!sw.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<14)return;sw.on=true;sw.r.classList.add('mswiping')}
+  sw.dx=Math.max(-140,Math.min(140,dx));sw.r.style.transform=`translateX(${sw.dx}px)`;sw.r.dataset.sw=sw.dx<-70?'del':sw.dx>70?'swap':''},{passive:true});
+ const end=()=>{if(!sw)return;const {r,dx,on}=sw;sw=null;r.style.transform='';r.classList.remove('mswiping');delete r.dataset.sw;if(!on)return;
+  const b=r.querySelector(dx<-70?'[data-act=mdel]':dx>70?'[data-act=mswap]':'_');if(b){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}b.click()}};
+ V.addEventListener('touchend',end);V.addEventListener('touchcancel',()=>{if(sw){sw.r.style.transform='';sw.r.classList.remove('mswiping');delete sw.r.dataset.sw;sw=null}})})();
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!st.settings.mswTip&&document.querySelector('#view .mrow .mbtns')&&'ontouchstart' in window){st.settings.mswTip=1;save();setTimeout(()=>toast('Tip: swipe a meal left to remove it, or right to swap it'),900)}}catch(e){}return x}}

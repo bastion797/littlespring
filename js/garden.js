@@ -140,3 +140,7 @@ function gardenSceneHTML(){const g=GD(),t=typeof homeTime==='function'?homeTime(
  ${deco}${typeof sprigAvatarHTML==='function'?`<div class="gsprig">${sprigAvatarHTML(118)}</div>`:''}
  ${g.placed.length?'':'<div class="gsc-hint">Get a decoration below and it appears here</div>'}</div>`}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gtap]');if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');try{sfx('sfx-tick',.4)}catch(x){}});
+/* Monday mornings: open last week's story once by itself (if there's something to show). Turn off with “Show my week story on Mondays” next to Smart reminders. */
+setTimeout(()=>{try{const S=st.settings,n=new Date();if(S.recapAutoOff||n.getDay()!==1||n.getHours()<5||tab!=='home')return;const {ws,we}=recapWeek();if(S.recapAuto===ws)return;
+ const R=recapData(ws,we);if(!((R.S&&R.S.length)||R.fd||R.steps||R.med||R.walk))return;
+ if(document.querySelector('#recap,.bcel,.bsheet,#splash:not([hidden]),#qa:not([hidden])'))return;S.recapAuto=ws;save();recapOpen()}catch(e){}},3500);
