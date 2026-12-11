@@ -251,6 +251,28 @@ public class ExtrasPlugin extends Plugin {
         call.resolve(r);
     }
 
+    // ---------- medical records: no screenshots or Recents preview while they're open ----------
+    @PluginMethod
+    public void setSecure(PluginCall call) {
+        final boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        final Activity a = getActivity();
+        if (a == null) {
+            call.reject("Not available");
+            return;
+        }
+        a.runOnUiThread(() -> {
+            try {
+                if (on) a.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+                else a.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+                JSObject r = new JSObject();
+                r.put("on", on);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Not available");
+            }
+        });
+    }
+
     // ---------- app lock ----------
     @PluginMethod
     public void getLock(PluginCall call) {

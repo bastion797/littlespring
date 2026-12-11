@@ -43,6 +43,7 @@ def main():
             step(R, 'Journal', check_features.journal, b, base)
             step(R, 'Measurements and cycle', check_features.body_more, b, base)
             step(R, 'Encouraging messages', check_features.cheers, b, base)
+            step(R, 'Checkups and medical records', check_features.care_records, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
