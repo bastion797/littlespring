@@ -1224,3 +1224,4 @@ summary>b,summary>h3,summary>h2{flex:1 1 auto;min-width:min(100%,12em)}
 /* Dark mode: the week-in-review card uses a deep warm gradient instead of a bright pastel one */
 .recapcard{background:light-dark(linear-gradient(120deg,#FFE1C7,#FFD0DE),linear-gradient(120deg,#4A2A1E,#4A2235));color:light-dark(#3A2216,#FBEDE4)}
 .recapcard .lab{color:light-dark(#6A4A3A,#E8CFC2)}
+.sprig-av.stage-night .s-idle{animation:none;filter:brightness(.92)}
