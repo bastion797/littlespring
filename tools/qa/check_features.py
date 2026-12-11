@@ -204,7 +204,7 @@ def phone(R, browser, base, quick=False):
     sk = ev("sprigStage().key")
     if sk == 'sprig':
         R.check('tap sleeping Sprig: he mumbles in his sleep instead of cheering', 'anim-sleeptalk' in zz, zz)
-    R.check('at night Dewey sleeps (helper and garden), and Sprig rests in the garden in his growth stage', 'buddy-sleep' in r[0] and 'buddy-sleep' in (r[1] or '') and (('anim-sleepnight' in (r[2] or '')) if sk == 'sprig' else (f'anim-idle-{sk}-poster' in (r[2] or '') or 'grow-' in (r[2] or ''))), [sk, r])
+    R.check('at night Dewey sleeps (helper and garden), and Sprig sleeps in the garden in his growth stage', 'buddy-sleep' in r[0] and 'buddy-sleep' in (r[1] or '') and (('anim-sleepnight' in (r[2] or '')) if sk == 'sprig' else (f'anim-sleep-{sk}' in (r[2] or ''))), [sk, r])
 
     R.sec('Notifications (phone)')
     r = ev("""(()=>{['water','meals','bed','mood','weigh'].forEach(k=>nfSet(k,true));st.settings.deskOn=true;st.settings.brkEvery=15;save();const L=natPlan(),ids=L.map(n=>n.id);return {n:L.length,dupes:ids.length-new Set(ids).size,move:L.filter(n=>n.id>=1000&&n.id<1500).length}})()""")
@@ -393,8 +393,12 @@ def phone(R, browser, base, quick=False):
     ev("rpSet('mood',null);nfSet('mood',false);save();render()")
     r = ev("(()=>{const h=sprigAvatarHTML(100),s=sprigStage();return [s.key,h.includes('grow-')||h.includes('anim-idle-'+s.key)||s.key==='sprig']})()")
     R.check('Sprig on Home shows his growth stage for your level, day and night', r[1], r)
-    rn = ev("(()=>{const o=lsNight;lsNight=()=>true;try{const s=sprigStage(),h=sprigAvatarHTML(100);return [s.key,s.key==='sprig'||h.includes('anim-idle-'+s.key)||h.includes('grow-')]}finally{lsNight=o}})()")
-    R.check('…including at night (he keeps his stage and rests)', rn[1], rn)
+    rn = ev("(()=>{const o=lsNight;lsNight=()=>true;try{const s=sprigStage(),h=sprigAvatarHTML(100);return [s.key,s.key==='sprig'||h.includes('anim-sleep-'+s.key)]}finally{lsNight=o}})()")
+    R.check('…including at night (he keeps his stage and sleeps in it)', rn[1], rn)
+    rs = ev("(()=>{const o=lsNight,g=sprigStage,out={};lsNight=()=>true;try{[['seed','grow-1-seed'],['sprout','grow-2-sprout'],['leafy','grow-4-leafy'],['bud','grow-5-bud'],['bloom','grow-6-bloom']].forEach(([k,i])=>{sprigStage=()=>({key:k,img:i,name:k});const h=sprigAvatarHTML(100);out[k]=h.includes('img/art/anim-sleep-'+k+'.webp')&&!h.includes('stage-still')})}finally{lsNight=o;sprigStage=g}return out})()")
+    R.check('at night every growth stage (Seed, Sprout, Leafy, Budding, In bloom) sleeps in its own nightcap animation', all(rs.values()) and len(rs) == 5, rs)
+    import os as _os
+    R.check('…and each stage’s sleeping animation and still picture are in the app', all(_os.path.exists(__import__('pathlib').Path(__file__).resolve().parents[2] / f'img/art/anim-sleep-{k}{p}.webp') for k in ['seed', 'sprout', 'leafy', 'bud', 'bloom'] for p in ['', '-poster']))
     show(pg, "go('food')", 500)
     R.check('pages are compact: no repeated title or second copy of the banner picture', ev("(()=>{const s=document.querySelector('#view .scene-art');return (!s||getComputedStyle(s).display==='none')&&document.querySelector('#view .wrap>h1').classList.contains('dupttl')})()"))
     ev("window.__said=[];vSay=function(t){__said.push(String(t))}")

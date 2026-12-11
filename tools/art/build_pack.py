@@ -77,6 +77,8 @@ def save_still(im, name, q=82):
 SPRIG = {'yawn': ('anim-yawn', 140), 'sleep-night': ('anim-sleepnight', 200), 'sleep-talk': ('anim-sleeptalk', 140)}
 # Sprig's growth stages (folders idle-seed/, idle-sprout/, idle-leafy/, idle-bud/, idle-bloom/) → anim-idle-<stage>.webp
 SPRIG.update({f'idle-{k}': (f'anim-idle-{k}', 140) for k in ['seed', 'sprout', 'leafy', 'bud', 'bloom']})
+# Sprig asleep at each growth stage (folders sleep-seed/ … sleep-bloom/) → anim-sleep-<stage>.webp, a slow breathing loop
+SPRIG.update({f'sleep-{k}': (f'anim-sleep-{k}', 300) for k in ['seed', 'sprout', 'leafy', 'bud', 'bloom']})
 SPRIG_CROP = (14, 22, 1009, 1017)
 
 
