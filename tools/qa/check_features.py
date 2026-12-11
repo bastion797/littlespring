@@ -253,6 +253,8 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    show(pg, "go('me')", 400)
+    R.check('“Week starts on” is in Me › Settings', ev("!!document.querySelector('#view #wkstart')"))
     wsr = ev("(()=>{const o=st.settings.weekStart;const a=wkStart('2026-12-09');st.settings.weekStart=0;const b=wkStart('2026-12-09'),c=wkStart('2026-12-13');st.settings.weekStart=6;const d=wkStart('2026-12-11');if(o==null)delete st.settings.weekStart;else st.settings.weekStart=o;return [a,b,c,d]})()")
     R.check('weeks start on Monday by default, and on any day you pick (Sunday, Saturday…)', wsr == ['2026-12-07', '2026-12-06', '2026-12-13', '2026-12-05'], wsr)
     show(pg, "foodDay=addD(today(),-1);go('food')", 400)

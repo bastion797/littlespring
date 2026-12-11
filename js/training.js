@@ -325,7 +325,7 @@ V0.addEventListener('click',async ev=>{
 
 /* ---------- v6: units, calorie calculator, walking ---------- */
 const LB=0.45359237,r1=x=>Math.round(x*10)/10;
-function unitSeg(){const m=st.settings.unit==='kg';return `<div class="row" style="justify-content:space-between;margin:10px 0"><span class="lab">Units</span><div class="seg"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial (lb, in)</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric (kg, cm)</button></div></div><div class="row" style="justify-content:space-between;margin:10px 0"><label class="lab" for="wkstart">Week starts on</label><select id="wkstart" style="width:auto">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((n,i)=>`<option value="${i}" ${i===WS()?'selected':''}>${n}</option>`).join('')}</select></div>`}
+function unitSeg(){const m=st.settings.unit==='kg';return `<div class="row" style="justify-content:space-between;margin:10px 0"><span class="lab">Units</span><div class="seg"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial (lb, in)</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric (kg, cm)</button></div></div>`}
 document.addEventListener('change',e=>{if(e.target.id!=='wkstart')return;st.settings.weekStart=+e.target.value;save();if(typeof mealWeek!=='undefined')mealWeek=wkStart(today());render();toast('Weeks now start on '+e.target.selectedOptions[0].textContent)});
 function convertAll(to){const f=to==='kg'?LB:1/LB,fl=to==='kg'?2.54:1/2.54,cw=w=>w==null||w===''?w:r1(+w*f);
  st.weights.forEach(e=>e.w=cw(e.w));st.waist.forEach(e=>e.v=r1(e.v*fl));if(st.settings.goal!=null)st.settings.goal=cw(st.settings.goal);
