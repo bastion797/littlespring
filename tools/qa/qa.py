@@ -41,6 +41,7 @@ def main():
             step(R, 'iPhone', check_features.iphone, b, base)
             step(R, 'Dewey', check_features.dewey, b, base)
             step(R, 'Journal', check_features.journal, b, base)
+            step(R, 'Measurements and cycle', check_features.body_more, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
