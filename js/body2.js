@@ -4,7 +4,7 @@
    - Go easy today: after a short night, waking tired, a symptom or low energy, Sprig suggests yoga or a walk instead.
    - Muscle recovery: the muscle map can show how recovered each muscle is (about 3 days after a hard session). */
 const dayStatus=()=>st.dayStatus&&typeof st.dayStatus==='object'&&!Array.isArray(st.dayStatus)?st.dayStatus:(st.dayStatus={});
-const DST=[['rest','😌','Rest day'],['sick','🤒','Sick'],['injured','🩹','Injured']];
+const DST=[['rest','🛏️','Rest day'],['sick','🩺','Sick'],['injured','🩹','Injured']];
 function statusCardHTML(){const s=dayStatus()[today()];
  return`<div class="card" id="dstcard"><div class="ex-top"><b>${s?'Today: '+DST.find(x=>x[0]===s)[2]:'Not training today?'}</b></div>
  <p class="lab" style="margin:2px 0 8px">${s==='rest'?'Rest is part of getting stronger. Your streak keeps going.':s?'Get well. Your streaks are paused, not lost, and workout reminders stay quiet.':'Mark it so your streaks keep going and Littlespring doesn’t nudge you.'}</p>

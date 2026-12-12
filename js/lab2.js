@@ -30,13 +30,13 @@ function labResult(x){const B=[],R=[];for(let i=1;i<=14;i++)B.push(addD(x.start,
   const A=avg(a),Bv=avg(b),ch=Bv-A;out.push({l,k,a:A,b:Bv,better:Math.abs(ch)>=min?(ch*dir>0?1:-1):0})});
  const did=R.length,asked=Array.from({length:x.days},(_,i)=>addD(x.start,i)).filter(d=>d<=today()).length;return{rows:out,did,asked}}
 function labFmt(r){const v=x=>r.k==='h'||r.k==='wk'||r.k==='m'||r.k==='e'||r.k==='pe'||r.k==='q'?x.toFixed(1):Math.round(x)+'';return`${v(r.a)} → ${v(r.b)}`}
-function labFinish(x,why){x.status=why||'done';x.end=today();x.res=labResult(x);if(x.status==='done'){const g=GD();if(!g.own.includes('discovery'))g.own.push('discovery');x.flower=1}save()}
+function labFinish(x,why){x.status=why||'done';x.end=today();x.res=labResult(x);if(x.status==='done'){gGive('discovery','experiment done');x.flower=1}save()}
 // finish on its own once the days are up
 function labTick(){const x=labOn();if(x&&cyGap(x.start,today())>=x.days){labFinish(x,'done');setTimeout(()=>toast('Your experiment is done. Dewey has the results in his notebook.'),600)}}
 
 let expPick=null;
 function labCardHTML(){labTick();const x=labOn(),past=exps().filter(e=>e.status!=='on').slice(-3).reverse();
- const head=`<div class="ex-top"><h3>🔬 Dewey’s lab notebook</h3>${x?`<span class="lab">Day ${labDay(x)} of ${x.days}</span>`:''}</div>`;
+ const head=`<div class="ex-top"><h3>📓 Dewey’s lab notebook</h3>${x?`<span class="lab">Day ${labDay(x)} of ${x.days}</span>`:''}</div>`;
  if(expPick)return`<div class="card" id="labcard">${head}<p class="lab" style="margin:4px 0 8px">Pick one change to try for 14 days. Dewey compares your mood, energy, sleep and symptoms with the 14 days before.</p>
   <div>${LABT.map(([k,l])=>`<button class="chip" data-act="labk" data-k="${k}" aria-pressed="${expPick.k===k}">${esc(l)}</button>`).join('')}</div>
   ${expPick.k==='custom'?`<label class="f" style="margin-top:8px"><span>What will you try?</span><input id="labname" maxlength="60" value="${esc(expPick.name||'')}" placeholder="e.g. Herbal tea instead of coffee"></label>`:''}
@@ -70,8 +70,8 @@ V0.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.close
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='hub'&&hubMode==='over'&&!document.querySelector('#view #labcard')){const ins=document.querySelector('#view .gcard')||document.querySelector('#view .recapcard');const html=labCardHTML();if(ins)ins.insertAdjacentHTML('afterend',html);else{const w=document.querySelector('#view .wrap');if(w)w.insertAdjacentHTML('beforeend',html)}}}catch(e){console.error(e)}return r}}
 /* Today asks about the experiment when your logs can't tell (yesterday in the morning, today from 6 pm) */
 {const _t=todayItems;todayItems=function(){const I=_t.apply(this,arguments);try{const x=labOn();if(x){const h=new Date().getHours(),d=h>=18?today():addD(today(),-1);
- if(d>=x.start&&labDid(x,d)==null)I.push({k:'lab',e:'🔬',l:`${x.name}: ${d===today()?'today':'yesterday'}?`,btn:'Answer',act:'data-act="tdlab"'})}}catch(e){}return I}}
+ if(d>=x.start&&labDid(x,d)==null)I.push({k:'lab',e:'📓',l:`${x.name}: ${d===today()?'today':'yesterday'}?`,btn:'Answer',act:'data-act="tdlab"'})}}catch(e){}return I}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tdlab]');if(!b)return;e.preventDefault();e.stopPropagation();hubMode='over';go('hub');setTimeout(()=>{const c=document.getElementById('labcard');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},200)},true);
 
 /* the discovery flower (reuses the flower bed art until its own art arrives) */
-GITEMS.push(['discovery','Discovery flower','🔬',0,'Finish an experiment in Dewey’s notebook','lab']);HAVE_GART.add('discovery');
+GDECO.push(['discovery','bed','Discovery flowers','lab']);GDATA.layers['deco-discovery']=GDATA.layers['deco-roses'];

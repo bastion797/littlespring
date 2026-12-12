@@ -42,9 +42,9 @@ let ins4C=null;
  const Q=d=>{const x=sl(d);return x&&x.q?+x.q:null},WK=d=>{const x=sl(d);return x&&x.rated?(+x.wk||0):null},H=d=>{const x=sl(d);return x?+x.h:null},f1=v=>v.toFixed(1);
  // 1. workout timing → that night
  const WL={};D.forEach(d=>WL[d]=wkLate(d));const late=d=>WL[d]===true,early=d=>WL[d]===false;
- cmp(D.filter(d=>late(d)&&H(nx(d))!=null).map(d=>H(nx(d))),D.filter(d=>early(d)&&H(nx(d))!=null).map(d=>H(nx(d))),.25,(a,b)=>({i:'🌆',t:a<b?`You sleep about ${Math.round((b-a)*60)} minutes less after workouts that end within 3 hours of bed.`:`Evening workouts haven’t cut your sleep so far.`,g:a<b,s:Math.abs(a-b)/.25}));
- cmp(D.filter(d=>late(d)&&Q(nx(d))).map(d=>Q(nx(d))),D.filter(d=>early(d)&&Q(nx(d))).map(d=>Q(nx(d))),.4,(a,b)=>({i:'🌆',t:a<b?`You wake up less rested after late workouts (${f1(a)} vs ${f1(b)} out of 5). Earlier in the day may suit you better.`:`Late workouts haven’t left you less rested so far.`,g:a<b,s:Math.abs(a-b)/.4}));
- cmp(D.filter(d=>late(d)&&WK(nx(d))!=null).map(d=>WK(nx(d))),D.filter(d=>early(d)&&WK(nx(d))!=null).map(d=>WK(nx(d))),.5,(a,b)=>({i:'🌆',t:a>b?`You wake up more during the night after late workouts (${f1(a)} vs ${f1(b)} times).`:`Late workouts haven’t woken you up more so far.`,g:a>b,s:Math.abs(a-b)/.5}));
+ cmp(D.filter(d=>late(d)&&H(nx(d))!=null).map(d=>H(nx(d))),D.filter(d=>early(d)&&H(nx(d))!=null).map(d=>H(nx(d))),.25,(a,b)=>({i:'🌛',t:a<b?`You sleep about ${Math.round((b-a)*60)} minutes less after workouts that end within 3 hours of bed.`:`Evening workouts haven’t cut your sleep so far.`,g:a<b,s:Math.abs(a-b)/.25}));
+ cmp(D.filter(d=>late(d)&&Q(nx(d))).map(d=>Q(nx(d))),D.filter(d=>early(d)&&Q(nx(d))).map(d=>Q(nx(d))),.4,(a,b)=>({i:'🌛',t:a<b?`You wake up less rested after late workouts (${f1(a)} vs ${f1(b)} out of 5). Earlier in the day may suit you better.`:`Late workouts haven’t left you less rested so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+ cmp(D.filter(d=>late(d)&&WK(nx(d))!=null).map(d=>WK(nx(d))),D.filter(d=>early(d)&&WK(nx(d))!=null).map(d=>WK(nx(d))),.5,(a,b)=>({i:'🌛',t:a>b?`You wake up more during the night after late workouts (${f1(a)} vs ${f1(b)} times).`:`Late workouts haven’t woken you up more so far.`,g:a>b,s:Math.abs(a-b)/.5}));
  // 2. caffeine timing → how rested, next-day energy, hours before bed
  const cl={};D.forEach(d=>cl[d]=cafLate(d));const hasCaf=d=>st.food.some(f=>f.d===d&&+f.cf>0);
  cmp(D.filter(d=>cl[d]>0&&Q(nx(d))).map(d=>Q(nx(d))),D.filter(d=>hasCaf(d)&&cl[d]===0&&Q(nx(d))).map(d=>Q(nx(d))),.4,(a,b)=>({i:'☕',t:a<b?`You wake up less rested after caffeine past your cutoff (${f1(a)} vs ${f1(b)} out of 5).`:`Late caffeine hasn’t left you less rested so far.`,g:a<b,s:Math.abs(a-b)/.4}));
@@ -57,17 +57,17 @@ let ins4C=null;
  cmp(D.filter(d=>wEarly(d)===true&&(PE(d)||E(d))).map(d=>PE(d)||E(d)),D.filter(d=>wEarly(d)===false&&(PE(d)||E(d))).map(d=>PE(d)||E(d)),.4,(a,b)=>({i:'💧',t:a>b?`Your energy is better on days you drink half your water by 2 pm (${f1(a)} vs ${f1(b)}).`:`Drinking water earlier hasn’t changed your energy so far.`,g:a>b,s:Math.abs(a-b)/.4}));
  // 4. afternoon energy
  const P=D.filter(d=>PE(d));if(P.length>=3){
-  const both=P.filter(d=>E(d));if(both.length>=5){const drop=avg(both.map(d=>E(d)-PE(d)));if(drop>=.5)out.push({i:'🔋',t:`Your energy usually drops in the afternoon (${f1(avg(both.map(E)))} in the morning, ${f1(avg(both.map(PE)))} after noon).`,g:true,s:drop/.5})}
+  const both=P.filter(d=>E(d));if(both.length>=5){const drop=avg(both.map(d=>E(d)-PE(d)));if(drop>=.5)out.push({i:'🪫',t:`Your energy usually drops in the afternoon (${f1(avg(both.map(E)))} in the morning, ${f1(avg(both.map(PE)))} after noon).`,g:true,s:drop/.5})}
   const lunch=d=>{const F=st.food.filter(f=>f.d===d&&f.ml==='lunch');return F.length?F.reduce((a,f)=>a+(+f.k||0),0):null};
-  cmp(P.filter(d=>lunch(d)!=null&&lunch(d)>=800).map(PE),P.filter(d=>lunch(d)!=null&&lunch(d)<=550).map(PE),.4,(a,b)=>({i:'🔋',t:a<b?`Your afternoon energy is lower after a big lunch (${f1(a)} vs ${f1(b)}). A lighter lunch and a snack later may help.`:`Big lunches haven’t lowered your afternoon energy so far.`,g:a<b,s:Math.abs(a-b)/.4}));
-  cmp(P.filter(d=>H(d)!=null&&H(d)<6.5).map(PE),P.filter(d=>H(d)!=null&&H(d)>=7).map(PE),.4,(a,b)=>({i:'🔋',t:a<b?`After a short night your afternoon energy drops (${f1(a)} vs ${f1(b)}).`:`Short nights haven’t hurt your afternoons so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+  cmp(P.filter(d=>lunch(d)!=null&&lunch(d)>=800).map(PE),P.filter(d=>lunch(d)!=null&&lunch(d)<=550).map(PE),.4,(a,b)=>({i:'🪫',t:a<b?`Your afternoon energy is lower after a big lunch (${f1(a)} vs ${f1(b)}). A lighter lunch and a snack later may help.`:`Big lunches haven’t lowered your afternoon energy so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+  cmp(P.filter(d=>H(d)!=null&&H(d)<6.5).map(PE),P.filter(d=>H(d)!=null&&H(d)>=7).map(PE),.4,(a,b)=>({i:'🪫',t:a<b?`After a short night your afternoon energy drops (${f1(a)} vs ${f1(b)}).`:`Short nights haven’t hurt your afternoons so far.`,g:a<b,s:Math.abs(a-b)/.4}));
   const bkf=d=>{const E2=eatDay(d);return E2?E2.first<=660:null};
-  cmp(P.filter(d=>bkf(d)===true).map(PE),P.filter(d=>bkf(d)===false).map(PE),.4,(a,b)=>({i:'🔋',t:a>b?`Your afternoon energy is better when you eat before 11 am (${f1(a)} vs ${f1(b)}).`:`Eating later in the morning hasn’t hurt your afternoons so far.`,g:a>b,s:Math.abs(a-b)/.4}));
+  cmp(P.filter(d=>bkf(d)===true).map(PE),P.filter(d=>bkf(d)===false).map(PE),.4,(a,b)=>({i:'🪫',t:a>b?`Your afternoon energy is better when you eat before 11 am (${f1(a)} vs ${f1(b)}).`:`Eating later in the morning hasn’t hurt your afternoons so far.`,g:a>b,s:Math.abs(a-b)/.4}));
   const mwk=d=>{const S=sessions().filter(s=>s.date===d).map(wkEndMin).filter(x=>x!=null);return S.length?S.some(x=>x<720):null};
-  cmp(P.filter(d=>mwk(d)===true).map(PE),P.filter(d=>!sessions().some(s=>s.date===d)).map(PE),.4,(a,b)=>({i:'🔋',t:a>b?`Morning workouts come with better afternoon energy (${f1(a)} vs ${f1(b)}).`:`Morning workouts haven’t changed your afternoon energy so far.`,g:a>b,s:Math.abs(a-b)/.4}))}
+  cmp(P.filter(d=>mwk(d)===true).map(PE),P.filter(d=>!sessions().some(s=>s.date===d)).map(PE),.4,(a,b)=>({i:'🪫',t:a>b?`Morning workouts come with better afternoon energy (${f1(a)} vs ${f1(b)}).`:`Morning workouts haven’t changed your afternoon energy so far.`,g:a>b,s:Math.abs(a-b)/.4}))}
  const v=base.concat(out).sort((x,y)=>(y.g-x.g)||(y.s-x.s));v.__t=base.__t;v.__x=base.__x;v.__u=1;ins4C={k:ck,v};return v}catch(e){console.error(e);return base}}}
-if(typeof TIMING_ICONS!=='undefined')TIMING_ICONS.push('🌆','☕','💧','🔋');
+if(typeof TIMING_ICONS!=='undefined')TIMING_ICONS.push('🌛','☕','💧','🪫');
 
 /* monthly report: afternoon energy */
 {const _ms=monthStats;monthStats=function(m){const X=_ms.apply(this,arguments);try{const P=(st.moods||[]).filter(x=>x.d.slice(0,7)===m&&x.pe).map(x=>+x.pe);X.pe=P.length?P.reduce((a,b)=>a+b,0)/P.length:null}catch(e){}return X}}
-{const _rl=repLines;repLines=function(m,X){const L=_rl.apply(this,arguments);if(X.pe!=null){const i=L.findIndex(x=>/Mood/.test(x[0]));L.splice(i>=0?i+1:L.length,0,['🔋 Afternoon energy',`avg ${X.pe.toFixed(1)} / 5`])}return L}}
+{const _rl=repLines;repLines=function(m,X){const L=_rl.apply(this,arguments);if(X.pe!=null){const i=L.findIndex(x=>/Mood/.test(x[0]));L.splice(i>=0?i+1:L.length,0,['🪫 Afternoon energy',`avg ${X.pe.toFixed(1)} / 5`])}return L}}

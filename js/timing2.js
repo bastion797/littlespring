@@ -43,11 +43,11 @@ function slSched(days){days=days||28;const from=addD(today(),-days),L=st.sleep.f
  const mad=(A,u)=>A.reduce((a,v)=>a+Math.abs(v-u),0)/A.length;return{L,ub,uw,sdB:mad(B,ub),sdW:mad(W,uw),steady,n:L.length,shift}}
 const fmtMins=m=>{m=Math.round(Math.abs(m));const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
 function slSchedHTML(){const S=slSched();
- if(!S)return`<div class="card" id="slsched"><h3>🕰️ Your sleep schedule</h3><p class="lab" style="margin:4px 0 0">Log bedtime and wake-up for 5 nights to see your usual times and how steady they are. A steady schedule matters as much as the hours.</p></div>`;
+ if(!S)return`<div class="card" id="slsched"><h3>🌙 Your sleep schedule</h3><p class="lab" style="margin:4px 0 0">Log bedtime and wake-up for 5 nights to see your usual times and how steady they are. A steady schedule matters as much as the hours.</p></div>`;
  const pct=Math.round(S.steady/S.n*100),tone=pct>=70?'var(--ok,#5f8f5a)':pct>=40?'#C9A227':'#c2410c';
  const w=300,h=110,x=i=>58+i*(w-70)/Math.max(1,S.n-1),lo=Math.min(...S.L.map(bedM))-30,hi=Math.max(...S.L.map(x=>wakeM(x)+1440))+30,y=m=>8+(m-lo)/(hi-lo)*(h-16);
  const bars=S.L.map((n,i)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${y(bedM(n))}" y2="${y(wakeM(n)+1440)}" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round" opacity=".75"/>`).join('');
- return`<div class="card" id="slsched"><div class="ex-top"><h3>🕰️ Your sleep schedule</h3><span class="lab">last 4 weeks</span></div>
+ return`<div class="card" id="slsched"><div class="ex-top"><h3>🌙 Your sleep schedule</h3><span class="lab">last 4 weeks</span></div>
  <div class="grid" style="margin-top:6px"><div><div class="lab">Usual bedtime</div><b class="slt">${fmtHM(m2hm(S.ub))}</b></div><div><div class="lab">Usual wake-up</div><b class="slt">${fmtHM(m2hm(S.uw))}</b></div></div>
  <div style="margin-top:10px"><div class="lab">On schedule</div><b style="color:${tone}">${S.steady} of ${S.n} nights</b> <span class="lab">within 30 minutes of both</span></div>
  <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Bedtime to wake-up for each night" style="width:100%;height:auto;margin-top:8px"><g font-size="11" fill="var(--mut,#8a7a6a)"><text x="0" y="${y(S.ub)+4}">${esc(fmtHM(m2hm(S.ub)))}</text><text x="0" y="${y(S.uw+1440)+4}">${esc(fmtHM(m2hm(S.uw)))}</text></g><line x1="50" x2="${w-4}" y1="${y(S.ub)}" y2="${y(S.ub)}" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="50" x2="${w-4}" y1="${y(S.uw+1440)}" y2="${y(S.uw+1440)}" stroke="var(--line)" stroke-dasharray="4 4"/>${bars}</svg>

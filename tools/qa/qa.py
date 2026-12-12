@@ -48,6 +48,7 @@ def main():
             step(R, 'More timing connections', check_features.more_timing, b, base)
             step(R, 'Experiments and weather', check_features.lab_weather, b, base)
             step(R, 'Listening to your body', check_features.body_listen, b, base)
+            step(R, 'Seeing your progress', check_features.progress_more, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

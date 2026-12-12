@@ -4,6 +4,8 @@
 /* ================= decorations (main garden) ================= */
 const GSPOTS={pond:'Pond',path:'Path',nook:'Bench nook',tree:'Big tree',bed:'Flower bed',fence:'Fence',porch:'Cottage porch',hill:'Hilltop',corner:'Corner',sky:'Sky',visit:'Visitors',veg:'Veg patch'};
 // id, spot, name, how you get it ('shop' price | season | holiday)
+// earned in other ways than seasons and holidays: [tag label, how to earn it]
+const GEARN={lab:['Discovery','Finish an experiment in Dewey’s notebook'],sleep:['Sleep schedule','Keep your usual bedtime 5 nights in a week'],friend:['Friendship','Add a friend']};
 const GDECO=[
  ['lilypads','pond','Lily pads & frog',40],['koi','pond','Koi',90],['bridge','pond','Little bridge',160],
  ['pathlanterns','path','Path lanterns',70],['arch','path','Garden arch',220],
@@ -146,8 +148,8 @@ function vGarden(){gardenCheck();const g=gstate(),c=gstats(),L=leaves(),look=loo
  if(gArea!=='main'&&!open.some(a=>a.id===gArea))gArea='main';const cur=gArea==='main'?null:GAREAS.find(a=>a.id===gArea);
  const spotRow=k=>{const opts=GDECO.filter(d=>d[1]===k&&g.own.includes(d[0]));if(!opts.length)return'';return`<div class="gspotrow"><b>${GSPOTS[k]}</b><div class="scrollx">${opts.map(d=>`<button class="chip" data-act="gspot" data-k="${k}" data-id="${d[0]}" aria-pressed="${g.spot[k]===d[0]}">${esc(d[2])}</button>`).join('')}<button class="chip" data-act="gspot" data-k="${k}" data-id="" aria-pressed="${!g.spot[k]}">Empty</button></div></div>`};
  const shop=GDECO.filter(d=>typeof d[3]==='number'),earn=GDECO.filter(d=>typeof d[3]==='string');
- const thumb=d=>{const own=g.own.includes(d[0]),v=GDATA.layers['deco-'+d[0]];return`<div class="gitem${own?' own':''}${!own&&typeof d[3]==='string'?' locked':''}"><div class="gface"><img src="img/garden/deco-${d[0]}.webp" alt="" loading="lazy"></div><b>${esc(d[2])}</b><span class="lab">${esc(GSPOTS[d[1]])}${typeof d[3]==='string'?' · '+esc(SEASONS.includes(d[3])?LOOKN[d[3]]+' event':HOLI[d[3]]):''}</span>
-  ${own?`<span class="lab" style="font-weight:700">✓ In your garden</span>`:typeof d[3]==='number'?`<button class="pri" data-act="gbuy2" data-id="${d[0]}" ${L<d[3]?'disabled':''}>🍃 ${d[3]}</button>`:`<span class="lab">🔒 ${SEASONS.includes(d[3])?'Finish a goal in the '+LOOKN[d[3]].toLowerCase()+' event':'Visit on '+HOLI[d[3]]}</span>`}</div>`};
+ const thumb=d=>{const own=g.own.includes(d[0]),v=GDATA.layers['deco-'+d[0]];return`<div class="gitem${own?' own':''}${!own&&typeof d[3]==='string'?' locked':''}"><div class="gface"><img src="img/garden/deco-${d[0]}.webp" alt="" loading="lazy"></div><b>${esc(d[2])}</b><span class="lab">${esc(GSPOTS[d[1]])}${typeof d[3]==='string'?' · '+esc(GEARN[d[3]]?GEARN[d[3]][0]:SEASONS.includes(d[3])?LOOKN[d[3]]+' event':HOLI[d[3]]):''}</span>
+  ${own?`<span class="lab" style="font-weight:700">✓ In your garden</span>`:typeof d[3]==='number'?`<button class="pri" data-act="gbuy2" data-id="${d[0]}" ${L<d[3]?'disabled':''}>🍃 ${d[3]}</button>`:`<span class="lab">🔒 ${GEARN[d[3]]?GEARN[d[3]][1]:SEASONS.includes(d[3])?'Finish a goal in the '+LOOKN[d[3]].toLowerCase()+' event':'Visit on '+HOLI[d[3]]}</span>`}</div>`};
  $('#view').innerHTML=`<div class="wrap"><h1>Sprig’s garden</h1>
  <div class="garea-chips scrollx" role="group" aria-label="Garden areas"><button class="chip" data-act="garea" data-a="main" aria-pressed="${gArea==='main'}">🏡 Garden</button>${open.map(a=>`<button class="chip" data-act="garea" data-a="${a.id}" aria-pressed="${gArea===a.id}">${esc(a.n)}</button>`).join('')}${locked.length?`<span class="lab" style="align-self:center;white-space:nowrap">+${locked.length} to discover</span>`:''}</div>
  <div class="gscroll" id="gscroll">${cur?areaPanel(cur,c):mainPanel()}</div>

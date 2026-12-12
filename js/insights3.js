@@ -20,8 +20,8 @@ let ins3Gen=0,ins3C=null;{const _s=save;save=function(){ins3Gen++;insCache=null;
  const off=Object.fromEntries(D.map(d=>[d,slOff(d)]));const on=d=>slSteady(off[d]),offs=d=>slOffSched(off[d]);
  const f1=v=>v.toFixed(1);
  // 1. sleep schedule → mood, energy, how rested
- cmp(D.filter(d=>on(d)&&M(d)).map(M),D.filter(d=>offs(d)&&M(d)).map(M),.4,(a,b)=>({i:'🕰️',t:a>b?`Your mood is better after nights on your usual schedule (${f1(a)} vs ${f1(b)} out of 5) than after nights an hour or more off.`:`Nights off your usual schedule haven’t lowered your mood so far.`,g:a>b,s:Math.abs(a-b)/.4+.3}));
- cmp(D.filter(d=>on(d)&&E(d)).map(E),D.filter(d=>offs(d)&&E(d)).map(E),.4,(a,b)=>({i:'🕰️',t:a>b?`You have more energy after nights on your usual schedule (${f1(a)} vs ${f1(b)} out of 5).`:`Nights off your usual schedule haven’t cost you energy so far.`,g:a>b,s:Math.abs(a-b)/.4+.3}));
+ cmp(D.filter(d=>on(d)&&M(d)).map(M),D.filter(d=>offs(d)&&M(d)).map(M),.4,(a,b)=>({i:'🌙',t:a>b?`Your mood is better after nights on your usual schedule (${f1(a)} vs ${f1(b)} out of 5) than after nights an hour or more off.`:`Nights off your usual schedule haven’t lowered your mood so far.`,g:a>b,s:Math.abs(a-b)/.4+.3}));
+ cmp(D.filter(d=>on(d)&&E(d)).map(E),D.filter(d=>offs(d)&&E(d)).map(E),.4,(a,b)=>({i:'🌙',t:a>b?`You have more energy after nights on your usual schedule (${f1(a)} vs ${f1(b)} out of 5).`:`Nights off your usual schedule haven’t cost you energy so far.`,g:a>b,s:Math.abs(a-b)/.4+.3}));
  cmp(D.filter(d=>on(d)&&Q(d)).map(Q),D.filter(d=>offs(d)&&Q(d)).map(Q),.4,(a,b)=>({i:'🛏️',t:a>b?`You wake up more rested when you keep your usual bedtime and wake-up (${f1(a)} vs ${f1(b)} out of 5).`:`Shifting your schedule hasn’t made you feel less rested so far.`,g:a>b,s:Math.abs(a-b)/.4+.2}));
  // sleeping in specifically (woke an hour+ later than usual)
  cmp(D.filter(d=>off[d]&&off[d].wake>=60&&(M(d)||E(d))).map(d=>E(d)||M(d)),D.filter(d=>on(d)&&(M(d)||E(d))).map(d=>E(d)||M(d)),.4,(a,b)=>({i:'⏰',t:a<b?`Sleeping in an hour or more past your usual wake-up comes with lower energy (${f1(a)} vs ${f1(b)}), even with the extra sleep.`:`Sleeping in hasn’t made you feel worse so far.`,g:a<b,s:Math.abs(a-b)/.4}));
@@ -64,7 +64,7 @@ let ins3Gen=0,ins3C=null;{const _s=save;save=function(){ins3Gen++;insCache=null;
 
 /* the symptom finder also looks at timing and your cycle */
 {const _sf=symFactors;symFactors=function(day){const f=_sf.apply(this,arguments);try{if(lateEat(addD(day,-1))===true)f.add('🌙 eating close to bedtime the night before');
- if(slOffSched(slOff(day)))f.add('🕰️ a night off your usual schedule');if(cyPhaseOn(day)==='pre')f.add('🌸 the week before your period')}catch(e){}return f}}
+ if(slOffSched(slOff(day)))f.add('🌙 a night off your usual schedule');if(cyPhaseOn(day)==='pre')f.add('🌸 the week before your period')}catch(e){}return f}}
 
 /* ---------- Body › Care: how's your body today ---------- */
 function bodyTodayHTML(){const d=today(),N=healthNotes().find(x=>x.d===d),past=healthNotes().filter(x=>x.d<d&&x.n).sort((a,b)=>a.d<b.d?1:-1).slice(0,14);
@@ -80,7 +80,7 @@ document.addEventListener('submit',ev=>{if(ev.target.id!=='hnf')return;ev.preven
  if(x){x.n=v;x.t=nowHM()}else L.push({id:nid(),d,n:v,t:nowHM()});save();render();toast('Note saved')},true);
 
 /* ---------- the weekly check-in and week in review use timing too ---------- */
-const TIMING_ICONS=['🕰️','⏰','🛏️','🍽️','⚖️','⏱️','🍳','🌸','🩺'];
+const TIMING_ICONS=['🌙','⏰','🛏️','🍽️','⚖️','⏱️','🍳','🌸','🩺'];
 {const _rd=recapData;recapData=function(ws,we){const R=_rd.apply(this,arguments);try{const D=[];for(let i=0;i<7;i++)D.push(addD(ws,i));
  const O=D.map(d=>slOff(d)).filter(Boolean);R.schedN=O.length;R.schedOn=O.filter(o=>Math.abs(o.bed)<=30&&Math.abs(o.wake)<=30).length;
  const LE=D.map(lateEat).filter(v=>v!=null);R.eatN=LE.length;R.lateN=LE.filter(Boolean).length;
@@ -94,7 +94,7 @@ const TIMING_ICONS=['🕰️','⏰','🛏️','🍽️','⚖️','⏱️','🍳'
 {const _wp=wgProgress;wgProgress=function(g){if(g.k!=='sched'&&g.k!=='lateeat')return _wp.apply(this,arguments);const D=[];for(let i=0;i<7;i++)D.push(addD(g.ws,i));
  if(g.k==='sched')return D.filter(d=>{const o=slOff(d);return o&&Math.abs(o.bed)<=30&&Math.abs(o.wake)<=30}).length;return D.filter(d=>lateEat(d)===false).length}}
 {const _ci=checkinHTML;checkinHTML=function(){const h=_ci.apply(this,arguments);if(!h)return h;try{const {ws,we}=recapWeek(),R=recapData(ws,we),L=[];
- if(R.schedN)L.push(`🕰️ On your usual sleep schedule ${R.schedOn} of ${R.schedN} nights${R.eatN?`, ate close to bedtime on ${R.lateN} of ${R.eatN} days`:''}.`);
+ if(R.schedN)L.push(`🌙 On your usual sleep schedule ${R.schedOn} of ${R.schedN} nights${R.eatN?`, ate close to bedtime on ${R.lateN} of ${R.eatN} days`:''}.`);
  else if(R.eatN)L.push(`🍽️ Ate close to bedtime on ${R.lateN} of ${R.eatN} days.`);
  if(R.timingTip)L.push('🔗 '+R.timingTip);
  return L.length?h.replace('</ul>',L.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'):h}catch(e){return h}}}
@@ -105,6 +105,6 @@ const TIMING_ICONS=['🕰️','⏰','🛏️','🍽️','⚖️','⏱️','🍳'
  X.bedU=B.length>=3?tmMed(B.map(bedM)):null;X.wakeU=B.length>=3?tmMed(B.map(wakeM)):null;
  const E=D.map(d=>[d,eatDay(d)]).filter(x=>x[1]);X.eatN=E.length;X.first=E.length>=3?tmMed(E.map(x=>x[1].first)):null;X.last=E.length>=3?tmMed(E.map(x=>x[1].last)):null;X.lateN=D.filter(d=>lateEat(d)===true).length}catch(e){}return X}}
 {const _rl=repLines;repLines=function(m,X){const L=_rl.apply(this,arguments);try{const i=L.findIndex(x=>/Sleep/.test(x[0]));const add=[];
- if(X.bedU!=null)add.push(['🕰️ Usual bedtime',fmtHM(m2hm(X.bedU))],['🕰️ Usual wake-up',fmtHM(m2hm(X.wakeU))]);if(X.schedN)add.push(['🕰️ Nights on schedule',`${X.schedOn} of ${X.schedN}`]);
+ if(X.bedU!=null)add.push(['🌙 Usual bedtime',fmtHM(m2hm(X.bedU))],['🌙 Usual wake-up',fmtHM(m2hm(X.wakeU))]);if(X.schedN)add.push(['🌙 Nights on schedule',`${X.schedOn} of ${X.schedN}`]);
  if(X.first!=null)add.push(['⏱️ Usual first meal',fmtHM(m2hm(X.first))],['⏱️ Usual last meal',fmtHM(m2hm(X.last))]);if(X.eatN)add.push(['🌙 Late meals',`${X.lateN} of ${X.eatN} days`]);
  L.splice(i>=0?i+1:L.length,0,...add)}catch(e){}return L}}

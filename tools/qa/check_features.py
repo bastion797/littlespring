@@ -191,10 +191,11 @@ def phone(R, browser, base, quick=False):
     R.check('“I’m back” ends vacation and reminders come back', not ev("vacNow()") and ev("natPlan().length") == nb)
 
     R.sec('Sleeping time (phone)')
-    r = ev("""(()=>{const R={};const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
+    # with no sleep history Sprig follows the bedtime setting (with sleep history he follows your usual schedule: see 'Seeing your progress')
+    r = ev("""(()=>{const R={},S0=st.sleep;st.sleep=[];const D=Date;const at=(h,m)=>{const t=new D();t.setHours(h,m,0,0);return t.getTime()};const real=D.now;
       const test=(h,m,bed)=>{st.settings.bedT=bed;const T=at(h,m);window.Date=class extends D{constructor(...a){super(...(a.length?a:[T]))}static now(){return T}};const v=lsNight();window.Date=D;return v};
-      R.a=test(1,0,'23:00');R.b=test(12,0,'23:00');R.c=test(22,0,'21:30');R.d=test(7,0,'21:30');R.e=test(23,30,'23:00');delete st.settings.bedT;return R})()""")
-    R.check('sleeping time follows your bedtime until 6 AM', r == {'a': True, 'b': False, 'c': True, 'd': False, 'e': True}, r)
+      R.a=test(1,0,'23:00');R.b=test(12,0,'23:00');R.c=test(22,0,'21:30');R.d=test(7,0,'21:30');R.e=test(23,30,'23:00');delete st.settings.bedT;st.sleep=S0;return R})()""")
+    R.check('with no sleep logged yet, sleeping time follows your bedtime setting until 6 AM', r == {'a': True, 'b': False, 'c': True, 'd': False, 'e': True}, r)
     ev("window.__night=lsNight;lsNight=()=>true"); ev("helperEl();helperPose()"); pg.wait_for_timeout(100); h = ev("document.querySelector('#sprighelper .sh-sprig img').src.split('/').pop()")
     show(pg, "go('garden')"); pg.wait_for_timeout(1800)
     r = ev("[" + repr(h) + ",(document.querySelector('.gdewey')||{}).src,(document.querySelector('.gsprig2 .s-idle')||{}).src]")
@@ -984,7 +985,7 @@ def lab_weather(R, browser, base):
       GD().own=GD().own.filter(k=>k!=='discovery');save()})()""")
     show(pg, "hubMode='over';go('hub')", 500)
     R.check('after 14 days the experiment finishes and shows what changed (mood, energy, sleep better)', ev("(()=>{const x=exps()[0];return x.status==='done'&&x.res.rows.filter(r=>r.better===1).length>=3})()"), ev("JSON.stringify(exps()[0].res)"))
-    R.check('…and a discovery flower grows in Sprig’s garden', ev("GD().own.includes('discovery')&&!!GI('discovery')"))
+    R.check('…and a discovery flower grows in Sprig’s garden', ev("GD().own.includes('discovery')&&!!GD2('discovery')&&!!GDATA.layers['deco-discovery']"))
     pg.evaluate("document.querySelector('#labcard').scrollIntoView()"); pg.screenshot(path=str(OUT / 'lab-done.png'))
     # Today asks when the logs can't tell
     ev("(()=>{exps().push({id:'x2',k:'wind',name:'Bedtime yoga or breathing',start:addD(today(),-2),days:14,status:'on',log:{}});save()})()")
@@ -1065,4 +1066,61 @@ def body_listen(R, browser, base):
     ev("document.querySelector('[data-act=apptx]').click()")
     R.check('…and closes', ev("!document.getElementById('apptsum')"))
     R.check('the exercise “how did it feel” buttons still work during a workout (no clash with emotion words)', 'a===\'feel\'' in (ROOT / 'js/training.js').read_text() and 'data-act^=feel' not in (ROOT / 'js/feel2.js').read_text())
+    R.check('no errors', not errs, errs); ctx.close()
+
+
+def progress_more(R, browser, base):
+    """Year in Pixels, On this day, schedule garden, water drops, weekly letter, nutrient finder, fasting extras, adaptive target (12.69, 12.70)."""
+    R.sec('Seeing your progress (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("""(()=>{st.moods=st.moods||[];for(let i=1;i<=40;i++){const d=addD(today(),-i);if(!st.moods.some(m=>m.d===d))st.moods.push({d,m:1+i%5,e:3})}
+      const y=addD(today(),-365),m=y.slice(0,7);(st.logs[m]=st.logs[m]||[]).push({id:'otd',t:new Date(y+'T18:00').getTime(),date:y,routine:'Full body',dur:30,ex:[]});save()})()""")
+    show(pg, "mindMode='mood';go('mind')", 500)
+    R.check('Mind › Mood shows a Year in Pixels with Mood, Energy, Sleep and Movement', ev("!!document.querySelector('#pixcard svg rect')&&document.querySelectorAll('#pixcard [data-act=pixm]').length===4"))
+    pg.evaluate("document.querySelector('#pixcard').scrollIntoView()"); pg.screenshot(path=str(OUT / 'pixels.png'))
+    show(pg, "hubMode='over';go('hub')", 500)
+    R.check('Hub › Overview shows what you did a year ago today', ev("(()=>{const c=document.getElementById('otdcard');return !!c&&/A year ago today/.test(c.textContent)&&/Full body/.test(c.textContent)})()"))
+    # Sprig sleeps on your schedule
+    ev("""(()=>{st.sleep=[];for(let i=1;i<=10;i++)st.sleep.push({id:'q'+i,d:addD(today(),-i),bed:'01:00',wake:'09:00',h:8});save();
+      Date.prototype._gh=Date.prototype.getHours;Date.prototype._gm=Date.prototype.getMinutes;Date.prototype.getHours=function(){return 23};Date.prototype.getMinutes=function(){return 30}})()""")
+    R.check('Sprig stays awake until your usual bedtime (1 am), even at 11:30 pm', ev("lsNight()===false"))
+    ev("(()=>{Date.prototype.getHours=function(){return 2}})()")
+    R.check('…and is asleep after it', ev("lsNight()===true"))
+    ev("(()=>{Date.prototype.getHours=Date.prototype._gh;Date.prototype.getMinutes=Date.prototype._gm})()")
+    # night-blooming flowers
+    ev("""(()=>{st.sleep=[];const ws=addD(wkStart(today()),-7);for(let i=-14;i<7;i++){const d=addD(ws,i);st.sleep.push({id:'n'+i,d,bed:'23:00',wake:'07:00',h:8})}GD().own=GD().own.filter(k=>k!=='moonflower');save();moonCheck()})()""")
+    R.check('a week with 5+ nights on your usual schedule grows night-blooming flowers', ev("GD().own.includes('moonflower')"))
+    # water drop
+    show(pg, "go('home')", 400)
+    ev("waterAdd(1);save()")
+    R.check('each glass of water sends a drop to Sprig', ev("!!document.querySelector('.wdrop')"))
+    # letter
+    ev("(()=>{recapShow=()=>true;delete st.settings.ciSeen;document.getElementById('view').innerHTML='<div class=wrap>'+checkinHTML()+'</div>'})()")
+    ev("document.querySelector('[data-act=letteropen]').click()"); pg.wait_for_timeout(250)
+    R.check('the weekly check-in opens Sprig’s letter, signed by Sprig', ev("(()=>{const o=document.getElementById('letterov');return !!o&&/Love,/.test(o.textContent)&&/Sprig/.test(o.textContent)})()"))
+    pg.screenshot(path=str(OUT / 'letter.png'))
+    ev("document.querySelector('[data-act=letterx]').click()")
+    # nutrient finder
+    ev("(()=>{st.food.push({id:'nf1',d:addD(today(),-2),n:'Lentil soup',k:300,p:18,fb:12,ml:'lunch'},{id:'nf2',d:addD(today(),-3),n:'White rice',k:200,p:4,fb:1,ml:'dinner'});save()})()")
+    show(pg, "foodDay=null;go('food')", 500)
+    ev("document.querySelector('[data-act=nfk][data-k=fb]').click()"); pg.wait_for_timeout(250)
+    R.check('Eat › Food log: “Find foods high in fiber” lists foods you already eat (lentil soup first) and recipes', ev("(()=>{const n=document.querySelector('.nfind');return !!n&&/Lentil soup/.test(n.textContent)&&n.textContent.indexOf('Lentil soup')<(n.textContent.indexOf('White rice')<0?1e9:n.textContent.indexOf('White rice'))&&/Recipes/.test(n.textContent)})()"))
+    # fasting extras
+    ev("(()=>{st.fast={start:null,hist:[]};const d=today();st.food=st.food.filter(f=>f.d!==d);st.food.push({id:'lm',d,n:'Dinner',k:600,p:30,ml:'dinner',at:'00:05'});save()})()")
+    show(pg, "foodDay=null;go('food')", 500)
+    R.check('the fasting timer offers “Since my last meal”', ev("[...document.querySelectorAll('[data-act=faststart]')].some(b=>/Since my last meal/.test(b.textContent))"))
+    ev("(()=>{st.fast.start=Date.now()-3600e3;save()})()")
+    R.check('…and plans a phone notification when you reach your goal', ev("natPlan().some(n=>n.key==='fast')"))
+    ev("(()=>{st.fast.start=null;save()})()")
+    # adaptive target
+    ev("""(()=>{st.settings.kcalT=2000;for(let i=1;i<=28;i++){const d=addD(today(),-i);st.food=st.food.filter(f=>f.d!==d);st.food.push({id:'ad'+i,d,n:'Meals',k:2600,p:120,ml:'lunch'})}
+      st.weights=[];for(let i=0;i<5;i++)st.weights.push({d:addD(today(),-27+i*6),w:200-i*0.25});save()})()""")
+    est = ev("adaptEstimate()")
+    R.check('adaptive target: estimates your real burn from food and weight trend (2,600 kcal eaten while losing a little → more than 2,600)', bool(est.get('ok')) and est['est'] > 2600, est)
+    show(pg, "go('me')", 400)
+    ev("document.querySelectorAll('#view details').forEach(d=>d.open=true)"); pg.wait_for_timeout(200)
+    R.check('Me › Goals has “Adjust my calorie target each week”, off by default', ev("!!document.getElementById('adapton')&&!document.getElementById('adapton').checked"))
+    ev("(()=>{const c=document.getElementById('adapton');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(200)
+    R.check('…turning it on moves the calorie target to match', ev("+st.settings.kcalT>2000"), ev("st.settings.kcalT"))
     R.check('no errors', not errs, errs); ctx.close()

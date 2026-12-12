@@ -47,5 +47,5 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act^
  if(a==='apptprint'){if(typeof NATIVE!=='undefined'&&NATIVE)nat('LSExtras','print',{title:'Health summary'});else window.print();return}});
 document.addEventListener('change',e=>{if(!apptOpen)return;if(e.target.id==='apfrom'||e.target.id==='apto'){const f=$('#apfrom').value,t2=$('#apto').value;if(f&&t2){apptOpen={from:f<=t2?f:t2,to:f<=t2?t2:f};apptShow()}}});
 // the button lives in Care, under "How's your body today?"
-{const _b=bodyTodayHTML;bodyTodayHTML=function(){const h=_b.apply(this,arguments);return h.replace(/<\/div>$/,`<button style="margin-top:10px" data-act="apptopen">📋 Appointment summary</button></div>`)}}
+{const _b=bodyTodayHTML;bodyTodayHTML=function(){const h=_b.apply(this,arguments);return h.replace(/<\/div>$/,`<button style="margin-top:10px" data-act="apptopen">🗂️ Appointment summary</button></div>`)}}
 window.addEventListener('popstate',()=>{if(apptOpen){apptOpen=null;apptShow()}});

@@ -29,17 +29,17 @@ let ins5C=null;
  const mo=d=>(st.moods||[]).find(x=>x.d===d)||{},M=d=>+mo(d).m||null,E=d=>+mo(d).e||null,H=d=>{const x=st.sleep.find(s=>s.d===addD(d,1));return x?+x.h:null},f1=v=>v.toFixed(1);
  const hot=d=>wxHot(W[d]),rain=d=>W[d]?W[d].rain>=2:null,drop=d=>wxDrop(d);
  if(Object.keys(W).length>=7){
-  cmp(D.filter(d=>hot(d)===true&&M(d)).map(M),D.filter(d=>hot(d)===false&&M(d)).map(M),.4,(a,b)=>({i:'🌡️',t:a<b?`Your mood is lower on hot days (${f1(a)} vs ${f1(b)} out of 5).`:`Hot days lift your mood (${f1(a)} vs ${f1(b)} out of 5).`,g:true,s:Math.abs(a-b)/.4}));
-  cmp(D.filter(d=>hot(d)===true&&H(d)!=null).map(H),D.filter(d=>hot(d)===false&&H(d)!=null).map(H),.3,(a,b)=>({i:'🌡️',t:a<b?`You sleep about ${Math.round((b-a)*60)} minutes less on hot nights. A cooler bedroom may help.`:`Hot nights haven’t cut your sleep so far.`,g:a<b,s:Math.abs(a-b)/.3}));
-  cmp(D.filter(d=>rain(d)===true&&M(d)).map(M),D.filter(d=>rain(d)===false&&M(d)).map(M),.4,(a,b)=>({i:'🌧️',t:a<b?`Rainy days come with a lower mood (${f1(a)} vs ${f1(b)}). Daylight lamps or a walk between showers may help.`:`Rainy days haven’t lowered your mood so far.`,g:a<b,s:Math.abs(a-b)/.4}));
-  cmp(D.filter(d=>rain(d)===true&&E(d)).map(E),D.filter(d=>rain(d)===false&&E(d)).map(E),.4,(a,b)=>({i:'🌧️',t:a<b?`Your energy is lower on rainy days (${f1(a)} vs ${f1(b)}).`:`Rain hasn’t lowered your energy so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+  cmp(D.filter(d=>hot(d)===true&&M(d)).map(M),D.filter(d=>hot(d)===false&&M(d)).map(M),.4,(a,b)=>({i:'☀️',t:a<b?`Your mood is lower on hot days (${f1(a)} vs ${f1(b)} out of 5).`:`Hot days lift your mood (${f1(a)} vs ${f1(b)} out of 5).`,g:true,s:Math.abs(a-b)/.4}));
+  cmp(D.filter(d=>hot(d)===true&&H(d)!=null).map(H),D.filter(d=>hot(d)===false&&H(d)!=null).map(H),.3,(a,b)=>({i:'☀️',t:a<b?`You sleep about ${Math.round((b-a)*60)} minutes less on hot nights. A cooler bedroom may help.`:`Hot nights haven’t cut your sleep so far.`,g:a<b,s:Math.abs(a-b)/.3}));
+  cmp(D.filter(d=>rain(d)===true&&M(d)).map(M),D.filter(d=>rain(d)===false&&M(d)).map(M),.4,(a,b)=>({i:'🌈',t:a<b?`Rainy days come with a lower mood (${f1(a)} vs ${f1(b)}). Daylight lamps or a walk between showers may help.`:`Rainy days haven’t lowered your mood so far.`,g:a<b,s:Math.abs(a-b)/.4}));
+  cmp(D.filter(d=>rain(d)===true&&E(d)).map(E),D.filter(d=>rain(d)===false&&E(d)).map(E),.4,(a,b)=>({i:'🌈',t:a<b?`Your energy is lower on rainy days (${f1(a)} vs ${f1(b)}).`:`Rain hasn’t lowered your energy so far.`,g:a<b,s:Math.abs(a-b)/.4}));
   const SY=st.symptoms||[],logged=D.filter(d=>st.food.some(f=>f.d===d)||st.sleep.some(s=>s.d===d)||M(d));
   [...new Set(SY.map(s=>s.k))].forEach(k=>{const hit=new Set(SY.filter(s=>s.k===k).map(s=>s.d));if([...hit].filter(d=>D.includes(d)).length<3)return;
    const yes=logged.filter(d=>drop(d)===true),no=logged.filter(d=>drop(d)===false);if(yes.length<3||no.length<3)return;const wy=yes.filter(d=>hit.has(d)).length,wn=no.filter(d=>hit.has(d)).length,ry=wy/yes.length,rn=wn/no.length;
    if(wy>=2&&ry-rn>=.2&&ry>=1.5*rn)out.push({i:'🌬️',t:`${k} showed up on ${wy} of ${yes.length} days when the air pressure dropped, compared with ${wn} of ${no.length} other days.`,g:true,s:(ry-rn)/.2})})}
  const v=base.concat(out).sort((x,y)=>(y.g-x.g)||(y.s-x.s));v.__t=base.__t;v.__x=base.__x;v.__u=base.__u;v.__w=1;ins5C={k:ck,v};return v}catch(e){console.error(e);return base}}}
-if(typeof TIMING_ICONS!=='undefined')TIMING_ICONS.push('🌡️','🌧️','🌬️');
-{const _sf=symFactors;symFactors=function(day){const f=_sf.apply(this,arguments);try{if(wxDrop(day))f.add('🌬️ a drop in air pressure');if(wxHot(wxDays()[day]))f.add('🌡️ a hot day');
+if(typeof TIMING_ICONS!=='undefined')TIMING_ICONS.push('☀️','🌈','🌬️');
+{const _sf=symFactors;symFactors=function(day){const f=_sf.apply(this,arguments);try{if(wxDrop(day))f.add('🌬️ a drop in air pressure');if(wxHot(wxDays()[day]))f.add('☀️ a hot day');
  const fl=dayFlags()[addD(day,-1)]||{};if(fl.drink===1)f.add('🍷 alcohol the day before');if(fl.caf===1)f.add('☕ late caffeine the day before')}catch(e){}return f}}
 
 /* ---------- tomorrow's forecast ---------- */
