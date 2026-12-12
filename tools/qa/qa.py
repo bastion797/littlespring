@@ -45,6 +45,7 @@ def main():
             step(R, 'Encouraging messages', check_features.cheers, b, base)
             step(R, 'Checkups and medical records', check_features.care_records, b, base)
             step(R, 'Timing and Connections', check_features.timing, b, base)
+            step(R, 'More timing connections', check_features.more_timing, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

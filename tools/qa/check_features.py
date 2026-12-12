@@ -917,3 +917,46 @@ def timing(R, browser, base):
     R.check('the monthly report lists sleep schedule and meal timing', any('Nights on schedule' in x for x in rl) and any('Usual last meal' in x for x in rl), rl)
     R.check('daily health notes are part of Health records in Privacy (export and delete)', ev("PRIV.find(p=>p[0]==='health')[3].includes('daily health notes')"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def more_timing(R, browser, base):
+    """Workout, caffeine and water timing and the afternoon energy check-in (12.66)."""
+    R.sec('More timing connections (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    # water times
+    ev("(()=>{delete st.water[today()];delete (st.waterT||{})[today()];waterAdd(1);waterAdd(1);waterAdd(-1);save()})()")
+    R.check('each glass of water logged today records its time (and taking one back removes it)', ev("(waterT()[today()]||[]).length===1&&/^\\d\\d:\\d\\d$/.test(waterT()[today()][0])"))
+    # afternoon energy check-in
+    ev("(()=>{Date.prototype._gh=Date.prototype.getHours;Date.prototype.getHours=function(){return 15}})()")
+    ev("st.moods=(st.moods||[]).filter(m=>m.d!==today());save()")
+    show(pg, "go('home');setTimeout(()=>qaOpen('mood'),20)", 500)
+    R.check('from noon the mood check-in also asks about afternoon energy', ev("!!document.querySelector('#qa [data-act=peset]')"))
+    pg.screenshot(path=str(OUT / 'timing-afternoon.png'))
+    ev("document.querySelector('#qa [data-act=peset][data-v=\"2\"]').click()")
+    R.check('…and saves it with the time, even without a morning check-in', ev("(()=>{const m=st.moods.find(x=>x.d===today());return !!m&&m.pe===2&&/^\\d\\d:\\d\\d$/.test(m.pet||'')})()"))
+    ev("qaClose&&qaClose()")
+    ev("st.moods=st.moods.filter(m=>m.d!==today());save()")
+    R.check('Sprig asks about afternoon energy between 2 and 6 pm', ev("sprigTips().some(x=>x.id==='pe')"))
+    ev("(()=>{Date.prototype.getHours=Date.prototype._gh})()")
+    # seeded connections
+    ev("""(()=>{st.sleep=[];st.moods=[];st.food=[];st.logs={};st.waterT={};st.water={};
+     const at=(d,hm)=>new Date(d+'T'+hm+':00').getTime();
+     for(let i=1;i<=45;i++){const d=addD(today(),-i),nd=addD(d,1),lateW=i%3===0,lateC=i%4===0,eveWater=i%5===0,bigL=i%2===0;
+      const s={id:'w'+i,t:at(d,lateW?'22:15':'07:30'),date:d,routine:'Run',dur:30,ex:[],cardio:{kind:'Run',min:30}};const m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push(s);
+      st.food.push({id:'c'+i,d,n:'Coffee',k:5,p:0,cf:95,ml:'drink',at:lateC?'17:30':'08:00'});
+      st.food.push({id:'b'+i,d,n:'Toast',k:300,p:8,ml:'breakfast',at:'08:00'});st.food.push({id:'l'+i,d,n:'Burrito',k:bigL?950:450,p:20,ml:'lunch',at:'12:30'});
+      st.waterT[d]=eveWater?['08:00','19:00','20:00','21:00']:['08:00','10:00','12:00','19:00'];st.water[d]=4;
+      const bad=lateW||lateC||eveWater;st.sleep.push({id:'s'+i,d:nd,bed:'23:00',wake:'07:00',h:bad?6.6:7.6,q:bad?2:4,rated:1,wk:bad?3:0});
+      st.moods.push({d,m:4,e:4,pe:bigL?2:4})}
+     save();return 1})()""")
+    L = ev("insights().map(x=>x.t)")
+    has = lambda s: any(s in t for t in L)
+    R.check('Connections: workouts that end close to bedtime → that night’s sleep', has('after workouts that end within 3 hours of bed') or has('after late workouts'), L[:10])
+    R.check('Connections: caffeine past your cutoff → how rested you wake', has('less rested after caffeine past your cutoff'), L)
+    R.check('Connections: water after 6 pm → waking up at night', has('a lot of your water comes after 6 pm'), L)
+    R.check('Connections: afternoon energy dips and big lunches', has('energy usually drops in the afternoon') and has('lower after a big lunch'), L)
+    R.check('caffeine timing uses the “time eaten” you set', ev("cafLate(addD(today(),-4))>0&&cafLate(addD(today(),-1))===0"))
+    rl = ev("repLines(prevMonth(today().slice(0,7)),monthStats(prevMonth(today().slice(0,7)))).map(x=>x[0])")
+    R.check('the monthly report shows afternoon energy', any('Afternoon energy' in x for x in rl), rl)
+    R.check('no errors', not errs, errs); ctx.close()
