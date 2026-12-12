@@ -24,5 +24,22 @@ with sync_playwright() as p:
         show(pg, nav, 600); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); pg.wait_for_timeout(300)
         for t in pg.evaluate(COL):
             if t not in D and not shown_translated(t): miss.setdefault(t, label)
+    # screens that aren't pages: Connections with timing, the weekly check-in, the week in review and a food's details
+    import sys as _s; _s.path.insert(0, str(ROOT / 'tools/qa')); import check_features as CF
+    pg.evaluate(CF.SEED_TIMING)
+    pg.evaluate("""(()=>{recapShow=()=>true;delete st.settings.ciSeen;document.getElementById('view').innerHTML='<div>'+insights().map(x=>'<p>'+esc(x.t)+'</p>').join('')+checkinHTML()+wgSuggest().map(g=>'<p>'+esc(g.t)+'</p>').join('')+'</div>'})()"""); pg.wait_for_timeout(500)
+    for t in pg.evaluate(COL):
+        if t not in D and not shown_translated(t): miss.setdefault(t, 'Connections and check-in')
+    pg.evaluate("recapOpen()")
+    for i in range(12):
+        pg.wait_for_timeout(300)
+        for t in pg.evaluate(COL):
+            if t not in D and not shown_translated(t): miss.setdefault(t, 'Week in review')
+        pg.evaluate("if(RC&&RC.i<RC.slides.length-1){RC.i++;recapDraw()}")
+    pg.evaluate("recapClose()")
+    show(pg, "go('food')", 500)
+    pg.evaluate("(()=>{const f=st.food.find(x=>x.d===today())||st.food[st.food.length-1];foodDay=f.d;fdOpen[f.ml]=true;render();document.querySelector(`[data-act=fedit][data-id='${f.id}']`).click()})()"); pg.wait_for_timeout(500)
+    for t in pg.evaluate(COL):
+        if t not in D and not shown_translated(t): miss.setdefault(t, 'Food details')
 print(len(miss), 'strings still in English')
 (ROOT / f'tools/i18n/{lang}-missing.json').write_text(json.dumps(miss, ensure_ascii=False, indent=0))

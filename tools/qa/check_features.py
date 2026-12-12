@@ -844,3 +844,76 @@ def care_records(R, browser, base):
     pg.fill('#vpass', 'green teapot fridays'); pg.click('#vault button.pri'); pg.wait_for_timeout(2500)
     R.check('importing the copy brings everything back, opened with its passcode', ev("!!vKey&&vRecs.length===1&&vRecs[0].files.length===2"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+SEED_TIMING = """(()=>{
+st.sleep=[];st.moods=[];st.food=[];st.weights=[];st.symptoms=[];st.habits={};
+for(let i=1;i<=50;i++){const d=addD(today(),-i),offn=i%4===0,late=i%3===0,pd=addD(d,-1);
+ st.sleep.push({id:'s'+i,d,bed:offn?'01:30':'23:00',wake:offn&&i%8===0?'09:45':'07:00',h:offn?(i%8===0?8.25:5.5):8,q:offn?2:4});
+ st.moods.push({d,m:offn?2:4,e:offn?2:4});
+ st.food.push({id:'fa'+i,d:pd,n:'Oats',k:300,p:10,ml:'breakfast',at:'08:00'});st.food.push({id:'fb'+i,d:pd,n:'Pasta',k:700,p:20,ml:'dinner',at:late?'23:40':'18:30'});
+ if(offn)st.symptoms.push({id:'y'+i,d,k:'Headache',sev:1})}
+st.sleep.forEach(x=>{const pd=addD(x.d,-1);st.weights.push({d:x.d,w:180+(st.food.some(f=>f.d===pd&&f.at==='23:40')?1.2:0)})});
+save();return 1})()"""
+
+
+def timing(R, browser, base):
+    """Timing in Connections (12.65): sleep schedule, meal timing, cycle, symptoms and daily health notes."""
+    R.sec('Timing and Connections (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    # time stamps
+    ev("(()=>{st.moods=(st.moods||[]).filter(m=>m.d!==today());moodSet('m',4);moodSet('e',3);st.weights=st.weights.filter(w=>w.d!==today());st.weights.push({d:today(),w:181});save()})()")
+    R.check('a mood and energy check-in records the time you tapped it', ev("(()=>{const m=st.moods.find(x=>x.d===today());return /^\\d\\d:\\d\\d$/.test(m.mt||'')&&/^\\d\\d:\\d\\d$/.test(m.et||'')})()"))
+    R.check('a weigh-in records the time it was saved', ev("/^\\d\\d:\\d\\d$/.test(st.weights.find(w=>w.d===today()).t||'')"))
+    R.check('a food logged later than its meal uses the usual meal time, and a set “time eaten” wins', ev(
+        "(()=>{const d=today(),late=new Date(d+'T20:30').getTime();return eatMin({d,ml:'lunch',t:late})===750&&eatMin({d,ml:'lunch',t:late,at:'13:05'})===785&&eatMin({d,ml:'snack',t:new Date(d+'T16:10').getTime()})===970})()"))
+    # food editor time field
+    show(pg, "go('food')")
+    fid = ev("(()=>{const f=st.food.find(x=>x.d===today());fdOpen[f.ml]=true;render();return f.id})()")
+    ev(f"document.querySelector(\"[data-act=fedit][data-id='{fid}']\").click()"); pg.wait_for_timeout(250)
+    R.check('a food’s details have a “Time eaten” box', ev("!!document.querySelector('#feat')"))
+    pg.evaluate("document.querySelector('#feat').scrollIntoView({block:'center'})"); pg.screenshot(path=str(OUT / 'timing-food.png'))
+    ev("document.querySelector('#feat').value='07:15'"); ev("document.querySelector('[data-act=fesave]').click()"); pg.wait_for_timeout(200)
+    R.check('…and saving it keeps that time', ev(f"st.food.find(f=>f.id==='{fid}').at") == '07:15')
+    # connections from seeded data
+    ev(SEED_TIMING)
+    L = ev("insights().map(x=>x.t)")
+    has = lambda s: any(s in t for t in L)
+    R.check('Connections: mood after nights on your usual schedule vs an hour or more off', has('nights on your usual schedule'), L[:6])
+    R.check('Connections: sleeping in past your usual wake-up', has('Sleeping in an hour or more'), L[:8])
+    R.check('Connections: next-morning weight after eating close to bedtime (explained as food and water)', has('higher the next morning after eating close to bedtime'), L)
+    R.check('Connections: symptoms against timing (headaches after nights off schedule)', has('Headache showed up on') and has('off your usual schedule'), L)
+    # long-night context
+    ev("(()=>{st.sleep.forEach(x=>{if(x.h<7){x.h=7.5}else{x.h=6.5;x.bed='23:30';x.wake='06:00'}});save()})()")
+    ctxl = ev("(()=>{const x=insights().find(i=>/^Oddly, your mood is a bit lower after long nights/.test(i.t));return x?(x.c||[]):null})()")
+    R.check('when long nights come with a lower mood, Connections explains what else was going on (off-schedule nights)', bool(ctxl) and any('off your usual times' in c for c in ctxl), ctxl)
+    show(pg, "hubMode='insights';go('hub')", 500)
+    ev(SEED_TIMING)
+    # sleep schedule card
+    show(pg, "bodyMode='sleep';go('body')", 500)
+    R.check('Sleep shows “Your sleep schedule” with usual bedtime, wake-up and nights on schedule', ev("(()=>{const c=document.querySelector('#slsched');return !!c&&/Usual bedtime/.test(c.textContent)&&/of \\d+ nights/.test(c.textContent)})()"))
+    pg.evaluate("document.querySelector('#slsched').scrollIntoView()"); pg.screenshot(path=str(OUT / 'timing-sleep.png'))
+    # cycle
+    ev("""(()=>{st.settings.cycleOn=true;st.cycleDays={};[51,23].forEach(o=>{for(let k=0;k<5;k++)st.cycleDays[addD(today(),-o+k)]={f:2}});
+     st.moods.forEach(m=>{const p=cyPhaseOn(m.d);if(p==='pre'){m.m=2;m.e=2}});save()})()""")
+    R.check('with cycle tracking on, Connections compares the week before your period', any('week before your period' in t for t in ev("insights().map(x=>x.t)")))
+    # health notes in Care
+    show(pg, "bodyMode='care';go('body')", 500)
+    R.check('Care opens with “How’s your body today?” (symptoms and a note for the day)', ev("(()=>{const h=document.querySelector('#bodyc h3');return !!h&&/How’s your body today/.test(h.textContent)&&!!document.querySelector('#hnn')})()"))
+    pg.fill('#hnn', 'Mild headache after lunch'); pg.click('#hnf button.pri'); pg.wait_for_timeout(300)
+    R.check('…the note is saved with the time', ev("(()=>{const n=(st.healthNotes||[]).find(x=>x.d===today());return !!n&&n.n==='Mild headache after lunch'&&/^\\d\\d:\\d\\d$/.test(n.t)})()"))
+    R.check('the symptom list is only in Care now (not repeated under Pain)', (show(pg, "bodyMode='back';go('body')", 400) or True) and not ev("!!document.querySelector('#symf')"))
+    # weekly check-in, week in review, stats and the monthly report
+    ev(SEED_TIMING)
+    ci = ev("(()=>{recapShow=()=>true;delete st.settings.ciSeen;return checkinHTML()})()")
+    R.check('the weekly check-in includes your sleep schedule and late eating for the week', 'usual sleep schedule' in ci and 'close to bedtime' in ci, ci[:300])
+    R.check('…and can suggest a timing goal for next week', ev("wgSuggest().some(g=>g.k==='sched'||g.k==='lateeat')"))
+    R.check('…and that goal’s progress counts nights or days', ev("(()=>{const g={k:'lateeat',n:5,ws:addD(today(),-7)};return typeof wgProgress(g)==='number'})()"))
+    R.check('the week in review has a Sleep schedule slide', ev("(()=>{recapOpen();const ok=RC.slides.some(s=>s[1]==='Sleep schedule');document.getElementById('recap').remove();RC=null;return ok})()"))
+    show(pg, "hubMode='stats';go('hub')", 600)
+    R.check('Hub › Stats breakdowns show bedtimes, nights on schedule and the last meal of the day', ev("(()=>{const t=document.getElementById('view').textContent;return /Bedtimes/.test(t)&&/nights on schedule/.test(t)&&/Last meal of the day/.test(t)})()"))
+    rl = ev("repLines(prevMonth(today().slice(0,7)),monthStats(prevMonth(today().slice(0,7)))).map(x=>x[0])")
+    R.check('the monthly report lists sleep schedule and meal timing', any('Nights on schedule' in x for x in rl) and any('Usual last meal' in x for x in rl), rl)
+    R.check('daily health notes are part of Health records in Privacy (export and delete)', ev("PRIV.find(p=>p[0]==='health')[3].includes('daily health notes')"))
+    R.check('no errors', not errs, errs); ctx.close()

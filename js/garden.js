@@ -107,6 +107,7 @@ function recapOpen(){const {ws,we}=recapWeek(),R=recapData(ws,we),D=x=>new Date(
   ['🚶',`${R.walk.toLocaleString()} minutes walking`,R.steps?`${R.steps.toLocaleString()} steps`:'',R.walk>=150?'That’s the weekly amount health guidelines recommend. Nice.':'Every minute counts.'],
   ['⭐',R.best.act?`Best day: ${D(R.best.d)}`:'Fresh start ahead',R.best.act?`${R.best.act} active minutes`:'',R.best.act?'Remember how that day felt.':'Next week is a clean page.'],
   ['🌙',R.sh!=null?`${R.sh.toFixed(1)} h average sleep`:'Sleep',R.mood!=null?`Mood mostly ${MOODW[Math.round(R.mood)]}`:'',R.sh!=null?(R.sh>=7?'Well rested.':'A little more sleep helps everything else.'):'Log sleep to see it here.'],
+  ...(R.schedN?[['🕰️','Sleep schedule',`${R.schedOn} of ${R.schedN} nights on your usual times`,R.timingTip||(R.schedOn/R.schedN>=.7?'Nice and steady.':'Steady bedtimes help energy and mood as much as the hours do.')]]:[]),
   ['🥗',`Food logged on ${R.fd} day${R.fd===1?'':'s'}`,R.prot!=null?`${R.prot} g protein a day${R.pt?' (goal '+R.pt+' g)':''}`:'',R.med?`Plus ${R.med} minutes of meditation 🧘`:''],
   ['🏅',R.B?`${R.B} new badge${R.B===1?'':'s'}`:'Badges',`🍃 ${leaves().toLocaleString()} leaves to spend`,'Visit Sprig’s garden to decorate.'],
   ['💡','One idea for next week',R.idea,'']];

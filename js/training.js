@@ -51,7 +51,7 @@ function reminderCard(){const D=['MO','TU','WE','TH','FR','SA','SU'],L=['M','T',
 
 let bodyMode='weight',foodDay=null;
 function vBody(){if(!['weight','sleep','back','photos','mind','yoga','care'].includes(bodyMode))bodyMode='weight';$('#view').innerHTML=`<div class="wrap"><h1>${{weight:'Weight',sleep:'Sleep',back:'Pain',photos:'Photos',mind:'Mind',yoga:'Yoga',vitals:'Vitals',care:'Care',hub:'Health hub'}[bodyMode]}</h1><div id="bodyc"></div></div>`;
- ({weight:vWeight,food:vFood,sleep:vSleep,back:()=>{vPain();$('#bodyc').insertAdjacentHTML('afterbegin',backProgHTML());$('#bodyc').insertAdjacentHTML('beforeend',symptomsHTML())},photos:vPhotos,mind:vMindPage,yoga:vYoga,vitals:vVitals,care:vCare,hub:vHub}[bodyMode]||vWeight)()}
+ ({weight:vWeight,food:vFood,sleep:vSleep,back:()=>{vPain();$('#bodyc').insertAdjacentHTML('afterbegin',backProgHTML())},photos:vPhotos,mind:vMindPage,yoga:vYoga,vitals:vVitals,care:vCare,hub:vHub}[bodyMode]||vWeight)()}
 function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduce((a,f)=>a+(+f.k||0),0),p=F.reduce((a,f)=>a+(+f.p||0),0),kt=st.settings.kcalT,pt=st.settings.protT;
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;

@@ -26,7 +26,7 @@ function insights(){const key=st.food.length+'|'+st.sleep.length+'|'+(st.moods||
  cmp(D.filter(r=>r.scr&&r.sleep!=null).map(r=>r.sleep),D.filter(r=>!r.scr&&r.sleep!=null).map(r=>r.sleep),.3,(a,b)=>({i:'📵',t:a>b?`Screen-free evenings come with about ${Math.round((a-b)*60)} more minutes of sleep.`:`Screen-free evenings haven't changed your sleep yet.`,g:a>b,s:Math.abs(a-b)/.3}));
  const v=out.sort((x,y)=>(y.g-x.g)||(y.s-x.s));insCache={k:key,v};return v}
 function insightsHTML(lim){const L=insights();if(!L.length)return`<div class="card"><b>🔗 Connections</b><p class="lab" style="margin:4px 0 0">Keep logging sleep, mood, food and workouts. After a couple of weeks Littlespring will spot how they affect each other, like how sleep changes your appetite or back pain.</p></div>`;
- return`<div class="card"><div class="ex-top"><b>🔗 Connections</b><span class="lab">last 60 days</span></div>${L.slice(0,lim||4).map(x=>`<div class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0"><span style="font-size:20px">${x.i}</span><span>${esc(x.t)}</span></div>`).join('')}<p class="lab" style="margin:4px 0 0">Patterns in your own logs, not proof of cause.</p></div>`}
+ return`<div class="card"><div class="ex-top"><b>🔗 Connections</b><span class="lab">last 60 days</span></div>${L.slice(0,lim||4).map(x=>`<div class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0"><span style="font-size:20px">${x.i}</span><span>${esc(x.t)}${(x.c||[]).map(c=>`<span class="lab" style="display:block;margin-top:4px">${esc(c)}</span>`).join('')}</span></div>`).join('')}<p class="lab" style="margin:4px 0 0">Patterns in your own logs, not proof of cause.</p></div>`}
 
 /* ---------- weekly health score ---------- */
 function healthScore(){const D=[];for(let i=0;i<7;i++)D.push(dayRow(addD(today(),-i)));const C=[];
@@ -46,7 +46,7 @@ function scoreHTML(){const{score,C,low}=healthScore(),col=score>=75?'var(--ok)':
  return`<div class="card"><div class="ex-top"><b>🌱 Health score</b><span class="lab">last 7 days</span></div>
  <div class="row" style="gap:16px;flex-wrap:nowrap;align-items:center;margin-top:6px"><div style="position:relative;width:84px;height:84px;flex:none">${ringSvg(score/100,col).replace('width="64" height="64"','width="84" height="84" style="display:block"')}<b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1">${score}</b></div>
  <div style="flex:1;min-width:0">${C.map(c=>`<div class="row lab" style="gap:6px;flex-wrap:nowrap;margin:2px 0"><span style="width:62px">${c.i} ${c.k}</span><div class="bar" style="flex:1;height:6px;margin:0"><i style="width:${Math.round(c.v*100)}%;background:${c.v>=.75?'var(--ok)':c.v>=.5?'light-dark(#B45309,#F59E0B)':'var(--warn)'}"></i></div></div>`).join('')}</div></div>
- <p class="lab" style="margin:8px 0 0">Biggest lift: <b>${low.k}</b>. ${esc(low.tip)}</p></div>`}
+ <p class="lab" style="margin:8px 0 0">Biggest lift: <b>${low.k}</b>. <span>${esc(low.tip)}</span></p></div>`}
 
 /* ---------- Sprig's suggestions ---------- */
 function sprigTips(){const T=[],n=new Date(),hr=n.getHours()+n.getMinutes()/60,d=today(),kt=+st.settings.kcalT||0,pt=+st.settings.protT||0;
