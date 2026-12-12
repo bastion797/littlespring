@@ -1351,3 +1351,7 @@ body.wsparkle #view .hero,body.wsparkle .gscene{animation:wspark 2s ease}
 #pksheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
 #pksheet .pkname{font-size:1.5em;line-height:1.2}
 #pksheet a.btn{text-decoration:none}
+/* wind-down routine: the text keeps a readable width, the Start button moves below it when space is tight (largest text) */
+.wdcard .gslist li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px}
+.wdcard .gslist li>button[data-wd]{grid-column:2;justify-self:start;margin-top:4px}
+.wdcard .gslist{padding-left:0;margin-left:0;list-style:none}

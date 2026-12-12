@@ -321,6 +321,11 @@ def phone(R, browser, base, quick=False):
             if lng == 'es': pg.wait_for_timeout(250)
             bad += [f'{label}: {x}' for x in ev(OVERFLOW_JS)]
         R.check(f'text fits its boxes and buttons on every page with the Largest text ({"English" if lng=="en" else "Spanish"})', not bad, bad[:40])
+        # the wind-down card only shows near bedtime, so show it on purpose (it used to squeeze its text in the evening)
+        show(pg, "go('home')", 350)
+        ev("(()=>{const h=document.querySelector('#view #bodyc')||document.querySelector('#view .wrap');h.insertAdjacentHTML('afterbegin',windRoutineHTML())})()"); pg.wait_for_timeout(250)
+        wbad = ev(OVERFLOW_JS)
+        R.check(f'the evening wind-down card fits with the Largest text ({"English" if lng=="en" else "Spanish"})', not wbad, wbad[:10])
     ev("st.settings.bigText=0;delete st.settings.lang;save();applyLook()")
     pg.reload(); pg.wait_for_timeout(1200); pg.set_viewport_size(vp0)
     so = ev("(()=>{const L=[...document.scripts].map(x=>x.getAttribute('src')||'');return L.indexOf('js/sprig2.js')>=0&&L.indexOf('js/sprig2.js')<L.indexOf('js/app.js')})()")
@@ -1107,7 +1112,7 @@ def progress_more(R, browser, base):
     ev("document.querySelector('[data-act=nfk][data-k=fb]').click()"); pg.wait_for_timeout(250)
     R.check('Eat › Food log: “Find foods high in fiber” lists foods you already eat (lentil soup first) and recipes', ev("(()=>{const n=document.querySelector('.nfind');return !!n&&/Lentil soup/.test(n.textContent)&&n.textContent.indexOf('Lentil soup')<(n.textContent.indexOf('White rice')<0?1e9:n.textContent.indexOf('White rice'))&&/Recipes/.test(n.textContent)})()"))
     # fasting extras
-    ev("(()=>{st.fast={start:null,hist:[]};const d=today();st.food=st.food.filter(f=>f.d!==d);st.food.push({id:'lm',d,n:'Dinner',k:600,p:30,ml:'dinner',at:'00:05'});save()})()")
+    ev("(()=>{st.fast={start:null,hist:[]};const d=today();st.food=st.food.filter(f=>f.d!==d);const t=new Date(Date.now()-36e5),ld=iso(t),at=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');st.food=st.food.filter(f=>f.d!==ld);st.food.push({id:'lm',d:ld,n:'Dinner',k:600,p:30,ml:'dinner',at});save()})()")
     show(pg, "foodDay=null;go('food')", 500)
     R.check('the fasting timer offers “Since my last meal”', ev("[...document.querySelectorAll('[data-act=faststart]')].some(b=>/Since my last meal/.test(b.textContent))"))
     ev("(()=>{st.fast.start=Date.now()-3600e3;save()})()")
