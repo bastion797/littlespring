@@ -9,7 +9,7 @@ window.THRIVE_PRICES=[
 ['tuna',1.5,'can'],['sirloin',11,'lb',{w:.5}],['flank steak',11,'lb'],['steak',11,'lb',{w:.5}],
 ['85% lean ground beef',6,'lb'],['ground beef',6.5,'lb'],['ground turkey',5.5,'lb'],['ground chicken',5,'lb'],
 ['chicken sausage',1.6,'ea'],['sausage',1.4,'ea'],['chicken thigh',3.5,'lb'],['chicken breast',4.5,'lb',{w:.5}],
-['pork chop',4.5,'lb',{w:.5}],['pork tenderloin',4.5,'lb'],
+['pork chop',4.5,'lb',{w:.5}],['pork tenderloin',4.5,'lb'],['pork shoulder',3,'lb'],['ground pork',4,'lb'],
 // dairy & eggs
 ['egg whites',1.2,'cup'],['egg',.3,'ea'],['greek yogurt',1.4,'cup'],['yogurt',1.1,'cup'],['cottage cheese',1.3,'cup'],
 ['cream cheese',.25,'tbsp'],['ricotta',2,'cup'],['feta',.35,'tbsp'],['parmesan',.35,'tbsp'],['blue cheese',.35,'tbsp'],
