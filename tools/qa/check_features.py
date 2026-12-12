@@ -1124,3 +1124,96 @@ def progress_more(R, browser, base):
     ev("(()=>{const c=document.getElementById('adapton');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(200)
     R.check('…turning it on moves the calorie target to match', ev("+st.settings.kcalT>2000"), ev("st.settings.kcalT"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def friends_flow(R, browser, base):
+    """Friends without a server (12.71): two phones swap cards, cheer, share a challenge and visit gardens."""
+    R.sec('Friends (two phones)')
+    ctxA, A, eA = open_app(browser, 'phone', base)
+    ctxB, B, eB = open_app(browser, 'phone', base)
+    A.evaluate("(()=>{st.friends=[];st.fchal=[];st.settings.fid='alexalexal';st.settings.fname='Alex';st.settings.fcheers=[];st.settings.finbox=[];st.settings.fseen={};st.settings.fshare={g:1,s:1,a:1,m:0};save()})()")
+    B.evaluate("(()=>{st.friends=[];st.fchal=[];st.settings.fid='samsamsams';st.settings.fname='Sam';st.settings.fcheers=[];st.settings.finbox=[];st.settings.fseen={};save()})()")
+    show(A, "go('garden')", 600)
+    R.check('Me › Garden has a Friends card with Share my card and Add a friend', A.evaluate("!!document.querySelector('#friendscard [data-act=fshareme]')&&!!document.querySelector('#friendscard [data-act=faddopen]')"))
+    A.evaluate("document.querySelector('[data-act=fshareme]').click()"); A.wait_for_timeout(800)
+    R.check('Share my card shows a QR code', A.evaluate("!!document.querySelector('#fqr svg')"))
+    A.screenshot(path=str(OUT / 'friend-qr.png'))
+    link = A.evaluate("document.getElementById('fqrov').dataset.link")
+    R.check('…for a link to the app with the card inside', link.startswith('https://bastion797.github.io/workout-log/#f=F'), link[:60])
+    card = A.evaluate("fCard()")
+    R.check('the card leaves out what you unticked (sleep and mood off)', 'm' not in card and 'g' in card and 's' in card, list(card.keys()))
+    A.evaluate("document.querySelector('[data-act=fqrclose]').click()")
+    # B adds A by link
+    ok = B.evaluate("l=>fAdd(l)", link)
+    R.check('a friend pastes the link and you’re added', ok and B.evaluate("friends().length===1&&friends()[0].name==='Alex'"))
+    R.check('…and a friendship plant is planted in their garden', B.evaluate("gstate().own.includes('friendplant')"))
+    show(B, "go('garden')", 600)
+    R.check('your Sprig visits their garden with your name', B.evaluate("(()=>{const v=document.querySelector('.fvis');return !!v&&/Alex/.test(v.textContent)})()"))
+    B.screenshot(path=str(OUT / 'friend-garden.png'))
+    B.evaluate("document.querySelector('.fvis').click()"); B.wait_for_timeout(400)
+    R.check('tapping your Sprig opens your page with your garden, streaks and cheers', B.evaluate("(()=>{const o=document.getElementById('friendov');return !!o&&!!o.querySelector('.gpanel')&&/Streaks and wins/.test(o.textContent)&&!!o.querySelector('[data-act=fcheer]')})()"))
+    B.screenshot(path=str(OUT / 'friend-page.png'))
+    B.evaluate("document.querySelector('#friendov [data-act=fcheer][data-k=\"2\"]').click()"); B.wait_for_timeout(300)
+    B.evaluate("document.querySelector('[data-act=fclose]').click()")
+    # B starts a challenge, then sends their card back to A
+    B.evaluate("(()=>{fCh=true;render()})()"); B.wait_for_timeout(200)
+    B.evaluate("document.querySelector('[data-act=fchnew][data-k=water]').click()"); B.wait_for_timeout(200)
+    linkB = B.evaluate("fLink()")
+    A.evaluate("l=>fAdd(l)", linkB)
+    R.check('your friend’s cheer reaches you (“Proud of you”) when you add their card', A.evaluate("(st.settings.finbox||[]).some(x=>x.name==='Sam'&&x.k===2)"))
+    R.check('…and Sprig mentions it', A.evaluate("sprigTips().some(x=>/Sam sent you a cheer/.test(x.t))"))
+    show(A, "go('garden')", 500)
+    A.evaluate("(()=>{fCh=true;render()})()"); A.wait_for_timeout(200)
+    R.check('their challenge shows up for you to join', A.evaluate("!!document.querySelector('[data-act=fjoin]')"))
+    A.evaluate("document.querySelector('[data-act=fjoin]').click()"); A.wait_for_timeout(200)
+    R.check('…joining adds it with the same code and you both show progress', A.evaluate("fchal().length===1&&document.querySelectorAll('.fchal .lbar').length>=2"))
+    A.screenshot(path=str(OUT / 'friend-challenge.png'))
+    # encryption round-trip used for auto-updates
+    rt = A.evaluate("(async()=>{const k=await fKey();const c=await fEnc({hi:'there',n:5},k);const back=await fDec(c,k);return back.hi==='there'&&!c.includes('there')})()")
+    R.check('auto-update cards are encrypted (unreadable without the key from the QR code)', rt)
+    R.check('removing a friend takes them out of the garden', B.evaluate("(()=>{st.friends=[];save();return true})()") and B.evaluate("friends().length===0"))
+    R.check('no errors', not eA and not eB, eA + eB); ctxA.close(); ctxB.close()
+
+
+def night_mode(R, browser, base):
+    """Smart alarm and snoring (12.72): the web shows where to get it; a night from the phone is saved and shown."""
+    R.sec('Night mode (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "bodyMode='sleep';go('body')", 500)
+    R.check('Body › Sleep explains smart alarm and snoring (Android app feature)', ev("(()=>{const c=document.getElementById('nightcard');return !!c&&/Android app/.test(c.textContent)})()"))
+    ev("""(()=>{const d=today();st.sleep=st.sleep.filter(x=>x.d!==d);st.nights=[];const start=new Date(addD(d,-1)+'T23:10').getTime(),woke=new Date(d+'T06:42').getTime();
+      nightSave({start,end:woke,woke,alarm:new Date(d+'T07:00').getTime(),move:[3,1,0.5,0.2,0.1,0.4,2,0.1,0.2,5,1,0.3,0.2,0.1,0.5,3,6,2],sound:[30,31],snoreMin:14,clips:[{t:start+3*36e5,f:'snore-1.wav',s:12}],done:true})})()""")
+    R.check('a night from the phone becomes last night’s sleep (11:10 pm to 6:42 am)', ev("(()=>{const s=st.sleep.find(x=>x.d===today());return !!s&&s.bed==='23:10'&&s.wake==='06:42'&&s.src==='night'})()"))
+    show(pg, "bodyMode='sleep';go('body')", 500)
+    R.check('Sleep shows Last night: movement, early smart wake-up, snoring minutes and clips to play', ev("(()=>{const c=document.getElementById('lastnight');return !!c&&/18 minutes early/.test(c.textContent)&&/about 14 minutes/.test(c.textContent)&&!!c.querySelector('[data-act=clipplay]')})()"))
+    pg.evaluate("document.querySelector('#lastnight').scrollIntoView()"); pg.screenshot(path=str(OUT / 'night.png'))
+    R.check('the same night isn’t saved twice', ev("(()=>{const n=nights()[0];nightSave({start:n.start,end:n.end,woke:n.woke,move:[],sound:[],snoreMin:0,clips:[]});return nights().length===1})()"))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
+def therapy_notes(R, browser, base):
+    """Mind › Therapy (12.72): things to bring up, session and visit notes, hiding note text, private from friends, in Privacy."""
+    R.sec('Therapy and psychiatry notes (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "mindMode='therapy';go('mind')", 500)
+    R.check('Mind has a Therapy tab with Therapy and Psychiatry notes', ev("SUBS.mind.some(x=>x.nm==='therapy')&&!!document.querySelector('[data-act=tnmode][data-m=ps]')"))
+    pg.fill('#tnadd', 'Talk about sleep'); pg.press('#tnadd', 'Enter'); pg.wait_for_timeout(200)
+    R.check('adding something to bring up next time shows it in the list', ev("st.mindNotes.th.items.length===1&&/Talk about sleep/.test(document.getElementById('tnbring').textContent)"))
+    ev("document.querySelector('[data-act=tntick]').click()"); pg.wait_for_timeout(500)
+    R.check('checking it off moves it to Talked about', ev("st.mindNotes.th.items[0].done===true&&/Talked about/.test(document.getElementById('tnbring').textContent)"))
+    ev("document.querySelector('[data-act=tnnew]').click()"); pg.wait_for_timeout(200)
+    pg.fill('#tntxt', 'Work stress'); pg.fill('#tnhw', 'Box breathing'); ev("document.querySelector('[data-act=tnsave]').click()"); pg.wait_for_timeout(200)
+    R.check('a session note saves with what to try', ev("(()=>{const n=st.mindNotes.th.notes[0];return !!n&&n.txt==='Work stress'&&n.hw==='Box breathing'})()"))
+    ev("document.querySelector('[data-act=tnmode][data-m=ps]').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('[data-act=tnnew]').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('[data-act=tnfeel][data-v=\"4\"]').click()"); pg.fill('#tnmeds', 'Dose up'); ev("document.querySelector('[data-act=tnsave]').click()"); pg.wait_for_timeout(200)
+    R.check('a psychiatry note saves medicine changes and how things have been', ev("(()=>{const n=st.mindNotes.ps.notes[0];return !!n&&n.meds==='Dose up'&&n.feel===4})()"))
+    pg.check('#tnhide'); pg.wait_for_timeout(300)
+    R.check('“Hide note text” hides notes until you tap Show note', ev("!!document.querySelector('[data-act=tnreveal]')&&!/Dose up/.test(document.getElementById('tnlist').textContent)"))
+    R.check('therapy notes are in Privacy and never in the friend card', ev("PRIV.some(x=>x[0]==='therapy')&&!JSON.stringify(typeof fCard==='function'?fCard():{}).includes('Work stress')"))
+    R.check('the Showing up badge counts notes', ev("progress().badges.some(b=>b.id==='tn1'&&b.ok)"))
+    pg.screenshot(path=str(OUT / 'therapy.png'), full_page=True)
+    R.check('no errors on the Therapy tab', not errs, errs)
+    ctx.close()

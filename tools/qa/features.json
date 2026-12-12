@@ -1,0 +1,335 @@
+{
+  "_how": "Every feature file must be listed here. A new js file that isn't listed fails the static check. For each feature, record: its Help entries (titles in js/guide.js HELP), its badges (family ids) or 'none: why', its Privacy rows (ids in PRIV) or 'none: why', what it feeds (connections, checkin, recap, report, stats, sprig, garden) or 'none: why', and its art ('brand/<file>.md#<heading>' with prompts, or 'reuses: what'). Help, badge and privacy titles must have Spanish. Every emoji the feature uses needs custom art or a prompt in brand/*.md.",
+  "feeds_words": [
+    "connections",
+    "checkin",
+    "recap",
+    "report",
+    "stats",
+    "sprig",
+    "garden"
+  ],
+  "features": [
+    {
+      "name": "Timing in Connections",
+      "files": [
+        "js/timing2.js",
+        "js/timing3.js",
+        "js/insights3.js"
+      ],
+      "help": [
+        "Your sleep schedule",
+        "Change when you ate something",
+        "Afternoon energy check-in",
+        "Symptoms and notes for the day",
+        "Connections: what affects your mood, sleep and energy"
+      ],
+      "badges": [
+        "steady",
+        "pme"
+      ],
+      "privacy": [
+        "sleep",
+        "mind",
+        "health",
+        "food"
+      ],
+      "feeds": [
+        "connections",
+        "checkin",
+        "recap",
+        "report",
+        "stats",
+        "sprig"
+      ],
+      "art": "reuses: existing icons and stat donuts"
+    },
+    {
+      "name": "Experiments",
+      "files": [
+        "js/lab2.js"
+      ],
+      "help": [
+        "Experiments (Dewey’s lab notebook)"
+      ],
+      "badges": [
+        "lab"
+      ],
+      "privacy": [
+        "lab"
+      ],
+      "feeds": [
+        "sprig",
+        "garden"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Experiments"
+    },
+    {
+      "name": "Weather and symptom questions",
+      "files": [
+        "js/forecast2.js"
+      ],
+      "help": [
+        "Weather in Connections"
+      ],
+      "badges": "none: symptoms already count toward Body detective",
+      "privacy": [
+        "wx",
+        "days"
+      ],
+      "feeds": [
+        "connections",
+        "sprig"
+      ],
+      "art": "reuses: garden weather art"
+    },
+    {
+      "name": "Rest, sick and injured days and muscle recovery",
+      "files": [
+        "js/body2.js"
+      ],
+      "help": [
+        "Rest, sick or injured days",
+        "Muscle recovery: what’s ready to train"
+      ],
+      "badges": "none: rest days keep the Every day counts streak; we don't reward being sick",
+      "privacy": [
+        "days"
+      ],
+      "feeds": [
+        "sprig",
+        "checkin"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Rest days"
+    },
+    {
+      "name": "Emotion words",
+      "files": [
+        "js/feel2.js"
+      ],
+      "help": [
+        "Emotion words and one-minute tools"
+      ],
+      "badges": [
+        "words"
+      ],
+      "privacy": [
+        "mind"
+      ],
+      "feeds": [
+        "connections"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Emotion words"
+    },
+    {
+      "name": "Appointment summary",
+      "files": [
+        "js/appt2.js"
+      ],
+      "help": [
+        "Appointment summary for your doctor"
+      ],
+      "badges": "none: a tool, not a habit",
+      "privacy": "none: builds from data already listed, stores nothing new",
+      "feeds": "none: it is a report",
+      "art": "brand/littlespring-art-pack-13.md#Appointment summary"
+    },
+    {
+      "name": "Seeing your progress",
+      "files": [
+        "js/progress2.js"
+      ],
+      "help": [
+        "Year in Pixels",
+        "On this day",
+        "Weekly check-in and Sprig’s letter",
+        "Foods high in fiber or protein"
+      ],
+      "badges": "none: views of data that already earns badges",
+      "privacy": "none: stores nothing new",
+      "feeds": [
+        "stats"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Sprig's letter"
+    },
+    {
+      "name": "Night garden and water drops",
+      "files": [
+        "js/garden4.js"
+      ],
+      "help": [
+        "Your sleep schedule"
+      ],
+      "badges": "none: garden items are the reward",
+      "privacy": [
+        "garden"
+      ],
+      "feeds": [
+        "garden"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Night-blooming flowers"
+    },
+    {
+      "name": "Fasting timer and adaptive calories",
+      "files": [
+        "js/fast2.js"
+      ],
+      "help": [
+        "Fasting timer",
+        "Let your calorie target adjust itself"
+      ],
+      "badges": "none: Littlespring doesn't reward eating less",
+      "privacy": [
+        "food"
+      ],
+      "feeds": [
+        "connections"
+      ],
+      "art": "reuses: existing fasting timer"
+    },
+    {
+      "name": "Friends",
+      "files": [
+        "js/friends2.js"
+      ],
+      "help": [
+        "Friends",
+        "Challenges with friends"
+      ],
+      "badges": [
+        "fr2",
+        "cheer",
+        "fch"
+      ],
+      "privacy": [
+        "friends"
+      ],
+      "feeds": [
+        "sprig",
+        "garden"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Friends"
+    },
+    {
+      "name": "Smart alarm and snoring",
+      "files": [
+        "js/night2.js"
+      ],
+      "help": [
+        "Smart alarm and snoring (Android app)"
+      ],
+      "badges": [
+        "night"
+      ],
+      "privacy": [
+        "night"
+      ],
+      "feeds": [
+        "connections"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Night mode"
+    },
+    {
+      "name": "Therapy and psychiatry notes",
+      "files": [
+        "js/therapy2.js"
+      ],
+      "help": [
+        "Therapy and psychiatry notes"
+      ],
+      "badges": [
+        "tn"
+      ],
+      "privacy": [
+        "therapy"
+      ],
+      "feeds": "none: private notes stay out of Connections and reports",
+      "art": "brand/littlespring-art-pack-13.md#Therapy notes"
+    },
+    {
+      "name": "Badges and privacy for newer features",
+      "files": [
+        "js/badges2.js"
+      ],
+      "help": [
+        "Badges and levels"
+      ],
+      "badges": "none: this file adds them",
+      "privacy": "none: this file adds rows",
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-13.md#New badges"
+    }
+  ],
+  "base": [
+    "js/boot.js",
+    "js/debug.js",
+    "js/core.js",
+    "js/home.js",
+    "js/training.js",
+    "js/meals.js",
+    "js/wellbeing.js",
+    "js/extras.js",
+    "js/yoga.js",
+    "js/warmup.js",
+    "js/units.js",
+    "js/online.js",
+    "js/mealtag.js",
+    "js/nutrients.js",
+    "js/health.js",
+    "js/insights.js",
+    "js/hub.js",
+    "js/native.js",
+    "js/layout.js",
+    "js/stats.js",
+    "js/more.js",
+    "js/anim.js",
+    "js/emoji.js",
+    "js/badges.js",
+    "js/garden.js",
+    "js/garden-data.js",
+    "js/garden2.js",
+    "js/guide.js",
+    "js/guide2.js",
+    "js/garden3.js",
+    "js/notify.js",
+    "js/changelog.js",
+    "js/sync.js",
+    "js/hc.js",
+    "js/strength.js",
+    "js/sounds.js",
+    "js/sprig2.js",
+    "js/app.js",
+    "js/vacation.js",
+    "js/ux.js",
+    "js/feedback.js",
+    "js/i18n.js",
+    "js/foodlang.js",
+    "js/scapes.js",
+    "js/medmix.js",
+    "js/ios.js",
+    "js/dewdrag.js",
+    "js/journal2.js",
+    "js/backup2.js",
+    "js/rewards2.js",
+    "js/sleep2.js",
+    "js/charts2.js",
+    "js/remind2.js",
+    "js/repeat2.js",
+    "js/org2.js",
+    "js/insights2.js",
+    "js/food2.js",
+    "js/goals2.js",
+    "js/cool2.js",
+    "js/privacy2.js",
+    "js/voice2.js",
+    "js/media2.js",
+    "js/layout2.js",
+    "js/polish2.js",
+    "js/measure2.js",
+    "js/cycle2.js",
+    "js/cheer2.js",
+    "js/checkrem2.js",
+    "js/vault2.js"
+  ],
+  "_base": "Files from before this check existed. Don’t add new files here; add a feature entry instead."
+}

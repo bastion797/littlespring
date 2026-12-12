@@ -13,6 +13,10 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Medical records stay private.** Body → Care → Medical records → set up and unlock. Try a screenshot: Android blocks it. Open Recents: the app's preview is blank. Switch apps and come back: it's locked again.
 - [ ] **Records: camera and PDFs.** Add a record → Take a photo (you come back to the form, still unlocked) → Add files → a PDF. Save, then View both: the PDF pages show inside the app.
 - [ ] **Checkup reminders.** Set a checkup's Next appointment to tomorrow. A notification comes at 6 PM today and 8 AM tomorrow, and tapping it opens Care.
+- [ ] **Night mode (build 31).** Body → Sleep → Smart alarm and snoring → set Wake me by a few minutes from now, window 15 min, Record snoring clips on → Start. It asks for the microphone once, and a “Tracking your night” notification stays. Put the phone down and make some noise. The alarm rings by the time you set, even with the screen off. “I’m up” stops it and Sleep shows Last night.
+- [ ] **Alarm permission.** If Android asks to allow “Alarms and reminders”, allow it. The alarm still rings if you swipe the app away from Recents.
+- [ ] **Snore clips.** In Last night, play a clip, then delete it. Privacy → Night mode and snore clips → Delete removes them all.
+- [ ] **Print.** Body → Care → Appointment summary → Print opens Android's print screen (Save as PDF works).
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

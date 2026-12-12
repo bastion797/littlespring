@@ -19,6 +19,15 @@ def run(R, ci=False):
             if p.returncode:
                 bad.append(s + ': ' + p.stderr.strip().splitlines()[-1][:120])
         R.check('all JavaScript parses', not bad, bad)
+    # feature upkeep: every feature file is listed in tools/qa/features.json with Help, badges, Privacy, art and Spanish
+    if shutil.which('node'):
+        import json as _json
+        p = subprocess.run(['node', str(ROOT / 'tools/qa/upkeep.js')], capture_output=True, text=True)
+        try:
+            for title, ok, info in _json.loads(p.stdout):
+                R.check(title, ok, info)
+        except Exception:
+            R.check('feature upkeep check runs', False, (p.stderr or p.stdout)[-300:])
     app = (ROOT / 'js/app.js').read_text()
     ver = re.search(r"const APP_VER='([^']+)'", app).group(1)
     top = re.search(r"\['([0-9.]+)'", (ROOT / 'js/changelog.js').read_text()).group(1)

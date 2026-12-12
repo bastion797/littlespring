@@ -482,4 +482,71 @@ public class ExtrasPlugin extends Plugin {
         }
         call.resolve();
     }
+
+    // ---------- night mode: smart alarm and snore clips (NightService) ----------
+    @PluginMethod
+    public void nightStart(PluginCall call) {
+        if (call.getBoolean("snore", false) && getPermissionState("mic") != PermissionState.GRANTED) { requestPermissionForAlias("mic", call, "nightMicCb"); return; }
+        nightGo(call);
+    }
+    @PermissionCallback
+    private void nightMicCb(PluginCall call) { nightGo(call); }
+    private void nightGo(PluginCall call) {
+        try {
+            Intent i = new Intent(getContext(), NightService.class).putExtra("alarm", num(call, "alarm", 0L)).putExtra("window", num(call, "window", 30L)).putExtra("snore", call.getBoolean("snore", false) && getPermissionState("mic") == PermissionState.GRANTED);
+            if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i); else getContext().startService(i);
+            JSObject r = new JSObject(); r.put("ok", true); r.put("mic", getPermissionState("mic") == PermissionState.GRANTED);
+            if (Build.VERSION.SDK_INT >= 31) { android.app.AlarmManager am = (android.app.AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE); r.put("exact", am.canScheduleExactAlarms()); } else r.put("exact", true);
+            call.resolve(r);
+        } catch (Exception e) { call.reject("night-failed: " + e.getMessage()); }
+    }
+    @PluginMethod
+    public void nightStop(PluginCall call) {
+        try { getContext().startService(new Intent(getContext(), NightService.class).putExtra("a", "stop")); } catch (Exception ignored) {}
+        call.resolve();
+    }
+    @PluginMethod
+    public void nightStatus(PluginCall call) {
+        JSObject r = new JSObject(); r.put("on", NightService.running); r.put("ringing", NightService.ringing); r.put("alarm", NightService.alarmAt); r.put("start", NightService.started);
+        call.resolve(r);
+    }
+    /** The last finished night (and clears it unless keep is true). */
+    @PluginMethod
+    public void nightResult(PluginCall call) {
+        SharedPreferences p = NightService.prefs(getContext());
+        String last = p.getString("last", null);
+        JSObject r = new JSObject();
+        try { if (last != null) { org.json.JSONObject o = new org.json.JSONObject(last); if (o.optBoolean("done") || !NightService.running) { r.put("night", JSObject.fromJSONObject(o)); if (!call.getBoolean("keep", false)) p.edit().remove("last").apply(); } } } catch (Exception ignored) {}
+        call.resolve(r);
+    }
+    @PluginMethod
+    public void alarmPermission(PluginCall call) {
+        try { if (Build.VERSION.SDK_INT >= 31) getActivity().startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getContext().getPackageName()))); } catch (Exception ignored) {}
+        call.resolve();
+    }
+    private android.media.MediaPlayer clipMp;
+    private java.io.File clipFile(PluginCall call) { String f = call.getString("f", ""); if (!f.matches("snore-\\d+\\.wav")) return null; return new java.io.File(new java.io.File(getContext().getFilesDir(), "snore"), f); }
+    @PluginMethod
+    public void clipPlay(PluginCall call) {
+        java.io.File f = clipFile(call); if (f == null || !f.exists()) { call.reject("no-clip"); return; }
+        try { if (clipMp != null) clipMp.release(); clipMp = new android.media.MediaPlayer(); clipMp.setDataSource(f.getAbsolutePath()); clipMp.prepare(); clipMp.start(); call.resolve(); }
+        catch (Exception e) { call.reject("play-failed"); }
+    }
+    @PluginMethod
+    public void clipStop(PluginCall call) { try { if (clipMp != null) { clipMp.stop(); clipMp.release(); clipMp = null; } } catch (Exception ignored) {} call.resolve(); }
+    @PluginMethod
+    public void clipDelete(PluginCall call) { java.io.File f = clipFile(call); if (f != null && f.exists()) f.delete(); call.resolve(); }
+
+    // ---------- print the current page (appointment summary) ----------
+    @PluginMethod
+    public void print(PluginCall call) {
+        final String title = call.getString("title", "Littlespring");
+        getActivity().runOnUiThread(() -> {
+            try {
+                android.print.PrintManager pm = (android.print.PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+                pm.print(title, getBridge().getWebView().createPrintDocumentAdapter(title), new android.print.PrintAttributes.Builder().build());
+                call.resolve();
+            } catch (Exception e) { call.reject("print-failed"); }
+        });
+    }
 }

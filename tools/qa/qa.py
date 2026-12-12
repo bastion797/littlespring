@@ -49,6 +49,9 @@ def main():
             step(R, 'Experiments and weather', check_features.lab_weather, b, base)
             step(R, 'Listening to your body', check_features.body_listen, b, base)
             step(R, 'Seeing your progress', check_features.progress_more, b, base)
+            step(R, 'Friends', check_features.friends_flow, b, base)
+            step(R, 'Night mode', check_features.night_mode, b, base)
+            step(R, 'Therapy notes', check_features.therapy_notes, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
