@@ -1313,3 +1313,5 @@ html.lessmo #cheer{transition:opacity .2s;transform:translate(-50%,0)}
 .vimg{display:block;width:100%;height:auto;margin-top:6px;border-radius:10px;background:#fff}
 .chkbook input[type=date]{min-height:40px}
 .vcode span{display:block;white-space:nowrap}
+/* garden: when you earned a badge, under its name and description */
+.gc-body .gc-when{display:block;font-size:.9em;opacity:.85;margin-top:2px}

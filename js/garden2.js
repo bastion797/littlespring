@@ -92,7 +92,7 @@ const GAREAS=[
   note:c=>`${c.miles.toFixed(1)} miles walked. ${[[10,'a signpost'],[13,'the Manhattan sign'],[26.2,'the marathon sign'],[100,'a rest bench'],[250,'a picnic'],[500,'the lighthouse lights up']].filter(x=>c.miles<x[0]).slice(0,1).map(x=>`Next at ${x[0]} miles: ${x[1]}.`).join('')}`},
  {id:'badgewalk',n:'Badge walk',how:'Earn 3 badges',open:c=>c.badges.length>=3,show:()=>[],
   extra(c){const P=progress().badges,S=GDATA.slots.stones;return c.badges.slice(0,S.length).map((id,i)=>{const b=P.find(x=>x.id===id)||{},s=S[i],w=s[2]*1.25,v=1+i%3;
-   return`<span class="gpc gstone" data-gk="badge" data-gt="${esc((b.t||'Badge')+(b.tl?' · '+b.tl:''))}" data-gh="${esc((b.d||'')+(b.xp?' · +'+b.xp+' XP':''))}" style="${gpos(s[0]-w/2,s[1]-w*.5,w)}"><img src="img/garden/stone-${v}.webp" alt=""><i>${b.img?`<img src="img/art/badge-${b.img}.webp" alt="">`:esc(b.ic||'🏅')}</i></span>`}).join('')},
+   return`<span class="gpc gstone" data-gk="badge" data-gt="${esc((b.t||'Badge')+(b.tl?' · '+b.tl:''))}" data-gh="${esc((b.d||'')+(b.xp?' · +'+b.xp+' XP':''))}" data-gw="${esc(typeof badgeDate==='function'?badgeDate(id):'')}" style="${gpos(s[0]-w/2,s[1]-w*.5,w)}"><img src="img/garden/stone-${v}.webp" alt=""><i>${b.img?`<img src="img/art/badge-${b.img}.webp" alt="">`:esc(b.ic||'🏅')}</i></span>`}).join('')},
   note:c=>`${c.badges.length} badge${c.badges.length===1?'':'s'} on the walk${c.badges.length>27?' (the newest 27 show)':''}.`},
  {id:'orchard',n:'Orchard',how:'Log food on 7 days',open:c=>c.foodDays>=7,
   show(c){const L=[];[['bl',7],['br',30],['fl',60],['fr',120]].forEach(([k,at])=>{if(c.foodDays<at)return;const g=c.foodDays-at;let s=g>=42?3:g>=14?2:1;if(s===3&&c.protWeek)s=4;L.push(`orch-${k}-${s}`)});return L},

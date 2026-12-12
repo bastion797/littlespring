@@ -55,7 +55,7 @@ function gCard(o){let c=document.getElementById('gcard');const V=document.getEle
  const night=typeof buddyNight==='function'&&buddyNight(),pose=night?'talk-sleepy':(typeof BUDDY_HAVE!=='undefined'&&BUDDY_HAVE.has('talk-garden')?'talk-garden':'talk');
  const say=o.say||(o.title?dewLine(o):'');
  c.innerHTML=`<div class="gc-top"><img src="${buddyArt(pose)}" alt="" class="gc-dew"><div class="gc-say"><span class="gc-who">${esc(BUDDY)}</span>${esc(say)}</div><button type="button" class="ghost gc-x" data-gc="x" aria-label="Close">✕</button></div>
-  ${o.title?`<div class="gc-body"><b>${esc(o.title)}</b>${o.how?`<span>${esc(o.how)}</span>`:''}</div>`:''}${o.acts?`<div class="gc-acts">${o.acts}</div>`:''}`;
+  ${o.title?`<div class="gc-body"><b>${esc(o.title)}</b>${o.how?`<span>${esc(o.how)}</span>`:''}${o.when?`<span class="gc-when">Earned ${esc(o.when)}</span>`:''}</div>`:''}${o.acts?`<div class="gc-acts">${o.acts}</div>`:''}`;
  c.hidden=false;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');clearTimeout(gCardT);if(!o.acts)gCardT=setTimeout(()=>{c.hidden=true;helperRestDew()},9000)}
 function gTipHide(){const c=document.getElementById('gcard');if(c&&!c.hidden){c.hidden=true;return true}return false}
 function helperRestDew(){}
@@ -82,7 +82,7 @@ V0.addEventListener('click',e=>{if(tab!=='garden')return;const panel=e.target.cl
  if(!title&&el.tagName==='IMG'){const n=(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,'');const I=gInfo(n,gstats());if(I){title=I[0];how=I[1]}}
  if(!title)return gTipHide();gPoke(el);if(el.tagName==='IMG'&&typeof gEarned==='function'){const e2=gEarned((el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''));if(e2)how=(how?how+' · ':'')+e2}
  const n=el.tagName==='IMG'?(el.getAttribute('src')||'').split('/').pop().replace(/\.webp.*$/,''):'',m=n.match(/^deco-(.+?)(-snow)?$/),area=panel.dataset.area,go=GGO[area];
- gCard({title,how,area,kind:el.dataset.gk||(m?'deco':/^animal-/.test(n)?'animal':'area'),acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
+ gCard({title,how,when:el.dataset.gw||'',area,kind:el.dataset.gk||(m?'deco':/^animal-/.test(n)?'animal':'area'),acts:m?decoActs(m[1]):go?`<button class="chip" data-gc="go" data-h="${go[1]}">${esc(go[0])}</button>`:''})});
 document.addEventListener('click',e=>{const b=e.target.closest('#gcard [data-gc=go]');if(!b)return;gTipHide();location.hash=b.dataset.h});
 {const _r=render;render=function(){gTipHide();return _r.apply(this,arguments)}}
 // Back closes the card (backInside is defined by a script that loads later)

@@ -256,6 +256,10 @@ def phone(R, browser, base, quick=False):
 
     R.sec('Fixed bugs stay fixed (phone)')
     # 12.56 review fixes
+    gw = ev("""(()=>{const S=st.settings,keep=[S.badgeLog,S.badgesGot];const ids=progress().badges.filter(b=>b.ok).slice(0,3).map(b=>b.id);S.badgeLog=ids.map((id,i)=>({id,d:'2026-11-0'+(i+3)}));
+      try{const box=document.createElement('div');box.innerHTML=GAREAS.find(a=>a.id==='badgewalk').extra(gstats());const s=box.querySelector('.gstone');go('garden');gCard({title:s.dataset.gt,how:s.dataset.gh,when:s.dataset.gw,kind:'badge'});const c=document.getElementById('gcard');return c&&c.querySelector('.gc-when')?c.querySelector('.gc-when').textContent:'no date line'}finally{S.badgeLog=keep[0];S.badgesGot=keep[1]}})()""")
+    R.check('tapping a badge stone in the garden shows when you earned it', gw == 'Earned Nov 3, 2026', gw)
+    ev("gTipHide();go('home')")
     show(pg, "go('home')", 400)
     ev("(()=>{const b=document.createElement('button');b.dataset.act='tdmeal';b.dataset.m='lunch';document.querySelector('#view .wrap').appendChild(b);b.click()})()"); pg.wait_for_timeout(700)
     tm = ev("[tab,curMeal(),(document.querySelector('[data-act=fmeal][aria-pressed=true]')||{}).dataset?.k,Math.round(document.getElementById('fdq').closest('.card').getBoundingClientRect().top)]")
