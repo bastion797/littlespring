@@ -25,7 +25,7 @@ const peOn=()=>new Date().getHours()>=12;
  const row=`<div class="lab" style="margin-top:8px">Afternoon energy</div><div class="row" style="gap:4px;margin-top:4px">${ENE.map((e,i)=>`<button class="chip" style="font-size:22px;margin:0;min-width:48px" data-act="peset" data-v="${i+1}" aria-pressed="${m.pe===i+1}" aria-label="Afternoon energy ${i+1} of 5">${e}</button>`).join('')}</div>`;
  return h.replace(/(data-k="e"[\s\S]*?<\/div>)/,'$1'+row)}catch(e){return h}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=peset]');if(!b)return;e.preventDefault();e.stopPropagation();const v=+b.dataset.v,M=st.moods||(st.moods=[]);let m=M.find(x=>x.d===today());
- if(!m){m={d:today()};M.push(m)}if(m.pe===v){delete m.pe;delete m.pet}else{m.pe=v;m.pet=nowHM()}if(!m.m&&!m.e&&!m.pe)st.moods=M.filter(x=>x!==m);save();if(typeof qaRender==='function'&&!$('#qa').hidden)qaRender();else render()},true);
+ if(!m){m={d:today()};M.push(m)}if(m.pe===v){delete m.pe;delete m.pet}else{m.pe=v;m.pet=nowHM()}if(!m.m&&!m.e&&!m.pe)st.moods=M.filter(x=>x!==m);save();if(typeof qaRender==='function'&&b.closest('#qabox'))qaRender();else render()},true);
 // keep an afternoon-only check-in when the morning mood/energy are cleared
 {const _ms=moodSet;moodSet=function(k,v){const before=(st.moods||[]).find(x=>x.d===today()),pe=before&&before.pe,pet=before&&before.pet;const r=_ms.apply(this,arguments);
  if(pe&&!(st.moods||[]).some(x=>x.d===today())){st.moods.push({d:today(),pe,pet});save()}return r}}

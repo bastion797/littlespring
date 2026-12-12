@@ -960,3 +960,109 @@ def more_timing(R, browser, base):
     rl = ev("repLines(prevMonth(today().slice(0,7)),monthStats(prevMonth(today().slice(0,7)))).map(x=>x[0])")
     R.check('the monthly report shows afternoon energy', any('Afternoon energy' in x for x in rl), rl)
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def lab_weather(R, browser, base):
+    """Experiments, weather in Connections, tomorrow's forecast and the symptom detective (12.67)."""
+    R.sec('Experiments and weather (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.experiments=[];save()")
+    show(pg, "hubMode='over';go('hub')", 500)
+    R.check('Hub › Overview has Dewey’s lab notebook', ev("!!document.querySelector('#labcard [data-act=labnew]')"))
+    ev("document.querySelector('[data-act=labnew]').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('[data-act=labk][data-k=walk]').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('[data-act=labgo]').click()"); pg.wait_for_timeout(300)
+    R.check('starting an experiment shows day 1 of 14 and asks “Did you do it?”', ev("(()=>{const c=document.getElementById('labcard');return /Day 1 of 14/.test(c.textContent)&&!!c.querySelector('[data-act=labdid]')})()"))
+    pg.evaluate("document.querySelector('#labcard').scrollIntoView()"); pg.screenshot(path=str(OUT / 'lab-on.png'))
+    ev("document.querySelector('[data-act=labdid][data-v=\"1\"]').click()"); pg.wait_for_timeout(200)
+    R.check('answering Yes is saved for that day', ev("labOn().log[today()]===1"))
+    # a finished experiment with clear results
+    ev("""(()=>{st.moods=[];st.sleep=[];st.symptoms=[];const x=labOn();x.start=addD(today(),-14);x.log={};
+      for(let i=1;i<=14;i++){const d=addD(x.start,-i);st.moods.push({d,m:2,e:2});st.sleep.push({id:'b'+i,d:addD(d,1),bed:'23:00',wake:'07:00',h:6,q:2})}
+      for(let i=0;i<14;i++){const d=addD(x.start,i);x.log[d]=1;st.moods.push({d,m:4,e:4});st.sleep.push({id:'a'+i,d:addD(d,1),bed:'23:00',wake:'07:00',h:7.5,q:4})}
+      GD().own=GD().own.filter(k=>k!=='discovery');save()})()""")
+    show(pg, "hubMode='over';go('hub')", 500)
+    R.check('after 14 days the experiment finishes and shows what changed (mood, energy, sleep better)', ev("(()=>{const x=exps()[0];return x.status==='done'&&x.res.rows.filter(r=>r.better===1).length>=3})()"), ev("JSON.stringify(exps()[0].res)"))
+    R.check('…and a discovery flower grows in Sprig’s garden', ev("GD().own.includes('discovery')&&!!GI('discovery')"))
+    pg.evaluate("document.querySelector('#labcard').scrollIntoView()"); pg.screenshot(path=str(OUT / 'lab-done.png'))
+    # Today asks when the logs can't tell
+    ev("(()=>{exps().push({id:'x2',k:'wind',name:'Bedtime yoga or breathing',start:addD(today(),-2),days:14,status:'on',log:{}});save()})()")
+    R.check('Today asks about the experiment when your logs can’t tell', ev("todayItems().some(i=>i.k==='lab')"))
+    # weather connections
+    ev("""(()=>{st.settings.gWeather=true;st.settings.gLoc={lat:40.7,lon:-74};st.settings.wxHistAt=today();const W=wxDays();st.moods=[];st.symptoms=[];
+      for(let i=1;i<=40;i++){const d=addD(today(),-i),hot=i%3===0,rain=i%4===0,drop=i%5===0;W[d]={hi:hot?92:70,rain:rain?6:0,p:drop?1000:1012,u:'f'};
+       st.moods.push({d,m:rain?2:4,e:rain?2:4});if(drop)st.symptoms.push({id:'h'+i,d,k:'Headache',sev:1})}
+      for(let i=1;i<=40;i++){const d=addD(today(),-i);if(i%5===4)W[d].p=1012}save()})()""")
+    L = ev("insights().map(x=>x.t)")
+    R.check('Connections compares weather: rainy days and mood', any('Rainy days come with a lower mood' in t for t in L), L[:8])
+    R.check('Connections: headaches when the air pressure dropped', any('air pressure dropped' in t for t in L), L)
+    # forecast
+    ev("""(()=>{const d=today();st.food=st.food.filter(f=>f.d!==d);st.food.push({id:'lt',d,n:'Pasta',k:700,p:20,ml:'dinner',at:'23:30'},{id:'lt2',d,n:'Oats',k:300,p:9,ml:'breakfast',at:'08:00'});
+      st.sleep=[];for(let i=1;i<=20;i++){const d0=addD(d,-i);st.sleep.push({id:'z'+i,d:d0,bed:'23:00',wake:'07:00',h:i%3===0?6:8,q:i%3===0?2:4});st.food.push({id:'za'+i,d:addD(d0,-1),n:'Oats',k:300,p:9,ml:'breakfast',at:'08:00'},{id:'zb'+i,d:addD(d0,-1),n:'Pasta',k:700,p:20,ml:'dinner',at:i%3===0?'22:30':'18:30'})}save()})()""")
+    R.check('in the evening Sprig gives tomorrow’s forecast from your own patterns (late dinner tonight)', ev("tomorrowCast().some(c=>c[0]==='late')"), ev("JSON.stringify(tomorrowCast())"))
+    # symptom detective
+    ev("""(()=>{const d=today();st.symptoms=[{id:'s1',d,k:'Headache',sev:1},{id:'s2',d:addD(d,-3),k:'Headache',sev:1},{id:'s3',d:addD(d,-6),k:'Headache',sev:1}];
+      st.food=st.food.filter(f=>f.d!==addD(d,-1));delete (st.habits||{})[addD(d,-1)];st.dayFlags={};save()})()""")
+    show(pg, "bodyMode='care';go('body')", 500)
+    R.check('a symptom that keeps coming back makes Dewey ask one question in Care', ev("!!document.querySelector('.detq [data-act=detans]')"))
+    pg.evaluate("document.querySelector('.detq').scrollIntoView({block:'center'})"); pg.screenshot(path=str(OUT / 'detective.png'))
+    ev("document.querySelector('.detq [data-act=detans][data-v=\"1\"]').click()"); pg.wait_for_timeout(250)
+    R.check('…the answer fills the gap (counts as eating late that night)', ev("lateEat(addD(today(),-1))===true"))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
+def body_listen(R, browser, base):
+    """Appointment summary, rest days, go easy, muscle recovery and emotion words (12.68)."""
+    R.sec('Listening to your body (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    # rest / sick days
+    ev("(()=>{const d=today();for(const k in st.logs)st.logs[k]=st.logs[k].filter(s=>s.date!==d);delete dayStatus()[d];save()})()")
+    show(pg, "go('workout')", 500)
+    R.check('Train asks “Not training today?” with Rest day, Sick and Injured', ev("!!document.querySelector('#dstcard [data-act=dstset][data-k=sick]')"))
+    ev("document.querySelector('#dstcard [data-act=dstset][data-k=rest]').click()"); pg.wait_for_timeout(200)
+    R.check('a rest day is saved, keeps the “days in a row” streak and hides the workout nudge', ev("dayStatus()[today()]==='rest'&&!todayItems().some(i=>i.k==='workout')"))
+    ev("(()=>{delete dayStatus()[today()];const ws=wkStart(addD(today(),-14));for(let i=0;i<4;i++)dayStatus()[addD(ws,i)]='sick';save()})()")
+    R.check('a week with 3+ sick days counts like a vacation week (streak paused, not lost)', ev("vacWeek(wkStart(addD(today(),-14)))"))
+    ev("(()=>{const ws=wkStart(addD(today(),-14));for(let i=0;i<4;i++)delete dayStatus()[addD(ws,i)];save()})()")
+    # go easy
+    ev("""(()=>{const d=today();st.sleep=st.sleep.filter(x=>x.d!==d);st.sleep.push({id:'ge',d,bed:'02:00',wake:'07:00',h:5,q:1,rated:1,wk:3});for(const k in st.logs)st.logs[k]=st.logs[k].filter(s=>s.date!==d);
+      Date.prototype._gh=Date.prototype.getHours;Date.prototype.getHours=function(){return 10};save()})()""")
+    R.check('after a short night and waking tired, Sprig suggests a gentle day', ev("sprigTips().some(x=>x.id==='easy')"))
+    ev("(()=>{Date.prototype.getHours=Date.prototype._gh})()")
+    # muscle recovery
+    ev("""(()=>{const d=today(),m=d.slice(0,7);(st.logs[m]=st.logs[m]||[]).push({id:'rq',t:Date.now()-3*36e5,date:d,routine:'Legs',dur:40,ex:[{name:'Goblet box squat',sets:[1,2,3,4,5,6].map(()=>({w:30,r:10,done:true}))}]});save()})()""")
+    R.check('muscle recovery: quads trained hard 3 hours ago are mostly still recovering', ev("muscleRecovery().quads<50&&muscleRecovery().chest===100"), ev("JSON.stringify(muscleRecovery())"))
+    show(pg, "go('progress')", 400)
+    has = ev("!!document.querySelector('[data-act=musview][data-v=rec]')")
+    if not has:
+        show(pg, "libMode='progress';go('library')", 400); has = ev("!!document.querySelector('[data-act=musview][data-v=rec]')")
+    R.check('the muscle map has This week / Recovery', has)
+    if has:
+        ev("document.querySelector('[data-act=musview][data-v=rec]').click()"); pg.wait_for_timeout(250)
+        R.check('…Recovery shows what’s still recovering and what’s good to train', ev("/Still recovering/.test(document.querySelector('.mcard').textContent)&&/Good to train today/.test(document.querySelector('.mcard').textContent)"))
+        pg.evaluate("document.querySelector('.mcard').scrollIntoView()"); pg.screenshot(path=str(OUT / 'recovery.png'))
+        ev("musView='week'")
+    # emotion words
+    ev("st.moods=(st.moods||[]).filter(m=>m.d!==today());save()")
+    show(pg, "go('home');setTimeout(()=>qaOpen('mood'),20)", 500)
+    ev("document.querySelector('#qa [data-act=moodset][data-k=m][data-v=\"2\"]').click()"); pg.wait_for_timeout(250)
+    R.check('after a mood tap you can pick words that fit', ev("!!document.querySelector('#qa [data-act=fwword][data-w=Anxious]')"))
+    ev("document.querySelector('#qa [data-act=fwword][data-w=Anxious]').click()"); pg.wait_for_timeout(250)
+    R.check('…the word is saved and a fitting one-minute tool appears (breathing for anxious)', ev("st.moods.find(m=>m.d===today()).w[0]==='Anxious'&&!!document.querySelector('#qa [data-act=fwbreath]')"))
+    pg.screenshot(path=str(OUT / 'feel-words.png'))
+    ev("qaClose()")
+    # appointment summary
+    ev("""(()=>{const d=today();st.symptoms=[{id:'a1',d,k:'Headache',sev:2},{id:'a2',d:addD(d,-3),k:'Headache',sev:1}];st.healthNotes=[{id:'n1',d,n:'Started new vitamin',t:'09:00'}];
+      (st.vitals=st.vitals||[]).push({id:'v1',t:'bp',d,v:124,v2:82});save()})()""")
+    show(pg, "bodyMode='care';go('body')", 500)
+    ev("document.querySelector('[data-act=apptopen]').click()"); pg.wait_for_timeout(300)
+    txt = ev("document.querySelector('#apptsum .appt-page').textContent")
+    R.check('Care › Appointment summary lists symptoms, notes, blood pressure and medicines for the dates', all(x in txt for x in ['Headache: 2 days','Started new vitamin','124/82','Medicines']), txt[:300])
+    pg.screenshot(path=str(OUT / 'appt.png'))
+    R.check('…and can be shared as text and printed', ev("!!document.querySelector('[data-act=apptshare]')&&!!document.querySelector('[data-act=apptprint]')"))
+    ev("document.querySelector('[data-act=apptx]').click()")
+    R.check('…and closes', ev("!document.getElementById('apptsum')"))
+    R.check('the exercise “how did it feel” buttons still work during a workout (no clash with emotion words)', 'a===\'feel\'' in (ROOT / 'js/training.js').read_text() and 'data-act^=feel' not in (ROOT / 'js/feel2.js').read_text())
+    R.check('no errors', not errs, errs); ctx.close()

@@ -1318,3 +1318,22 @@ html.lessmo #cheer{transition:opacity .2s;transform:translate(-50%,0)}
 /* Hub › Stats rows: with the largest text the little trend line steps aside so the name and number both fit */
 html.bigtext2 .stxsp{display:none}
 .chkbook input[type=date]{flex:0 0 auto}
+/* 12.68 appointment summary */
+#apptsum{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+#apptsum .appt-in{max-width:720px;margin:0 auto}
+#apptsum .appt-bar{display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:inherit;padding:6px 0;z-index:1}
+#apptsum .appt-page{background:var(--card,#fff);border-radius:18px;padding:16px;border:1px solid var(--line)}
+#apptsum .appt-page h3{margin:14px 0 4px;font-size:1.05em}#apptsum .appt-page ul{margin:0;padding-left:20px}#apptsum .appt-page li{margin:3px 0}
+body.appt-open{overflow:hidden}
+@media print{body.appt-open>*:not(#apptsum){display:none!important}#apptsum{position:static;padding:0;overflow:visible;background:#fff}#apptsum .no-print{display:none!important}#apptsum .appt-page{border:0;padding:0;color:#000}}
+.mseg{display:flex}.mseg button{flex:1}
+/* 12.69 water drop, sparkle, Sprig's letter */
+.wdrop{position:fixed;z-index:400;font-size:28px;pointer-events:none;animation:wdrop 1.2s ease-in forwards}
+.wdrop img{width:28px;height:28px}
+@keyframes wdrop{0%{opacity:0;transform:translateY(0) scale(.8)}15%{opacity:1}80%{opacity:1;transform:translateY(80px) scale(1)}100%{opacity:0;transform:translateY(92px) scale(1.3)}}
+body.wsparkle #view .hero,body.wsparkle .gscene{animation:wspark 2s ease}
+@keyframes wspark{0%,100%{filter:none}40%{filter:brightness(1.12) saturate(1.2)}}
+#letterov{position:fixed;inset:0;z-index:320;background:rgba(40,25,15,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+#letterov .letter-in{max-width:460px;width:100%;max-height:90vh;overflow:auto;background:#fffaf0;color:#3b2a1e;border-radius:18px;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25);background-image:repeating-linear-gradient(transparent 0 29px,rgba(180,140,100,.18) 29px 30px)}
+.sprletter p{margin:0 0 10px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.wdrop{display:none}}

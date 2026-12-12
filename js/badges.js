@@ -11,7 +11,7 @@ function badgeStats(c){const S=c.S,day=d=>new Date(d+'T12:00').getDay(),lift=S.f
  const sets=S.reduce((a,s)=>a+s.ex.reduce((b,e)=>b+e.sets.filter(x=>x.done).length,0),0),mins=S.reduce((a,s)=>a+(+s.dur||0),0);
  const hr=s=>s.t?new Date(s.t).getHours():12;
  // active days (workout, yoga or walk) and the longest run of them
- const act=new Set([...S.map(s=>s.date),...st.walks.map(w=>w.d)]);const runOf=set=>{const L=[...set].sort();let best=0,run=0,prev=null;L.forEach(d=>{if(prev){const x=new Date(prev+'T12:00');x.setDate(x.getDate()+1);run=iso(x)===d?run+1:1}else run=1;prev=d;best=Math.max(best,run)});return best};
+ const act=new Set([...S.map(s=>s.date),...st.walks.map(w=>w.d),...Object.keys(st.dayStatus||{})]);const runOf=set=>{const L=[...set].sort();let best=0,run=0,prev=null;L.forEach(d=>{if(prev){const x=new Date(prev+'T12:00');x.setDate(x.getDate()+1);run=iso(x)===d?run+1:1}else run=1;prev=d;best=Math.max(best,run)});return best};
  const foodD=new Set(st.food.map(f=>f.d)),prot={};st.food.forEach(f=>{prot[f.d]=(prot[f.d]||0)+(+f.p||0)});const pt=+st.settings.protT;
  const W=st.water||{},wg=typeof waterGoal==='function'?waterGoal():8,steps=(st.hub&&st.hub.steps)||{},sg=+st.settings.stepGoal||7000;
  const med=(typeof medLog==='function'?medLog():st.medit||[]),habits=st.habits||{},ml=st.medLog||{};
@@ -168,7 +168,7 @@ function rwNext(){if(rwBusy||!rwQ.length)return;const r=rwQ.shift();
  o.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x)close(x.dataset.x==='all');else if(e.target===o)close()});setTimeout(()=>close(),6000)}
 
 /* ---------- Badge details: tap a badge to see your progress, how it counts and what's next ---------- */
-const BHOW={n:'Every finished workout counts, including yoga.',longest:'Your best run of weeks where you hit your weekly workout target.',actRun:'Days in a row with a workout, yoga or a logged walk.',
+const BHOW={n:'Every finished workout counts, including yoga.',longest:'Your best run of weeks where you hit your weekly workout target.',actRun:'Days in a row with a workout, yoga or a logged walk. Rest, sick and injured days you mark on the Train tab keep it going.',
  sets:'Every set you tick off in a workout.',mins:'Workout length from start to finish.',routines:'Different routines you have finished at least once.',prs:'Each time you beat your heaviest weight on an exercise.',
  walkMin:'Walks you log or track, plus walks imported from Health Connect.',stepDays:'Days where your steps reached your daily step goal. They don’t need to be in a row.',
  maxSteps:'Your single best day of steps.',totSteps:'Steps added up across every day in the app, including history imported from Health Connect or a file.',
