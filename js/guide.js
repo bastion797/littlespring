@@ -94,6 +94,7 @@ const HELP=[
   ['Find a recipe','Eat → Recipes, including “What can I cook?” from what you have.',{p:'meals',m:{mealMode:'recipes'},sel:'text:Recipe generator',say:'Search 1,000 recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.'}],
   ['Grocery list and pantry','Eat → Grocery list.',{p:'meals',m:{mealMode:'grocery'},say:'Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.'}],
   ['Change your calorie or protein targets','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Update your details in the calculator, or type your own targets.'}],
+  ['What should I eat? (random ideas)','Eat → Food log → What should I eat?',{p:'food',sel:'#pkbtn',say:'Pick cook, order in or either, choose a mood like <b>Comfort</b> or <b>High protein</b>, and tap <b>Pick something</b>.'}],
   ['Fasting timer','Eat → Food log, near the bottom. Start it now or from your last meal.',{p:'food',say:'Start the fasting timer after your last bite. You get a notification when you reach your goal.'}],
   ['Foods high in fiber or protein','Eat → Food log → “Find foods high in”.',{p:'food',sel:'.nfind',say:'Pick <b>Fiber</b> or <b>Protein</b> to see foods you already eat, and recipes, that are high in it.'}],
   ['Change when you ate something','Eat → Food log → tap a food → Time eaten.',{p:'food',say:'Tap a food’s name, change <b>Time eaten</b> and save. Connections use it to look at meal timing.'}],

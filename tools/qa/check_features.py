@@ -1217,3 +1217,30 @@ def therapy_notes(R, browser, base):
     pg.screenshot(path=str(OUT / 'therapy.png'), full_page=True)
     R.check('no errors on the Therapy tab', not errs, errs)
     ctx.close()
+
+
+def food_picker(R, browser, base):
+    """What should I eat? (12.73): random recipe or order-in idea with filters; log it or open the recipe."""
+    R.sec('What should I eat? (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "go('food')", 500)
+    R.check('Food log has a “What should I eat?” button', ev("!!document.getElementById('pkbtn')"))
+    ev("document.getElementById('pkbtn').click()"); pg.wait_for_timeout(2500)
+    R.check('the sheet opens with cook / order in / either and filters', ev("!!document.getElementById('pksheet')&&!!document.querySelector('[data-act=pksrc][data-v=order]')&&!!document.querySelector('[data-act=pkmood][data-v=c]')"))
+    ev("pkCfg().src='cook';pkCfg().mood=['c'];pkCfg().diet=['vg'];pkCfg().meal='d';pkShow()")
+    ev("document.querySelector('[data-act=pkroll]').click()"); pg.wait_for_timeout(1500)
+    R.check('a comfort, vegetarian pick to cook is a recipe that fits', ev("!!pkRes&&pkRes.kind==='cook'&&pkRes.T.has('c')&&(pkRes.T.has('vg')||pkRes.T.has('vn'))&&!!document.querySelector('[data-act=pkrecipe]')"))
+    R.check('every pick fits the filters (100 tries)', ev("(()=>{for(let i=0;i<100;i++){pkRoll();if(!pkRes||!pkRes.T.has('c')||!(pkRes.T.has('vg')||pkRes.T.has('vn')))return false}return true})()"))
+    R.check('no food is labeled healthy or a treat', ev("!/healthy|treat/i.test(document.getElementById('pksheet').textContent)"))
+    ev("pkCfg().src='order';pkCfg().mood=['p'];pkCfg().diet=[];pkRoll();pkShow()")
+    R.check('an order-in pick shows calories, protein and a “find nearby” link', ev("!!pkRes&&pkRes.kind==='order'&&pkRes.p>=30&&!!document.querySelector('#pksheet a[href*=\"maps\"]')"))
+    n0 = ev("st.food.length"); ev("document.querySelector('[data-act=pklog]').click()"); pg.wait_for_timeout(300)
+    R.check('“Add to food log” logs it and closes the sheet', ev("st.food.length") == n0 + 1 and not ev("!!document.getElementById('pksheet')"))
+    ev("document.getElementById('pkbtn').click()"); pg.wait_for_timeout(300)
+    ev("pkCfg().src='cook';pkCfg().mood=[];pkRoll();pkShow()"); ev("document.querySelector('[data-act=pkrecipe]').click()"); pg.wait_for_timeout(600)
+    R.check('“Open recipe” opens that recipe', ev("tab==='meals'&&!!mealRecipe"))
+    ev("document.getElementById('pkbtn')||go('food')"); pg.wait_for_timeout(300); ev("document.getElementById('pkbtn').click()"); pg.wait_for_timeout(300)
+    pg.go_back(); pg.wait_for_timeout(300)
+    R.check('Back closes the sheet', not ev("!!document.getElementById('pksheet')"))
+    R.check('no errors', not errs, errs); ctx.close()

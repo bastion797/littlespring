@@ -52,6 +52,7 @@ def main():
             step(R, 'Friends', check_features.friends_flow, b, base)
             step(R, 'Night mode', check_features.night_mode, b, base)
             step(R, 'Therapy notes', check_features.therapy_notes, b, base)
+            step(R, 'What should I eat?', check_features.food_picker, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

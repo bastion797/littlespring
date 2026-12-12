@@ -1347,3 +1347,7 @@ body.wsparkle #view .hero,body.wsparkle .gscene{animation:wspark 2s ease}
 #friendov,#fqrov{position:fixed;inset:0;z-index:310;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
 #friendov .fr-in,#fqrov .fr-in{max-width:620px;margin:0 auto}
 .frgarden .gpanel{border-radius:16px;overflow:hidden}.frsprig{position:absolute;left:44%;bottom:8%;width:16%;height:auto}
+/* What should I eat? sheet */
+#pksheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+#pksheet .pkname{font-size:1.5em;line-height:1.2}
+#pksheet a.btn{text-decoration:none}

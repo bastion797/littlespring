@@ -116,3 +116,13 @@ File names in the zip are given in `code`. Put garden pieces in `garden/`, badge
 | `badge-fch` | Better together | two hands holding one trophy |
 
 When these arrive, add each id to `BIMG2` in js/badges.js.
+
+## What should I eat
+
+**`stills/what-to-eat.png`** (800 × 800, the top of the “What should I eat?” sheet)
+
+> Sprig in his pot rolling a big soft cream-colored die with tiny food pictures on its faces (a bowl of noodles, a little pot, a takeout box, a fork), Dewey peeking over the top of a cookbook beside him. Playful and hungry.
+
+**`stills/what-to-eat-order.png`** and **`stills/what-to-eat-cook.png`** (600 × 400 each, shown with the pick)
+
+> Order: a takeout bag and a small paper box with a leaf sticker on it, steam curling up. Cook: a small cast-iron pan on a cozy stove with a wooden spoon and a few fresh herbs.

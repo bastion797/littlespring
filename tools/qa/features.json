@@ -258,6 +258,19 @@
       "privacy": "none: this file adds rows",
       "feeds": "none",
       "art": "brand/littlespring-art-pack-13.md#New badges"
+    },
+    {
+      "name": "What should I eat?",
+      "files": [
+        "js/pick2.js"
+      ],
+      "help": [
+        "What should I eat? (random ideas)"
+      ],
+      "badges": "none: a helper for deciding; logging food already earns badges, and we don't reward ordering in",
+      "privacy": "none: only remembers your filters in settings; anything you log goes into the Food log row",
+      "feeds": "none: suggestions only; a logged dish feeds Connections through the food log",
+      "art": "brand/littlespring-art-pack-13.md#What should I eat"
     }
   ],
   "base": [
