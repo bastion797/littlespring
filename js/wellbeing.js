@@ -94,7 +94,7 @@ function moreRemHTML(){const S=st.settings,app=location.href.split('#')[0].split
  <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcal('Grocery shopping','Open Littlespring, tap Make grocery list, then scan the receipt after: '+app,[gd],gt,45))}">Add weekly grocery reminder</a>
  <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🧘 Daily stretch</b>${tm('remSt',S.remSt||'15:00')}</div>
  <a class="btn" style="margin:6px 0 12px" target="_blank" rel="noopener" href="${esc(gcalEvery('5-minute stretch','Stand up and do Desk break yoga in Littlespring: '+app+'#yoga',today(),S.remSt||'15:00',5,'RRULE:FREQ=DAILY'))}">Add daily stretch reminder</a>
- <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🍳 Cook day<br><span class="lab" style="font-weight:400">Every ${ce} day${ce>1?'s':''} · next ${nextCook===today()?'today':fmtD(nextCook)}</span></b>${tm('remCt',ct)}</div>
+ <div class="row" style="gap:6px;align-items:center"><b style="flex:1">🍳 Cook day<br><span class="lab" style="font-weight:400"><span>Every ${ce} day${ce>1?'s':''}</span> · <span>${nextCook===today()?'Next one today':'Next one '+fmtD(nextCook)}</span></span></b>${tm('remCt',ct)}</div>
  <a class="btn" style="margin:6px 0 0" target="_blank" rel="noopener" href="${esc(gcalEvery('Cook day','Open Littlespring → Eat → Cook days to see what to make: '+app,nextCook,ct,60,'RRULE:FREQ=DAILY;INTERVAL='+ce))}">Add cook-day reminder</a>
  <p class="lab" style="margin:6px 0 0">If you change how often you cook, add the cook-day reminder again and delete the old one.</p></div>`}
 /* ---------- meditation ---------- */

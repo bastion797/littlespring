@@ -23,5 +23,28 @@
       while ((m = re.exec(t))) { const w = document.createRange(); w.setStart(n, m.index); w.setEnd(n, m.index + m[0].length); const rs = [...w.getClientRects()].filter(r => r.width > 0); if (rs.length > 1 && Math.abs(rs[0].top - rs[rs.length - 1].top) > 4) { out.push(`the word “${m[0]}” is split across lines`); break } }
     }
   });
+  // text drawn on top of other text, or under a button or box you type in. Uses where the letters really are
+  // (about 0.72 × the font size around the middle of each line), so tall line spacing doesn't count as overlap.
+  const ink = [], ctl = [];
+  V.querySelectorAll('*').forEach(e => {
+    if (e.closest('svg,[aria-hidden=true],option,textarea,pre,code,canvas') || !ok(e) || skip(e)) return;
+    if (/^(BUTTON|INPUT|SELECT)$/.test(e.tagName) && e.type !== 'hidden' && e.type !== 'checkbox' && e.type !== 'radio') { const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4) ctl.push({ e, r }) }
+    const cs = getComputedStyle(e); if (cs.textOverflow === 'ellipsis' || parseFloat(cs.opacity) < .1) return;
+    const fs = parseFloat(cs.fontSize) || 14;
+    for (const n of e.childNodes) {
+      if (n.nodeType !== 3 || !/[A-Za-zÀ-ÿ0-9]/.test(n.textContent)) continue;
+      const g = document.createRange(); g.selectNodeContents(n);
+      for (const r of g.getClientRects()) { if (r.width < 3) continue; const mid = (r.top + r.bottom) / 2, h = Math.min(r.height, fs) * .36;
+        ink.push({ e, t: n.textContent.trim().slice(0, 30), l: r.left + 1, r: r.right - 1, top: mid - h, bot: mid + h }) }
+    }
+  });
+  const rel = (a, b) => a === b || a.contains(b) || b.contains(a);
+  ink.sort((a, b) => a.top - b.top);
+  for (let i = 0; i < ink.length; i++) for (let j = i + 1; j < ink.length && ink[j].top < ink[i].bot; j++) {
+    const a = ink[i], b = ink[j]; if (rel(a.e, b.e)) continue;
+    if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 3 && Math.min(a.bot, b.bot) - Math.max(a.top, b.top) > 2) out.push(`“${a.t}” overlaps “${b.t}”`);
+  }
+  for (const a of ink) for (const c of ctl) { if (rel(a.e, c.e) || c.e.closest('label') && c.e.closest('label') === a.e.closest('label')) continue; const r = c.r;
+    if (Math.min(a.r, r.right) - Math.max(a.l, r.left) > 4 && Math.min(a.bot, r.bottom) - Math.max(a.top, r.top) > 3) out.push(`“${a.t}” is covered by ${c.e.tagName.toLowerCase()} “${(c.e.textContent || c.e.placeholder || c.e.getAttribute('aria-label') || '').trim().slice(0, 20)}”`) }
   return [...new Set(out)];
 })()

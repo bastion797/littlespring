@@ -1315,3 +1315,6 @@ html.lessmo #cheer{transition:opacity .2s;transform:translate(-50%,0)}
 .vcode span{display:block;white-space:nowrap}
 /* garden: when you earned a badge, under its name and description */
 .gc-body .gc-when{display:block;font-size:.9em;opacity:.85;margin-top:2px}
+/* Hub › Stats rows: with the largest text the little trend line steps aside so the name and number both fit */
+html.bigtext2 .stxsp{display:none}
+.chkbook input[type=date]{flex:0 0 auto}

@@ -1,7 +1,7 @@
 """Feature checks on a phone and a PC, plus one check for every bug that was fixed (so it can't quietly come back).
 To add a check: write a few lines in the right section with R.check('what should be true', condition)."""
 import json
-from lib import OUT, open_app, show, clean, PAGES
+from lib import OUT, ROOT, open_app, show, clean, PAGES
 from pathlib import Path as _P
 OVERFLOW_JS=(_P(__file__).parent/'overflow.js').read_text()
 
@@ -255,6 +255,12 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    # 12.64 faster start: the big recipe file loads after the app appears, and every recipe still arrives
+    R.check('start-up: the big recipe file is not loaded before the app appears', 'data/recipes2.js' not in (ROOT / 'index.html').read_text())
+    nrx = ev("recipesFull&&allRecipes().length")
+    R.check('start-up: the full recipe library arrives right after the app opens', (nrx or 0) >= 1000, nrx)
+    hm = ev("""(()=>{const d=today(),old=st.mealPlan[d];st.mealPlan[d]={d:{r:'g-bowl-teriyaki-chicken',s:1}};const ok=mealsTodayHTML().includes('Teriyaki chicken bowls');if(old)st.mealPlan[d]=old;else delete st.mealPlan[d];render();return ok})()""")
+    R.check('start-up: Home shows planned meals from the full recipe library', hm)
     # 12.56 review fixes
     gw = ev("""(()=>{const S=st.settings,keep=[S.badgeLog,S.badgesGot];const ids=progress().badges.filter(b=>b.ok).slice(0,3).map(b=>b.id);S.badgeLog=ids.map((id,i)=>({id,d:'2026-11-0'+(i+3)}));
       try{const box=document.createElement('div');box.innerHTML=GAREAS.find(a=>a.id==='badgewalk').extra(gstats());const s=box.querySelector('.gstone');go('garden');gCard({title:s.dataset.gt,how:s.dataset.gh,when:s.dataset.gw,kind:'badge'});const c=document.getElementById('gcard');return c&&c.querySelector('.gc-when')?c.querySelector('.gc-when').textContent:'no date line'}finally{S.badgeLog=keep[0];S.badgesGot=keep[1]}})()""")

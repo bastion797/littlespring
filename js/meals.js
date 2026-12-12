@@ -22,7 +22,14 @@ const money=v=>'$'+(v>=100?Math.round(v):v.toFixed(2));
 const FRESH=['Produce','Meat & fish','Dairy & eggs','Frozen','Grains & bread'];
 const ingKey=i=>FRESH.includes(i.sec)?String(i.n).toLowerCase().replace(/\(.*?\)/g,'').replace(/\b(chopped|shredded|crumbled|grated|sliced|diced|fresh|large|medium|small|ripe|baby|boneless|skinless|plain|nonfat|low-fat|light|whole-wheat|cooked|raw|peeled|precooked|mini)\b/g,'').replace(/[^a-z% ]/g,' ').replace(/\s+/g,' ').trim().replace(/(es|s)$/,''):null;
 function nutr(r){['mins','k','p'].forEach(k=>{r[k]=+r[k]||0});r.serv=+r.serv||1;if(!Array.isArray(r.ing))r.ing=[];if(!Array.isArray(r.steps))r.steps=[];r.keys=[...new Set(r.ing.map(ingKey).filter(Boolean))];const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=N&&N[2]!=null?N[2]:r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;r.fx=!!(N&&N[2]!=null);r.fb=N&&N[3]!=null?N[3]:(r.fb??null);r.na=N&&N[4]!=null?N[4]:(r.na??null);return r}
-const RECIPES=RX.map(([id,name,meal,tags,serv,mins,k,p,ing,steps])=>nutr({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')}));
+const RECIPES=[],rxRow=([id,name,meal,tags,serv,mins,k,p,ing,steps])=>nutr({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')});
+RX.forEach(x=>RECIPES.push(rxRow(x)));
+/* faster start: the big recipe file (data/recipes2.js) loads right after the app appears, or sooner when something needs it */
+let recipesFull=false,recipesP=null;
+function loadAllRecipes(){if(recipesP)return recipesP;const had=new Set(RECIPES.map(r=>r.id));
+ const add=()=>{(window.THRIVE_RX||[]).forEach(x=>{if(!had.has(x[0])){had.add(x[0]);RECIPES.push(rxRow(x))}});recipesFull=true};
+ if(window.THRIVE_RX&&window.THRIVE_RX.some(x=>/^g-/.test(x[0]))){add();return recipesP=Promise.resolve(true)}
+ recipesP=new Promise(ok=>{const sc=document.createElement('script');sc.src='data/recipes2.js';sc.onload=()=>{add();ok(true)};sc.onerror=()=>{recipesP=null;ok(false)};document.head.appendChild(sc)});return recipesP}
 const allRecipes=()=>[...RECIPES,...st.recipes.map(r=>r.dairy===undefined?nutr(r):r)];
 const recipeById=id=>allRecipes().find(r=>r.id===id);
 function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
@@ -216,3 +223,9 @@ function spendHTML(){const R=st.receipts||[];if(!R.length)return '';const m=toda
   const b=r.querySelector(dx<-70?'[data-act=mdel]':dx>70?'[data-act=mswap]':'_');if(b){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}b.click()}};
  V.addEventListener('touchend',end);V.addEventListener('touchcancel',()=>{if(sw){sw.r.style.transform='';sw.r.classList.remove('mswiping');delete sw.r.dataset.sw;sw=null}})})();
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!st.settings.mswTip&&document.querySelector('#view .mrow .mbtns')&&'ontouchstart' in window){st.settings.mswTip=1;save();setTimeout(()=>toast('Tip: swipe a meal left to remove it, or right to swap it'),900)}}catch(e){}return x}}
+/* faster start: open Eat (or wait a moment after start-up) and the full recipe library loads, then the page refreshes */
+{const _r=render;render=function(){const out=_r.apply(this,arguments);if(!recipesFull&&!recipesP&&st.settings.welcomed&&curGroup()==='eat')loadAllRecipes().then(ok=>{if(ok)render()});return out}}
+{const busy=()=>{const a=document.activeElement;return a&&a.matches&&a.matches('input,textarea,select,[contenteditable]')};
+ const later=()=>loadAllRecipes().then(ok=>{if(!ok||!st.settings.welcomed)return;if(busy())document.addEventListener('focusout',function f(){document.removeEventListener('focusout',f);setTimeout(()=>{if(!busy())render()},0)});else render()});
+ const kick=()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(later,{timeout:2000}):later(),400);
+ document.readyState==='complete'?kick():addEventListener('load',kick)}
