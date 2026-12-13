@@ -1371,3 +1371,10 @@ body.wsparkle #view .hero,body.wsparkle .gscene{animation:wspark 2s ease}
 .lsnch{text-align:left;min-height:48px;padding:10px 14px;border-radius:14px;white-space:normal;width:100%}
 .lsnch:disabled{opacity:1;color:inherit;cursor:default}.lsnch.ok{border:2px solid var(--ok);font-weight:700}.lsnch.ok::before{content:'✓ '}.lsnch.no{border:2px solid var(--warn)}
 .lsnrow{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:44px}
+/* art pack 13 */
+img.still13{display:block;width:100%;height:auto;margin:0 auto 8px;pointer-events:none}
+#wakeov{position:fixed;inset:0;z-index:700;background:#f6e3cf;display:flex;flex-direction:column}
+#wakeov img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top}
+#wakeov .wake-in{padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:var(--card,#fff8f0);text-align:center}
+#wakeov h2{margin:0 0 4px}#wakeov p{margin:0 0 12px}
+#credsheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}

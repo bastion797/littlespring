@@ -1392,3 +1392,35 @@ def off_store(R, browser, base):
     R.check('results say which store they came from', ev("/at Trader Joe/.test(document.getElementById('fdres').innerText)&&/Greek Nonfat Yogurt/.test(document.getElementById('fdres').innerText)"))
     R.check('privacy page mentions the store', ev("/the store, if you pick one/.test(privOut.toString())"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def art_pack_13(R, browser, base):
+    """12.79: art pack 13 pictures show up where they belong; credits page; wake-up screen."""
+    R.sec('Art pack 13, credits and wake-up screen (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    pics = ['still-'+n for n in ['alarm','appointment','craving-wave','feelings','help-now','lab-notebook','labs','lesson-done','lesson','letter','maintenance','night-mode','rest-day','therapy','what-to-eat-cook','what-to-eat-order','what-to-eat','year-in-pixels']] + ['badge-'+n for n in ['lab','night','steady','words','pme','tn','fr2','cheer','fch','learn','sos','keep']]
+    bad = ev("""async L=>{const B=[];for(const n of L){const r=await fetch('img/art/'+n+'.webp');if(!r.ok)B.push(n)}
+      for(const n of ['wdrop','friend-visitor','deco-discovery','deco-moonflower-snow','plant-cactus-4']){const r=await fetch('img/garden/'+n+'.webp');if(!r.ok)B.push(n)}
+      for(const n of ['wave','cookie','rain','hand','turtle','ocean-wave','tree']){const r=await fetch('img/emo/'+n+'.webp');if(!r.ok)B.push(n)}return B}""", pics)
+    R.check('every new picture file is in the app', not bad, bad)
+    R.check('new badges use their own pictures', ev("['lab','night','steady','words','pme','tn','fr2','cheer','fch','learn','sos','keep'].every(k=>BIMG2[k]===k)"))
+    R.check('new emoji use custom art', ev("EMO['👋']==='wave'&&HAVE_EMO.has('turtle')&&HAVE_EMO.has('ocean-wave')"))
+    ev("pkOpen=true;pkRes=null;pkShow()"); pg.wait_for_timeout(300)
+    R.check('What should I eat? shows its picture', ev("!!document.querySelector('#pksheet img.still13[data-n=\"what-to-eat\"]')"))
+    ev("pkRes=pkPool().find(x=>x.kind==='cook')||null;pkShow()"); pg.wait_for_timeout(300)
+    R.check('a recipe pick shows the cooking picture', ev("!pkRes||!!document.querySelector('#pksheet img.still13[data-n=\"what-to-eat-cook\"]')"))
+    ev("pkOpen=false;pkShow();sosOpenAt('home')"); pg.wait_for_timeout(300)
+    R.check('Help right now shows its picture', ev("!!document.querySelector('#sossheet img.still13[data-n=\"help-now\"]')"))
+    ev("sosS={p:'crave'};sosShow()"); pg.wait_for_timeout(300)
+    R.check('the craving timer shows the wave', ev("!document.querySelector('#sossheet .soswave')||!!document.querySelector('#sossheet img.still13[data-n=\"craving-wave\"]')"))
+    R.check('only one picture per sheet', ev("document.querySelectorAll('#sossheet img.still13').length<=1"))
+    ev("sosOpen=false;sosShow();credOpen=true;credShow()"); pg.wait_for_timeout(200)
+    R.check('Credits lists food, weather, fonts and code sources', ev("(()=>{const t=document.getElementById('credsheet').innerText;return ['USDA','Open Food Facts','FatSecret','Wonder','Open-Meteo','SIL Open Font','ZXing','PDF.js'].every(w=>t.includes(w))})()"))
+    ev("credOpen=false;credShow();location.hash='#me'"); pg.wait_for_timeout(400)
+    R.check('About has a Credits button', ev("!!document.querySelector('[data-act=credopen]')"))
+    ev("nightSt={ringing:true,on:true};wakeShow()"); pg.wait_for_timeout(200)
+    R.check('the wake-up screen shows while the alarm rings', ev("!!document.querySelector('#wakeov img[src*=still-alarm]')&&!!document.querySelector('#wakeov [data-act=nightstop]')"))
+    ev("nightSt=null;wakeShow()")
+    R.check('it goes away when the alarm stops', ev("!document.getElementById('wakeov')"))
+    R.check('no errors', not errs, errs); ctx.close()

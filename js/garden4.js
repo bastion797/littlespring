@@ -12,6 +12,6 @@ setTimeout(moonCheck,3000);
 
 /* water you can see */
 function waterDrop(){try{if(typeof RM==='function'&&RM())return;const s=document.querySelector('#view .sprig-av img, #view .hero .sprig, #view img.sprig');const r=s?s.getBoundingClientRect():null;
- const d=document.createElement('div');d.className='wdrop';d.setAttribute('aria-hidden','true');d.textContent='💧';
+ const d=document.createElement('div');d.className='wdrop';d.setAttribute('aria-hidden','true');d.innerHTML='<img src="img/garden/wdrop.webp" alt="">';
  const x=r&&r.width?r.left+r.width/2:innerWidth/2,y=r&&r.height?r.top+r.height*.2:innerHeight*.35;d.style.left=(x-14)+'px';d.style.top=(y-90)+'px';document.body.appendChild(d);try{emojify(d)}catch(x){}setTimeout(()=>d.remove(),1300)}catch(e){}}
 {const _wa=waterAdd;waterAdd=function(n,d){const before=waterOn(d||today()),r=_wa.apply(this,arguments);try{if(n>0&&(d||today())===today()){waterDrop();const g=waterGoal(),now=waterOn(today());if(g&&before<g&&now>=g){document.body.classList.add('wsparkle');setTimeout(()=>document.body.classList.remove('wsparkle'),2200);setTimeout(()=>toast('💧 Water goal reached. Sprig’s garden is sparkling!'),500)}}}catch(e){}return r}}

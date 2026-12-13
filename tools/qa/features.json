@@ -391,6 +391,32 @@
       "privacy": "none: only remembers which store you picked (a setting, exported with Settings); the store is named in the Food lookups row",
       "feeds": "none",
       "art": "reuses: food search"
+    },
+    {
+      "name": "Art pack 13",
+      "files": [
+        "js/art13.js"
+      ],
+      "help": [
+        "Good-morning screen"
+      ],
+      "badges": "none: adds pictures for existing badges",
+      "privacy": "none: stores nothing",
+      "feeds": "none",
+      "art": "reuses: art pack 13 (brand/littlespring-art-pack-13.md)"
+    },
+    {
+      "name": "Credits and data sources",
+      "files": [
+        "js/credits.js"
+      ],
+      "help": [
+        "Credits and data sources"
+      ],
+      "badges": "none: a reference page",
+      "privacy": "none: stores nothing",
+      "feeds": "none",
+      "art": "reuses: existing emoji"
     }
   ],
   "base": [

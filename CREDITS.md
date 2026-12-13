@@ -1,0 +1,37 @@
+# Littlespring credits and data sources
+
+The same list is in the app under **Me › About › Credits and data sources** (js/credits.js). Keep both in step.
+
+## Food data
+| Source | Used for | License |
+|---|---|---|
+| [USDA FoodData Central](https://fdc.nal.usda.gov) (SR Legacy, FNDDS) | Ingredients and everyday dishes (data/ingredients.js, data/dishes.js) | Public domain |
+| [Open Food Facts](https://world.openfoodfacts.org) | Packaged foods, barcode scans, online search (live API, one call per user search or scan) | ODbL (database), DbCL (contents) |
+| [FatSecret](https://www.fatsecret.com) brand pages | Chain restaurant and store-brand nutrition (data/brands.js) | FatSecret's terms; see note below |
+| [Wonder](https://www.wonder.com) | Restaurant menus and dish names (js/wonder2.js); nutrition is Littlespring's estimate | Wonder's terms |
+| Littlespring | Recipes (data/recipes*.js), grocery price estimates (data/prices.js) | Own work; nutrition estimated from USDA data |
+
+Restaurant and brand names belong to their owners. Littlespring isn't connected with or endorsed by them.
+
+**Note on FatSecret:** the brand data was collected from FatSecret's public web pages. Crediting a source doesn't by itself give permission to reuse its data. The licensed route is the FatSecret Platform API, which requires a "Powered by fatsecret" credit.
+
+## Weather
+[Open-Meteo](https://open-meteo.com) forecasts, CC BY 4.0.
+
+## Sounds
+See brand/SOUND_CREDITS.md and Sleep sounds › Sound credits in the app. All recordings are CC0, public domain, Pixabay license or CC BY.
+
+## Fonts
+Inter, Nunito, Barlow Condensed: SIL Open Font License 1.1.
+
+## Code (vendor/)
+| Library | Used for | License |
+|---|---|---|
+| QR Code Generator (Kazuhiko Arase) | Friend and sync QR codes | MIT |
+| ZXing | Barcode reading | Apache 2.0 (vendor/ZXING-LICENSE) |
+| Tesseract.js | Reading text from photos | Apache 2.0 |
+| PDF.js (Mozilla) | Reading PDFs | Apache 2.0 (vendor/pdfjs/LICENSE) |
+| JSZip | Backups and exports | MIT (or GPLv3) |
+
+## Art and words
+Sprig, Dewey and every picture were made for Littlespring. The Spanish translation was made for Littlespring.

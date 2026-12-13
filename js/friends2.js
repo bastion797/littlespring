@@ -115,7 +115,7 @@ function fShow(){let o=document.getElementById('friendov');const f=fOpen&&friend
 // the garden page: friends card, and friends' Sprigs + friendship plants as visitors in the scene
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='garden'&&!document.getElementById('friendscard')){const p=document.querySelector('#view .gpanel');const a=p&&(p.closest('.card')||p.parentElement);if(a)a.insertAdjacentHTML('afterend',friendsCardHTML())}}catch(e){console.error(e)}return r}}
 {const _m=mainPanel;mainPanel=function(small){const h=_m.apply(this,arguments);if(small)return h;try{const F=friends().filter(f=>f.card).slice(0,4);if(!F.length)return h;const X=[6,18,70,82];
- const V=F.map((f,i)=>{const P=fPlant(f),c=f.card;return`<button class="fvis" data-act="fopen" data-id="${esc(f.id)}" style="left:${X[i]}%" aria-label="${esc(f.name)} is visiting">${c.g?`<img src="img/art/${esc(c.g.img)}.webp" alt="" class="fvs">`:''}<img src="${P.src}" alt="" class="fvp"><span>${esc(f.name)}</span></button>`}).join('');
+ const V=F.map((f,i)=>{const P=fPlant(f),c=f.card;return`<button class="fvis" data-act="fopen" data-id="${esc(f.id)}" style="left:${X[i]}%" aria-label="${esc(f.name)} is visiting">${c.g?`<img src="img/art/${esc(c.g.img)}.webp" alt="" class="fvs">`:'<img src="img/garden/friend-visitor.webp" alt="" class="fvs">'}<img src="${P.src}" alt="" class="fvp"><span>${esc(f.name)}</span></button>`}).join('');
  return h.replace(/<\/div>\s*$/,V+'</div>')}catch(e){return h}}}
 GDECO.push(['friendplant','bed','Friendship flowers','friend']);GDATA.layers['deco-friendplant']=GDATA.layers['deco-tulips'];
 
