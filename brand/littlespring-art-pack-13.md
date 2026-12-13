@@ -114,6 +114,9 @@ File names in the zip are given in `code`. Put garden pieces in `garden/`, badge
 | `badge-fr2` | First friend, Small circle, Garden party | two seedlings in pots side by side |
 | `badge-cheer` | Cheerleader | a leaf-hand waving with confetti |
 | `badge-fch` | Better together | two hands holding one trophy |
+| `badge-learn` | First lesson, Curious mind, Lifelong learner | an open book with a small sprout growing from the pages |
+| `badge-sos` | Checked in | a green heart wrapped in a soft blanket |
+| `badge-keep` | Steady keeper | a small balance scale with a leaf on each side, level |
 
 When these arrive, add each id to `BIMG2` in js/badges.js.
 
