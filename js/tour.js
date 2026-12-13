@@ -28,7 +28,7 @@ const tourGroup=g=>g==='home'?'home':g;
 let tourL=null,tourI=0;
 
 function tourSteps(only){const off=tourOffSet();return TOUR.filter(([g,P])=>(!only||g===only)&&!off.has(P.p+'|'+(P.m?Object.values(P.m)[0]:'')))}
-function tourStart(only){gsClear&&gsClear();tourL=tourSteps(only);if(only&&!tourL.length)return toast('No tour for this page yet');tourI=0;tourShow()}
+function tourStart(only,list){gsClear&&gsClear();tourL=list||tourSteps(only);if(only&&!tourL.length)return toast('No tour for this page yet');tourI=0;tourShow()}
 function tourStop(){tourL=null;const o=document.getElementById('tourbox');if(o)o.remove();document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'))}
 function tourShow(){const s=tourL&&tourL[tourI];if(!s)return tourEnd();const [g,P,say]=s;
  document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));
@@ -37,13 +37,13 @@ function tourShow(){const s=tourL&&tourL[tourI];if(!s)return tourEnd();const [g,
  setTimeout(()=>{if(!tourL)return;const el=P.sel?gsFind(P.sel):null;if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
   let o=document.getElementById('tourbox');if(!o){o=document.createElement('div');o.id='tourbox';o.setAttribute('role','dialog');o.setAttribute('aria-label','Sprig’s tour');document.body.appendChild(o)}
   const last=tourI===tourL.length-1;
-  o.innerHTML=`<img src="img/art/${TOURART[g]||'sprig-wave'}.webp" alt="" class="tour-sprig"><div class="gscoach-b"><p class="lab" style="margin:0 0 2px">Sprig’s tour · ${tourI+1} of ${tourL.length}</p><p style="margin:0 0 8px">${typeof t==='function'?t(say):say}</p>
+  const X=s[3]||{};o.innerHTML=`<img src="${X.img||`img/art/${TOURART[g]||'sprig-wave'}.webp`}" alt="" class="tour-sprig"><div class="gscoach-b"><p class="lab" style="margin:0 0 2px">${X.dewey?'Dewey’s walkthrough':'Sprig’s tour'} · ${tourI+1} of ${tourL.length}</p><p style="margin:0 0 8px">${typeof t==='function'?t(say):say}</p>
    <div class="row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap">${last?'':'<button class="ghost" data-tour="stop">Skip tour</button>'}${tourI?'<button data-tour="back">‹ Back</button>':''}<button class="pri" data-tour="next">${last?'Finish':'Next ›'}</button></div></div>`;
   o.querySelector('[data-tour=next]').focus({preventScroll:true})},380)}
 function tourEnd(){const whole=tourL&&tourL.some(s=>s[0]==='end');tourStop();const S=st.settings;if(whole){S.tourDone=today();save()}
- if(!S.intDone)setTimeout(intOpen,300)}
+ if(whole&&!S.intDone)setTimeout(intOpen,300)}
 document.addEventListener('click',e=>{const b=e.target.closest('#tourbox [data-tour]');if(!b)return;const k=b.dataset.tour;
- if(k==='next'){tourI++;tourShow()}else if(k==='back'){tourI=Math.max(0,tourI-1);tourShow()}else{tourStop();if(!st.settings.intDone)setTimeout(intOpen,200)}});
+ if(k==='next'){tourI++;tourShow()}else if(k==='back'){tourI=Math.max(0,tourI-1);tourShow()}else{const whole=tourL&&tourL.some(s=>s[0]==='end');tourStop();if(whole&&!st.settings.intDone)setTimeout(intOpen,200)}});
 addEventListener('keydown',e=>{if(!tourL)return;if(e.key==='Escape'){tourStop()}else if(e.key==='ArrowRight'){tourI++;tourShow()}else if(e.key==='ArrowLeft'&&tourI){tourI--;tourShow()}});
 
 /* ---------- the first question: tour, or explore? ---------- */

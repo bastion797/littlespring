@@ -1406,3 +1406,42 @@ nav.tabs a[hidden]{display:none!important}
 .tourtalk{flex:1;background:var(--bg);color:var(--ink);border-radius:20px 20px 20px 4px;padding:14px 16px;border:2px solid var(--acc);box-shadow:0 8px 30px rgba(0,0,0,.28);font-size:1.08em;font-weight:600}
 .tourtalk .lab{font-weight:400;font-size:.88em}
 .tourbtns{display:grid;gap:8px}
+/* Simple plan and fitness levels */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.lvimg{width:64px;height:64px;object-fit:contain;flex:none}
+.simplemoves{margin:10px 0 4px;padding-left:22px}
+.simplemoves li{margin:0 0 8px}.simplemoves li b{display:inline}.simplemoves .tgt{margin-left:8px}.simplemoves .lab{display:block}
+.simpledone{margin:8px 0;font-weight:600}
+.weekdots{display:flex;gap:6px;margin-top:10px}
+.weekdots span{flex:1;max-width:40px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid var(--line);color:var(--mut)}
+.weekdots span.on{background:var(--acc);border-color:var(--acc);color:var(--on,#fff)}
+.weekdots span.now{outline:2px solid var(--acc);outline-offset:2px}
+.weekdots span.big{transform:scale(1.12)}
+.lvup-hint{margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.lvlist{display:grid;gap:6px}
+.lvrow{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-height:56px;width:100%}
+.lvrow img{width:48px;height:48px;object-fit:contain;flex:none}
+.lvrow .lab{display:block;font-weight:400}
+.lvrow[aria-checked="true"]{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.lvsug{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--acc);color:var(--on,#fff);margin-left:4px;vertical-align:middle}
+.simplefull summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+/* Dewey's coaches */
+.coachcard{border:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.coachimg{width:56px;height:56px;object-fit:contain;flex:none}
+.coachzoom{width:min(240px,55vw);height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35));animation:coachzoom .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes coachzoom{0%{opacity:0;transform:translate(40vw,40vh) scale(.2)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.coachzoom,.tourcard{animation:none}}
+/* Self-care */
+.schead{display:flex;gap:12px;align-items:center}
+.schimg{width:96px;height:96px;object-fit:contain;flex:none}
+.scrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.scrow input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.scrow .lab{display:block}
+.scrow.ok b{text-decoration:line-through;opacity:.65}
+.scrow button{margin-left:auto}
+.scrow{display:flex!important;flex-direction:row!important}
+.scrow input[type=checkbox]{width:22px!important;min-width:22px;height:22px;min-height:22px;padding:0;margin:2px 0 0}
+.scrow>span{flex:1;min-width:0}
+.simplecard .row:first-child{flex-wrap:wrap!important}
+.simplecard .row:first-child>button{padding:6px 10px;min-height:40px;font-size:14px}
+.sctag{margin-left:6px}

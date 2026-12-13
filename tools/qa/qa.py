@@ -63,6 +63,7 @@ def main():
             step(R, 'Duplicate foods', check_features.food_dupes, b, base)
             step(R, 'Dewey’s courses', check_features.courses, b, base)
             step(R, 'Sprig’s tour', check_features.tour_interests, b, base)
+            step(R, 'Dewey’s coaches', check_features.coaches, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

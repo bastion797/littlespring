@@ -444,6 +444,49 @@
       "privacy": "none: only remembers which parts you turned off, on this device",
       "feeds": "none",
       "art": "reuses: existing Sprig poses and emoji"
+    },
+    {
+      "name": "Simple plan and fitness levels",
+      "files": [
+        "js/fitness.js"
+      ],
+      "help": [
+        "Simple plan and your fitness level"
+      ],
+      "badges": "none: daily moves are their own small habit, shown as dots for the week",
+      "privacy": [
+        "moves"
+      ],
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-14.md#Fitness levels"
+    },
+    {
+      "name": "Self-care",
+      "files": [
+        "js/selfcare.js"
+      ],
+      "help": [
+        "Self-care routines"
+      ],
+      "badges": "none: a gentle checklist, not a streak",
+      "privacy": [
+        "selfcare"
+      ],
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-14.md#Self-care"
+    },
+    {
+      "name": "Dewey's coaching",
+      "files": [
+        "js/coach.js"
+      ],
+      "help": [
+        "Dewey’s coaching on each page"
+      ],
+      "badges": "none: a guide, not a habit",
+      "privacy": "none: food answers and allergies stay on this device and only shape your meal plan",
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-14.md#Dewey's coaches"
     }
   ],
   "base": [

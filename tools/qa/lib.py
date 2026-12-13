@@ -102,7 +102,7 @@ def open_app(browser, kind='phone', base='http://localhost:8765/', seed=True, in
         pg.wait_for_function("typeof recipesFull==='undefined'||recipesFull", timeout=15000)
     except Exception:
         pass
-    pg.evaluate("document.getElementById('splash')&&document.getElementById('splash').remove();st.settings.welcomed=true;st.settings.noHelper=1;st.settings.gsHide=1;save()")
+    pg.evaluate("document.getElementById('splash')&&document.getElementById('splash').remove();st.settings.welcomed=true;st.settings.noHelper=1;st.settings.gsHide=1;st.settings.coach={train:'off',eat:'off',mind:'off',self:'off',hub:'off'};save()")
     if seed:
         pg.evaluate(SEED)
     clean(pg)

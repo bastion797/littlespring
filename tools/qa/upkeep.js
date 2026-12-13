@@ -45,6 +45,9 @@ ck('every Privacy row has Spanish',!pt.length,pt.join('; '));
 const OK_DUP=new Set(['vGarden','gardenDecoHTML','eventCardHTML','eventCheck','streak']);const seenF={},dupF=[];
 for(const f of scripts){const s=L.rd(f).replace(/\/\*[\s\S]*?\*\//g,'');for(const m of s.matchAll(/^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/gm)){if(seenF[m[1]]&&seenF[m[1]]!==f){if(!OK_DUP.has(m[1]))dupF.push(`${m[1]} in ${seenF[m[1]]} and ${f}`)}else seenF[m[1]]=f}}
 ck('no function name is defined in two files (the second would silently replace the first)',!dupF.length,dupF.join('; '));
+// a const or let declared at the top of two files makes the second file fail to load at all
+const seenV={},dupV=[];for(const f of scripts){const s=L.rd(f).replace(/\/\*[\s\S]*?\*\//g,'');for(const m of s.matchAll(/^(?:const|let)\s+([A-Za-z_$][\w$]*(?:\s*=[^,;\n]*?)?(?:\s*,\s*[A-Za-z_$][\w$]*)*)/gm)){const names=[...m[0].replace(/^(const|let)\s+/,'').matchAll(/(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=/g)].map(x=>x[1]);for(const n of names){if(seenV[n]&&seenV[n]!==f)dupV.push(`${n} in ${seenV[n]} and ${f}`);else seenV[n]=f}}}
+ck('no top-level const or let name is used in two files (the second file would stop loading)',!dupV.length,dupV.slice(0,12).join('; '));
 
 // every recipe (name, ingredients and steps) has Spanish, from i18n/es-food.json or the app dictionary
 try{const vm=require('vm');const ctx={window:{}};vm.createContext(ctx);['data/recipes.js','data/recipes2.js'].forEach(f=>vm.runInContext(L.rd(f),ctx));

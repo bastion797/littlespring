@@ -73,6 +73,7 @@ function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();con
 /* ---------- Help: where to find things ---------- */
 const HELP=[
  ['Workouts',[
+  ['Simple plan and your fitness level','Train → Today, at the top.',{p:'workout',sel:'#simplecard,[data-act=start]',say:'A few easy moves a day and one bigger day a week. Tap <b>Change level</b> any time as you get stronger, or switch to the full routines.'}],
   ['Start today’s workout','Train → Today → Start workout. Check off sets as you go; rest timers start by themselves.',{p:'workout',sel:'[data-act=start]',say:'Tap <b>Start workout</b>. Check off each set as you finish it.'}],
   ['Swap today’s workout for a walk or other cardio','Train → Today → “Not feeling this one today?”',{p:'workout',sel:'text:Not feeling this one',say:'Pick <b>Walk instead</b>, other cardio, or a different routine just for today.'}],
   ['Change your plan or swap an exercise','Train → Plan. Swap, reorder, remove, add from the library, or pair two as a superset.',{p:'plan',sel:'[data-act=swap]',say:'Tap <b>Swap</b> to replace an exercise, or use the arrows to reorder. <b>Pair with next</b> makes a superset.'}],
@@ -117,6 +118,7 @@ const HELP=[
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
   ['Cycle tracking','Turn it on in Me → Settings → Goals and calories, then use Body → Cycle.',{p:'me',sel:'text:Goals and calories',say:'Tick <b>Track my cycle</b>. A Cycle tab appears in Body.'}],
   ['Yoga','Body → Yoga.',{p:'body',m:{bodyMode:'yoga'},sel:'text:Yoga',say:'Pick a short routine, or tell me what’s sore.'}],
+  ['Self-care routines','Body → Self-care.',{p:'body',m:{bodyMode:'self'},sel:'#sctoday',say:'Pick routines for your eyes, teeth, skin and hair, then check them off. Tap <b>Add a simple starter routine</b> if you’re not sure where to begin.'}],
   ['Back care and pain tracking','Body → Pain.',{p:'body',m:{bodyMode:'back'},sel:'text:Something hurting',say:'Log what hurts and I’ll go easier on it in your workouts.'}],
   ['Meds, checkups and emergency card','Body → Care.',{p:'body',m:{bodyMode:'care'},sel:'text:Meds and supplements',say:'Add meds and reminders, track checkups, and fill in your emergency card.'}],
   ['Symptoms and notes for the day','Body → Care → How’s your body today?',{p:'body',m:{bodyMode:'care'},sel:'#hnf',say:'Tap any symptoms and write a private note about how you feel today.'}],
@@ -159,6 +161,7 @@ const HELP=[
   ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],
   ['Sounds, loading animation and app lock','Me → Settings → Appearance and layout.',{p:'me',sel:'text:Opening the app',say:'Turn the loading animation, song, and app lock on or off here.'}],
+  ['Dewey’s coaching on each page','Tap Dewey in the corner → Dewey’s help on each page.',{p:'home',sel:'#sprighelper',say:'Tap me in the corner, then pick where you’d like my help: trainer, nutritionist, meditation teacher, self-care guide or statistician.'}],
   ['Sprig’s tour of the app','Tap Dewey in the corner → Sprig’s whole tour, or Tour this page.',{p:'help',sel:'[data-act=tourgo]',say:'Tap <b>Take Sprig’s tour</b> here, or tap Dewey in the corner on any page for a tour of just that page.'}],
   ['Choose what shows in the app','Me → Settings → Appearance and layout → What are you interested in?',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b>. Anything you turn off is tucked away, and you can turn it back on here.'}],
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
