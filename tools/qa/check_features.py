@@ -130,8 +130,8 @@ def phone(R, browser, base, quick=False):
     R.check('back to English after switching back', ev("document.querySelector('nav.tabs').textContent.includes('Home')"))
 
     R.sec('Sounds mixer (phone)')
-    show(pg, "mindMode='sounds';go('mind')", 600)
-    R.check('Mind has a Sleep sounds page with every sound, a best-for-sleep group and the ready-made mixes', ev("new Set([...document.querySelectorAll('.scchip')].map(b=>b.dataset.id)).size") == 61 and ev("document.querySelectorAll('.scchip').length") > 61 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
+    show(pg, "bodyMode='sounds';go('body')", 600)
+    R.check('Body has a Sleep sounds page with every sound, a best-for-sleep group and the ready-made mixes', ev("new Set([...document.querySelectorAll('.scchip')].map(b=>b.dataset.id)).size") == 61 and ev("document.querySelectorAll('.scchip').length") > 61 and ev("document.querySelectorAll('[data-act=scpreset]').length") >= 10)
     pg.click('[data-act=scpreset][data-i="0"]'); pg.wait_for_timeout(1500)
     pg.click('.scchip[data-id=pink]'); pg.wait_for_timeout(300)
     pg.select_option('#sctm','30'); pg.wait_for_timeout(1200)
@@ -371,7 +371,7 @@ def phone(R, browser, base, quick=False):
     R.check('the garden shows your weather (rain here) and Sprig watering when the water goal is hit', ev("!!document.querySelector('.gpanel[data-area=main] .wx-rain i')&&!!document.querySelector('.gpanel .gwater')&&!!document.getElementById('gwx')"))
     ev("st.settings.gWeather=false;delete st.settings.gWx;st.water[today()]=0;save()")
     ev("location.hash='#sounds'"); pg.wait_for_timeout(500)
-    R.check('the widget’s Sleep sounds button opens Sleep sounds', ev("tab==='mind'&&mindMode==='sounds'"))
+    R.check('the widget’s Sleep sounds button opens Sleep sounds', ev("tab==='body'&&bodyMode==='sounds'"))
     r = ev("""(()=>{const y=addD(today(),-1);st.food=st.food.filter(f=>!(f.d===today()&&f.ml==='lunch'));st.food.push({id:'qy1',d:y,n:'QA Turkey wrap',k:420,p:30,ml:'lunch',t:Date.now()-864e5});save();foodDay=null;return 1})()""")
     show(pg, "go('food')", 500)
     has = ev("!!document.querySelector('[data-act=fqcopy][data-m=lunch]')")
@@ -524,12 +524,12 @@ def phone(R, browser, base, quick=False):
     ev("document.documentElement.style.setProperty('--vvh','400px');openScan()"); pg.wait_for_timeout(200)
     R.check('the barcode window fits above the keyboard', ev("document.getElementById('scan').getBoundingClientRect().height") == 400, ev("document.getElementById('scan').getBoundingClientRect().height"))
     ev("closeScan();document.documentElement.style.removeProperty('--vvh');st.food=st.food.filter(f=>f.n!=='QA Tortillas');save()")
-    show(pg, "mindMode='sounds';go('mind')", 600)
+    show(pg, "bodyMode='sounds';go('body')", 600)
     swipe = """(sel=>{const el=document.querySelector(sel),r=el.getBoundingClientRect(),x=r.left+r.width*.7,y=r.top+r.height/2;
       const mk=(type,cx)=>{const t=new Touch({identifier:1,target:el,clientX:cx,clientY:y});el.dispatchEvent(new TouchEvent(type,{bubbles:true,touches:type==='touchend'?[]:[t],changedTouches:[t]}))};
       mk('touchstart',x);mk('touchmove',x-60);mk('touchmove',x-160);mk('touchend',x-160);return COARSE})"""
     coarse = ev(swipe + "('.scmixes .scmix')"); pg.wait_for_timeout(500)
-    R.check('swiping the ready-made mixes row scrolls it instead of switching to another tab', mindMode_ok := ev("mindMode") == 'sounds', [coarse, ev("mindMode")])
+    R.check('swiping the ready-made mixes row scrolls it instead of switching to another tab', mindMode_ok := ev("tab==='body'&&bodyMode==='sounds'"), [coarse, ev("bodyMode")])
     ev(swipe + "('#view h1')"); pg.wait_for_timeout(500)
     R.check('swiping elsewhere on the page still switches tabs', (not coarse) or ev("mindMode") != 'sounds', ev("mindMode"))
     show(pg, "go('garden')")
@@ -654,7 +654,7 @@ def iphone(R, browser, base):
         tip = ev("!!document.querySelector('.iosinstall')")
         show(pg, "meSecOpen.look=1;meSecOpen.data=1;go('me')", 700)
         me = ev("[!!document.getElementById('ioscard'),document.getElementById('buzzon').disabled,document.getElementById('autobk').disabled,document.querySelectorAll('.iosnote').length]")
-        show(pg, "mindMode='sounds';go('mind')", 700)
+        show(pg, "bodyMode='sounds';go('body')", 700)
         snd = ev("!!document.getElementById('iossnd')&&document.querySelectorAll('.scchip').length>40")
         if not home:
             R.check('in Safari: Home asks to add it to the Home Screen', tip)
@@ -1604,5 +1604,35 @@ def quicklog(R, browser, base):
     ev("document.querySelector('[data-qlo=full]').click()"); pg.wait_for_timeout(400)
     R.check('Open the app leaves the quick-log screen', ev("!document.body.classList.contains('quickonly')"))
     R.check('the app has shortcuts for quick log, voice, water and a workout', ev("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>(m.shortcuts||[]).length===4)"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def home_drag(R, browser, base):
+    """12.86: press and hold a Home card to drag it; Sleep sounds lives in Body › Sleep."""
+    R.sec('Arrange Home and Sleep sounds in Body (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("location.hash='#home'"); pg.wait_for_timeout(800); clean(pg)
+    R.check('every Home card can be dragged', ev("hdItems().length>=6"))
+    ev("document.querySelector('[data-dk=\"k:next\"]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+    before = ev("hdItems().map(e=>e.dataset.dk)")
+    x, y = ev("(()=>{const r=document.querySelector('[data-dk=\"k:next\"]').getBoundingClientRect();return [r.left+r.width/2,r.top+30]})()")
+    pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(120); pg.mouse.up(); pg.wait_for_timeout(200)
+    R.check('a quick tap does not move anything', ev("hdItems().map(e=>e.dataset.dk)") == before)
+    pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(650)
+    for i in range(1, 8):
+        pg.mouse.move(x, y + i * 25); pg.wait_for_timeout(40)
+    pg.mouse.up(); pg.wait_for_timeout(300)
+    after = ev("hdItems().map(e=>e.dataset.dk)")
+    R.check('holding then dragging moves the card', after != before and after.index('k:next') > before.index('k:next'), after)
+    ev("render()"); pg.wait_for_timeout(400)
+    R.check('the new order is remembered', ev("hdItems().map(e=>e.dataset.dk)") == after)
+    R.check('Customize Home follows the new order', ev("homeOrder().indexOf('next')>homeOrder().indexOf('meals')"))
+    ev("bodyMode='sleep';location.hash='#body'"); pg.wait_for_timeout(600)
+    R.check('Body › Sleep has a Sleep sounds chip', ev("!!document.querySelector('.famrow [data-id=\"body|sounds\"]')"))
+    R.check('Mind no longer has a Sleep sounds tab', ev("!SUBS.mind.some(x=>x.nm==='sounds')"))
+    ev("mindMode='sounds';location.hash='#mind'"); pg.wait_for_timeout(800)
+    R.check('old links to Sleep sounds land in Body', ev("tab==='body'&&bodyMode==='sounds'&&document.querySelector('#view h1').textContent==='Sleep sounds'"))
     R.check('no errors', not errs, errs)
     ctx.close()

@@ -501,6 +501,19 @@
       "privacy": "none: everything goes into your usual logs; nothing is recorded or sent",
       "feeds": "none",
       "art": "brand/littlespring-art-pack-14.md#Quick log and the Sprig widget"
+    },
+    {
+      "name": "Arrange Home by dragging",
+      "files": [
+        "js/homedrag.js"
+      ],
+      "help": [
+        "Customize Home"
+      ],
+      "badges": "none: a layout setting",
+      "privacy": "none: only the order of your Home cards, on this device",
+      "feeds": "none",
+      "art": "reuses: no new art"
     }
   ],
   "base": [

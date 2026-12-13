@@ -27,5 +27,5 @@ const TICKS='[data-act=gtog],[data-act=tdwater],[data-act=meat],[data-act=slsave
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(TICKS);if(!t||!t.closest('#view'))return;try{buzz(10)}catch(x){}try{if(st.settings.appSnd!==false&&!/gtog|gn/.test(t.dataset.act||t.className||''))sfx('sfx-task',.35);else if(st.settings.appSnd!==false)sfx('sfx-tick',.3)}catch(x){}},true);
 
 /* widget and shortcut links: #sounds opens Sleep sounds */
-function goSounds(){if(location.hash==='#sounds'){mindMode='sounds';go('mind')}}
+function goSounds(){if(location.hash==='#sounds'){bodyMode='sounds';go('body')}}
 addEventListener('hashchange',goSounds);setTimeout(goSounds,600);

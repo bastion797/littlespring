@@ -60,7 +60,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#tourask [data-t
 const INTS=[['move','🏃','Workouts and moving more',['workout|','plan|','library|','history|','progress|','timer|']],
  ['food','🍽️','Food, meals and recipes',['food|','meals|plan','meals|cook','meals|recipes','meals|grocery']],
  ['weight','⚖️','Weight and body measurements',['body|weight','body|photos']],
- ['sleep','😴','Sleep',['body|sleep']],
+ ['sleep','😴','Sleep and sleep sounds',['body|sleep','body|sounds']],
  ['yoga','🧘','Yoga and stretching',['body|yoga']],
  ['mind','🧠','Mind, mood and habits',['mind|med','mind|mood','mind|grat','mind|habits','mind|notes']],
  ['care','🩺','Health care: meds, pain, checkups',['body|back','body|care','hub|vitals']],

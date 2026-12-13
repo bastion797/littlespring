@@ -65,6 +65,7 @@ def main():
             step(R, 'Sprig’s tour', check_features.tour_interests, b, base)
             step(R, 'Dewey’s coaches', check_features.coaches, b, base)
             step(R, 'Quick log', check_features.quicklog, b, base)
+            step(R, 'Arrange Home', check_features.home_drag, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

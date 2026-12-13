@@ -1450,3 +1450,8 @@ body.quickonly>header,body.quickonly nav.tabs,body.quickonly #view,body.quickonl
 body.quickonly #qa{background:var(--page);align-items:center}
 #qabox .scrow input[type=number]{flex:none;min-height:40px}
 body.qlmenu #qabox>*:not(#qlonlyhead):not(.qagrid){display:none!important}
+/* arrange Home by dragging */
+.hdrag{-webkit-touch-callout:none;transition:box-shadow .15s}
+.hd-lift{position:relative;z-index:15;transition:none;box-shadow:0 14px 36px rgba(0,0,0,.28);border-radius:18px;scale:1.02}
+body.hd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.hsec{display:block}

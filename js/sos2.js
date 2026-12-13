@@ -77,7 +77,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=sos]'
  if(a==='sosground'){S.g=true;sosShow();return}
  if(a==='sospick'){sosClose();setTimeout(()=>{if(tab!=='food')go('food');setTimeout(()=>{const p=document.getElementById('pkbtn');p&&p.click()},250)},80);return}
  if(a==='sosbreath'||a==='sos478'){sosClose();setTimeout(()=>{mindMode='med';go('mind');setTimeout(()=>medBegin({len:2,br:a==='sos478'?'478':'box',snd:'none'}),60)},80);return}
- if(a==='sossounds'){sosClose();setTimeout(()=>{mindMode='sounds';go('mind');scrollTo(0,0)},80);return}
+ if(a==='sossounds'){sosClose();setTimeout(()=>{bodyMode='sounds';go('body');scrollTo(0,0)},80);return}
  if(a==='soswater'){try{if(typeof waterAdd==='function')waterAdd(1);else{const W=st.water||(st.water={});W[today()]=(+W[today()]||0)+1}save()}catch(x){}toast('One glass of water added');sosClose();render();return}
  if(a==='sosjournal'){sosClose();setTimeout(()=>{mindMode='notes';go('mind');scrollTo(0,0)},80);return}
  if(a==='sosdone'){toast('Nice. Be kind to yourself.');sosClose();return}},true);

@@ -95,7 +95,7 @@ function vSounds(){const M=scMix(),S=st.settings,on=Object.keys(M).filter(k=>M[k
  ${mine.length?`<details class="scmine"><summary class="lab">Manage my mixes</summary>${mine.map((x,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:2px 0"><span>${esc(x.n)}</span><button class="ghost" data-act="scdel" data-i="${i}" aria-label="Delete ${esc(x.n)}">✕</button></div>`).join('')}</details>`:''}
  ${SCG.map(([g,e,l])=>`<h3 class="sch">${e} ${esc(l)}</h3><div class="scchips">${(g==='sleep'?SLEEPPICK.map(i=>SCAPES.find(s=>s[0]===i)).filter(Boolean):SCAPES.filter(s=>s[2]===g)).map(s=>`<button class="scchip" data-act="sctog" data-id="${s[0]}" aria-pressed="${(M[s[0]]||0)>0}">${esc(s[1])}</button>`).join('')}</div>`).join('')}
  <details class="card" style="margin-top:14px"><summary><b>Sound credits</b></summary><p class="lab">Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.</p>${SCAPES.filter(s=>s[3]!=='gen'&&!s[4]?.startsWith('Made')).map(s=>`<p class="lab" style="margin:4px 0">${esc(s[1])}: ${esc(s[4]||SC_CREDIT_DEF)}</p>`).join('')}<p class="lab" style="margin:4px 0">Noise, binaural tones and the Littlespring singing bowls: made by Littlespring.</p></details>`}
-function scUI(){if(tab==='mind'&&mindMode==='sounds'){const y=scrollY;vSounds();scrollTo(0,y)}}
+function scUI(){if(tab==='body'&&bodyMode==='sounds'){const y=scrollY;vSounds();scrollTo(0,y)}}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act^=sc]');if(!b)return;const a=b.dataset.act,S=st.settings;
  if(a==='scplay'){SX.run?scStop():scPlay();scUI();return}
  if(a==='sctog'){const id=b.dataset.id,M=scMix(),v=M[id]>0?0:(SX.last&&SX.last[id])||.6;SX.last=SX.last||{};if(M[id])SX.last[id]=M[id];scSet(id,v);if(v>0&&!SX.run)scPlay();scUI();return}
@@ -112,8 +112,10 @@ V0.addEventListener('input',ev=>{const t=ev.target;if(t.classList&&t.classList.c
  if(t.id==='scmv'){st.settings.mixVol=+t.value;save();if(SX.run&&!SX.faded){const c=MD.ctx;SX.master.gain.cancelScheduledValues(c.currentTime);SX.master.gain.setTargetAtTime(+t.value,c.currentTime,.1)}}});
 
 /* Mind → Sounds tab, and the same sounds as meditation and yoga backgrounds */
-{const i=SUBS.mind.findIndex(x=>x.nm==='med');SUBS.mind.splice(i+1,0,{p:'mind',l:'Sleep sounds',nm:'sounds'})}
-{const _vm=vMindTab;vMindTab=function(){if(mindMode!=='sounds')return _vm();$('#view').innerHTML=`<div class="wrap"><h1>Sleep sounds</h1><div id="bodyc"></div></div>`;vSounds()}}
+{const i=SUBS.body.findIndex(x=>x.bm==='sleep');SUBS.body.splice(i+1,0,{p:'body',l:'Sleep sounds',bm:'sounds'})}
+// Sleep sounds lives in Body, next to Sleep (old links to Mind › Sleep sounds still land here)
+{const _vb=vBody;vBody=function(){if(bodyMode!=='sounds')return _vb.apply(this,arguments);$('#view').innerHTML=`<div class="wrap"><h1>Sleep sounds</h1><div id="bodyc"></div></div>`;vSounds()}}
+{const _vm=vMindTab;vMindTab=function(){if(mindMode!=='sounds')return _vm();mindMode='med';bodyMode='sounds';setTimeout(()=>go('body'),0);return _vm()}}
 // meditation/yoga background choices: your mix and the favourites from the library (old ones map to the closest new one)
 MSOUNDS.splice(0,MSOUNDS.length,['none','Silence'],['mix','My sounds mix'],['nightrain','Spring night rain'],['waves','Waves on the shore'],['mstream','Mountain stream'],['birds','Forest birds'],['windtrees2','Wind in the trees'],['fireplace','Fireplace'],['bowls','Singing bowls'],['bowlsing','Bowl singing around the rim'],['bowlcrystalsing','Crystal bowl singing'],['bowlsleep','Low bowl hum for sleep'],['bowltrio','Three bowls, one at a time'],['voices','Ethereal voices'],['choir','Soft choir'],['brown','Brown noise']);
 const MSMAP={rain:'nightrain','light-rain':'nightrain','rain-window':'rainwin',thunder:'storm2',ocean:'waves',stream:'mstream',forest:'birds',wind:'windtrees2',crickets:'frogs',drone:'voices'};
@@ -124,7 +126,7 @@ const MSMAP={rain:'nightrain','light-rain':'nightrain','rain-window':'rainwin',t
  Object.entries(M).forEach(([id,v])=>{const g=c.createGain();g.gain.value=v;g.connect(master);MD.nodes.push(g);const N=[];scNode(id,c,g,N,alive);const push=setInterval(()=>{if(!alive()){clearInterval(push);N.forEach(n=>{try{n.stop&&n.stop()}catch(e){}})}},1000);MD.nodes.push(...N)})}}
 // Body → Sleep: a shortcut to sleep sounds
 {const _vs=vSleep;vSleep=function(){_vs();const b=document.getElementById('bodyc');if(b)b.insertAdjacentHTML('afterbegin',`<div class="card row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap"><div><b>🎧 Sleep sounds</b><div class="lab">Rain, waves, fans and more, with a timer that fades out.</div></div><button class="pri" data-act="scgo" style="flex:none">Open</button></div>`)}}
-V0.addEventListener('click',ev=>{if(ev.target.closest('[data-act=scgo]')){mindMode='sounds';go('mind');scrollTo(0,0)}});
+V0.addEventListener('click',ev=>{if(ev.target.closest('[data-act=scgo]')){bodyMode='sounds';go('body');scrollTo(0,0)}});
 
 // the player sticks just under the page's tab chips
 {const setH=()=>{const n=document.getElementById('subnav');document.documentElement.style.setProperty('--subH',(n?n.offsetHeight:0)+'px')};addEventListener('resize',setH);{const _r=render;render=function(){const x=_r.apply(this,arguments);try{setH()}catch(e){}return x}}setTimeout(setH,500)}
