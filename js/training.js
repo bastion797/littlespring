@@ -520,8 +520,11 @@ const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snack']],MEALN
 const RX=window.THRIVE_RX||[],FOODS0=window.THRIVE_FOODS||[],NFOOD0=FOODS0.length,FOODS=FOODS0.slice();
 /* the 4,000-item USDA list loads after startup (or as soon as you search food) so the app opens faster */
 // the big lists load on first search: USDA ingredients, then USDA dishes from around the world (FNDDS)
+/* Duplicate foods (data/fooddupes.js, made by tools/food/dedupe.py) stay in FOODS so old log entries still find
+   their exact numbers, but are hidden from every search and list; the better entry shows instead. */
+let FOODDUP=null;const foodHidden=n=>!!(FOODDUP&&FOODDUP.has(n));
 let bigFoodsP=null;function loadBigFoods(){if(typeof loadAllRecipes==='function')loadAllRecipes();if(bigFoodsP)return bigFoodsP;const load=(src,v)=>window[v]?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
- bigFoodsP=load('data/ingredients.js','THRIVE_FOODS2').then(()=>load('data/dishes.js','THRIVE_FOODS3').catch(()=>{})).then(()=>load('data/brands.js','THRIVE_FOODS4').catch(()=>{})).then(()=>{const s=new Set(FOODS.map(f=>f[0].toLowerCase()));[...(window.THRIVE_FOODS2||[]),...(window.THRIVE_FOODS3||[]),...(window.THRIVE_FOODS4||[])].forEach(f=>{const k=f[0].toLowerCase();if(!s.has(k)){s.add(k);FOODS.push(f)}});return true}).catch(()=>{bigFoodsP=null;return false});return bigFoodsP}
+ bigFoodsP=load('data/fooddupes.js','THRIVE_DUPES').catch(()=>{}).then(()=>{FOODDUP=new Set(Object.keys(window.THRIVE_DUPES||{}))}).then(()=>load('data/ingredients.js','THRIVE_FOODS2')).then(()=>load('data/dishes.js','THRIVE_FOODS3').catch(()=>{})).then(()=>load('data/brands.js','THRIVE_FOODS4').catch(()=>{})).then(()=>{const s=new Set(FOODS.map(f=>f[0].toLowerCase()));[...(window.THRIVE_FOODS2||[]),...(window.THRIVE_FOODS3||[]),...(window.THRIVE_FOODS4||[])].forEach(f=>{const k=f[0].toLowerCase();if(!s.has(k)){s.add(k);FOODS.push(f)}});return true}).catch(()=>{bigFoodsP=null;return false});return bigFoodsP}
 /* Exercise pictures: if one fails to load (a weak signal while the app updates), try again quietly, then offer a tap to retry instead of a broken-image box. */
 document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||!im.classList.contains('expic'))return;
  const n=+(im.dataset.tries||0);if(n<2){im.dataset.tries=n+1;setTimeout(()=>{const s=im.getAttribute('src').replace(/[?#].*$/,'');im.src=s+'?r='+Date.now()},1500*(n+1));return}

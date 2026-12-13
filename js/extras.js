@@ -145,7 +145,7 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
 /* voice food logging */
 const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,couple:2,few:3,dozen:12};
 const STOPW=new Set(['of','the','some','and','with','had','ate','for','my','i','a','an','cup','cups','piece','pieces','slice','slices','bowl','plate','glass','serving','servings','large','small','medium','big','little','bit','breakfast','lunch','dinner','snack','today','just']);
-function foodCands(){const C=[];FOODS.forEach((f,i)=>C.push({n:f[0],por:f[1],k:f[2],p:f[3],src:'f',i}));TAKEOUT.forEach((t,i)=>C.push({n:t[0],por:'1 order',k:t[1],p:t[2],src:'t',i,nut:nutObj(FN[t[0]],1)}));
+function foodCands(){const C=[];FOODS.forEach((f,i)=>foodHidden(f[0])||C.push({n:f[0],por:f[1],k:f[2],p:f[3],src:'f',i}));TAKEOUT.forEach((t,i)=>C.push({n:t[0],por:'1 order',k:t[1],p:t[2],src:'t',i,nut:nutObj(FN[t[0]],1)}));
  const seen=new Set();st.food.slice().reverse().forEach(f=>{const k=String(f.n).toLowerCase();if(seen.has(k)||!f.k)return;seen.add(k);C.push({n:f.n,por:'as before',k:+f.k,p:+f.p||0,src:'h',nut:pickNut(f)})});allRecipes().forEach(r=>C.push({n:r.name,por:'1 serving',k:r.k,p:r.p,src:'r',nut:recipeNut(r,1)}));return C}
 // FLSTEM: extra plural rules for the app's language (set by foodlang.js)
 let FLSTEM=null,FLSOLO=null,FLMIN=4;const stem=w=>(FLSTEM?FLSTEM(w):w).replace(/(ies)$/,'y').replace(/(oes|ches|shes)$/,m=>m.slice(0,-2)).replace(/s$/,'');

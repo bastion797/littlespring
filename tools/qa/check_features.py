@@ -1424,3 +1424,23 @@ def art_pack_13(R, browser, base):
     ev("nightSt=null;wakeShow()")
     R.check('it goes away when the alarm stops', ev("!document.getElementById('wakeov')"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def food_dupes(R, browser, base):
+    """12.80: duplicate foods are hidden from search; the better entry shows; old logs still find theirs; different brands stay."""
+    R.sec('Duplicate foods cleaned up (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS4&&FOODDUP&&FOODDUP.size>40", timeout=30000)
+    ev("(()=>{const d=document.createElement('div');d.innerHTML='<input id=fdq><div id=fdres></div>';V0.appendChild(d)})()")
+    res = lambda q: ev("q=>foodResults(q)", q)
+    r = res('big mac')
+    R.check('“Big Mac” shows McDonald’s own entry once, not USDA’s copy too', ("Big Mac (McDonald's)" in r or 'Big Mac (McDonald&#39;s)' in r) and 'Big Mac (McDonalds)' not in r)
+    r = res('feta')
+    R.check('“feta” shows Feta cheese, not also “Cheese, feta”', 'Feta cheese' in r and 'Cheese, feta<' not in r)
+    R.check('an old log entry naming a removed duplicate still finds its numbers', ev("!!fdFood({fk:'Big Mac (McDonalds)'})&&!!FOODS.find(f=>f[0]==='Cheese, feta')"))
+    r = res('plain greek yogurt')
+    R.check('the same food from different brands is kept', sum(b in r for b in ['Kroger','Wegmans','Hannaford','H-E-B','Publix','Trader Joe'])>=3)
+    R.check('look-alikes with different numbers are kept (Chili’s quesadillas)', ev("""['Bacon Ranch Chicken Quesadilla (Chili\\'s)','Quesadilla Chicken Bacon Ranch (Chili\\'s)'].every(n=>!foodHidden(n))"""))
+    R.check('the food-name suggestions skip duplicates too', ev("!foodCands().some(c=>c.n==='Big Mac (McDonalds)')"))
+    R.check('no errors', not errs, errs); ctx.close()
