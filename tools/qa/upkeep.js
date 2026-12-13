@@ -40,4 +40,9 @@ ck('every emoji in a feature has custom art or an art prompt',!P.emo.length,P.em
 // Privacy titles in Spanish
 const pt=[...L.privSrc.matchAll(/\['[a-z0-9]+','[^']*','([^']+)','([^']+)'/g)].flatMap(m=>[m[1],m[2]]).filter(s=>!hasEs(s));
 ck('every Privacy row has Spanish',!pt.length,pt.join('; '));
+
+// a function defined twice silently replaces the first (that broke Hub › Challenges in 12.71); allow only deliberate upgrades
+const OK_DUP=new Set(['vGarden','gardenDecoHTML','eventCardHTML','eventCheck','streak']);const seenF={},dupF=[];
+for(const f of scripts){const s=L.rd(f).replace(/\/\*[\s\S]*?\*\//g,'');for(const m of s.matchAll(/^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/gm)){if(seenF[m[1]]&&seenF[m[1]]!==f){if(!OK_DUP.has(m[1]))dupF.push(`${m[1]} in ${seenF[m[1]]} and ${f}`)}else seenF[m[1]]=f}}
+ck('no function name is defined in two files (the second would silently replace the first)',!dupF.length,dupF.join('; '));
 console.log(JSON.stringify(out));

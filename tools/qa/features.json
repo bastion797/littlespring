@@ -271,6 +271,91 @@
       "privacy": "none: only remembers your filters in settings; anything you log goes into the Food log row",
       "feeds": "none: suggestions only; a logged dish feeds Connections through the food log",
       "art": "brand/littlespring-art-pack-13.md#What should I eat"
+    },
+    {
+      "name": "Maintenance mode and big picture",
+      "files": [
+        "js/maint2.js"
+      ],
+      "help": [
+        "Maintenance mode (after you reach your goal)"
+      ],
+      "badges": [
+        "keep"
+      ],
+      "privacy": "none: settings only; weights are in the Weight and waist row",
+      "feeds": [
+        "sprig"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Maintenance"
+    },
+    {
+      "name": "Filling per calorie",
+      "files": [
+        "js/fill2.js"
+      ],
+      "help": [
+        "How filling a food is (calories per gram)"
+      ],
+      "badges": "none: information only, and we don't rank foods",
+      "privacy": "none: stores nothing",
+      "feeds": "none: shown with foods",
+      "art": "reuses: no new art, numbers only"
+    },
+    {
+      "name": "Lab result charts",
+      "files": [
+        "js/labs2.js"
+      ],
+      "help": [
+        "Lab result charts",
+        "Blood pressure, heart rate and lab results"
+      ],
+      "badges": "none: lab results already earn Vital signs",
+      "privacy": [
+        "health"
+      ],
+      "feeds": [
+        "report"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Lab results"
+    },
+    {
+      "name": "Help right now",
+      "files": [
+        "js/sos2.js"
+      ],
+      "help": [
+        "Help right now",
+        "Hungry, or something else? (quick check)"
+      ],
+      "badges": [
+        "sos"
+      ],
+      "privacy": [
+        "hunger"
+      ],
+      "feeds": [
+        "connections"
+      ],
+      "art": "brand/littlespring-art-pack-13.md#Help right now"
+    },
+    {
+      "name": "Dewey's daily lessons",
+      "files": [
+        "js/learn2.js"
+      ],
+      "help": [
+        "Dewey’s daily lessons"
+      ],
+      "badges": [
+        "learn"
+      ],
+      "privacy": [
+        "learn"
+      ],
+      "feeds": "none: lessons are reading, nothing to analyze",
+      "art": "brand/littlespring-art-pack-13.md#Daily lessons"
     }
   ],
   "base": [

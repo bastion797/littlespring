@@ -53,6 +53,8 @@ def main():
             step(R, 'Night mode', check_features.night_mode, b, base)
             step(R, 'Therapy notes', check_features.therapy_notes, b, base)
             step(R, 'What should I eat?', check_features.food_picker, b, base)
+            step(R, 'Maintenance, filling, labs, Help right now, lessons', check_features.noom_ideas, b, base)
+            step(R, 'Hub challenges open', check_features.challenges_open, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

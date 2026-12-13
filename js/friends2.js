@@ -16,7 +16,7 @@ const CHT=[['steps','Hit your step goal on 5 days',5,'days',d=>typeof stepsOn===
  ['water','Reach your water goal on 5 days',5,'days',d=>waterOn(d)>=waterGoal()?1:0],['sleep','Sleep 7+ hours on 5 nights',5,'nights',d=>{const s=st.sleep.find(x=>x.d===addD(d,1));return s&&+s.h>=7?1:0}],
  ['walk','Walk 120 minutes',120,'minutes',d=>st.walks.filter(w=>w.d===d).reduce((a,w)=>a+(+w.m||0),0)],['mind','Take 5 calm minutes on 5 days',5,'days',d=>(st.medit||[]).some(m=>m.d===d)?1:0]];
 const chT=k=>CHT.find(x=>x[0]===k)||CHT[0];
-function chProg(c){let v=0;for(let d=c.start;d<=c.end&&d<=today();d=addD(d,1))v+=chT(c.k)[4](d);return v}
+function fchProg(c){let v=0;for(let d=c.start;d<=c.end&&d<=today();d=addD(d,1))v+=chT(c.k)[4](d);return v}
 
 /* ---------- my card ---------- */
 function fCard(){const S=fMe(),sh=S.fshare,c={v:1,id:S.fid,name:(S.fname||'').slice(0,24)||'Friend',at:Date.now()};
@@ -27,7 +27,7 @@ function fCard(){const S=fMe(),sh=S.fshare,c={v:1,id:S.fid,name:(S.fname||'').sl
  try{if(sh.a){const D=[];for(let i=0;i<7;i++)D.push(addD(today(),-i));const H=(st.hub&&st.hub.steps)||{};c.a={work:sessions().filter(s=>D.includes(s.date)).length,steps:D.reduce((a,d)=>a+(+H[d]||0),0),walk:st.walks.filter(w=>D.includes(w.d)).reduce((a,w)=>a+(+w.m||0),0),water:Math.round(D.reduce((a,d)=>a+waterOn(d),0)/7*10)/10}}}catch(e){}
  try{if(sh.m){const D=[];for(let i=0;i<7;i++)D.push(addD(today(),-i));const SL=st.sleep.filter(x=>D.includes(x.d)).map(x=>+x.h),MO=(st.moods||[]).filter(x=>D.includes(x.d)&&x.m).map(x=>+x.m);c.m={sleep:SL.length?Math.round(SL.reduce((a,b)=>a+b,0)/SL.length*10)/10:null,mood:MO.length?Math.round(MO.reduce((a,b)=>a+b,0)/MO.length*10)/10:null}}}catch(e){}
  c.c=(S.fcheers||[]).filter(x=>Date.now()-x.at<14*864e5);
- c.ch=fchal().filter(x=>x.end>=addD(today(),-7)).map(x=>({code:x.code,k:x.k,start:x.start,end:x.end,p:chProg(x)}));return c}
+ c.ch=fchal().filter(x=>x.end>=addD(today(),-7)).map(x=>({code:x.code,k:x.k,start:x.start,end:x.end,p:fchProg(x)}));return c}
 const b64uE=u8=>bytesB64(u8).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),b64uD=s=>b64Bytes(s.replace(/-/g,'+').replace(/_/g,'/'));
 async function fPack(o){const raw=new TextEncoder().encode(JSON.stringify(o)),z=await gz(raw,true);return z?'F1.'+b64uE(z):'F0.'+b64uE(raw)}
 async function fUnpack(s){const m=/^(F[01])\.([A-Za-z0-9_-]+)/.exec(s);if(!m)return null;let u=b64uD(m[2]);if(m[1]==='F1')u=await gz(u,false);return JSON.parse(new TextDecoder().decode(u))}
@@ -90,7 +90,7 @@ function fMyCardHTML(){const S=fMe(),sh=S.fshare,o=[['g','Sprig and garden'],['s
  ${S.fauto&&fPubErr==='perm'?`<p style="margin:6px 0 0;color:var(--warn)">Your sync token needs one more permission: <b>Gists: Read and write</b>. Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.</p>`:''}
  <p class="lab" style="margin:6px 0 0">Only what’s ticked is shared, and only with people you send it to.</p></details>`}
 function fChalHTML(){const mine=fchal().filter(c=>c.end>=addD(today(),-7)),offers=[];friends().forEach(f=>((f.card&&f.card.ch)||[]).forEach(c=>{if(c.end>=today()&&!fchal().some(x=>x.code===c.code)&&!offers.some(o=>o.c.code===c.code))offers.push({f,c})}));
- const who=c=>[{name:fMe().fname||'You',p:chProg(c),me:1}].concat(friends().map(f=>{const x=((f.card&&f.card.ch)||[]).find(y=>y.code===c.code);return x?{name:f.name,p:x.p}:null}).filter(Boolean));
+ const who=c=>[{name:fMe().fname||'You',p:fchProg(c),me:1}].concat(friends().map(f=>{const x=((f.card&&f.card.ch)||[]).find(y=>y.code===c.code);return x?{name:f.name,p:x.p}:null}).filter(Boolean));
  return`<div class="fchal" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><b>Challenges together</b>
  ${mine.map(c=>{const T=chT(c.k),W=who(c);return`<div style="margin-top:8px;padding:10px;border-radius:14px;background:var(--soft,#fbeee6)"><div class="row" style="justify-content:space-between;gap:6px"><b>${esc(T[1])}</b><span class="lab">${c.end<today()?'Ended':'Until '+esc(fmtD(c.end))}</span></div>
   ${W.map(w=>`<div style="margin-top:6px"><div class="row" style="justify-content:space-between"><span>${esc(w.name)}</span><span class="lab">${Math.min(w.p,T[2])} of ${T[2]} ${T[3]}${w.p>=T[2]?' ✓':''}</span></div><div class="lbar"><i style="width:${Math.min(100,Math.round(w.p/T[2]*100))}%"></i></div></div>`).join('')}

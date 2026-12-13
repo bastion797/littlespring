@@ -95,6 +95,8 @@ const HELP=[
   ['Grocery list and pantry','Eat → Grocery list.',{p:'meals',m:{mealMode:'grocery'},say:'Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.'}],
   ['Change your calorie or protein targets','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Update your details in the calculator, or type your own targets.'}],
   ['What should I eat? (random ideas)','Eat → Food log → What should I eat?',{p:'food',sel:'#pkbtn',say:'Pick cook, order in or either, choose a mood like <b>Comfort</b> or <b>High protein</b>, and tap <b>Pick something</b>.'}],
+  ['Hungry, or something else? (quick check)','Eat → Food log → Hungry, or something else?',{p:'food',sel:'#soshbtn',say:'Rate how hungry your body is and what you’re feeling. Littlespring suggests something that fits.'}],
+  ['How filling a food is (calories per gram)','Eat → Food log → Find foods high in → Filling per calorie, or tap any food.',{p:'food',sel:'.nfind',say:'Tap <b>Filling per calorie</b> to see the foods you eat that give the most food for their calories.'}],
   ['Fasting timer','Eat → Food log, near the bottom. Start it now or from your last meal.',{p:'food',say:'Start the fasting timer after your last bite. You get a notification when you reach your goal.'}],
   ['Foods high in fiber or protein','Eat → Food log → “Find foods high in”.',{p:'food',sel:'.nfind',say:'Pick <b>Fiber</b> or <b>Protein</b> to see foods you already eat, and recipes, that are high in it.'}],
   ['Change when you ate something','Eat → Food log → tap a food → Time eaten.',{p:'food',say:'Tap a food’s name, change <b>Time eaten</b> and save. Connections use it to look at meal timing.'}],
@@ -103,6 +105,8 @@ const HELP=[
  ['Body',[
   ['Log your weight and goal weight','Body → Weight.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Type your weight and tap <b>Save</b>. Your goal weight goes here too.'}],
   ['Log sleep, or fix a night','Body → Sleep. Tap Edit on any night to change it, even ones from your phone.',{p:'body',m:{bodyMode:'sleep'},sel:'#sf',say:'Log last night here. Scroll down and tap <b>Edit</b> on a night to fix it.'}],
+  ['Maintenance mode (after you reach your goal)','Body → Weight. It appears when your average reaches your goal weight.',{p:'body',m:{bodyMode:'weight'},say:'Littlespring offers a weight range around your goal and a calorie target to stay there.'}],
+  ['Lab result charts','Body → Care → Lab results, or Hub → Vitals.',{p:'body',m:{bodyMode:'care'},sel:'#labsc',say:'Each test with two or more results gets a chart, with its typical target as a dashed line.'}],
   ['Your sleep schedule','Body → Sleep → Your sleep schedule.',{p:'body',m:{bodyMode:'sleep'},say:'Your usual bedtime and wake-up, and how many nights you kept them.'}],
   ['Smart alarm and snoring (Android app)','Body → Sleep → Smart alarm and snoring.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick a wake-up time and window, put the phone on the bed, and tap <b>Start night mode</b>.'}],
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
@@ -118,6 +122,8 @@ const HELP=[
  ['Mind',[
   ['Meditate or do a quick breathing break','Mind → Meditate.',{p:'mind',m:{mindMode:'med'},sel:'text:Quick breathing',say:'Try a 1-minute breathing break, or set up a longer session below.'}],
   ['Mood check-in','Mind → Mood, or on Home.',{p:'mind',m:{mindMode:'mood'},sel:'text:How are you today',say:'Tap the face that fits today.'}],
+  ['Help right now','Mind → Mood → Help right now.',{p:'mind',m:{mindMode:'mood'},sel:'#sosbtn',say:'For cravings, stress, a rough day or a sleepless night. You can also write down your why.'}],
+  ['Dewey’s daily lessons','On Home, and in Mind → Lessons.',{p:'mind',m:{mindMode:'learn'},sel:'#lessoncard',say:'A 2-minute lesson a day, with one question at the end. A new one unlocks each day.'}],
   ['Emotion words and one-minute tools','Mind → Mood: tap your mood, then pick a word that fits.',{p:'mind',m:{mindMode:'mood'},say:'After your mood, pick a word like <b>anxious</b> or <b>proud</b> and try the short tool that appears.'}],
   ['Afternoon energy check-in','Mind → Mood, from noon.',{p:'mind',m:{mindMode:'mood'},say:'From noon you can also rate your afternoon energy. It helps spot what causes slumps.'}],
   ['Therapy and psychiatry notes','Mind → Therapy.',{p:'mind',m:{mindMode:'therapy'},sel:'#tnbring',say:'Add things to <b>bring up next time</b>, and save notes after each session or visit. They stay private.'}],

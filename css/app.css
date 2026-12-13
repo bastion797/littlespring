@@ -1355,3 +1355,19 @@ body.wsparkle #view .hero,body.wsparkle .gscene{animation:wspark 2s ease}
 .wdcard .gslist li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px}
 .wdcard .gslist li>button[data-wd]{grid-column:2;justify-self:start;margin-top:4px}
 .wdcard .gslist{padding-left:0;margin-left:0;list-style:none}
+/* big picture + maintenance */
+.mtbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}.mtbar span{display:block;height:100%;background:var(--acc);border-radius:8px}
+.mtrange{position:relative;height:14px;border-radius:8px;background:var(--line);margin:6px 0}.mtrange .mtin{position:absolute;left:25%;width:50%;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:8px}
+.mtrange .mtdot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--card,#fff);border:3px solid var(--acc)}
+/* Help right now */
+#sossheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+#sossheet .sosgrid{display:grid;gap:8px}
+#sossheet .sosopt{text-align:left;min-height:52px;padding:12px 14px;border-radius:14px;width:100%;white-space:normal}
+#sossheet .soswave{background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+#sossheet .soswave b{font-size:2.2em}
+#sossheet .sossteps li{margin:6px 0}
+/* Dewey's lessons */
+#lsnsheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.lsnch{text-align:left;min-height:48px;padding:10px 14px;border-radius:14px;white-space:normal;width:100%}
+.lsnch:disabled{opacity:1;color:inherit;cursor:default}.lsnch.ok{border:2px solid var(--ok);font-weight:700}.lsnch.ok::before{content:'✓ '}.lsnch.no{border:2px solid var(--warn)}
+.lsnrow{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:44px}

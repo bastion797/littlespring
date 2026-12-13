@@ -1249,3 +1249,61 @@ def food_picker(R, browser, base):
     pg.go_back(); pg.wait_for_timeout(300)
     R.check('Back closes the sheet', not ev("!!document.getElementById('pksheet')"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def noom_ideas(R, browser, base):
+    """12.74: maintenance mode, filling per calorie, lab charts, Help right now, Dewey's daily lessons."""
+    R.sec('Maintenance, filling, labs, Help right now, lessons (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("""(()=>{st.settings.unit='lb';st.settings.goal=180;st.weights=[];for(let i=60;i>=0;i-=2)st.weights.push({d:addD(today(),-i),w:+(200-(60-i)*0.25).toFixed(1)});delete st.settings.maint;save()})()""")
+    show(pg, "bodyMode='weight';go('body')", 500)
+    R.check('the goal date card shows how far along you are', ev("/of the way there/.test((document.querySelector('.bigpic')||{}).textContent||'')"))
+    R.check('no maintenance offer before reaching the goal', not ev("!!document.getElementById('mtoffer')"))
+    ev("""(()=>{for(let i=6;i>=0;i--){const d=addD(today(),-i);st.weights=st.weights.filter(w=>w.d!==d);st.weights.push({d,w:179.6})}save();render()})()"""); pg.wait_for_timeout(300)
+    R.check('reaching the goal offers maintenance mode', ev("!!document.getElementById('mtoffer')"))
+    ev("document.querySelector('[data-act=mton]').click()"); pg.wait_for_timeout(300)
+    R.check('maintenance shows your range and where you are in it', ev("(()=>{const c=document.getElementById('mtcard');return !!c&&/177\\.0–183\\.0/.test(c.textContent)&&/Right in your range/.test(c.textContent)})()"))
+    ev("""(()=>{const d=today();['Apple','Almonds'].forEach(n=>{const f=FOODS.find(x=>x[0]===n);if(f)st.food.push({id:nid(),d,n:f[0],nm:f[0],fk:f[0],k:f[2],p:f[3],ml:'lunch'})});save()})()""")
+    show(pg, "foodDay=null;go('food')", 500)
+    ev("document.querySelector('[data-act=nfk][data-k=den]').click()"); pg.wait_for_timeout(300)
+    fl = ev("document.querySelector('.nfind').textContent")
+    R.check('“Filling per calorie” lists your foods, fewest calories per gram first (apple before almonds)', 'Apple' in fl and 'Almonds' in fl and fl.index('Apple') < fl.index('Almonds'), fl[:160])
+    R.check('no food is called healthy, a treat, good or bad', not ev("/healthy|treat|\\bgood\\b|\\bbad\\b/i.test(document.querySelector('.nfind').textContent)"))
+    ev("""(()=>{st.vitals=[{id:'a',t:'ldl',v:150,d:addD(today(),-200)},{id:'b',t:'ldl',v:118,d:today()}];save()})()""")
+    show(pg, "hubMode='vitals';go('hub')", 700)
+    R.check('lab results with 2+ results get a chart with the typical target', ev("(()=>{const c=document.querySelector('#labf .labch');return !!c&&c.querySelector('svg').childElementCount>3&&/Down 32/.test(c.textContent)&&/typical target, 100/.test(c.textContent)})()"))
+    show(pg, "bodyMode='care';go('body')", 500)
+    R.check('Care has a Lab results shortcut', ev("/LDL cholesterol 118/.test((document.getElementById('labsc')||{}).textContent||'')"))
+    show(pg, "mindMode='mood';go('mind')", 400)
+    ev("document.getElementById('sosbtn').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('[data-act=sosgo][data-p=hunger]').click()"); ev("document.querySelector('[data-act=sosh][data-v=\"1\"]').click()"); ev("document.querySelector('[data-act=sosf][data-v=bored]').click()"); pg.wait_for_timeout(200)
+    R.check('Help right now: not hungry and bored gets a kind, matching idea', ev("/isn’t very hungry/.test(document.getElementById('sossheet').textContent)&&/Boredom/.test(document.getElementById('sossheet').textContent)"))
+    R.check('the hunger check is saved', ev("st.hunger.length===1&&st.hunger[0].f==='bored'"))
+    pg.go_back(); pg.wait_for_timeout(300)
+    R.check('Back closes Help right now', not ev("!!document.getElementById('sossheet')"))
+    ev("""(()=>{for(let i=0;i<4;i++)st.hunger.push({id:nid(),d:today(),k:'hunger',h:1,f:'tired'});save()})()""")
+    R.check('hunger checks feed Connections', ev("insights().some(x=>/without being very hungry/.test(x.t))"))
+    show(pg, "go('home')", 500)
+    R.check('Home shows today’s lesson', ev("!!document.getElementById('lessoncard')"))
+    ev("document.querySelector('#lessoncard [data-act=lsnopen]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('[data-act=lsnans][data-i=\"1\"]').click()"); pg.wait_for_timeout(200)
+    R.check('answering the question shows if it was right and why', ev("/That’s right/.test(document.getElementById('lsnsheet').textContent)"))
+    ev("document.querySelector('.lsn-in [data-act=lsnx]').click()"); pg.wait_for_timeout(300)
+    R.check('after reading, the next lesson waits until tomorrow', ev("/A new lesson tomorrow/.test(document.getElementById('lessoncard').textContent)&&lessonToday().l[0]==='l1'"))
+    R.check('the new badges count (lessons, Help right now)', ev("progress().badges.some(b=>b.id==='learn1'&&b.ok)&&progress().badges.some(b=>b.id==='sos1'&&b.ok)"))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
+def challenges_open(R, browser, base):
+    """Fixed bug (12.74): friends' challenges reused the name chProg and broke Hub › Challenges once a challenge was started."""
+    R.sec('Fixed bugs stay fixed: Hub › Challenges')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "hubMode='chal';go('hub')", 500)
+    b = pg.locator('[data-act=chstart], [data-act=chgo], [data-act=chjoin]').first
+    if b.count():
+        b.click(force=True); pg.wait_for_timeout(400)
+    show(pg, "hubMode='chal';go('hub')", 500)
+    R.check('Hub › Challenges still opens after starting a challenge', not errs and ev("!!document.querySelector('#view .wrap')"), errs)
+    ctx.close()

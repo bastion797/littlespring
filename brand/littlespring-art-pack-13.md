@@ -126,3 +126,39 @@ When these arrive, add each id to `BIMG2` in js/badges.js.
 **`stills/what-to-eat-order.png`** and **`stills/what-to-eat-cook.png`** (600 × 400 each, shown with the pick)
 
 > Order: a takeout bag and a small paper box with a leaf sticker on it, steam curling up. Cook: a small cast-iron pan on a cozy stove with a wooden spoon and a few fresh herbs.
+
+## Daily lessons
+
+**`stills/lesson.png`** (800 × 800, the top of each lesson)
+
+> Dewey in his round glasses standing at a tiny chalkboard on an easel, pointing at a simple drawing of a sprout with a wooden pointer, a stack of little books beside him. Friendly teacher energy.
+
+**`stills/lesson-done.png`** (600 × 600, after answering)
+
+> Sprig clapping his leaves with a small gold star floating above him.
+
+## Help right now
+
+**`stills/help-now.png`** (800 × 800, the top of the Help right now sheet)
+
+> Dewey offering Sprig a warm cup of tea under a soft blanket, both calm, a gentle glow around them. Comforting, quiet, no text.
+
+**`stills/craving-wave.png`** (1200 × 600, the 3-minute craving timer)
+
+> A soft rolling ocean wave in teal and cream that rises and gently falls, with Sprig floating on a small leaf surfboard, relaxed.
+
+Emoji used here that need art if they don't have it yet: 🍪 cookie (a round cookie with three chocolate chips), 🌧️ rain cloud (a small grey cloud with three drops), 🖐️ open hand (one stubby leaf-hand with fingers spread).
+
+## Maintenance
+
+**`stills/maintenance.png`** (800 × 800, the card that offers maintenance mode)
+
+> Sprig, fully grown into a small sturdy tree in his pot, standing on a gentle green hill with a little flag planted beside him, sunrise behind. Proud and calm.
+
+## Lab results
+
+**`stills/labs.png`** (600 × 400, the Lab results card in Care)
+
+> A small rack of three test tubes in soft red, gold and teal beside a tiny clipboard with a rising line chart, Dewey peeking over the clipboard.
+
+Lesson icons that need emoji art: 🐢 turtle (a small round turtle with a leaf-green shell, smiling), 🌊 wave (one curling teal wave with a cream crest), 🌳 tree (a round leafy tree in a terracotta pot, like a grown-up Sprig).
