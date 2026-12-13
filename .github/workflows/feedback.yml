@@ -1,0 +1,62 @@
+# Keeps FEEDBACK.md up to date: a list of every issue labeled "feedback" (or titled "Feedback: …"), newest first.
+# Runs when an issue is opened, edited, closed, reopened or labeled, and can be run by hand from the Actions tab.
+name: Feedback list
+on:
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: feedback-list
+  cancel-in-progress: false
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Label new feedback and write FEEDBACK.md
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const {owner, repo} = context.repo;
+            // issues filed from the app's GitHub form arrive titled "Feedback: …"; make sure they carry the label
+            if (context.eventName === 'issues' && context.payload.action === 'opened') {
+              const i = context.payload.issue;
+              if (/^Feedback:/i.test(i.title) && !i.labels.some(l => l.name === 'feedback')) {
+                try { await github.rest.issues.addLabels({owner, repo, issue_number: i.number, labels: ['feedback']}); } catch (e) { core.warning('label: ' + e.message); }
+              }
+            }
+            const all = await github.paginate(github.rest.issues.listForRepo, {owner, repo, state: 'all', per_page: 100});
+            const fb = all.filter(i => !i.pull_request && (i.labels.some(l => (l.name || l) === 'feedback') || /^Feedback:/i.test(i.title)))
+                          .sort((a, b) => b.created_at.localeCompare(a.created_at));
+            const kind = t => (t.match(/^Feedback:\s*([^·]+)/i) || [, ''])[1].trim();
+            const first = b => (b || '').split('— — —')[0].trim().replace(/\s+/g, ' ').slice(0, 280);
+            const detail = (b, k) => ((b || '').match(new RegExp('^' + k + ': (.*)$', 'm')) || [, ''])[1];
+            const row = i => `- **${i.created_at.slice(0, 10)}** · ${kind(i.title) || 'Feedback'} · [#${i.number}](${i.html_url})${detail(i.body, 'App') ? ' · ' + detail(i.body, 'App') : ''}\n  > ${first(i.body) || '(no message)'}`;
+            const open = fb.filter(i => i.state === 'open'), done = fb.filter(i => i.state === 'closed');
+            const kinds = {};
+            open.forEach(i => { const k = kind(i.title) || 'Feedback'; kinds[k] = (kinds[k] || 0) + 1; });
+            const md = [
+              '# Littlespring feedback',
+              '',
+              `Updated automatically from GitHub issues labeled \`feedback\`. ${open.length} open, ${done.length} done.`,
+              Object.keys(kinds).length ? 'Open by type: ' + Object.entries(kinds).map(([k, n]) => `${k} (${n})`).join(', ') + '.' : '',
+              'Close an issue when it’s handled and it moves to **Done**.',
+              '',
+              '## Open', '', open.length ? open.map(row).join('\n') : '_Nothing open._', '',
+              '## Done', '', done.length ? done.map(row).join('\n') : '_Nothing yet._', ''
+            ].join('\n');
+            const old = fs.existsSync('FEEDBACK.md') ? fs.readFileSync('FEEDBACK.md', 'utf8') : '';
+            if (old !== md) { fs.writeFileSync('FEEDBACK.md', md); core.setOutput('changed', 'yes'); }
+      - name: Commit the list
+        run: |
+          if [ -n "$(git status --porcelain FEEDBACK.md)" ]; then
+            git config user.name "littlespring-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add FEEDBACK.md
+            git commit -m "Update feedback list [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi

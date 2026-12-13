@@ -45,4 +45,13 @@ ck('every Privacy row has Spanish',!pt.length,pt.join('; '));
 const OK_DUP=new Set(['vGarden','gardenDecoHTML','eventCardHTML','eventCheck','streak']);const seenF={},dupF=[];
 for(const f of scripts){const s=L.rd(f).replace(/\/\*[\s\S]*?\*\//g,'');for(const m of s.matchAll(/^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/gm)){if(seenF[m[1]]&&seenF[m[1]]!==f){if(!OK_DUP.has(m[1]))dupF.push(`${m[1]} in ${seenF[m[1]]} and ${f}`)}else seenF[m[1]]=f}}
 ck('no function name is defined in two files (the second would silently replace the first)',!dupF.length,dupF.join('; '));
+
+// every recipe (name, ingredients and steps) has Spanish, from i18n/es-food.json or the app dictionary
+try{const vm=require('vm');const ctx={window:{}};vm.createContext(ctx);['data/recipes.js','data/recipes2.js'].forEach(f=>vm.runInContext(L.rd(f),ctx));
+ const EF=JSON.parse(L.rd('i18n/es-food.json')),RX=ctx.window.THRIVE_RX||[],miss=[];
+ const has=x=>!!(EF.full[x]||es[x]);
+ RX.forEach(r=>{if(!has(r[1]))miss.push('name: '+r[1]);String(r[8]||'').split(';').forEach(i=>{const nm=(i.split('|')[1]||'').trim();if(nm&&!has(nm)&&!EF.full[nm.toLowerCase()])miss.push('ingredient: '+nm)});
+  String(r[9]||'').split('|').map(x=>x.trim()).filter(Boolean).forEach(st=>{if(!EF.steps[st])miss.push('step: '+st.slice(0,50))})});
+ const u=[...new Set(miss)];ck('every recipe has Spanish (name, ingredients, steps): add lines to tools/i18n/food/es/text-*.tsv, then run food_build.py es',!u.length,u.slice(0,10).join('; ')+(u.length>10?` … and ${u.length-10} more`:''))}
+catch(e){ck('recipe Spanish check runs',false,String(e).slice(0,200))}
 console.log(JSON.stringify(out));

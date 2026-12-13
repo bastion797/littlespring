@@ -16,6 +16,18 @@ def load(pat, keys):
             out[keys[int(i)]] = t.strip()
     return out
 full = load('full', K['full']); seg = load('seg', K['seg']); steps = load('steps', K.get('steps', []))
+# text-keyed additions (English<TAB>translation), safe to append to without regenerating keys.json: new recipes go here
+def load_text(name):
+    out = {}; f = f'{D}/{lang}/text-{name}.tsv'
+    if os.path.exists(f):
+        for ln, l in enumerate(open(f, encoding='utf-8'), 1):
+            l = l.rstrip('\n')
+            if not l.strip(): continue
+            a, _, b = l.partition('\t')
+            if not a.strip() or not b.strip(): sys.exit(f'{f}:{ln} bad line: {l!r}')
+            out[a.strip()] = b.strip()
+    return out
+full.update(load_text('full')); steps.update(load_text('steps')); seg.update(load_text('seg'))
 # UI dictionary already has some (takeout, a few foods); include them so the food file is complete on its own
 ui = json.load(open(f'{D}/../{lang}/done.json'))
 for n in K['full']:

@@ -1308,3 +1308,24 @@ def challenges_open(R, browser, base):
     show(pg, "hubMode='chal';go('hub')", 500)
     R.check('Hub › Challenges still opens after starting a challenge', not errs and ev("!!document.querySelector('#view .wrap')"), errs)
     ctx.close()
+
+
+def feedback_github(R, browser, base):
+    """12.75: feedback goes to GitHub issues (straight away with a token that can write issues, otherwise GitHub opens filled in)."""
+    R.sec('Feedback on GitHub (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    posted = []
+    pg.route('https://api.github.com/repos/**/issues', lambda route: (posted.append(route.request.post_data), route.fulfill(status=201, body='{}', headers={'content-type': 'application/json'})))
+    ev("window.__u=null;window.open=u=>{window.__u=u;return null}")
+    ev("fbOpen('idea')"); pg.wait_for_timeout(200)
+    R.check('the form says feedback on GitHub is public', ev("/anyone can read it/.test(document.getElementById('fbsheet').textContent)"))
+    pg.fill('#fbmsg', 'Please add a dark garden theme'); ev("document.querySelector('[data-fb=gh]').click()"); pg.wait_for_timeout(600)
+    u = ev("window.__u") or ''
+    R.check('without a token, GitHub opens with the issue filled in and labeled', 'issues/new?labels=feedback' in u and 'dark%20garden' in u, u[:120])
+    ev("(()=>{lsSet(SYK,{token:'test-token',repo:'someone/sync'})})()")
+    ev("fbOpen('bug')"); pg.fill('#fbmsg', 'The timer stopped'); ev("document.querySelector('[data-fb=gh]').click()"); pg.wait_for_timeout(800)
+    R.check('with a token, it posts the issue straight away with the feedback label', len(posted) == 1 and '"labels":["feedback"]' in (posted[0] or '') and 'The timer stopped' in (posted[0] or ''), str(posted)[:160])
+    R.check('no health data in the issue', not any(w in (posted[0] if posted else '') for w in ['kcal', 'weight', 'mood']))
+    ev("lsSet(SYK,null)")
+    R.check('no errors', not errs, errs); ctx.close()
