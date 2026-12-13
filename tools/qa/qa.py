@@ -61,6 +61,7 @@ def main():
             step(R, 'Online search by store', check_features.off_store, b, base)
             step(R, 'Art pack 13', check_features.art_pack_13, b, base)
             step(R, 'Duplicate foods', check_features.food_dupes, b, base)
+            step(R, 'Dewey’s courses', check_features.courses, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

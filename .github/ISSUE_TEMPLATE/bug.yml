@@ -1,0 +1,62 @@
+name: "Something’s broken"
+description: "Report a bug in Littlespring"
+title: "Feedback: Something’s broken · "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make Littlespring better. Please leave out private health details, because issues here are public.
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Where in the app?"
+      options:
+        - "Home"
+        - "Train"
+        - "Eat"
+        - "Body"
+        - "Mind"
+        - "Hub"
+        - "Me"
+        - "Garden"
+        - "Sprig or Dewey"
+        - "Somewhere else"
+  - type: textarea
+    id: doing
+    attributes:
+      label: "What were you doing?"
+      placeholder: "I opened… then tapped…"
+    validations:
+      required: false
+  - type: textarea
+    id: happened
+    attributes:
+      label: "What happened?"
+      placeholder: "It froze / showed the wrong number / …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect to happen?"
+    validations:
+      required: false
+  - type: dropdown
+    id: often
+    attributes:
+      label: "How often does it happen?"
+      options:
+        - "Every time"
+        - "Sometimes"
+        - "Only once"
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshots or videos
+      description: Drag them here, or paste a screenshot. Videos up to 100 MB work.
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by the app (version, phone, page, recent errors).
+      render: text

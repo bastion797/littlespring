@@ -1,0 +1,31 @@
+name: "Something I love"
+description: "Tell us what works for you"
+title: "Feedback: Something I love · "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make Littlespring better. Please leave out private health details, because issues here are public.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What do you love?"
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: "Anything you’d like more of?"
+    validations:
+      required: false
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshots or videos
+      description: Drag them here, or paste a screenshot. Videos up to 100 MB work.
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by the app (version, phone, page, recent errors).
+      render: text

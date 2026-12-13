@@ -1,0 +1,46 @@
+name: "Something’s confusing"
+description: "Tell us what was hard to understand"
+title: "Feedback: Something’s confusing · "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make Littlespring better. Please leave out private health details, because issues here are public.
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Where in the app?"
+      options:
+        - "Home"
+        - "Train"
+        - "Eat"
+        - "Body"
+        - "Mind"
+        - "Hub"
+        - "Me"
+        - "Garden"
+        - "Sprig or Dewey"
+        - "Somewhere else"
+  - type: textarea
+    id: what
+    attributes:
+      label: "What was confusing?"
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: "What would make it clearer?"
+    validations:
+      required: false
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshots or videos
+      description: Drag them here, or paste a screenshot. Videos up to 100 MB work.
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by the app (version, phone, page, recent errors).
+      render: text

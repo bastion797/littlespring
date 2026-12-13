@@ -1,0 +1,32 @@
+name: "An idea"
+description: "Suggest something new"
+title: "Feedback: An idea · "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make Littlespring better. Please leave out private health details, because issues here are public.
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What’s your idea?"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "What would it help you with?"
+      placeholder: "So I could…"
+    validations:
+      required: false
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshots or videos
+      description: Drag them here, or paste a screenshot. Videos up to 100 MB work.
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by the app (version, phone, page, recent errors).
+      render: text

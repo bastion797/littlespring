@@ -341,12 +341,12 @@
       "art": "brand/littlespring-art-pack-13.md#Help right now"
     },
     {
-      "name": "Dewey's daily lessons",
+      "name": "Dewey's courses",
       "files": [
         "js/learn2.js"
       ],
       "help": [
-        "Dewey’s daily lessons"
+        "Dewey’s lessons"
       ],
       "badges": [
         "learn"
@@ -417,6 +417,19 @@
       "privacy": "none: stores nothing",
       "feeds": "none",
       "art": "reuses: existing emoji"
+    },
+    {
+      "name": "Bugs and feedback form",
+      "files": [
+        "js/feedback.js"
+      ],
+      "help": [
+        "Report a bug or send feedback"
+      ],
+      "badges": "none: a way to reach the maker",
+      "privacy": "none: screenshots and videos are shared only when the person sends them, and never saved by the app",
+      "feeds": "none",
+      "art": "reuses: existing Dewey art and emoji"
     }
   ],
   "base": [

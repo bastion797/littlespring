@@ -128,7 +128,7 @@ const HELP=[
   ['Meditate or do a quick breathing break','Mind → Meditate.',{p:'mind',m:{mindMode:'med'},sel:'text:Quick breathing',say:'Try a 1-minute breathing break, or set up a longer session below.'}],
   ['Mood check-in','Mind → Mood, or on Home.',{p:'mind',m:{mindMode:'mood'},sel:'text:How are you today',say:'Tap the face that fits today.'}],
   ['Help right now','Mind → Mood → Help right now.',{p:'mind',m:{mindMode:'mood'},sel:'#sosbtn',say:'For cravings, stress, a rough day or a sleepless night. You can also write down your why.'}],
-  ['Dewey’s daily lessons','On Home, and in Mind → Lessons.',{p:'mind',m:{mindMode:'learn'},sel:'#lessoncard',say:'A 2-minute lesson a day, with one question at the end. A new one unlocks each day.'}],
+  ['Dewey’s lessons','On Home, and in Mind → Lessons.',{p:'mind',m:{mindMode:'learn'},sel:'#lessoncard',say:'Four short courses: nutrition, exercise, mind and sleep. Each lesson is a few cards with quick checks, and lists its sources at the end.'}],
   ['Emotion words and one-minute tools','Mind → Mood: tap your mood, then pick a word that fits.',{p:'mind',m:{mindMode:'mood'},say:'After your mood, pick a word like <b>anxious</b> or <b>proud</b> and try the short tool that appears.'}],
   ['Afternoon energy check-in','Mind → Mood, from noon.',{p:'mind',m:{mindMode:'mood'},say:'From noon you can also rate your afternoon energy. It helps spot what causes slumps.'}],
   ['Therapy and psychiatry notes','Mind → Therapy.',{p:'mind',m:{mindMode:'therapy'},sel:'#tnbring',say:'Add things to <b>bring up next time</b>, and save notes after each session or visit. They stay private.'}],
@@ -163,6 +163,7 @@ const HELP=[
   ['Customize Home','Home → Customize Home, at the bottom.',{p:'home',sel:'[data-act=homeedit]',say:'Choose which cards show on Home.'}],
   ['Units (lb/kg)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
+  ['Report a bug or send feedback','Help → Send feedback or report a problem, or tap Dewey.',{p:'help',sel:'[data-act=feedback]',say:'Pick bug, idea, confusing or love it, answer a few short questions, and add screenshots or a video if you like.'}],
   ['Check for updates','Me → Settings → About and sharing.',{p:'me',sel:'text:About and sharing',say:'Tap <b>Check for updates</b>.'}]]]];
 let helpQ='';
 const HSART={'Workouts':'workout','Food':'food','Body':'weight','Mind':'meditate','Stats and health data':'stats','Sprig, badges and the garden':'garden','Settings and your data':'settings'};

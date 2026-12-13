@@ -1,5 +1,7 @@
-/* Littlespring · Send feedback: a short form that opens your email app with the message and (if you allow it)
-   the app version, phone, page and any recent errors filled in. Nothing is sent until you press Send in your email app.
+/* Littlespring · Bugs and feedback (12.82): a short template per kind (bug, idea, confusing, love), screenshots and videos,
+   and (if you allow it) the app version, phone, page and recent errors. Nothing is sent until you send it:
+   - Send privately: the phone's share menu with the report and the files (email, Messages, Drive…).
+   - Post on GitHub: opens the matching GitHub issue form (.github/ISSUE_TEMPLATE/<kind>.yml) filled in; files are dropped in there.
    Where it goes (feedback-config.json at the top of the project):
    - "github": "owner/repo" → posted as a GitHub issue labeled "feedback". With a sync token that can write issues it posts
      straight away; otherwise GitHub opens with the issue filled in. A workflow (.github/workflows/feedback.yml) keeps a list of
@@ -21,36 +23,67 @@ function fbDetails(){const ua=navigator.userAgent,android=(ua.match(/Android [\d
   `Phone: ${[dev,android].filter(Boolean).join(', ')||(navigator.platform||'unknown')} · screen ${screen.width}×${screen.height}`,
   `Page: ${location.hash||'#home'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
 
-let fbKind='bug';
-function fbOpen(kind){if(kind)fbKind=kind;let o=document.getElementById('fbsheet');if(!o){o=document.createElement('div');o.id='fbsheet';document.body.appendChild(o)}
- o.innerHTML=`<div class="box" role="dialog" aria-label="Send feedback"><div class="ex-top"><b style="font-size:18px">Send feedback</b><button type="button" class="ghost" data-fb="x" aria-label="Close">✕</button></div>
-  <div class="fb-top"><img src="${typeof buddyArt==='function'?buddyArt('talk'):'img/art/anim-idle.webp'}" alt="" class="fb-dew"><p class="lab" style="margin:0">Tell us what you think! It goes straight to the person who makes Littlespring.</p></div>
+let fbKind='bug',fbFiles=[];
+const FB_WHERE=['Home','Train','Eat','Body','Mind','Hub','Me','Garden','Sprig or Dewey','Somewhere else'];
+// the template: a few short questions per kind, so every report has what's needed to fix or build it
+const FB_Q={bug:[['where','Where in the app?','sel'],['doing','What were you doing?','I opened… then tapped…'],['happened','What happened?','It froze / showed the wrong number / …'],['expected','What did you expect to happen?',''],['often','How often does it happen?','often']],
+ idea:[['idea','What’s your idea?',''],['why','What would it help you with?','So I could…']],
+ confusing:[['where','Where in the app?','sel'],['what','What was confusing?',''],['better','What would make it clearer?','']],
+ love:[['what','What do you love?',''],['more','Anything you’d like more of?','']]};
+const FB_OFTEN=['Every time','Sometimes','Only once'];
+const FB_MAX=50*1024*1024;
+function fbVals(){const V={};(FB_Q[fbKind]||[]).forEach(([id])=>{const el=document.getElementById('fbq-'+id);if(el)V[id]=el.value.trim()});return V}
+function fbFilesHTML(){return fbFiles.length?`<div class="fb-files">${fbFiles.map((f,i)=>`<div class="fb-file">${/^image\//.test(f.type)?`<img src="${URL.createObjectURL(f)}" alt="">`:'<span aria-hidden="true">📷</span>'}<span>${esc(f.name.slice(0,28))} · ${Math.max(1,Math.round(f.size/1024/1024*10)/10)} MB</span><button type="button" class="ghost" data-fbrm="${i}" aria-label="Remove ${esc(f.name)}">✕</button></div>`).join('')}</div>`:''}
+function fbOpen(kind,keep){if(kind)fbKind=kind;const V=keep?fbVals():{};let o=document.getElementById('fbsheet');if(!o){o=document.createElement('div');o.id='fbsheet';document.body.appendChild(o)}
+ const Q=FB_Q[fbKind]||FB_Q.bug,where=(location.hash||'#home').slice(1);
+ const field=([id,l,ph])=>ph==='sel'?`<label class="f"><span>${esc(l)}</span><select id="fbq-${id}">${FB_WHERE.map(w=>`<option${(V[id]||FB_WHERE.find(x=>x.toLowerCase()===where)||'')===w?' selected':''}>${esc(w)}</option>`).join('')}</select></label>`
+  :ph==='often'?`<label class="f"><span>${esc(l)}</span><select id="fbq-${id}">${FB_OFTEN.map(w=>`<option${V[id]===w?' selected':''}>${esc(w)}</option>`).join('')}</select></label>`
+  :`<label class="f"><span>${esc(l)}</span><textarea id="fbq-${id}" rows="${id==='happened'||id==='idea'||id==='what'?3:2}" placeholder="${esc(ph||'')}">${esc(V[id]||'')}</textarea></label>`;
+ o.innerHTML=`<div class="box" role="dialog" aria-label="Report a bug or send feedback"><div class="ex-top"><b style="font-size:18px">Bugs and feedback</b><button type="button" class="ghost" data-fb="x" aria-label="Close">✕</button></div>
+  <div class="fb-top"><img src="${typeof buddyArt==='function'?buddyArt('talk'):'img/art/anim-idle.webp'}" alt="" class="fb-dew"><p class="lab" style="margin:0">A few short questions, so the person who makes Littlespring can fix it or build it.</p></div>
   <div class="row" style="gap:6px;margin:10px 0" role="radiogroup" aria-label="What kind of feedback">${FB_KINDS.map(([k,l])=>`<button type="button" class="chip" role="radio" aria-checked="${fbKind===k}" aria-pressed="${fbKind===k}" data-fbk="${k}">${esc(l)}</button>`).join('')}</div>
-  <label class="f" style="margin:0"><span>${fbKind==='bug'?'What happened, and what did you expect?':'Your message'}</span><textarea id="fbmsg" rows="5" placeholder="${fbKind==='bug'?'I tapped… and then…':'Write as much or as little as you like'}"></textarea></label>
+  ${Q.map(field).join('')}
+  <div class="f"><span>Screenshots or a short video</span><label class="btn ghost wide" style="text-align:center"><input type="file" id="fbfiles" accept="image/*,video/*" multiple hidden>📷 Add screenshots or videos</label><div id="fbfl">${fbFilesHTML()}</div><p class="lab" style="margin:4px 0 0">Up to 50 MB in all. Check they don’t show private health details.</p></div>
   <label class="row" style="gap:8px;margin:10px 0;flex-wrap:nowrap"><input type="checkbox" id="fbdet" checked style="width:22px;min-height:22px"><span>Include app details (version, phone model, the page you were on and recent errors). No health data is included.</span></label>
-  ${FB_GH?`<button class="pri wide" data-fb="gh">Send feedback</button><p class="lab" style="margin:6px 0 10px;text-align:center">Posted on GitHub, where anyone can read it. Please leave out private health details.</p>`:''}
-  ${FB_TO?`<button class="${FB_GH?'ghost':'pri'} wide" data-fb="send">${FB_GH?'Email it privately instead':'Write the email'}</button>${FB_GH?'':`<p class="lab" style="margin:8px 0 0;text-align:center">Opens your email app, ready to send to ${esc(FB_TO)}.</p>`}`:''}
-  <button class="ghost wide" data-fb="copy" style="margin-top:6px">${FB_GH||FB_TO?'Copy it instead':'Copy my feedback'}</button>${FB_GH||FB_TO?'':'<p class="lab" style="margin:8px 0 0;text-align:center">Paste it in a message to whoever shared the app with you.</p>'}</div>`;
- o.hidden=false;setTimeout(()=>{const t=document.getElementById('fbmsg');t&&t.focus()},150)}
-function fbText(){const m=(document.getElementById('fbmsg')||{}).value||'',det=(document.getElementById('fbdet')||{}).checked;
- const kind=(FB_KINDS.find(k=>k[0]===fbKind)||FB_KINDS[0])[1];
- return{subject:`Littlespring feedback: ${kind}${m.trim()?' · '+m.trim().split(/\s+/).slice(0,6).join(' '):''}`,body:`${m.trim()||'(no message)'}\n\n— — —\nType: ${kind}${det?'\n'+fbDetails():''}`}}
-// post as a GitHub issue: straight away with a sync token that can write issues, otherwise open GitHub's form filled in
-async function fbPostGH(T){const title=T.subject.replace(/^Littlespring feedback: /,'Feedback: ');
- try{const c=typeof syCfg==='function'?syCfg():null;if(c&&c.token&&typeof gh==='function'){
+  <button class="pri wide" data-fb="share">Send privately</button><p class="lab" style="margin:6px 0 10px;text-align:center">Opens your phone’s share menu with your report and files${FB_TO?`, ready to email to ${esc(FB_TO)}`:''}.</p>
+  ${FB_GH?`<button class="ghost wide" data-fb="gh">Post on GitHub instead</button><p class="lab" style="margin:6px 0 10px;text-align:center">Public, and needs a GitHub account. Drag your screenshots or videos into the GitHub form.</p>`:''}
+  <button class="ghost wide" data-fb="copy">Copy it</button></div>`;
+ o.hidden=false;setTimeout(()=>{const t=o.querySelector('textarea');t&&t.focus()},150)}
+function fbFilled(){const V=fbVals();return(FB_Q[fbKind]||[]).some(([id,,ph])=>ph!=='sel'&&ph!=='often'&&V[id])}
+function fbText(){const V=fbVals(),det=(document.getElementById('fbdet')||{}).checked,kind=(FB_KINDS.find(k=>k[0]===fbKind)||FB_KINDS[0])[1];
+ const lines=(FB_Q[fbKind]||[]).filter(([id])=>V[id]).map(([id,l])=>`${l}\n${V[id]}`);
+ const head=V.happened||V.idea||V.what||'';
+ return{subject:`Littlespring feedback: ${kind}${head?' · '+head.split(/\s+/).slice(0,6).join(' '):''}`,body:`${lines.join('\n\n')||'(no message)'}${fbFiles.length?`\n\nAttached: ${fbFiles.map(f=>f.name).join(', ')}`:''}\n\n— — —\nType: ${kind}${det?'\n'+fbDetails():''}`,V,kind}}
+// private: the share menu with the report and the files (email, Messages, Drive…)
+async function fbShare(T){const text=(FB_TO?`To: ${FB_TO}\n\n`:'')+T.body;
+ try{if(typeof NATIVE!=='undefined'&&NATIVE){const files=[];for(const f of fbFiles){const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+   const w=await nat('Filesystem','writeFile',{path:'fb-'+Date.now()+'-'+f.name.replace(/[^\w.-]+/g,'_'),data:b64,directory:'CACHE'});files.push(w.uri)}
+  await nat('Share','share',{title:T.subject,text,...(files.length?{files}:{}),dialogTitle:'Send your report'});return true}
+  const d={title:T.subject,text};if(fbFiles.length)d.files=fbFiles;
+  if(navigator.canShare&&navigator.canShare(d)){await navigator.share(d);return true}
+  if(!fbFiles.length&&navigator.share){await navigator.share({title:T.subject,text});return true}}catch(e){if(e&&e.name==='AbortError')return'cancel'}
+ if(FB_TO){location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(T.body)}`;if(fbFiles.length)toast('Attach your screenshots in the email');return true}
+ return false}
+// public: GitHub's matching issue form, filled in (files are dropped in on GitHub)
+async function fbPostGH(T){const title=T.subject.replace(/^Littlespring feedback: /,'Feedback: '),det=(document.getElementById('fbdet')||{}).checked;
+ if(!fbFiles.length)try{const c=typeof syCfg==='function'?syCfg():null;if(c&&c.token&&typeof gh==='function'){
   const r=await fetch(`https://api.github.com/repos/${FB_GH}/issues`,{method:'POST',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.token,'Content-Type':'application/json'},body:JSON.stringify({title,body:T.body,labels:['feedback']})});
   if(r.ok)return'posted'}}catch(e){}
- const u=`https://github.com/${FB_GH}/issues/new?labels=feedback&title=${encodeURIComponent(title)}&body=${encodeURIComponent(T.body.slice(0,6000))}`;
- window.open(u,'_blank','noopener');return'opened'}
+ const q=new URLSearchParams({template:fbKind+'.yml',title});Object.entries(T.V).forEach(([k,v])=>{if(v)q.set(k,v.slice(0,1500))});if(det)q.set('details',fbDetails().slice(0,1500));
+ window.open(`https://github.com/${FB_GH}/issues/new?${q}`,'_blank','noopener');return'opened'}
 function fbClose(){const o=document.getElementById('fbsheet');if(o)o.hidden=true}
+document.addEventListener('change',e=>{if(e.target.id!=='fbfiles')return;const add=[...e.target.files];e.target.value='';
+ for(const f of add){if(fbFiles.reduce((a,x)=>a+x.size,0)+f.size>FB_MAX){toast('That’s over 50 MB. Try a shorter video');break}fbFiles.push(f)}
+ const l=document.getElementById('fbfl');if(l)l.innerHTML=fbFilesHTML()});
 document.addEventListener('click',async e=>{const o=document.getElementById('fbsheet');if(!o||o.hidden)return;
  if(e.target===o||e.target.closest('[data-fb=x]'))return fbClose();
- const k=e.target.closest('[data-fbk]');if(k){const msg=(document.getElementById('fbmsg')||{}).value||'';fbOpen(k.dataset.fbk);document.getElementById('fbmsg').value=msg;return}
+ const rm=e.target.closest('[data-fbrm]');if(rm){fbFiles.splice(+rm.dataset.fbrm,1);document.getElementById('fbfl').innerHTML=fbFilesHTML();return}
+ const k=e.target.closest('[data-fbk]');if(k){fbOpen(k.dataset.fbk,true);return}
  const b=e.target.closest('[data-fb]');if(!b)return;
- if(!((document.getElementById('fbmsg')||{}).value||'').trim()){toast('Write a few words first');document.getElementById('fbmsg').focus();return}
+ if(!fbFilled()){toast('Write a few words first');const t=o.querySelector('textarea');t&&t.focus();return}
  const T=fbText();
- if(b.dataset.fb==='gh'&&FB_GH){b.disabled=true;const r=await fbPostGH(T);b.disabled=false;if(r==='posted'){fbClose();toast('Thanks! Your feedback was posted 💚')}else if(r==='opened'){fbClose();toast('Press Submit on GitHub to send it 💚')}return}
- if(b.dataset.fb==='send'&&FB_TO){location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(T.body)}`;setTimeout(()=>{fbClose();toast('Thanks! Press Send in your email app 💚')},600)}
+ if(b.dataset.fb==='share'){b.disabled=true;const r=await fbShare(T);b.disabled=false;if(r===true){fbClose();fbFiles=[];toast('Thanks for the report 💚')}else if(r===false)toast('No share menu here. Try Copy it');return}
+ if(b.dataset.fb==='gh'&&FB_GH){b.disabled=true;const r=await fbPostGH(T);b.disabled=false;if(r==='posted'){fbClose();toast('Thanks! Your feedback was posted 💚')}else if(r==='opened'){fbClose();toast(fbFiles.length?'Drag your files into the GitHub form, then Submit 💚':'Press Submit on GitHub to send it 💚')}return}
  if(b.dataset.fb==='copy'){try{await navigator.clipboard.writeText(`${FB_TO?'To: '+FB_TO+'\n':''}Subject: ${T.subject}\n\n${T.body}`);toast('Copied! Paste it into a message')}catch(x){toast('Couldn’t copy on this phone')}}});
 addEventListener('DOMContentLoaded',()=>{const _b=backInside;backInside=function(){const o=document.getElementById('fbsheet');if(o&&!o.hidden){fbClose();return true}return _b()}});
 

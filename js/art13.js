@@ -16,7 +16,7 @@ const A13=[ // [where, which picture, how big, put it before this child (optiona
  ['#mtoffer','maintenance',150],
  ['#labsc','labs',140],
  ['#pksheet > *',()=>typeof pkRes!=='undefined'&&pkRes?(pkRes.kind==='cook'?'what-to-eat-cook':'what-to-eat-order'):'what-to-eat',200,'AFTER1'],
- ['#lsnsheet > *',el=>el.querySelector('.lsnch.ok')?'lesson-done':'lesson',190,'AFTER1'],
+ ['#lsnsheet > *',el=>el.querySelector('.lsn-done')?'lesson-done':(el.querySelector('.lsnbar[aria-valuenow="0"]')?'lesson':''),170,'AFTER1'],
  ['#sossheet .soswave','craving-wave',420,'BEFORE'],
  ['#sossheet > *',()=>typeof sosS!=='undefined'&&sosS.p==='home'?'help-now':'',200,'AFTER1']];
 function a13Apply(){for(const[sel,pic,w,at]of A13){document.querySelectorAll(sel).forEach(el=>{

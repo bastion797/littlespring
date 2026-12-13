@@ -1378,3 +1378,11 @@ img.still13{display:block;width:100%;height:auto;margin:0 auto 8px;pointer-event
 #wakeov .wake-in{padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:var(--card,#fff8f0);text-align:center}
 #wakeov h2{margin:0 0 4px}#wakeov p{margin:0 0 12px}
 #credsheet{position:fixed;inset:0;z-index:300;background:var(--bg,#fff8f2);overflow:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.fb-files{display:grid;gap:6px;margin-top:6px}.fb-file{display:flex;align-items:center;gap:8px;font-size:14px}
+.fb-file img,.fb-file>span[aria-hidden]{width:44px;height:44px;object-fit:cover;border-radius:8px;display:grid;place-items:center;font-size:24px;background:var(--line)}
+.fb-file>span:not([aria-hidden]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsnbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0}.lsnbar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .3s}
+.lsn-say{display:flex;gap:10px;align-items:flex-end;margin:10px 0}.lsn-dew{width:54px;height:54px;object-fit:contain;flex:none}
+.lsn-say p{margin:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.45;flex:1}
+.lsn-try{border-left:4px solid var(--acc)}
+#lsnsheet img.still13[data-n="lesson-done"]{max-height:200px;width:auto}

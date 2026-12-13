@@ -1,75 +1,58 @@
-/* Littlespring · Dewey's daily lessons (12.74). One 2-minute lesson a day about habits, food, sleep, stress and movement,
-   ending with one question. Home shows today's lesson; Mind › Lessons lists every lesson you've opened.
-   Lessons go in order; a new one unlocks each day. Saved in st.learn {done:{id:date}, ans:{id:choice}}.
-   Lesson: [id, icon, title, [paragraphs], [question, [choices], correct index, why]] */
-const LESSONS=[
- ['l1','🌱','Small steps win',['Big changes feel exciting, but they’re hard to keep up. Small ones last.','A habit sticks when it’s easy enough to do on a bad day. Two minutes of stretching you do every day beats an hour you skip.','Pick something so small it feels almost too easy. You can always do more.'],
-  ['Which habit is most likely to stick?',['A 1-hour workout every day','A 10-minute walk after lunch','A full diet change starting Monday'],1,'Small and specific habits are the ones people keep.']],
- ['l2','🔗','Stack it',['The easiest time to start a new habit is right after one you already have.','“After I pour my morning coffee, I’ll drink a glass of water.” Your coffee becomes the reminder.','This is called habit stacking. It works because the old habit already happens on its own.'],
-  ['What makes habit stacking work?',['Willpower','An existing habit acts as the cue','Doing many habits at once'],1,'The habit you already have becomes the trigger for the new one.']],
- ['l3','🍽️','Hungry, or something else?',['Physical hunger builds slowly, comes with an empty feeling in your stomach, and almost any food sounds good.','Emotional hunger shows up suddenly, wants one specific food, and often comes with a feeling: bored, stressed, tired.','Neither is wrong. Noticing which one it is gives you a choice. Try Help right now when you’re not sure.'],
-  ['Which sounds more like physical hunger?',['A sudden urge for chips after a stressful call','A growing empty feeling, and an apple sounds fine','Wanting dessert because everyone else is having some'],1,'Physical hunger builds slowly and isn’t picky.']],
- ['l4','🐢','Slow down',['It takes your body around 20 minutes to signal that you’ve eaten enough.','Eating slowly gives those signals time to arrive, so you feel satisfied with less.','Try putting your fork down between bites, or eating without a screen for one meal a day.'],
-  ['Why does eating slowly help you feel full?',['Food has fewer calories when eaten slowly','Fullness signals take time to reach your brain','It burns more calories'],1,'Fullness signals lag behind your fork.']],
- ['l5','🥗','More food, fewer calories',['Foods with lots of water and fiber, like vegetables, fruit, soups and beans, take up room in your stomach without many calories.','You don’t have to remove anything. Adding a side salad or a bowl of soup before a meal often means you eat less of the rest, without trying.','Check Calories per gram on any food to see this for yourself.'],
-  ['Which adds the most volume for the fewest calories?',['A handful of nuts','A cup of broccoli','A slice of cheese'],1,'Broccoli is mostly water and fiber.']],
- ['l6','🥚','Protein keeps you full',['Protein is the most filling nutrient, and it helps you keep muscle as you get fitter.','Spreading it across the day works better than one big serving at dinner. Aim for some at every meal: eggs, yogurt, beans, fish, chicken, tofu.','Your protein target is on the Food log.'],
-  ['What’s a good way to eat protein?',['All of it at dinner','Some at every meal','Only after workouts'],1,'Spreading it out helps fullness and muscle.']],
- ['l7','⚖️','Why the scale jumps',['Your weight can swing a few pounds or a kilo or two from day to day. Water, salt, carbs, your cycle and even when you last ate all play a part.','That’s why Littlespring shows a 7-day average. The trend over weeks tells the real story.','A jump after a salty dinner is water, not fat.'],
-  ['You weigh 2 lb (1 kg) more than yesterday after a salty dinner. What happened?',['You gained 2 lb of fat','Mostly water your body is holding on to','The scale is broken'],1,'Salt makes your body hold water for a day or two.']],
- ['l8','😴','Sleep and appetite',['After a short night, the hormones that control hunger shift: you feel hungrier and crave sweet and salty foods more.','So a better night’s sleep can make eating well easier the next day, without any extra willpower.','Your Connections can show how sleep affects your mood and energy.'],
-  ['After a short night, people tend to:',['Feel less hungry','Feel hungrier and crave snacks','Notice no change'],1,'Short sleep raises hunger and cravings.']],
- ['l9','🌊','Cravings are waves',['A craving rises, peaks and fades, usually within a few minutes, whether you act on it or not.','You can ride it out: notice it, breathe, and watch it change. This is called urge surfing.','And if you still want the food after, have it. Enjoyed slowly, it’s just food.'],
-  ['What usually happens to a craving if you wait a few minutes?',['It keeps growing','It fades','It turns into real hunger'],1,'Cravings rise and fall like waves.']],
- ['l10','🌈','All or nothing',['“I already had a cookie, so the day is ruined.” This thinking turns one small choice into a whole bad day.','One meal can’t undo weeks of good habits. Your next choice is just as important as your last.','When a day goes off track, pick one small thing for right now, like a glass of water or a short walk.'],
-  ['You ate more than planned at lunch. What helps most?',['Skip dinner to make up for it','Give up on today and start fresh Monday','Carry on with your usual dinner'],2,'Getting back to normal at the next meal is what counts.']],
- ['l11','🚶','A walk after meals',['A 10-15 minute walk after eating helps your body handle the sugar from your meal, and it’s good for digestion.','It doesn’t have to be fast. An easy stroll counts.','After dinner is a great time, and it adds steps toward your daily goal.'],
-  ['When is a short walk especially helpful for blood sugar?',['Right after a meal','Only first thing in the morning','It makes no difference'],0,'Muscles use sugar from the meal as you walk.']],
- ['l12','💧','Thirst in disguise',['Thirst can feel a lot like hunger or tiredness.','Before a snack, try a glass of water and wait a few minutes. If you’re still hungry, eat.','Keeping a bottle where you can see it makes drinking more automatic.'],
-  ['You feel snacky an hour after lunch. A good first step is:',['Drink a glass of water and check again','Ignore it completely','Eat the biggest snack you can find'],0,'Sometimes it’s thirst. If it’s hunger, eat.']],
- ['l13','🏠','Make it easy',['Your surroundings shape your choices more than willpower does.','Fruit on the counter gets eaten. Chips in a high cupboard get eaten less. Workout clothes laid out the night before get worn.','Look at your kitchen and ask: what’s the easiest thing to grab?'],
-  ['Which is an example of changing your environment?',['Promising yourself to eat less','Putting a fruit bowl on the counter','Counting every calorie'],1,'Making good options easy to reach works without willpower.']],
- ['l14','💪','Strength matters',['Muscle helps you move, keeps your bones strong, and helps your body use sugar.','We slowly lose muscle as we age unless we use it. Two strength sessions a week makes a real difference.','Bodyweight moves at home count: squats, push-ups against a counter, lunges.'],
-  ['How many strength sessions a week are recommended for adults?',['Zero','At least 2','Every single day'],1,'Twice a week covers the basics.']],
- ['l15','🍷','Alcohol and sleep',['A drink can help you fall asleep faster, but it makes the second half of the night lighter and more broken.','That can leave you more tired and hungrier the next day.','If you drink, finishing earlier in the evening and drinking water alongside helps.'],
-  ['How does alcohol usually affect sleep?',['Deeper sleep all night','Lighter, more broken sleep later in the night','No effect'],1,'It disrupts sleep in the second half of the night.']],
- ['l16','🧘','Stress and eating',['Stress can make comfort food feel like relief, and that’s a very human reaction.','Having other ways to calm down gives you choices: a few slow breaths, a short walk, talking to someone.','Box breathing takes 2 minutes and works anywhere.'],
-  ['What’s one quick way to calm stress?',['Slow breathing','Skipping meals','Scrolling your phone'],0,'Slow breathing calms your nervous system.']],
- ['l17','🎉','Eating with others',['Parties, dinners out and holidays are part of life. You don’t need to skip them.','Enjoy the foods you love most, slow down, and focus on the people.','One big meal doesn’t change your trend. Get back to your usual habits at the next meal.'],
-  ['At a party, a helpful approach is:',['Eat nothing so you don’t overdo it','Enjoy favorites slowly and focus on the people','Eat as much as possible since the day is “off”'],1,'Enjoying it mindfully beats both extremes.']],
- ['l18','📈','Plateaus are normal',['Almost everyone hits weeks where the scale doesn’t move. Your body is adjusting, and water can hide real progress.','Look at other signs: how your clothes fit, your energy, your strength, your sleep.','If the trend stays flat for 3-4 weeks, small changes help: a few more steps, a bit more protein, a look at portions.'],
-  ['The scale hasn’t moved for 10 days. What’s most likely?',['Your habits stopped working','A normal plateau; water can hide progress','You should cut calories drastically'],1,'Plateaus are normal and often temporary.']],
- ['l19','📝','Plan the hard moments',['“If it’s 9 pm and I want a snack, then I’ll make a cup of tea first.”','Planning what you’ll do in a tricky moment, before it happens, makes it much easier to follow through. These are called if-then plans.','Think of one tricky moment in your week and write an if-then plan for it.'],
-  ['Which is an if-then plan?',['“I’ll try harder this week”','“If I get home starving, then I’ll have yogurt while I cook”','“No snacks ever”'],1,'It names the moment and the action.']],
- ['l20','💚','Be kind to yourself',['Being harsh with yourself after a slip usually makes the next one more likely, not less.','Talk to yourself like you’d talk to a friend: “That was a tough day. What would help tomorrow?”','Self-kindness isn’t letting yourself off the hook. It’s what keeps you going.'],
-  ['After a slip, what helps people get back on track?',['Harsh self-criticism','Treating themselves with kindness','Giving up'],1,'Kindness keeps people going.']],
- ['l21','🌳','Habits for life',['The goal isn’t a perfect diet for a few months. It’s habits you’d happily keep for years.','Ask of each habit: could I do this for the rest of my life? If not, make it gentler.','You’ve finished all 21 lessons. Dewey will start again from the beginning, and they read differently the second time.'],
-  ['What makes a habit worth keeping?',['It’s as strict as possible','You could see yourself doing it for years','It gives fast results'],1,'Lasting change comes from habits you can live with.']]];
-const learnSt=()=>{let L=st.learn;if(!L||typeof L!=='object')L=st.learn={};if(!L.done||typeof L.done!=='object')L.done={};if(!L.ans||typeof L.ans!=='object')L.ans={};return L};
-function lessonToday(){const L=learnSt(),dn=L.done,readToday=Object.entries(dn).find(([,d])=>d===today());if(readToday)return{l:LESSONS.find(x=>x[0]===readToday[0]),read:true};
- const next=LESSONS.find(x=>!dn[x[0]]);if(next)return{l:next,read:false};
- // all done: loop from the start (oldest read first)
- const oldest=LESSONS.slice().sort((a,b)=>(dn[a[0]]||'').localeCompare(dn[b[0]]||''))[0];return{l:oldest,read:false,again:true}}
+/* Littlespring · Dewey's courses (12.82). Four courses (Nutrition, Exercise science, Mind and psychology, Sleep and meditation),
+   9 lessons each, from data/courses.js (built by tools/lessons/build.py). A lesson is a run of short steps: Dewey's message on top
+   of a reading card, check questions along the way, a "try this", then the sources. Home suggests the next lesson (one course
+   after another); Mind › Lessons lists every course. Saved in st.learn {done:{lessonId:date}, ans:{"lessonId:card":choice},
+   at:{lessonId:step}}. Lessons read in the old one-question format (l1…l21) still count for badges. */
+const COURSES=()=>window.LS_COURSES||[];
+const allLessons=()=>COURSES().flatMap(c=>c[4].map((l,i)=>({c,l,i})));
+const lsnFind=id=>allLessons().find(x=>x.l[0]===id);
+const learnSt=()=>{let L=st.learn;if(!L||typeof L!=='object')L=st.learn={};['done','ans','at'].forEach(k=>{if(!L[k]||typeof L[k]!=='object'||Array.isArray(L[k]))L[k]={}});return L};
+// suggested order: lesson 1 of each course, then lesson 2 of each, and so on
+function lsnOrder(){const C=COURSES(),O=[];for(let i=0;i<9;i++)C.forEach(c=>{if(c[4][i])O.push(c[4][i][0])});return O}
+function lessonToday(){const L=learnSt(),today_=today(),readToday=Object.keys(L.done).filter(k=>L.done[k]===today_&&lsnFind(k));
+ const going=lsnOrder().find(id=>L.at[id]>0&&!L.done[id]),next=going||lsnOrder().find(id=>!L.done[id]);
+ return{id:next||null,read:readToday.length>0,going:!!going}}
+// steps: each Dewey message joins the card after it
+function lsnSteps(l){const S=[];let pend=[];l[3].forEach((c,k)=>{if(c[0]==='d'){pend.push(c[1]);return}S.push({say:pend,card:c,k});pend=[]});if(pend.length)S.push({say:pend,card:null,k:-1});return S}
 let lessonOpen=null;
-function lessonCardHTML(){const T=lessonToday();if(!T.l)return'';const l=T.l,n=Object.keys(learnSt().done).length;
- return`<div class="card lessoncard" id="lessoncard"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><div class="lab">Dewey’s lesson · 2 min</div><b>${l[1]} ${esc(l[2])}</b></div>
-  <button ${T.read?'class="ghost"':'class="pri"'} data-act="lsnopen" data-id="${l[0]}">${T.read?'Read again':'Read'}</button></div>${T.read?`<p class="lab" style="margin:6px 0 0">Done for today. A new lesson tomorrow. (${n} of ${LESSONS.length} read)</p>`:''}</div>`}
-function lessonHTML(id){const l=LESSONS.find(x=>x[0]===id);if(!l)return'';const L=learnSt(),ans=L.ans[id],[q,ch,ok,why]=l[4];
- return`<div class="lsn-in" style="max-width:640px;margin:0 auto"><div class="row" style="justify-content:space-between;align-items:center"><span class="lab">Dewey’s lesson</span><button class="ghost" data-act="lsnx" aria-label="Close">✕</button></div>
-  <h2 style="margin:4px 0 10px">${l[1]} ${esc(l[2])}</h2>${l[3].map(p=>`<p style="margin:0 0 10px;font-size:1.05em;line-height:1.5">${esc(p)}</p>`).join('')}
-  <div class="card" style="margin-top:14px"><b>${esc(q)}</b><div class="sosgrid" style="display:grid;gap:8px;margin-top:8px">${ch.map((c,i)=>`<button class="lsnch${ans!=null?(i===ok?' ok':i===ans?' no':''):''}" data-act="lsnans" data-id="${id}" data-i="${i}" ${ans!=null?'disabled':''}>${esc(c)}</button>`).join('')}</div>
-   ${ans!=null?`<p style="margin:10px 0 0">${ans===ok?'<b>That’s right.</b>':'<b>Not quite.</b>'} ${esc(why)}</p><button class="pri wide" data-act="lsnx" style="margin-top:12px">Done</button>`:''}</div></div>`}
+function lessonCardHTML(){const T=lessonToday();if(!T.id)return`<div class="card lessoncard" id="lessoncard"><div class="lab">Dewey’s lessons</div><b>🏆 You finished every course!</b><p class="lab" style="margin:4px 0 0">Read any lesson again in Mind › Lessons.</p></div>`;
+ const x=lsnFind(T.id),l=x.l,steps=lsnSteps(l).length,at=learnSt().at[l[0]]||0;
+ return`<div class="card lessoncard" id="lessoncard"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><div class="lab">Dewey’s lesson · ${esc(x.c[2])} · ${x.i+1} of ${x.c[4].length}</div><b>${l[1]} ${esc(l[2])}</b></div>
+  <button ${T.read&&!T.going?'class="ghost"':'class="pri"'} data-act="lsnopen" data-id="${l[0]}">${at>0?'Continue':T.read?'Keep going':'Start'}</button></div>${T.read&&!T.going?`<p class="lab" style="margin:6px 0 0">Nice work today. This one’s here whenever you want it.</p>`:''}${at>0?`<div class="lsnbar" aria-hidden="true"><i style="width:${Math.round(at/steps*100)}%"></i></div>`:''}</div>`}
+function lsnCardHTML(id,s){const c=s.card;if(!c)return'';const A=learnSt().ans,key=id+':'+s.k;
+ if(c[0]==='p')return`<div class="card lsn-read"><h3 style="margin:0 0 6px">${esc(c[1])}</h3><p style="margin:0;font-size:1.05em;line-height:1.55">${esc(c[2])}</p></div>`;
+ if(c[0]==='t')return`<div class="card lsn-try"><div class="lab">🌱 Try this</div><p style="margin:4px 0 0;font-size:1.05em;line-height:1.5">${esc(c[1])}</p></div>`;
+ if(c[0]==='q'){const ans=A[key],ok=c[3];return`<div class="card lsn-q"><div class="lab">Quick check</div><b>${esc(c[1])}</b><div class="sosgrid" style="display:grid;gap:8px;margin-top:8px">${c[2].map((ch,i)=>`<button class="lsnch${ans!=null?(i===ok?' ok':i===ans?' no':''):''}" data-act="lsnans" data-key="${esc(key)}" data-i="${i}" ${ans!=null?'disabled':''}>${esc(ch)}</button>`).join('')}</div>
+  ${ans!=null?`<p style="margin:10px 0 0" aria-live="polite">${ans===ok?'<b>That’s right.</b>':'<b>Not quite.</b>'} ${esc(c[4])}</p>`:''}</div>`}
+ return''}
+function lessonHTML(id){const x=lsnFind(id);if(!x)return'';const l=x.l,L=learnSt(),S=lsnSteps(l),n=S.length,at=Math.min(L.at[id]||0,n);
+ const head=`<div class="row" style="justify-content:space-between;align-items:center"><span class="lab">${esc(x.c[1]+' '+x.c[2])} · Lesson ${x.i+1} of ${x.c[4].length}</span><button class="ghost" data-act="lsnx" aria-label="Close">✕</button></div>
+  <h2 style="margin:4px 0 8px">${l[1]} ${esc(l[2])}</h2><div class="lsnbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${at}" aria-label="Lesson progress"><i style="width:${Math.round(at/n*100)}%"></i></div>`;
+ if(at>=n){const nx=lessonToday().id;
+  return`<div class="lsn-in" style="max-width:640px;margin:0 auto">${head}<div class="lsn-done card" style="text-align:center"><b style="font-size:1.15em">Lesson done!</b><p class="lab" style="margin:4px 0 0">${Object.keys(L.done).filter(k=>lsnFind(k)).length} of ${allLessons().length} lessons read</p></div>
+   <div class="card"><h3 style="margin:0 0 6px">Sources</h3><p class="lab" style="margin:0 0 6px">Where this lesson’s facts come from.</p>${l[4].map(s=>`<p style="margin:6px 0"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}</div>
+   <div class="row" style="gap:8px;margin-top:10px">${nx&&nx!==id?`<button class="pri" style="flex:1" data-act="lsnopen" data-id="${nx}">Next lesson</button>`:''}<button class="ghost" style="flex:1" data-act="lsnx">Done</button></div></div>`}
+ const s=S[at],c=s.card,q=c&&c[0]==='q',answered=!q||L.ans[id+':'+s.k]!=null;
+ return`<div class="lsn-in" style="max-width:640px;margin:0 auto">${head}
+  ${s.say.map(t=>`<div class="lsn-say"><img src="${typeof buddyArt==='function'?buddyArt('talk'):'img/art/buddy-idle-poster.webp'}" alt="" class="lsn-dew"><p>${esc(t)}</p></div>`).join('')}
+  ${lsnCardHTML(id,s)}
+  <div class="row" style="gap:8px;margin-top:12px">${at>0?`<button class="ghost" data-act="lsnback">‹ Back</button>`:''}<button class="pri" style="flex:1" data-act="lsnnext" ${answered?'':'disabled'}>${at===n-1?'Finish':'Next'}</button></div>
+  ${answered?'':'<p class="lab" style="margin:6px 0 0;text-align:center">Pick an answer to keep going.</p>'}</div>`}
 function lessonShow(){let o=document.getElementById('lsnsheet');if(!lessonOpen){if(o)o.remove();return}
- if(!o){o=document.createElement('div');o.id='lsnsheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Dewey’s lesson');document.body.appendChild(o)}o.innerHTML=lessonHTML(lessonOpen)}
-function vLessons(){const L=learnSt(),read=LESSONS.filter(l=>L.done[l[0]]),T=lessonToday();
- $('#bodyc').innerHTML=lessonCardHTML()+`<div class="card"><h3 style="margin:0 0 6px">Lessons you’ve read</h3>${read.length?read.map(l=>`<button class="lsnrow" data-act="lsnopen" data-id="${l[0]}"><span>${l[1]} ${esc(l[2])}</span><span class="lab">${fmtD(L.done[l[0]])}</span></button>`).join(''):'<p class="lab">Your first lesson is above.</p>'}
-  <p class="lab" style="margin:8px 0 0">${read.length} of ${LESSONS.length} read. A new one unlocks each day.</p></div>`}
+ if(!o){o=document.createElement('div');o.id='lsnsheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Dewey’s lesson');document.body.appendChild(o)}o.innerHTML=lessonHTML(lessonOpen);o.scrollTop=0}
+function vLessons(){const L=learnSt();
+ $('#bodyc').innerHTML=lessonCardHTML()+COURSES().map(c=>{const d=c[4].filter(l=>L.done[l[0]]).length;
+  return`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${c[1]} ${esc(c[2])}</h3><span class="lab">${d} of ${c[4].length}</span></div><p class="lab" style="margin:2px 0 6px">${esc(c[3])}</p><div class="lsnbar" aria-hidden="true"><i style="width:${Math.round(d/c[4].length*100)}%"></i></div>
+   ${c[4].map((l,i)=>`<button class="lsnrow" data-act="lsnopen" data-id="${l[0]}"><span>${i+1}. ${l[1]} ${esc(l[2])}</span><span class="lab">${L.done[l[0]]?'✓ '+fmtD(L.done[l[0]]):(L.at[l[0]]>0?'Continue':'')}</span></button>`).join('')}</div>`}).join('')
+  +`<p class="lab" style="margin:8px 4px">Every lesson lists its sources at the end. Lessons are general information, not medical advice.</p>`}
 {const _vm=vMindTab;vMindTab=function(){if(mindMode!=='learn')return _vm.apply(this,arguments);$('#view').innerHTML=`<div class="wrap"><h1>Lessons</h1><div id="bodyc"></div></div>`;vLessons()}}
 if(typeof SUBS!=='undefined'&&SUBS.mind&&!SUBS.mind.some(x=>x.nm==='learn'))SUBS.mind.push({p:'mind',l:'Lessons',nm:'learn'});
-/* today's lesson on Home, after the first card */
+/* the next lesson on Home, after the first card */
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'&&!st.settings.lessonsOff&&!document.getElementById('lessoncard')){const c=document.querySelector('#view #bodyc')||document.querySelector('#view .wrap');const first=c&&c.querySelector('.card');if(first)first.insertAdjacentHTML('afterend',lessonCardHTML())}}catch(e){}return r}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=lsn]');if(!b)return;const a=b.dataset.act;e.stopPropagation();
- if(a==='lsnopen'){lessonOpen=b.dataset.id;const L=learnSt();if(!L.done[lessonOpen]||lessonToday().again)L.done[lessonOpen]=today();save();history.pushState({lsn:1},'');lessonShow();return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=lsn]');if(!b)return;const a=b.dataset.act;e.stopPropagation();const L=learnSt();
+ if(a==='lsnopen'){const was=lessonOpen;lessonOpen=b.dataset.id;const S=lsnSteps(lsnFind(lessonOpen).l);if(L.done[lessonOpen]&&(L.at[lessonOpen]||0)>=S.length)L.at[lessonOpen]=0;save();if(!was)history.pushState({lsn:1},'');lessonShow();return}
  if(a==='lsnx'){lessonOpen=null;lessonShow();if(history.state&&history.state.lsn)history.back();render();return}
- if(a==='lsnans'){const L=learnSt();L.ans[b.dataset.id]=+b.dataset.i;save();lessonShow();return}},true);
+ if(a==='lsnans'){L.ans[b.dataset.key]=+b.dataset.i;save();lessonShow();return}
+ if(a==='lsnback'){L.at[lessonOpen]=Math.max(0,(L.at[lessonOpen]||0)-1);save();lessonShow();return}
+ if(a==='lsnnext'){const n=lsnSteps(lsnFind(lessonOpen).l).length,at=(L.at[lessonOpen]||0)+1;L.at[lessonOpen]=at;if(at>=n&&!L.done[lessonOpen])L.done[lessonOpen]=today();save();lessonShow();return}},true);
 window.addEventListener('popstate',()=>{if(lessonOpen){lessonOpen=null;lessonShow();render()}});
