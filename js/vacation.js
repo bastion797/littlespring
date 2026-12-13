@@ -5,7 +5,7 @@
 const VACS=()=>Array.isArray(st.settings.vacs)?st.settings.vacs:(st.settings.vacs=[]);
 function vacNow(d){d=d||today();return VACS().find(v=>v&&v.from<=d&&(!v.to||v.to>=d))||null}
 function vacNext(){const t=today();return VACS().filter(v=>v&&v.from>t).sort((a,b)=>a.from<b.from?-1:1)[0]||null}
-const HAVE_VACART=false;   // true once art pack 12's vacation.png is in img/art
+const HAVE_VACART=true;   // art pack 12's vacation picture (added 12.81)
 const VACART=()=>typeof HAVE_VACART!=='undefined'&&HAVE_VACART?'img/art/vacation.webp':'img/art/buddy-and-sprig.webp';
 
 /* ---------- reminders: none while you're away, one "welcome back" on the morning you return ---------- */
