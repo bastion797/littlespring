@@ -380,6 +380,17 @@
       "privacy": "none: stores nothing; logged foods are in the Food log row",
       "feeds": "none: foods reach Connections through the food log",
       "art": "reuses: food search"
+    },
+    {
+      "name": "Online search by store",
+      "files": [],
+      "help": [
+        "Search one store"
+      ],
+      "badges": "none: logging food already earns badges",
+      "privacy": "none: only remembers which store you picked (a setting, exported with Settings); the store is named in the Food lookups row",
+      "feeds": "none",
+      "art": "reuses: food search"
     }
   ],
   "base": [

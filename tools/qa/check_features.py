@@ -1364,3 +1364,31 @@ def chain_foods(R, browser, base):
     ev("pkOpen=true;pkRes=pkPool().find(x=>x.chain);pkShow()"); pg.wait_for_timeout(200)
     R.check('a chain pick links to the chain in your maps app', ev("/maps\\/search\\//.test((document.querySelector('#pksheet a.btn')||{}).href||'')"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def off_store(R, browser, base):
+    """12.78: online packaged-food search can be narrowed to one store."""
+    R.sec('Online search by store (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    seen = []
+    def fake(route):
+        seen.append(route.request.url)
+        body = '{"count":1,"products":[{"code":"1","product_name":"Greek Nonfat Yogurt","brands":"Trader Joe\'s","serving_size":"170 g","serving_quantity":170,"nutriments":{"energy-kcal_100g":53,"proteins_100g":10}}]}'
+        route.fulfill(status=200, content_type='application/json', body=body)
+    pg.route('**/cgi/search.pl*', fake)
+    pg.route('**search.openfoodfacts.org/**', lambda r: r.fulfill(status=200, content_type='application/json', body='{"hits":[]}'))
+    ev = pg.evaluate
+    ev("location.hash='#food'"); pg.wait_for_timeout(300)
+    ev("(()=>{const b=[...document.querySelectorAll('[data-act]')].find(x=>/fdopen|addfood|fdadd0/.test(x.dataset.act));if(b)b.click()})()"); pg.wait_for_timeout(300)
+    ok = ev("!!document.getElementById('fdq')")
+    if not ok:
+        ev("(()=>{const d=document.createElement('div');d.innerHTML='<input id=fdq><div id=fdres></div>';V0.appendChild(d)})()")
+    ev("(()=>{const q=document.getElementById('fdq');q.value='yogurt';q.dispatchEvent(new Event('input',{bubbles:true}))})()"); pg.wait_for_timeout(300)
+    R.check('a Store picker sits above the online search button', ev("!!document.querySelector('#fdres #offstore')&&[...document.querySelectorAll('#offstore option')].some(o=>/Trader Joe/.test(o.textContent))"))
+    ev("(()=>{const s=document.getElementById('offstore');s.value='trader-joe-s';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(200)
+    R.check('the store you pick is remembered', ev("st.settings.offStore==='trader-joe-s'"))
+    ev("offLast=0;offSearch('yogurt')"); pg.wait_for_timeout(800)
+    R.check('only that store’s products are asked for', any('tag_0=trader-joe-s' in u for u in seen), seen[-1:] )
+    R.check('results say which store they came from', ev("/at Trader Joe/.test(document.getElementById('fdres').innerText)&&/Greek Nonfat Yogurt/.test(document.getElementById('fdres').innerText)"))
+    R.check('privacy page mentions the store', ev("/the store, if you pick one/.test(privOut.toString())"))
+    R.check('no errors', not errs, errs); ctx.close()

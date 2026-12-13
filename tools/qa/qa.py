@@ -58,6 +58,7 @@ def main():
             step(R, 'Feedback on GitHub', check_features.feedback_github, b, base)
             step(R, 'Wonder dishes', check_features.wonder_dishes, b, base)
             step(R, 'Chain restaurants and grocery brands', check_features.chain_foods, b, base)
+            step(R, 'Online search by store', check_features.off_store, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
