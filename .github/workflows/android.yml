@@ -82,7 +82,7 @@ jobs:
 
       - name: Keep unsigned test build
         if: env.NOSIGN == '1'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: littlespring-unsigned
           path: native/android/app/build/outputs/apk/release/app-release-unsigned.apk
