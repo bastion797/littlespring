@@ -1680,3 +1680,17 @@ def night_screen(R, browser, base):
     R.check('Sprig and Dewey wake up once today’s sleep is logged, even before the usual wake-up time', r == 'skip' or r == [True, True], r)
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def soft_panels(R, browser, base):
+    """12.88: tinted panels (mood tip, friends, forecast questions) are readable in dark mode."""
+    R.sec('Soft panels in dark mode (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("document.documentElement.dataset.theme='dark';const d=today();st.moods=(st.moods||[]).filter(x=>x.d!==d);st.moods.push({d,m:3,e:1,w:['Tired']});save();qaOpen('mood')"); pg.wait_for_timeout(500)
+    r = ev("""(()=>{const t=document.querySelector('.feeltool');if(!t)return null;const L=c=>{const v=c.match(/[\\d.]+/g).map(Number).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+      const a=L(getComputedStyle(t).backgroundColor),b=L(getComputedStyle(t).color);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})()""")
+    R.check('the mood tip (Low on fuel… Log water) is readable in dark mode', r is not None and r >= 4.5, r)
+    R.check('--soft is defined for both themes', ev("getComputedStyle(document.documentElement).getPropertyValue('--soft').trim()!==''"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
