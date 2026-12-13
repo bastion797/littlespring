@@ -497,8 +497,24 @@ public class ExtrasPlugin extends Plugin {
             if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i); else getContext().startService(i);
             JSObject r = new JSObject(); r.put("ok", true); r.put("mic", getPermissionState("mic") == PermissionState.GRANTED);
             if (Build.VERSION.SDK_INT >= 31) { android.app.AlarmManager am = (android.app.AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE); r.put("exact", am.canScheduleExactAlarms()); } else r.put("exact", true);
+            r.put("fsi", fsiOk());
             call.resolve(r);
         } catch (Exception e) { call.reject("night-failed: " + e.getMessage()); }
+    }
+    /** Android 14+: the alarm may only open full screen over the lock screen if this is allowed. */
+    private boolean fsiOk() {
+        try { if (Build.VERSION.SDK_INT >= 34) return ((android.app.NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE)).canUseFullScreenIntent(); } catch (Exception ignored) {}
+        return true;
+    }
+    @PluginMethod
+    public void fsiPermission(PluginCall call) {
+        try { if (Build.VERSION.SDK_INT >= 34) getActivity().startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getContext().getPackageName()))); } catch (Exception ignored) {}
+        call.resolve();
+    }
+    @PluginMethod
+    public void nightSnooze(PluginCall call) {
+        try { getContext().startService(new Intent(getContext(), NightService.class).putExtra("a", "snooze")); } catch (Exception ignored) {}
+        call.resolve();
     }
     @PluginMethod
     public void nightStop(PluginCall call) {
@@ -507,7 +523,7 @@ public class ExtrasPlugin extends Plugin {
     }
     @PluginMethod
     public void nightStatus(PluginCall call) {
-        JSObject r = new JSObject(); r.put("on", NightService.running); r.put("ringing", NightService.ringing); r.put("alarm", NightService.alarmAt); r.put("start", NightService.started);
+        JSObject r = new JSObject(); r.put("on", NightService.running); r.put("ringing", NightService.ringing); r.put("fsi", fsiOk()); r.put("alarm", NightService.alarmAt); r.put("start", NightService.started);
         call.resolve(r);
     }
     /** The last finished night (and clears it unless keep is true). */

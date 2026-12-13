@@ -1455,3 +1455,45 @@ body.qlmenu #qabox>*:not(#qlonlyhead):not(.qagrid){display:none!important}
 .hd-lift{position:relative;z-index:15;transition:none;box-shadow:0 14px 36px rgba(0,0,0,.28);border-radius:18px;scale:1.02}
 body.hd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .hsec{display:block}
+/* night mode: the night screen, the wake-up screen and the morning report */
+#nightscr{position:fixed;inset:0;z-index:690;background:#0d0b24;color:#efe6ff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;padding:calc(24px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.ns-sky{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#2a2363 0%,#151236 55%,#0a081c 100%)}
+.ns-sky::before,.ns-sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 12%,#fff9 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 34%,#fff7 50%,transparent 51%),radial-gradient(1.1px 1.1px at 88% 40%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 52%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 64% 26%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 6% 70%,#fff6 50%,transparent 51%),radial-gradient(1.3px 1.3px at 94% 66%,#fff7 50%,transparent 51%)}
+.ns-sky::after{transform:translate(9%,7%);animation:nstwinkle 6s ease-in-out infinite alternate}
+@keyframes nstwinkle{from{opacity:.25}to{opacity:.9}}
+.ns-art{position:relative;width:min(92vw,440px);max-height:36vh;object-fit:contain;margin:auto 0;filter:brightness(.72)}
+.ns-art.full{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;filter:brightness(.8)}
+.ns-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(460px,100%);margin-top:auto}
+.ns-time{font-size:clamp(56px,18vw,96px);font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+#nightscr .ns-time{position:relative;order:-1;margin-bottom:4px}
+.ns-alarm{margin:2px 0 0;font-size:17px;color:#d9ccff}.ns-tip{margin:0;font-size:14px;color:#a99cd6}
+.ns-warn,.ns-row{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;border-radius:14px;background:#ffffff14;text-align:left;font-size:14px}
+.ns-warn p{margin:0}
+#nightscr button{background:#ffffff1c;color:#f3ecff;border-color:#ffffff33}
+#nightscr button.ghost{background:none;color:#cfc2f5}
+.ns-btns{display:grid;gap:6px;width:100%;margin-top:10px}
+.ns-hold{position:relative;overflow:hidden;min-height:52px;font-weight:700}
+.ns-hold .ns-fill{position:absolute;inset:0;width:0;background:#ffffff33}
+.ns-hold.holding .ns-fill{width:100%;transition:width 1.5s linear}
+.ns-hold .ns-lab{position:relative}
+body.ns-on{overflow:hidden}
+#wakeov .ns-time{color:var(--ink);font-size:56px;margin-bottom:4px}
+#wakeov .wake-up{min-height:58px;font-size:19px}
+#nightrep{z-index:720}
+.nsrep-art{width:100%;max-height:200px;object-fit:cover;object-position:top;border-radius:16px}
+.nsrep-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.nsrep-row>span:first-child{font-size:22px;width:28px;flex:none}.nsrep-row .lab{display:block}
+@media (prefers-reduced-motion:reduce){.ns-sky::after{animation:none}.ns-hold.holding .ns-fill{transition:none}}
+.ns-warn button{white-space:nowrap;flex:none}
+#nightscr{overflow-y:auto}
+#nightscr .ns-art{max-height:28vh}
+.ns-snd{width:100%;padding:10px 12px;border-radius:16px;background:#ffffff12;text-align:left;display:grid;gap:8px}
+.ns-sndtop{display:flex;gap:10px;align-items:center}
+.ns-play{width:48px;height:48px;min-width:48px;border-radius:50%;padding:0;font-size:18px}
+.ns-sndsum{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.ns-sndsum span{color:#bfb2ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nstm{background:#ffffff1c;color:#f3ecff;border:1px solid #ffffff33;border-radius:12px;min-height:40px;max-width:120px}
+#nstm option{color:#000}
+.ns-mixes{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.ns-mixes button{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;font-size:14px}
+#nightscr .ns-mixes button[aria-pressed="true"]{background:#c9b8ff;color:#1b1540}
+.ns-vol{gap:8px;align-items:center;flex-wrap:nowrap}.ns-vol input{accent-color:#c9b8ff}

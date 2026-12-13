@@ -71,12 +71,34 @@ public class MainActivity extends BridgeActivity {
         });
         ViewCompat.requestApplyInsets(host);
         handleShortcut(getIntent(), 2500);
+        handleWake(getIntent(), 2500);
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         handleShortcut(intent, 300);
+        handleWake(intent, 300);
+    }
+
+    /** The night-mode alarm opens the app over the lock screen and shows the wake-up screen. */
+    private void handleWake(Intent intent, long delay) {
+        if (intent == null || !intent.getBooleanExtra("wake", false)) return;
+        intent.removeExtra("wake");
+        overLock(true);
+        final WebView w = getBridge().getWebView();
+        w.postDelayed(() -> w.evaluateJavascript("window.lsNightRing&&lsNightRing()", null), delay);
+    }
+
+    /** Show over the lock screen and turn the screen on while the alarm rings; switched off again when it stops. */
+    void overLock(boolean on) {
+        runOnUiThread(() -> {
+            try {
+                if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(on); setTurnScreenOn(on); }
+                else if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+            } catch (Exception ignored) {}
+        });
     }
 
     /** Home-screen shortcuts (long-press the icon) open a part of the app. */

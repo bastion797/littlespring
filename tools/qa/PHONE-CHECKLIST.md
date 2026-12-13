@@ -19,6 +19,8 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Print.** Body → Care → Appointment summary → Print opens Android's print screen (Save as PDF works).
 - [ ] **Sprig widget (build 32).** Long-press the home screen → Widgets → Littlespring → “Sprig quick log”. Tap Sprig: only the quick-log menu opens. Log some water and close it: the menu comes back. “Open the app” goes to the full app.
 - [ ] **Say it.** On the Sprig widget (or the quick widget's new “Say it” button), say “two glasses of water, I walked 20 minutes and had eggs and toast for breakfast”. Water and the walk show as checkboxes, then the foods to check. Try “Save what I said as a note to fix later” too: it shows in the food log with 🎤.
+- [ ] **Night mode alarm (build 33).** Body › Sleep → set “Wake me by” 5 minutes from now, smart window “Exactly then”, Start night mode. Allow notifications (and full-screen alarms if asked). The night screen appears. Lock the phone and wait: the alarm rings, vibrates and opens the wake-up screen over the lock screen. Try **Snooze 9 minutes** once, then **I’m up**: the sound and vibration stop and the morning report opens.
+- [ ] **Stop from the notification.** Start night mode again, pull down the notification shade: “Stop night mode” ends it. When the alarm rings, its notification has “I’m up” and “Snooze 9 min”.
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

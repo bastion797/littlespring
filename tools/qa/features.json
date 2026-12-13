@@ -514,6 +514,19 @@
       "privacy": "none: only the order of your Home cards, on this device",
       "feeds": "none",
       "art": "reuses: no new art"
+    },
+    {
+      "name": "Night screen and morning report",
+      "files": [
+        "js/nightscreen.js"
+      ],
+      "help": [
+        "Night screen and the alarm"
+      ],
+      "badges": "none: it uses the night already saved by night mode",
+      "privacy": "none: uses the nights already listed in Privacy",
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-15.md#Night screen"
     }
   ],
   "base": [

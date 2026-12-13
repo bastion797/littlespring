@@ -66,6 +66,7 @@ def main():
             step(R, 'Dewey’s coaches', check_features.coaches, b, base)
             step(R, 'Quick log', check_features.quicklog, b, base)
             step(R, 'Arrange Home', check_features.home_drag, b, base)
+            step(R, 'Night screen', check_features.night_screen, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

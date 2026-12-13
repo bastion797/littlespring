@@ -68,7 +68,7 @@ public class NightService extends Service implements SensorEventListener {
     public int onStartCommand(Intent intent, int flags, int startId) {
         String a = intent != null ? intent.getStringExtra("a") : null;
         if ("stop".equals(a)) { finish(false); return START_NOT_STICKY; }
-        if ("snooze".equals(a)) { stopRing(); alarmAt = System.currentTimeMillis() + 9 * 60000L; windowMs = 0; backupAlarm(); refresh(); return START_STICKY; }
+        if ("snooze".equals(a)) { stopRing(); alarmAt = System.currentTimeMillis() + 9 * 60000L; windowMs = 0; backupAlarm(); refresh(); prefs(this).edit().putLong("alarm", alarmAt).apply(); js("window.lsNightDone&&lsNightDone()"); return START_STICKY; }
         if ("ring".equals(a)) { if (!running) { running = true; channel(); startFg(); } startRing(); return START_STICKY; }
         if (intent != null && intent.hasExtra("alarm")) {
             alarmAt = intent.getLongExtra("alarm", 0); windowMs = intent.getLongExtra("window", 30) * 60000L; snoreOn = intent.getBooleanExtra("snore", false);
@@ -203,14 +203,27 @@ public class NightService extends Service implements SensorEventListener {
             ring = new MediaPlayer(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             ring.setDataSource(this, u); ring.setLooping(true); ring.prepare(); ring.start();
         } catch (Exception ignored) {}
+        try {
+            android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+            long[] p = {0, 700, 1000};
+            if (v != null) { if (Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createWaveform(p, 0)); else v.vibrate(p, 0); }
+        } catch (Exception ignored) {}
         prefs(this).edit().putLong("woke", System.currentTimeMillis()).apply();
         ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(IDA, alarmNote());
+        // if the app is open, show the wake-up screen right away
+        js("window.lsNightRing&&lsNightRing()");
+    }
+
+    private void js(String code) {
+        try { if (MainActivity.self != null) MainActivity.self.runOnUiThread(() -> { try { MainActivity.self.getBridge().getWebView().evaluateJavascript(code, null); } catch (Exception ignored) {} }); } catch (Exception ignored) {}
     }
 
     private void stopRing() {
         ringing = false;
         try { if (ring != null) { ring.stop(); ring.release(); } } catch (Exception ignored) {}
         ring = null;
+        try { android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE); if (v != null) v.cancel(); } catch (Exception ignored) {}
+        try { if (MainActivity.self != null) MainActivity.self.overLock(false); } catch (Exception ignored) {}
         try { ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(IDA); } catch (Exception ignored) {}
     }
 
@@ -249,6 +262,7 @@ public class NightService extends Service implements SensorEventListener {
 
     private PendingIntent act(String a, int rq) { return PendingIntent.getService(this, rq, new Intent(this, NightService.class).putExtra("a", a), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
     private PendingIntent openApp(int rq) { Intent o = new Intent(this, MainActivity.class); o.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT); return PendingIntent.getActivity(this, rq, o, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
+    private PendingIntent wakeApp(int rq) { Intent o = new Intent(this, MainActivity.class).putExtra("wake", true); o.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT); return PendingIntent.getActivity(this, rq, o, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
     private int icon() { int ni = getResources().getIdentifier("ls_notif", "drawable", getPackageName()); return ni != 0 ? ni : getApplicationInfo().icon; }
     private String hm(long t) { return android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(t)); }
 
@@ -256,7 +270,7 @@ public class NightService extends Service implements SensorEventListener {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CH) : new Notification.Builder(this);
         String txt = alarmAt > 0 ? (windowMs > 0 ? "Smart alarm between " + hm(alarmAt - windowMs) + " and " + hm(alarmAt) : "Alarm at " + hm(alarmAt)) : "Tracking your night";
         b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle("Good night 🌙").setContentText(txt).setOngoing(true).setShowWhen(false).setContentIntent(openApp(33))
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "Stop", act("stop", 34)).build());
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "Stop night mode", act("stop", 34)).build());
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
@@ -266,7 +280,7 @@ public class NightService extends Service implements SensorEventListener {
     private Notification alarmNote() {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHA) : new Notification.Builder(this);
         b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle("Good morning ☀️").setContentText("Time to wake up gently.").setCategory(Notification.CATEGORY_ALARM)
-            .setFullScreenIntent(openApp(35), true).setContentIntent(openApp(36)).setOngoing(true)
+            .setFullScreenIntent(wakeApp(35), true).setContentIntent(wakeApp(36)).setOngoing(true)
             .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "I’m up", act("stop", 37)).build())
             .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_lock_idle_alarm), "Snooze 9 min", act("snooze", 38)).build());
         return b.build();

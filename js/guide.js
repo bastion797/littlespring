@@ -118,6 +118,7 @@ const HELP=[
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
   ['Cycle tracking','Turn it on in Me → Settings → Goals and calories, then use Body → Cycle.',{p:'me',sel:'text:Goals and calories',say:'Tick <b>Track my cycle</b>. A Cycle tab appears in Body.'}],
   ['Yoga','Body → Yoga.',{p:'body',m:{bodyMode:'yoga'},sel:'text:Yoga',say:'Pick a short routine, or tell me what’s sore.'}],
+  ['Night screen and the alarm','Body → Sleep → Start night mode.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'While night mode is on, the app shows a dark night screen. Hold <b>End night mode</b> at the bottom to end it early. Sleep sounds can be played and changed right there. When the alarm rings, tap <b>I’m up</b> or <b>Snooze</b>, then see your morning report.'}],
   ['Sleep sounds','Body → Sleep → Sleep sounds.',{p:'body',m:{bodyMode:'sounds'},say:'Pick a ready-made mix or build your own, then set a timer that slowly fades out while you fall asleep.'}],
   ['Self-care routines','Body → Self-care.',{p:'body',m:{bodyMode:'self'},sel:'#sctoday',say:'Pick routines for your eyes, teeth, skin and hair, then check them off. Tap <b>Add a simple starter routine</b> if you’re not sure where to begin.'}],
   ['Back care and pain tracking','Body → Pain.',{p:'body',m:{bodyMode:'back'},sel:'text:Something hurting',say:'Log what hurts and I’ll go easier on it in your workouts.'}],
