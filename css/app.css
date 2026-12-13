@@ -1498,3 +1498,7 @@ body.ns-on{overflow:hidden}
 #nightscr .ns-mixes button[aria-pressed="true"]{background:#c9b8ff;color:#1b1540}
 .ns-vol{gap:8px;align-items:center;flex-wrap:nowrap}.ns-vol input{accent-color:#c9b8ff}
 :root{--soft:light-dark(#fbeee6,#2e231c)}   /* soft tinted panels (the mood tip, friend challenges, forecast questions); it was never defined, so dark mode fell back to light cream */
+/* stat cards on Home open their page */
+.hlink{position:relative;cursor:pointer}
+.hlink .hlgo{position:absolute;top:10px;right:10px;min-width:40px;min-height:40px;padding:0;font-size:24px;line-height:1;border-radius:50%;color:var(--mut)}
+.hlink>.lab,.hlink>h3,.hlink>.big,.hlink>p{margin-right:46px!important}

@@ -31,3 +31,21 @@ addEventListener('contextmenu',e=>{if(hd&&(hd.on||e.target.closest('.hdrag')))e.
 document.addEventListener('click',e=>{if(Date.now()-hdNoClick<400){e.preventDefault();e.stopPropagation()}},true);
 // Customize Home's arrows reset the drag order to their own
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=hmove],[data-act=homereset]');if(b)delete st.settings.homeDrag},true);
+
+/* Tap a stat card on Home to open its page (Body weight → Body › Weight, and so on). Taps on the card's own buttons
+   and boxes still do their own thing; a small › button in the corner does the same for keyboards and screen readers. */
+const HLINK=[['Body weight','Body weight',()=>{bodyMode='weight';go('body')}],['Walking this week','Walking',()=>{hubMode='over';go('hub')}],
+ ['Pain, last 4 workouts','Pain',()=>{bodyMode='back';go('body')}],['Your program','your program',()=>go('plan')]];
+function hlApply(){if(typeof tab==='undefined'||tab!=='home')return;document.querySelectorAll('#view .wrap .card').forEach(c=>{if(c.dataset.hl)return;const l=c.querySelector(':scope>.lab');if(!l)return;const t=l.textContent.trim(),i=HLINK.findIndex(x=>x[0]===t||(typeof t==='string'&&typeof window.t==='function'&&window.t(x[0])===t));if(i<0)return;
+ c.dataset.hl=i;c.classList.add('hlink');c.insertAdjacentHTML('afterbegin',`<button class="ghost hlgo" data-hl="${i}" aria-label="Open ${esc(HLINK[i][1])}">›</button>`)})}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{hlApply()}catch(e){}return r}}
+V0.addEventListener('click',e=>{if(typeof tab==='undefined'||tab!=='home')return;const c=e.target.closest('.hlink');if(!c)return;
+ const go1=e.target.closest('.hlgo');if(!go1&&e.target.closest('button,input,select,textarea,a,label,[data-act]'))return;
+ e.preventDefault();HLINK[+c.dataset.hl][2]();scrollTo(0,0)});
+
+/* Log today's weight right on the Body weight card (like the walking card's minutes box). */
+function hlWeighForm(c){if(c.querySelector('.hlw'))return;const u=st.settings.unit==='kg'?'kg':'lb',tw=st.weights.find(x=>x.d===today());
+ c.insertAdjacentHTML('beforeend',`<form class="row hlw" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input id="hlwin" type="number" inputmode="decimal" step="0.1" min="40" max="900" placeholder="${tw?esc(String(tw.w)):'Today’s weight'}" aria-label="Today’s weight in ${u}" style="flex:1;min-width:0"><button class="pri">${tw?'Update':'Log'}</button></form>${tw?`<div class="mut" style="font-size:14px;margin-top:6px">Logged today: ${esc(String(tw.w))} ${u}</div>`:''}`)}
+{const _h=hlApply;hlApply=function(){_h();try{document.querySelectorAll('#view .hlink[data-hl="0"]').forEach(hlWeighForm)}catch(e){}}}
+V0.addEventListener('submit',e=>{if(!e.target.classList.contains('hlw'))return;e.preventDefault();const w=num($('#hlwin').value);if(!(w>0)){toast('Enter your weight');return}
+ const U=snap();st.weights=st.weights.filter(x=>x.d!==today());st.weights.push({d:today(),w});save();render();U('Weight saved')});
