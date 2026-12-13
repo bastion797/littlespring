@@ -50,6 +50,14 @@ function pkPool(){const c=pkCfg(),left=c.fit?pkLeft():null,out=[];const mealOK=m
    const b=/egg|bagel|breakfast|pancake|oat|yogurt|coffee/i.test(name),m=b?'b':'ld';if(!mealOK(m))return;
    const T=new Set();if(PKCOMFORT.test(name)||/halal|fries|burger|pizza|fried|bodega|roll/i.test(name))T.add('c');if(k<=550&&!T.has('c'))T.add('l');if(p>=30)T.add('p');if(/salad|veggie|greens|kale|harvest/i.test(name))T.add('v');if(c.mood.includes('q'))T.add('q');
    if(!ok(T,k))return;out.push({kind:'order',id:'nyc:'+name,name,cu:name.split(' (')[0],k,p,T,w:1,tip})});
+  // chain restaurants (loaded with the big food lists): mains only, with the chain name for "Find it nearby"
+  if(c.src!=='cook'&&window.THRIVE_FOODS4)window.THRIVE_FOODS4.forEach(r=>{if(r[4]!=='Other')return;const k=r[2];if(k<300||k>1500)return;const m=String(r[0]).match(/^(.*) \(([^()]*)\)$/);if(!m)return;const nm=m[1];
+   if(/sauce|dressing|dip\b|syrup|cream cheese|butter|jam|ketchup|mayo|shake|smoothie|latte|coffee|mocha|frappuccino|tea\b|lemonade|soda|juice|drink|cocktail|margarita|beer|wine|cookie|brownie|donut|doughnut|cake|pie\b|sundae|blizzard|mcflurry|ice cream|cone|muffin|kids|\bmeal\b|combo|family|bucket|party|\b(large|xl) fries|refresher|cinnabon|roll\b(?!.*(egg|lobster|california|spicy))/i.test(nm))return;
+   const b=/egg|breakfast|biscuit|pancake|waffle|bagel|hash brown|oatmeal|croissant|mcmuffin|burrito.*(egg|breakfast)|french toast/i.test(nm),mm=b?'b':'ld';if(!mealOK(mm))return;
+   const T=new Set();if(/fried|crispy|pizza|burger|whopper|mac|pasta|fries|bbq|wings|nachos|quesadilla|burrito|cheesesteak|tenders|nugget|sandwich|sub\b|biscuit|chicken strips|melt/i.test(nm))T.add('c');if(r[3]>=30)T.add('p');
+   if(/salad|bowl|veggie|vegetable|greens|kale|harvest|power/i.test(nm))T.add('v');if(k<=600&&/salad|bowl|grilled|wrap|soup|egg white|power/i.test(nm)&&!/fried|crispy/i.test(nm))T.add('l');
+   if(!/chicken|beef|steak|pork|bacon|sausage|ham\b|turkey|fish|shrimp|tuna|salmon|burger|whopper|pepperoni|meat|carnitas|barbacoa|chorizo|brisket|wings|nugget|crab|lobster|big mac|quarter pounder|mcrib|filet-o|frosty/i.test(nm))T.add('vg');
+   if(c.mood.includes('q'))T.add('q');if(!ok(T,k))return;out.push({kind:'order',id:'ch:'+r[0],name:r[0],cu:m[2],k,p:Math.round(r[3]),T,w:.5,tip:'',chain:m[2]})});
  return out.filter(x=>!pkSkip.has(x.id))}
 function pkRoll(){const P=pkPool();if(!P.length){pkRes=null;return}
  // keep cooking and ordering balanced when both are allowed, then favorites count three times
@@ -61,10 +69,10 @@ function pkHTML(){const c=pkCfg(),left=pkLeft(),x=pkRes,n=pkPool().length;
  const chips=(L,sel,act)=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0">${L.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${sel.includes(k)}">${l}</button>`).join('')}</div>`;
  const res=x?`<div class="card pkres" aria-live="polite" style="text-align:center"><div class="lab">${x.kind==='cook'?'🍳 Make this':'🥡 Order in or pick up'}</div>
    <h2 class="pkname" style="margin:6px 0">${esc(typeof foodName==='function'?foodName(x.name):x.name)}</h2>
-   <p class="lab" style="margin:0 0 6px">${x.kind==='cook'?(x.mins?`${x.mins} min · `:''):esc(x.cu)+' · '}about ${x.k} kcal · ${x.p} g protein${x.kind==='order'?' (a rough guess for one restaurant portion)':''}</p>
+   <p class="lab" style="margin:0 0 6px">${x.kind==='cook'?(x.mins?`${x.mins} min · `:''):esc(x.cu)+' · '}about ${x.k} kcal · ${x.p} g protein${x.kind==='order'&&!x.chain?' (a rough guess for one restaurant portion)':''}</p>
    <div>${pkWhy(x)}</div>
    <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-    ${x.kind==='cook'?`<button class="pri" data-act="pkrecipe" data-id="${esc(x.id)}">Open recipe</button>`:`<button class="pri" data-act="pklog">Add to food log</button>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Open on Wonder</a>`:`<a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent(x.id.startsWith('nyc:')?x.cu+' near me':x.cu+' food near me')}" target="_blank" rel="noopener">${x.id.startsWith('nyc:')?'Find it nearby':'Find '+esc(x.cu)+' food nearby'}</a>`}`}
+    ${x.kind==='cook'?`<button class="pri" data-act="pkrecipe" data-id="${esc(x.id)}">Open recipe</button>`:`<button class="pri" data-act="pklog">Add to food log</button>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Open on Wonder</a>`:`<a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent(x.chain?x.chain+' near me':x.id.startsWith('nyc:')?x.cu+' near me':x.cu+' food near me')}" target="_blank" rel="noopener">${x.chain?'Find '+esc(x.chain)+' nearby':x.id.startsWith('nyc:')?'Find it nearby':'Find '+esc(x.cu)+' food nearby'}</a>`}`}
     <button data-act="pkroll">🎲 Another one</button><button class="ghost" data-act="pkskip">Not this</button></div>
    ${x.tip?`<p style="margin:8px 0 0"><b>Tip:</b> ${esc(x.tip)}</p>`:''}
    ${x.kind==='order'&&!x.url?`<p class="lab" style="margin:8px 0 0">“Find nearby” opens your maps app. Littlespring doesn’t send anything.</p>`:''}</div>`
@@ -86,7 +94,7 @@ function pkAnimate(){const reduce=matchMedia&&matchMedia('(prefers-reduced-motio
 function pickBtnHTML(){return`<button class="pri wide" data-act="pkopen" id="pkbtn" style="margin:0 0 12px">🎲 What should I eat?</button>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='food'&&!document.getElementById('pkbtn')){const c=document.querySelector('#view #bodyc');if(c)c.insertAdjacentHTML('afterbegin',pickBtnHTML())}}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=pk]');if(!b)return;const a=b.dataset.act,c=pkCfg();e.stopPropagation();
- if(a==='pkopen'){pkOpen=true;pkRes=null;pkSkip.clear();try{if(typeof loadAllRecipes==='function')loadAllRecipes().then(()=>{if(pkOpen)pkShow()})}catch(x){}history.pushState({pk:1},'');pkShow();return}
+ if(a==='pkopen'){pkOpen=true;pkRes=null;pkSkip.clear();try{if(typeof loadAllRecipes==='function')loadAllRecipes().then(()=>{if(pkOpen)pkShow()});if(typeof loadBigFoods==='function')loadBigFoods().then(()=>{if(pkOpen)pkShow()})}catch(x){}history.pushState({pk:1},'');pkShow();return}
  if(a==='pkx'){pkOpen=false;pkSpin++;pkShow();if(history.state&&history.state.pk)history.back();return}
  if(a==='pkroll'){pkAnimate();return}
  if(a==='pkskip'){if(pkRes)pkSkip.add(pkRes.id);pkAnimate();return}

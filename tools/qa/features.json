@@ -369,6 +369,17 @@
       "privacy": "none: stores nothing; logged dishes are in the Food log row",
       "feeds": "none: dishes reach Connections only through the food log",
       "art": "reuses: the Eating out card and takeout emoji"
+    },
+    {
+      "name": "Chain restaurants and grocery brands",
+      "files": [],
+      "help": [
+        "Chain restaurants and grocery brands"
+      ],
+      "badges": "none: logging food already earns badges",
+      "privacy": "none: stores nothing; logged foods are in the Food log row",
+      "feeds": "none: foods reach Connections through the food log",
+      "art": "reuses: food search"
     }
   ],
   "base": [

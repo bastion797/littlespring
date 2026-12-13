@@ -1348,3 +1348,19 @@ def wonder_dishes(R, browser, base):
     n0 = ev("st.food.length"); ev("document.querySelector('#outres [data-act=outadd]').click()"); pg.wait_for_timeout(300)
     R.check('adding a Wonder dish logs it', ev("st.food.length") == n0 + 1 and ev("/Royal Greens, Wonder/.test(st.food[st.food.length-1].n)"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def chain_foods(R, browser, base):
+    """12.77: chain restaurant menus and grocery-store brands in food search and What should I eat?"""
+    R.sec('Chain restaurants and grocery brands (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS4&&FOODS.length>20000", timeout=30000)
+    R.check('chain and store-brand foods load with the big food lists', ev("FOODS.filter(f=>/ \\((McDonald's|Starbucks|Chipotle|Trader Joe's|Kirkland Signature|Goya)\\)$/.test(f[0])).length>500"))
+    R.check('a Big Mac has McDonald’s numbers', ev("(()=>{const f=FOODS.find(x=>x[0]===\"Big Mac (McDonald's)\");return !!f&&f[2]>=540&&f[2]<=600&&f[3]>=24})()"))
+    R.check('brand foods sort into grocery sections the list knows', ev("window.THRIVE_FOODS4.every(r=>SECS.includes(r[4]))"))
+    ev("(()=>{const c=pkCfg();c.src='order';c.mood=['p'];c.diet=[];c.meal='d';c.mealAt=Date.now();c.fit=false})()")
+    R.check('What should I eat? offers chain mains (no combo meals, sauces or drinks)', ev("(()=>{const L=pkPool().filter(x=>x.chain);return L.length>200&&!L.some(x=>/\\bmeal\\b|sauce|latte|soda|combo/i.test(x.name))})()"))
+    ev("pkOpen=true;pkRes=pkPool().find(x=>x.chain);pkShow()"); pg.wait_for_timeout(200)
+    R.check('a chain pick links to the chain in your maps app', ev("/maps\\/search\\//.test((document.querySelector('#pksheet a.btn')||{}).href||'')"))
+    R.check('no errors', not errs, errs); ctx.close()
