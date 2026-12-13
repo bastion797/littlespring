@@ -1247,7 +1247,7 @@ def food_picker(R, browser, base):
     R.check('every pick fits the filters (100 tries)', ev("(()=>{for(let i=0;i<100;i++){pkRoll();if(!pkRes||!pkRes.T.has('c')||!(pkRes.T.has('vg')||pkRes.T.has('vn')))return false}return true})()"))
     R.check('no food is labeled healthy or a treat', ev("!/healthy|treat/i.test(document.getElementById('pksheet').textContent)"))
     ev("pkCfg().src='order';pkCfg().mood=['p'];pkCfg().diet=[];pkRoll();pkShow()")
-    R.check('an order-in pick shows calories, protein and a “find nearby” link', ev("!!pkRes&&pkRes.kind==='order'&&pkRes.p>=30&&!!document.querySelector('#pksheet a[href*=\"maps\"]')"))
+    R.check('an order-in pick shows calories, protein and a “find nearby” link (or Open on Wonder for Wonder dishes)', ev("(()=>{for(let i=0;i<40;i++){pkRoll();pkShow();if(!pkRes||pkRes.kind!=='order'||!pkRes.T.has('p')||!(pkRes.p>0&&pkRes.k>0))return false;const L=[...document.querySelectorAll('#pksheet a')].map(a=>a.href);if(!(pkRes.url?L.includes(pkRes.url):L.some(h=>h.includes('maps'))))return false}return true})()"))
     n0 = ev("st.food.length"); ev("document.querySelector('[data-act=pklog]').click()"); pg.wait_for_timeout(300)
     R.check('“Add to food log” logs it and closes the sheet', ev("st.food.length") == n0 + 1 and not ev("!!document.getElementById('pksheet')"))
     ev("document.getElementById('pkbtn').click()"); pg.wait_for_timeout(300)
