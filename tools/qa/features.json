@@ -430,6 +430,20 @@
       "privacy": "none: screenshots and videos are shared only when the person sends them, and never saved by the app",
       "feeds": "none",
       "art": "reuses: existing Dewey art and emoji"
+    },
+    {
+      "name": "Sprig's tour and interests",
+      "files": [
+        "js/tour.js"
+      ],
+      "help": [
+        "Sprig’s tour of the app",
+        "Choose what shows in the app"
+      ],
+      "badges": "none: a guide, not a habit",
+      "privacy": "none: only remembers which parts you turned off, on this device",
+      "feeds": "none",
+      "art": "reuses: existing Sprig poses and emoji"
     }
   ],
   "base": [

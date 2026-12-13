@@ -1480,3 +1480,41 @@ def courses(R, browser, base):
     R.check('Mind › Lessons lists all four courses with progress', ev("document.querySelectorAll('#bodyc .lsnrow').length===36&&/1 of 9/.test(document.getElementById('bodyc').textContent)"))
     R.check('old one-question lessons still count for badges', ev("(()=>{learnSt().done.l3='2026-12-01';return progress().badges.some(b=>b.id==='learn1'&&b.ok)})()"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def tour_interests(R, browser, base):
+    """12.83: Sprig's tour after setup, page tours from Dewey, and "What are you interested in?"."""
+    R.sec('Sprig’s tour and interests (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.settings.tourAsked=0;st.settings.intDone=0;finishWelcome()"); pg.wait_for_timeout(1000)
+    R.check('after setup Sprig asks: tour, or explore on your own', ev("!document.getElementById('tourask').hidden&&!!document.querySelector('#tourask [data-tour=own]')"))
+    R.check('the old Getting started pop-up does not cover it', ev("!document.getElementById('gscoach')"))
+    ev("document.querySelector('#tourask [data-tour=go]').click()"); pg.wait_for_timeout(900)
+    seen, miss = set(), []
+    for _ in range(30):
+        if not ev("!!tourL"): break
+        i = ev("(()=>{const s=tourL[tourI];return [s[0],s[1].sel||'',!!document.querySelector('.gs-hl'),!!document.querySelector('#tourbox [data-tour=next]')]})()")
+        seen.add(i[0])
+        if (i[1] and not i[2]) or not i[3]: miss.append(i)
+        ev("document.querySelector('#tourbox [data-tour=next]').click()"); pg.wait_for_timeout(700)
+    R.check('the tour lights up something on every step', not miss, miss)
+    R.check('the tour visits every bottom tab, Help, and ends on Home', {'home','train','eat','body','mind','hub','me','end'} <= seen and ev("location.hash")=='#home', sorted(seen))
+    R.check('then it asks what you are interested in', ev("!document.getElementById('intsheet').hidden"))
+    ev("document.querySelector('[data-int=move]').click();document.querySelector('[data-int=save]').click()"); pg.wait_for_timeout(400)
+    R.check('turning off workouts hides the Train tab', ev("document.querySelector('nav.tabs a[data-t=train]').hidden"))
+    R.check('other tabs stay', ev("!document.querySelector('nav.tabs a[data-t=eat]').hidden&&!document.querySelector('nav.tabs a[data-t=me]').hidden"))
+    ev("location.hash='#plan'"); pg.wait_for_timeout(500)
+    R.check('a turned-off page sends you Home', ev("location.hash")=='#home')
+    ev("qaOpen('menu')"); pg.wait_for_timeout(300)
+    R.check('Dewey offers a page tour, the whole tour, and choosing what shows', ev("['page','all','int'].every(k=>!!document.querySelector('#qatour [data-qt='+k+']'))"))
+    ev("qaClose();location.hash='#mind'"); pg.wait_for_timeout(400)
+    ev("qaOpen('menu')"); pg.wait_for_timeout(300)
+    ev("document.querySelector('#qatour [data-qt=page]').click()"); pg.wait_for_timeout(700)
+    R.check('a page tour covers just that page', ev("tourL&&tourL.every(s=>s[0]==='mind')"))
+    ev("tourStop();intOpen()"); pg.wait_for_timeout(200)
+    R.check('choosing again shows what is off', ev("!document.querySelector('#intsheet [data-int=move]').checked"))
+    ev("document.querySelector('#intsheet [data-int=all]').click()"); pg.wait_for_timeout(300)
+    R.check('Keep everything brings Train back', ev("!document.querySelector('nav.tabs a[data-t=train]').hidden"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
