@@ -17,6 +17,8 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Alarm permission.** If Android asks to allow “Alarms and reminders”, allow it. The alarm still rings if you swipe the app away from Recents.
 - [ ] **Snore clips.** In Last night, play a clip, then delete it. Privacy → Night mode and snore clips → Delete removes them all.
 - [ ] **Print.** Body → Care → Appointment summary → Print opens Android's print screen (Save as PDF works).
+- [ ] **Sprig widget (build 32).** Long-press the home screen → Widgets → Littlespring → “Sprig quick log”. Tap Sprig: only the quick-log menu opens. Log some water and close it: the menu comes back. “Open the app” goes to the full app.
+- [ ] **Say it.** On the Sprig widget (or the quick widget's new “Say it” button), say “two glasses of water, I walked 20 minutes and had eggs and toast for breakfast”. Water and the walk show as checkboxes, then the foods to check. Try “Save what I said as a note to fix later” too: it shows in the food log with 🎤.
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

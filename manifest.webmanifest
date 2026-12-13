@@ -21,5 +21,56 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick log",
+      "short_name": "Quick log",
+      "description": "Log water, food, a walk and more without opening the whole app",
+      "url": "./index.html#quick",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log anything by voice",
+      "short_name": "Say it",
+      "url": "./index.html#qasay",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Add a glass of water",
+      "short_name": "Water",
+      "url": "./index.html#qawater",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start today’s workout",
+      "short_name": "Workout",
+      "url": "./index.html#workout",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

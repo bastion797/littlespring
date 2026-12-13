@@ -1445,3 +1445,8 @@ nav.tabs a[hidden]{display:none!important}
 .simplecard .row:first-child{flex-wrap:wrap!important}
 .simplecard .row:first-child>button{padding:6px 10px;min-height:40px;font-size:14px}
 .sctag{margin-left:6px}
+/* the quick-log screen (Sprig widget, app shortcuts): only the + menu */
+body.quickonly>header,body.quickonly nav.tabs,body.quickonly #view,body.quickonly #subnav,body.quickonly #sprighelper,body.quickonly .fab{visibility:hidden}
+body.quickonly #qa{background:var(--page);align-items:center}
+#qabox .scrow input[type=number]{flex:none;min-height:40px}
+body.qlmenu #qabox>*:not(#qlonlyhead):not(.qagrid){display:none!important}

@@ -487,6 +487,20 @@
       "privacy": "none: food answers and allergies stay on this device and only shape your meal plan",
       "feeds": "none",
       "art": "brand/littlespring-art-pack-14.md#Dewey's coaches"
+    },
+    {
+      "name": "Quick log and Log anything",
+      "files": [
+        "js/quicklog.js"
+      ],
+      "help": [
+        "Log anything by voice",
+        "Sprig widget and quick log"
+      ],
+      "badges": "none: it logs into your usual water, food, walks and workouts, which already earn badges",
+      "privacy": "none: everything goes into your usual logs; nothing is recorded or sent",
+      "feeds": "none",
+      "art": "brand/littlespring-art-pack-14.md#Quick log and the Sprig widget"
     }
   ],
   "base": [

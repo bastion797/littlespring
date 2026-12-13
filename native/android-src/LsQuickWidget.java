@@ -7,7 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
 
-/** A small one-row widget: + water, log food, sleep sounds and start a walk, one tap each. */
+/** A small one-row widget: + water, say it, log food, sleep sounds and start a walk, one tap each. */
 public class LsQuickWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) {
@@ -18,6 +18,7 @@ public class LsQuickWidget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), ctx.getResources().getIdentifier("ls_quick", "layout", ctx.getPackageName()));
         Intent add = new Intent(ctx, LsWidget.class).setAction(LsWidget.ADD_WATER);
         v.setOnClickPendingIntent(id(ctx, "q_water"), PendingIntent.getBroadcast(ctx, 41, add, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        go(ctx, v, "q_say", "qasay", 45);
         go(ctx, v, "q_food", "qafood", 42);
         go(ctx, v, "q_sound", "sounds", 43);
         go(ctx, v, "q_walk", "startwalk", 44);
