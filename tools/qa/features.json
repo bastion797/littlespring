@@ -356,6 +356,19 @@
       ],
       "feeds": "none: lessons are reading, nothing to analyze",
       "art": "brand/littlespring-art-pack-13.md#Daily lessons"
+    },
+    {
+      "name": "Wonder restaurant dishes",
+      "files": [
+        "js/wonder2.js"
+      ],
+      "help": [
+        "Restaurant dishes (Wonder and NYC orders)"
+      ],
+      "badges": "none: logging food already earns badges",
+      "privacy": "none: stores nothing; logged dishes are in the Food log row",
+      "feeds": "none: dishes reach Connections only through the food log",
+      "art": "reuses: the Eating out card and takeout emoji"
     }
   ],
   "base": [

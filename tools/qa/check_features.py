@@ -1329,3 +1329,22 @@ def feedback_github(R, browser, base):
     R.check('no health data in the issue', not any(w in (posted[0] if posted else '') for w in ['kcal', 'weight', 'mood']))
     ev("lsSet(SYK,null)")
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def wonder_dishes(R, browser, base):
+    """12.76: Wonder's restaurant dishes and drinks in the Eating out list, food search and What should I eat?"""
+    R.sec('Wonder dishes (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    R.check('600+ Wonder dishes and drinks are in the Eating out list', ev("TAKEOUT.filter(t=>/, Wonder\\)$/.test(t[0])).length>=600"))
+    R.check('every Wonder dish has sensible numbers', ev("TAKEOUT.filter(t=>/, Wonder\\)$/.test(t[0])).every(t=>t[1]>=0&&t[1]<3000&&t[2]>=0&&t[2]<=t[1]/3+1&&t[3]>=0)"))
+    R.check('food search finds a Wonder dish', ev("foodCands().some(c=>c.n==='Harvest Bowl (Royal Greens, Wonder)')"))
+    ev("(()=>{const c=pkCfg();c.src='order';c.mood=['p'];c.diet=[];c.meal='d';c.mealAt=Date.now();c.fit=false})()")
+    R.check('What should I eat? offers Wonder mains with a link to the menu', ev("pkPool().filter(x=>x.url&&/wonder\\.com\\/order\\/menu\\//.test(x.url)).length>100"))
+    R.check('sides, sauces, drinks and kids meals aren’t picked as dinner ideas', ev("!pkPool().some(x=>x.url&&/^(Side of|Extra|Small) |^Kids |Coca-Cola|Sprite/.test(x.name))"))
+    show(pg, "foodDay=null;go('food')", 500)
+    R.check('the Eating out card shows 40 until you search', ev("document.querySelectorAll('#outres [data-act=outadd]').length===40"))
+    ev("document.getElementById('outdet').open=true"); pg.fill('#outq', 'royal greens'); pg.wait_for_timeout(300)
+    n0 = ev("st.food.length"); ev("document.querySelector('#outres [data-act=outadd]').click()"); pg.wait_for_timeout(300)
+    R.check('adding a Wonder dish logs it', ev("st.food.length") == n0 + 1 and ev("/Royal Greens, Wonder/.test(st.food[st.food.length-1].n)"))
+    R.check('no errors', not errs, errs); ctx.close()

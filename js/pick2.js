@@ -46,7 +46,8 @@ function pkPool(){const c=pkCfg(),left=c.fit?pkLeft():null,out=[];const mealOK=m
   allRecipes().forEach(r=>{if(no.has(r.id))return;const m=r.meal||'d';if(!mealOK(m))return;const T=pkRecipeTags(r);if(!ok(T,+r.k))return;out.push({kind:'cook',id:r.id,name:r.name,k:+r.k||0,p:+r.p||0,mins:r.mins,T,w:fv.has(r.id)?3:1})})}
  if(c.src!=='cook'){PKOUT.forEach(([name,cu,m,k,p,tg])=>{if(!mealOK(m))return;const T=new Set(tg.split(','));if(c.mood.includes('q'))T.add('q');if(!ok(T,k))return;out.push({kind:'order',id:'to:'+name,name,cu,k,p,T,w:1})})}
   // the app's own list of common NYC orders (Eating out), with its tip for ordering
-  if(c.src!=='cook'&&typeof TAKEOUT!=='undefined')TAKEOUT.forEach(([name,k,p,cb,tip])=>{const b=/egg|bagel|breakfast|pancake|oat|yogurt|coffee/i.test(name),m=b?'b':'ld';if(!mealOK(m))return;
+  if(c.src!=='cook'&&typeof TAKEOUT!=='undefined')TAKEOUT.forEach(([name,k,p,cb,tip,url,tg,mm,cuis])=>{if(url){if(!mm||!mealOK(mm))return;const T=new Set(tg||[]);if(T.has('k'))return;if(c.mood.includes('q'))T.add('q');if(!ok(T,k))return;out.push({kind:'order',id:'w:'+name,name,cu:cuis||'Wonder',k,p,T,w:1,tip,url});return}
+   const b=/egg|bagel|breakfast|pancake|oat|yogurt|coffee/i.test(name),m=b?'b':'ld';if(!mealOK(m))return;
    const T=new Set();if(PKCOMFORT.test(name)||/halal|fries|burger|pizza|fried|bodega|roll/i.test(name))T.add('c');if(k<=550&&!T.has('c'))T.add('l');if(p>=30)T.add('p');if(/salad|veggie|greens|kale|harvest/i.test(name))T.add('v');if(c.mood.includes('q'))T.add('q');
    if(!ok(T,k))return;out.push({kind:'order',id:'nyc:'+name,name,cu:name.split(' (')[0],k,p,T,w:1,tip})});
  return out.filter(x=>!pkSkip.has(x.id))}
@@ -59,14 +60,14 @@ function pkHTML(){const c=pkCfg(),left=pkLeft(),x=pkRes,n=pkPool().length;
  const seg=(L,cur,act)=>`<div class="seg" style="margin:6px 0">${L.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
  const chips=(L,sel,act)=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0">${L.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${sel.includes(k)}">${l}</button>`).join('')}</div>`;
  const res=x?`<div class="card pkres" aria-live="polite" style="text-align:center"><div class="lab">${x.kind==='cook'?'🍳 Make this':'🥡 Order in or pick up'}</div>
-   <h2 class="pkname" style="margin:6px 0">${esc(x.name)}</h2>
+   <h2 class="pkname" style="margin:6px 0">${esc(typeof foodName==='function'?foodName(x.name):x.name)}</h2>
    <p class="lab" style="margin:0 0 6px">${x.kind==='cook'?(x.mins?`${x.mins} min · `:''):esc(x.cu)+' · '}about ${x.k} kcal · ${x.p} g protein${x.kind==='order'?' (a rough guess for one restaurant portion)':''}</p>
    <div>${pkWhy(x)}</div>
    <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-    ${x.kind==='cook'?`<button class="pri" data-act="pkrecipe" data-id="${esc(x.id)}">Open recipe</button>`:`<button class="pri" data-act="pklog">Add to food log</button><a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent(x.id.startsWith('nyc:')?x.cu+' near me':x.cu+' food near me')}" target="_blank" rel="noopener">${x.id.startsWith('nyc:')?'Find it nearby':'Find '+esc(x.cu)+' food nearby'}</a>`}
+    ${x.kind==='cook'?`<button class="pri" data-act="pkrecipe" data-id="${esc(x.id)}">Open recipe</button>`:`<button class="pri" data-act="pklog">Add to food log</button>${x.url?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Open on Wonder</a>`:`<a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent(x.id.startsWith('nyc:')?x.cu+' near me':x.cu+' food near me')}" target="_blank" rel="noopener">${x.id.startsWith('nyc:')?'Find it nearby':'Find '+esc(x.cu)+' food nearby'}</a>`}`}
     <button data-act="pkroll">🎲 Another one</button><button class="ghost" data-act="pkskip">Not this</button></div>
    ${x.tip?`<p style="margin:8px 0 0"><b>Tip:</b> ${esc(x.tip)}</p>`:''}
-   ${x.kind==='order'?`<p class="lab" style="margin:8px 0 0">“Find nearby” opens your maps app. Littlespring doesn’t send anything.</p>`:''}</div>`
+   ${x.kind==='order'&&!x.url?`<p class="lab" style="margin:8px 0 0">“Find nearby” opens your maps app. Littlespring doesn’t send anything.</p>`:''}</div>`
   :`<div class="card" style="text-align:center"><p style="margin:4px 0">${n?'Ready when you are.':'Nothing matches all of these. Try turning a filter off.'}</p></div>`;
  return`<div class="pk-in" style="max-width:640px;margin:0 auto"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">What should I eat?</h2><button class="ghost" data-act="pkx" aria-label="Close">✕</button></div>
   ${res}

@@ -56,6 +56,7 @@ def main():
             step(R, 'Maintenance, filling, labs, Help right now, lessons', check_features.noom_ideas, b, base)
             step(R, 'Hub challenges open', check_features.challenges_open, b, base)
             step(R, 'Feedback on GitHub', check_features.feedback_github, b, base)
+            step(R, 'Wonder dishes', check_features.wonder_dishes, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)
