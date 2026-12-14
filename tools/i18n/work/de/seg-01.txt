@@ -1,0 +1,1688 @@
+3379	shrimp chow mein or chop suey with noodles
+3380	shrimp creole
+3381	with rice
+3382	tuna noodle casserole with vegetables
+3383	cream or white sauce
+3384	and/or dark green leafy; cheese sauce
+3385	bouillabaisse
+3386	tuna noodle casserole with vegetables and mushroom sauce
+3387	codfish with starchy vegetables
+3388	biscayne codfish
+3389	chow mein or chop suey
+3390	with noodles
+3391	paella
+3392	various types of meat
+3393	stewed tripe
+3394	with potatoes
+3395	gumbo with rice
+3396	jambalaya with meat and rice
+3397	beef and vegetables including carrots
+3398	and/or dark-green leafy; no potatoes
+3399	beef and vegetables excluding carrots
+3400	and dark-green leafy; no potatoes
+3401	beef shish kabob with vegetables
+3402	excluding potatoes
+3403	beef with vegetables including carrots
+3404	swiss steak
+3405	beef rolls
+3406	stuffed with vegetables or meat mixture
+3407	beef with vegetables excluding carrots
+3408	mushroom sauce
+3409	soy-based sauce
+3410	beef and broccoli
+3411	szechuan beef
+3412	hunan beef
+3413	beef chow mein or chop suey
+3414	no noodles
+3415	kung pao beef
+3416	pepper steak
+3417	with egg and onion
+3418	beef salad
+3419	beef taco filling: beef
+3420	taco sauce
+3421	stir fried beef and vegetables in soy sauce
+3422	beef steak with onions
+3423	cabbage with ham hocks
+3424	ham or pork salad
+3425	frankfurters or hot dogs and sauerkraut
+3426	pork and vegetables including carrots
+3427	greens with ham or pork
+3428	soy-base sauce
+3429	pork and vegetables
+3430	pork and watercress with soy-based sauce
+3431	kung pao pork
+3432	moo shu pork
+3433	without chinese pancake
+3434	pork and onions with soy-based sauce
+3435	pork hash
+3436	ham and vegetables including carrots broccoli
+3437	and/or dark- green leafy; no potatoes
+3438	ham and vegetables excluding carrots
+3439	pork and vegetables excluding carrots
+3440	pork chow mein or chop suey
+3441	pork and vegetables excluding  carrots
+3442	sausage and vegetables including  carrots
+3443	sausage and vegetables
+3444	sausage and peppers
+3445	and dark- green leafy; no potatoes
+3446	pork shish kabob with vegetables
+3447	lamb shish kabob with vegetables
+3448	chicken or turkey and vegetables including carrots
+3449	chicken or turkey and vegetables excluding carrots
+3450	chicken or turkey shish kabob with vegetables
+3451	chicken or turkey creole
+3452	without rice
+3453	chicken or turkey a la king with vegetables including carrots
+3454	or soup-based sauce
+3455	chicken or turkey a la king with vegetables excluding carrorts
+3456	chicken or turkey divan
+3457	general tso chicken
+3458	moo goo gai pan
+3459	kung pao chicken
+3460	almond chicken
+3461	chicken or turkey chow mein or chop suey
+3462	chicken or turkey salad
+3463	made with mayonnaise
+3464	chicken or turkey salad with nuts and/or fruits
+3465	chicken or turkey salad with egg
+3466	made with light mayonnaise
+3467	made with mayonnaise-type salad dressing
+3468	made with light mayonnaise-type salad dressing
+3469	made with creamy dressing
+3470	made with light creamy dressing
+3471	made with italian dressing
+3472	made with light italian dressing
+3473	made with any type of fat free dressing
+3474	chicken or turkey garden salad
+3475	chicken and/or turkey
+3476	tomato and/or carrots
+3477	other vegetables
+3478	no dressing
+3479	other vegetables excluding tomato and carrots
+3480	chicken or turkey garden salad with bacon and cheese
+3481	lettuce and/or greens
+3482	garden salad with bacon and cheese
+3483	chicken or turkey garden salad with cheese
+3484	garden salad with cheese
+3485	asian chicken or turkey garden salad
+3486	nuts
+3487	asian chicken or turkey garden salad with crispy noodles
+3488	crispy noodles
+3489	chicken or turkey caesar garden salad
+3490	caesar garden salad
+3491	no potatoes
+3492	potatoes reported separately
+3493	crab salad
+3494	lobster salad
+3495	salmon salad
+3496	shrimp chow mein or chop suey
+3497	shrimp salad
+3498	seafood salad
+3499	tuna salad with cheese
+3500	tuna salad with egg
+3501	shrimp garden salad
+3502	vegetables excluding tomato and carrots
+3503	crab salad made with imitation crab
+3504	tempura
+3505	seafood garden salad with seafood
+3506	oysters rockefeller
+3507	lomi salmon
+3508	shrimp and vegetables including carrots
+3509	shrimp and vegetables excluding carrots
+3510	shrimp shish kabob with vegetables
+3511	no rice
+3512	kung pao shrimp
+3513	tuna casserole with vegetables and mushroom sauce
+3514	shellfish mixture and vegetables including carrots
+3515	shellfish mixture and vegetables excluding carrots
+3516	fish and vegetables including carrots
+3517	fish and vegetables excluding carrots
+3518	fish and vegetables excluding  carrots
+3519	fish shish kabob with vegetables
+3520	fried fish with sauce
+3521	lobster with sauce
+3522	octopus salad
+3523	codfish salad
+3524	serenata
+3525	lau lau
+3526	antipasto with ham
+3527	vegetables
+3528	livers
+3529	with eggs and onion
+3530	beef or calves
+3531	and onions
+3532	stewed chitterlings
+3533	stewed gizzards
+3534	gumbo
+3535	sandwich wrap
+3536	barbecue sandwich
+3537	sloppy joe sandwich
+3538	on white bun
+3539	on wheat bun
+3540	barbecue beef sandwich
+3541	cheeseburger slider
+3542	cheeseburger
+3543	1 small patty
+3544	cheeseburger (burger king)
+3545	whopper jr with cheese (burger king)
+3546	cheeseburger (mcdonalds)
+3547	from school cafeteria
+3548	1 medium patty
+3549	quarter pounder (mcdonalds)
+3550	whopper with cheese (burger king)
+3551	quarter pounder with cheese (mcdonalds)
+3552	1 large patty
+3553	double cheeseburger
+3554	2 small patties
+3555	2 medium patties
+3556	2 large patties
+3557	double cheeseburger (burger king)
+3558	double cheeseburger (mcdonalds)
+3559	mcdouble (mcdonalds)
+3560	big mac (mcdonalds)
+3561	hamburger slider
+3562	hamburger (burger king)
+3563	whopper jr (burger king)
+3564	hamburger (mcdonalds)
+3565	whopper (burger king)
+3566	double hamburger
+3567	meatball sandwich or sub
+3568	meatloaf sandwich
+3569	chiliburger
+3570	with or without cheese
+3571	on bun
+3572	corned beef sandwich on white
+3573	corned beef sandwich on wheat
+3574	reuben sandwich
+3575	roast beef sandwich on white
+3576	roast beef sandwich on wheat
+3577	french dip sandwich
+3578	steak sandwich or sub on white
+3579	steak sandwich or sub on wheat
+3580	cheese steak sandwich or sub on white
+3581	cheese steak sandwich or sub on wheat
+3582	gyro sandwich
+3583	hamburger wrap sandwich
+3584	ham sandwich on white
+3585	ham sandwich on wheat
+3586	ham sandwich or sub
+3587	restaurant
+3588	ham sandwich wrap
+3589	ham salad sandwich on white
+3590	ham salad sandwich on wheat
+3591	cuban sandwich
+3592	barbecue rib sandwich
+3593	barbecue pork sandwich
+3594	pork sandwich
+3595	tomato sandwich on white
+3596	tomato sandwich on wheat
+3597	turkey sandwich on white
+3598	turkey sandwich on wheat
+3599	turkey sandwich or sub
+3600	turkey sandwich wrap
+3601	chicken deli sandwich or sub
+3602	chicken salad sandwich on white
+3603	chicken salad sandwich on wheat
+3604	chicken salad sandwich wrap
+3605	club sandwich on white
+3606	club sandwich on wheat
+3607	club sandwich or sub
+3608	barbecue chicken sandwich
+3609	chicken fillet sandwich
+3610	chicken fillet biscuit
+3611	ns as to fried or grilled
+3612	on white bun; with cheese
+3613	chicken fillet wrap sandwich
+3614	turkey or chicken burger
+3615	fish sandwich
+3616	crab cake sandwich
+3617	salmon cake sandwich
+3618	fried seafood sandwich
+3619	fish wrap sandwich
+3620	sardine sandwich
+3621	tuna salad sandwich on white
+3622	tuna salad sandwich on wheat
+3623	tuna salad sandwich wrap
+3624	seafood salad sandwich
+3625	bologna sandwich on white
+3626	bologna sandwich on wheat
+3627	corn dog
+3628	pig in a blanket
+3629	salami sandwich on white
+3630	salami sandwich on wheat
+3631	italian sandwich on white
+3632	italian sandwich on wheat
+3633	italian sandwich or sub
+3634	italian sausage sandwich on white
+3635	italian sausage sandwich on wheat
+3636	spam sandwich
+3637	hot dog sandwich
+3638	on bread
+3639	chili hot dog sandwich
+3640	multiple meat sandwich on white
+3641	multiple meat sandwich on wheat
+3642	multiple meat sandwich or sub
+3643	multiple meat sandwich wrap
+3644	turkey and ham sandwich on white
+3645	turkey and ham sandwich on wheat
+3646	turkey and ham sandwich or sub
+3647	frozen dinner
+3648	beef dinner
+3649	frozen meal
+3650	beef with vegetable
+3651	diet frozen meal
+3652	salisbury steak dinner
+3653	whipped potatoes
+3654	swedish
+3655	in gravy
+3656	beef with spaetzle or rice
+3657	chicken dinner
+3658	or nuggets
+3659	large meat portion
+3660	teriyaki chicken with rice and vegetable
+3661	chicken with rice and vegetable
+3662	chicken and vegetables au gratin with rice
+3663	diet frozen entree
+3664	chicken and vegetable entree with rice
+3665	chicken with noodles and cheese sauce
+3666	chicken and vegetable entree with noodles
+3667	chicken in soy-based sauce
+3668	rice and vegetables
+3669	chicken and vegetable entree with noodles and cream sauce
+3670	turkey with vegetable
+3671	fish in lemon-butter sauce with starch item
+3672	shrimp and vegetables in sauce with noodles
+3673	meat loaf dinner
+3674	meat loaf with potatoes
+3675	meatball
+3676	pho
+3677	with meat
+3678	pepperpot
+3679	sopa or caldo de res
+3680	pozole
+3681	italian wedding
+3682	pork or ham
+3683	broth
+3684	sopa or caldo de pollo
+3685	hot and sour
+3686	manhattan clam chowder
+3687	new england clam chowder
+3688	bisque
+3689	lobster gumbo
+3690	shrimp gumbo
+3691	fish or shrimp
+3692	made with soy sauce
+3693	oyster sauce
+3694	mole sauce
+3695	boiled or poached
+3696	ns as to fat
+3697	fried no added fat
+3698	fried with margarine
+3699	fried with oil
+3700	fried with butter
+3701	fried with animal fat or meat drippings
+3702	fried with cooking spray
+3703	ns as to fat type
+3704	no added fat
+3705	fat added
+3706	white only
+3707	yolk only
+3708	duck egg
+3709	goose egg
+3710	quail egg
+3711	benedict
+3712	deviled
+3713	egg salad
+3714	huevos rancheros
+3715	egg casserole with bread
+3716	milk and meat
+3717	egg foo yung
+3718	chicken egg foo yung
+3719	pork egg foo yung
+3720	shrimp egg foo yung
+3721	beef egg foo yung
+3722	egg omelet or scrambled egg
+3723	made with oil
+3724	made with animal fat or meat drippings
+3725	made with cooking spray
+3726	with cheese and meat
+3727	with tomatoes
+3728	with dark-green vegetables
+3729	with tomatoes and dark-green vegetables
+3730	no fat added
+3731	with vegetables other than dark green and/or tomatoes
+3732	with cheese and tomatoes
+3733	with cheese and dark-green vegetables
+3734	and dark-green vegetables
+3735	with cheese and vegetables other than dark green and/or tomatoes
+3736	with meat and tomatoes
+3737	with meat and dark-green vegetables
+3738	with meat and vegetables other than dark-green and/or tomatoes
+3739	and tomatoes
+3740	and vegetables other than dark-green and/or tomatoes
+3741	with potatoes and/or onions
+3742	egg salad sandwich on white
+3743	egg salad sandwich on wheat
+3744	egg drop
+3745	egg white omelet
+3746	egg white
+3747	with cheese and vegetables
+3748	with meat and vegetables
+3749	meringues
+3750	egg sandwich on white bread
+3751	with meat and cheese
+3752	egg sandwich on wheat bread
+3753	egg sandwich on english muffin
+3754	with sausage
+3755	with bacon
+3756	with ham
+3757	egg sandwich on croissant
+3758	egg sandwich on biscuit
+3759	with sausage and cheese
+3760	with bacon and cheese
+3761	egg sandwich on bagel
+3762	egg sandwich on griddle/pancake
+3763	egg white sandwich
+3764	bacon biscuit sandwich
+3765	ham biscuit sandwich
+3766	sausage biscuit sandwich
+3767	sausage english muffin sandwich
+3768	sausage griddle/pancake sandwich
+3769	egg burrito
+3770	from dried
+3771	from canned
+3772	white beans
+3773	black beans
+3774	black beans with meat
+3775	fava beans
+3776	pink beans
+3777	pinto beans
+3778	pinto beans with meat
+3779	kidney beans
+3780	kidney beans with meat
+3781	peruvian beans
+3782	baked beans
+3783	baked beans from fast food / restaurant
+3784	beans and tomatoes
+3785	black bean salad
+3786	refried beans with meat
+3787	bean dip
+3788	made with refried beans
+3789	layer dip
+3790	black bean sauce
+3791	beans and franks
+3792	pork and beans
+3793	beans with meat
+3794	bean cake
+3795	blackeyed peas
+3796	chickpeas
+3797	split peas
+3798	wasabi peas
+3799	dal
+3800	bean chips
+3801	grilled or broiled
+3802	sambar
+3803	vegetable stew
+3804	lentil curry
+3805	lentil curry with rice
+3806	soy nuts
+3807	soy chips
+3808	soybean curd
+3809	soybean curd cheese
+3810	miso sauce
+3811	hoisin sauce
+3812	teriyaki sauce
+3813	worcestershire sauce
+3814	deep fried
+3815	made from soybeans
+3816	textured vegetable protein
+3817	frozen dessert
+3818	non-dairy
+3819	miso or tofu
+3820	split pea
+3821	lentil
+3822	mulligatawany
+3823	bacon strip
+3824	breakfast link
+3825	pattie
+3826	or slice
+3827	luncheon slice
+3828	meatless-beef
+3829	salami or turkey
+3830	veggie burger patty
+3831	tofu and vegetables including carrots
+3832	with soy-based sauce
+3833	tofu and vegetables excluding carrots
+3834	fillet
+3835	vegetarian stew
+3836	vegetarian stroganoff
+3837	veggie burger
+3838	falafel sandwich
+3839	unroasted
+3840	brazil nuts
+3841	cashews
+3842	hazelnuts
+3843	excluding honey roasted
+3844	lower sodium and lower sugar
+3845	lower sugar
+3846	peanut butter and jelly
+3847	peanut butter and chocolate spread
+3848	soy nut butter
+3849	peanut sauce
+3850	with regular peanut butter
+3851	with reduced fat peanut butter
+3852	peanut butter and jelly sandwich
+3853	regular jelly
+3854	reduced sugar jelly
+3855	frozen commercial product without crusts
+3856	almond butter sandwich
+3857	almond butter and jelly sandwich
+3858	nutella sandwich on white bread
+3859	nutella sandwich on wheat bread
+3860	used in cooking
+3861	trail mix
+3862	trail mix with nuts
+3863	trail mix with nuts and fruit
+3864	trail mix with chocolate
+3865	trail mix with pretzels
+3866	cereal
+3867	or granola
+3868	pumpkin seeds
+3869	sunflower seeds
+3870	flax seeds
+3871	mixed seeds
+3872	ns as to major flour
+3873	made from home recipe or purchased at a bakery
+3874	bran
+3875	ns as to type of bran
+3876	white with whole wheat swirl
+3877	cuban
+3878	naan
+3879	grecian
+3880	armenian
+3881	pita with fruit
+3882	cornmeal and molasses
+3883	challah
+3884	with parmesan cheese
+3885	with melted cheese
+3886	reduced calorie and/or high fiber
+3887	white or nfs
+3888	with fruit and/or nuts
+3889	special formula
+3890	added fiber
+3891	sour dough
+3892	bruschetta
+3893	dough
+3894	hot dog bun
+3895	hamburger bun
+3896	egg bread
+3897	hoagie
+3898	submarine
+3899	bolillo
+3900	no frosting
+3901	cinnamon bun
+3902	frosted
+3903	no topping
+3904	with sugar topping
+3905	with raisins and icing
+3906	coffee cake
+3907	yeast type
+3908	croissant
+3909	brioche
+3910	spanish coffee
+3911	bagel
+3912	with fruit other than raisins
+3913	bread stuffing made with egg
+3914	breadsticks
+3915	fast food / restaurant
+3916	stuffed or topped with melted cheese
+3917	muffin
+3918	anisette toast
+3919	pannetone
+3920	zwieback toast
+3921	made from home recipe or purchased at bakery
+3922	chappatti or roti
+3923	puri
+3924	paratha
+3925	sprouted wheat
+3926	wheat or cracked wheat
+3927	with fruit and nuts
+3928	marble rye and pumpernickel
+3929	sunflower meal
+3930	injera
+3931	ethiopian bread
+3932	gluten free
+3933	biscuit
+3934	from refrigerated dough
+3935	biscuit with fruit
+3936	scone
+3937	made from home recipe
+3938	cornbread stuffing
+3939	cornbread muffin
+3940	corn flour patty or tart
+3941	corn pone
+3942	gordita/sope shell
+3943	no filling
+3944	hush puppy
+3945	johnnycake
+3946	spoonbread
+3947	tortilla
+3948	taco shell
+3949	arepa dominicana
+3950	bran with fruit
+3951	popover
+3952	nut
+3953	cake or cupcake
+3954	angel food
+3955	black forest
+3956	boston cream pie
+3957	cheesecake
+3958	chocolate with white icing
+3959	bakery
+3960	from mix
+3961	chocolate with chocolate icing
+3962	no icing
+3963	flourless
+3964	snack cake
+3965	fruit cake
+3966	ice cream cake
+3967	jelly roll
+3968	pound
+3969	red velvet
+3970	spice
+3971	torte
+3972	tres leche
+3973	upside down
+3974	white with white icing
+3975	white with chocolate icing
+3976	strawberry shortcake
+3977	batter or dough
+3978	almond
+3979	biscotti
+3980	brownie
+3981	ns as to icing
+3982	without icing
+3983	with icing or filling
+3984	bar
+3985	with chocolate
+3986	made with oatmeal and coconut
+3987	no bake
+3988	chocolate or fudge
+3989	marshmallow pie
+3990	with extra filling
+3991	chocolate and vanilla sandwich
+3992	graham cracker with chocolate and marshmallow
+3993	cookie bar
+3994	and graham crackers
+3995	fruit-filled bar
+3996	fig bar
+3997	cone shell
+3998	wafer or cake
+3999	granola
+4000	ladyfinger
+4001	lemon bar
+4002	macaroon
+4003	with coconut
+4004	marshmallow and peanut butter
+4005	with oat cereal
+4006	meringue
+4007	lebkuchen
+4008	high fiber
+4009	ns as to raisins
+4010	with chocolate chips
+4011	with peanut butter and jelly filling
+4012	with chocolate and peanut butter
+4013	peanut butter with rice cereal
+4014	pfeffernusse
+4015	pizzelle
+4016	raisin sandwich
+4017	cream-filled
+4018	rum ball
+4019	not chocolate or vanilla
+4020	pocky
+4021	toffee bar
+4022	extra filling
+4023	with icing or filling other than chocolate
+4024	rugelach
+4025	sugar or plain
+4026	berry
+4027	key lime
+4028	chocolate cream
+4029	dessert pizza
+4030	peanut butter cream
+4031	pineapple cream
+4032	pie shell
+4033	cobbler
+4034	crisp
+4035	fritter
+4036	not iced
+4037	no filling or icing
+4038	sopaipilla
+4039	without syrup or honey
+4040	sopaipilla with syrup or honey
+4041	crepe
+4042	chocolate filled
+4043	fruit filled
+4044	tamale
+4045	baklava
+4046	basbousa
+4047	fruit-filled
+4048	made with bean or lotus seed paste filling
+4049	made with bean paste and salted egg yolk filling
+4050	made with rice flour
+4051	cookie type
+4052	puff
+4053	iced or not iced
+4054	cheese pastry puffs
+4055	mainly flour and water
+4056	empanada
+4057	breakfast pastry
+4058	plain or spice
+4059	doughnut
+4060	cake type
+4061	powdered sugar
+4062	with icing
+4063	chocolate icing
+4064	with chocolate icing
+4065	doughnut holes
+4066	churros
+4067	beignet
+4068	jelly
+4069	custard-filled
+4070	crumb or quick-bread type
+4071	cereal or granola bar (general mills fiber one chewy bar)
+4072	cereal or granola bar (kellogg's nutri-grain cereal bar)
+4073	cereal or granola bar (kellogg's nutri-grain yogurt bar)
+4074	cereal or granola bar (kellogg's nutri-grain fruit and nut bar)
+4075	milk 'n cereal bar
+4076	cereal or granola bar (kellogg's special k bar)
+4077	cereal or granola bar (kashi chewy)
+4078	cereal or granola bar (kashi crunchy)
+4079	cereal or granola bar (kind fruit and nut bar)
+4080	cereal or granola bar (general mills nature valley chewy trail mix)
+4081	cereal or granola bar
+4082	with yogurt coating (general mills nature valley chewy granola bar)
+4083	cereal or granola bar (general mills nature valley sweet and salty granola bar)
+4084	cereal or granola bar (general mills nature valley crunchy granola bar)
+4085	cereal or granola bar (quaker chewy granola bar)
+4086	cereal or granola bar (quaker chewy 90 calorie granola bar)
+4087	cereal or granola bar (quaker chewy 25% less sugar granola bar)
+4088	cereal or granola bar (quaker chewy dipps granola bar)
+4089	cereal or granola bar (quaker granola bites)
+4090	snack bar
+4091	fruit and nut
+4092	cereal or granola bar with nuts
+4093	coated with non-chocolate coating
+4094	coated with non-chocolate yogurt coating
+4095	date
+4096	with yogurt coating
+4097	cereal crust with fruit filling
+4098	nutrition bar (balance original bar)
+4099	nutrition bar (clif bar)
+4100	nutrition bar (clif kids organic zbar)
+4101	nutrition bar (powerbar)
+4102	nutrition bar (slim fast original meal bar)
+4103	nutrition bar (snickers marathon protein bar)
+4104	nutrition bar (south beach living meal bar)
+4105	nutrition bar (south beach living high protein bar)
+4106	nutrition bar (tiger's milk)
+4107	nutrition bar (zone perfect classic crunch)
+4108	nutrition bar or meal replacement bar
+4109	graham crackers (teddy grahams)
+4110	with filling
+4111	breakfast biscuit
+4112	saltine
+4113	woven wheat
+4114	butter (ritz)
+4115	cheese (cheez-it)
+4116	cheese (goldfish)
+4117	flatbread
+4118	chips
+4119	rice and nuts
+4120	popcorn cake
+4121	rice paper
+4122	peanut butter filled (ritz)
+4123	cheese filled
+4124	cheese filled (ritz)
+4125	wonton
+4126	plain (triscuit)
+4127	flavored (triscuit)
+4128	plain (wheat thins)
+4129	flavored (wheat thins)
+4130	corn nuts
+4131	corn chips
+4132	plain (fritos)
+4133	flavored (fritos)
+4134	cheese flavored corn snacks
+4135	cheese flavored corn snacks (cheetos)
+4136	nacho cheese flavor (doritos)
+4137	cool ranch flavor (doritos)
+4138	other flavors (doritos)
+4139	snack mix
+4140	restructured
+4141	pita chips
+4142	movie theater
+4143	with added butter
+4144	no butter added
+4145	air-popped
+4146	popped in oil
+4147	butter flavored
+4148	cheese flavored
+4149	kettle
+4150	caramel coated
+4151	popcorn chips
+4152	other flavors
+4153	sweet flavors
+4154	onion flavored rings
+4155	shrimp chips
+4156	pretzel chips
+4157	white chocolate coated
+4158	yogurt coated
+4159	buttered
+4160	no butter
+4161	cinnamon sugar coated
+4162	coated or flavored
+4163	topped with meat
+4164	topped with cheese
+4165	filled with cheese
+4166	multigrain chips (sun chips)
+4167	plain (chex mix)
+4168	bagel chips
+4169	cracker chips
+4170	school
+4171	french toast sticks
+4172	chinese pancake
+4173	cake made with glutinous rice
+4174	idli
+4175	dosa
+4176	cake made with glutinous rice and dried beans
+4177	funnel cake with sugar
+4178	funnel cake with sugar and fruit
+4179	long rice noodles
+4180	made from mung beans
+4181	grits
+4182	regular or quick
+4183	cornmeal mush
+4184	masa harina
+4185	made with milk
+4186	maple flavored
+4187	cream of rice
+4188	with milk
+4189	cooked with honey
+4190	congee
+4191	yellow rice
+4192	100%
+4193	brown and wild
+4194	cooked with fat
+4195	cream of wheat
+4196	whole wheat cereal
+4197	wheat cereal
+4198	chocolate flavored
+4199	oat bran cereal
+4200	o's
+4201	crunch
+4202	chocolate puffs
+4203	cinnamon toast
+4204	chocolate crispy
+4205	corn squares
+4206	corn flakes
+4207	corn puffs
+4208	rice crispy
+4209	bran flakes
+4210	shredded wheat
+4211	fruit rings
+4212	fruit crispy
+4213	oat bunches
+4214	honey nut
+4215	oat squares
+4216	frosted oats with marshmallows
+4217	rice squares
+4218	k's
+4219	flavored puffs
+4220	wheat squares
+4221	plain puffs
+4222	wheat flakes
+4223	other
+4224	chilaquiles
+4225	frito pie
+4226	mexican pizza
+4227	taco or tostada salad with meat
+4228	taco or tostada salad with chicken
+4229	taco or tostada salad
+4230	taco or tostada salad with meat and sour cream
+4231	taco or tostada salad with chicken and sour cream
+4232	meatless with sour cream
+4233	corn tortilla
+4234	with beans
+4235	flour tortilla
+4236	no cheese
+4237	cheese only
+4238	with beans and rice
+4239	burrito bowl
+4240	beef or pork
+4241	tamale casserole with meat
+4242	nachos
+4243	gordita
+4244	chimichanga
+4245	quesadilla
+4246	taquito
+4247	fajita
+4248	pupusa
+4249	thin crust
+4250	thick crust
+4251	from restaurant or fast food
+4252	ns as to type of crust
+4253	medium crust
+4254	stuffed crust
+4255	extra cheese
+4256	cheese with vegetables
+4257	pizza with cheese and extra vegetables
+4258	pizza with pepperoni
+4259	with pepperoni
+4260	pizza with meat other than pepperoni
+4261	with meat other than pepperoni
+4262	pizza with extra meat
+4263	pizza with meat and vegetables
+4264	pizza with extra meat and extra vegetables
+4265	pizza with meat and fruit
+4266	pizza with beans and vegetables
+4267	white pizza
+4268	calzone
+4269	whole wheat thin crust
+4270	whole wheat thick crust
+4271	cheese and vegetables
+4272	gluten-free thin crust
+4273	gluten-free thick crust
+4274	breakfast pizza with egg
+4275	egg roll
+4276	with shrimp
+4277	with beef and/or pork
+4278	with chicken or turkey
+4279	roll with meat and/or shrimp
+4280	vegetables and rice paper
+4281	not fried
+4282	dumpling or pot sticker
+4283	puffs
+4284	crab meat and cream cheese filled
+4285	cornmeal stick
+4286	kibby
+4287	bacalaitos fritos
+4288	hayacas
+4289	pierogi
+4290	gnocchi
+4291	knish
+4292	bao bun
+4293	egg and cheese filled
+4294	meat / poultry-filled
+4295	spanakopita
+4296	samosa
+4297	quiche with meat
+4298	poultry or fish
+4299	spinach quiche
+4300	cheese quiche
+4301	turnover or hot pocket
+4302	pizza pocket
+4303	seafood
+4304	turnover or lean pocket
+4305	turnover or breakfast pocket
+4306	biscuit with gravy
+4307	chicken cornbread
+4308	cornmeal dressing with chicken or turkey and vegetables
+4309	dressing with oysters
+4310	dressing with chicken or turkey and vegetables
+4311	dressing with meat and vegetables
+4312	lasagna with meat
+4313	lasagna with meat and spinach
+4314	lasagna with chicken or turkey
+4315	and spinach
+4316	ns as to filling
+4317	with tomato sauce
+4318	with cream sauce
+4319	with meat sauce
+4320	cheese and spinach-filled
+4321	cheese and spinach filled
+4322	manicotti
+4323	vegetable- and cheese-filled
+4324	stuffed shells
+4325	cheese- and spinach- filled
+4326	with chicken
+4327	with fish and/or shellfish
+4328	tortellini
+4329	with vinaigrette dressing
+4330	spinach-filled
+4331	cannelloni
+4332	cheese- and spinach-filled
+4333	chow fun noodles with meat and vegetables
+4334	chow fun noodles with vegetables
+4335	lo mein
+4336	pad thai
+4337	pad thai with chicken
+4338	pad thai with seafood
+4339	pad thai with meat
+4340	adobo
+4341	macaroni with tuna
+4342	made from packaged mix
+4343	easy mac type
+4344	macaroni or noodles with cheese and tuna
+4345	macaroni or noodles with cheese and meat
+4346	prepared from hamburger helper mix
+4347	macaroni or noodles with cheese and tomato
+4348	macaroni or noodles with cheese and frankfurters or hot dogs
+4349	macaroni or noodles with cheese and egg
+4350	macaroni or noodles with cheese and chicken or turkey
+4351	pasta with tomato-based sauce
+4352	cheese and meat
+4353	pasta with tomato-based sauce and cheese
+4354	pasta with vegetables
+4355	no sauce or dressing
+4356	pasta with sauce
+4357	school lunch
+4358	and added vegetables
+4359	pasta with sauce and meat
+4360	pasta with tomato-based sauce and meat
+4361	pasta with tomato-based sauce and poultry
+4362	pasta with tomato-based sauce and seafood
+4363	pasta with cream sauce
+4364	pasta with cream sauce and added vegetables
+4365	from home recipe
+4366	pasta with cream sauce and meat
+4367	pasta with cream sauce and poultry
+4368	pasta with cream sauce and seafood
+4369	with tomato-based sauce and added vegetables
+4370	with tomato-based sauce and meat
+4371	with tomato-based sauce and poultry
+4372	with tomato-based sauce and seafood
+4373	with cream sauce and meat
+4374	with cream sauce and poultry
+4375	with cream sauce and seafood
+4376	pasta with tomato-based sauce and beans or lentils
+4377	macaroni or noodles
+4378	with cheese and tuna
+4379	flavored pasta
+4380	yat ga mein with meat
+4381	or poultry
+4382	macaroni or pasta salad
+4383	macaroni or pasta salad with egg
+4384	macaroni or pasta salad with tuna
+4385	macaroni or pasta salad with crab meat
+4386	macaroni or pasta salad with shrimp
+4387	macaroni or pasta salad with tuna and egg
+4388	macaroni or pasta salad with chicken
+4389	macaroni or pasta salad with cheese
+4390	macaroni or pasta salad with meat
+4391	noodle pudding
+4392	bibimbap
+4393	korean
+4394	dukboki or tteokbokki
+4395	sushi
+4396	sushi roll
+4397	avocado
+4398	sushi roll tuna
+4399	topped with crab
+4400	topped with eel
+4401	topped with salmon
+4402	topped with shrimp
+4403	topped with tuna
+4404	topped with egg
+4405	seafood paella
+4406	soupy rice with chicken
+4407	soupy rice mixture with chicken and potatoes
+4408	stewed rice
+4409	rice with squid
+4410	rice with vienna sausage
+4411	rice with spanish sausage
+4412	rice with stewed beans
+4413	and/or seafood
+4414	with egg
+4415	biryani with vegetables
+4416	beans and rice
+4417	kidney beans and rice
+4418	black beans and rice
+4419	pinto beans and rice
+4420	beans and white rice
+4421	kidney beans and white rice
+4422	black beans and white rice
+4423	pinto beans and white rice
+4424	with corn
+4425	with peas
+4426	with carrots
+4427	with peas and carrots
+4428	with tomatoes and/or tomato-based sauce
+4429	with dark green vegetables
+4430	with carrots and tomatoes and/or tomato-based sauce
+4431	with dark green vegetables and tomatoes and/or tomato-based sauce
+4432	with carrots and dark green vegetables
+4433	dark green vegetables
+4434	and tomatoes and/or tomato-based sauce
+4435	with other vegetables
+4436	with lentils
+4437	cooked with coconut milk
+4438	beans and brown rice
+4439	kidney beans and brown rice
+4440	black beans and brown rice
+4441	pinto beans and brown rice
+4442	with tomatoes and/or tomato based sauce
+4443	grape leaves stuffed with rice
+4444	rice croquette
+4445	stuffed pepper
+4446	with rice and meat
+4447	stuffed tomato
+4448	rice pilaf
+4449	dirty rice
+4450	flavored rice mixture
+4451	flavored rice mixture with cheese
+4452	flavored rice
+4453	flavored rice and pasta mixture
+4454	spanish rice
+4455	spanish rice with ground beef
+4456	rice dressing
+4457	rice with raisins
+4458	rice dessert or salad with fruit
+4459	with cheese and/or cream based sauce
+4460	cheese and/or cream based sauce
+4461	with vegetables and gravy
+4462	upma
+4463	vada
+4464	tabbouleh
+4465	vegetable sandwich on white
+4466	vegetable sandwich on wheat
+4467	vegetable sandwich wrap
+4468	jelly sandwich
+4469	noodles with vegetables in tomato-based sauce
+4470	spaghetti and meatballs dinner
+4471	pancakes and sausage
+4472	noodle
+4473	matzo ball
+4474	ramen noodles
+4475	water added
+4476	ramen bowl
+4477	ramen bowl with beef
+4478	ramen bowl with chicken
+4479	ramen bowl with fish
+4480	ramen bowl with meat and egg
+4481	vegetarian with egg
+4482	sopa de fideo aguada
+4483	meat substitute
+4484	cereal- and vegetable protein-based
+4485	clementine
+4486	kumquat
+4487	lemon pie filling
+4488	in syrup
+4489	tangerine
+4490	freshly squeezed
+4491	ns as to form
+4492	bottled or in a carton
+4493	with calcium added
+4494	fruit juice blend
+4495	100% juice
+4496	fig
+4497	pear
+4498	persimmon
+4499	prune
+4500	apple pie filling
+4501	melon
+4502	starfruit
+4503	maraschino
+4504	cherry pie filling
+4505	dragon fruit
+4506	guava
+4507	kiwi fruit
+4508	lychee
+4509	nectarine
+4510	passion fruit
+4511	pomegranate
+4512	berries
+4513	bluberries
+4514	blueberry pie filling
+4515	ambrosia
+4516	fruit salad
+4517	fresh or raw
+4518	excluding citrus fruits
+4519	including citrus fruits
+4520	fruit mixture
+4521	apple salad with dressing
+4522	with salad dressing or mayonnaise
+4523	with nondairy whipped topping
+4524	with marshmallows
+4525	with pudding
+4526	including citrus fruit
+4527	lime souffle
+4528	guacamole
+4529	guacamole with tomatoes
+4530	chutney
+4531	pineapple salad with dressing
+4532	frozen fruit juice bar
+4533	sorbet
+4534	fruit juice
+4535	cranberry juice blend
+4536	apple cider
+4537	blueberry juice
+4538	not a blend
+4539	papaya juice
+4540	passion fruit juice
+4541	strawberry juice
+4542	watermelon juice
+4543	with whole fruit
+4544	no dairy
+4545	fruit nectar
+4546	banana nectar
+4547	cantaloupe nectar
+4548	passion fruit nectar
+4549	nectar
+4550	peel not eaten
+4551	from fresh
+4552	peel eaten
+4553	stewed potatoes
+4554	potato only from puerto rican mixed dishes
+4555	gravy and other components reported separately
+4556	potato from puerto rican style stuffed pot roast
+4557	potato from puerto rican beef stew
+4558	potato from puerto rican chicken fricassee
+4559	sour cream and onion flavored
+4560	other flavored
+4561	ruffled
+4562	popped
+4563	fry shaped
+4564	vegetable chips
+4565	from fast food or restaurant
+4566	from dry mix
+4567	french fries
+4568	ns as to fresh or frozen
+4569	with chili
+4570	with chili and cheese
+4571	home fries
+4572	from restaurant / fast food
+4573	potato skins without topping
+4574	potato skins
+4575	with cheese and bacon
+4576	potato patty
+4577	potato tots
+4578	fried or baked
+4579	ns as to fried or baked
+4580	with sour cream
+4581	german style
+4582	potato pancake
+4583	lefse
+4584	stewed potatoes with tomatoes
+4585	potato with meat
+4586	plantain
+4587	cooked with oil
+4588	cooked with butter or margarine
+4589	plantain chips
+4590	yuca fries
+4591	casabe
+4592	cassava bread
+4593	fufu
+4594	caesar salad
+4595	with romaine
+4596	greens
+4597	lambsquarter
+4598	poke greens
+4599	spinach and cheese casserole
+4600	palak paneer
+4601	channa saag
+4602	turrnip greens
+4603	bitter melon
+4604	or radish leaves
+4605	chrysanthemum
+4606	or bean leaves
+4607	broccoli casserole with noodles
+4608	broccoli casserole with rice
+4609	fried broccoli
+4610	salad
+4611	salad with apples
+4612	beet juice
+4613	winter squash
+4614	souffle
+4615	casserole or mashed
+4616	sweet potato fries
+4617	sweet potato chips
+4618	sweet potato tots
+4619	fried green tomatoes
+4620	sun-dried tomatoes
+4621	tomato juice cocktail
+4622	ketchup
+4623	tomato chili sauce
+4624	pico de gallo
+4625	enchilada sauce
+4626	salsa verde or salsa
+4627	hot thai sauce
+4628	spaghetti sauce
+4629	spaghetti sauce with added vegetables
+4630	vodka sauce with tomatoes and cream
+4631	barbecue sauce
+4632	buffalo sauce
+4633	steak sauce
+4634	cocktail sauce
+4635	puerto rican seasoning with ham
+4636	puerto rican seasoning without ham and tomato sauce
+4637	tomato and cucumber salad made with tomato
+4638	and vinegar
+4639	cream of tomato
+4640	canned / carton
+4641	raw vegetable
+4642	sprouts
+4643	alfalfa sprouts
+4644	artichoke
+4645	bean sprouts
+4646	green beans
+4647	broccoflower
+4648	cactus
+4649	fennel bulb
+4650	eggplant
+4651	jicama
+4652	boston
+4653	mixed salad greens
+4654	green peas
+4655	radish
+4656	rutabaga
+4657	snowpeas
+4658	summer squash
+4659	turnip
+4660	mixed vegetable juice
+4661	celery juice
+4662	broccoli salad with cauliflower
+4663	and dressing
+4664	broccoli slaw salad
+4665	cabbage salad
+4666	cucumber and vegetable namasu
+4667	cucumber salad
+4668	made with sour cream dressing
+4669	cucumber salad made with cucumber and vinegar
+4670	salad with assorted vegetables including tomatoes and/or carrots
+4671	salad with assorted vegetables excluding tomatoes and carrots
+4672	salad with avocado
+4673	and/or carrots
+4674	with or without other vegetables
+4675	salad with cheese
+4676	salad with egg
+4677	wilted
+4678	with bacon dressing
+4679	seven-layer salad
+4680	lettuce salad made with a combination of onion
+4681	green pepper
+4682	and/or bacon
+4683	greek salad
+4684	spinach salad
+4685	cobb salad
+4686	fried green beans
+4687	yellow string beans
+4688	burdock
+4689	christophine
+4690	flowers or blossoms of sesbania
+4691	or lily
+4692	palm hearts
+4693	pimiento
+4694	yellow or green
+4695	spaghetti squash
+4696	water chesnut
+4697	winter melon
+4698	yeast
+4699	lima beans and corn
+4700	bean salad
+4701	yellow and/or green string beans
+4702	peppers and onions
+4703	classic mixed vegetables
+4704	peas and corn
+4705	ratatouille
+4706	stew type
+4707	broccoli and cauliflower
+4708	cauliflower and carrots
+4709	asian stir fry vegetables
+4710	jai
+4711	monk's food
+4712	vegetable mixture
+4713	green bean casserole
+4714	szechuan-style
+4715	fried cauliflower
+4716	chiles rellenos
+4717	filled with meat and cheese
+4718	stuffed jalapeno pepper
+4719	scalloped or pudding
+4720	fried eggplant
+4721	eggplant dip
+4722	eggplant parmesan casserole
+4723	eggplant with cheese and tomato sauce
+4724	fried mushrooms
+4725	fried okra
+4726	fried onion rings
+4727	pea salad
+4728	pea salad with cheese
+4729	fried summer squash
+4730	casserole with tomato and cheese
+4731	casserole
+4732	with rice and tomato sauce
+4733	with cheese sauce
+4734	vegetable tempura
+4735	pakora
+4736	vegetable curry
+4737	vegetable curry with rice
+4738	relish
+4739	pickle
+4740	honey mustard dip
+4741	olive tapenade
+4742	hot pepper sauce
+4743	jalapenos
+4744	wasabi paste
+4745	borscht
+4746	gazpacho
+4747	french onion
+4748	fried stuffed potatoes
+4749	green plantain with cracklings
+4750	ripe plantain meat pie
+4751	puerto rican pasteles
+4752	stuffed cabbage
+4753	with meat and rice
+4754	syrian dish
+4755	eggplant and meat casserole
+4756	vegetable and fruit juice
+4757	fruit and vegetable smoothie
+4758	vegetable smoothie
+4759	table fat
+4760	oil or table fat
+4761	animal fat or drippings
+4762	shortening
+4763	ns as to vegetable or animal
+4764	ghee
+4765	clarified butter
+4766	garlic sauce
+4767	lemon-butter sauce
+4768	hollandaise sauce
+4769	tartar sauce
+4770	horseradish sauce
+4771	pesto sauce
+4772	fry sauce
+4773	curry sauce
+4774	honey butter
+4775	for salads
+4776	for sandwiches
+4777	bacon and tomato dressing
+4778	french or catalina dressing
+4779	made with vinegar and oil
+4780	vegan mayonnaise
+4781	mayonnaise-type salad dressing
+4782	avocado dressing
+4783	creamy italian dressing
+4784	poppy seed dressing
+4785	sesame dressing
+4786	fruit dressing
+4787	korean dressing or marinade
+4788	for use with vegetables
+4789	cream sauce
+4790	soy based sauce
+4791	for use on a sandwich
+4792	granulated or lump
+4793	confectioner's
+4794	sugar substitute and sugar blend
+4795	sucralose
+4796	stevia
+4797	monk fruit
+4798	saccharin
+4799	aspartame
+4800	pancake syrup
+4801	corn syrup
+4802	blueberry syrup
+4803	simple syrup
+4804	strawberry drink syrup
+4805	agave liquid sweetener
+4806	topping
+4807	nuts and syrup
+4808	chocolate hazelnut spread
+4809	icing
+4810	caramel dip
+4811	chocolate dip
+4812	dessert dip
+4813	sweet and sour sauce
+4814	dessert sauce
+4815	duck sauce
+4816	jam or jelly
+4817	jam
+4818	fruit butter
+4819	fruit juice sweetened
+4820	guava paste
+4821	sweet potato paste
+4822	bean paste
+4823	gelatin dessert
+4824	gelatin dessert with fruit
+4825	gelatin salad with vegetables
+4826	haupia
+4827	italian ice
+4828	popsicle
+4829	freezer pop
+4830	snow cone
+4831	candy
+4832	chocolate covered candy
+4833	chocolate candy
+4834	chocolate candy with nuts
+4835	chocolate candy with cereal
+4836	cookie filled
+4837	chocolate chips
+4838	sprinkles
+4839	dark chocolate candy
+4840	dark chocolate candy with nuts
+4841	white chocolate candy
+4842	caramel filled
+4843	caramel filled with nuts
+4844	coconut filled
+4845	cream filled
+4846	nougat filled
+4847	nougat filled with nuts
+4848	chocolate candy with dried fruit
+4849	non chocolate
+4850	ladoo
+4851	round ball
+4852	licorice
+4853	caramel
+4854	nougat with nuts
+4855	mint
+4856	gummy
+4857	lollipop
+4858	cough drops
+4859	cotton
+4860	fruit flavored pieces
+4861	candy shell
+4862	candy shell with nuts
+4863	fruit leather
+4864	ns as to brewed or instant
+4865	blend of regular and decaffeinated
+4866	turkish
+4867	espresso
+4868	macchiato
+4869	cafe con leche
+4870	latte
+4871	with non-dairy milk
+4872	frozen coffee drink
+4873	with non-dairy milk and whipped cream
+4874	cafe mocha
+4875	frozen mocha coffee drink
+4876	iced coffee
+4877	pre-lightened and pre-sweetened
+4878	iced latte
+4879	iced cafe mocha
+4880	50% less caffeine
+4881	pre-lightened and pre-sweetened with sugar
+4882	reconsitituted
+4883	pre-sweetened with sugar
+4884	pre-lightened and pre-sweetened with low calorie sweetener
+4885	pre-lightened
+4886	pre-sweetened with low calorie sweetener
+4887	coffee and chicory
+4888	cappuccino
+4889	bottled/canned
+4890	chicory beverage
+4891	leaf
+4892	herbal
+4893	corn beverage
+4894	bubble
+4895	kombucha
+4896	pre-sweetened
+4897	iced tea / lemonade juice drink
+4898	soft drink
+4899	tonic
+4900	pepper type
+4901	caffeine free
+4902	caffeine containing
+4903	fruit or vanilla flavored
+4904	noncitrus
+4905	tamarind drink
+4906	fruit punch
+4907	made with fruit juice and soda
+4908	nonalcoholic
+4909	margarita mix
+4910	slush frozen drink
+4911	cranberry juice drink
+4912	vegetable and fruit juice drink
+4913	fruit juice drink (sunny d)
+4914	orange juice beverage
+4915	40-50% juice
+4916	apple juice beverage
+4917	pomegranate juice beverage
+4918	fruit juice drink (capri sun)
+4919	added calcium (sunny d)
+4920	frescavena
+4921	atole de avena
+4922	sugar cane beverage
+4923	atole
+4924	atole de chocolate
+4925	shirley temple
+4926	sports drink
+4927	dry concentrate
+4928	alcoholic malt beverage
+4929	hard cider
+4930	hard seltzer
+4931	coffee flavored
+4932	brandy alexander
+4933	bloody mary
+4934	cape cod
+4935	gelatin shot
+4936	alcoholic
+4937	gimlet
+4938	gin and tonic
+4939	greyhound
+4940	jagerbomb
+4941	kamikaze
+4942	margarita
+4943	martini
+4944	michelada
+4945	mimosa
+4946	mint julep
+4947	mojito
+4948	moscow mule
+4949	old fashioned
+4950	orange blossom
+4951	rob roy
+4952	rusty nail
+4953	screwdriver
+4954	seabreeze
+4955	seven and seven
+4956	tom collins
+4957	whiskey and soda
+4958	whiskey and water
+4959	whiskey and cola
+4960	whiskey and diet cola
+4961	whiskey and ginger ale
+4962	rum and cola
+4963	rum and diet cola
+4964	brandy and cola
+4965	vodka and soda
+4966	vodka and lemonade
+4967	vodka and cola
+4968	vodka and diet cola
+4969	vodka and energy drink
+4970	vodka and water
+4971	vodka and tonic
+4972	sloe gin fizz
+4973	black russian
+4974	white russian
+4975	champagne punch
+4976	singapore sling
+4977	mai tai
+4978	long island iced tea
+4979	fuzzy navel
+4980	alcoholic coffee drink
+4981	frozen daiquiri
+4982	frozen margarita
+4983	gin fizz
+4984	hot buttered
+4985	sparkling
+4986	wine cooler
+4987	sangria
+4988	wine spritzer
+4989	glug
+4990	brandy
+4991	tequila
+4992	water beverage
+4993	nutritional drink or shake
+4994	ready-to-drink (boost)
+4995	ready-to-drink (boost plus)
+4996	ready-to-drink (carnation instant breakfast)
+4997	ready-to-drink (ensure)
+4998	ready-to-drink (ensure plus)
+4999	sugar free (glucerna)
+5000	ready-to-drink (muscle milk)
+5001	light (muscle milk)
+5002	ready-to-drink (slim fast)
+5003	sugar free (slim fast)
+5004	soy-based
+5005	nutritional powder mix (carnation instant breakfast)
+5006	nutritional powder mix
+5007	sugar free (carnation instant breakfast)
+5008	nutritional powder mix (eas whey protein powder)
+5009	nutritional powder mix (eas soy protein powder)
+5010	high protein (herbalife)
+5011	nutritional powder mix (isopure)
+5012	nutritional powder mix (muscle milk)
+5013	nutritional powder mix (slim fast)
+5014	high protein (slim fast)
+5015	whey based
+5016	soy based
+5017	energy drink (full throttle)
+5018	energy drink (monster)
+5019	energy drink (mountain dew amp)
+5020	energy drink (no fear)
+5021	energy drink (no fear motherload)
+5022	energy drink (nos)
+5023	energy drink (red bull)
+5024	energy drink (rockstar)
+5025	energy drink (sobe energize energy juice drink)
+5026	energy drink (vault)
+5027	low calorie (monster)
+5028	sugar free (monster)
+5029	sugar free (mountain dew amp)
+5030	sugar free (no fear)
+5031	sugar-free (nos)
+5032	energy drink (ocean spray cran-energy juice drink)
+5033	sugar-free (red bull)
+5034	sugar free (rockstar)
+5035	sugar free (vault)
+5036	energy drink (xs)
+5037	energy drink (xs gold plus)
+5038	sports drink (gatorade g)
+5039	sports drink (powerade)
+5040	low calorie (gatorade g2)
+5041	low calorie (powerade zero)
+5042	fluid replacement
+5043	electrolyte solution
+5044	5% glucose in water
+5045	acai blend
+5046	cheese as ingredient in sandwiches
+5047	cheese and queso as ingredient
+5048	beef as ingredient in recipes
+5049	breakfast meat as ingredient in omelet
+5050	chicken as ingredient in recipes
+5051	as ingredient
+5052	fish fillet
+5053	fried as ingredient in sandwiches
+5054	breading or batter as ingredient in food
+5055	wheat bread as ingredient in sandwiches
+5056	wheat bun as ingredient in sandwiches
+5057	red pepper
+5058	dark green vegetables as ingredient in omelet
+5059	tomatoes as ingredient in omelet
+5060	other vegetables as ingredient in omelet
+5061	mirepoix
+5062	vegetables as ingredient in curry
+5063	vegetables as ingredient in soups
+5064	vegetables as ingredient in stews
+5065	sauce as ingredient in hamburgers
+5066	industrial oil as ingredient in food

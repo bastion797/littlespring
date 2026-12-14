@@ -1,0 +1,223 @@
+7338	~{x} min · covers {x} meal{x}
+7343	· tap a dot to fix a day
+7344	· tap to mix as many as you like
+7345	· {x} day logged
+7346	· {x} days logged
+7348	· {x} item · {x} kcal
+7349	· {x} items · {x} kcal
+7351	“Bad” is vague. “Disappointed”, “lonely” or “overwhelmed” point to what you need. Littlespring’s mood log has emotion words for this.
+7352	“Explain something on this screen”
+7353	“Fill empty meals” plans the week for you.
+7354	“Find nearby” opens your maps app. Littlespring doesn’t send anything.
+7355	“I had one cookie, so the day is ruined.” Sound familiar? That thought has a name.
+7356	“Not this?” under each spoken food to pick a different match or search
+7357	“Pair with next” makes a superset.
+7358	“This is hard right now. Lots of people struggle with this. What would help me next?”
+7359	“Until” needs to be after “From”
+7360	“Week starts on” is now in Me › Settings › Appearance and layout, right under Text size.
+7361	“{x}” is over {n} MB.
+7362	“‹ Back” in a quick add form you opened directly closes it instead of showing the quick add menu
+7363	‹ Back
+7364	‹ Cancel
+7365	↑ ↓ to reorder. “Move to” puts a small tab under another bottom tab. 👁 hides it (you can show it again here).
+7366	→ littlespring-sync. Permissions → Repository →
+7367	↻ Re-plan
+7368	⇄ Superset with the one above: do one set of each, then rest
+7369	⇄ Superset with {x}
+7370	⇄ Swap
+7371	⇄ Swap for today
+7372	− Remove set
+7373	⏰ Daily reminder
+7374	⏰ Your own reminders
+7375	⏱ Start {x} s timer
+7376	⏱ {x}s timer
+7377	⏱️ Eating window
+7378	■ Stop and save
+7379	▶ Play
+7380	▶ Start
+7381	▶ Start my wind-down routine
+7382	▶ Start this flow
+7383	▶ Start today’s session
+7384	▶ Start with GPS
+7385	▶ Start {x}
+7386	▶ Test
+7387	▶ {n}-minute stretch break
+7388	◌ walk
+7389	● workout
+7390	☀️ Daylight and outdoor time
+7391	☑️ Select
+7392	☕ {x} mg caffeine after {x}. That can make it harder to fall asleep.
+7393	⚖️ Weigh-in
+7394	⚙️ Choose what shows
+7395	⚙️ Plan settings
+7396	⚠ About {x} g short on protein. Add {x}.
+7397	⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.
+7398	⚠️ {x}. Tap Save to phone now.
+7399	✅ Done today. Nice work!
+7400	✅ Your own habits
+7401	✓ All {x} sets done
+7402	✓ Check off
+7403	✓ Done with set {x}
+7404	✓ Finish day
+7405	✓ Guide step done · +{x} 🍃 leaves
+7406	✓ Imported
+7407	✓ In the garden
+7408	✓ In your garden
+7409	✓ Last automatic backup: {x}
+7410	✓ Logged
+7411	✓ Passphrase set{x}{x}
+7412	✓ Save
+7413	✓ Set up
+7414	✓ Under your limit
+7415	✓ {x} done
+7416	✨ Fill empty meals
+7418	❤️ Heart rate
+7420	⬇️ App update ready
+7421	⭐ Highlights
+7422	⭐ Highlights · {x} pivotal moment
+7423	⭐ Highlights · {x} pivotal moments
+7425	⭐ This is a pivotal moment
+7426	🆘 Emergency card
+7427	🌐 Language · Idioma
+7428	🌐 Search packaged foods online{x}
+7429	🌙 <b>Night mode is on</b>
+7430	🌙 Evening wind-down
+7431	🌙 Finish this day ›
+7432	🌙 Finish {x}
+7433	🌙 Wind-down routine
+7434	🌙 Your sleep schedule
+7435	🌛 Last night
+7436	🌛 Night mode is on
+7437	🌛 Smart alarm and snoring
+7438	🌦️ Match my weather
+7439	🌬️ Quick breathing
+7440	🌬️ {n}-{n}-{n} breathing
+7441	🌱 <b>Sprig and his garden</b> grow as you show up, with Dewey to show you around
+7442	🌱 Health score
+7443	🌱 Sprig’s whole tour
+7444	🌱 Tour with Sprig
+7445	🌱 Try this
+7446	🌸 Cycle tracking
+7447	🌸 Start with your last period
+7448	🌸 Track your cycle?
+7449	🍃 {x} leaves · tap to visit
+7450	🍕 Treat meal
+7451	🍕 Treat meals
+7452	🍩 Breakdowns
+7453	🍳 Cook day
+7454	🍳 What can I cook?
+7455	🍷 Drinks
+7456	🍽️ Food: {x}
+7457	🎉 Event complete!
+7458	🎉 Event complete! {x} {x} is in your garden.
+7459	🎉 You reached your goal
+7460	🎤 Or say it instead
+7461	🎧 Sleep sounds
+7462	🎯 Goal date
+7464	🎯 Weight goal with a date
+7465	🎲 Another one
+7466	🎲 Recipe generator
+7467	🎲 What should I eat?
+7468	🏆 Recent records
+7469	🏆 You finished every course!
+7470	🏆 {x} new best!
+7471	🏆 {x} new bests!
+7472	🏆 {x} new best{x}!
+7473	🏋️ <b>Short home workouts</b> that adapt when something hurts
+7474	🏋️ Plate calculator
+7475	🏋️ Plates
+7476	🏠 Bought: move checked to pantry
+7477	🏠 Pantry: things you keep at home ({x})
+7478	🏠 To pantry
+7479	🏡 Garden
+7480	🐞 Debug
+7481	🐞 Debug mode is on · Open
+7482	👆 Explain something on this screen
+7483	👆 Tour this page
+7484	👣 Background step counting
+7485	👣 Background step counting is on
+7486	💊 Meds and supplements
+7487	💚 Friends
+7488	💚 Help right now
+7489	💡 Insights and suggestions appear once this {x} has at least {x} day of data ({x} so far).
+7490	💡 Insights and suggestions appear once this {x} has at least {x} days of data ({x} so far).
+7492	💪 Muscle recovery
+7493	💪 Muscles this week
+7494	📅 Add reminders to your calendar
+7495	📅 Adding to
+7496	📅 Adding to <b>{x}</b>
+7497	📅 Make calendar file
+7498	📅 Timeline
+7499	📅 Year in pixels
+7500	📈 Adjust my calorie target each week
+7501	📈 Strength
+7502	📉 <b>Progress</b> with weekly check-ins and calorie tune-ups
+7503	📊 Monthly report
+7504	📊 Your {x} report is ready
+7505	📎 Add files
+7506	📏 Measurements
+7507	📏 More measurements
+7508	📓 Dewey’s lab notebook
+7509	📜 Credits and data sources
+7510	📝 Journal
+7511	📝 Read Sprig’s letter
+7512	📝 Save as a note to fix later
+7513	📝 Save what I said as a note to fix later
+7514	📝 Send feedback
+7515	📝 Send feedback or report a problem
+7516	📝 Workout notes
+7517	📤 Export
+7518	📥 Import from other apps
+7519	📱 Pretend to be an iPhone
+7520	📷 Add screenshots or videos
+7521	📷 Scan QR code
+7522	📷 Scan barcode
+7523	📷 Scan the QR code
+7524	📷 Take a photo
+7525	🔁 Different routine
+7526	🔄 Sync with your other devices
+7527	🔎 Symptoms
+7528	🔐 Automatic encrypted backup
+7529	🔒 Choose a passcode
+7530	🔒 Event prize
+7531	🔒 Lock
+7532	🔒 Lock the app
+7533	🔒 Medical records
+7534	🔒 Save your recovery code
+7535	🔒 Your data and privacy
+7536	🔓 Medical records
+7537	🔔 Notifications
+7538	🔔 Phone notifications
+7539	🔔 Remind me to book
+7540	🔗 Connections
+7541	🔥 Burned today:
+7542	🔥 Burned today: <b>~{x} kcal</b>
+7543	🗂️ Appointment summary
+7544	🗣️ Counting voice
+7546	🙏 Gratitude journal
+7547	🚴 Other cardio
+7548	🚶 Track a walk
+7549	🚶 Walk instead
+7550	🛒 Add this week’s meal plan
+7551	🛒 Add {x} serving to grocery list
+7552	🛒 Add {x} servings to grocery list
+7553	🛒 Add {x} serving{x} to grocery list
+7554	🛒 Grocery day
+7555	🛒 Make grocery list
+7556	🛡️ Streak shields
+7557	🥗 <b>Meal plans</b> that hit your calories, use leftovers and keep groceries cheap
+7558	🥡 Eating out
+7559	🦴 Back-care program
+7560	🧍 Movement breaks
+7561	🧘 <b>Yoga, breathing and a journal</b> for calmer days and better sleep
+7562	🧘 Bedtime yoga
+7563	🧘 Daily stretch
+7564	🧘 Meditate
+7566	🧾 Groceries this month:
+7567	🧾 Groceries this month: <b>{x}</b> from {x} receipt
+7568	🧾 Groceries this month: <b>{x}</b> from {x} receipts
+7570	🧾 Scan a receipt
+7571	🩸 Lab results
+7572	🩺 Checkups
+7573	🩺 Doctor visit report
+7574	🩺 How’s your body today?

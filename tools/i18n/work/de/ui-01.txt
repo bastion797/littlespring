@@ -1,0 +1,379 @@
+473	Allow notifications to get reminders while Littlespring is open in a tab. The Android app sends them even when it’s closed.
+474	Allow the microphone to use voice.
+475	Allow the microphone to use voice. Nothing is recorded or saved.
+476	Allow “Physical activity” so Littlespring can count your steps in the background.
+477	Almond butter
+478	Almond milk (unsweetened)
+479	Almond milk drops it to about {n} kcal and {n} g carbs.
+480	Almost there
+482	Already low carb. Skip the vinaigrette ({n} kcal).
+483	Alternate Full Body A and B
+484	Alternate legs at a steady rhythm.
+485	Always check labels yourself: recipes and products can change, and I can miss an ingredient.
+486	Ambient music
+487	Ambient music off
+488	Ambient music on
+489	Ambient music volume
+490	Ambient music: soft music and nature sounds that change with the season and time of day, the same on every tab. Turn it on with the music button in the top bar or in Me › Settings › Appearance and layout.
+491	American Academy of Dermatology: sunscreen
+492	American Academy of Ophthalmology: screen time and your eyes
+493	American Dental Association: brushing your teeth
+496	An iPhone app isn’t available yet.
+497	An idea
+499	An {n}-week plan, {n} short sessions a week (about {n} minutes). It moves forward when your pain stays low and steps back when it flares. Talk to your doctor first if your pain is severe, new, or comes with numbness or weakness.
+500	An {n}-week workout streak
+501	And every week, your week in review sums it all up in one place.
+502	And here’s the best news in the newer guidelines.
+503	And if things ever feel urgent, help is a call or text away.
+504	And people didn’t notice it was happening.
+505	And plateaus? They happen to everyone.
+506	And this is my garden! You earn 🍃 leaves as you use the app, and spend them on decorations.
+507	And what do the guidelines say now?
+508	And when you walk can matter too.
+515	Android app (newest build): a new one-row home-screen widget with Water, Log food, Sleep sounds and Walk.
+516	Android app (update to the newest app build): sleep sounds, meditation and yoga keep playing when you leave the app or turn off the screen, with a player in the notification shade and on the lock screen.
+517	Android app build
+518	Android app with a background step counter and walk tracking
+519	Android app {x}{x}
+520	Android app: Say it and Bedtime on the Today widget open the app every time, and wait until you’ve unlocked if app lock is on.
+522	Android app: reminders are kept off the lock screen, so a medicine or habit name isn’t shown to anyone who picks up your locked phone. They show as usual once you unlock. You can turn this off in Me › Settings › Notifications.
+523	Android app: step counts, sleep detection, tracked walks, the night summary and widget numbers are now encrypted too. Health Connect stays read-only, and what it brings in is encrypted like everything else.
+524	Android app: the Quick bar widget's leaf no longer stretches when you resize it.
+525	Android app: the Today widget logs water, your habits, mood and weight right on your home screen, without opening the app.
+526	Android app: the Update button now also checks for a new Android build and offers to install it right there, so you don’t have to look for it in Me.
+527	Android app: the widgets get cozy cream cards, and Sprig’s widget has his own resting, winking and sleepy poses.
+528	Android app: the workout voice coach now speaks (it was silent before).
+529	Android app: your health data is no longer copied into Android’s automatic cloud backup. Use Littlespring’s own encrypted backup or sync instead.
+530	Android browser
+531	Android extras
+533	Android, installed web app
+535	Android: home screen widget with quick add
+536	Android: no gap above the keyboard
+537	Android: read steps, weight, sleep, heart rate and more from Health Connect
+538	Android: the box you type in moves above the keyboard even when the phone doesn’t say how big the keyboard is
+539	Android: voice food logging works again
+540	Android: voice turns into text on your phone, so nothing you say leaves it
+541	Android: “stay unlocked” timing fixed, and the lock can no longer be skipped by leaving while the fingerprint or PIN screen is open
+542	Animal meadow
+543	Ankle circles
+544	Ankles & feet
+545	Annie's Organic Cheddar Bunnies
+546	Another idea
+547	Another one
+548	Anti-twist and anti-arch core work that protects the back.
+549	Any CSV:
+550	Any amount of moderate-to-vigorous activity counts now.
+551	Any food allergies, or foods you never eat? I’ll keep them out of your meal plan.
+552	Any meal
+553	Any pain today? Tap each area that hurts, then rate it.
+554	Any proteins you’d rather skip? I’ll leave them out of your meal plan.
+555	Any store
+556	Any time today
+557	Any year
+558	Anything else get in the way?
+559	Anything else?
+560	Anything else? e.g. mushrooms, coconut
+561	Anything on your mind
+562	Anything on your mind today
+563	Anything that felt off, or went well
+564	Anything that gets sore? Pick any, or none.
+565	Anything you noticed
+566	Anything you want to remember
+567	Anything you want, at the time and on the days you pick.
+568	Anything you’d like more of?
+569	App lock
+570	App lock and encrypted backup
+571	App lock and loading screen
+572	App lock needs Android app build {n} Update in Me → About first.
+573	App lock off
+574	App lock on
+575	App lock stays off. Turn it on any time in Me › Settings.
+576	App lock timing actually saves
+577	App update available
+578	App updates
+579	App version
+581	Appearance and layout
+582	Apple Health, step counting, app lock and the home-screen widget are only in the Android app for now.
+583	Appointment date cleared
+584	Appointment summary
+585	Appointment summary for your doctor
+586	Areas to discover
+587	Arm circles
+588	Arm straight, gently pull the fingers back, then down. No bouncing.
+589	Arms & Shoulders
+590	Arms out to the sides at shoulder height. Small circles forward, growing bigger, then switch direction halfway.
+593	Around the block
+594	Arrange Home your way
+595	Arrange tabs
+596	Art and words
+598	Arugula Pizza
+599	Arugula Salad
+600	As a text file
+601	As often as suits your hair type.
+602	As you lose weight, your body uses less energy, so progress slows. A few flat weeks don’t mean it stopped working. Strength gains, waist size and energy count as progress too.
+603	Ask for a new link to see updates.
+604	Ask for chicken over salad with extra meat, light white sauce: about {n} kcal, {n} g carbs.
+605	Ask for half the dressing.
+606	Ask for it as a lettuce wrap or salad: about {n} kcal.
+607	Ask for no liquid sugar and a splash of milk: about {n} kcal.
+608	Ask for them as a bowl with no tortillas.
+609	Ask for white sauce on the side.
+610	Asking for help is a skill, not a weakness. Let’s make it a bit easier.
+611	Asks for your fingerprint, face or phone PIN when you open Littlespring.
+612	Asks when you open the app, so nobody else can see your health data on this phone. Untick it if you’d rather not. You can change it any time in Me › Settings.
+613	At least {n}
+614	At least {n} characters. A few words you’ll remember (like “blue kettle on Tuesdays”) are strong and easy.
+615	At night Sprig keeps his growth stage on Home (Leafy stays Leafy) and rests quietly instead of switching back to his first look.
+616	At night Sprig sleeps in his own growth stage: Seed, Sprout, Leafy, Budding and In bloom each have a nightcap, a cozy blanket and a slow breathing animation, on Home and in the garden.
+618	At this pace your goal is more than {n} years away.
+619	At this pace: {x}
+620	At your current pace ({x} {x}/week) you’ll reach {x} {x} around {x}.
+621	At your next meal, fill half the plate with vegetables or start with a salad or broth soup. Then use Filling per calorie in the food log to compare foods.
+622	Ate at a restaurant? Open <b>Eating out</b> to find the dish.
+623	Attach your screenshots in the email
+624	Au Jus
+625	Auto backup failed:
+626	Auto backup saved to
+627	Auto-fill will plan any meals
+628	Auto-fill will plan meals that fit your way of eating
+629	Automatic encrypted backups to Google Drive
+630	Automatic sleep off
+631	Automatic sleep tracking
+632	Automatic sleep tracking, home screen widget and shortcuts
+633	Automatic walks off
+634	Automatic weekly backups aren’t available. Use <b>Share backup</b> in Me and save the file to Files or iCloud Drive.
+635	Autumn Harvest
+636	Average cycle {x} days · period {x} days, from your last {x} periods.
+637	Average of last {n} entries
+638	Avocado Roll
+639	BBQ Chicken Pizza
+640	BBQ Crispy Chicken Sandwich
+641	BBQ Pork
+642	BBQ Pork Sandwich
+643	BBQ Pork Sandwich on Gluten-Free Bun
+644	BBQ Wings
+645	BBQ sauce
+647	Baba Ghanoush
+648	Baby carrots
+649	Back Care & Mobility
+650	Back after a {n}-week break
+651	Back care
+652	Back care and pain tracking
+653	Back during a yoga or meditation session asks before ending it
+654	Back flat against the wall, knees over ankles, slide down only as far as feels good.
+655	Back in the rotation
+656	Back knee down on a soft surface, front knee over the ankle. Lift your chest and sink your hips forward gently.
+657	Back on track
+658	Back online
+659	Back pain
+660	Back relief yoga
+661	Back to lifting
+662	Back to the night screen
+663	Back to the usual schedule
+664	Back up Littlespring
+665	Back up automatically
+666	Back up now
+667	Back up or restore
+668	Back up your data now and then!
+669	Back works the way you expect
+670	Back, rear shoulders and biceps. Great for posture.
+671	Back-Friendly Strength
+672	Back-care · Week
+673	Background sound
+674	Backup copied. Paste it somewhere safe.
+675	Backup passphrase
+676	Backup restored
+677	Backup saved to
+678	Backup saved to Downloads
+679	Backup shared
+680	Backup to
+681	Backups and exports, MIT license.
+682	Backups are locked now
+683	Backups can be locked with a passphrase: every backup file is then encrypted, and restoring one asks for the passphrase. Home reminds you once a month if Sync or automatic backups aren’t keeping a copy.
+685	Backups, sleep quality, tappable charts and reminders
+686	Bacon Cheeseburger
+687	Bacon Double Cheeseburger
+688	Bacon Mac & Cheese
+690	Bad dream
+691	Badge dates in the garden
+693	Badge walk
+694	Badges and garden rewards show the real day you earned them. Restoring a backup or importing health data gives back every reward with its original date.
+695	Badges and levels
+696	Badges keep their creative names, with exactly what earns them in smaller text underneath, also in Recently earned and Almost there.
+697	Badges · {x} of {x}
+698	Badges, levels and sounds
+699	Bagel & Spread
+700	Bagel thin
+701	Bagel with cream cheese
+702	Baked by Melissa's Bite-Size Cupcakes
+703	Balance beam
+704	Balance over time
+705	Balanced thoughts are accurate and leave room for the next step.
+706	Balsamic vinegar
+707	Banana Pudding Wafer Cookie Bits by Magnolia Bakery
+708	Barbecue Chicken Pizza
+709	Barbecue Fries
+710	Barcode reading, Apache License {n}
+711	Barcode scanner fixes
+712	Barcode scanning everywhere, seasonal events and a Sunday recap
+714	Be kind to yourself
+715	Be specific
+716	Beans and lentils
+717	Beans or lentils
+718	Beat a personal best
+719	Beat a weight or rep count you’ve done before and it shows up here.
+720	Beat your best on an exercise {x} times
+721	Bed at {x}
+722	Bed – wake
+723	Bedtime and wake time
+725	Bedtime for Dewey and Sprig
+726	Bedtime is coming up at {x}. Screens down, and try bedtime yoga or {n}-{n}-{n} breathing.
+727	Bedtime to wake-up for each night
+728	Bedtime wind-down yoga
+729	Bedtime yoga
+730	Bedtime yoga or breathing
+731	Beef & Broccoli
+732	Beef Kebab
+733	Beef and broccoli
+734	Beef or steak
+735	Beer ({n} oz)
+736	Beet & Goat Cheese Salad
+737	Beet Salad with Tahini Yogurt
+738	Before a workout, which warm-up fits the research best?
+739	Before {n} PM
+740	Before, {x}
+741	Begin · {x} min
+743	Bell pepper
+744	Belong to their owners. Littlespring isn’t connected with or endorsed by them.
+745	Bench nook
+746	Bench on a low incline, press up and slightly back.
+747	Bench on incline, chest down on it, row both dumbbells toward your hips.
+748	Bench step-ups (steady pace)
+749	Bench upright, back against it, press overhead without arching.
+750	Bench upright, one dumbbell in both hands, lower behind your head.
+751	Besides hours, what else makes sleep healthy?
+752	Best buds
+753	Best for sleep
+754	Best reps
+755	Best set
+756	Best: sit quietly {n} minutes, arm at heart level, take {n} readings a minute apart. Resting heart rate is best measured right after waking.
+757	Better sleep all night
+758	Better together
+760	Big lunches haven’t lowered your afternoon energy so far.
+761	Big screens and music
+762	Big screens: Today panel and side scene
+763	Big step day
+764	Big step days haven’t helped your sleep so far.
+765	Big tree
+766	Bigger Sprig, bubbles that fit
+767	Biggest lift:
+768	Biggest lift: <b>{x}</b>.
+769	Bike ride
+770	Bike warm-up, then legs and glutes.
+771	Bird dog
+772	Bird feeder
+773	Bird’s nest
+774	Birthday balloons
+775	Black Beans
+776	Black beans
+777	Bladder and cycle
+778	Blistered Green Beans with Almonds
+779	Blocking screenshots of medical records
+780	Blood pressure
+781	Blood pressure (bottom)
+782	Blood pressure (top)
+783	Blood pressure and heart rate
+784	Blood pressure check at least once a year.
+785	Blood pressure over time
+786	Blood pressure, heart rate and lab results
+787	Blood type
+788	Blossom arch
+789	Blossom swing
+790	Blue Cheese & Pecan Salad
+792	Bluetooth isn’t available in this browser. Use Chrome on Android.
+793	Blurry vision
+794	Bobby Flay Steak
+795	Bobby Flay's Citrus & Blue Cheese Salad
+796	Bodega turkey hero
+797	Body detective
+798	Body fat
+799	Body measurements
+800	Body scan
+801	Body weight
+802	Body weight over time
+803	Body → Care → Appointment summary.
+804	Body → Care → Checkups.
+805	Body → Care → How’s your body today?
+806	Body → Care → Lab results, or Hub → Vitals.
+807	Body → Care → Medical records → open a record → Read this record.
+808	Body → Care → Medical records.
+809	Body → Care.
+810	Body → Pain.
+811	Body → Photos.
+812	Body → Self-care.
+813	Body → Sleep
+814	Body → Sleep → Sleep sounds
+815	Body → Sleep → Sleep sounds.
+816	Body → Sleep → Smart alarm and snoring → Alarm sound and Vibrate.
+817	Body → Sleep → Smart alarm and snoring → Alarm sound.
+818	Body → Sleep → Smart alarm and snoring → Start night mode.
+819	Body → Sleep → Smart alarm and snoring.
+820	Body → Sleep → Start night mode.
+821	Body → Sleep → Your sleep schedule.
+822	Body → Sleep → the list of nights. Use ‹ and › or pick a month.
+823	Body → Sleep. Tap the pencil on any night to change it, even ones from your phone.
+824	Body → Weight → More measurements.
+825	Body → Weight.
+826	Body → Weight. It appears when your average reaches your goal weight.
+827	Body → Yoga
+828	Body → Yoga.
+829	Body: weight, sleep, yoga, pain, care and photos.
+830	Bodyweight Full Body
+831	Bodyweight Lower & Core
+832	Bodyweight Quick {n}
+833	Bodyweight Upper & Back
+834	Bodyweight hip hinge
+835	Bolognese Sauce on Gluten-Free Fusilli
+836	Boneless Soy Garlic Wings ({n} piece)
+837	Bonus leaves in the garden
+838	Book it when you can, then add the date in Littlespring.
+839	Booked for
+840	Booked for today
+841	Booked: {x}, {x}
+842	Boredom often feels like hunger. A short walk, a song or texting a friend can scratch the same itch.
+843	Bought in the shop for {x} 🍃
+845	Bowl meditation
+846	Bowl singing around the rim
+847	Bowls by the stream
+848	Bowls for sleep
+850	Box breathing
+851	Box breathing {n}-{n}-{n}-{n}
+853	Box fan
+854	Box {n}-{n}-{n}-{n}
+855	Brain fog
+856	Braised Short Rib
+857	Bran flakes
+858	Brand-name products from Open Food Facts, a free public food database. Only your search words and the store you pick are sent.
+859	Branzino with Orange Mojo Sauce
+860	Bread, wheat, toasted
+861	Breakdowns let you dig into movement, food, body, mind and habits. Tap any one to open it.
+862	Breakfast burrito
+863	Breathe and relax
+864	Breathe in
+865	Breathe in for {n} out for {n} Longer out-breaths tend to feel calming.
+866	Breathe in slowly. Breathe out longer than you breathed in.
+867	Breathe in, two, three, four · Hold, two, three…
+868	Breathe out
+869	Breathe out on the hard part of each move, and don’t hold your breath.
+870	Breathe with me
+871	Breathe, rest, reflect
+872	Breathing guide
+874	Breathing to calm down
+875	Breeze through bushes
+877	Brewed Coffee
+878	Brick Buffalo Wings
+879	Brick Caesar Salad
+880	Brick Chicken Tenders
+881	Brick French Fries
+882	Brick Greek Salad
+883	Brick House Salad

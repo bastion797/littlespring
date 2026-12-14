@@ -4,7 +4,7 @@
    English name, so your log, backups and sync work the same in any language. */
 const FOOD_LANGS=['es'];
 let FOODL=null,FLPREP=null;const FLC=new Map();
-const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const fold=s=>String(s).toLowerCase().replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC');
 // a food's name in the app's language (or the English name if there's none)
 function foodName(n){if(!FOODL||!n)return n;let r=FLC.get(n);if(r!=null)return r;r=FOODL.full[n];
  if(r==null){const P=String(n).split(','),T=P.map(p=>FOODL.seg[p.trim().toLowerCase()]);
@@ -31,14 +31,17 @@ const FLU={es:{w:{cup:'taza',cups:'tazas',large:'grande',small:'pequeño',medium
   pack:'paquete',pouches:'bolsitas',containers:'envases',carton:'cartón',cartons:'cartones',dozen:'docena',pinch:'pizca',dash:'chorrito',clove:'diente',cloves:'dientes',head:'cabeza',bunch:'manojo',sprig:'ramita',sheet:'hoja'},
  fem:/^(taza|tazas|rebanada|rebanadas|pieza|piezas|porción|porciones|lata|latas|bolsa|botella|botellas|pechuga|barra|galleta|galletas|papa|pizza|tortilla|tortillas|orden|tira|tiras|mazorca|hoja|hojas|cucharada|cucharadas|cucharadita|medida|medidas|bebida|cabeza|docena)$/,
  phrase:[[/\bns as to size\b/gi,'tamaño sin especificar'],[/\bns as to [a-z ]+$/gi,'sin especificar'],[/\bpalm-size portions?\b/g,'porción del tamaño de la palma'],[/\bfist-size portions?\b/g,'porción del tamaño del puño'],[/\bthumb-size portions?\b/g,'porción del tamaño del pulgar'],[/\bguideline amount\b/g,'cantidad de referencia'],
-  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'tamaño botana'],[/\bextra-large\b/g,'extra grande'],[/\bfun size\b/g,'tamaño mini']]}};
+  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'tamaño botana'],[/\bextra-large\b/g,'extra grande'],[/\bfun size\b/g,'tamaño mini']],
+ size:{small:['pequeño','pequeña'],medium:['mediano','mediana'],large:['grande','grande'],big:['grande','grande']},after:true,plS:true,gap:' ',of:'de',
+ plNum:r=>r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grande|mediano|pequeño)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)}};
 function fU(s){if(!FOODL||s==null)return s;const X=FLU[FOODL.lang];if(!X)return s;let r=String(s);for(const[a,b]of X.phrase)r=r.replace(a,b);
- // "medium bowl" → "tazón mediano": in Spanish the size goes after the thing
- r=r.replace(/\b(small|medium|large|big)\s+([a-z]+)\b/gi,(m,a,n)=>{const nn=X.w[n.toLowerCase()];if(!nn)return m;const f=X.fem.test(nn.split(' ')[0]),pl=/s$/.test(nn.split(' ')[0]);
-  let adj=a.toLowerCase()==='small'?(f?'pequeña':'pequeño'):a.toLowerCase()==='medium'?(f?'mediana':'mediano'):'grande';if(pl)adj+=adj.endsWith('e')?'s':'s';return nn+' '+adj});
+ // "medium bowl" → "tazón mediano": in Spanish, Portuguese and French the size goes after the thing and agrees with it
+ if(X.size)r=r.replace(/\b(small|medium|large|big)\s+([a-z]+)\b/gi,(m,a,n)=>{const nn=X.w[n.toLowerCase()];if(!nn)return m;const h=nn.split(' ')[0],f=!!(X.fem&&X.fem.test(h)),pl=!!(X.plS&&/s$/.test(h));
+  let adj=(X.size[a.toLowerCase()]||[a,a])[f?1:0];if(pl&&!/s$/.test(adj))adj+='s';return X.after?nn+' '+adj:adj+X.gap+nn});
  r=r.replace(/\b[a-zA-Z][a-zA-Z\-]*\b/g,w=>{const v=X.w[w.toLowerCase()];return v||w});
+ if(X.gap==='')r=r.replace(/([\u3040-\u30ff\u3400-\u9fff])\s+(?=[\u3040-\u30ff\u3400-\u9fff])/g,'$1');
  // "2 large" → "2 grandes"
- return r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grande|mediano|pequeño)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)}
+ return X.plNum?X.plNum(r):r}
 
 /* how people say what they ate, per language. Words are lower case without accents. */
 const FLX={es:{
@@ -79,8 +82,8 @@ const FLAGREE={es:S=>{const h=fold(String(S[0]).trim().split(/\s+/)[0]);
 const FLADD={stop:[],neu:[],vdef:[]};
 function flUndo(){FLADD.stop.forEach(w=>STOPW.delete(w));FLADD.neu.forEach(w=>NEUW.delete(w));FLADD.vdef.forEach(k=>delete VDEF[k]);FLADD.stop=[];FLADD.neu=[];FLADD.vdef=[];FLSTEM=null;FLPREP=null;FLSOLO=null;FLMIN=4}
 function flApply(code){flUndo();const X=FLX[code];if(!X)return;
- X.stop.split(' ').forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});X.neu.split(' ').forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
- Object.entries(X.vdef).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem;FLPREP=s=>flPrep(s,X);FLSOLO=new Set(X.solo.split(' ').map(stem));FLMIN=X.minPre||4}
+ (X.stop||'').split(' ').filter(Boolean).forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});(X.neu||'').split(' ').filter(Boolean).forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
+ Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
 function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];
@@ -112,6 +115,7 @@ const FLPL={es:w=>/[sxz]$/i.test(w)?w:/[aeiouáéó]$/i.test(w)?w+'s':w.replace(
 {const _it=ingTxt;ingTxt=function(i,sc){if(!FOODL)return _it(i,sc);const q=i.q!=null?i.q*sc:null,pl=q!=null&&q>1;let u=i.u||'';
  const b=u.split(' ')[0];if(pl&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=foodName(i.n);
  if(pl&&!u&&FLPL[FOODL.lang]&&!/[()]/.test(n)){const W=n.split(' ');W[0]=FLPL[FOODL.lang](W[0]);n=W.join(' ')}
- return [q!=null?fmtQ(q):'',u?fU(u)+' de':'',n].filter(Boolean).join(' ')}}
+ const X=FLU[FOODL.lang]||{},of=X.of==null?'de':X.of,sp=X.gap==null?' ':X.gap;
+ return [q!=null?fmtQ(q):'',u?fU(u)+(of&&sp?' ':'')+of:'',n].filter(Boolean).join(sp)}}
 {const _lb=loadBigFoods;loadBigFoods=function(){return _lb().then(r=>{flInject();return r})}}
 (window.__i18nP||Promise.resolve()).then(()=>flLoad(I18L));

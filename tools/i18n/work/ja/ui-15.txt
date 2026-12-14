@@ -1,0 +1,329 @@
+5870	Want it simpler?
+5871	Want me as your meditation and yoga teacher? I’ll suggest one short, calm practice each day.
+5872	Want me to be your personal trainer? I’ll start you with a few simple moves a day and build up as you get stronger.
+5873	Want me to explain your numbers? I’ll point out one thing each day, or walk you through your stats.
+5874	Want to switch to maintenance? Littlespring will help you stay in a comfortable range around {x} {x} instead of counting down.
+5875	Wanting cake because it’s in the break room
+5876	Wanting to do something and actually doing it aren’t the same. If-then plans help close that gap.
+5877	Warm drone
+5878	Warm up by moving
+5879	Warm up with a few minutes of easy movement before anything harder.
+5880	Warm-up done.
+5881	Warm-up done. First up: Goblet squat.
+5882	Warm-up moves (~{x} min)
+5883	Warming up and stretching
+5884	Warrior II
+5885	Was this a checkup? (optional)
+5886	Wash your face
+5887	Wash your hair
+5888	Watch your {n}-day average weight, not single days.
+5889	Watching a workout video
+5890	Water and thirst
+5891	Water before meals
+5892	Water first when you’re snacky. Thirst and hunger can feel alike.
+5893	Water goal hit on {x} days
+5894	Water is tracked per day: go back a day in the food log to see that day’s total or fix it, and the quick-add water sheet follows the day you’re on.
+5895	Water lapping a rowboat
+5896	Water me? Kidding. Water you! 💧
+5897	Water well
+5898	Watery eyes
+5900	Waves on the shore
+5901	Weather forecasts for the garden and the heat tips. Data under CC BY {n}
+5902	Weather garden and a quick widget
+5903	Weather history
+5904	Weather in Connections
+5905	Wedge Salad
+5906	Week cleared (eaten meals kept)
+5907	Week of
+5908	Week start is easy to find
+5909	Week starts on
+5910	Week {x} done with low pain. On to week {x}!
+5911	Weekend nudge
+5912	Weekend warrior
+5913	Weekends run about {x} minutes later than weekdays. A shift that size can feel like jet lag on Monday.
+5914	Weekends too
+5915	Weekly backup saved to your Downloads
+5916	Weekly check-in and Sprig’s letter
+5917	Weekly grocery budget ($)
+5918	Weekly limit
+5919	Weeks in a row where your weekly average weight was inside your maintenance range.
+5920	Weeks now start on
+5921	Weigh in a few times over {n} weeks to see when you’ll reach your goal.
+5922	Weigh in at least {n} times in the last {n} weeks for an estimate ({x} so far).
+5923	Weigh in on {n} days
+5924	Weigh in once or twice a week.
+5925	Weigh in to see where you are.
+5926	Weigh-in day
+5927	Weigh-in master
+5928	Weigh-in pro
+5929	Weigh-in time
+5930	Weigh-ins and waist measurements
+5931	Weigh-ins from Health Connect or imports now say where they came from
+5932	Weigh-ins you delete stay deleted, even if they came from Health Connect or an import
+5933	Weigh-ins, waist and body measurements
+5934	Weight ({x})
+5935	Weight and body measurements
+5936	Weight and measurements
+5937	Weight and waist
+5938	Weight change
+5939	Weight entry deleted
+5940	Weight goes up and down from day to day with water, salt, carbs and food still being digested. In one study of daily weigh-ins, weight was highest after weekends and drifted down during the week.
+5941	Weight in {x}
+5942	Weight over time
+5943	Weight saved
+5944	Weight saved: {x}
+5945	Weight, calories, workouts, sleep, mood and spending in one page.
+5946	Weight, sleep and activity
+5947	Welcome back! Reminders are on again 🌱
+5948	Welcome back! 🌱
+5949	Welcome to Littlespring
+5950	Welcome to my garden!
+5951	Welcome! The <b>Getting started</b> list on Home walks you through everything. And if you ever get lost, <b>tap me in the corner</b> and I’ll help.
+5952	Well rested
+5953	Well water
+5954	Well watered
+5955	Went offline
+5956	Went to bed
+5957	Whale song
+5958	What a calorie is
+5959	What a drink is
+5960	What a habit is
+5961	What a habit of practice does
+5962	What are you feeling right now?
+5963	What are you interested in?
+5964	What can I cook?
+5965	What can you cook tonight?
+5966	What changed in the latest update
+5967	What clicked, what you learned
+5968	What did the large review find about mindfulness programs?
+5969	What did you do?
+5970	What did you eat?
+5971	What did you expect to happen?
+5972	What did you have? You can just say it.
+5973	What do the activity guidelines say about getting started?
+5974	What do you have to work with?
+5975	What do you love?
+5976	What does the research say it helps with?
+5977	What does the sleep academy most strongly recommend for chronic insomnia?
+5978	What happened?
+5979	What helped blood sugar most after meals in the review?
+5980	What helps
+5981	What if you could eat a bigger plate and still eat fewer calories? That’s energy density.
+5982	What kind of feedback
+5983	What leaves this device
+5984	What lines up with a better mood
+5985	What lines up with your pain
+5986	What made you smile today?
+5987	What makes an if-then plan work?
+5988	What meditation is
+5989	What my card shares
+5990	What number reaches the US Suicide & Crisis Lifeline?
+5991	What only the Android app can do
+5992	What sets your body clock most?
+5993	What should I do next?
+5994	What should I do today?
+5995	What should I eat?
+5996	What should I eat? (random ideas)
+5997	What should I eat? can now suggest Wonder mains to order, with a button that opens that restaurant’s menu on Wonder.
+5998	What should I eat? can suggest chain restaurant mains too, with a button to find the closest one in your maps app.
+5999	What should you do when your mind wanders during meditation?
+6000	What studies show
+6001	What the guidelines say
+6002	What the research found
+6003	What they said, results, next steps
+6004	What this means for you
+6005	What was confusing?
+6006	What were you doing?
+6007	What will you try?
+6008	What word fits best?
+6009	What would it help you with?
+6010	What would make it clearer?
+6011	What would you like most from your workouts?
+6012	What would you like to do?
+6013	What you ate for lunch
+6014	What you did a year ago today, or six months or four weeks ago.
+6015	What you paid for {x}
+6016	What you paid, $
+6017	What you talked about
+6018	What’s a helpful plan after a short night of sleep?
+6019	What’s going on?
+6020	What’s in food, how much you need, and eating in real life.
+6021	What’s new
+6022	What’s new and app lock timing
+6023	What’s stored
+6024	What’s the Daily Value for fiber on a US food label?
+6025	What’s the best guide to drinking enough for most healthy adults?
+6026	What’s the best way to judge if your calorie target fits?
+6027	What’s the goal of urge surfing?
+6028	What’s your idea?
+6029	Wheat or gluten
+6030	When Dewey suggests something (log a meal, plan your week, today’s practice), he takes you there and walks you through each step, lighting it up and keeping text boxes clear of the keyboard.
+6031	When a symptom keeps coming back, Dewey asks one quick question in Care to fill a gap in your logs.
+6032	When checking foods before adding them, the − amount + buttons are compact and the unit menu (cups, oz, pieces) gets its own room
+6033	When does NIMH suggest talking to a professional?
+6034	When does muscle soreness usually feel worst?
+6035	When does natural muscle loss usually begin?
+6036	When stress or worry interferes with everyday life
+6037	When the smart alarm rings and you open Littlespring, a good-morning screen shows. Tap I’m up to stop the alarm. Snooze is in the notification.
+6038	When the smart alarm rings and you open the app, a cozy good-morning screen shows with an I’m up button.
+6039	When to back off
+6040	When to get help
+6042	When you eat within {n} hours of bed you sleep about {x} minutes less.
+6043	When you finish a workout, tap any area that hurts and rate it. Your trends show up here.
+6044	When you first open Littlespring, it asks which language you want (English or Español), then your units: pounds or kilograms, and °F or °C.
+6045	When you log a weigh-in, food, a workout, sleep, your mood and more, Sprig cheers you on with a short note at the top of the screen. Turn it off in Me › Settings › Appearance and layout.
+6046	When you replace or swap a meal that’s planned on other days too, you choose: every day, or just that one.
+6047	When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one) is sent to Open Food Facts (a free public database). Nothing about you.
+6048	When you search packaged foods online, you can now pick a store like Trader Joe’s, Costco, Walmart, Whole Foods or Wegmans to see only products sold there. Your choice is remembered.
+6049	When you walk for {n}+ minutes, Littlespring logs the walk with its time and steps. No GPS, very little battery.
+6050	When your last caffeine is {n}+ hours before bed you sleep about {x} minutes more than when it’s under {n} hours.
+6051	When your moves feel easy for a week or two, try the next level.
+6052	When you’re happy with the week, <b>Make grocery list</b> turns it into a shopping list.
+6053	Where do I find…?
+6054	Where do you want to go?
+6055	Where does it hurt?
+6056	Where in the app?
+6057	Where these tips come from
+6058	Where this lesson’s facts come from.
+6059	Where to start
+6060	Where your calories came from
+6061	Where you’d be on an even pace
+6063	Where?
+6064	Which counts as added sugar?
+6065	Which counts as strength training?
+6066	Which has the lowest energy density?
+6067	Which helps most when you’re eating less to lose weight?
+6068	Which is a helpful tactic for eating out?
+6069	Which is a self-compassionate response to a slip?
+6070	Which is a sign to stop and get checked?
+6071	Which is all-or-nothing thinking?
+6072	Which is an autonomous reason to exercise?
+6073	Which is an if-then plan?
+6074	Which is on NIMH’s list of ways to cope with stress?
+6075	Which is the most specific feeling word?
+6076	Which kind of motivation was most linked to exercising long term?
+6077	Which kind of sleep do you get more of late in the night?
+6078	Which meal was it?
+6079	Which of Dewey’s lessons you read and your answers
+6080	Which part of the breath tends to feel most calming?
+6081	Which plates to load for a weight, on a barbell or adjustable dumbbells.
+6082	Which sounds more like physical hunger?
+6083	While night mode is on, the app shows a dark night screen with the time, your alarm and sleep sounds you can play or change. Hold End night mode at the bottom to finish early.
+6084	While night mode is on, the app shows a dark night screen. Hold <b>End night mode</b> at the bottom to end it early. Sleep sounds can be played and changed right there. When the alarm rings, tap <b>I’m up</b> or <b>Snooze</b>, then see your morning report.
+6085	While the app is open during desk hours, Sprig on Home will nudge you too.
+6086	While you sit at a desk on weekdays
+6087	While you’re away, the first thing you see is an “Enjoy your break” screen. Tap past it to use the app, change the dates, or come back early
+6088	White Rice
+6089	White Rice Fajita Bowl
+6090	White bread
+6091	White fish
+6092	White noise
+6093	White rice (cooked)
+6094	Whitefish Salad Sandwich
+6096	Whole foot on the bench, push through the heel, step down slowly.
+6097	Whole health
+6098	Whole milk
+6099	Whole-grain bread
+6100	Whole-wheat pasta (cooked)
+6101	Whole-wheat tortilla ({n} in)
+6102	Why do muscles need rest days?
+6103	Why do some people keep exercising for years while others stop after a month? Motivation type matters.
+6104	Why does protein matter so much when you’re eating less?
+6105	Why does weight loss usually slow down over time?
+6106	Why it helps
+6107	Why it hurts
+6108	Why it matters
+6109	Why it works
+6110	Wide stance, front knee bent over the ankle, back leg straight. Arms reach out at shoulder height, gaze over the front hand.
+6111	Widget buttons darken while pressed, give a short buzz (you can turn it off) and show what was added, with Undo. You can also hide numbers on widgets.
+6112	Widget fixes
+6113	Widgets you can log on
+6114	Wikimedia Commons · public domain
+6115	Wind and weather
+6116	Wind chime
+6117	Wind chimes
+6118	Wind down, before sleep
+6119	Wind in the trees
+6120	Wind-down reminder
+6121	Windows PC
+6122	Windy coast with seagulls
+6125	Winter Sprout
+6126	Winter holidays
+6128	With <b>Match my weather</b> on, Connections also compares hot days, rain and air pressure.
+6129	With Match my weather on in the garden, Connections also compares hot days, rainy days and drops in air pressure with your mood, sleep and symptoms.
+6130	With cycle tracking on, Connections compares the week before your period with the rest of your cycle.
+6131	With sync on, your card can stay up to date for friends automatically, encrypted in a secret GitHub gist.
+6132	With the largest text, Hub › Stats and the Checkups dates no longer run into each other.
+6133	With the nutritionist on, tap <b>Plan my week with me</b>. Answer a few questions and Dewey fills your week, then shows you around the plan.
+6134	With the personal trainer on, tap <b>Something hurts today</b> and pick where. Dewey swaps just today’s moves that load that spot for gentler ones.
+6135	Within {n} min of your usual
+6136	Woke up
+6137	Woke up during the night
+6138	Woke you {x} min early, in light sleep
+6140	Wonder dishes
+6141	Work (sec)
+6142	Work Gym Full Body
+6143	Work Gym Lower
+6144	Work Gym Upper
+6145	Work gym
+6146	Work out on December {n}
+6147	Work out on New Year’s Day
+6148	Worked most:
+6149	Workout backup
+6150	Workout cancelled
+6151	Workout date
+6152	Workout days
+6153	Workout deleted
+6154	Workout done! You showed up, and that’s what counts.
+6155	Workout length from start to finish.
+6156	Workout log, exercise library with demos, calorie calculator, pain tracking and swaps
+6157	Workout notes
+6158	Workout notes from after each workout show up here too.
+6159	Workout saved
+6160	Workout saved. Nice work.
+6161	Workout time
+6162	Workout voice coach, rest timer and weight units
+6163	Workouts and moving more
+6164	Workouts done
+6165	Workouts per week
+6166	Workouts with {x} pain, by exercise
+6167	Workouts {x}{x}
+6168	Workouts, yoga and walks burn extra calories. Choose how much of that to add to the day’s limit. Estimates run high, so adding back half or less is the safer choice for weight loss.
+6169	Workouts: Connections checks whether finishing close to bedtime changes your sleep, how rested you wake and how often you wake up.
+6170	Workouts: a quieter Cancel button at the top, and the date moved down next to your notes. Sleep shows words under the energy faces, Yoga’s background sound is one picker, and Cook days has a Fill empty meals button.
+6171	Works in the Littlespring Android app: put your phone on the bed and it wakes you gently in light sleep and can record snoring.
+6172	Would you like to start a tour or explore on your own?
+6173	Wrap or sandwich
+6174	Wrap up
+6175	Wrist and forearm stretch
+6176	Write a few words first
+6177	Write down one thing you’re thankful for today.
+6178	Write down three things that went well today, big or small.
+6179	Write down what you’ve noticed, when it started, and your questions. Bring a list of medicines and supplements. Littlespring’s Therapy notes and Appointment summary can help.
+6180	Write notes from a therapy or psychiatry visit
+6181	Write notes from {x} therapy or psychiatry visits
+6182	Write one good thing
+6183	Write one if-then plan for your hardest moment of the day in Mind › Journal.
+6184	Write one thing you’re thankful for.
+6185	Write something first
+6186	Write the passphrase down
+6187	Write your first good thing here. Small things count, like a warm coffee or a kind message.
+6188	Write your first gratitude note
+6189	Write your first journal entry
+6190	Write your why in Help right now. Keep it short and personal.
+6191	Write yourself a short, kind note in your journal about something that was hard this week.
+6192	Write {x} gratitude notes in total
+6193	Write {x} journal entries in total
+6194	Writing one good thing a day really does lift your mood.
+6195	Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.
+6196	Wrong passphrase or not a Littlespring backup
+6198	Year in Pixels
+6199	Yearly physical
+6200	Yellowtail Belly Nigiri
+6201	Yellowtail Jalapeno Roll
+6202	Yellowtail Nigiri
+6203	Yes, all movement counts
+6204	Yes, from your logs
+6205	Yes, help me
+6206	Yes, they count
+6207	Yoga and stretching

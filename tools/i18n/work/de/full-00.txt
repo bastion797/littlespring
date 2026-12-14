@@ -1,0 +1,696 @@
+0	Apple
+1	Banana
+2	Orange
+3	Pear
+4	Grapes
+5	Strawberries
+6	Blueberries
+7	Raspberries
+8	Mixed berries
+9	Pineapple
+10	Mango
+11	Watermelon
+12	Cantaloupe
+13	Peach
+14	Kiwi
+15	Clementine
+16	Cherries
+17	Avocado
+18	Raisins
+19	Dates
+20	Broccoli
+21	Spinach (raw)
+22	Kale
+23	Mixed greens
+24	Romaine lettuce
+25	Carrots
+26	Baby carrots
+27	Bell pepper
+28	Cucumber
+29	Tomato
+30	Cherry tomatoes
+31	Zucchini
+32	Cauliflower
+33	Green beans
+34	Asparagus
+35	Brussels sprouts
+36	Mushrooms
+37	Onion
+38	Celery
+39	Cabbage
+40	Sweet potato
+41	Potato
+42	Corn
+43	Peas
+44	Edamame (shelled)
+45	Frozen mixed vegetables
+46	Riced cauliflower
+47	Salsa
+48	Pico de gallo
+49	Coleslaw mix
+50	Chicken breast
+51	Chicken thigh (skinless)
+52	Rotisserie chicken (no skin)
+53	Ground turkey 93%
+54	Turkey breast (deli)
+55	Ground beef 93%
+56	Ground beef 80%
+57	Sirloin steak
+58	Flank steak
+59	Pork tenderloin
+60	Pork chop
+61	Bacon
+62	Turkey bacon
+63	Chicken sausage
+64	Ham (deli)
+65	Salmon
+66	Tuna (canned in water)
+67	Cod
+68	Tilapia
+69	Shrimp
+70	Smoked salmon
+71	Sardines (canned)
+72	Beef jerky
+73	Tofu (extra-firm)
+74	Tempeh
+75	Black beans
+76	Chickpeas
+77	Kidney beans
+78	Lentils (cooked)
+79	Pinto beans
+80	Hummus
+81	Veggie burger
+82	Seitan
+83	Egg
+84	Egg whites
+85	Greek yogurt (nonfat, plain)
+86	Greek yogurt (2%, plain)
+87	Flavored yogurt
+88	Cottage cheese (low-fat)
+89	Skim milk
+90	2% milk
+91	Whole milk
+92	Almond milk (unsweetened)
+93	Soy milk (unsweetened)
+94	Oat milk
+95	Cheddar cheese
+96	Mozzarella (part-skim)
+97	String cheese (light)
+98	Feta cheese
+99	Parmesan (grated)
+100	Cream cheese (light)
+101	Butter
+102	Sour cream
+103	Ricotta (part-skim)
+104	Swiss cheese
+105	Kefir
+106	Whole-grain bread
+107	White bread
+108	Bagel
+109	Bagel thin
+110	English muffin
+111	Whole-wheat tortilla (8 in)
+112	Flour tortilla (10 in)
+113	Corn tortilla
+114	Pita (whole-wheat)
+115	Hamburger bun
+116	Brown rice (cooked)
+117	White rice (cooked)
+118	Quinoa (cooked)
+119	Pasta (cooked)
+120	Whole-wheat pasta (cooked)
+121	Rolled oats (dry)
+122	Instant oatmeal packet
+123	Granola
+124	Cheerios
+125	Bran flakes
+126	Couscous (cooked)
+127	Rice cakes
+128	Crackers (whole-grain)
+129	Popcorn (air-popped)
+130	Pretzels
+131	Soba noodles (cooked)
+132	Rice noodles (cooked)
+133	Waffle (frozen)
+134	Pancakes
+135	Peanut butter
+136	Almond butter
+137	Almonds
+138	Walnuts
+139	Cashews
+140	Peanuts
+141	Mixed nuts
+142	Pumpkin seeds
+143	Chia seeds
+144	Ground flaxseed
+145	Olive oil
+146	Mayo
+147	Light mayo
+148	Tahini
+149	Pesto
+150	Ketchup
+151	Mustard
+152	Ranch dressing
+153	Light vinaigrette
+154	Balsamic vinegar
+155	Soy sauce (low-sodium)
+156	Honey
+157	Maple syrup
+158	Sugar
+159	Jam
+160	Marinara sauce
+161	BBQ sauce
+162	Teriyaki sauce
+163	Guacamole
+164	Protein bar
+165	Granola bar
+166	Dark chocolate
+167	Potato chips
+168	Tortilla chips
+169	Cookie
+170	Ice cream
+171	Frozen yogurt
+172	Protein powder (whey)
+173	Protein shake (ready to drink)
+174	Coffee (black)
+175	Latte (2% milk)
+176	Orange juice
+177	Soda
+178	Diet soda
+179	Sports drink
+180	Beer
+181	Light beer
+182	Wine
+183	Sparkling water
+184	Turkey sandwich
+185	Cheeseburger
+186	Pizza (cheese)
+187	Chicken burrito
+188	Burrito bowl (chicken)
+189	Caesar salad with chicken
+190	Chicken nuggets
+191	French fries
+192	Sushi roll (California)
+193	Pad thai
+194	Chicken noodle soup
+195	Frozen meal (lean)
+196	Mac and cheese
+197	Fried rice
+198	Spaghetti with meat sauce
+199	Greek yogurt berry bowl
+200	Veggie egg scramble with toast
+201	Protein overnight oats
+202	Banana cottage cheese pancakes
+203	Freezer breakfast burritos
+204	Peanut butter banana smoothie
+205	Spinach feta egg muffins
+206	Savory cottage cheese bowl
+207	Avocado egg toast
+208	Berry chia pudding
+209	Tofu veggie scramble
+210	Baked oatmeal cups
+211	Turkey sweet potato hash
+212	Shakshuka with toast
+213	Berry protein smoothie
+214	Huevos rancheros bowl
+215	Apple cinnamon oatmeal
+216	Smoked salmon bagel thin
+217	Egg white veggie omelet
+218	Breakfast quesadilla
+219	Chicken quinoa meal-prep bowls
+220	Turkey hummus wrap
+221	Lighter tuna salad sandwich
+222	Hearty lentil soup
+223	Chickpea Greek salad
+224	Chicken burrito bowls
+225	Asian chicken lettuce wraps
+226	Quinoa black bean salad
+227	Mediterranean tuna and white bean salad
+228	Lighter chicken Caesar wrap
+229	Greek yogurt egg salad sandwich
+230	Veggie minestrone soup
+231	Chicken tortilla soup
+232	Sweet potato chickpea Buddha bowl
+233	Turkey avocado salad
+234	Shrimp avocado salad
+235	Chicken pesto pasta salad
+236	Hummus veggie pita
+237	Lighter Cobb salad
+238	Sesame soba edamame bowl
+239	Chicken veggie fried rice
+240	Sheet-pan salmon and vegetables
+241	Turkey and bean chili
+242	Chicken vegetable stir-fry
+243	Lean beef tacos
+244	Garlic shrimp zucchini pasta
+245	Paprika chicken, sweet potato and green beans
+246	Tofu vegetable curry
+247	Turkey meatballs with spaghetti squash
+248	Greek chicken souvlaki bowls
+249	Baked cod with tomatoes and olives
+250	Turkey stuffed peppers
+251	Black bean sweet potato enchiladas
+252	One-pan lemon garlic chicken and asparagus
+253	Beef and broccoli
+254	Chickpea spinach curry
+255	Turkey burgers with sweet potato fries
+256	Pork tenderloin with apples and green beans
+257	Salmon teriyaki rice bowls
+258	Turkey zucchini lasagna
+259	Sheet-pan chicken fajitas
+260	Lentil bolognese
+261	Cajun shrimp and sausage skillet
+262	Lighter baked chicken parmesan
+263	Thai peanut chicken noodles
+264	Crispy tofu stir-fry
+265	Chicken sausage sheet-pan dinner
+266	White chicken chili
+267	Chicken vegetable soup
+268	Lemon pepper tilapia with rice and peas
+269	Steak with sweet potato and broccoli
+270	Veggie black bean quesadillas
+271	Egg roll in a bowl
+272	Apple and peanut butter
+273	Cottage cheese and berries
+274	Hummus and crunchy veggies
+275	Hard-boiled eggs and carrots
+276	Greek yogurt ranch dip and veggies
+277	Crispy roasted chickpeas
+278	Edamame with sea salt
+279	Turkey cheese roll-ups
+280	No-bake energy bites
+281	Banana with almond butter
+282	Rice cakes with cottage cheese and tomato
+283	Small trail mix
+284	Chocolate protein shake
+285	Pear and string cheese
+286	Frozen yogurt berry bark
+287	Steak and eggs with garlicky spinach
+288	Big veggie omelet with chicken sausage and avocado
+289	Smoked salmon and avocado breakfast plate
+290	Spicy turkey and egg breakfast skillet
+291	Almond flour pancakes
+292	Big chicken avocado salad bowl
+293	Salmon niçoise salad
+294	Bunless burger bowl
+295	Tuna avocado salad
+296	Chicken shawarma bowl with cauliflower rice
+297	Thai beef salad
+298	Steak with chimichurri and roasted vegetables
+299	Crispy salmon with avocado salsa
+300	Lemon chicken thighs with olives and cauliflower
+301	Pork chops with green beans almondine
+302	Shrimp cauliflower fried rice
+303	Low-carb beef and broccoli
+304	Turkey kofta with tahini sauce and salad
+305	Coconut chicken curry over cauliflower rice
+306	Chicken sausage, peppers and onions
+307	Chicken fajita bowl, no rice
+308	Zucchini noodle turkey bolognese
+309	Guacamole and veggie sticks
+310	Handful of mixed nuts
+311	Hard-boiled eggs with avocado
+312	Turkey avocado roll-ups
+313	Chicken tacos with lime slaw
+314	Slow-cooker salsa chicken tacos
+315	Crispy-baked fish tacos
+316	Chili-lime shrimp tacos
+317	Black bean and sweet potato tacos
+318	Chicken taco bowls
+319	Turkey taco lettuce wraps
+320	Easy pork carnitas tacos
+321	Egg and black bean breakfast tacos
+322	Protein French toast
+323	Turkey bacon egg sandwich
+324	Sweet potato and egg hash
+325	Fluffy cottage cheese pancakes
+326	Yogurt granola parfait
+327	Spinach mushroom frittata
+328	Peanut butter banana oatmeal
+329	Egg and veggie breakfast wrap
+330	Mango matcha protein smoothie
+331	Smoked salmon scramble
+332	Chicken caprese sandwich
+333	Crunchy Asian chicken salad
+334	Baked falafel pita
+335	Turkey club wrap
+336	Creamy tomato basil soup
+337	Grilled cheese with tomato
+338	Salmon poke-style bowl
+339	Classic chicken noodle soup
+340	Mediterranean quinoa salad
+341	Buffalo chicken wrap
+342	Vegetable egg fried rice
+343	Warm lentil salad with feta
+344	Lighter chicken tikka masala
+345	Spaghetti with lean meat sauce
+346	Honey garlic salmon with rice
+347	Sheet-pan chicken shawarma wraps
+348	Beef and veggie lo mein
+349	BBQ chicken stuffed sweet potatoes
+350	Shrimp scampi
+351	Ginger pork and green bean stir-fry
+352	Chicken enchilada skillet
+353	Pesto salmon with roasted tomatoes
+354	Turkey sloppy joes
+355	Lighter chicken marsala
+356	Three-bean veggie chili
+357	Korean ground beef bowls
+358	Cauliflower mac and cheese
+359	Crispy baked chicken wings
+360	Lemon herb pork chops and potatoes
+361	Oven fish and chips
+362	Teriyaki chicken and pineapple
+363	Lighter butter chicken
+364	Spinach ricotta vegetable lasagna
+365	Mongolian beef with broccoli
+366	Greek turkey burgers
+367	Ratatouille with chicken
+368	Lighter chicken pad thai
+369	Banana protein muffins
+370	Cottage cheese with pineapple
+371	Greek yogurt deviled eggs
+372	Tuna cucumber bites
+373	Chocolate protein pudding
+374	Apple nachos
+375	Parmesan popcorn
+376	Hummus and turkey snack box
+377	Dark chocolate strawberries
+378	Baked cinnamon apples with yogurt
+379	Chocolate banana nice cream
+380	Chocolate protein mug cake
+381	Frozen yogurt berry bites
+382	Classic buttermilk pancakes
+383	Homemade cinnamon rolls
+384	Biscuits and sausage gravy
+385	Bacon, egg and cheese bagel
+386	Classic French toast
+387	Chocolate chip waffles
+388	Philly cheesesteak
+389	Classic grilled cheese
+390	Classic BLT
+391	Fried chicken tenders and fries
+392	Loaded beef nachos
+393	Chili cheese dogs
+394	Homemade pepperoni pizza
+395	Classic cheeseburger and fries
+396	Southern fried chicken
+397	Baked mac and cheese
+398	Fettuccine Alfredo
+399	Spaghetti carbonara
+400	Classic meat lasagna
+401	Takeout-style orange chicken
+402	Classic chicken parmesan
+403	Oven BBQ baby back ribs
+404	Big beef and cheese burritos
+405	Fried shrimp basket
+406	Chocolate chip cookies
+407	Fudgy brownies
+408	Chocolate layer cake
+409	Classic apple pie
+410	Banana bread
+411	Hot fudge sundae
+412	Chocolate milkshake
+413	Mozzarella sticks
+414	Loaded potato skins
+415	Movie-theater butter popcorn
+416	Beef jerky and almonds
+417	Teriyaki chicken bowls with brown rice
+418	Teriyaki chicken thigh bowls with jasmine rice
+419	Teriyaki turkey bowls with cauliflower rice
+420	Teriyaki beef bowls with quinoa
+421	Teriyaki pork bowls with jasmine rice
+422	Teriyaki salmon bowls with cauliflower rice
+423	Teriyaki shrimp bowls with quinoa
+424	Teriyaki tofu bowls with brown rice
+425	Teriyaki cod bowls with cauliflower rice
+426	Burrito chicken bowls with quinoa
+427	Burrito chicken thigh bowls with brown rice
+428	Burrito beef salad bowls
+429	Burrito steak bowls with quinoa
+430	Burrito pork bowls with brown rice
+431	Burrito salmon bowls with cauliflower rice
+432	Burrito tofu bowls with quinoa
+433	Burrito chickpea bowls with brown rice
+434	Burrito tempeh bowls with cauliflower rice
+435	Greek chicken bowls with brown rice
+436	Greek chicken thigh bowls with quinoa
+437	Greek turkey bowls with farro
+438	Greek beef salad bowls
+439	Greek salmon bowls with quinoa
+440	Greek shrimp bowls with farro
+441	Greek tofu salad bowls
+442	Greek egg bowls with quinoa
+443	Greek lentil bowls with farro
+444	Greek cod salad bowls
+445	Thai peanut chicken bowls with cauliflower rice
+446	Thai peanut turkey bowls with brown rice
+447	Thai peanut beef bowls with quinoa
+448	Thai peanut steak bowls with cauliflower rice
+449	Thai peanut pork noodle bowls
+450	Thai peanut shrimp bowls with quinoa
+451	Thai peanut tofu bowls with cauliflower rice
+452	Thai peanut chickpea noodle bowls
+453	Thai peanut egg bowls with quinoa
+454	Thai peanut lentil bowls with cauliflower rice
+455	Korean chicken bowls with jasmine rice
+456	Korean chicken thigh bowls with brown rice
+457	Korean beef bowls with jasmine rice
+458	Korean steak bowls with brown rice
+459	Korean pork bowls with cauliflower rice
+460	Korean shrimp bowls with brown rice
+461	Korean tofu bowls with cauliflower rice
+462	Korean tempeh bowls with jasmine rice
+463	Korean egg bowls with brown rice
+464	BBQ chicken thigh and sweet potato bowls
+465	BBQ turkey bowls with brown rice
+466	BBQ beef bowls with quinoa
+467	BBQ pork and sweet potato bowls
+468	BBQ shrimp bowls with brown rice
+469	BBQ tofu bowls with quinoa
+470	BBQ chickpea salad bowls
+471	BBQ black bean bowls with brown rice
+472	Pesto chicken bowls with farro
+473	Pesto chicken thigh salad bowls
+474	Pesto steak bowls with quinoa
+475	Pesto salmon salad bowls
+476	Pesto shrimp bowls with quinoa
+477	Pesto tofu bowls with farro
+478	Pesto egg bowls with quinoa
+479	Pesto cod bowls with farro
+480	Coconut curry chicken bowls with jasmine rice
+481	Coconut curry chicken thigh bowls with brown rice
+482	Coconut curry beef bowls with quinoa
+483	Coconut curry pork bowls with jasmine rice
+484	Coconut curry salmon bowls with brown rice
+485	Coconut curry tofu bowls with quinoa
+486	Coconut curry chickpea bowls with jasmine rice
+487	Coconut curry tempeh bowls with brown rice
+488	Coconut curry egg bowls with cauliflower rice
+489	Coconut curry lentil bowls with jasmine rice
+490	Coconut curry cod bowls with brown rice
+491	Mediterranean chicken salad bowls
+492	Mediterranean turkey bowls with quinoa
+493	Mediterranean beef bowls with farro
+494	Mediterranean steak salad bowls
+495	Mediterranean pork bowls with brown rice
+496	Mediterranean shrimp bowls with farro
+497	Mediterranean tofu salad bowls
+498	Mediterranean chickpea bowls with brown rice
+499	Mediterranean tempeh bowls with quinoa
+500	Mediterranean black bean salad bowls
+501	Mediterranean lentil bowls with brown rice
+502	Mediterranean cod bowls with quinoa
+503	Honey garlic chicken thigh bowls with cauliflower rice
+504	Honey garlic turkey bowls with jasmine rice
+505	Honey garlic beef bowls with brown rice
+506	Honey garlic steak bowls with cauliflower rice
+507	Honey garlic salmon bowls with brown rice
+508	Honey garlic shrimp bowls with cauliflower rice
+509	Honey garlic tofu bowls with jasmine rice
+510	Honey garlic cod bowls with cauliflower rice
+511	Lemon herb chicken bowls with quinoa
+512	Lemon herb chicken thigh bowls with farro
+513	Lemon herb turkey salad bowls
+514	Lemon herb pork bowls with quinoa
+515	Lemon herb salmon bowls with farro
+516	Lemon herb shrimp salad bowls
+517	Lemon herb chickpea bowls with quinoa
+518	Lemon herb tempeh bowls with farro
+519	Lemon herb egg salad bowls
+520	Lemon herb black bean and sweet potato bowls
+521	Lemon herb cod bowls with farro
+522	Chipotle chicken and sweet potato bowls
+523	Chipotle chicken thigh salad bowls
+524	Chipotle turkey bowls with brown rice
+525	Chipotle steak and sweet potato bowls
+526	Chipotle pork salad bowls
+527	Chipotle salmon bowls with brown rice
+528	Chipotle tofu and sweet potato bowls
+529	Chipotle chickpea salad bowls
+530	Chipotle tempeh bowls with brown rice
+531	Chipotle egg bowls with cauliflower rice
+532	Chipotle lentil salad bowls
+533	Chipotle cod bowls with brown rice
+534	Cajun chicken and sweet potato bowls
+535	Cajun turkey bowls with cauliflower rice
+536	Cajun beef and sweet potato bowls
+537	Cajun steak bowls with brown rice
+538	Cajun pork bowls with cauliflower rice
+539	Cajun shrimp bowls with brown rice
+540	Cajun tofu bowls with cauliflower rice
+541	Cajun chickpea and sweet potato bowls
+542	Cajun egg bowls with cauliflower rice
+543	Cajun black bean and sweet potato bowls
+544	Cajun lentil bowls with brown rice
+545	Cajun cod bowls with cauliflower rice
+546	Sesame ginger chicken thigh bowls with brown rice
+547	Sesame ginger turkey bowls with quinoa
+548	Sesame ginger beef bowls with cauliflower rice
+549	Sesame ginger steak noodle bowls
+550	Sesame ginger salmon bowls with quinoa
+551	Sesame ginger shrimp bowls with cauliflower rice
+552	Sesame ginger tofu noodle bowls
+553	Sesame ginger egg bowls with quinoa
+554	Sesame ginger lentil bowls with cauliflower rice
+555	Sesame ginger cod noodle bowls
+556	Harissa chicken bowls with farro
+557	Harissa turkey salad bowls
+558	Harissa beef bowls with quinoa
+559	Harissa steak bowls with farro
+560	Harissa salmon salad bowls
+561	Harissa shrimp bowls with quinoa
+562	Harissa tofu bowls with farro
+563	Harissa chickpea and sweet potato bowls
+564	Harissa egg bowls with quinoa
+565	Harissa black bean bowls with farro
+566	Harissa lentil and sweet potato bowls
+567	Street-style chicken tacos
+568	Street-style chicken thigh tacos
+569	Street-style turkey tacos
+570	Street-style beef tacos
+571	Street-style steak tacos
+572	Street-style salmon tacos
+573	Street-style cod tacos
+574	Street-style tofu tacos
+575	Street-style black bean tacos
+576	Street-style tempeh tacos
+577	Street-style lentil tacos
+578	Chipotle slaw chicken thigh tacos
+579	Chipotle slaw turkey tacos
+580	Chipotle slaw beef tacos
+581	Chipotle slaw pork tacos
+582	Chipotle slaw salmon tacos
+583	Chipotle slaw shrimp tacos
+584	Chipotle slaw cod tacos
+585	Chipotle slaw black bean tacos
+586	Chipotle slaw chickpea tacos
+587	Chipotle slaw tempeh tacos
+588	Chipotle slaw lentil tacos
+589	Mango salsa chicken thigh tacos
+590	Mango salsa turkey tacos
+591	Mango salsa beef tacos
+592	Mango salsa steak tacos
+593	Mango salsa pork tacos
+594	Mango salsa shrimp tacos
+595	Mango salsa cod tacos
+596	Mango salsa tofu tacos
+597	Mango salsa chickpea tacos
+598	Mango salsa lentil tacos
+599	Baja chicken tacos
+600	Baja chicken thigh tacos
+601	Baja turkey tacos
+602	Baja steak tacos
+603	Baja pork tacos
+604	Baja salmon tacos
+605	Baja shrimp tacos
+606	Baja tofu tacos
+607	Baja chickpea tacos
+608	Al pastor-style chicken tacos
+609	Al pastor-style chicken thigh tacos
+610	Al pastor-style turkey tacos
+611	Al pastor-style steak tacos
+612	Al pastor-style pork tacos
+613	Al pastor-style salmon tacos
+614	Al pastor-style shrimp tacos
+615	Al pastor-style cod tacos
+616	Al pastor-style black bean tacos
+617	Al pastor-style tempeh tacos
+618	Korean chicken tacos
+619	Korean chicken thigh tacos
+620	Korean beef tacos
+621	Korean steak tacos
+622	Korean pork tacos
+623	Korean salmon tacos
+624	Korean tofu tacos
+625	Korean tempeh tacos
+626	Avocado crema chicken tacos
+627	Avocado crema chicken thigh tacos
+628	Avocado crema turkey tacos
+629	Avocado crema steak tacos
+630	Avocado crema pork tacos
+631	Avocado crema salmon tacos
+632	Avocado crema shrimp tacos
+633	Avocado crema tofu tacos
+634	Avocado crema black bean tacos
+635	Avocado crema chickpea tacos
+636	Avocado crema tempeh tacos
+637	Marinara chicken penne
+638	Marinara turkey spaghetti
+639	Marinara shrimp rotini
+640	Marinara chickpea linguine
+641	Marinara beef rigatoni
+642	Marinara tofu orzo
+643	Marinara chicken thigh fusilli
+644	Pesto chicken farfalle
+645	Pesto shrimp spaghetti
+646	Pesto salmon rotini
+647	Pesto chickpea linguine
+648	Pesto tofu rigatoni
+649	Pesto chicken thigh orzo
+650	Lemon garlic chicken fusilli
+651	Lemon garlic turkey farfalle
+652	Lemon garlic salmon spaghetti
+653	Lemon garlic chickpea rotini
+654	Lemon garlic tofu linguine
+655	Lemon garlic chicken thigh rigatoni
+656	Creamy tomato chicken orzo
+657	Creamy tomato turkey fusilli
+658	Creamy tomato shrimp farfalle
+659	Creamy tomato salmon penne
+660	Creamy tomato beef rotini
+661	Creamy tomato tofu linguine
+662	Creamy tomato chicken thigh rigatoni
+663	Spicy arrabbiata chicken orzo
+664	Spicy arrabbiata turkey fusilli
+665	Spicy arrabbiata shrimp farfalle
+666	Spicy arrabbiata chickpea penne
+667	Spicy arrabbiata tofu rotini
+668	Spicy arrabbiata chicken thigh linguine
+669	Lighter Alfredo chicken rigatoni
+670	Lighter Alfredo shrimp orzo
+671	Lighter Alfredo salmon fusilli
+672	Lighter Alfredo chickpea farfalle
+673	Lighter Alfredo chicken thigh penne
+674	Puttanesca chicken spaghetti
+675	Puttanesca shrimp linguine
+676	Puttanesca chickpea rigatoni
+677	Puttanesca beef orzo
+678	Puttanesca tofu fusilli
+679	Lighter vodka sauce chicken farfalle
+680	Lighter vodka sauce turkey penne
+681	Lighter vodka sauce shrimp spaghetti
+682	Lighter vodka sauce beef linguine
+683	Lighter vodka sauce chicken thigh rigatoni
+684	Roasted red pepper chicken orzo
+685	Roasted red pepper turkey fusilli
+686	Roasted red pepper shrimp farfalle
+687	Roasted red pepper salmon penne
+688	Roasted red pepper chickpea spaghetti
+689	Roasted red pepper beef rotini
+690	Roasted red pepper chicken thigh rigatoni
+691	Garlic spinach and white bean chicken orzo
+692	Garlic spinach and white bean turkey fusilli
+693	Garlic spinach and white bean shrimp farfalle
+694	Garlic spinach and white bean salmon penne
+695	Garlic spinach and white bean chickpea spaghetti

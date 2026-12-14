@@ -336,7 +336,7 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
 const FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;
 // a food matches by its English name or, in another language, by its translated name (accents ignored)
 function foodScore(f,i,q,ws){const a=foodScore1(f[0].toLowerCase(),i,q,ws),alt=typeof foodAlt==='function'?foodAlt(f[0]):'';return alt?Math.min(a,foodScore1(alt,i,q,ws)):a}
-function foodScore1(n,i,q,ws){const T=n.split(/[^a-z0-9]+/).filter(Boolean);
+function foodScore1(n,i,q,ws){if(/[\u3040-\u30ff\u3400-\u9fff]/.test(q))return ws.every(w=>n.includes(w))?(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+n.length/60:99;const T=n.split(/[^a-z0-9]+/).filter(Boolean);
  if(!ws.every(w=>T.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.replace(/e?s$/,''))))))return ws.every(w=>n.includes(w))?6+n.length/100:99;
  return(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+(FOODODD.test(n)?.6:0)+n.length/60}
 function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='function')q=fold(q);if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);

@@ -1,0 +1,3379 @@
+0	pork
+1	fresh
+2	carcass
+3	raw
+4	backfat
+5	belly
+6	leg (ham)
+7	whole
+8	cooked
+9	roasted
+10	soup
+11	vegetarian vegetable
+12	canned
+13	prepared with equal volume water
+14	vegetable beef
+15	beef broth or bouillon
+16	powder
+17	prepared with water
+18	beef broth
+19	cubed
+20	chicken broth or bouillon
+21	dry
+22	chicken broth cubes
+23	cream of chicken
+24	mix
+25	onion
+26	turkey vegetable
+27	acerola
+28	(west indian cherry)
+29	acerola juice
+30	apples
+31	without skin
+32	boiled
+33	microwave
+34	sweetened
+35	sliced
+36	drained
+37	unheated
+38	heated
+39	dehydrated (low moisture)
+40	sulfured
+41	uncooked
+42	stewed
+43	dried
+44	without added sugar
+45	rump half
+46	shank half
+47	loin
+48	braised
+49	broiled
+50	tomato
+51	chicken noodle
+52	beef mushroom
+53	chicken mushroom
+54	tomato bisque
+55	apricots
+56	water pack
+57	solids and liquids
+58	juice pack
+59	extra light syrup pack
+60	light syrup pack
+61	heavy syrup pack
+62	with added sugar
+63	frozen
+64	unsweetened
+65	dehydrated (low-moisture)
+66	apricot nectar
+67	without added ascorbic acid
+68	blade (chops or roasts)
+69	bone-in
+70	blade (chops)
+71	blade (roasts)
+72	center loin (chops)
+73	commercial
+74	ramen noodle
+75	any flavor
+76	broccoli cheese
+77	condensed
+78	corn grits
+79	white
+80	regular and quick
+81	cooked with water
+82	farina
+83	oats
+84	not fortified
+85	avocados
+86	all commercial varieties
+87	california
+88	florida
+89	bananas
+90	dehydrated
+91	or banana powder
+92	blackberries
+93	blackberry juice
+94	cherries
+95	tart
+96	heavy syrup
+97	blueberries
+98	wild
+99	boysenberries
+100	breadfruit
+101	carambola
+102	(starfruit)
+103	carissa
+104	(natal-plum)
+105	cherimoya
+106	sirloin (chops)
+107	sirloin (roasts)
+108	tenderloin
+109	top loin (chops)
+110	boneless
+111	top loin (roasts)
+112	sauce
+113	peanut
+114	made from coconut
+115	water
+116	sugar
+117	peanuts
+118	pesto
+119	ready-to-serve
+120	refrigerated
+121	shelf stable
+122	hot chile
+123	sriracha
+124	vegetable broth
+125	ready to serve
+126	cheese sauce mix
+127	chicken corn chowder
+128	chunky
+129	single brand
+130	chicken mushroom chowder
+131	potato ham chowder
+132	sirloin burger with vegetables
+133	bean with bacon
+134	beef with vegetables and barley
+135	chicken with star-shaped pasta
+136	split pea with ham and bacon
+137	instant
+138	fortified
+139	plain
+140	with cinnamon and spice
+141	with raisins and spice
+142	whole wheat hot natural cereal
+143	yellow
+144	sour
+145	red
+146	sweet
+147	pitted
+148	extra heavy syrup pack
+149	crabapples
+150	cranberries
+151	cranberry sauce
+152	cranberry-orange relish
+153	currants
+154	european black
+155	red and white
+156	zante
+157	custard-apple
+158	(bullock's-heart)
+159	dates
+160	deglet noor
+161	elderberries
+162	figs
+163	center loin (roasts)
+164	center rib (chops or roasts)
+165	center rib (chops)
+166	beef and vegetables
+167	cheese
+168	pasta
+169	spaghetti/marinara
+170	reduced sodium
+171	gravy
+172	brown instant
+173	instant beef
+174	instant turkey
+175	alfredo mix
+176	peppers
+177	hot
+178	chili
+179	mature red
+180	immature green
+181	fish broth
+182	low sodium
+183	with water
+184	microwavable
+185	gooseberries
+186	goji berries
+187	grapefruit
+188	pink and red and white
+189	all areas
+190	pink and red
+191	california and arizona
+192	sections
+193	center rib (roasts)
+194	sirloin (chops or roasts)
+195	pea
+196	cream of mushroom
+197	potato soup
+198	dry mix
+199	chicken broth
+200	worcestershire
+201	vegetable chicken
+202	meat or poultry
+203	prepared
+204	beef and mushroom
+205	chunk style
+206	beef stroganoff
+207	chunky style
+208	bouillon cubes and granules
+209	grapefruit juice
+210	canned or bottled
+211	frozen concentrate
+212	undiluted
+213	pink or red
+214	with added calcium
+215	grapes
+216	muscadine
+217	grape juice
+218	with added ascorbic acid
+219	american type (slip skin)
+220	red or green (european type
+221	such as thompson seedless)
+222	thompson seedless
+223	groundcherries
+224	(cape-gooseberries or poha)
+225	guavas
+226	common
+227	strawberry
+228	guava sauce
+229	jackfruit
+230	java-plum
+231	(jambolan)
+232	jujube
+233	chinese
+234	kiwifruit
+235	green
+236	kumquats
+237	salsa
+238	homemade
+239	thin
+240	medium
+241	thick
+242	pepper or hot
+243	stock
+244	beef
+245	home-prepared
+246	chicken
+247	fish
+248	hoisin
+249	oyster
+250	minestrone
+251	less/reduced sodium
+252	teriyaki
+253	beef flavor
+254	chicken flavor
+255	barbecue loaf
+256	beerwurst
+257	beer salami
+258	pork and beef
+259	sausage
+260	berliner
+261	blood sausage
+262	bockwurst
+263	veal
+264	bologna
+265	beef and pork
+266	lemons
+267	without peel
+268	lemon juice
+269	lemon juice from concentrate
+270	single strength
+271	lemon peel
+272	limes
+273	lime juice
+274	litchis
+275	loganberries
+276	longans
+277	loquats
+278	mammy-apple
+279	(mamey)
+280	mangos
+281	mangosteen
+282	syrup pack
+283	mango
+284	cantaloupe
+285	melons
+286	casaba
+287	honeydew melon
+288	melon balls
+289	mulberries
+290	cream of asparagus
+291	prepared with equal volume milk
+292	chicken vegetable with potato and cheese
+293	cream of celery
+294	vegetable
+295	turkey
+296	bratwurst
+297	braunschweiger (a liver sausage)
+298	brotwurst
+299	link
+300	cheesefurter
+301	cheese smokie
+302	chicken spread
+303	chorizo
+304	corned beef loaf
+305	jellied
+306	dutch brand loaf
+307	frankfurter
+308	ham
+309	chopped
+310	not canned
+311	packaged (96% fat free
+312	water added)
+313	regular (approximately 11% fat)
+314	minced
+315	ham salad spread
+316	ham and cheese loaf or roll
+317	ham and cheese spread
+318	headcheese
+319	nectarines
+320	oheloberries
+321	olives
+322	ripe
+323	canned (small-extra large)
+324	canned (jumbo-super colossal)
+325	pickled
+326	oranges
+327	valencias
+328	navels
+329	with peel
+330	orange juice
+331	chilled
+332	includes from concentrate
+333	orange peel
+334	orange-grapefruit juice
+335	tangerines
+336	(mandarin oranges)
+337	cream of onion
+338	oyster stew
+339	knackwurst
+340	knockwurst
+341	lebanon bologna
+342	liver cheese
+343	liver sausage
+344	liverwurst
+345	roast beef
+346	deli style
+347	prepackaged
+348	luncheon meat
+349	turkey breast
+350	low salt
+351	prepackaged or deli
+352	mortadella
+353	olive loaf
+354	pastrami
+355	pate
+356	chicken liver
+357	goose liver
+358	smoked
+359	liver
+360	not specified
+361	italian
+362	peppered loaf
+363	pepperoni
+364	pickle and pimiento loaf
+365	polish sausage
+366	luxury loaf
+367	mother's loaf
+368	picnic loaf
+369	pork sausage
+370	link/patty
+371	pan-fried
+372	tangerine juice
+373	papayas
+374	papaya
+375	papaya nectar
+376	passion-fruit
+377	(granadilla)
+378	purple
+379	passion-fruit juice
+380	peaches
+381	extra light syrup
+382	spiced
+383	peach nectar
+384	cream of potato
+385	prepared-from-recipe
+386	with butter
+387	sweet and sour
+388	pork and beef sausage
+389	poultry salad sandwich spread
+390	salami
+391	dry or hard
+392	sandwich spread
+393	smoked link sausage
+394	nonfat dry milk added
+395	thuringer
+396	cervelat
+397	summer sausage
+398	vienna
+399	honey roll sausage
+400	luncheon sausage
+401	new england brand sausage
+402	pears
+403	pear nectar
+404	persimmons
+405	japanese
+406	native
+407	pineapple
+408	all varieties
+409	chunks
+410	pineapple juice
+411	pitanga
+412	(surinam-cherry)
+413	turkey bacon
+414	and beef sausage
+415	low fat
+416	and turkey
+417	fat free
+418	liverwurst spread
+419	roast beef spread
+420	less sodium
+421	links
+422	polish
+423	beef with chicken
+424	with cheddar cheese
+425	summer
+426	sticks
+427	breakfast links
+428	mild
+429	swisswurst
+430	with swiss cheese
+431	bacon and beef sticks
+432	beef and turkey
+433	lite
+434	98% fat-free
+435	milk and cereal bar
+436	rice and wheat cereal bar
+437	plantains
+438	plums
+439	pomegranates
+440	prickly pears
+441	prunes
+442	dried (prunes)
+443	prune juice
+444	pummelo
+445	quinces
+446	raisins
+447	golden seedless
+448	seedless
+449	seeded
+450	rambutan
+451	raspberries
+452	prepared with equal volume low fat (2%) milk
+453	skinless
+454	yachtwurst
+455	with pistachio nuts
+456	chicken breast
+457	fat-free
+458	mesquite flavor
+459	oven-roasted
+460	kielbasa
+461	turkey and beef
+462	oven-roasted chicken breast roll
+463	pork and turkey
+464	honey
+465	macaroni and cheese loaf
+466	50% less sodium
+467	truffle flavor
+468	breast
+469	lemon pepper flavor
+470	97% fat-free
+471	rotisserie
+472	deli cut
+473	meat
+474	scrapple
+475	incaparina
+476	dry mix (corn and soy flours)
+477	rhubarb
+478	with sugar
+479	roselle
+480	rose-apples
+481	sapodilla
+482	sapote
+483	mamey
+484	soursop
+485	strawberries
+486	sugar-apples
+487	(sweetsop)
+488	tamarinds
+489	watermelon
+490	maraschino cherries
+491	feijoa
+492	asian
+493	fruit cocktail
+494	light syrup
+495	black bean
+496	bean with pork
+497	bean with frankfurters
+498	beef noodle
+499	fully cooked
+500	microwaved
+501	beef sausage
+502	pre-cooked
+503	turkey sausage
+504	pork and turkey sausage
+505	deli
+506	rotisserie seasoned
+507	meat and poultry
+508	grilled
+509	reduced fat
+510	apple juice
+511	applesauce
+512	pink
+513	bartlett
+514	red anjou
+515	bosc
+516	green anjou
+517	medjool
+518	durian
+519	raw or frozen
+520	prune puree
+521	chicken gumbo
+522	chicken with rice
+523	chili beef
+524	bouillon
+525	consomme
+526	meatballs
+527	italian style
+528	bacon
+529	chicken or turkey
+530	lower sodium
+531	extra lean
+532	and beef
+533	candied fruit
+534	abiyuch
+535	rowal
+536	traditional varieties
+537	extra sweet variety
+538	clementines
+539	guanabana nectar
+540	guava nectar
+541	mango nectar
+542	tamarind nectar
+543	pomegranate juice
+544	bottled
+545	juice
+546	apple and grape blend
+547	fried
+548	nance
+549	syrup
+550	naranjilla (lulo) pulp
+551	horned melon (kiwano)
+552	mushroom barley
+553	split with ham
+554	cream of shrimp
+555	tomato rice
+556	turkey noodle
+557	maple and brown sugar
+558	orange pineapple juice blend
+559	red delicious
+560	golden delicious
+561	granny smith
+562	gala
+563	fuji
+564	with sucralose
+565	composite of trimmed retail cuts
+566	leg (top round)
+567	breaded
+568	not breaded
+569	rib
+570	tea
+571	lemon
+572	diet
+573	herb
+574	other than chamomile
+575	brewed
+576	cocoa mix
+577	with aspartame
+578	carbonated
+579	cola
+580	fast-food cola
+581	fruit punch juice drink
+582	orange-flavor drink
+583	breakfast type
+584	low calorie
+585	tap
+586	drinking
+587	well
+588	liqueur
+589	coffee
+590	53 proof
+591	coffee with cream
+592	34 proof
+593	beans
+594	black
+595	cranberry (roman)
+596	french
+597	great northern
+598	kidney
+599	all types
+600	california red
+601	royal red
+602	navy
+603	shoulder
+604	whole (arm and blade)
+605	arm
+606	blade chop
+607	blade
+608	sirloin
+609	cubed for stew (leg and shoulder)
+610	flank
+611	steak
+612	rib eye
+613	small end (ribs 10-12)
+614	bottom sirloin
+615	tri-tip roast
+616	round
+617	top round steak
+618	orange drink
+619	with juice and pulp
+620	municipal
+621	cranberry juice cocktail
+622	orange breakfast drink
+623	ready-to-drink
+624	with added nutrients
+625	pinto
+626	small white
+627	broadbeans (fava beans)
+628	carob flour
+629	chickpeas (garbanzo beans
+630	bengal gram)
+631	chili with beans
+632	cowpeas
+633	catjang
+634	common (blackeyes
+635	crowder
+636	southern)
+637	canned with pork
+638	ground
+639	australian
+640	rib roast
+641	goat
+642	chuck eye roast
+643	america's beef roast
+644	plate
+645	inside skirt steak
+646	outside skirt steak
+647	propel zero
+648	fruit-flavored
+649	non-carbonated
+650	whiskey sour mix
+651	with added potassium and sodium
+652	whiskey sour
+653	distilled
+654	all (gin
+655	rum
+656	vodka
+657	whiskey) 94 proof
+658	whiskey) 100 proof
+659	63 proof
+660	wine
+661	dessert
+662	lemonade
+663	prepared with distilled water
+664	chamomile
+665	whiskey) 86 proof
+666	whiskey) 90 proof
+667	carbonated beverage
+668	chocolate-flavored soda
+669	non-alcoholic
+670	generic
+671	chocolate-flavor beverage mix for milk
+672	lentils
+673	lima beans
+674	large
+675	thin seeded (baby)
+676	lupins
+677	mothbeans
+678	hyacinth beans
+679	mung beans
+680	noodles
+681	cellophane or long rice (mung beans)
+682	mungo beans
+683	peas
+684	split
+685	spanish
+686	valencia
+687	chuck
+688	short ribs
+689	bottom sirloin butt
+690	beer
+691	regular
+692	all
+693	light
+694	daiquiri
+695	pina colada
+696	almond milk
+697	vanilla flavor
+698	tequila sunrise
+699	energy drink
+700	citrus
+701	whiskey and powder mix
+702	powerade zero ion4
+703	calorie-free
+704	assorted flavors
+705	table
+706	merlot
+707	virginia
+708	peanut flour
+709	defatted
+710	pigeon peas (red gram)
+711	meatless
+712	meat extender
+713	soybeans
+714	mature cooked
+715	salted
+716	dry roasted
+717	miso
+718	natto
+719	tempeh
+720	soy flour
+721	full-fat
+722	low-fat
+723	soy meal
+724	soymilk
+725	original and vanilla
+726	unfortified
+727	soy protein concentrate
+728	produced by alcohol extraction
+729	soy protein isolate
+730	prepared from item 14028
+731	creme de menthe
+732	72 proof
+733	whiskey) 80 proof
+734	horchata
+735	variety of brands
+736	all with morro seeds
+737	meal supplement drink
+738	peanut flavor
+739	fruit juice drink
+740	reduced sugar
+741	with vitamin e added
+742	rice milk
+743	soy sauce made from soy and wheat (shoyu)
+744	soy sauce made from soy (tamari)
+745	soy sauce made from hydrolyzed vegetable protein
+746	tofu
+747	dried-frozen (koyadofu)
+748	okara
+749	salted and fermented (fuyu)
+750	yardlong beans
+751	winged beans
+752	hummus
+753	home prepared
+754	falafel
+755	vitamins a and d
+756	veggie burgers or soyburgers
+757	peanut spread
+758	peanut butter
+759	smooth
+760	vitamin and mineral fortified
+761	lamb
+762	gin
+763	90 proof
+764	80 proof
+765	whiskey
+766	86 proof
+767	chocolate
+768	acai berry drink
+769	whey protein powder isolate
+770	energy drink with carbonated water and high fructose corn syrup
+771	sugar free
+772	chocolate powder
+773	no sugar added
+774	no pulp
+775	protein powder whey based
+776	protein powder soy based
+777	fruit flavored drink
+778	less than 3% juice
+779	not fortified with vitamin c
+780	hibiscus
+781	greater than 3% juice
+782	high vitamin c
+783	nutritional shake mix
+784	high protein
+785	anchovy
+786	european
+787	canned in oil
+788	bass
+789	fresh water
+790	mixed species
+791	striped
+792	bluefish
+793	burbot
+794	butterfish
+795	carp
+796	dry heat
+797	catfish
+798	channel
+799	breaded and fried
+800	caviar
+801	black and red
+802	granular
+803	cisco
+804	cod
+805	atlantic
+806	solids and liquid
+807	dried and salted
+808	pacific
+809	raw (may have been previously frozen)
+810	chickpea flour (besan)
+811	extra firm
+812	prepared with nigari
+813	hard
+814	refried beans
+815	vegetarian
+816	frijoles rojos volteados (refried beans
+817	canned)
+818	tenderloin steak
+819	top loin steak
+820	lip off
+821	yellow green colored citrus soft drink with caffeine
+822	chocolate malt
+823	prepared with fat free milk
+824	coconut water
+825	cabernet sauvignon
+826	cabernet franc
+827	pinot noir
+828	syrah
+829	barbera
+830	zinfandel
+831	petite sirah
+832	claret
+833	croaker
+834	cusk
+835	mahimahi
+836	drum
+837	freshwater
+838	eel
+839	fish sticks
+840	flatfish (flounder and sole species)
+841	gefiltefish
+842	sweet recipe
+843	grouper
+844	haddock
+845	halibut
+846	atlantic and pacific
+847	greenland
+848	herring
+849	soymilk (all flavors)
+850	enhanced
+851	lowfat
+852	nonfat
+853	top sirloin
+854	short loin
+855	porterhouse steak
+856	usda choice
+857	usda select
+858	lemberger
+859	sangiovese
+860	carignane
+861	pinot gris (grigio)
+862	chenin blanc
+863	fume blanc
+864	mixed vegetable and fruit juice drink
+865	muller thurgau
+866	club soda
+867	gewurztraminer
+868	late harvest
+869	semillon
+870	cream soda
+871	riesling
+872	sauvignon blanc
+873	ginger ale
+874	pinot blanc
+875	muscat
+876	grape soda
+877	other than cola or pepper
+878	without caffeine
+879	lemon-lime soda
+880	no caffeine
+881	contains caffeine and sweeteners
+882	orange
+883	burgundy
+884	pepper-type
+885	contains caffeine
+886	kippered
+887	ling
+888	lingcod
+889	mackerel
+890	jack
+891	king
+892	pacific and jack
+893	milkfish
+894	monkfish
+895	mullet
+896	ocean perch
+897	pout
+898	ocean
+899	perch
+900	pike
+901	northern
+902	walleye
+903	pollock
+904	alaska
+905	t-bone steak
+906	tip round
+907	roast
+908	root beer
+909	gamay
+910	mouvedre
+911	chardonnay
+912	kiwi strawberry juice drink
+913	chocolate drink
+914	milk and soy based
+915	ready to drink
+916	chocolate malt powder
+917	prepared with 1% milk
+918	limeade
+919	high caffeine
+920	carob-flavor beverage mix
+921	prepared with whole milk
+922	coconut milk
+923	fortified with calcium
+924	vitamins a
+925	b12
+926	d2
+927	vanilla
+928	milk based
+929	lemonade fruit juice drink light
+930	fortified with vitamin e and c
+931	chocolate-flavor beverage mix
+932	tonic water
+933	dry heat (may have been previously frozen)
+934	pompano
+935	rockfish
+936	roe
+937	roughy
+938	sablefish
+939	salmon
+940	chinook
+941	chum
+942	canned with bone
+943	coho
+944	moist heat
+945	total can contents
+946	sockeye
+947	rinsed in tap water
+948	boiled with salt
+949	ground beef
+950	70% lean meat / 30% fat
+951	crumbles
+952	pan-browned
+953	loaf
+954	baked
+955	patty cooked
+956	pan-broiled
+957	patty
+958	shoulder top blade steak
+959	brisket
+960	flat half
+961	boneless raw
+962	breakfast blend
+963	chocolate syrup
+964	iced
+965	mocha
+966	oolong
+967	clam and tomato juice
+968	ginseng and honey
+969	fortified with vitamin c
+970	prepared with tap water
+971	decaffeinated
+972	half the caffeine
+973	sardine
+974	canned in oil with bone
+975	canned in tomato sauce with bone
+976	scup
+977	sea bass
+978	seatrout
+979	shad
+980	american
+981	shark
+982	batter-dipped and fried
+983	sheepshead
+984	smelt
+985	rainbow
+986	snapper
+987	spot
+988	sturgeon
+989	sucker
+990	sunfish
+991	pumpkin seed
+992	surimi
+993	swordfish
+994	tilefish
+995	oil-roasted
+996	dry-roasted
+997	shoulder pot roast or steak
+998	aloe vera juice drink
+999	with chicory
+1000	chicory
+1001	trout
+1002	tuna
+1003	bluefin
+1004	canned in water
+1005	skipjack
+1006	yellowfin
+1007	tuna salad
+1008	turbot
+1009	whitefish
+1010	whiting
+1011	wolffish
+1012	yellowtail
+1013	crab
+1014	alaska king
+1015	blue
+1016	crab cakes
+1017	home recipe
+1018	dungeness
+1019	queen
+1020	crayfish
+1021	smooth style
+1022	peanut butter with omega-3
+1023	creamy
+1024	traditional
+1025	no salt added
+1026	produced by acid wash
+1027	potassium type
+1028	soy sauce
+1029	made from hydrolyzed vegetable protein
+1030	firm
+1031	prepared with calcium sulfate
+1032	coffee substitute
+1033	cereal grain beverage
+1034	cranberry-apple juice drink
+1035	malt beer
+1036	hard lemonade
+1037	cranberry-apricot juice drink
+1038	cranberry-grape juice drink
+1039	eggnog-flavor mix
+1040	lobster
+1041	shrimp
+1042	spiny lobster
+1043	abalone
+1044	clam
+1045	liquid
+1046	cuttlefish
+1047	mussel
+1048	octopus
+1049	eastern
+1050	higher alcohol
+1051	malt liquor beverage
+1052	rose
+1053	citrus fruit juice drink
+1054	fruit punch drink
+1055	without added nutrients
+1056	scallop
+1057	squid
+1058	whelk
+1059	unspecified
+1060	(lox)
+1061	solids with bone and liquid
+1062	grape drink
+1063	peach
+1064	grape juice drink
+1065	lemonade-flavor drink
+1066	malted drink mix
+1067	natural
+1068	dairy based.
+1069	with added vitamin c
+1070	malt beverage
+1071	includes non-alcoholic beer
+1072	farmed
+1073	conch
+1074	baked or broiled
+1075	orange and apricot juice drink
+1076	pineapple and grapefruit juice drink
+1077	pineapple and orange juice drink
+1078	strawberry-flavor beverage mix
+1079	sweetened with sodium saccharin
+1080	lemon-flavored
+1081	tilapia
+1082	without skin and bones
+1083	raw (not previously frozen)
+1084	cooked (not previously frozen)
+1085	brook
+1086	new york state
+1087	adzuki
+1088	yokan
+1089	prepared from adzuki beans and sugar
+1090	plain or vegetarian
+1091	with beef
+1092	with franks
+1093	with pork
+1094	with pork and sweet sauce
+1095	with pork and tomato sauce
+1096	new zealand
+1097	imported
+1098	fore-shank
+1099	leg chop/steak
+1100	loin chop
+1101	rack - partly frenched
+1102	square-cut shoulder
+1103	egg
+1104	spinach
+1105	chow mein
+1106	soba
+1107	somen
+1108	without added salt
+1109	whole-wheat
+1110	spaghetti
+1111	wheat flours
+1112	bread
+1113	barley flour or meal
+1114	barley malt flour
+1115	oat flour
+1116	partially debranned
+1117	rice noodles
+1118	quinoa
+1119	oat bran
+1120	toasted
+1121	oatmeal
+1122	pita
+1123	protein (includes gluten)
+1124	pumpernickel
+1125	raisin
+1126	reduced-calorie
+1127	rye
+1128	wheat
+1129	rice bran
+1130	artificial blueberry muffin mix
+1131	puddings
+1132	ready-to-eat
+1133	prepared with 2% milk
+1134	egg custards
+1135	rice
+1136	tapioca
+1137	rennin
+1138	spelt
+1139	teff
+1140	with added salt
+1141	corn grain
+1142	corn flour
+1143	whole-grain
+1144	blue (harina de maiz morado)
+1145	masa
+1146	cornmeal
+1147	degermed
+1148	self-rising
+1149	bolted
+1150	with wheat flour added
+1151	hominy
+1152	wheat flour
+1153	all-purpose
+1154	calcium-fortified
+1155	white rice
+1156	long-grain
+1157	wheat bran
+1158	prepared from recipe
+1159	made with nonfat dry milk
+1160	made with low fat (2%) milk
+1161	bread crumbs
+1162	grated
+1163	bread sticks
+1164	bread stuffing
+1165	cornbread
+1166	crackers
+1167	sandwich-type with cheese filling
+1168	waffles
+1169	buttermilk
+1170	ready-to-heat
+1171	waffle
+1172	pie crust
+1173	cookie-type
+1174	graham cracker
+1175	ready crust
+1176	candies
+1177	praline
+1178	frozen novelties
+1179	ice type
+1180	fruit
+1181	coconut cream
+1182	desserts
+1183	tablets
+1184	frostings
+1185	coconut-nut
+1186	cream cheese-flavor
+1187	flan
+1188	caramel custard
+1189	parboiled
+1190	medium-grain
+1191	short-grain
+1192	semolina
+1193	protein-fortified
+1194	cooked (n x 6.25)
+1195	unbleached
+1196	dry (n x 6.25)
+1197	cooked without salt
+1198	cake
+1199	angelfood
+1200	pudding-type
+1201	carrot
+1202	cherry fudge with chocolate frosting
+1203	prepared from recipe without frosting
+1204	prepared from recipe with coconut frosting
+1205	coffeecake
+1206	creme-filled with chocolate frosting
+1207	cinnamon with crumb topping
+1208	german chocolate
+1209	deep dish
+1210	unbaked
+1211	made with enriched flour
+1212	chocolate chip
+1213	tostada shells
+1214	corn
+1215	salvadoran sweet cheese (quesadilla salvadorena)
+1216	pound cake type
+1217	pan de torta salvadoran
+1218	pan dulce
+1219	sweet yeast bread
+1220	keikitos (muffins)
+1221	latino bakery item
+1222	pastry
+1223	pastelitos de guava (guava pastries)
+1224	garlic bread
+1225	prepared with butter
+1226	fluffy
+1227	ice creams
+1228	fruit and juice bars
+1229	dark chocolate coated coffee beans
+1230	millet flour
+1231	sorghum flour
+1232	soft wheat
+1233	refined
+1234	whole grain
+1235	51% whole wheat
+1236	remaining enriched semolina
+1237	gingerbread
+1238	marble
+1239	pineapple upside-down
+1240	shortcake
+1241	biscuit-type
+1242	snack cakes
+1243	creme-filled
+1244	chocolate with frosting
+1245	sponge
+1246	special dietary (includes lemon-flavored)
+1247	cinnamon buns
+1248	frosted (includes honey buns)
+1249	saltines
+1250	whole wheat (includes multi-grain)
+1251	white wheat
+1252	bagels
+1253	cream puff
+1254	eclair
+1255	custard or cream filled
+1256	tortillas
+1257	ready-to-bake or -fry
+1258	flour
+1259	potato
+1260	focaccia
+1261	italian flatbread
+1262	milk chocolate coated coffee beans
+1263	lime
+1264	pop
+1265	frozen yogurts
+1266	soft-serve
+1267	fruit butters
+1268	apple
+1269	jams and preserves
+1270	jellies
+1271	fudge
+1272	chocolate marshmallow
+1273	with nuts
+1274	prepared-by-recipe
+1275	marmalade
+1276	molasses
+1277	pectin
+1278	cheesecake prepared from mix
+1279	no-bake type
+1280	cookies
+1281	brownies
+1282	cake-type (includes trolley cakes)
+1283	chocolate wafers
+1284	refrigerated dough
+1285	made with margarine
+1286	chocolate sandwich
+1287	with creme filling
+1288	with extra creme filling
+1289	fig bars
+1290	fortune
+1291	pie fillings
+1292	cherry
+1293	banana
+1294	sugars
+1295	brown
+1296	granulated
+1297	powdered
+1298	maple
+1299	gingersnaps
+1300	graham crackers
+1301	plain or honey (includes cinnamon)
+1302	chocolate-coated
+1303	ladyfingers
+1304	with lemon juice and rind
+1305	marshmallow
+1306	chocolate-coated (includes marshmallow pies)
+1307	with raisins
+1308	peanut butter sandwich
+1309	soft-type
+1310	fruit syrup
+1311	honey-combed
+1312	with peanut butter
+1313	fruit flavored
+1314	syrups
+1315	fudge-type
+1316	dark
+1317	high-fructose
+1318	malt
+1319	sorghum
+1320	table blends
+1321	pancake
+1322	with 2% maple
+1323	cane and 15% maple
+1324	refiner
+1325	and sugar
+1326	toppings
+1327	butterscotch or caramel
+1328	marshmallow cream
+1329	nuts in syrup
+1330	prepared with margarine
+1331	plate half
+1332	point half
+1333	shank (fore and hind)
+1334	special dietary
+1335	sugar wafer
+1336	sugar wafers with creme filling
+1337	vanilla sandwich with creme filling
+1338	puff pastry
+1339	ready-to-bake
+1340	vanilla wafers
+1341	lower fat
+1342	higher fat
+1343	sandwich-type with peanut butter filling
+1344	crispbread
+1345	glaze
+1346	taffy
+1347	toffee
+1348	divinity
+1349	pineapple-coconut
+1350	banana chips
+1351	matzo
+1352	melba toast
+1353	rye (includes pumpernickel)
+1354	milk
+1355	rusk toast
+1356	wafers
+1357	seasoned
+1358	saltines (includes oyster
+1359	soda
+1360	soup)
+1361	standard snack-type
+1362	sandwich
+1363	with cheese filling
+1364	with peanut butter filling
+1365	cracker meal
+1366	cream puff shell
+1367	croissants
+1368	butter
+1369	butterscotch
+1370	carob
+1371	caramels
+1372	chocolate-flavor roll
+1373	baking chocolate
+1374	squares
+1375	confectioner's coating
+1376	yogurt
+1377	semisweet chocolate
+1378	sweet chocolate
+1379	sweet chocolate coated fondant
+1380	snack
+1381	potato chips
+1382	made from dried potatoes
+1383	potato sticks
+1384	corn cakes
+1385	tortilla chips
+1386	baked without fat
+1387	cheese puffs and twists
+1388	corn based
+1389	popcorn
+1390	sugar syrup/caramel
+1391	croutons
+1392	danish pastry
+1393	cinnamon
+1394	nut (includes almond
+1395	raisin nut
+1396	cinnamon nut)
+1397	doughnuts
+1398	cake-type
+1399	plain (includes unsugared
+1400	old-fashioned)
+1401	chocolate-coated or frosted
+1402	sugared or glazed
+1403	french crullers
+1404	glazed
+1405	yeast-leavened
+1406	glazed (includes honey buns)
+1407	with jelly filling
+1408	english muffins
+1409	with ca prop (includes sourdough)
+1410	white chocolate
+1411	rich
+1412	french vanilla
+1413	sherbet
+1414	taro chips
+1415	made with butter
+1416	with added oil
+1417	potassium
+1418	sodium
+1419	with no added salt
+1420	apricot
+1421	with added potassium
+1422	shank
+1423	fore
+1424	hind
+1425	separable lean and fat
+1426	85% lean / 15% fat
+1427	intermuscular fat
+1428	subcutaneous fat
+1429	brains
+1430	soaked and fried
+1431	chump
+1432	fast roasted
+1433	mixed-grain (includes granola)
+1434	mixed-grain
+1435	toasted (includes granola)
+1436	raisin-cinnamon (includes apple-cinnamon)
+1437	raisin-cinnamon
+1438	toasted (includes apple-cinnamon)
+1439	french toast
+1440	hush puppies
+1441	ice cream cones
+1442	cake or wafer-type
+1443	rolled-type
+1444	muffins
+1445	blueberry
+1446	toaster-type
+1447	fondant
+1448	vanilla with nuts
+1449	gumdrops
+1450	starch jelly pieces
+1451	jellybeans
+1452	sugar-coated almonds
+1453	cocoa
+1454	dry powder
+1455	hi-fat or breakfast
+1456	processed with alkali
+1457	soft fruit and nut squares
+1458	flap
+1459	ground lamb
+1460	heart
+1461	soaked and simmered
+1462	sweetbread
+1463	testes
+1464	tongue - swiss cut
+1465	square-cut shoulder chops
+1466	fast fried
+1467	loin saddle
+1468	hind-shank
+1469	neck chops
+1470	pancakes plain
+1471	ready-to-heat (includes buttermilk)
+1472	pancakes
+1473	complete (includes buttermilk)
+1474	complete
+1475	incomplete (includes buttermilk)
+1476	incomplete
+1477	buckwheat
+1478	pie
+1479	banana cream
+1480	prepared from mix
+1481	marshmallows
+1482	halavah
+1483	milk chocolate
+1484	mexican
+1485	chocolate-flavored hazelnut spread
+1486	milk chocolate coated peanuts
+1487	milk chocolate coated raisins
+1488	low carbohydrate
+1489	45- 59% cacao solids
+1490	60-69% cacao solids
+1491	70-85% cacao solids
+1492	for baking
+1493	contains sugar and sucralose
+1494	turbinado
+1495	sugar substitute
+1496	crispy bar with peanut butter filling
+1497	canadian
+1498	sweetener
+1499	agave
+1500	netted shoulder
+1501	rolled
+1502	rack - fully frenched
+1503	slow roasted
+1504	chocolate mousse
+1505	fried pies
+1506	lemon meringue
+1507	mince
+1508	pecan
+1509	pumpkin
+1510	vanilla cream
+1511	standard-type
+1512	with almonds
+1513	with rice cereal
+1514	truffles
+1515	herbal extract powder from stevia leaf
+1516	fruit snacks
+1517	with high vitamin c
+1518	jams
+1519	preserves
+1520	marmalades
+1521	sweetened with fruit juice
+1522	tamarind
+1523	coconut bar
+1524	not chocolate covered
+1525	amaranth grain
+1526	arrowroot flour
+1527	barley
+1528	hulled
+1529	leg
+1530	top round
+1531	cap off
+1532	cutlet
+1533	chop
+1534	foreshank
+1535	osso buco
+1536	external fat only
+1537	seam fat only
+1538	phyllo dough
+1539	popovers
+1540	rolls
+1541	dinner
+1542	hamburger or hotdog
+1543	hard (includes kaiser)
+1544	strudel
+1545	sweet rolls
+1546	refrigerated dough with frosting
+1547	taco shells
+1548	peanut bar
+1549	peanut brittle
+1550	sesame crunch
+1551	pearled
+1552	buckwheat groats
+1553	buckwheat flour
+1554	whole-groat
+1555	bulgur
+1556	corn bran
+1557	crude
+1558	cornstarch
+1559	couscous
+1560	millet
+1561	brown rice
+1562	external fat
+1563	seam fat
+1564	wonton wrappers (includes egg roll wrappers)
+1565	without raisins
+1566	protein
+1567	(includes gluten)
+1568	wheat germ
+1569	toaster pastries
+1570	brown-sugar-cinnamon
+1571	toaster-type with raisins
+1572	egg custard
+1573	gelatin desserts
+1574	reduced calorie
+1575	gelatins
+1576	mousse
+1577	chewing gum
+1578	precooked or instant
+1579	glutinous
+1580	rice flour
+1581	rye grain
+1582	rye flour
+1583	sorghum grain
+1584	pearl
+1585	triticale
+1586	triticale flour
+1587	with calcium propionate (includes onion
+1588	poppy
+1589	sesame)
+1590	cinnamon-raisin
+1591	biscuits
+1592	plain or buttermilk
+1593	egg and onion
+1594	vanilla wafer
+1595	ready -to-heat
+1596	dry mix (includes corn muffin mix)
+1597	without lemon juice and rind
+1598	low salt (includes oyster
+1599	unsalted tops (includes oyster
+1600	apple crisp
+1601	hard red spring
+1602	hard red winter
+1603	soft red winter
+1604	hard white
+1605	soft white
+1606	durum
+1607	bleached
+1608	tortilla mix
+1609	sprouted
+1610	wild rice
+1611	gluten-free
+1612	fresh-refrigerated
+1613	as purchased
+1614	made with egg
+1615	made without egg
+1616	macaroni
+1617	mixed grain
+1618	boston brown
+1619	cracked-wheat
+1620	french or vienna (includes sourdough)
+1621	french or vienna
+1622	toasted (includes sourdough)
+1623	irish soda
+1624	multi-grain
+1625	toasted (includes whole-grain)
+1626	fruit (includes apple
+1627	strawberry)
+1628	raspberry
+1629	without calcium propionate(includes sourdough)
+1630	with calcium propionate (includes sourdough)
+1631	without added calcium
+1632	low-sodium
+1633	breakfast tart
+1634	thigh
+1635	from whole bird
+1636	with added solution
+1637	retail parts
+1638	meat and skin
+1639	wing
+1640	drumstick
+1641	milk dessert bar
+1642	made from lowfat milk
+1643	nutritional supplement for people with diabetes
+1644	mexican blend
+1645	cheese product
+1646	pasteurized process
+1647	vitamin d fortified
+1648	without added vitamin d
+1649	cheese food
+1650	pasteurized
+1651	greek
+1652	stabilized
+1653	glucose reduced
+1654	cheese spread
+1655	american or cheddar cheese base
+1656	cheddar
+1657	ice cream
+1658	soft serve
+1659	ice cream bar
+1660	stick or nugget
+1661	with crunch coating
+1662	nonfat or fat free
+1663	swiss
+1664	batter
+1665	dark meat
+1666	back
+1667	bean with ham
+1668	beef broth or bouillon canned
+1669	queso cotija
+1670	sharp
+1671	mozzarella
+1672	low moisture
+1673	part-skim
+1674	shredded
+1675	evaporated
+1676	2% fat
+1677	with added vitamin a and vitamin d
+1678	whole milk
+1679	non-fat
+1680	roasting
+1681	meat and skin and giblets and neck
+1682	canada goose
+1683	breast meat
+1684	giblets
+1685	simmered
+1686	light meat
+1687	stewing
+1688	and giblets and neck
+1689	chunky chicken noodle
+1690	chicken rice
+1691	chicken and vegetable
+1692	chicken vegetable
+1693	clam chowder
+1694	manhattan style
+1695	manhattan
+1696	flavors other than chocolate
+1697	covered with chocolate and nuts
+1698	ice cream sundae cone
+1699	light ice cream
+1700	creamsicle
+1701	cream
+1702	half and half
+1703	allspice
+1704	anise seed
+1705	basil
+1706	bay leaf
+1707	caraway seed
+1708	cardamom
+1709	celery seed
+1710	chervil
+1711	chili powder
+1712	capons
+1713	duck
+1714	domesticated
+1715	goose
+1716	guinea hen
+1717	pheasant
+1718	meat only
+1719	quail
+1720	new england
+1721	beef broth bouillon and consomme
+1722	lentil with ham
+1723	mushroom with beef stock
+1724	cloves
+1725	coriander leaf
+1726	coriander seed
+1727	cumin seed
+1728	curry powder
+1729	dill seed
+1730	dill weed
+1731	fennel seed
+1732	fenugreek seed
+1733	garlic powder
+1734	ginger
+1735	mace
+1736	marjoram
+1737	mustard seed
+1738	nutmeg
+1739	onion powder
+1740	oregano
+1741	paprika
+1742	parsley
+1743	pepper
+1744	red or cayenne
+1745	poppy seed
+1746	poultry seasoning
+1747	squab
+1748	(pigeon)
+1749	light meat without skin
+1750	skin from whole
+1751	(light and dark)
+1752	skin from whole (light and dark)
+1753	gizzard
+1754	all classes
+1755	au jus
+1756	mushroom
+1757	unspecified type
+1758	sofrito
+1759	barbecue
+1760	plum
+1761	pizza
+1762	sage
+1763	savory
+1764	tarragon
+1765	thyme
+1766	turmeric
+1767	mustard
+1768	pumpkin pie spice
+1769	rosemary
+1770	saffron
+1771	salt
+1772	vinegar
+1773	cider
+1774	vanilla extract
+1775	capers
+1776	horseradish
+1777	peppermint
+1778	spearmint
+1779	red wine
+1780	balsamic
+1781	seasoning mix
+1782	sazon
+1783	coriander & annatto
+1784	taco
+1785	original
+1786	fat
+1787	beef tallow
+1788	lard
+1789	turkey from whole
+1790	neck
+1791	dark meat from whole
+1792	tomato beef with noodle
+1793	chunky vegetable
+1794	chunky beef
+1795	vegetable with beef broth
+1796	cream of vegetable
+1797	salad dressing
+1798	russian dressing
+1799	sesame seed dressing
+1800	thousand island
+1801	french dressing
+1802	italian dressing
+1803	thousand island dressing
+1804	mayonnaise
+1805	with chopped pickle
+1806	unspecified oils
+1807	soybean oil
+1808	salad or cooking
+1809	(partially hydrogenated)
+1810	rice bran oil
+1811	wheat germ oil
+1812	peanut oil
+1813	coconut oil
+1814	olive oil
+1815	palm oil
+1816	sesame oil
+1817	sunflower oil
+1818	linoleic (less than 60%)
+1819	margarine
+1820	soybean (hydrogenated)
+1821	from whole
+1822	fryer-roasters
+1823	back from whole bird
+1824	young hen
+1825	skin only
+1826	with broth
+1827	pate de foie gras
+1828	canned (goose liver pate)
+1829	diced
+1830	light and dark meat
+1831	turkey and gravy
+1832	pre-basted
+1833	turkey thigh
+1834	turkey roast
+1835	turkey sticks
+1836	battered
+1837	poultry
+1838	mechanically deboned
+1839	from backs and necks with skin
+1840	butter oil
+1841	anhydrous
+1842	brick
+1843	brie
+1844	camembert
+1845	caraway
+1846	cheshire
+1847	colby
+1848	cottage
+1849	creamed
+1850	large or small curd
+1851	with fruit
+1852	uncreamed
+1853	2% milkfat
+1854	1% milkfat
+1855	edam
+1856	feta
+1857	fontina
+1858	gjetost
+1859	gouda
+1860	gruyere
+1861	vinegar and oil
+1862	cottonseed
+1863	oil
+1864	cocoa butter oil
+1865	cottonseed oil
+1866	linoleic
+1867	(approx. 65%)
+1868	safflower oil
+1869	(over 70%)
+1870	vegetable oil
+1871	palm kernel
+1872	poppyseed oil
+1873	tomatoseed oil
+1874	teaseed oil
+1875	grapeseed oil
+1876	mutton tallow
+1877	walnut oil
+1878	almond oil
+1879	apricot kernel oil
+1880	soybean lecithin oil
+1881	hazelnut oil
+1882	babassu oil
+1883	sheanut oil
+1884	blue or roquefort cheese dressing
+1885	cupu assu oil
+1886	(partially hydrogenated) and cottonseed
+1887	from backs and necks without skin
+1888	from mature hens
+1889	from turkey frames
+1890	ground turkey
+1891	cornish game hens
+1892	no broth
+1893	barbecue flavored
+1894	heated (microwave)
+1895	chicken patty
+1896	chicken breast tenders
+1897	limburger
+1898	monterey
+1899	part skim milk
+1900	muenster
+1901	neufchatel
+1902	parmesan
+1903	port de salut
+1904	provolone
+1905	ricotta
+1906	romano
+1907	roquefort
+1908	tilsit
+1909	fortified with vitamin d
+1910	pimento
+1911	nutmeg butter oil
+1912	ucuhuba butter oil
+1913	avocado oil
+1914	canola oil
+1915	mustard oil
+1916	high oleic (70% and over)
+1917	margarine-like
+1918	margarine-butter blend
+1919	soybean oil and butter
+1920	oat oil
+1921	fish oil
+1922	cod liver
+1923	menhaden
+1924	fully hydrogenated
+1925	stick
+1926	meat drippings (lard
+1927	mutton tallow)
+1928	animal fat
+1929	bacon grease
+1930	feet
+1931	original seasoning
+1932	cold pack
+1933	light (coffee cream or table cream)
+1934	light whipping
+1935	heavy whipping
+1936	whipped
+1937	cream topping
+1938	pressurized
+1939	cultured
+1940	eggnog
+1941	sour dressing
+1942	non-butterfat
+1943	filled cream-type
+1944	filled
+1945	with blend of hydrogenated vegetable oils
+1946	with lauric acid oil
+1947	cream substitute
+1948	with lauric acid oil and sodium caseinate
+1949	dessert topping
+1950	80% fat
+1951	composite
+1952	tub
+1953	vegetable oil spread
+1954	60% fat
+1955	stick/tub/bottle
+1956	margarine spread
+1957	approximately 48% fat
+1958	20% fat
+1959	ranch dressing
+1960	ruffed grouse
+1961	1.5 ounce prepared with 1/2 cup milk
+1962	semi solid
+1963	milk substitutes
+1964	3.25% milkfat
+1965	with added vitamin d
+1966	producer
+1967	3.7% milkfat
+1968	with added vitamin a and vitamin d (fat free or skim)
+1969	fluid
+1970	without added vitamin a and vitamin d
+1971	calcium reduced
+1972	margarine-like vegetable oil spread
+1973	67-70% fat
+1974	chocolate beverage
+1975	hot cocoa
+1976	human
+1977	mature
+1978	indian buffalo
+1979	sheep
+1980	milk shakes
+1981	thick chocolate
+1982	thick vanilla
+1983	whey
+1984	acid
+1985	8 grams protein per 8 ounce
+1986	12 grams protein per 8 ounce
+1987	skim milk
+1988	13 grams protein per 8 ounce
+1989	11 grams protein per 8 ounce
+1990	9 grams protein per 8 ounce
+1991	10 grams protein per 8 ounce
+1992	honey mustard dressing
+1993	spray-style dressing
+1994	honey mustard
+1995	poppyseed
+1996	yolk
+1997	sugared
+1998	hard-boiled
+1999	omelet
+2000	poached
+2001	scrambled
+2002	flakes
+2003	caesar
+2004	dressing
+2005	flaxseed oil
+2006	contains added sliced flaxseed
+2007	with olive oil
+2008	mayonnaise-type
+2009	pan-broiled crumbles
+2010	patties
+2011	93% lean
+2012	7% fat
+2013	85% lean
+2014	15% fat
+2015	skin (drumsticks and thighs)
+2016	egg substitute
+2017	without added vitamin a and vitamin d (fat free or skim)
+2018	with added vitamin a
+2019	hard type
+2020	semisoft type
+2021	soft type
+2022	cheese substitute
+2023	cheese sauce
+2024	queso anejo
+2025	queso asadero
+2026	queso chihuahua
+2027	cheddar or colby
+2028	1% fat
+2029	sour cream
+2030	parmesan cheese topping
+2031	nonfat milk
+2032	reddi wip fat free whipped topping
+2033	with low calorie sweetener
+2034	dry grated
+2035	flavored
+2036	blend
+2037	fruit variety
+2038	protein supplement
+2039	muscle milk
+2040	muscle milk light
+2041	dulce de leche
+2042	liquid or frozen
+2043	dry white
+2044	queso seco
+2045	broiler or fryers
+2046	queso fresco
+2047	queso blanco
+2048	bar or stick
+2049	chocolate covered
+2050	ice cream sandwich
+2051	ice cream cookie sandwich
+2052	made with light ice cream
+2053	fat free ice cream
+2054	cooked simmered
+2055	skin
+2056	from retail parts
+2057	from dark meat
+2058	top blade
+2059	clod roast
+2060	shoulder steak
+2061	95% lean meat / 5% fat
+2062	90% lean meat / 10% fat
+2063	85% lean meat / 15% fat
+2064	80% lean meat / 20% fat
+2065	shoulder clod
+2066	shoulder tender
+2067	medallion
+2068	knuckle
+2069	tip side
+2070	shoulder top and center steaks
+2071	tip center
+2072	outside round
+2073	bottom round
+2074	grass-fed
+2075	wagyu
+2076	aust. marble score 9
+2077	75% lean meat / 25% fat
+2078	chuck eye country-style ribs
+2079	chuck eye steak
+2080	shoulder pot roast
+2081	mock tender steak
+2082	chuck for stew
+2083	under blade steak
+2084	under blade pot roast
+2085	top round roast
+2086	eye of round roast
+2087	eye of round steak
+2088	tenderloin roast
+2089	under blade pot roast or steak
+2090	under blade center steak
+2091	denver cut
+2092	pretzels
+2093	soft
+2094	unsalted
+2095	regular (butter) flavor
+2096	made with palm oil
+2097	plate steak
+2098	inside skirt
+2099	outside skirt
+2100	rib eye steak
+2101	back ribs
+2102	bolar blade
+2103	brisket navel end
+2104	brisket point end
+2105	chuck eye roll
+2106	cube roll
+2107	eye round
+2108	flat
+2109	hind shin
+2110	inside
+2111	manufacturing beef
+2112	oyster blade
+2113	ribs prepared
+2114	rump centre
+2115	striploin
+2116	macaroni and cheese
+2117	canned entree
+2118	spaghetti with meat sauce
+2119	frozen entree
+2120	beef macaroni with tomato sauce
+2121	pasta with sliced franks in tomato sauce
+2122	turkey pot pie
+2123	beef pot pie
+2124	ravioli
+2125	cheese-filled
+2126	unspecified fat content
+2127	meat-filled
+2128	with tomato sauce or meat sauce
+2129	chili con carne with beans
+2130	beef stew
+2131	chicken pot pie
+2132	lasagna
+2133	no beans
+2134	with meatballs in tomato sauce
+2135	pasta with tomato sauce
+2136	no meat
+2137	lasagna with meat & sauce
+2138	burrito
+2139	beef and bean
+2140	bean and cheese
+2141	93% lean meat / 7% fat
+2142	93% lean meat /7% fat
+2143	97% lean meat / 3% fat
+2144	97% lean meat /3% fat
+2145	egg rolls
+2146	macaroni and cheese dinner with dry sauce mix
+2147	boxed
+2148	top sirloin filet
+2149	top sirloin petite roast
+2150	lean pockets
+2151	meatballs & mozzarella
+2152	microwavable bowls
+2153	potato salad with egg
+2154	pulled pork in barbecue sauce
+2155	corn dogs
+2156	nuggets
+2157	dark and white meat
+2158	precooked
+2159	not reheated
+2160	white meat
+2161	lasagna with meat sauce
+2162	chicken tenders
+2163	top sirloin petite roast/filet
+2164	ribeye petite roast/filet
+2165	ribeye cap steak
+2166	ribeye filet
+2167	rice and vermicelli mix
+2168	prepared with 80% margarine
+2169	ribeye petite roast
+2170	tri-tip steak
+2171	eggs
+2172	frozen mixture
+2173	dove
+2174	cooked (includes squab)
+2175	oriental style
+2176	soybean
+2177	curd cheese
+2178	potatoes
+2179	cured
+2180	lean and fat
+2181	mayonnaise and mayonnaise-type
+2182	bacon and tomato
+2183	juice type
+2184	no sodium added
+2185	low calorie or diet
+2186	tomato and vegetable juice
+2187	bone removed
+2188	chocolate-flavored drink
+2189	whey and milk based
+2190	cranberry juice
+2191	turnip greens
+2192	light or dark meat
+2193	skin and bone removed
+2194	hearts of palm
+2195	with vegetables
+2196	cheddar or american
+2197	with whitener
+2198	with vitamin c added
+2199	yeast extract spread
+2200	juice with cream
+2201	tofu yogurt
+2202	rice (sake)
+2203	puffed
+2204	jellyfish
+2205	roll
+2206	bollilo
+2207	cookie
+2208	vanilla with caramel
+2209	coconut
+2210	and chocolate coating
+2211	low fat and sodium
+2212	breakfast bar
+2213	corn flake crust with fruit
+2214	mayonnaise dressing
+2215	no cholesterol
+2216	corn oil
+2217	and olive
+2218	tabletop
+2219	fructose
+2220	celery flakes
+2221	animal
+2222	with frosting or icing
+2223	multigrain
+2224	butter or sugar
+2225	with chocolate icing or filling
+2226	with icing or coating
+2227	whole wheat
+2228	oatmeal sandwich
+2229	chocolate flavor
+2230	home preserved
+2231	cocktail mix
+2232	concentrated
+2233	all flavors except chocolate
+2234	vital wheat gluten
+2235	(bay and sea)
+2236	steamed
+2237	cane
+2238	snail
+2239	plain or honey
+2240	with whole wheat
+2241	coconut macaroon
+2242	shortbread
+2243	chocolate-covered
+2244	hamburger or hot dog
+2245	wheat/cracked wheat
+2246	sandwich-type
+2247	peanut butter filled
+2248	whole grain white
+2249	hamburger
+2250	toast thins
+2251	water biscuits
+2252	chocolate chip sandwich
+2253	made with rice cereal
+2254	with rice cereal and chocolate chips
+2255	brown rice chips
+2256	pretzel
+2257	hard chocolate coated
+2258	mixed berry bar
+2259	chocolate wafer
+2260	lemon wafer
+2261	vanilla sandwich
+2262	multi-seeded and multigrain
+2263	fish-shaped
+2264	chocolate cream covered biscuit sticks
+2265	shrimp cracker
+2266	rice crackers
+2267	marie biscuit
+2268	grenadine
+2269	fruit-flavored drink
+2270	dry powdered mix
+2271	turkey ham
+2272	prepackaged or deli-sliced
+2273	multi-grain (includes whole-grain)
+2274	animal crackers (includes arrowroot
+2275	tea biscuits)
+2276	milk dessert
+2277	milk-fat free
+2278	whipped topping
+2279	peppercorn dressing
+2280	reduced-calorie or diet
+2281	cholesterol-free
+2282	granola bar
+2283	milk chocolate coated
+2284	vegetable oil-butter spread
+2285	turkey and pork sausage
+2286	bulk
+2287	patty or link
+2288	made with tofu
+2289	verde
+2290	tomato based
+2291	tartar
+2292	cocktail
+2293	dip
+2294	salsa con queso
+2295	cheese and salsa- medium
+2296	hash brown
+2297	pan-fried in canola oil
+2298	sweet potatoes
+2299	french fried
+2300	crosscut
+2301	sweet potato puffs
+2302	yellow fleshed
+2303	salt added in processing
+2304	wedge cut
+2305	cross cut
+2306	ginger root
+2307	with artificial sweetener
+2308	hot pickled
+2309	mashed
+2310	rice pilaf flavor
+2311	sweetened without sugar
+2312	pork sausage rice links
+2313	brown and serve
+2314	mayonnaise-like
+2315	papad
+2316	rice cake
+2317	cracker (include hain mini rice cakes)
+2318	coleslaw dressing
+2319	cold pressed
+2320	lactose reduced
+2321	made from peanut butter
+2322	beef barley
+2323	enchilada
+2324	wasabi
+2325	bean
+2326	original flavor
+2327	box mix with cheese sauce
+2328	taquitos
+2329	chicken and cheese
+2330	oven-heated
+2331	beef and cheese
+2332	pasta mix
+2333	classic cheeseburger macaroni
+2334	classic beef
+2335	italian lasagna
+2336	yellow rice with seasoning
+2337	dry packet mix
+2338	pizza rolls
+2339	potsticker or wonton
+2340	pork and vegetable
+2341	stick or tub
+2342	orange juice drink
+2343	gums
+2344	seed gums (includes locust bean
+2345	guar)
+2346	corn and canola oil
+2347	calcium fortified (fat free or skim)
+2348	macaroni or noodles with cheese
+2349	made from reduced fat packaged mix
+2350	turnover
+2351	tomato-based sauce
+2352	microwaveable
+2353	italian four cheese lasagna
+2354	spanish rice mix
+2355	thighs
+2356	reheated
+2357	rice mix
+2358	cheese flavor
+2359	butter-margarine blend
+2360	caesar dressing
+2361	coleslaw
+2362	green goddess
+2363	blue or roquefort cheese
+2364	no sugar (with sodium saccharin)
+2365	any flavors
+2366	caramel with nuts
+2367	dumpling
+2368	potato- or cheese-filled
+2369	filled with egg
+2370	meat and cheese
+2371	white and wild
+2372	salisbury steak with gravy
+2373	egg and cheese breakfast biscuit
+2374	nougat
+2375	gum drops
+2376	no sugar or low calorie (sorbitol)
+2377	dietetic or low calorie (sorbitol)
+2378	low sugar or low calorie
+2379	sugarless
+2380	beverage
+2381	milkshake mix
+2382	not chocolate
+2383	breakfast bars
+2384	coconut (include granola bar)
+2385	ranch style
+2386	vermicelli
+2387	made from soy
+2388	liquid from stewed kidney beans
+2389	luncheon slices
+2390	vegetarian fillets
+2391	vegetarian meatloaf or patties
+2392	radishes
+2393	hawaiian style
+2394	cabbage
+2395	japanese style
+2396	eggplant (aubergine)
+2397	cooking
+2398	saccharin (sodium saccharin)
+2399	instant breakfast powder
+2400	not reconstituted
+2401	bacon bits
+2402	butter replacement
+2403	without fat
+2404	tomato sauce
+2405	whipped cream substitute
+2406	dietetic
+2407	made from powdered mix
+2408	ice cream type
+2409	sundae
+2410	cream cheese base
+2411	total edible
+2412	slice
+2413	pan-broil
+2414	ham with natural juices
+2415	spiral slice
+2416	rump
+2417	ham and water product
+2418	ham -- water added
+2419	edible-podded
+2420	regular pack
+2421	green (includes baby and lesuer types)
+2422	peas and carrots
+2423	peas and onions
+2424	bell peppers
+2425	sauteed
+2426	sandwich steaks
+2427	flaked
+2428	formed and thinly sliced
+2429	breakfast strips
+2430	raw or unheated
+2431	corned beef
+2432	chopped beef
+2433	pigeonpeas
+2434	imraw
+2435	imcooked
+2436	poi
+2437	pokeberry shoots
+2438	(poke)
+2439	flesh and skin
+2440	russet
+2441	flesh
+2442	cooked in skin
+2443	cooked without skin
+2444	hot chili
+2445	excluding seeds
+2446	spareribs
+2447	whole milk and margarine added
+2448	scalloped
+2449	home-prepared with butter
+2450	au gratin
+2451	home-prepared from recipe using butter
+2452	flakes without milk
+2453	dry form
+2454	granules without milk
+2455	granules with milk
+2456	in skin
+2457	skin with salt
+2458	home-prepared from recipe using margarine
+2459	home-prepared with margarine
+2460	arm pot roast
+2461	blade roast
+2462	large end (ribs 6-9)
+2463	leg cap steak
+2464	shoulder breast
+2465	pan fried in canola oil
+2466	with butter sauce
+2467	o'brien
+2468	potato puffs
+2469	par fried
+2470	extruded
+2471	potato flour
+2472	potato salad
+2473	pumpkin flowers
+2474	petite tender
+2475	shoulder petite tender
+2476	leg sirloin tip roast
+2477	84% lean / 16% fat
+2478	96% lean / 4% fat
+2479	72% lean / 28% fat
+2480	pork loin
+2481	backribs
+2482	lean only
+2483	cooked-roasted
+2484	country-style ribs
+2485	pumpkin pie mix
+2486	purslane
+2487	oriental
+2488	rutabagas
+2489	salsify
+2490	(vegetable oyster)
+2491	sauerkraut
+2492	seaweed
+2493	agar
+2494	irishmoss
+2495	kelp
+2496	laver
+2497	sesbania flower
+2498	pumpkin leaves
+2499	stir-fried
+2500	tomatoes
+2501	packed in tomato juice
+2502	tomato juice
+2503	canned added
+2504	whole kernel
+2505	(chops)
+2506	pre-sliced
+2507	reduced/low sodium
+2508	canadian bacon
+2509	alfalfa seeds
+2510	amaranth leaves
+2511	arrowhead
+2512	chopped or leaf
+2513	squash
+2514	crookneck and straightneck
+2515	solid
+2516	zucchini
+2517	includes skin
+2518	winter
+2519	acorn
+2520	butternut
+2521	cream style
+2522	vacuum pack
+2523	kernels cut off cob
+2524	kernels on cob
+2525	arm picnic
+2526	(boston butt)
+2527	blade (steaks)
+2528	boston (steaks)
+2529	boston (roasts)
+2530	artichokes
+2531	(globe or french)
+2532	asparagus
+2533	balsam-pear (bitter gourd)
+2534	leafy tips
+2535	pods
+2536	bamboo shoots
+2537	imcanned
+2538	imfrozen
+2539	fordhook
+2540	baby
+2541	hubbard
+2542	or baked
+2543	succotash
+2544	(corn and limas)
+2545	with cream style corn
+2546	swamp cabbage
+2547	(skunk cabbage)
+2548	swamp cabbage (skunk cabbage)
+2549	sweet potato leaves
+2550	sweet potato
+2551	baked in skin
+2552	snap
+2553	whole milk and butter added
+2554	catsup
+2555	pickles
+2556	cucumber
+2557	dill or kosher dill
+2558	exposed to ultraviolet light
+2559	mushrooms
+2560	portabella
+2561	sweet (includes bread and butter pickles)
+2562	pickle relish
+2563	hot dog
+2564	dill
+2565	freeze-dried
+2566	shellie
+2567	all styles
+2568	drained without salt
+2569	beets
+2570	beet greens
+2571	taro leaves
+2572	taro shoots
+2573	taro
+2574	tahitian
+2575	with green chilies
+2576	tomato products
+2577	paste added
+2578	puree added
+2579	tomato powder
+2580	with mushrooms
+2581	with onions
+2582	with herbs and cheese
+2583	green peppers
+2584	and celery
+2585	with tomato tidbits
+2586	radicchio
+2587	tomatillos
+2588	sun-dried
+2589	packed in oil
+2590	fennel
+2591	bulb
+2592	arugula
+2593	carrots
+2594	nopales
+2595	enoki
+2596	cauliflower
+2597	broccoli
+2598	napa
+2599	lemon grass (citronella)
+2600	fava
+2601	in pod
+2602	grape leaves
+2603	extra lean (approximately 5% fat)
+2604	extra lean (approximately 4% fat)
+2605	regular (approximately 13% fat)
+2606	center slice
+2607	country-style
+2608	broadbeans
+2609	spears
+2610	broccoli raab
+2611	brussels sprouts
+2612	burdock root
+2613	butterbur
+2614	(fuki)
+2615	tree fern
+2616	turnips
+2617	turnip greens and turnips
+2618	vegetable juice cocktail
+2619	mixed
+2620	vinespinach
+2621	(basella)
+2622	waterchestnuts
+2623	(matai)
+2624	watercress
+2625	waxgourd
+2626	(chinese preserving melon)
+2627	winged bean leaves
+2628	jalapeno
+2629	serrano
+2630	ancho
+2631	hungarian
+2632	pasilla
+2633	chowchow
+2634	with cauliflower onion mustard
+2635	epazote
+2636	fireweed
+2637	leaves
+2638	malabar spinach
+2639	fungi
+2640	cloud ears
+2641	straw
+2642	root
+2643	yautia (tannier)
+2644	maitake
+2645	fiddlehead ferns
+2646	breadfruit seeds
+2647	breadnut tree seeds
+2648	chia seeds
+2649	cottonseed flour
+2650	partially defatted (glandless)
+2651	low fat (glandless)
+2652	cottonseed meal
+2653	hemp seed
+2654	lotus seeds
+2655	salt pork
+2656	blade roll
+2657	savoy
+2658	bok choy
+2659	pak-choi
+2660	kimchi
+2661	chinese (pe-tsai)
+2662	cardoon
+2663	cassava
+2664	winged bean tuber
+2665	yam
+2666	yambean (jicama)
+2667	harvard
+2668	borage
+2669	chives
+2670	dock
+2671	eppaw
+2672	drumstick pods
+2673	kale
+2674	scotch
+2675	leeks
+2676	(bulb and lower-leaf portion)
+2677	mung
+2678	white icicle
+2679	shallots
+2680	pumpkin and squash seed kernels
+2681	safflower seed kernels
+2682	safflower seed meal
+2683	partially defatted
+2684	sesame seeds
+2685	roasted and toasted
+2686	sesame seed kernels
+2687	toasted added (decorticated)
+2688	sesame flour
+2689	sesame meal
+2690	sunflower seed kernels
+2691	oil roasted
+2692	sunflower seed butter
+2693	sunflower seed flour
+2694	acorns
+2695	acorn flour
+2696	full fat
+2697	almonds
+2698	blanched
+2699	dry roasted added
+2700	oil roasted added
+2701	almond paste
+2702	beechnuts
+2703	brazilnuts
+2704	unblanched
+2705	butternuts
+2706	cashew nuts
+2707	extra lean and regular
+2708	celery
+2709	celtuce
+2710	chard
+2711	chayote
+2712	witloof
+2713	chicory greens
+2714	chicory roots
+2715	collards
+2716	cilantro
+2717	celeriac
+2718	spanish style
+2719	carrot juice
+2720	corn pudding
+2721	whole milk added
+2722	spinach souffle
+2723	candied
+2724	spirulina
+2725	wakame
+2726	cashew butter
+2727	plain added
+2728	chestnuts
+2729	boiled and steamed
+2730	unpeeled
+2731	peeled
+2732	coconut meat
+2733	dried (desiccated)
+2734	not sweetened
+2735	packaged
+2736	raw (liquid expressed from grated meat)
+2737	raw (liquid expressed from grated meat and water)
+2738	canned (liquid expressed from grated meat and water)
+2739	coconut water (liquid from coconuts)
+2740	hazelnuts or filberts
+2741	ginkgo nuts
+2742	hickorynuts
+2743	macadamia nuts
+2744	rinsed with tap water
+2745	corn with red and green peppers
+2746	cornsalad
+2747	cowpeas (blackeyes)
+2748	young pods with seeds
+2749	yardlong bean
+2750	cress
+2751	garden
+2752	potato pancakes
+2753	radish seeds
+2754	crushed
+2755	arrowroot
+2756	mixed nuts
+2757	with peanuts added
+2758	without peanuts added
+2759	pecans
+2760	pilinuts
+2761	pine nuts
+2762	pinyon
+2763	pistachio nuts
+2764	walnuts
+2765	english
+2766	cottonseed kernels
+2767	roasted (glandless)
+2768	pumpkin and squash seeds
+2769	dandelion greens
+2770	edamame
+2771	endive
+2772	escarole
+2773	garlic
+2774	gourd
+2775	white-flowered (calabash)
+2776	dishcloth (towelgourd)
+2777	drumstick leaves
+2778	hyacinth-beans
+2779	jerusalem-artichokes
+2780	jew's ear
+2781	(pepeao)
+2782	pepeao
+2783	sesame butter
+2784	paste
+2785	high-fat
+2786	watermelon seed kernels
+2787	frozen (liquid expressed from grated meat and water)
+2788	sisymbrium sp. seeds
+2789	almond butter
+2790	tahini
+2791	from raw and stone ground kernels
+2792	formulated
+2793	wheat-based
+2794	all flavors except macadamia
+2795	dried (decorticated)
+2796	honey roasted
+2797	flaxseed
+2798	jute
+2799	potherb
+2800	kanpyo
+2801	(dried gourd strips)
+2802	shiitake
+2803	chanterelle
+2804	morel
+2805	kohlrabi
+2806	lambsquarters
+2807	(bulb and lower leaf-portion)
+2808	lettuce
+2809	butterhead (includes boston and bibb types)
+2810	romaine lettuce
+2811	iceberg (includes crisphead types)
+2812	green leaf
+2813	lotus root
+2814	flower clusters
+2815	stalks
+2816	common (danish
+2817	domestic
+2818	and pointed types)
+2819	stored
+2820	lightly salted
+2821	type of kernels unspecified
+2822	with peanuts
+2823	without peanuts
+2824	strip steaks
+2825	rendered fat
+2826	mountain yam
+2827	hawaii
+2828	or crimini
+2829	mustard greens
+2830	red leaf
+2831	mustard spinach
+2832	(tendergreen)
+2833	new zealand spinach
+2834	okra
+2835	pickled pork hocks
+2836	onions
+2837	dehydrated flakes
+2838	green onions (scallions) (includes tops and bulb)
+2839	young green
+2840	tops only
+2841	welsh
+2842	onion rings
+2843	heated in oven
+2844	parsnips
+2845	nfs
+2846	reduced fat (2%)
+2847	low fat (1%)
+2848	fat free (skim)
+2849	lactose free
+2850	kefir
+2851	goat milk
+2852	reconstituted
+2853	ns as to fat content
+2854	non-dairy milk
+2855	soy milk
+2856	oat milk
+2857	ns as to type of milk or flavor
+2858	ns as to type of milk
+2859	low fat milk
+2860	flavors other than fruit
+2861	with oats
+2862	yogurt tube
+2863	chipotle dip
+2864	yogurt based
+2865	onion dip
+2866	ranch dip
+2867	spinach dip
+2868	tzatziki dip
+2869	vegetable dip
+2870	yogurt parfait
+2871	frozen yogurt
+2872	frozen yogurt sandwich
+2873	frozen yogurt bar
+2874	frozen yogurt cone
+2875	waffle cone
+2876	chocolate milk
+2877	hot chocolate / cocoa
+2878	made with whole or reduced fat (2%) milk
+2879	made with lowfat (1%) or fat free (skim) milk
+2880	made with non-dairy milk
+2881	with whipped cream
+2882	nesquik
+2883	made with water
+2884	strawberry milk
+2885	fat free  (skim)
+2886	malted
+2887	milk shake
+2888	milk shake with malt
+2889	fast food
+2890	licuado or batido
+2891	fruit smoothie
+2892	with whole fruit and dairy
+2893	added protein
+2894	fruit smoothie juice drink
+2895	with dairy
+2896	chocolate milk drink
+2897	cocoa powder
+2898	chocolate beverage powder
+2899	strawberry beverage powder
+2900	ns as to light
+2901	heavy
+2902	or half and half
+2903	coffee creamer
+2904	soy
+2905	imitation
+2906	with additional ingredients
+2907	gelato
+2908	chocolate coated
+2909	ice cream candy bar
+2910	ice cream cone
+2911	scooped
+2912	ice cream soda
+2913	ice cream sundae
+2914	fruit topping
+2915	banana split
+2916	hot fudge topping
+2917	caramel topping
+2918	blended with candy or cookies
+2919	from fast food
+2920	light ice cream sandwich
+2921	light ice cream bar
+2922	fudgesicle
+2923	light ice cream cone
+2924	all flavors
+2925	pudding
+2926	custard
+2927	creme brulee
+2928	firni
+2929	indian pudding
+2930	made from dry mix
+2931	banana pudding
+2932	barfi or burfi
+2933	indian dessert
+2934	trifle
+2935	tiramisu
+2936	white sauce or gravy
+2937	blue or roquefort
+2938	colby jack
+2939	gouda or edam
+2940	part skim
+2941	port du salut
+2942	paneer
+2943	aged mexican cheese
+2944	cottage cheese
+2945	farmer's
+2946	dry curd
+2947	puerto rican white cheese
+2948	cream cheese
+2949	american and swiss blends
+2950	processed cheese food
+2951	processed
+2952	with wine
+2953	swiss cheese base
+2954	pressurized can
+2955	imitation cheese
+2956	with gelatin dessert
+2957	with gelatin dessert and fruit
+2958	with gelatin dessert and vegetables
+2959	cheese ball
+2960	artichoke dip
+2961	spinach and artichoke dip
+2962	seafood dip
+2963	cheese dip with chili pepper
+2964	cheese dip
+2965	topping from cheese pizza
+2966	topping from vegetable pizza
+2967	topping from meat pizza
+2968	topping from meat and vegetable pizza
+2969	cheese fondue
+2970	cheese souffle
+2971	welsh rarebit
+2972	cheese sandwich
+2973	american cheese
+2974	on white bread
+2975	on wheat bread
+2976	cheddar cheese
+2977	reduced fat cheese
+2978	grilled cheese sandwich
+2979	alfredo sauce
+2980	alfredo sauce with added vegetables
+2981	alfredo sauce with meat
+2982	alfredo sauce with meat and added vegetables
+2983	alfredo sauce with poultry
+2984	alfredo sauce with poultry and added vegetables
+2985	alfredo sauce with seafood
+2986	alfredo sauce with seafood and added vegetables
+2987	mozzarella sticks
+2988	or fried
+2989	mozzarella cheese
+2990	and basil
+2991	with oil and vinegar dressing
+2992	ns as to type of meat
+2993	ns as to fat eaten
+2994	cube
+2995	ribeye
+2996	lean and fat eaten
+2997	lean only eaten
+2998	strip
+2999	t-bone
+3000	country fried
+3001	oxtails
+3002	neck bones
+3003	shortribs
+3004	cow head
+3005	pot roast
+3006	stew meat
+3007	corned
+3008	sandwich steak
+3009	chipped
+3010	cooked in fat
+3011	beef jerky
+3012	carnitas
+3013	pork jerky
+3014	coated
+3015	stuffed
+3016	prosciutto
+3017	pork bacon
+3018	ns as to fresh
+3019	smoked or cured
+3020	bacon or side pork
+3021	fat back
+3022	ribs
+3023	cracklings
+3024	ears
+3025	bones
+3026	pig's feet
+3027	ham hocks
+3028	pork skin rinds
+3029	ns as to cut
+3030	mock chicken legs
+3031	rabbit
+3032	venison
+3033	venison/deer jerky
+3034	venison sausage
+3035	moose
+3036	bear
+3037	caribou
+3038	bison
+3039	groundhog
+3040	opossum
+3041	squirrel
+3042	beaver
+3043	raccoon
+3044	armadillo
+3045	wild pig
+3046	ostrich
+3047	ns as to part and cooking method
+3048	ns as to skin eaten
+3049	skin eaten
+3050	skin not eaten
+3051	ns as to part
+3052	or roasted
+3053	grilled without sauce
+3054	grilled with sauce
+3055	skin / coating eaten
+3056	skin / coating not eaten
+3057	ns as to cooking method
+3058	from raw
+3059	from pre-cooked
+3060	from fast food / restaurant
+3061	or roasted with marinade
+3062	prepared skinless
+3063	coating eaten
+3064	chicken leg
+3065	drumstick and thigh
+3066	chicken drumstick
+3067	chicken thigh
+3068	from restaurant
+3069	chicken wing
+3070	chicken "wings" with hot sauce
+3071	chicken "wings" with other sauces or seasoning
+3072	chicken "wings"
+3073	from precooked
+3074	from other sources
+3075	with hot sauce
+3076	neck or ribs
+3077	tail
+3078	chicken skin
+3079	chicken feet
+3080	chicken roll
+3081	chicken fillet
+3082	chicken nuggets
+3083	from school lunch
+3084	from frozen
+3085	chicken tenders or strips
+3086	baked or fried
+3087	turkey light or dark meat
+3088	peking
+3089	cornish game hen
+3090	paste or pate
+3091	sweetbreads
+3092	tongue
+3093	tongue pot roast
+3094	puerto rican style
+3095	tripe
+3096	chitterlings
+3097	hog maws
+3098	beef sausage with cheese
+3099	with cheese
+3100	head cheese
+3101	made from any kind of meat
+3102	italian sausage
+3103	made from any type of meat
+3104	turkey or chicken sausage
+3105	turkey or chicken and pork sausage
+3106	vienna sausage
+3107	pickled sausage
+3108	ham luncheon meat
+3109	loaf type
+3110	spam
+3111	meat spread or potted meat
+3112	chicken salad spread
+3113	ns as to type
+3114	flounder
+3115	sardines
+3116	frog legs
+3117	calamari
+3118	turtle
+3119	shellfish
+3120	clams
+3121	steamed or boiled
+3122	soft shell
+3123	mussels
+3124	oysters
+3125	scallops
+3126	escargot
+3127	barbecue meat
+3128	beef with tomato-based sauce
+3129	beef burgundy
+3130	guisada
+3131	chili with meat
+3132	chili with meat and beans
+3133	sloppy joe
+3134	no bun
+3135	beef with gravy
+3136	beef with cream or white sauce
+3137	creamed chipped or dried beef
+3138	swedish meatballs with cream or white sauce
+3139	beef with mushroom sauce
+3140	beef with soy-based sauce
+3141	steak teriyaki
+3142	beef curry
+3143	beef curry with rice
+3144	barbecue beef
+3145	with sauce
+3146	no sauce
+3147	beef with sweet and sour sauce
+3148	stewed seasoned ground beef
+3149	mexican style
+3150	steak tartare
+3151	stewed dried beef
+3152	ham or pork with gravy
+3153	barbecue pork
+3154	sweet and sour pork
+3155	ham stroganoff
+3156	ham or pork with mushroom sauce
+3157	ham or pork with tomato-based sauce
+3158	sausage with tomato-based sauce
+3159	sausage gravy
+3160	pork or ham with soy-based sauce
+3161	chili hot dog
+3162	frankfurters or hot dogs with tomato-based sauce
+3163	pork with chili and tomatoes
+3164	stewed pork
+3165	lamb or mutton with gravy
+3166	stewed goat
+3167	veal scallopini
+3168	veal marsala
+3169	veal parmigiana
+3170	veal cordon bleu
+3171	venison or deer with tomato-based sauce
+3172	venison or deer with gravy
+3173	chicken or turkey cacciatore
+3174	spaghetti sauce with poultry
+3175	spaghetti sauce with poultry and added vegetables
+3176	stewed chicken with tomato-based sauce
+3177	chili with chicken and beans
+3178	chili with chicken
+3179	chicken with gravy
+3180	chicken or turkey fricassee
+3181	turkey with gravy
+3182	chicken or turkey with cream sauce
+3183	chicken or turkey with mushroom sauce
+3184	chicken or turkey with teriyaki
+3185	barbecue chicken
+3186	sweet and sour chicken or turkey
+3187	without vegetables
+3188	chicken curry
+3189	chicken curry with rice
+3190	chicken with mole sauce
+3191	chicken or turkey with cheese sauce
+3192	chicken or turkey cordon bleu
+3193	chicken or turkey parmigiana
+3194	orange chicken
+3195	sesame chicken
+3196	chicken kiev
+3197	stuffed chicken
+3198	drumstick or breast
+3199	fish with cream or white sauce
+3200	not tuna or lobster
+3201	fish timbale or mousse
+3202	shrimp cocktail
+3203	tuna with cream or white sauce
+3204	seafood thermidor
+3205	seafood sauce
+3206	spaghetti sauce with seafood
+3207	spaghetti sauce with seafood and added vegetables
+3208	shrimp with lobster sauce
+3209	sweet and sour shrimp
+3210	fish sauce
+3211	shrimp scampi
+3212	fish with tomato-based sauce
+3213	fish curry
+3214	fish curry with rice
+3215	shrimp teriyaki
+3216	ceviche
+3217	crabs in tomato-based sauce
+3218	shrimp in garlic sauce
+3219	stew
+3220	meat loaf
+3221	meat with tomato-based sauce
+3222	spaghetti sauce with meat
+3223	spaghetti sauce with meat and added vegetables
+3224	ground beef and pork
+3225	meat with gravy
+3226	beef and potatoes
+3227	beef and potatoes with cream sauce
+3228	white sauce or mushroom sauce
+3229	hash
+3230	corned beef hash
+3231	beef and potatoes with cheese sauce
+3232	ground beef with potatoes
+3233	beef and noodles
+3234	beef and macaroni with cheese sauce
+3235	beef and noodles with tomato-based sauce
+3236	chili with macaroni
+3237	beef and noodles with gravy
+3238	beef and noodles with cream or white sauce
+3239	beef stroganoff with noodles
+3240	beef and noodles with mushroom sauce
+3241	beef and noodles with soy-based sauce
+3242	beef and rice
+3243	biryani with meat
+3244	beef and rice with tomato-based sauce
+3245	porcupine balls with tomato-based sauce
+3246	beef and rice with gravy
+3247	beef and rice with cream sauce
+3248	beef and rice with mushroom sauce
+3249	porcupine balls with mushroom sauce
+3250	beef and rice with soy-based sauce
+3251	beef and rice with cheese sauce
+3252	meat loaf made with beef
+3253	with tomato-based sauce
+3254	beef wellington
+3255	corned beef patty
+3256	beef stew with potatoes
+3257	meat loaf made with ham
+3258	ham and noodles with cream or white sauce
+3259	ham and rice with mushroom sauce
+3260	ham or pork with stuffing
+3261	ham croquette
+3262	pork and rice with tomato-based sauce
+3263	sausage and rice with tomato-based sauce
+3264	sausage and rice with mushroom sauce
+3265	sausage and rice with cheese sauce
+3266	sausage and noodles with cream or white sauce
+3267	ham and noodles
+3268	ham or pork and rice
+3269	ham or pork and potatoes with gravy
+3270	ham or pork and potatoes with cheese sauce
+3271	stewed pig's feet
+3272	with pasta
+3273	lamb or mutton loaf
+3274	lamb or mutton and potatoes with gravy
+3275	lamb or mutton and potatoes with tomato-based sauce
+3276	lamb or mutton and noodles with gravy
+3277	meat loaf made with venison/deer
+3278	venison or deer and noodles with cream or white sauce
+3279	chicken or turkey hash
+3280	chicken or turkey and potatoes with gravy
+3281	chicken or turkey and noodles
+3282	chicken or turkey and noodles with gravy
+3283	chicken or turkey and noodles with mushroom sauce
+3284	chicken or turkey and noodles with cream or white sauce
+3285	chicken or turkey and noodles with cheese sauce
+3286	chicken or turkey tetrazzini
+3287	chicken or turkey and noodles with tomato-based sauce
+3288	chicken or turkey and noodles with soy-based sauce
+3289	chicken or turkey and rice
+3290	biryani with chicken
+3291	chicken or turkey and rice with cream sauce
+3292	chicken or turkey and rice with mushroom sauce
+3293	chicken or turkey and rice with tomato-based sauce
+3294	chicken or turkey and rice with soy-based sauce
+3295	chicken or turkey with dumplings
+3296	chicken or turkey with stuffing
+3297	chicken or turkey cake
+3298	or croquette
+3299	chicken or turkey souffle
+3300	meat loaf made with chicken or turkey
+3301	cake or patty
+3302	gefilte fish
+3303	salmon cake or patty
+3304	shrimp and noodles
+3305	shrimp and noodles with gravy
+3306	shrimp and noodles with mushroom sauce
+3307	shrimp and noodles with cream or white sauce
+3308	shrimp and noodles with soy-based sauce
+3309	shrimp and noodles with cheese sauce
+3310	shrimp and noodles with tomato sauce
+3311	tuna cake or patty
+3312	clam cake or patty
+3313	flounder with crab stuffing
+3314	lobster with bread stuffing
+3315	clams casino
+3316	shrimp with crab stuffing
+3317	shrimp toast
+3318	imitation crab meat
+3319	seafood souffle
+3320	tuna noodle casserole with cream or white sauce
+3321	tuna noodle casserole with mushroom sauce
+3322	tuna and rice with mushroom sauce
+3323	fish and rice with tomato-based sauce
+3324	fish and rice with cream sauce
+3325	fish and rice with mushroom sauce
+3326	fish and noodles with mushroom sauce
+3327	shellfish and noodles with tomato-based sauce
+3328	stewed salmon
+3329	with breading
+3330	with gravy
+3331	meat loaf made with beef and pork
+3332	veal and pork
+3333	vienna sausages stewed with potatoes
+3334	ground beef and pork with potatoes
+3335	and vegetables including carrots
+3336	and/or dark-green leafy; no sauce
+3337	and vegetables
+3338	excluding carrots
+3339	and dark-green leafy; no sauce
+3340	and vegetables excluding carrots
+3341	shepherd's pie
+3342	and/or dark-green leafy; gravy
+3343	and dark-green leafy; gravy
+3344	and/or dark-green leafy; cream sauce
+3345	white sauce
+3346	or mushroom sauce
+3347	and dark-green leafy; cream sauce
+3348	and/or dark-green leafy; tomato-based sauce
+3349	and dark-green leafy; tomato-based sauce
+3350	and/or dark-green leafy; cheese sauce
+3351	and dark-green leafy; cheese sauce
+3352	and/or dark-green leafy; soy-based sauce
+3353	and dark-green leafy; soy-based sauce
+3354	beef chow mein or chop suey with noodles
+3355	and/or dark-green leafy; mushroom sauce
+3356	and dark-green leafy; mushroom sauce
+3357	stuffed cabbage rolls with beef and rice
+3358	stuffed grape leaves with beef and rice
+3359	pot pie
+3360	dumplings
+3361	stuffed green pepper
+3362	ham or pork
+3363	noodles and vegetables excluding carrots
+3364	pork chow mein or chop suey with noodles
+3365	sweet and sour pork with rice
+3366	lamb or mutton
+3367	and vegetables  including carrots
+3368	stuffed grape leaves with lamb and rice
+3369	stewed rabbit
+3370	venison or deer
+3371	and cheese
+3372	chicken or turkey chow mein or chop suey with noodles
+3373	stuffing
+3374	and dark green leafy; no sauce
+3375	and/or dark green leafy; gravy
+3376	and dark green leafy; gravy
+3377	chicken fricassee
+3378	paella with seafood

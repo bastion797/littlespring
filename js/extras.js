@@ -156,9 +156,11 @@ function porTsp(por){const m=String(por).match(/^(\d+\/\d+|\d+(?:\.\d+)?)\s*(cup
 // words that describe a food without naming it; they don't count against a match
 const NEUW=new Set(['whole','cooked','raw','fresh','plain','regular','prepared','frozen','mixture','homemade','style','unenriched','enriched','boneless','skinless','without','salt','added','ns','nfs','as','to','in','or','type']);
 const NUMRX='(?:\\d+(?:\\.\\d+)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|couple|few|dozen)';
-function spokenWords(ch){return ch.split(/[^a-z0-9']+/).filter(w=>w&&!STOPW.has(w)).map(stem)}
+// Chinese and Japanese don't put spaces between words: each character counts as a word when matching
+const CJKR='\\u3040-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff',cjkS=s=>String(s).replace(new RegExp('(['+CJKR+'])','g'),' $1 '),TOKX=new RegExp("[^a-z0-9'"+CJKR+"]+");
+function spokenWords(ch){return cjkS(ch).split(TOKX).filter(w=>w&&!STOPW.has(w)).map(stem)}
 // split a food name into words once and remember it (main words, words in brackets)
-let FTOK=new Map();function foodTok(low){let T=FTOK.get(low);if(T)return T;const main=low.replace(/\(.*?\)/g,' ').split(/[^a-z0-9']+/).filter(Boolean).map(stem),par=((low.match(/\((.*?)\)/g)||[]).join(' ')).split(/[^a-z0-9']+/).filter(Boolean).map(stem),N=main.filter(w=>!NEUW.has(w));
+let FTOK=new Map();function foodTok(low){let T=FTOK.get(low);if(T)return T;const main=cjkS(low.replace(/\(.*?\)/g,' ')).split(TOKX).filter(Boolean).map(stem),par=cjkS((low.match(/\((.*?)\)/g)||[]).join(' ')).split(TOKX).filter(Boolean).map(stem),N=main.filter(w=>!NEUW.has(w));
  T={N,par,ALL:N.concat(par),raw:/\braw\b/.test(low)?'raw':/\bcrud[oa]s?\b/.test(low)?'crudo':''};FTOK.set(low,T);return T}
 // what most people mean when they say just one word
 const VDEF={rice:'White rice (cooked)',chicken:'Chicken breast',egg:'Egg',eggs:'Egg',toast:'Bread, wheat, toasted',bread:'Whole-grain bread',oatmeal:'Instant oatmeal packet',oats:'Rolled oats (dry)',milk:'2% milk',coffee:'Coffee (black)',pasta:'Pasta (cooked)',steak:'Sirloin steak',fries:'French fries',burger:'Cheeseburger',pizza:'Pizza (cheese)',salmon:'Salmon',potato:'Potato',apple:'Apple',banana:'Banana','scrambled eggs':'Egg, whole, cooked, scrambled','scrambled egg':'Egg, whole, cooked, scrambled'};

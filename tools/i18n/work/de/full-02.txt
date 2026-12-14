@@ -1,0 +1,371 @@
+1395	brown rice cakes
+1396	black pepper
+1397	mixed nuts
+1398	raisins
+1399	pumpkin seeds
+1400	chocolate protein powder
+1401	pear
+1402	light string cheese
+1403	precooked chicken sausage
+1404	lemon wedge
+1405	hot sauce
+1406	almond flour
+1407	raspberries
+1408	coconut oil
+1409	red wine vinegar
+1410	85% lean ground beef
+1411	dill pickles
+1412	mayo
+1413	cucumbers
+1414	tomatoes
+1415	shawarma spice
+1416	fresh herbs (mint, cilantro)
+1417	chopped peanuts
+1418	fish sauce
+1419	chili
+1420	salmon fillets (6 oz each)
+1421	cauliflower
+1422	green olives
+1423	bone-in pork chops (8 oz each)
+1424	sliced almonds
+1425	coconut aminos or tamari
+1426	sesame or avocado oil
+1427	coconut aminos
+1428	ground coriander
+1429	full-fat coconut milk
+1430	guacamole
+1431	fajita seasoning
+1432	no-sugar-added marinara
+1433	pine nuts
+1434	mixed nuts (unsalted)
+1435	boneless skinless chicken breast
+1436	cod or tilapia fillets
+1437	panko breadcrumbs
+1438	small corn tortillas
+1439	mango or 1 cup pico de gallo
+1440	cumin
+1441	corn
+1442	orange
+1443	oregano
+1444	white onion
+1445	whole-wheat bread
+1446	egg whites
+1447	berries
+1448	whole-wheat English muffin
+1449	cheddar
+1450	spinach
+1451	sweet potato
+1452	cottage cheese
+1453	oat flour
+1454	vanilla
+1455	feta
+1456	soy milk
+1457	high-fiber tortilla
+1458	vanilla protein powder
+1459	frozen mango
+1460	matcha powder
+1461	cream cheese
+1462	chives
+1463	cooked chicken breast
+1464	fresh mozzarella
+1465	basil
+1466	balsamic glaze
+1467	edamame
+1468	sesame dressing
+1469	flour
+1470	whole-wheat pitas
+1471	tomato slice
+1472	vegetable broth
+1473	mozzarella
+1474	cooked or sushi-grade salmon
+1475	cooked rice
+1476	soy sauce
+1477	egg noodles
+1478	thyme
+1479	buffalo sauce
+1480	high-fiber tortillas
+1481	blue cheese crumbles
+1482	celery stalk
+1483	romaine
+1484	cooked day-old rice
+1485	oil
+1486	green or brown lentils
+1487	red pepper
+1488	garam masala
+1489	ginger
+1490	tomato sauce
+1491	marinara
+1492	salmon fillets
+1493	jasmine rice
+1494	chicken thighs
+1495	lo mein or spaghetti noodles
+1496	mixed stir-fry vegetables
+1497	oyster sauce
+1498	whole-wheat linguine
+1499	lean ground pork
+1500	chili garlic sauce
+1501	enchilada sauce
+1502	pesto
+1503	ketchup
+1504	Worcestershire sauce
+1505	marsala wine
+1506	chicken broth
+1507	pinto beans
+1508	brown sugar
+1509	rice
+1510	whole-wheat macaroni
+1511	cauliflower florets
+1512	shredded sharp cheddar
+1513	chicken wings
+1514	salt
+1515	celery and carrot sticks
+1516	boneless pork chops
+1517	cod fillets
+1518	panko
+1519	russet potatoes
+1520	pineapple chunks
+1521	ground turkey
+1522	spinach, chopped
+1523	tzatziki
+1524	eggplant
+1525	herbes de Provence
+1526	bean sprouts
+1527	lime juice
+1528	peanuts
+1529	baking soda
+1530	dark chocolate chips
+1531	pineapple
+1532	tuna
+1533	cocoa powder
+1534	air-popped popcorn
+1535	snap peas and carrots
+1536	small whole-wheat pita
+1537	strawberries
+1538	dark chocolate
+1539	frozen bananas
+1540	almond milk
+1541	vanilla Greek yogurt
+1542	all-purpose flour
+1543	sugar
+1544	buttermilk
+1545	melted butter
+1546	instant yeast
+1547	warm milk
+1548	powdered sugar
+1549	refrigerated biscuits
+1550	breakfast sausage
+1551	whole milk
+1552	plain bagel
+1553	bacon
+1554	American cheese
+1555	brioche
+1556	chocolate chips
+1557	whipped cream
+1558	thinly sliced ribeye
+1559	green pepper
+1560	provolone
+1561	hoagie rolls
+1562	white bread
+1563	sourdough
+1564	mayonnaise
+1565	chicken tenderloins
+1566	frozen french fries
+1567	vegetable oil
+1568	honey mustard
+1569	ground beef
+1570	tortilla chips
+1571	refried beans
+1572	sour cream
+1573	pickled jalapeños
+1574	beef hot dogs
+1575	hot dog buns
+1576	chili with beans
+1577	pizza dough
+1578	pizza sauce
+1579	pepperoni
+1580	80/20 ground beef
+1581	brioche buns
+1582	burger sauce or ketchup
+1583	bone-in chicken pieces
+1584	elbow macaroni
+1585	fettuccine
+1586	heavy cream
+1587	spaghetti
+1588	pancetta or bacon
+1589	grated pecorino or parmesan
+1590	lasagna noodles
+1591	Italian sausage
+1592	whole-milk ricotta
+1593	parmesan
+1594	orange juice
+1595	white rice
+1596	chicken breasts
+1597	breadcrumbs
+1598	baby back ribs
+1599	large flour tortillas
+1600	shredded cheese
+1601	large shrimp
+1602	cocktail or tartar sauce
+1603	hot coffee
+1604	chocolate frosting
+1605	pie crusts
+1606	vanilla ice cream
+1607	hot fudge
+1608	maraschino cherry
+1609	chocolate ice cream
+1610	chocolate syrup
+1611	mozzarella string cheese sticks
+1612	Italian breadcrumbs
+1613	popcorn kernels
+1614	coconut or vegetable oil
+1615	fine salt
+1616	zero-sugar beef jerky
+1617	almonds
+1618	tempeh
+1619	farro
+1620	gochujang
+1621	kimchi
+1622	sweet potatoes
+1623	chipotles in adobo
+1624	green bell pepper
+1625	snap peas
+1626	harissa
+1627	salsa verde
+1628	chipotle in adobo
+1629	mango
+1630	jalapeño
+1631	avocados
+1632	whole-wheat penne
+1633	whole-wheat rigatoni
+1634	whole-wheat orzo
+1635	whole-wheat fusilli
+1636	whole-wheat farfalle
+1637	tomato paste
+1638	half-and-half
+1639	shallot
+1640	roasted red peppers
+1641	cubed butternut squash
+1642	onions
+1643	snow peas
+1644	sweet chili sauce
+1645	green bell peppers
+1646	cracked black pepper
+1647	dried red chilies
+1648	cashews
+1649	Szechuan peppercorns
+1650	baby bok choy
+1651	shiitake mushrooms
+1652	fire-roasted tomatoes
+1653	rosemary
+1654	red curry paste
+1655	white miso
+1656	bok choy
+1657	red bell peppers
+1658	orzo
+1659	whole-grain croutons
+1660	blue cheese
+1661	light ranch
+1662	light chipotle ranch
+1663	sesame ginger dressing
+1664	goat cheese
+1665	pecans
+1666	balsamic vinaigrette
+1667	dried cranberries
+1668	sunflower seeds
+1669	lemon tahini dressing
+1670	roasted butternut squash
+1671	walnuts
+1672	apple cider vinaigrette
+1673	arugula
+1674	apple, diced
+1675	diced peaches
+1676	frozen cherries
+1677	pumpkin puree
+1678	pumpkin pie spice
+1679	pear, diced
+1680	ground ginger
+1681	hemp seeds
+1682	plain kefir
+1683	frozen pineapple
+1684	green apple
+1685	frozen strawberries
+1686	frozen peaches
+1687	cold coffee
+1688	frozen blueberries
+1689	diced ham
+1690	chicken sausage link
+1691	fresh dill
+1692	chopped kale
+1693	whole-grain sourdough
+1694	coconut flakes
+1695	cherries
+1696	cacao nibs
+1697	lemon zest
+1698	peaches
+1699	mini chocolate chips
+1700	cashew butter
+1701	lemon, zested
+1702	freeze-dried strawberries
+1703	molasses
+1704	matcha
+1705	white chocolate chips
+1706	carrot, cucumber and pepper sticks
+1707	roasted garlic
+1708	cooked beet
+1709	sun-dried tomatoes
+1710	sliced ham
+1711	gouda
+1712	edamame in pods
+1713	dill pickle spears
+1714	whole-grain crackers
+1715	roasted seaweed
+1716	macadamia nuts
+1717	vanilla frosting
+1718	sprinkles
+1719	M&M candies
+1720	lemons, zested
+1721	poppy seeds
+1722	apples, diced
+1723	cooked chicken
+1724	ham
+1725	ricotta
+1726	olives
+1727	onion rings
+1728	rye bread
+1729	burger sauce
+1730	pickles
+1731	jalapeños
+1732	pepper jack
+1733	chocolate sandwich cookies
+1734	mint extract
+1735	caramel sauce
+1736	flaky salt
+1737	graham cracker crumbs
+1738	sliced peaches
+1739	crispy rice cereal
+1740	marshmallows
+1741	sweetened condensed milk
+1742	evaporated milk
+1743	water
+1744	cold butter
+1745	shredded carrots
+1746	mini marshmallows
+1747	day-old white rice
+1748	char siu or cooked pork
+1749	peas and carrots
+1750	shredded Mexican cheese
+1751	Worcestershire
+1752	hamburger buns
+1753	hot dogs
+1754	cornmeal
+1755	penne
+1756	Alfredo sauce
+1757	frozen mixed vegetables
+1758	potatoes
+1759	ground lamb or beef
+1760	beef broth
+1761	pancake mix
+1762	buttermilk biscuit
+1763	sausage patty
+1764	blue cheese dressing
+1765	deli roast beef

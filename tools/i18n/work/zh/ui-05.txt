@@ -1,0 +1,354 @@
+2187	Goal at
+2188	Goal reached
+2189	Goal reached. Eat whenever you’re ready.
+2190	Goal removed
+2191	Goal set 🎯
+2192	Goal weight
+2193	Goal weight ({x})
+2194	Goal {x}
+2195	Goal {x} {x}
+2196	Goals and calories
+2197	Goals and settings
+2199	Goblet box squat
+2200	Going away? Me → Settings → Vacation mode. Pick your dates (or leave the end open) and every reminder stops, your workout streak is paused instead of broken, and you’ll get one “welcome back” the morning you return
+2201	Going away? Turn off every reminder, pause your workout streak, and get a calm welcome screen instead of to-dos.
+2202	Going to bed and getting up at about the same time, even on weekends, helps energy and mood as much as the hours do.
+2204	Good afternoon
+2205	Good evening
+2206	Good food, no rules
+2207	Good form and safe progress
+2208	Good form isn’t about looking perfect. It’s about the muscle doing the work, safely.
+2209	Good low-carb pick as-is.
+2210	Good morning
+2211	Good morning ☀️
+2212	Good morning! Here’s your night
+2213	Good morning! Last night is saved in Sleep.
+2214	Good night
+2215	Good night! Night mode is on.
+2216	Good night! Tracking your night.
+2217	Good thing {x}
+2218	Good to train today:
+2219	Good-morning screen
+2222	Google Fit, Fitbit or a spreadsheet
+2224	Got it
+2225	Got it. Fill empty meals won’t plan this one
+2227	Gradual increases lower the risk of injury.
+2228	Grain bowl with roasted veggies
+2229	Grains & bread
+2230	Granola bar
+2231	Gratitude journal
+2232	Gratitude note
+2233	Gratitude notes
+2234	Great high-protein, zero-carb pick.
+2235	Great movement week.
+2236	Greek Salad
+2237	Greek Salad with Chicken Souvlaki
+2238	Greek yogurt (nonfat, plain)
+2239	Greek yogurt ({n}%, plain)
+2240	Green Chile Cobb Salad
+2241	Green Curry with Chicken
+2242	Green Curry with Shrimp
+2243	Green Curry with Tofu
+2245	Green beans
+2246	Grilled Sirloin
+2247	Grilled version saves about {n} kcal and {n} g carbs.
+2248	Groceries{x}
+2249	Grocery day
+2250	Grocery list
+2251	Grocery list and pantry
+2252	Grocery list copied
+2253	Grocery list updated
+2254	Grocery list: Select several items at once to check off, uncheck, delete or move to your pantry, and Bought moves everything checked into your pantry.
+2255	Grocery list: tap anywhere on an item to check it off. Checked items stay in place instead of jumping to the bottom.
+2257	Grocery prices and pantry
+2258	Grocery time
+2259	Groggy morning
+2260	Ground flaxseed
+2261	Grow a little every day
+2262	Grow a little every day.
+2263	Grows every {n} hours of meditation. You’re at {x} hours.
+2264	Guide hidden. Find it again in Help.
+2265	Guided warm-up and cool-down
+2266	Guided wind-down routine before bed
+2267	Guilt and pressure
+2268	Gym machine
+2269	Gym machines
+2270	HDL cholesterol
+2272	HR
+2273	Habit builder
+2274	Habit locked in
+2275	Habit removed
+2276	Habit ticked off. Small steps, big changes.
+2277	Habits & health
+2278	Habits on the Today widget (up to {n})
+2279	Habits, feelings, stress and motivation.
+2280	Had no effect
+2281	Hair shedding
+2282	Halal cart chicken over rice (white sauce, hot sauce)
+2283	Halal cart chicken over salad
+2284	Half Chicken with Romesco
+2285	Half a serving
+2286	Half a year
+2287	Half century
+2288	Half forward fold
+2289	Half your water by {n} pm
+2290	Half-kneeling hip flexor stretch
+2291	Hamburger bun
+2292	Hamstring bridge (heels on bench)
+2293	Hands and nails
+2294	Hands on a wall at chest height, body straight, bend elbows to bring your chest in.
+2295	Hands on a wall, one foot back with the heel down and the leg straight. Lean in until the calf stretches.
+2296	Hands on hips, feet hip-width. Draw slow, small circles with your hips, then switch direction.
+2297	Hands on hips, soft knees. Push your hips back with a flat back, then stand tall and squeeze your glutes.
+2298	Hands on the bench, body in one line, lower your chest to the edge.
+2299	Hands raised makes it easier on the back than a floor plank.
+2302	Happens when you open the app. Move the file to Google Drive now and then so it survives a lost phone.
+2303	Happy Bite Lunch Box
+2304	Happy Life Lunch Box
+2306	Happy baby
+2307	Harissa Chicken Crunch Bowl
+2308	Harissa Chicken Crunch Wrap
+2309	Harney & Sons Lemonade
+2311	Harvest Bowl
+2312	Harvest pumpkin
+2313	Having it earlier in the evening, drinking less, and having water too can make the night less disrupted.
+2314	Head and mind
+2315	Head of the lab
+2318	Health Connect and sync
+2319	Health Connect isn’t set up on this phone. Install “Health Connect” from the Play Store, then try again.
+2320	Health Connect remembers when it last read, so it doesn’t re-read everything each time you open the app
+2321	Health care: meds, pain, checkups
+2322	Health records
+2323	Health score
+2324	Health score, habits, nutrients and Sprig’s tips
+2325	Health summary
+2327	Healthy sleep isn’t only about hours. Good quality, a regular schedule, and no untreated sleep problems matter too.
+2328	Heart and circulation
+2329	Heart bench
+2330	Heart rate monitor
+2331	Heart rate monitor disconnected
+2332	Heart-rate readings taken with the camera keep their source
+2333	Heaviest set each workout (
+2334	Heavy flow
+2335	Heavy rain
+2336	Hehe, that tickles!
+2337	Height (cm)
+2338	Height (feet)
+2339	Height (inches)
+2340	Help covers everything new, with “Show me” for each.
+2341	Help from Sprig’s friend
+2343	Help right now
+2344	Help right now, in Mind › Mood and on the Food log: check whether you’re really hungry, ride out a craving, calm stress, get back on track after a rough day, or wind down when you can’t sleep. Write down your why to see it when you need it.
+2345	Help → Send feedback (or tap Dewey). Pick what it’s about, write a few words, and it opens your email with the app version and phone details filled in, so problems are easy to fix
+2346	Help → Send feedback or report a problem, or tap Dewey.
+2347	Help → Troubleshooting: keyboard shows what the phone reports, in case it still misbehaves
+2348	Help → the top card (on the web, PC, Mac, Linux or iPhone).
+2349	Help → “Move Dewey back to the top right” puts him back.
+2350	Helped sleep
+2351	Here Littlespring runs as a web app. Workouts, food, meal plans, sleep and mood logs, Dewey, Sprig’s garden and Sync all work the same. These only work in the Android app:
+2352	Here’s how CBT therapists suggest working with it.
+2353	Here’s the part most apps skip. Your body isn’t a simple calculator.
+2354	Here’s your month at a glance.
+2355	Here’s your new routine. Tap <b>Start workout</b> when you’re ready and I’ll guide every set.
+2356	Hi! Add something quick, or ask me for help.
+2357	Hi! Look how much your garden has grown!
+2358	Hi! Tap me anytime.
+2359	Hi, I’m Dewey, Sprig’s friend!
+2360	Hi, Sprig!
+2361	Hide link code
+2362	Hide note text until I tap it
+2363	Hide numbers on widgets
+2364	Hide the guide
+2365	Hide this tip
+2366	Hide {x} (use a + button instead)
+2367	High (stage {n})
+2368	High contrast (stronger text and outlines)
+2369	High protein
+2370	High-sugar days haven't hurt your next-day energy so far.
+2371	Hip circles
+2372	Hip thrust (back on bench)
+2373	Hips & Hamstrings Stretch
+2374	Hit my macros
+2375	Hit your daily protein target on {x} days
+2376	Hit your daily protein target once
+2377	Hit your daily step goal on {x} days (they don’t need to be in a row)
+2378	Hit your daily step goal once
+2379	Hit your daily water goal on {x} days (not necessarily in a row)
+2380	Hit your protein goal
+2381	Hit your step goal on {n} days
+2382	Hit your water goal and Sprig waters the garden.
+2383	Hit your water goal on {n} days
+2384	Hit your weekly workout target {x} weeks in a row
+2385	Hit {x} g protein on {n} days
+2386	Hoarse voice
+2387	Hold a dumbbell at your side, hold a wall with the other hand, rise onto toes, lower slowly.
+2388	Hold for
+2389	Hold me or tap me if you need help!
+2390	Hold on to this one. Write down what made today good.
+2391	Hold still… {x}s
+2392	Hold the bench for balance, drop the back knee straight down, torso upright.
+2393	Hold to end night mode
+2395	Holding as long as possible
+2396	Holiday hustle
+2397	Home Screen
+2398	Home cook
+2400	Home is calmer: one suggestion at a time (like What’s new, a calorie check or new badges), and “Not now” brings up the next. Health score and the mood card now start hidden (turn them back on in Customize Home), and the Android app no longer asks you to share a backup it already saves by itself.
+2401	Home rearranged. Hold and drag any card to move it again
+2402	Home screen widgets and “Say it”
+2403	Home, your garden, settings and Help always stay.
+2404	Home-screen widgets
+2405	Home-screen widgets (Android app)
+2406	Homestyle Herb Rice
+2407	Honest Kids Apple Juice Drink
+2408	Honey stirred into tea
+2409	Honey, syrup and table sugar added to food all count as added sugar.
+2410	Horizon Organic Lowfat Milk
+2411	Horseradish Remoulade
+2412	Hot & Sour Soup
+2413	Hot & Sweet Chicken Sandwich
+2414	Hot & Sweet Tender Dog
+2415	Hot Cocoa
+2416	Hot Honey
+2417	Hot Honey Sausage Pizza
+2418	Hot Maple Chile Sauce
+2419	Hot Maple Wings
+2420	Hot days lift your mood ({x} vs {x} out of {n}).
+2421	Hot flashes
+2422	Hot nights haven’t cut your sleep so far.
+2423	Hot-air balloon
+2424	Hours slept
+2425	How are you feeling today? A one-tap mood check helps Littlespring spot patterns.
+2426	How are you today?
+2427	How did it go?
+2428	How does alcohol affect the second half of the night?
+2429	How does alcohol usually affect sleep?
+2430	How filling a food is (calories per gram)
+2431	How habits form
+2432	How hard is “moderate”? You don’t need a heart rate monitor to find out.
+2433	How hard it felt:
+2434	How hungry is your body?
+2435	How hungry you felt yesterday
+2436	How it counts:
+2437	How it felt
+2438	How it went
+2439	How long before bed
+2440	How long can a workout be?
+2441	How long it takes
+2442	How long?
+2443	How many days a week of strength work do the guidelines suggest?
+2444	How many workouts a week sounds doable?
+2445	How much do they help? Quite a bit.
+2446	How much sleep do sleep experts recommend for adults?
+2447	How much sleep you need
+2448	How much water do you really need? Less of a fixed number than you’d think.
+2449	How much? ({x})
+2450	How muscles and hearts get fitter, and how to train safely.
+2451	How muscles get stronger
+2452	How often
+2453	How often does it happen?
+2454	How often should a beginner train?
+2455	How recovered each muscle is
+2456	How rested do you feel? ({n} exhausted, {n} great)
+2457	How should I plan your meals? Pick what matters most.
+2458	How sleep works, and calming your body and mind.
+2459	How slow?
+2460	How strong is it now?
+2461	How strong is the craving?
+2462	How things have been since the last visit
+2463	How to earn XP
+2464	How to install it on a phone
+2465	How to surf
+2466	How you feel, a new medicine, anything to tell your doctor
+2467	How you feel, sleep and move
+2468	How's your body today?
+2469	Howling desert wind
+2470	How’s your energy this morning?
+2471	Hub › Overview shows what you did a year ago today (or six months or four weeks ago).
+2472	Hub → Challenges.
+2473	Hub → Overview
+2474	Hub → Overview → Dewey’s lab notebook.
+2475	Hub → Overview → Health Connect.
+2476	Hub → Overview → Import / Export.
+2477	Hub → Overview → Track a walk. Or tap the Walking ring on Home to add minutes.
+2478	Hub → Overview.
+2479	Hub → Stats & reports.
+2480	Hub → Vitals.
+2481	Hub: stats, challenges, vitals, walks and your phone’s health data.
+2482	Hub’s timeline shows where each day’s steps came from, plus the total the lifetime step badges count.
+2484	Huge, instant changes
+2485	Hundreds of exercises have GIFs showing exactly how to do them.
+2486	Hunger and eating slowly
+2487	Hunger checks and cravings
+2488	Hunger checks and cravings you rode out in Help right now.
+2489	Hunger hormones
+2490	Hungry, or something else? (quick check)
+2491	Hungry, or something else? Quick check
+2492	Hungry? Quick check
+2493	Hydration habit
+2494	Hydration master
+2495	Hydration pro
+2496	I believe in you!
+2497	I couldn’t find a routine for that mix. Try a little more time, or different equipment.
+2498	I couldn’t find anything to log in that. Try again, or save it as a note.
+2499	I did it
+2500	I enjoyed my lunch
+2501	I finished {n} h ago
+2502	I had a big lunch, so I’ll have a lighter dinner
+2503	I had a big lunch, so today is ruined
+2504	I have a backup to restore
+2505	I have a link code
+2506	I have to
+2507	I keep this at home
+2508	I keep {x} at home
+2509	I love how calm I feel after a walk
+2510	I love your {x}. Good choice!
+2511	I opened… then tapped…
+2512	I sit at a desk on weekdays. Remind me to move.
+2513	I want to be healthier
+2514	I went out
+2515	I wonder what we’ll plant next…
+2516	I wrote it down
+2517	I wrote up your week in three lines, plus one small goal for next week.
+2518	Ice cream
+2519	Ice lanterns
+2520	If I finish lunch, then I’ll walk around the block
+2521	If a move hurts, try a smaller range, a lighter weight, or an easier version. Littlespring’s pain-friendly options swap in gentler moves.
+2522	If an exercise picture doesn’t load on a weak signal, it tries again by itself, then shows a tap-to-retry box.
+2523	If private voice isn’t available, use Google’s online voice (your audio goes to Google)
+2524	If sleep is hard, the best-studied fix isn’t a pill or a gadget. It’s a set of skills.
+2525	If something hurts, log it and workouts go easier on it.
+2526	If stress or worry gets in the way of daily life, makes you avoid things, or seems always there, it may be time to talk to a professional.
+2527	If the food can’t be matched, save what you said as a note in your food log and fix it later.
+2528	If the food database is busy, the app now says so instead of showing nothing.
+2529	If things feel too heavy,
+2530	If you change how often you cook, add the cook-day reminder again and delete the old one.
+2531	If you don’t know where to begin, a primary care provider can do a first mental health check and refer you to a specialist, like a psychologist, social worker or psychiatrist.
+2532	If you drink
+2533	If you drink, log it in Littlespring this week and look at your sleep the same night in Connections.
+2534	If you ever forget your passcode, this code is the
+2535	If you ever forget your passcode, this code is the <b>only</b> other way in. Write it down and keep it somewhere safe, away from your phone.
+2536	If you have a mental or physical health condition, talk with your health care provider first, and tell any teacher about it.
+2537	If you still want it, have some: on a plate, sitting down, slowly. A craving you enjoy is just food, no guilt.
+2538	If you’re not sure where to start, who can do a first mental health check?
+2539	If you’re sore, mark a rest day in Train and go for an easy walk instead.
+2540	If-then plans
+2541	Ignoring mistakes
+2542	Imaging or scan
+2544	Imperial: lb, ft, miles
+2545	Import a copy
+2546	Import from Samsung Health, Google Fit, Fitbit or a file
+2547	Import from other apps, or export a CSV
+2548	Imported. Unlock with that copy’s passcode.
+2549	In Safari, tap <b>Share</b> ⬆️, then <b>Add to Home Screen</b>, then <b>Add</b>.
+2550	In Samsung Health, tap ☰ or your profile, then ⚙ Settings.
+2551	In Spanish, every recipe’s ingredients and steps are translated, and grocery items too.
+2553	In a set of experiments, people who were encouraged to be self-compassionate after a failure studied longer for the next test and were more motivated to fix a weakness than people who weren’t.
+2555	In a study with smokers, a short urge-surfing lesson didn’t make the urges weaker. But a week later, those who learned it were smoking fewer cigarettes than the others.
+2556	In a web browser, Littlespring can’t encrypt what it saves the way the Android app does: your browser and device protect it. For health data, the Android app is the safer place.
+2558	In bed
+2559	In bloom
+2560	In progress
+2563	In the evening Sprig gives tomorrow’s forecast: one line about tomorrow based on your own patterns.
+2564	In the experiments, what did self-compassion lead to?
+2565	In the garden, Dewey takes on the garden’s lighting like Sprig does
+2566	In the garden, Dewey talks about what you tapped in proper sentences: “Oh, that’s your badge, “First Workout”!”, “That’s your Floss plant! It grows every week you keep that habit.”

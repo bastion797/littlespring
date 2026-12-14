@@ -1,0 +1,380 @@
+473	Permita notificações para receber lembretes enquanto o Littlespring estiver aberto em uma aba. O app Android envia mesmo quando está fechado.
+474	Permita o microfone para usar a voz.
+475	Permita o microfone para usar a voz. Nada é gravado nem salvo.
+476	Permita “Atividade física” para que o Littlespring conte seus passos em segundo plano.
+477	Pasta de amêndoa
+478	Leite de amêndoa (sem açúcar)
+479	O leite de amêndoa baixa para cerca de {n} kcal e {n} g de carboidratos.
+480	Quase lá
+482	Já tem poucos carboidratos. Dispense o vinagrete ({n} kcal).
+483	Alterne Corpo inteiro A e B
+484	Alterne as pernas em um ritmo constante.
+485	Sempre confira os rótulos você mesmo: receitas e produtos podem mudar, e eu posso deixar passar um ingrediente.
+486	Música ambiente
+487	Música ambiente desligada
+488	Música ambiente ligada
+489	Volume da música ambiente
+490	Música ambiente: música suave e sons da natureza que mudam com a estação e a hora do dia, iguais em todas as abas. Ligue com o botão de música na barra superior ou em Eu › Ajustes › Aparência e layout.
+491	Academia Americana de Dermatologia: protetor solar
+492	Academia Americana de Oftalmologia: tempo de tela e seus olhos
+493	Associação Odontológica Americana: escovar os dentes
+496	Ainda não há um app para iPhone.
+497	Uma ideia
+499	Um plano de {n} semanas, {n} sessões curtas por semana (cerca de {n} minutos). Ele avança quando sua dor fica baixa e recua quando ela piora. Fale com seu médico antes se a dor for forte, nova ou vier com dormência ou fraqueza.
+500	Uma sequência de {n} semanas de treino
+501	E toda semana, o seu resumo da semana junta tudo em um só lugar.
+502	E aqui vai a melhor notícia das diretrizes mais novas.
+503	E se algum dia parecer urgente, a ajuda está a uma ligação ou mensagem de distância.
+504	E as pessoas não perceberam que isso estava acontecendo.
+505	E os platôs? Acontecem com todo mundo.
+506	E este é o meu jardim! Você ganha 🍃 folhas usando o app e gasta com decorações.
+507	E o que as diretrizes dizem agora?
+508	E a hora em que você caminha também pode fazer diferença.
+515	App Android (versão mais nova): um novo widget de uma linha na tela inicial com Água, Registrar comida, Sons para dormir e Caminhada.
+516	App Android (atualize para a versão mais nova): sons para dormir, meditação e ioga continuam tocando quando você sai do app ou desliga a tela, com um player na aba de notificações e na tela de bloqueio.
+517	Versão do app Android
+518	App Android com contador de passos em segundo plano e registro de caminhadas
+519	App Android {x}{x}
+520	App Android: Fale e Hora de dormir no widget Hoje abrem o app toda vez, e esperam você desbloquear se o bloqueio do app estiver ligado.
+522	App Android: os lembretes não aparecem na tela de bloqueio, então o nome de um remédio ou hábito não fica à vista de quem pegar seu celular bloqueado. Eles aparecem normalmente depois que você desbloqueia. Você pode desligar isso em Eu › Ajustes › Notificações.
+523	App Android: contagem de passos, detecção de sono, caminhadas registradas, o resumo da noite e os números dos widgets agora também são criptografados. O Health Connect continua só de leitura, e o que ele traz é criptografado como todo o resto.
+524	App Android: a folha do widget Barra rápida não estica mais quando você muda o tamanho.
+525	App Android: o widget Hoje registra água, seus hábitos, humor e peso direto na tela inicial, sem abrir o app.
+526	App Android: o botão Atualizar agora também procura uma nova versão do Android e oferece instalar ali mesmo, sem você precisar procurar em Eu.
+527	App Android: os widgets ganham cartões creme aconchegantes, e o widget do Sprig tem suas próprias poses descansando, piscando e com sono.
+528	App Android: o treinador de voz do treino agora fala (antes ficava mudo).
+529	App Android: seus dados de saúde não são mais copiados para o backup automático na nuvem do Android. Use o backup criptografado ou a sincronização do próprio Littlespring.
+530	Navegador Android
+531	Extras do Android
+533	Android, web app instalado
+535	Android: widget na tela inicial com adição rápida
+536	Android: sem espaço vazio acima do teclado
+537	Android: lê passos, peso, sono, frequência cardíaca e mais do Health Connect
+538	Android: a caixa onde você digita sobe acima do teclado mesmo quando o celular não informa o tamanho do teclado
+539	Android: o registro de comida por voz voltou a funcionar
+540	Android: a voz vira texto no seu celular, então nada do que você diz sai dele
+541	Android: o tempo de “ficar desbloqueado” foi corrigido, e o bloqueio não pode mais ser pulado saindo enquanto a tela de digital ou PIN está aberta
+542	Campo dos bichinhos
+543	Círculos com os tornozelos
+544	Tornozelos e pés
+545	Annie's Organic Cheddar Bunnies
+546	Outra ideia
+547	Mais um
+548	Exercícios de abdômen anti-rotação e anti-arqueamento que protegem as costas.
+549	Qualquer CSV:
+550	Qualquer quantidade de atividade moderada a vigorosa agora conta.
+551	Alguma alergia alimentar, ou comidas que você nunca come? Vou deixá-las fora do seu plano de refeições.
+552	Qualquer refeição
+553	Alguma dor hoje? Toque em cada área que dói e depois dê uma nota.
+554	Há proteínas que você prefere evitar? Vou deixá-las fora do seu plano de refeições.
+555	Qualquer loja
+556	A qualquer hora hoje
+557	Qualquer ano
+558	Algo mais atrapalhou?
+559	Mais alguma coisa?
+560	Mais alguma coisa? ex.: cogumelos, coco
+561	O que estiver na sua cabeça
+562	O que estiver na sua cabeça hoje
+563	Algo que pareceu estranho, ou que foi bem
+564	Alguma parte que costuma ficar dolorida? Escolha alguma, ou nenhuma.
+565	Algo que você percebeu
+566	Algo que você quer lembrar
+567	O que você quiser, no horário e nos dias que escolher.
+568	Algo que você gostaria de ter mais?
+569	Bloqueio do app
+570	Bloqueio do app e backup criptografado
+571	Bloqueio do app e tela de carregamento
+572	O bloqueio do app precisa da versão {n} do app Android. Atualize antes em Eu → Sobre.
+573	Bloqueio do app desligado
+574	Bloqueio do app ligado
+575	O bloqueio do app fica desligado. Ligue quando quiser em Eu › Ajustes.
+576	O tempo do bloqueio do app agora é salvo de verdade
+577	Atualização do app disponível
+578	Atualizações do app
+579	Versão do app
+581	Aparência e layout
+582	Apple Health, contagem de passos, bloqueio do app e o widget da tela inicial por enquanto só existem no app Android.
+583	Data da consulta apagada
+584	Resumo para a consulta
+585	Resumo para a consulta com seu médico
+586	Áreas para descobrir
+587	Círculos com os braços
+588	Braço esticado, puxe os dedos para trás com cuidado, depois para baixo. Sem dar trancos.
+589	Braços e ombros
+590	Braços abertos na altura dos ombros. Círculos pequenos para frente, aumentando, depois troque a direção na metade.
+593	Volta no quarteirão
+594	Organize o Início do seu jeito
+595	Organizar abas
+596	Arte e palavras
+598	Pizza de rúcula
+599	Salada de rúcula
+600	Como arquivo de texto
+601	Com a frequência que combina com o seu tipo de cabelo.
+602	Conforme você perde peso, seu corpo gasta menos energia, então o progresso fica mais lento. Algumas semanas estáveis não significam que parou de funcionar. Ganhos de força, medida da cintura e energia também contam como progresso.
+603	Peça um novo link para ver as atualizações.
+604	Peça frango sobre salada com carne extra e pouco molho branco: cerca de {n} kcal, {n} g de carboidratos.
+605	Peça metade do molho.
+606	Peça no estilo wrap de alface ou como salada: cerca de {n} kcal.
+607	Peça sem xarope de açúcar e com um pouco de leite: cerca de {n} kcal.
+608	Peça como bowl, sem tortilhas.
+609	Peça o molho branco à parte.
+610	Pedir ajuda é uma habilidade, não uma fraqueza. Vamos deixar isso um pouco mais fácil.
+611	Pede sua digital, rosto ou PIN do celular quando você abre o Littlespring.
+612	Pergunta quando você abre o app, para que ninguém mais veja seus dados de saúde neste celular. Desmarque se preferir não usar. Você pode mudar quando quiser em Eu › Ajustes.
+613	Pelo menos {n}
+614	Pelo menos {n} caracteres. Algumas palavras que você vai lembrar (como “chaleira azul às terças”) são fortes e fáceis.
+615	À noite, o Sprig mantém seu estágio de crescimento no Início (Folhudo continua Folhudo) e descansa em silêncio em vez de voltar para a primeira aparência.
+616	À noite, o Sprig dorme no seu próprio estágio de crescimento: Semente, Broto, Folhudo, Botão e Florido têm cada um uma touca de dormir, uma manta aconchegante e uma animação de respiração lenta, no Início e no jardim.
+618	Nesse ritmo, sua meta está a mais de {n} anos de distância.
+619	Nesse ritmo: {x}
+620	No seu ritmo atual ({x} {x}/semana) você vai chegar a {x} {x} por volta de {x}.
+621	Na próxima refeição, encha metade do prato com legumes ou comece com uma salada ou sopa de caldo. Depois use Saciedade por caloria no registro de refeições para comparar alimentos.
+622	Comeu em um restaurante? Abra <b>Comer fora</b> para encontrar o prato.
+623	Anexe suas capturas de tela no e-mail
+624	Au Jus
+625	O backup automático falhou:
+626	Backup automático salvo em
+627	O preenchimento automático vai planejar qualquer refeição
+628	O preenchimento automático vai planejar refeições que combinam com sua forma de comer
+629	Backups automáticos criptografados no Google Drive
+630	Sono automático desligado
+631	Registro automático do sono
+632	Registro automático do sono, widget da tela inicial e atalhos
+633	Caminhadas automáticas desligadas
+634	Backups semanais automáticos não estão disponíveis. Use <b>Compartilhar backup</b> em Eu e salve o arquivo em Arquivos ou no iCloud Drive.
+635	Colheita de outono
+636	Ciclo médio de {x} dias · menstruação de {x} dias, a partir das suas últimas {x} menstruações.
+637	Média dos últimos {n} registros
+638	Rolinho de abacate
+639	Pizza de frango BBQ
+640	Sanduíche de frango crocante BBQ
+641	Porco BBQ
+642	Sanduíche de porco BBQ
+643	Sanduíche de porco BBQ no pão sem glúten
+644	Asinhas BBQ
+645	Molho barbecue
+647	Babaganuche
+648	Minicenouras
+649	Cuidado e mobilidade das costas
+650	De volta depois de uma pausa de {n} semanas
+651	Cuidado com as costas
+652	Cuidado com as costas e registro de dor
+653	Voltar durante uma sessão de ioga ou meditação pergunta antes de encerrar
+654	Costas retas contra a parede, joelhos sobre os tornozelos, desça só até onde for confortável.
+655	De volta ao rodízio
+656	Joelho de trás apoiado em algo macio, joelho da frente sobre o tornozelo. Erga o peito e leve o quadril para frente com cuidado.
+657	De volta aos trilhos
+658	Conectado de novo
+659	Dor nas costas
+660	Ioga para aliviar as costas
+661	De volta aos pesos
+662	Voltar para a tela noturna
+663	De volta à rotina de sempre
+664	Fazer backup do Littlespring
+665	Fazer backup automaticamente
+666	Fazer backup agora
+667	Fazer backup ou restaurar
+668	Faça backup dos seus dados de vez em quando!
+669	Voltar funciona do jeito que você espera
+670	Costas, parte de trás dos ombros e bíceps. Ótimo para a postura.
+671	Força amiga das costas
+672	Cuidado com as costas · Semana
+673	Som de fundo
+674	Backup copiado. Cole em algum lugar seguro.
+675	Senha do backup
+676	Backup restaurado
+677	Backup salvo em
+678	Backup salvo em Downloads
+679	Backup compartilhado
+680	Backup em
+681	Backups e exportações, licença MIT.
+682	Os backups agora estão trancados
+683	Os backups podem ser trancados com uma senha: cada arquivo de backup passa a ser criptografado, e restaurar um pede a senha. O Início lembra você uma vez por mês se a sincronização ou os backups automáticos não estiverem guardando uma cópia.
+685	Backups, qualidade do sono, gráficos tocáveis e lembretes
+686	Cheeseburger com bacon
+687	Cheeseburger duplo com bacon
+688	Macarrão com queijo e bacon
+690	Pesadelo
+691	Datas das medalhas no jardim
+692
+693	Passeio das medalhas
+694	Medalhas e recompensas do jardim mostram o dia real em que você as ganhou. Restaurar um backup ou importar dados de saúde devolve cada recompensa com a data original.
+695	Medalhas e níveis
+696	As medalhas mantêm seus nomes criativos, com exatamente o que as conquista em letras menores embaixo, também em Conquistadas recentemente e Quase lá.
+697	Medalhas · {x} de {x}
+698	Medalhas, níveis e sons
+699	Bagel com pasta
+700	Bagel fino
+701	Bagel com cream cheese
+702	Mini cupcakes da Baked by Melissa
+703	Trave de equilíbrio
+704	Equilíbrio ao longo do tempo
+705	Pensamentos equilibrados são precisos e deixam espaço para o próximo passo.
+706	Vinagre balsâmico
+707	Pedacinhos de biscoito de pudim de banana da Magnolia Bakery
+708	Pizza de frango barbecue
+709	Batata frita barbecue
+710	Leitura de código de barras, Licença Apache {n}
+711	Correções no leitor de código de barras
+712	Leitura de código de barras em todo lugar, eventos sazonais e um resumo de domingo
+714	Seja gentil com você
+715	Seja específico
+716	Feijões e lentilhas
+717	Feijão ou lentilha
+718	Supere um recorde pessoal
+719	Supere um peso ou número de repetições que você já fez e isso aparece aqui.
+720	Supere seu melhor em um exercício {x} vezes
+721	Na cama às {x}
+722	Dormir – acordar
+723	Hora de dormir e de acordar
+725	Hora de dormir para o Dewey e o Sprig
+726	A hora de dormir está chegando, às {x}. Deixe as telas de lado e experimente ioga para dormir ou a respiração {n}-{n}-{n}.
+727	Da hora de dormir à hora de acordar, a cada noite
+728	Ioga para relaxar antes de dormir
+729	Ioga para dormir
+730	Ioga ou respiração para dormir
+731	Carne com brócolis
+732	Espetinho de carne
+733	Carne com brócolis
+734	Carne ou bife
+735	Cerveja ({n} oz)
+736	Salada de beterraba com queijo de cabra
+737	Salada de beterraba com iogurte de tahine
+738	Antes de um treino, qual aquecimento combina melhor com as pesquisas?
+739	Antes das {n} PM
+740	Antes, {x}
+741	Começar · {x} min
+743	Pimentão
+744	Pertencem aos seus donos. O Littlespring não tem ligação com eles nem é endossado por eles.
+745	Cantinho do banco
+746	Banco levemente inclinado, empurre para cima e um pouco para trás.
+747	Banco inclinado, peito apoiado nele, puxe os dois halteres em direção ao quadril.
+748	Subida no banco (ritmo constante)
+749	Banco na vertical, costas apoiadas, empurre acima da cabeça sem arquear.
+750	Banco na vertical, um halter nas duas mãos, desça por trás da cabeça.
+751	Além das horas, o que mais deixa o sono saudável?
+752	Melhores amigos
+753	Melhor para dormir
+754	Mais repetições
+755	Melhor série
+756	O ideal: sente-se em silêncio por {n} minutos, braço na altura do coração, faça {n} medições com um minuto de intervalo. A frequência cardíaca em repouso é melhor medida logo ao acordar.
+757	Sono melhor a noite toda
+758	Melhor juntos
+760	Almoços grandes não diminuíram sua energia à tarde até agora.
+761	Telas grandes e música
+762	Telas grandes: painel Hoje e cena lateral
+763	Dia de muitos passos
+764	Dias de muitos passos não ajudaram seu sono até agora.
+765	Árvore grande
+766	Sprig maior, balões que cabem
+767	Maior carga:
+768	Maior carga: <b>{x}</b>.
+769	Passeio de bicicleta
+770	Aquecimento na bicicleta, depois pernas e glúteos.
+771	Perdigueiro
+772	Comedouro de pássaros
+773	Ninho de passarinho
+774	Balões de aniversário
+775	Feijão preto
+776	Feijão preto
+777	Bexiga e ciclo
+778	Vagem tostada com amêndoas
+779	Bloqueando capturas de tela de prontuários
+780	Pressão arterial
+781	Pressão arterial (mínima)
+782	Pressão arterial (máxima)
+783	Pressão arterial e frequência cardíaca
+784	Medir a pressão pelo menos uma vez por ano.
+785	Pressão arterial ao longo do tempo
+786	Pressão arterial, frequência cardíaca e resultados de exames
+787	Tipo sanguíneo
+788	Arco florido
+789	Balanço florido
+790	Salada de queijo azul e pecã
+792	O Bluetooth não está disponível neste navegador. Use o Chrome no Android.
+793	Visão embaçada
+794	Bife do Bobby Flay
+795	Salada de cítricos e queijo azul do Bobby Flay
+796	Sanduíche de peru da mercearia
+797	Detetive do corpo
+798	Gordura corporal
+799	Medidas corporais
+800	Escaneamento corporal
+801	Peso corporal
+802	Peso corporal ao longo do tempo
+803	Corpo → Cuidados → Resumo para a consulta.
+804	Corpo → Cuidados → Exames de rotina.
+805	Corpo → Cuidados → Como está seu corpo hoje?
+806	Corpo → Cuidados → Resultados de exames, ou Central → Sinais vitais.
+807	Corpo → Cuidados → Prontuários → abra um registro → Ler este registro.
+808	Corpo → Cuidados → Prontuários.
+809	Corpo → Cuidados.
+810	Corpo → Dor.
+811	Corpo → Fotos.
+812	Corpo → Autocuidado.
+813	Corpo → Sono
+814	Corpo → Sono → Sons para dormir
+815	Corpo → Sono → Sons para dormir.
+816	Corpo → Sono → Alarme inteligente e ronco → Som do alarme e Vibrar.
+817	Corpo → Sono → Alarme inteligente e ronco → Som do alarme.
+818	Corpo → Sono → Alarme inteligente e ronco → Iniciar modo noturno.
+819	Corpo → Sono → Alarme inteligente e ronco.
+820	Corpo → Sono → Iniciar modo noturno.
+821	Corpo → Sono → Seus horários de sono.
+822	Corpo → Sono → a lista de noites. Use ‹ e › ou escolha um mês.
+823	Corpo → Sono. Toque no lápis de qualquer noite para mudá-la, até as que vieram do celular.
+824	Corpo → Peso → Mais medidas.
+825	Corpo → Peso.
+826	Corpo → Peso. Aparece quando sua média chega ao peso desejado.
+827	Corpo → Ioga
+828	Corpo → Ioga.
+829	Corpo: peso, sono, ioga, dor, cuidados e fotos.
+830	Corpo inteiro com peso do corpo
+831	Inferiores e abdômen com peso do corpo
+832	Rápido com peso do corpo {n}
+833	Superiores e costas com peso do corpo
+834	Dobradiça de quadril com peso do corpo
+835	Molho à bolonhesa com fusilli sem glúten
+836	Asinhas desossadas de soja e alho ({n} unidade)
+837	Folhas bônus no jardim
+838	Marque quando puder e depois adicione a data no Littlespring.
+839	Marcado para
+840	Marcado para hoje
+841	Marcado: {x}, {x}
+842	O tédio muitas vezes parece fome. Uma caminhada curta, uma música ou mandar mensagem para um amigo podem resolver a mesma vontade.
+843	Comprado na loja por {x} 🍃
+845	Meditação com tigela
+846	A tigela cantando ao redor da borda
+847	Tigelas perto do riacho
+848	Tigelas para dormir
+850	Respiração quadrada
+851	Respiração quadrada {n}-{n}-{n}-{n}
+853	Ventilador de caixa
+854	Quadrada {n}-{n}-{n}-{n}
+855	Névoa mental
+856	Costela bovina braseada
+857	Flocos de farelo
+858	Produtos de marca do Open Food Facts, um banco de dados de alimentos gratuito e público. Só as palavras da sua busca e a loja que você escolhe são enviadas.
+859	Robalo com molho mojo de laranja
+860	Pão de trigo torrado
+861	Os detalhamentos deixam você explorar movimento, comida, corpo, mente e hábitos. Toque em qualquer um para abrir.
+862	Burrito de café da manhã
+863	Respire e relaxe
+864	Inspire
+865	Inspire em {n}, expire em {n}. Expirações mais longas costumam acalmar.
+866	Inspire devagar. Expire por mais tempo do que inspirou.
+867	Inspire, dois, três, quatro · Segure, dois, três…
+868	Expire
+869	Expire na parte difícil de cada movimento e não prenda a respiração.
+870	Respire comigo
+871	Respire, descanse, reflita
+872	Guia de respiração
+874	Respiração para se acalmar
+875	Brisa pelos arbustos
+877	Café coado
+878	Asinhas Buffalo do Brick
+879	Salada Caesar do Brick
+880	Tiras de frango do Brick
+881	Batata frita do Brick
+882	Salada grega do Brick
+883	Salada da casa do Brick

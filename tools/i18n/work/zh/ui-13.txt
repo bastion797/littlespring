@@ -1,0 +1,233 @@
+5208	Tap him while he sleeps and he half-wakes, mumbles and dozes off again
+5209	Tap items to select them.
+5210	Tap me if you need help!
+5211	Tap me in the corner, then pick where you’d like my help: trainer, nutritionist, meditation teacher, self-care guide or statistician.
+5212	Tap me to add things quickly, or for help. Hold and drag me to move me anywhere.
+5213	Tap one to see what changed.
+5214	Tap poses below to add them.
+5215	Tap something in the garden and Dewey pops up at the bottom to tell you about it: what it is, how you earned it and how it grows
+5216	Tap sounds below to start a mix
+5217	Tap the <b>Water</b> ring any time to add a glass. I’ll also ask you on Home now and then.
+5218	Tap the <b>Water</b> ring to add a glass.
+5219	Tap the Water ring on Home
+5220	Tap the Water ring on Home.
+5221	Tap the area and get a gentle flow that avoids straining it.{x}
+5222	Tap the day it started on the calendar below, pick the flow, and Littlespring works out the rest. The more periods you log, the better the predictions.
+5223	Tap the face that fits today.
+5224	Tap the face that fits today. Over time I’ll show what lines up with your better days.
+5225	Tap the mic and say something like “two eggs, a banana and a black coffee” or “halal chicken over salad.”
+5226	Tap the 🎤 on your keyboard to dictate instead.
+5227	Tap things in the garden
+5228	Tap to add again
+5229	Tap to check off today’s habits.
+5230	Tap to log the whole meal
+5231	Tap to talk
+5232	Tap “Finish day” in the food log
+5233	Tap “Finish day” in the food log on {x} days
+5234	Tap “Show me” and I’ll point at it.
+5235	Tap ☆ on any entry to pin it as a pivotal moment and give it a name. Highlights shows your big moments as a timeline.
+5236	Tap ☆ on any note, workout or gratitude day to pin it as a pivotal moment. Your big moments collect here as a timeline to look back on.
+5237	Tap ✓ when you eat a meal and it’s added to your food log. Tap ×{n} to change servings.
+5238	Tap 🏠 on any grocery item, or add them here.
+5239	Tap 👍 😐 or 👎 after each exercise to fill this in.
+5240	Tapping Log next to breakfast, lunch or dinner on Home now opens Eat › Food log with that meal already picked in Add food, ready to search, scan or say what you ate.
+5241	Tapping a badge stone on the badge walk now shows the date you earned it.
+5242	Tapping a button no longer makes the page blink: the fade-in only plays when you open a page, not every time something on it changes.
+5243	Tapping a meditation sound plays a short preview, and you can add or remove sounds while it plays.
+5245	Taps here are added when you open Littlespring
+5246	Target ({x})
+5247	Target hit
+5248	Tea Bag
+5249	Teach your core to protect your back.
+5252	Tejas Turkey Sandwich
+5253	Tell the app what’s in your fridge and it finds recipes.
+5254	Tell the personal trainer “Something hurts today” and he swaps just today’s moves that load that spot for gentler ones.
+5255	Temple calm
+5256	Ten down
+5258	Tender breasts
+5259	Tense every muscle hard
+5260	Teriyaki sauce
+5261	Test error from the debug panel
+5262	Test name
+5263	Test notification failed:
+5264	Test notification in {n} s · permission
+5265	Test the look
+5266	Test the phone
+5267	Test tone failed:
+5268	Test tone · sound is
+5269	Tests run side by side, so checking a new version is about twice as fast.
+5270	Texas-Style Baked Beans
+5271	Text fits better with Large and Largest text and in Spanish: no squeezed columns, cut-off labels or overlapping tab names. Dark mode polish for the week-in-review card.
+5272	Text size
+5273	Text size, high contrast and less-motion options
+5274	Text that fits
+5275	Thai Fried Rice with Beef
+5276	Thai Fried Rice with Chicken
+5277	Thai Fried Rice with Shrimp
+5278	Thai Fried Rice with Tofu
+5279	Thai Peanut Salad
+5280	Thai Spring Rolls
+5281	Thai green curry with chicken (no rice)
+5282	Thai pad thai with chicken
+5283	Thanks for checking in with yourself.
+5284	Thanks for the report 💚
+5285	Thanks for tracking your sleep. Good nights start with knowing your nights.
+5286	That barcode isn’t in the food database. Add it by hand instead.
+5287	That clip is gone
+5288	That code doesn’t unlock the synced data
+5289	That delay is why it’s called delayed onset soreness.
+5290	That doesn’t look like a backup
+5291	That file couldn’t be played. Try an MP3 or M4A file.
+5292	That file is over {n} MB. Try a shorter or smaller GIF.
+5293	That file is over {n} MB. Try a shorter sound.
+5294	That file isn’t a photo the app can read.
+5295	That isn’t a Littlespring records file
+5296	That number for {x} doesn’t look right
+5297	That passcode isn’t right.
+5298	That passphrase didn’t open it. Try again.
+5299	That passphrase doesn’t match the one used on your other device
+5300	That recovery code isn’t right.
+5301	That repository is public. Make it private first (Settings → General → Danger zone → Change visibility), so even the scrambled file stays out of sight.
+5302	That’s OK. Eating for other reasons happens to everyone.
+5303	That’s Sprig! Tap for a cheer, hold for help.
+5304	That’s just decoration. Try tapping a button or a card.
+5305	That’s normal, and it’s the practice. Each time you notice and gently come back, you’re doing it right.
+5306	That’s over {n} MB. Try a shorter video
+5307	That’s right.
+5308	That’s the tour! Good luck on your journey. Little steps every day add up, and I’ll be growing right alongside you. 🌱
+5309	That’s your own card
+5310	That’s your weekly target hit. Sprig is proud of you!
+5311	That’s your {x} in the {x}!
+5312	That’s your {x} plant! It grows every week you keep that habit.
+5313	That’s your {x}, a keepsake from the holiday!
+5315	The + button steps aside while you scroll down, so it doesn’t cover buttons, and comes back when you scroll up.
+5321	The Eating out card shows {n} dishes until you search, so it stays quick.
+5324	The Littlespring logo in the header isn’t squished anymore
+5327	The National Academies count caffeinated drinks toward daily water.
+5329	The National Institute of Mental Health suggests regular sleep, exercise, eating well, limiting caffeine, relaxation, challenging negative thoughts, and reaching out to people you trust.
+5331	The Simple plan is a few easy moves a day and one bigger day a week, set to your level.
+5332	The Simple plan: a few easy moves every day and one bigger day a week, set to your fitness level. Littlespring suggests a level from your age, height, weight and recent workouts, and you can change it any time.
+5333	The Sounds tab is now called Sleep sounds, with a new Best for sleep group at the top.
+5334	The activity guidelines advise starting low and increasing gradually, especially if you’re new or coming back after a break.
+5335	The alarm will use your phone’s alarm sound
+5336	The app also checks by itself each time you open it.
+5337	The app checks GitHub for a newer version. Only the app version.
+5338	The app doesn’t know which exercises work your {x}, so it goes by the exercises you’ve marked 👎 or 😐 for it. Tap it when rating pain after an exercise to build that up.
+5339	The app lock timing you pick shows correctly after saving
+5340	The app opens a little faster: the big recipe library now loads just after Home appears.
+5341	The app opens much faster: everything it needs now loads as one file, straight from your phone.
+5342	The barcode window now moves above the keyboard so you can see what you type.
+5343	The beginning
+5344	The best news from that study is about missed days.
+5345	The box shows what’s saved on the phone
+5346	The box you’re typing in always scrolls into view above the keyboard
+5347	The bug button goes away. Tap the version number {n} times to turn it on again.
+5348	The cue becomes the trigger, so you don’t have to decide in the moment.
+5349	The cycle
+5350	The days you did your simple moves
+5351	The early help is paid back later in the night.
+5352	The evidence
+5353	The faster-loss target should be lower than the limit.
+5354	The fasting timer on Eat › Food log can start from your last meal and sends a notification when you reach your goal.
+5355	The feedback form now asks a few short questions for each kind of report, so bugs and ideas are easy to understand and fix.
+5357	The first half can feel deeper. The second half gets more disrupted.
+5358	The first scan downloads the text reader (about {n} MB), then it works offline. Everything stays on your phone.
+5359	The flowers say hi!
+5360	The food database is busy. Try again in a minute.
+5361	The garden fits {x}. Take one out first.
+5362	The garden now shows your weather
+5363	The goal isn’t to eat alone. It’s to enjoy the meal and still feel good after.
+5364	The good news: it’s never too late to start.
+5365	The guidelines
+5366	The header tagline steps aside with larger text so it doesn’t bump into the app name.
+5367	The last automatic backup didn’t save: {x}
+5368	The last one is about what to aim for, more or less.
+5369	The lifetime steps badge explains that it adds up every day in the app, including days imported from Health Connect.
+5370	The list of nights in Body › Sleep fits your screen, shows one week at a time with headings, and has ‹ › and a month picker for older nights.
+5371	The list shows one week. Tap <b>‹</b> for the week before, or pick a month to jump there. Every night is kept.
+5372	The loading screen plays after every unlock
+5374	The meal plan walkthrough starts on Plan settings again.
+5375	The meal planner can fill your whole week in one tap.
+5376	The meal planner fills your week and makes a grocery list from it.
+5377	The minimum
+5378	The mix changes as the night goes on.
+5379	The more specific the word, the more useful it tends to be.
+5380	The muscle map has a Recovery view showing what’s still recovering and what’s good to train today.
+5381	The newer guidelines
+5382	The nutritionist asks about your goal, way of eating and allergies, and keeps allergy foods out of your meal plan.
+5383	The nutritionist can plan your week with you: a few questions about what matters, which meals and how often you cook, then he fills the week and shows you around.
+5384	The nutritionist coach lets you pick several food goals at once, like losing fat and building muscle together.
+5386	The phone hasn’t reported the keyboard yet.
+5387	The phone’s Back button closes what’s open inside a tab first and keeps you in that tab: pop-ups, quick add, food and sleep editing, the meal picker, recipe pages, the barcode scanner, the plate calculator, badge celebrations, Customize Home, the yoga flow builder, garden areas and setup
+5388	The planner balances everything that’s ticked. Tap ↻ Re-plan to apply changes to meals already planned.
+5389	The player stays at the top of Sounds while you scroll, with each sound’s volume right there. Ready-made mixes scroll sideways.
+5390	The quickest way: tap <b>Say what you ate</b> and just talk, like “two eggs and toast”. I’ll find the foods.
+5391	The reader needs to download once. Open the app online, then try again.
+5392	The recommendation
+5394	The same food from different brands always stays, and so do look-alikes whose numbers differ.
+5395	The scale goes up overnight and you didn’t change a thing? That’s normal.
+5396	The scale reads about {x} {x} higher the next morning after eating close to bedtime. That’s mostly food and water still in you, not fat.
+5397	The scene at the top of Home no longer shows a gap at the edge as the hills drift
+5399	The smart alarm woke you {x} minutes early, in light sleep.
+5400	The study
+5401	The sugar in a whole apple
+5402	The sugar in plain milk
+5403	The talk test
+5404	The text of a record can also be kept in its notes, still locked and encrypted.
+5405	The time of your last caffeine hasn’t changed your sleep so far.
+5406	The token and passphrase stay on this device. If you forget the passphrase, the synced copy can’t be opened (your data on each device is still fine).
+5407	The tour takes about a minute. You can ask Dewey for it any time.
+5408	The trend line matters more than any one day.
+5409	The two passcodes don’t match.
+5410	The two passphrases don’t match
+5411	The urges disappeared
+5412	The urges were still there. People just acted on them less.
+5413	The voice button no longer flashes when you close search
+5414	The weekly check-in has a letter from Sprig: one win, one thing Sprig noticed and a goal for next week.
+5415	The weekly check-in, the week in review, Hub › Stats and the monthly report now include your sleep schedule and meal timing, and can suggest a timing goal for next week.
+5416	The weight widget now shows your latest weight from the app.
+5417	The workout is the signal. Recovery is when the change happens.
+5422	The {x} section.
+5423	The “Not this?” search box (and any box you tap while the keyboard is already open) moves above the keyboard
+5424	Their emotional brain response went down
+5425	Then make a grocery list from it.
+5426	Therapy and psychiatry notes
+5427	There’s an interval timer for HIIT and rest periods.
+5428	There’s no one magic number. Thirst works well for most people.
+5429	These are left off grocery lists and out of cost estimates, and meal plans lean toward recipes that use them.
+5430	These are patterns, not proof: sleep, sitting and stress affect pain too.
+5431	These notes stay on your phone (and in your encrypted sync). They’re never on your friend card.
+5432	These settings decide how I plan: what to aim for (calories, protein, budget), which meals, and how often you cook.
+5433	Theta focus
+5434	Theta waves (headphones)
+5435	They ate less and weren’t hungrier later
+5436	They ate more
+5437	They don’t
+5438	They repair and adapt during recovery
+5440	Things to try
+5441	Things to try before next time
+5442	Things you keep at home go in the pantry.
+5443	Thirst in disguise
+5444	Thirst, plus more when it’s hot or you exercise
+5445	This Android app version couldn’t save that. Install the latest update (build {n}), then try again.
+5446	This backup is locked
+5447	This branch is my favorite reading spot.
+5448	This browser blocks saving: use Backup
+5449	This browser can’t show notifications.
+5450	This browser can’t use the camera. Paste the code instead.
+5451	This browser can’t use the camera. Paste the link instead.
+5452	This browser can’t use the camera. Type the number under the barcode instead.
+5453	This counts as a workout for your weekly target{x}. Your plan stays the same for next time.
+5454	This flow has no poses
+5455	This is <b>Help</b>. Every tutorial lives here: search anything and tap <b>Show me</b>, and Dewey points right at it.
+5456	This is <b>Home</b>. Your rings and today’s list live here: tap a ring to add water, food or a walk.
+5457	This is a checklist, not medical advice. Follow your doctor’s and pharmacist’s instructions.
+5458	This is a snapshot. Send a new one when you want friends to see changes.
+5459	This is my garden! You earn 🍃 leaves as you use the app. Spend them in the shop below and decorations grow right into the scene.
+5460	This is the picture for this section. Sprig changes what he’s doing in each one!
+5461	This is today’s self-care list. Tap each one as you do it, morning or evening.
+5462	This is today’s workout from your plan. Tap <b>Start workout</b> and check off each set as you go. Not feeling it? <b>Walk instead</b> counts too.
+5463	This is your Simple plan: a few easy moves each day, and one bigger day a week.
+5464	This is “{x}”.
+5465	This keeps your bed linked with sleep, not frustration.
+5466	This kind of file can’t be shown here.
