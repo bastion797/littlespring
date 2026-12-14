@@ -69,6 +69,7 @@ def main():
             step(R, 'Night screen', check_features.night_screen, b, base)
             step(R, 'Soft panels', check_features.soft_panels, b, base)
             step(R, 'First run and Spanish', check_features.first_run, b, base)
+            step(R, 'Read a record, more symptoms', check_features.records_read, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

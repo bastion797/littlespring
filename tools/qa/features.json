@@ -543,6 +543,40 @@
       "privacy": "none: language, units and gender are settings, already in Settings",
       "feeds": "none: it sets up the calorie target the rest of the app uses",
       "art": "none: uses existing Sprig art"
+    },
+    {
+      "name": "Read a medical record",
+      "files": [
+        "js/vaultread.js"
+      ],
+      "help": [
+        "Read lab results from a record"
+      ],
+      "badges": "none: a tool, not a habit",
+      "privacy": [
+        "health"
+      ],
+      "feeds": [
+        "stats"
+      ],
+      "art": "none: uses the medical records card"
+    },
+    {
+      "name": "More symptoms",
+      "files": [
+        "js/symptoms2.js"
+      ],
+      "help": [
+        "Symptoms and notes for the day"
+      ],
+      "badges": "none: symptoms already count toward Body detective",
+      "privacy": [
+        "health"
+      ],
+      "feeds": [
+        "connections"
+      ],
+      "art": "none: text chips"
     }
   ],
   "base": [

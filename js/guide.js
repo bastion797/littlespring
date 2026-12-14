@@ -124,9 +124,10 @@ const HELP=[
   ['Self-care routines','Body → Self-care.',{p:'body',m:{bodyMode:'self'},sel:'#sctoday',say:'Pick routines for your eyes, teeth, skin and hair, then check them off. Tap <b>Add a simple starter routine</b> if you’re not sure where to begin.'}],
   ['Back care and pain tracking','Body → Pain.',{p:'body',m:{bodyMode:'back'},sel:'text:Something hurting',say:'Log what hurts and I’ll go easier on it in your workouts.'}],
   ['Meds, checkups and emergency card','Body → Care.',{p:'body',m:{bodyMode:'care'},sel:'text:Meds and supplements',say:'Add meds and reminders, track checkups, and fill in your emergency card.'}],
-  ['Symptoms and notes for the day','Body → Care → How’s your body today?',{p:'body',m:{bodyMode:'care'},sel:'#hnf',say:'Tap any symptoms and write a private note about how you feel today.'}],
+  ['Symptoms and notes for the day','Body → Care → How’s your body today?',{p:'body',m:{bodyMode:'care'},sel:'#hnf',say:'Tap any symptoms and write a private note about how you feel today. Tap <b>More symptoms</b> for about 90 more, grouped and searchable.'}],
   ['Appointment summary for your doctor','Body → Care → Appointment summary.',{p:'body',m:{bodyMode:'care'},sel:'[data-act=apptopen]',say:'Pick the dates, then share it as text or print it.'}],
   ['Checkup reminders','Body → Care → Checkups.',{p:'body',m:{bodyMode:'care'},sel:'#chkcard',say:'Enter when you last went. Littlespring reminds you to book it.'}],
+  ['Read lab results from a record','Body → Care → Medical records → open a record → Read this record.',{p:'body',m:{bodyMode:'care'},sel:'#vault',say:'Open a record with a PDF or photo of your blood work and tap <b>Read this record</b>. Littlespring reads it on this phone and finds cholesterol, A1C, vitamin D and more for you to check before adding.'}],
   ['Medical records (encrypted)','Body → Care → Medical records.',{p:'body',m:{bodyMode:'care'},sel:'#vault',say:'Set a passcode, then add records with photos or PDFs. Only your passcode opens them.'}],
   ['Progress photos','Body → Photos.',{p:'body',m:{bodyMode:'photos'},say:'Add a photo every few weeks. They stay private on this device.'}]]],
  ['Mind',[

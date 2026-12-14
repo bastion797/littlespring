@@ -1768,3 +1768,42 @@ def first_run(R, browser, base):
     R.check('“Use the phone’s alarm” goes back to the phone’s sound', not ev("st.settings.alarmName") and ev("_as.some(x=>x[0]==='alarmSoundClear')"))
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def records_read(R, browser, base):
+    import pathlib
+    """12.91: read lab values out of a medical record on the phone, and the longer symptom list."""
+    R.sec('Read a medical record and more symptoms (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "bodyMode='care';go('body')", 700)
+    ev("document.querySelector('[data-act=vsetup]').click()"); pg.wait_for_timeout(200)
+    pg.fill('#vp1', 'blue kettle tuesdays'); pg.fill('#vp2', 'blue kettle tuesdays'); pg.click('#vault button.pri'); pg.wait_for_timeout(2500)
+    pg.check('#vgot'); ev("document.querySelector('[data-act=vcodeok]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('[data-act=vnew]').click()"); pg.wait_for_timeout(300)
+    pg.fill('#vrn', 'Blood work'); pg.select_option('#vrt', 'lab')
+    fx = pathlib.Path(__file__).resolve().parent / 'fixtures'; pg.set_input_files('#vfiles', [str(fx / 'lab-report.pdf')]); pg.wait_for_timeout(400)
+    pg.click('#vault button.pri'); pg.wait_for_timeout(2500)
+    ev("vOpen=vRecs[0].id;render()"); pg.wait_for_timeout(300)
+    R.check('an open record with files has “Read this record”', ev("!!document.querySelector('[data-act=vread]')"))
+    ev("document.querySelector('[data-act=vread]').click()"); pg.wait_for_timeout(4000)
+    got = ev("(()=>{const S=Object.values(vrState)[0]||{};return {L:(S.L||[]).map(x=>x.k+'='+x.v),d:S.d}})()")
+    want = {'chol=212', 'hdl=48', 'ldl=142', 'trig=118', 'a1c=5.9', 'glu=104', 'vitd=22.04', 'tsh=2.1'}
+    R.check('it finds the lab values in a PDF (ratio skipped, nmol/L vitamin D changed to ng/mL)', set(got['L']) == want, got)
+    R.check('it finds the date the blood was taken', got['d'] == '2026-03-14', got)
+    ev("document.querySelector('[data-vri=\"0\"]').click()"); pg.wait_for_timeout(100)
+    ev("document.querySelector('[data-act=vradd]').click()"); pg.wait_for_timeout(400)
+    R.check('“Add to Lab results” saves the ticked ones on that date', ev("st.vitals.filter(v=>v.src==='record'&&v.d==='2026-03-14').length") == 7, ev("JSON.stringify(st.vitals.filter(v=>v.src==='record'))"))
+    R.check('the record’s file and text never go into the app’s regular data', 'Riverside' not in ev("JSON.stringify(st)"))
+    show(pg, "go('home')", 300)
+    R.check('leaving Care forgets what was read', ev("Object.keys(vrState).length") == 0)
+    show(pg, "bodyMode='care';go('body')", 500)
+    ev("document.querySelector('[data-act=symmore]')&&document.querySelector('[data-act=symmore]').click()"); pg.wait_for_timeout(300)
+    n = ev("document.querySelectorAll('#symmore [data-act=symtap]').length")
+    R.check('“More symptoms” opens 80+ symptoms in groups', n >= 80, n)
+    pg.fill('#symq', 'thro'); pg.wait_for_timeout(200)
+    R.check('search narrows them (sore throat)', ev("[...document.querySelectorAll('#symmore [data-act=symtap]')].map(b=>b.dataset.k).join()") == 'Sore throat', ev("[...document.querySelectorAll('#symmore [data-act=symtap]')].map(b=>b.dataset.k)"))
+    ev("document.querySelector('#symmore [data-k=\"Sore throat\"]').click()"); pg.wait_for_timeout(300)
+    R.check('tapping one logs it for today and the list stays open', ev("st.symptoms.some(s=>s.k==='Sore throat'&&s.d===today())") and ev("!!document.getElementById('symmore')"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
