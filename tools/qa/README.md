@@ -58,3 +58,7 @@ Put it in the matching section of `check_features.py`. `open_app(browser, 'phone
 ## One-file app (13.2)
 
 The app scripts are listed in index.html inside `<!--app-scripts … -->`. `tools/bundle.py` joins them into `js/app.bundle.js` (top-level `const`/`let` become `var`), and `js/load.js` loads that one file. `qa.py` and `release.py` rebuild it for you; the static check fails if it is out of date (`python3 tools/bundle.py`). New scripts go in that block only, not in sw.js FILES. To debug with the separate files, run `sessionStorage.ls_nobundle=1` in the console and reload; `js/load2.js` also falls back to them by itself if the bundle fails.
+
+## Running side by side (13.2)
+
+The browser check groups run in parallel worker processes, each with its own test server and browser (QA_WORKERS, default one per CPU core, at most 4). Output is printed in the usual order when all are done; progress lines go to stderr. tools/qa/timings.json records how long each group took so the longest start first. tools/qa/out/files-loaded.json lists every file the app asked for during the run (handy for finding unused art: note many images only load in a certain season or time of day).

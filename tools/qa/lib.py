@@ -32,9 +32,16 @@ SEED = """(()=>{const D=i=>{const x=new Date();x.setDate(x.getDate()-i);return i
  st.habitList=[{id:'a',name:'Floss'}];st.medit=(st.medit||[]);st.medit.push({d:D(1),m:10});S.badgesGot=progress().badges.filter(b=>b.ok).map(b=>b.id);S.growLv=progress().level;save()})()"""
 
 
+SEEN = set()   # every file the app asked the test server for (used to find art nothing loads)
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def do_GET(self):
+        SEEN.add(self.path.split('?')[0].lstrip('/'))
+        super().do_GET()
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')

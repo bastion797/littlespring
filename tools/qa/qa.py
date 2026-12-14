@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Littlespring QA — one command checks the app on a phone-sized and a PC-sized browser.
+"""Littlespring QA — one command (groups run side by side, see README) checks the app on a phone-sized and a PC-sized browser.
 
   python3 tools/qa/qa.py quick     # about 2 minutes: code checks, every page, features, fixed bugs
   python3 tools/qa/qa.py full      # before a release: quick + accessibility + tap every button
@@ -24,6 +24,119 @@ def step(R, name, fn, *a):
         R.check(f'{name} finished without crashing', False, (str(e).strip().splitlines() or [''])[0] + ' at ' + ', '.join(f'{os.path.basename(f.filename)}:{f.lineno}' for f in traceback.extract_tb(e.__traceback__) if 'check_' in f.filename))
 
 
+# Each group of browser checks. They run side by side in a few worker processes (QA_WORKERS, default: one per CPU core,
+# at most 4), each with its own test server and browser; the output is printed in this order once all are done.
+STEPS = [
+    ('pages', 'check_pages', 'run', ()),
+    ('phone features', 'check_features', 'phone', ()),
+    ('PC features', 'check_features', 'pc', ()),
+    ('data checks', 'check_features', 'data', ()),
+    ('Android settings', 'check_features', 'native_ui', ()),
+    ('iPhone', 'check_features', 'iphone', ()),
+    ('Dewey', 'check_features', 'dewey', ()),
+    ('Journal', 'check_features', 'journal', ()),
+    ('Measurements and cycle', 'check_features', 'body_more', ()),
+    ('Encouraging messages', 'check_features', 'cheers', ()),
+    ('Checkups and medical records', 'check_features', 'care_records', ()),
+    ('Timing and Connections', 'check_features', 'timing', ()),
+    ('More timing connections', 'check_features', 'more_timing', ()),
+    ('Experiments and weather', 'check_features', 'lab_weather', ()),
+    ('Listening to your body', 'check_features', 'body_listen', ()),
+    ('Seeing your progress', 'check_features', 'progress_more', ()),
+    ('Friends', 'check_features', 'friends_flow', ()),
+    ('Night mode', 'check_features', 'night_mode', ()),
+    ('Therapy notes', 'check_features', 'therapy_notes', ()),
+    ('What should I eat?', 'check_features', 'food_picker', ()),
+    ('Maintenance, filling, labs, Help right now, lessons', 'check_features', 'noom_ideas', ()),
+    ('Hub challenges open', 'check_features', 'challenges_open', ()),
+    ('Feedback on GitHub', 'check_features', 'feedback_github', ()),
+    ('Wonder dishes', 'check_features', 'wonder_dishes', ()),
+    ('Chain restaurants and grocery brands', 'check_features', 'chain_foods', ()),
+    ('Online search by store', 'check_features', 'off_store', ()),
+    ('Art pack 13', 'check_features', 'art_pack_13', ()),
+    ('Duplicate foods', 'check_features', 'food_dupes', ()),
+    ('Dewey’s courses', 'check_features', 'courses', ()),
+    ('Sprig’s tour', 'check_features', 'tour_interests', ()),
+    ('Dewey’s coaches', 'check_features', 'coaches', ()),
+    ('Quick log', 'check_features', 'quicklog', ()),
+    ('Arrange Home', 'check_features', 'home_drag', ()),
+    ('Night screen', 'check_features', 'night_screen', ()),
+    ('Soft panels', 'check_features', 'soft_panels', ()),
+    ('First run and Spanish', 'check_features', 'first_run', ()),
+    ('Read a record, more symptoms', 'check_features', 'records_read', ()),
+    ('Encryption at rest', 'check_features', 'at_rest', ()),
+    ('App lock in setup', 'check_features', 'setup_lock', ()),
+    ('Security follow-ups', 'check_features', 'hardening', ()),
+    ('Dewey walkthroughs, things stay put', 'check_features', 'coach_walk', ()),
+    ('More from Dewey, locked backups', 'check_features', 'coach_more', ()),
+    ('What only the Android app can do', 'check_features', 'platform_card', ()),
+    ('Home-screen widgets', 'check_features', 'widgets_home', ()),
+    ('Nights list', 'check_features', 'sleep_log', ()),
+    ('Art packs 14 to 16', 'check_features', 'art_pack_16', ()),
+    ('Big screens', 'check_features', 'big_screens', ()),
+    ('Tours point at the right things', 'check_features', 'tour_targets', ()),
+]
+FULL_STEPS = [
+    ('accessibility', 'check_a11y', 'run', ()),
+    ('button crawl', 'check_buttons', 'run', ()),
+]
+TIMES = OUT.parent / 'timings.json'   # kept in git so GitHub starts the longest groups first too
+_W = {}
+
+
+def _worker_init(port0):
+    import io, importlib
+    from playwright.sync_api import sync_playwright
+    import socket
+    with socket.socket() as so:   # a free port of its own
+        so.bind(('127.0.0.1', 0)); port = so.getsockname()[1]
+    _W['base'] = start_server(port)
+    _W['pw'] = sync_playwright().start()
+    _W['b'] = _W['pw'].chromium.launch()
+
+
+def _run_one(i, st):
+    import io, contextlib, importlib, time
+    name, mod, fn, extra = st
+    R = Results()
+    buf = io.StringIO()
+    t = time.time()
+    with contextlib.redirect_stdout(buf):
+        step(R, name, getattr(importlib.import_module(mod), fn), _W['b'], _W['base'], *extra)
+    from lib import SEEN
+    return i, R.rows, buf.getvalue(), time.time() - t, sorted(SEEN)
+
+
+def run_steps(R, mode):
+    import concurrent.futures as cf, multiprocessing as mp
+    todo = list(STEPS)
+    if mode == 'full':
+        todo += FULL_STEPS + [(f'pages in {lg}', 'check_pages', 'run', (True, lg))
+                              for lg in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'langs.json')))]
+    try:
+        last = json.loads(TIMES.read_text())
+    except Exception:
+        last = {}
+    order = sorted(range(len(todo)), key=lambda i: -last.get(todo[i][0], 60))   # longest first keeps the workers busy
+    n = int(os.environ.get('QA_WORKERS') or min(4, os.cpu_count() or 1))
+    port0 = int(os.environ.get('QA_PORT', 8765))
+    got, seen, times = {}, set(), dict(last)
+    with cf.ProcessPoolExecutor(n, mp.get_context('fork'), initializer=_worker_init, initargs=(port0,)) as ex:
+        futs = [ex.submit(_run_one, i, todo[i]) for i in order]
+        for f in cf.as_completed(futs):
+            i, rows, text, secs, s2 = f.result()
+            got[i] = (rows, text)
+            times[todo[i][0]] = round(secs, 1)
+            seen.update(s2)
+            print(f'  … {todo[i][0]} ({secs:.0f}s)', file=sys.stderr, flush=True)
+    for i in range(len(todo)):
+        rows, text = got[i]
+        sys.stdout.write(text)
+        R.rows += rows
+    TIMES.write_text(json.dumps(times, indent=1, ensure_ascii=False))
+    (OUT / 'files-loaded.json').write_text(json.dumps(sorted(seen), indent=0))
+
+
 def main():
     mode = (sys.argv[1] if len(sys.argv) > 1 else 'quick').lower()
     ci = bool(os.environ.get('CI'))
@@ -32,66 +145,7 @@ def main():
         subprocess.run(['python3', str(ROOT / 'tools/bundle.py')], check=False)
     check_static.run(R, ci=ci)
     if mode != 'static':
-        from playwright.sync_api import sync_playwright
-        import check_pages, check_features
-        base = start_server(int(os.environ.get('QA_PORT', 8765)))
-        with sync_playwright() as p:
-            b = p.chromium.launch()
-            step(R, 'pages', check_pages.run, b, base)
-            step(R, 'phone features', check_features.phone, b, base)
-            step(R, 'PC features', check_features.pc, b, base)
-            step(R, 'data checks', check_features.data, b, base)
-            step(R, 'Android settings', check_features.native_ui, b, base)
-            step(R, 'iPhone', check_features.iphone, b, base)
-            step(R, 'Dewey', check_features.dewey, b, base)
-            step(R, 'Journal', check_features.journal, b, base)
-            step(R, 'Measurements and cycle', check_features.body_more, b, base)
-            step(R, 'Encouraging messages', check_features.cheers, b, base)
-            step(R, 'Checkups and medical records', check_features.care_records, b, base)
-            step(R, 'Timing and Connections', check_features.timing, b, base)
-            step(R, 'More timing connections', check_features.more_timing, b, base)
-            step(R, 'Experiments and weather', check_features.lab_weather, b, base)
-            step(R, 'Listening to your body', check_features.body_listen, b, base)
-            step(R, 'Seeing your progress', check_features.progress_more, b, base)
-            step(R, 'Friends', check_features.friends_flow, b, base)
-            step(R, 'Night mode', check_features.night_mode, b, base)
-            step(R, 'Therapy notes', check_features.therapy_notes, b, base)
-            step(R, 'What should I eat?', check_features.food_picker, b, base)
-            step(R, 'Maintenance, filling, labs, Help right now, lessons', check_features.noom_ideas, b, base)
-            step(R, 'Hub challenges open', check_features.challenges_open, b, base)
-            step(R, 'Feedback on GitHub', check_features.feedback_github, b, base)
-            step(R, 'Wonder dishes', check_features.wonder_dishes, b, base)
-            step(R, 'Chain restaurants and grocery brands', check_features.chain_foods, b, base)
-            step(R, 'Online search by store', check_features.off_store, b, base)
-            step(R, 'Art pack 13', check_features.art_pack_13, b, base)
-            step(R, 'Duplicate foods', check_features.food_dupes, b, base)
-            step(R, 'Dewey’s courses', check_features.courses, b, base)
-            step(R, 'Sprig’s tour', check_features.tour_interests, b, base)
-            step(R, 'Dewey’s coaches', check_features.coaches, b, base)
-            step(R, 'Quick log', check_features.quicklog, b, base)
-            step(R, 'Arrange Home', check_features.home_drag, b, base)
-            step(R, 'Night screen', check_features.night_screen, b, base)
-            step(R, 'Soft panels', check_features.soft_panels, b, base)
-            step(R, 'First run and Spanish', check_features.first_run, b, base)
-            step(R, 'Read a record, more symptoms', check_features.records_read, b, base)
-            step(R, 'Encryption at rest', check_features.at_rest, b, base)
-            step(R, 'App lock in setup', check_features.setup_lock, b, base)
-            step(R, 'Security follow-ups', check_features.hardening, b, base)
-            step(R, 'Dewey walkthroughs, things stay put', check_features.coach_walk, b, base)
-            step(R, 'More from Dewey, locked backups', check_features.coach_more, b, base)
-            step(R, 'What only the Android app can do', check_features.platform_card, b, base)
-            step(R, 'Home-screen widgets', check_features.widgets_home, b, base)
-            step(R, 'Nights list', check_features.sleep_log, b, base)
-            step(R, 'Art packs 14 to 16', check_features.art_pack_16, b, base)
-            step(R, 'Big screens', check_features.big_screens, b, base)
-            step(R, 'Tours point at the right things', check_features.tour_targets, b, base)
-            if mode == 'full':
-                import check_a11y, check_buttons
-                step(R, 'accessibility', check_a11y.run, b, base)
-                step(R, 'button crawl', check_buttons.run, b, base)
-                for lg in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'langs.json'))):
-                    step(R, f'pages in {lg}', check_pages.run, b, base, True, lg)
-            b.close()
+        run_steps(R, mode)
     R.report(OUT / 'report.md')
     n, f = len(R.rows), len(R.failed)
     print(f'\n{"✅ All" if not f else "❌"} {n - f} of {n} checks passed.  Report: tools/qa/out/report.md')
