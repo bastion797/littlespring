@@ -107,8 +107,20 @@ public class MainActivity extends BridgeActivity {
         final String go = intent.getStringExtra("go");
         if (go == null || !go.matches("[a-z]{2,12}")) return;
         intent.removeExtra("go");
+        pendingGo = go;
+        getBridge().getWebView().postDelayed(this::runGo, delay);
+    }
+
+    /** 12.99: a widget or shortcut tap waits until the app is unlocked, so Say it or Bedtime isn't lost behind the lock. */
+    private String pendingGo = null;
+    private void runGo() {
+        final String go = pendingGo;
+        if (go == null) return;
+        if (isLockedNow() || authShowing) return;   // unlockNow() runs it once you're in
+        pendingGo = null;
         final WebView w = getBridge().getWebView();
-        w.postDelayed(() -> w.evaluateJavascript("location.hash='#" + go + "'", null), delay);
+        // the same place twice in a row (say, Bedtime two nights running) must still count: clear the old address first
+        w.evaluateJavascript("(function(){var h='#" + go + "';if(location.hash===h)history.replaceState(null,'',location.pathname+location.search);location.hash=h})()", null);
     }
 
     static boolean canAuth(Context ctx) {
@@ -190,6 +202,7 @@ public class MainActivity extends BridgeActivity {
             if (ok) {
                 unlocked = true;
                 hideLock();
+                if (pendingGo != null) getBridge().getWebView().postDelayed(this::runGo, 400);
             }
         });
     }

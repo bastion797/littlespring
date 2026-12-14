@@ -97,5 +97,5 @@ function qlOnlyStop(){qlOnly=false;document.body.classList.remove('quickonly');i
 document.addEventListener('click',e=>{if(e.target.closest('[data-qlo=full]')){e.stopPropagation();qlOnlyStop()}},true);
 function qlRoute(){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('q');const m=h.match(/^qa(say|workout|med)$/);
  if(h==='quick'||q==='quick'){setTimeout(qlOnlyStart,400);return}
- if(m||q){const k=m?m[1]:q;setTimeout(()=>{try{if(k==='say'){qaOpen('menu');const x=document.querySelector('#qabox [data-q=say]');x&&x.click()}else if(k==='workout'){go('workout')}else if(k==='med'){mindMode='med';go('mind')}else if(['water','voice','food','walk','weight','mood'].includes(k))qaOpen(k)}catch(e){}},450)}}
+ if(m||q){const k=m?m[1]:q;setTimeout(()=>{try{if(m)history.replaceState(null,'','#'+(typeof tab!=='undefined'&&tab?tab:'home'));}catch(e){}try{if(k==='say'){qaOpen('menu');const x=document.querySelector('#qabox [data-q=say]');x&&x.click()}else if(k==='workout'){go('workout')}else if(k==='med'){mindMode='med';go('mind')}else if(['water','voice','food','walk','weight','mood'].includes(k))qaOpen(k)}catch(e){}},450)}}
 addEventListener('hashchange',qlRoute);setTimeout(qlRoute,0);

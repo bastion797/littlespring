@@ -2036,6 +2036,10 @@ def widgets_home(R, browser, base):
     R.check('tapping Sprig opens Say it', ev("!document.getElementById('qa').hidden"))
     ev("Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(300)
     R.check('Sprig winks on the home screen when you leave', ev("__wg.wink") == 1)
+    ev("Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true});qaClose();location.hash='qasay'"); pg.wait_for_timeout(900)
+    first = ev("!document.getElementById('qa').hidden")
+    ev("qaClose();location.hash='qasay'"); pg.wait_for_timeout(900)
+    R.check('Say it from the widget opens every time, not just the first time', first and ev("!document.getElementById('qa').hidden"), ev("location.hash"))
     R.check('no errors', not errs, errs)
     ctx.close()
 

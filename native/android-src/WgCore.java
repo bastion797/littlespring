@@ -145,9 +145,10 @@ final class WgCore {
 
     /** A button that opens the app at one place. */
     static PendingIntent open(Context c, String go) {
-        Intent i = new Intent(c, MainActivity.class).putExtra("go", go).setData(Uri.parse("lsw://o/" + go));
+        // no data address here: the app's web view could take it as a page to open. Each place gets its own request code instead.
+        Intent i = new Intent(c, MainActivity.class).putExtra("go", go);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        return PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        return PendingIntent.getActivity(c, 7000 + (go.hashCode() & 0xfff), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /** The little panel for saying (or typing) what you ate, over the home screen. */
