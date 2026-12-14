@@ -335,7 +335,7 @@ def phone(R, browser, base, quick=False):
         R.check(f'the evening wind-down card fits with the Largest text ({"English" if lng=="en" else "Spanish"})', not wbad, wbad[:10])
     ev("st.settings.bigText=0;delete st.settings.lang;save();applyLook()")
     pg.reload(); pg.wait_for_timeout(1200); pg.set_viewport_size(vp0)
-    so = ev("(()=>{const L=[...document.scripts].map(x=>x.getAttribute('src')||'');return L.indexOf('js/sprig2.js')>=0&&L.indexOf('js/sprig2.js')<L.indexOf('js/app.js')})()")
+    so = ev("(()=>{const L=[...document.scripts].map(x=>x.getAttribute('src')||'');if(L.some(x=>x.includes('app.bundle.js')))return window.__lsBundleOK===1&&window.__lsBundling===0;return L.indexOf('js/sprig2.js')>=0&&L.indexOf('js/sprig2.js')<L.indexOf('js/app.js')})()")  # one-file app: first draw runs after every file
     R.check('Sprig shows his growth stage from the very first screen (his stage code loads before the first draw)', so)
     swt = open(ROOT / 'sw.js').read() if 'ROOT' in globals() else open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'sw.js').read()
     R.check('an update keeps pictures already on the phone instead of downloading them all again', "includes('/img/')" in swt and 'nc.put(req, r)' in swt)

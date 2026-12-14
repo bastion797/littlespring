@@ -11,6 +11,8 @@ Exit code is 0 when everything passed, 1 when anything failed.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import OUT, Results, start_server
+import subprocess
+from lib import ROOT
 import check_static, traceback
 
 
@@ -26,6 +28,8 @@ def main():
     mode = (sys.argv[1] if len(sys.argv) > 1 else 'quick').lower()
     ci = bool(os.environ.get('CI'))
     R = Results()
+    if not ci:  # 13.2: rebuild the one-file app first so checks see the latest scripts (CI checks it is already fresh)
+        subprocess.run(['python3', str(ROOT / 'tools/bundle.py')], check=False)
     check_static.run(R, ci=ci)
     if mode != 'static':
         from playwright.sync_api import sync_playwright

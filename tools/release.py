@@ -50,3 +50,5 @@ def main(a):
 
 if __name__ == '__main__':
     main(sys.argv[1:])
+    import subprocess  # 13.2: keep the one-file app (js/app.bundle.js) in step with the new version
+    subprocess.run([sys.executable, str(ROOT / 'tools/bundle.py')], check=False)

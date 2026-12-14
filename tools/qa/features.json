@@ -684,6 +684,7 @@
         }
     ],
     "base": [
+        "js/load.js",
         "js/boot.js",
         "js/debug.js",
         "js/core.js",

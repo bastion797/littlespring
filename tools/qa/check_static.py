@@ -8,9 +8,15 @@ def run(R, ci=False):
     idx = (ROOT / 'index.html').read_text()
     sw = (ROOT / 'sw.js').read_text()
     scripts = re.findall(r'<script src="(js/[^"]+)"', idx)
+    # 13.2: the app scripts load as one file (js/app.bundle.js); their list stays in index.html inside <!--app-scripts -->
+    blk = re.search(r'<!--app-scripts\n(.*?)\n-->', idx, re.S)
+    inbundle = re.findall(r'<script src="(js/[^"]+)"', blk.group(1)) if blk else []
+    p = subprocess.run(['python3', str(ROOT / 'tools/bundle.py'), '--check'], capture_output=True, text=True)
+    R.check('the one-file app (js/app.bundle.js) is up to date with its scripts', p.returncode == 0, (p.stdout + p.stderr).strip()[-200:])
+    R.check('no top-level const or let left in the one-file app', not re.search(r'^(?:const|let)\s', (ROOT / 'js/app.bundle.js').read_text(), re.M))
     css = re.findall(r'<link rel="stylesheet" href="([^"]+)"', idx)
     R.check('every script in index.html exists', all((ROOT / s).exists() for s in scripts), [s for s in scripts if not (ROOT / s).exists()])
-    missing = [s for s in scripts + css if f"'./{s}'" not in sw and f'"./{s}"' not in sw]
+    missing = [s for s in [x for x in scripts if x not in inbundle] + ['js/app.bundle.js', 'js/load2.js'] + css if f"'./{s}'" not in sw and f'"./{s}"' not in sw]
     R.check('every script and stylesheet is cached for offline use (sw.js)', not missing, missing)
     if shutil.which('node'):
         bad = []

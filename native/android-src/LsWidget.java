@@ -76,7 +76,7 @@ public class LsWidget extends AppWidgetProvider {
                     double w = WgCore.weightDraft(ctx, b, q);
                     if (w <= 0) w = "kg".equals(b.optString("unit")) ? 70 : 150;
                     w = Math.max(20, Math.min(700, Math.round((w + ("-1".equals(arg) ? -0.1 : 0.1)) * 10) / 10.0));
-                    WgCore.prefs(ctx).edit().putString("wd", WgCore.fmtW(w)).putBoolean("mu", false).putString("m", LsSec.encStr(WgCore.L(b, "Tap Save to log {x}").replace("{x}", WgCore.num(b, WgCore.fmtW(w) + " " + b.optString("unit", "lb"))))).apply();
+                    WgCore.prefs(ctx).edit().putString("wd", WgCore.fmtW(w)).putString("wdb", WgCore.fmtW(b.optDouble("wlast", 0))).putBoolean("mu", false).putString("m", LsSec.encStr(WgCore.L(b, "Tap Save to log {x}").replace("{x}", WgCore.num(b, WgCore.fmtW(w) + " " + b.optString("unit", "lb"))))).apply();
                     WgCore.refreshAll(ctx);
                     return;
                 }

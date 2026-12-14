@@ -88,6 +88,16 @@ public class ExtrasPlugin extends Plugin {
             // 12.97: the full widget bundle (habits, mood, weight, labels in the app's language)
             String js = call.getString("json", null);
             if (js != null && js.length() < 60000) try { o.put("b", new org.json.JSONObject(js)); } catch (Exception ignored) {}
+            // 13.2: a new weight from the app replaces a half-stepped one on the widget, and its "Tap Save" note
+            try {
+                org.json.JSONObject nb = o.optJSONObject("b");
+                android.content.SharedPreferences wp = WgCore.prefs(getContext());
+                if (nb != null && wp.getString("wd", null) != null && !WgCore.fmtW(nb.optDouble("wlast", 0)).equals(wp.getString("wdb", ""))) {
+                    android.content.SharedPreferences.Editor ed = wp.edit().remove("wd").remove("wdb");
+                    if (!wp.getBoolean("mu", false)) ed.remove("m");
+                    ed.apply();
+                }
+            } catch (Exception ignored) {}
             SharedPreferences sp = prefs("ls_widget");
             sp.edit().remove("day").remove("line").remove("goal").remove("k").remove("kt").remove("p").remove("pt").remove("w").remove("wt").remove("tip")
               .putString("data", LsSec.encStr(o.toString())).apply();

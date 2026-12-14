@@ -118,8 +118,10 @@ final class WgCore {
 
     /** The weight shown on the stepper: what you're stepping to, else your last weight. */
     static double weightDraft(Context c, JSONObject b, JSONArray q) {
+        // 13.2: a number you stepped to only counts while your last logged weight is the one it started from;
+        // log a weight in the app and the widget starts from that instead
         String s = prefs(c).getString("wd", null);
-        if (s != null) try { return Double.parseDouble(s); } catch (Exception ignored) {}
+        if (s != null && fmtW(b.optDouble("wlast", 0)).equals(prefs(c).getString("wdb", ""))) try { return Double.parseDouble(s); } catch (Exception ignored) {}
         double w = b.optDouble("wlast", 0);
         for (int i = 0; i < q.length(); i++) { JSONObject e = q.optJSONObject(i); if (e != null && "weight".equals(e.optString("t"))) w = e.optDouble("w", w); }
         return w;

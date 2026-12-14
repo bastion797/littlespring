@@ -66,6 +66,6 @@ async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=
 {const _np=natPlan;natPlan=function(){const L=_np();return I18N?L.map(n=>({...n,title:t(n.title),body:t(n.body)})):L}}
 
 /* ---------- the setting (Me → Settings, at the top) ---------- */
-function langHTML(){if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label></div>`}
+function langHTML(){if(typeof LANGS==='undefined'||!LANGS||typeof st==='undefined')return'';if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label></div>`}
 V0.addEventListener('change',async e=>{if(e.target.id!=='langsel')return;st.settings.lang=e.target.value;save();if(st.settings.lang==='en'){location.reload();return}await i18nLoad(st.settings.lang);render();try{natReminders(true)}catch(x){}});
 window.__i18nP=i18nLoad(appLang());

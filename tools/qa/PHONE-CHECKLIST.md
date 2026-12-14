@@ -47,4 +47,9 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Sprig widget.** Tap Sprig: he winks and the voice panel opens over the home screen. Say what you ate; he winks again. Open Eat: the note asks which meal (it suggests one), then Turn into food logs.
 - [ ] **Quick bar.** Resize it taller and shorter: the little leaf on the left keeps its shape.
 
+## New in 13.2 (build 43)
+
+- [ ] **Fast start.** Close the app fully, then open it: Home appears in about a second, not after a long pause. Turn on airplane mode and open it again: it still opens fast.
+- [ ] **Weight widget.** Log a new weight in the app (Body › Weight). Go to the home screen: the Today widget's weight shows that number. Step it with − / + and Save: the app shows the saved weight.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

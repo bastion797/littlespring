@@ -174,14 +174,14 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='13.1',APP_NOTE='Tours that show you where to look';
+const APP_VER='13.2',APP_NOTE='Faster start';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if(!st.settings.treatSince){st.settings.treatSince=today();save()}
 if(st.settings.welcomed==null){st.settings.welcomed=!!(st.settings.ver||sessions().length||st.weights.length||st.food.length);if(st.settings.welcomed&&!Array.isArray(st.settings.equip))st.settings.equip=['dumbbells','bench'];save()}
 applyLook();applyNavOrder();micSetup();qaSetup();splash();
-route();
+if(!window.__lsBundling)route(); // the one-file app calls route() itself once everything has loaded
 // Scripts that load after this one add to the pages (Sprig's growth stage, Home cards…), so draw once more as soon as they've all loaded
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{try{render()}catch(e){}},{once:true});
 setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='food'&&!($('#fdq')||{}).value)render()}),1200);
