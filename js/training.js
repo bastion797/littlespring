@@ -259,6 +259,7 @@ V0.addEventListener('click',async ev=>{
  if(a==='rewz'){st.settings.welcomed=false;st.settings.wzAgain=1;wzStep=1;save();render();return}
  if(a==='wz'){const g=b.dataset.g;if(g==='restore'){st.settings.welcomed=true;save();location.hash='#me';tab='me';render();setTimeout(()=>toast('Use Restore from file under Your data'),400);return}
   if(g==='skip')return finishWelcome();if(g==='back'){wzStep=Math.max(0,wzStep-1);render();scrollTo(0,0);return}
+  if(wzStep===1&&g==='next'){const P=prof(),miss=[!P.sex&&'gender',!(+P.age>0)&&'age',!(+P.hcm>0)&&'height',!(+P.w>0)&&'weight'].filter(Boolean);if(miss.length){const T=typeof t==='function'?t:(x=>x);toast(T('Please add your {x}. They’re needed for your calories.').replace('{x}',miss.map(x=>T(x)).join(', ')));const f=document.querySelector(`[data-c="${{gender:'sex',age:'age',height:st.settings.unit==='kg'?'hcm':'hft',weight:'w'}[miss[0]]}"]`);if(f){f.focus();f.scrollIntoView({block:'center'})}return}}
   if(wzStep===1){const R=calcRes();if(R){st.settings.kcalT=R.target;st.settings.kcalLo=R.fast<R.target?R.fast:null;st.settings.protT=R.prot}}
   if(wzStep>=3)return finishWelcome();wzStep++;save();render();scrollTo(0,0);return}
  if(a==='wztgt'){st.settings.target=+b.dataset.n;save();render();return}
@@ -338,22 +339,25 @@ async function setUnit(to){if(st.settings.unit===to)return;const has=st.weights.
  const U=snap();convertAll(to);save();render();U(to==='kg'?'Now using kg and cm':'Now using lb and inches')}
 const ACT=[[1.2,'Mostly sitting, little exercise'],[1.375,'Light: walks or 1–3 workouts a week'],[1.55,'Moderate: 3–5 workouts a week'],[1.725,'Very active: hard exercise most days']];
 function goals(){const m=st.settings.unit==='kg';return [[0,'Keep my weight the same'],[-250,m?'Lose about 0.25 kg a week':'Lose about ½ lb a week'],[-500,m?'Lose about 0.5 kg a week':'Lose about 1 lb a week'],[-750,m?'Lose about 0.75 kg a week':'Lose about 1½ lb a week']]}
-function prof(){const W=wts(),lw=W[W.length-1];return Object.assign({sex:'m',age:'',hcm:'',w:lw?lw.w:'',act:1.375,goal:-500},st.settings.prof||{})}
+function prof(){const W=wts(),lw=W[W.length-1];return Object.assign({sex:'',age:'',hcm:'',w:lw?lw.w:'',act:1.375,goal:-500},st.settings.prof||{})}
+const kcalFloor=s=>s==='f'?1200:s==='x'?1350:1500;
 function calcRes(){const p=prof(),kg=st.settings.unit==='kg',wkg=+p.w*(kg?1:LB),h=+p.hcm,a=+p.age;if(!(wkg>0&&h>0&&a>0))return null;
- const bmr=10*wkg+6.25*h-5*a+(p.sex==='f'?-161:5),tdee=bmr*(+p.act||1.2),floor=p.sex==='f'?1200:1500,raw=tdee+(+p.goal||0),target=Math.max(floor,raw);
+ // Mifflin-St Jeor; for non-binary (x) the average of the male and female versions
+ const bmr=10*wkg+6.25*h-5*a+(p.sex==='f'?-161:p.sex==='x'?-78:5),tdee=bmr*(+p.act||1.2),floor=kcalFloor(p.sex),raw=tdee+(+p.goal||0),target=Math.max(floor,raw);
  return{bmr:Math.round(bmr),tdee:Math.round(tdee/10)*10,target:Math.round(target/10)*10,fast:Math.round(Math.max(floor,target-(+p.goal<0?250:500))/10)*10,floored:raw<floor,prot:Math.round(wkg*1.6/5)*5}}
 function calcHTML(){const p=prof(),m=st.settings.unit==='kg',R=calcRes(),ti=p.hcm?(+p.hcm)/2.54:null,ft=ti!=null?Math.floor(ti/12):'',inch=ti!=null?Math.round(ti-ft*12):'';
  const sel=(k,opts,v)=>`<select data-c="${k}">${opts.map(([x,l])=>`<option value="${x}" ${String(x)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  return `<div class="card" id="calc"><h3>Calorie calculator</h3><p class="lab" style="margin:2px 0 0">Estimates what you burn in a day, then suggests a target for your goal.</p>
  ${unitSeg()}
- <div class="grid"><label class="f" style="margin:0"><span>Sex</span>${sel('sex',[['m','Male'],['f','Female']],p.sex)}</label><label class="f" style="margin:0"><span>Age</span><input data-c="age" inputmode="numeric" value="${esc(p.age)}"></label></div>
+ <div class="grid"><label class="f" style="margin:0"><span>Gender</span>${sel('sex',[['','Choose…'],['m','Male'],['f','Female'],['x','Non-binary']],p.sex)}</label><label class="f" style="margin:0"><span>Age</span><input data-c="age" inputmode="numeric" value="${esc(p.age)}"></label></div>
+ ${p.sex==='x'?'<p class="lab">For non-binary, Littlespring uses the average of the male and female calorie formulas. Pick the one closer to your body if you prefer.</p>':''}
  ${m?`<label class="f"><span>Height (cm)</span><input data-c="hcm" inputmode="decimal" value="${p.hcm?Math.round(p.hcm):''}"></label>`
  :`<div class="grid" style="margin:10px 0"><label class="f" style="margin:0"><span>Height (feet)</span><input data-c="hft" inputmode="numeric" value="${ft}"></label><label class="f" style="margin:0"><span>Height (inches)</span><input data-c="hin" inputmode="numeric" value="${inch}"></label></div>`}
  <label class="f"><span>Weight (${m?'kg':'lb'})</span><input data-c="w" inputmode="decimal" value="${esc(p.w)}"></label>
  <label class="f"><span>Activity</span>${sel('act',ACT,p.act)}</label>
  <label class="f"><span>Goal</span>${sel('goal',goals(),p.goal)}</label>
  ${R?`<div class="sumg" style="margin-top:12px"><div><span class="lab">You burn about</span><b>${R.tdee.toLocaleString()} kcal/day</b></div><div><span class="lab">Daily target</span><b style="color:var(--acc)">${R.target.toLocaleString()} kcal</b></div><div><span class="lab">Protein</span><b>${R.prot} g/day</b></div></div>
-  ${R.floored?`<p class="lab">Raised to ${p.sex==='f'?'1,200':'1,500'} kcal, a common minimum. Going lower is best done with a doctor.</p>`:''}
+  ${R.floored?`<p class="lab">Raised to ${kcalFloor(p.sex).toLocaleString()} kcal, a common minimum. Going lower is best done with a doctor.</p>`:''}
   <button class="pri wide" data-act="usecalc" style="margin-top:12px">Use these as my daily targets</button>
   <p class="lab" style="margin:10px 0 0">Uses the Mifflin-St Jeor formula (resting burn ${R.bmr.toLocaleString()} kcal) times your activity level, plus 1.6 g of protein per kg of body weight. It’s an estimate: if your weight trend doesn’t match your goal after 2–3 weeks, adjust by 100–200 kcal. Check with your doctor if you have a health condition.</p>`
  :'<p class="lab" style="margin-top:10px">Fill in age, height and weight to see your numbers.</p>'}</div>`}

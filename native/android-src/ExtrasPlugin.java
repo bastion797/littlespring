@@ -553,6 +553,44 @@ public class ExtrasPlugin extends Plugin {
     @PluginMethod
     public void clipDelete(PluginCall call) { java.io.File f = clipFile(call); if (f != null && f.exists()) f.delete(); call.resolve(); }
 
+    // ---------- your own alarm sound for the smart alarm (kept only on this phone) ----------
+    private java.io.File alarmFile() { return new java.io.File(getContext().getFilesDir(), "alarm-sound"); }
+    @PluginMethod
+    public void alarmSoundSet(PluginCall call) {
+        String d = call.getString("data", ""); String name = call.getString("name", "My sound");
+        if (d.isEmpty() || d.length() > 14_000_000) { call.reject("too-big"); return; }
+        java.io.File tmp = new java.io.File(getContext().getFilesDir(), "alarm-sound.tmp");
+        try {
+            byte[] b = android.util.Base64.decode(d, android.util.Base64.DEFAULT);
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) { o.write(b); }
+            // make sure Android can actually play it before using it as the alarm
+            android.media.MediaPlayer t = new android.media.MediaPlayer(); t.setDataSource(tmp.getAbsolutePath()); t.prepare(); int ms = t.getDuration(); t.release();
+            java.io.File f = alarmFile(); if (f.exists()) f.delete(); if (!tmp.renameTo(f)) throw new Exception("move");
+            NightService.prefs(getContext()).edit().putString("alarmSound", f.getAbsolutePath()).putString("alarmName", name).apply();
+            JSObject r = new JSObject(); r.put("ms", ms); call.resolve(r);
+        } catch (Exception e) { tmp.delete(); call.reject("bad-audio"); }
+    }
+    @PluginMethod
+    public void alarmSoundClear(PluginCall call) {
+        alarmSoundStopNow(); java.io.File f = alarmFile(); if (f.exists()) f.delete();
+        NightService.prefs(getContext()).edit().remove("alarmSound").remove("alarmName").apply(); call.resolve();
+    }
+    private android.media.MediaPlayer alarmMp;
+    private void alarmSoundStopNow() { try { if (alarmMp != null) { alarmMp.stop(); alarmMp.release(); } } catch (Exception ignored) {} alarmMp = null; }
+    @PluginMethod
+    public void alarmSoundTest(PluginCall call) {
+        alarmSoundStopNow();
+        try {
+            java.io.File f = alarmFile(); alarmMp = new android.media.MediaPlayer();
+            alarmMp.setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            if (f.exists()) alarmMp.setDataSource(f.getAbsolutePath());
+            else { Uri u = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM); alarmMp.setDataSource(getContext(), u); }
+            alarmMp.prepare(); alarmMp.start(); call.resolve();
+        } catch (Exception e) { alarmSoundStopNow(); call.reject("play-failed"); }
+    }
+    @PluginMethod
+    public void alarmSoundStop(PluginCall call) { alarmSoundStopNow(); call.resolve(); }
+
     // ---------- print the current page (appointment summary) ----------
     @PluginMethod
     public void print(PluginCall call) {

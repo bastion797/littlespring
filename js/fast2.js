@@ -17,7 +17,7 @@ function adaptEstimate(){const days=28,from=addD(today(),-days),F={};st.food.fil
  const slope=x.reduce((a,xi,i)=>a+(xi-mx)*(y[i]-my),0)/Math.max(1e-6,x.reduce((a,xi)=>a+(xi-mx)*(xi-mx),0));
  const kcal=fd.reduce((a,d)=>a+F[d],0)/fd.length,per=st.settings.unit==='kg'?7700:3500,est=Math.round((kcal-slope*per)/10)*10;
  return{ok:est>1000&&est<6000,est,kcal:Math.round(kcal),slope,days:fd.length,weighs:W.length}}
-function adaptTarget(est){const p=typeof prof==='function'?prof():{},floor=p.sex==='f'?1200:1500;return Math.max(floor,Math.round((est+(+p.goal||0))/10)*10)}
+function adaptTarget(est){const p=typeof prof==='function'?prof():{},floor=typeof kcalFloor==='function'?kcalFloor(p.sex):p.sex==='f'?1200:1500;return Math.max(floor,Math.round((est+(+p.goal||0))/10)*10)}
 function adaptWeekly(){const S=st.settings;if(!S.adaptOn)return;const ws=wkStart(today());if(S.adaptWk===ws)return;const E=adaptEstimate();S.adaptWk=ws;if(!E.ok){save0();return}
  const nt=adaptTarget(E.est),old=+S.kcalT||0;(S.adaptHist=S.adaptHist||[]).push({d:today(),est:E.est,t:nt});if(S.adaptHist.length>26)S.adaptHist.shift();
  if(Math.abs(nt-old)>=50){S.kcalT=nt;save();setTimeout(()=>toast(`Calorie target updated to ${nt.toLocaleString()} from your last few weeks`),1200)}else save()}

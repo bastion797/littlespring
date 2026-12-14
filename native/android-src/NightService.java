@@ -201,7 +201,11 @@ public class NightService extends Service implements SensorEventListener {
         try {
             Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM); if (u == null) u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
             ring = new MediaPlayer(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
-            ring.setDataSource(this, u); ring.setLooping(true); ring.prepare(); ring.start();
+            // the sound the person picked in the app, if any; the phone's own alarm otherwise
+            String own = prefs(this).getString("alarmSound", null); boolean ok = false;
+            if (own != null && new java.io.File(own).exists()) { try { ring.setDataSource(own); ring.setLooping(true); ring.prepare(); ok = true; } catch (Exception e) { ring.reset(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()); } }
+            if (!ok) { ring.setDataSource(this, u); ring.setLooping(true); ring.prepare(); }
+            ring.start();
         } catch (Exception ignored) {}
         try {
             android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);

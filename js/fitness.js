@@ -25,10 +25,9 @@ const WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturd
 /* a suggested level from age, height, weight and recent workouts (sex doesn't change where to start) */
 function fitSuggest(){const P=prof(),age=+P.age||0,cm=+P.hcm||0,w=+P.w||0,kg=st.settings.unit==='kg'?w:w*0.4536,bmi=cm&&kg?kg/((cm/100)**2):0;
  const since=new Date();since.setDate(since.getDate()-60);const s0=iso(since),n=sessions().filter(s=>s.date>=s0).length+st.walks.filter(x=>x.d>=s0).length/2;
- let lv='1',why='A good place to start';
- if(n>=24){lv='4';why='Suggested from your recent workouts'}else if(n>=10){lv='3';why='Suggested from your recent workouts'}else if(n>=3){lv='2';why='Suggested from your recent workouts'}
- if(age>=70||bmi>=40){lv='gentle';why=age>=70?'Suggested from your age':'Suggested from your height and weight'}
- else if((age>=60||bmi>=35)&&!['1','gentle'].includes(lv)&&n<10){lv='1';why=age>=60?'Suggested from your age':'Suggested from your height and weight'}
+ // the normal level unless your recent workouts say you're ready for more; Gentle is there to pick, never assumed
+ let lv='2',why='A good place to start';
+ if(n>=24){lv='4';why='Suggested from your recent workouts'}else if(n>=10){lv='3';why='Suggested from your recent workouts'}
  return{lv,why}}
 
 function todayMoves(lv){const L=(FITMOVES[lv]||FITMOVES['1']).map(n=>LIB.find(x=>x.name===n)).filter(Boolean);const k=Math.floor(new Date(today()+'T12:00')/864e5);

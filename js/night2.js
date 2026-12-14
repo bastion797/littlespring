@@ -23,6 +23,7 @@ function nightCardHTML(){if(!nightOK())return`<div class="card" id="nightcard"><
  <label class="f" style="margin:0;flex:1 1 9em"><span>Smart window</span><select id="nightwin">${[[0,'Exactly then'],[15,'15 min before'],[30,'30 min before'],[45,'45 min before']].map(([v,l])=>`<option value="${v}" ${(+S.nightWin||30)===v||(v===0&&S.nightWin===0)?'selected':''}>${l}</option>`).join('')}</select></label></div>
  <label class="row" style="gap:10px;flex-wrap:nowrap;margin-top:10px"><input type="checkbox" id="nightsnore" ${S.nightSnore?'checked':''} style="width:22px;min-height:22px"><span><b>Record snoring clips</b><br><span class="lab">A few short clips, kept only on this phone. Needs the microphone.</span></span></label>
  <label class="row" style="gap:10px;flex-wrap:nowrap;margin-top:8px"><input type="checkbox" id="nightnoalarm" ${S.nightNoAlarm?'checked':''} style="width:22px;min-height:22px"><span>Just track the night, no alarm</span></label>
+ ${alarmSoundHTML()}
  <button class="pri wide" data-act="nightgo" style="margin-top:10px">Start night mode</button>${S.nightExact===false?`<p class="lab" style="margin:8px 0 0">For the alarm to ring on time even if Android closes the app, allow “Alarms and reminders”. <button class="ghost" data-act="nightperm">Allow</button></p>`:''}</div>`}
 function lastNightHTML(){const n=nights().slice(-1)[0];if(!n||n.d<addD(today(),-1))return'';const M=n.move||[],mx=Math.max(1,...M),hm=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
  const peaks=M.map((v,i)=>[v,i]).filter(([v])=>v>=mx*.6).slice(0,3).map(([,i])=>hm(n.start+i*3e5));
@@ -52,3 +53,21 @@ let ins7C=null;
  cmp(N.filter(n=>drank(prev(n))===true).map(n=>n.snoreMin),N.filter(n=>drank(prev(n))===false).map(n=>n.snoreMin),5,(a,b)=>({i:'🍷',t:a>b?`You snore about ${Math.round(a-b)} minutes more after drinking.`:`Drinking hasn’t made you snore more so far.`,g:a>b,s:Math.abs(a-b)/5}));
  cmp(N.filter(n=>lateEat(prev(n))===true).map(n=>n.snoreMin),N.filter(n=>lateEat(prev(n))===false).map(n=>n.snoreMin),5,(a,b)=>({i:'🍽️',t:a>b?`You snore about ${Math.round(a-b)} minutes more after eating close to bedtime.`:`Late meals haven’t made you snore more so far.`,g:a>b,s:Math.abs(a-b)/5}));
  const v=base.concat(out).sort((x,y)=>(y.g-x.g)||(y.s-x.s));['__t','__x','__u','__w','__f'].forEach(k=>v[k]=base[k]);v.__n=1;ins7C={k:ck,v};return v}catch(e){return base}}}
+
+/* your own alarm sound: pick an audio file; it's copied into the Android app and used when the smart alarm rings */
+function alarmSoundHTML(){const S=st.settings,n=S.alarmName;
+ return`<div id="alsnd" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.08))"><div class="ex-top"><span><b>Alarm sound</b><br><span class="lab">${n?esc(n):'Your phone’s alarm sound'}</span></span></div>
+ <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="chip" data-act="nightsndpick">Use my own sound</button><button class="chip" data-act="nightsndtest">▶ Test</button>${n?'<button class="chip" data-act="nightsndclear">Use the phone’s alarm</button>':''}</div>
+ <input type="file" id="alsndf" accept="audio/*" hidden></div>`}
+V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=nightsnd]');if(!b)return;const a=b.dataset.act,S=st.settings;
+ if(a==='nightsndpick'){const f=$('#alsndf');if(f)f.click();return}
+ if(a==='nightsndtest'){if(b.dataset.on){b.dataset.on='';b.textContent=t('▶ Test');try{await nat('LSExtras','alarmSoundStop')}catch(x){}return}
+  try{await nat('LSExtras','alarmSoundTest');b.dataset.on='1';b.textContent=t('■ Stop');setTimeout(()=>{if(b.dataset.on){b.click()}},15000)}catch(x){toast(/not implemented|unimplemented/i.test(String(x&&x.message||x))?'Update the Android app to use your own alarm sound':'Couldn’t play the alarm sound')}return}
+ if(a==='nightsndclear'){try{await nat('LSExtras','alarmSoundClear')}catch(x){}delete S.alarmName;save0();render();toast('The alarm will use your phone’s alarm sound');return}});
+V0.addEventListener('change',async e=>{if(e.target.id!=='alsndf')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>10*1024*1024){toast('That file is over 10 MB. Try a shorter sound.');return}
+ const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(f)}).catch(()=>'');
+ const name=f.name.replace(/\.[^.]+$/,'').slice(0,60)||'My sound';
+ try{await nat('LSExtras','alarmSoundSet',{data,name});st.settings.alarmName=name;save0();render();toast(alT('Alarm sound set to {x}',name))}
+ catch(x){const m=String(x&&x.message||x);toast(/not implemented|unimplemented/i.test(m)?'Update the Android app to use your own alarm sound':/too-big/.test(m)?'That file is over 10 MB. Try a shorter sound.':'That file couldn’t be played. Try an MP3 or M4A file.')}});
+function alT(s,x){return(typeof t==='function'?t(s):s).replace('{x}',x)}

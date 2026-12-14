@@ -20,6 +20,8 @@ function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)
  // a leading emoji or arrow (“😮‍💨 Snoring”, “→ Sled”) keeps its place and the words after it are translated
  if(r==null){const q=core.match(/^((?:[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]|[→•·✓✔︎]\ufe0f?)+\s*)(\S[\s\S]*)$/u);if(q){const y=t(q[2]);if(y!==q[2])r=q[1]+y}}
  if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
+ // “Oats · 1 cup”, “Level 2 · Rookie”: pieces joined with · are translated one by one (food names too)
+ if(r==null&&core.includes(' · ')&&!t.inDot){t.inDot=1;try{const P=core.split(' · '),Q=P.map(p=>{let y=t(p);if(y===p&&typeof fN==='function')y=fN(p);return y});if(Q.some((q,i)=>q!==P[i]))r=Q.join(' · ')}finally{t.inDot=0}}
  return r==null?raw:m[1]+r+m[3]}
 // spoken cues: the whole line if known, otherwise sentence by sentence ("Warm-up done. First up: Goblet squat.")
 let I18F=null;const firstS=x=>x.split(/(?<=[.!?])\s+/)[0];
@@ -36,10 +38,16 @@ function i18nCompile(D){const P={byFirst:{},any:[]};
  return P}
 
 /* ---------- translating the page as it changes ---------- */
-const I18O=new WeakMap(),I18A=['placeholder','aria-label','title','alt'];
+const I18O=new WeakMap(),I18M=new WeakMap(),I18A=['placeholder','aria-label','title','alt'];
 function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p.closest('script,style,textarea,[data-notr],[contenteditable=true]'))return;const o=I18O.has(n)?I18O.get(n):n.nodeValue;
   if(!/[A-Za-z]/.test(o))return;const tr=t(o);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
  if(n.nodeType!==1||n.closest('[data-notr]'))return;
+ // sentences with bold words inside (“Tap <b>Save</b> to keep it”) are translated whole, so the words can move
+ const mx=new Set();if(n.matches&&n.matches('b,strong,i,em'))mx.add(n.parentElement);n.querySelectorAll('b,strong,i,em').forEach(e=>mx.add(e.parentElement));
+ for(const e of mx){if(!e||I18M.get(e)===e.innerHTML||e.closest('script,style,textarea,[data-notr],[contenteditable=true]'))continue;
+  if(![...e.childNodes].every(c=>c.nodeType===3||c.nodeType===1&&/^(B|STRONG|I|EM)$/.test(c.tagName)&&!c.attributes.length&&c.children.length===0))continue;
+  const h=e.innerHTML.replace(/\s+/g,' ').replace(/<strong>/g,'<b>').replace(/<\/strong>/g,'</b>');if(!/[A-Za-z]{2}/.test(h.replace(/<[^>]+>/g,'')))continue;
+  const k=h.trim(),tr=t(k);if(tr!==k){e.innerHTML=tr;I18M.set(e,e.innerHTML)}}
  const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const tr=t(v);if(tr!==v)e.setAttribute(a,tr)}}
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())i18nNode(x)}
 let i18nMO=null;

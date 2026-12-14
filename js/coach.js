@@ -46,8 +46,11 @@ const NTIPS={lose:['Fill half your plate with vegetables or fruit. They add volu
  better:['Add one extra vegetable to one meal today.','Swap one sugary drink for water or sparkling water.','Choose whole grains, like oats or brown rice, for one meal.','Cook one simple meal at home this week.']};
 let nutStep=0,nutDraft=null;
 function nutData(){const S=st.settings;if(!S.nut||typeof S.nut!=='object')S.nut={};return S.nut}
-function nutSave(){const N=nutData(),S=st.settings,D=nutDraft;Object.assign(N,{goal:D.goal,diet:D.diet,allergies:D.all,other:D.other,done:today()});
- if(D.diet!=null)S.diet=D.diet;if(D.goal==='lose'||D.goal==='keep'||D.goal==='gain'){S.prof=S.prof||{};S.prof.goal=({lose:-500,keep:0,gain:250})[D.goal]}
+// several goals can be chosen; they combine (losing weight while building muscle = a gentler cut with more protein)
+const nGoals=N=>Array.isArray(N.goals)?N.goals:N.goal?[N.goal]:[];
+function nKcal(G){const h=k=>G.includes(k);if(h('lose'))return h('gain')?-300:-500;if(h('keep'))return 0;if(h('gain'))return 250;return null}
+function nutSave(){const N=nutData(),S=st.settings,D=nutDraft;Object.assign(N,{goals:D.goals.slice(),diet:D.diet,allergies:D.all,other:D.other,done:today()});delete N.goal;
+ if(D.diet!=null)S.diet=D.diet;const kc=nKcal(D.goals);if(kc!=null){S.prof=S.prof||{};S.prof.goal=kc}
  const F=fprefs(),terms=NALL.filter(a=>D.all.includes(a[0])).flatMap(a=>a[2]).concat((D.other||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
  terms.forEach(t=>{const e=F.find(f=>dlTerm(f.n)===dlTerm(t));e?e.l='none':F.push({n:t,l:'none'})});if(typeof foodHits!=='undefined')foodHits.v++;
  nutDraft=null;nutStep=0;save();render();toast('Saved. Your meal plan follows these now')}
@@ -80,11 +83,11 @@ const coachBody={
   if(levelUpReady())return{say:'You’ve been so consistent! When you’re ready, try the next level up below.'};
   return{say:(movesLog()[today()]?tC('Nice work today.')+' ':'')+tC(TRTIPS[dayN()%TRTIPS.length]),acts:[['Change my level','level']]}},
  eat(){const N=nutData();
-  if(!N.done||nutDraft){nutDraft=nutDraft||{goal:N.goal||'',diet:N.diet!=null?N.diet:(st.settings.diet||''),all:N.allergies||[],other:N.other||''};const D=nutDraft;
-   if(nutStep===0)return{say:'Let’s start simple. What’s your main food goal right now?',html:`<div class="chips" style="margin-top:8px">${NGOALS.map(([k,l])=>`<button class="chip" data-coach="ngoal" data-x="${k}" aria-pressed="${D.goal===k}">${l}</button>`).join('')}</div>`};
+  if(!N.done||nutDraft){nutDraft=nutDraft||{goals:nGoals(N).slice(),diet:N.diet!=null?N.diet:(st.settings.diet||''),all:N.allergies||[],other:N.other||''};const D=nutDraft;
+   if(nutStep===0)return{say:'Let’s start simple. What are your food goals right now? Pick as many as you like.',html:`<div class="chips" style="margin-top:8px">${NGOALS.map(([k,l])=>`<button class="chip" data-coach="ngoal" data-x="${k}" aria-pressed="${D.goals.includes(k)}">${l}</button>`).join('')}</div>${D.goals.includes('lose')&&D.goals.includes('gain')?'<p class="lab" style="margin:6px 0 0">Losing weight and building muscle work well together: a smaller calorie cut, plenty of protein and strength moves.</p>':''}`,acts:D.goals.length?[['Next ›','nnext']]:[]};
    if(nutStep===1)return{say:'Do you follow a way of eating?',html:`<div class="chips" style="margin-top:8px">${DIETS.map(([k,l])=>`<button class="chip" data-coach="ndiet" data-x="${k}" aria-pressed="${D.diet===k}">${l}</button>`).join('')}</div>`,acts:[['‹ Back','nback']]};
    return{say:'Any food allergies, or foods you never eat? I’ll keep them out of your meal plan.',html:`<div class="chips" style="margin-top:8px">${NALL.map(([k,l])=>`<button class="chip" data-coach="nall" data-x="${k}" aria-pressed="${D.all.includes(k)}">${l}</button>`).join('')}</div><input id="nother" placeholder="Anything else? e.g. mushrooms, coconut" value="${esc(D.other)}" aria-label="Other foods to avoid" style="margin-top:8px;width:100%"><p class="lab" style="margin:6px 0 0">Always check labels yourself: recipes and products can change, and I can miss an ingredient.</p>`,acts:[['Save','nsave'],['‹ Back','nback']]}}
-  const g=N.goal||'better',TP=NTIPS[g]||NTIPS.better,al=(N.allergies||[]).map(k=>(NALL.find(a=>a[0]===k)||[,k])[1]);
+  const G=nGoals(N).length?nGoals(N):['better'],TP=[...(G.includes('lose')&&G.includes('gain')?['Losing fat while building muscle: keep protein high at every meal and do strength moves 2 or 3 times a week.']:[]),...G.flatMap(g=>NTIPS[g]||[])],al=(N.allergies||[]).map(k=>(NALL.find(a=>a[0]===k)||[,k])[1]);
   return{say:tC(TP[dayN()%TP.length])+(al.length?' '+tC('I’m keeping {x} out of your meal plan.').replace('{x}',al.map(x=>tC(x).toLowerCase()).join(', ')):''),acts:[['Plan my week','go','meals:plan'],['Log a meal','go','food'],['Change my answers','nredo']]}},
  mind(){const P=MPRACT[dayN()%MPRACT.length],done=(st.medit||[]).some(m=>m.d===today());
   return{say:`${done?tC('You practiced today. Lovely.')+' ':''}${tC('Today’s practice:')} <b>${tC(P[0])}</b>. ${tC(P[1])}`,acts:[['Start',`go`,P[2]+':'+P[3]]]}},
@@ -98,11 +101,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('#coachcard [data
  if(a==='off'){coachSt()[k]='off';save();render();toast('Dewey will stay quiet here. Tap him in the corner to turn this back on');return}
  if(a==='simple'){st.settings.trainMode='simple';save();go('workout');scrollTo(0,0);return}
  if(a==='level'){lvOpen=true;lvShow();return}
- if(a==='ngoal'){nutDraft.goal=x;nutStep=1;render();return}if(a==='ndiet'){nutDraft.diet=x;nutStep=2;render();return}
+ if(a==='ngoal'){const G=nutDraft.goals,i=G.indexOf(x);if(i>=0)G.splice(i,1);else{G.push(x);const no={lose:'keep',keep:'lose'}[x];if(no&&G.includes(no))G.splice(G.indexOf(no),1)}render();return}
+ if(a==='nnext'){nutStep=1;render();return}if(a==='ndiet'){nutDraft.diet=x;nutStep=2;render();return}
  if(a==='nall'){const A=nutDraft.all,i=A.indexOf(x);i<0?A.push(x):A.splice(i,1);nutDraft.other=($('#nother')||{}).value||nutDraft.other;render();return}
  if(a==='nback'){nutStep=Math.max(0,nutStep-1);render();return}
  if(a==='nsave'){nutDraft.other=($('#nother')||{}).value||'';nutSave();return}
- if(a==='nredo'){nutDraft={goal:nutData().goal||'',diet:nutData().diet||'',all:(nutData().allergies||[]).slice(),other:nutData().other||''};nutStep=0;render();return}
+ if(a==='nredo'){nutDraft={goals:nGoals(nutData()).slice(),diet:nutData().diet||'',all:(nutData().allergies||[]).slice(),other:nutData().other||''};nutStep=0;render();return}
  if(a==='walk'){tourStart(null,STATWALK.slice());return}
  if(a==='go'){const [p,m]=x.split(':');if(p==='meals')mealMode=m||'plan';if(p==='mind')mindMode=m||'med';if(p==='body')bodyMode=m||'weight';if(p==='hub')hubMode=m||'over';go(p);scrollTo(0,0)}});
 

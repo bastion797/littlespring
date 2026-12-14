@@ -1201,7 +1201,7 @@ img.expic.ld{animation:exfade .3s ease-out}
 .mrow[data-sw=del]{background:light-dark(#fde3dc,#4a1f16)}
 .mrow[data-sw=swap]{background:light-dark(#e3f1e8,#1d3a2a)}
 /* Longer languages: hyphenate and, if a single word still can't fit, wrap it rather than spill out */
-html:not([lang^=en]) #view{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+html:not([lang^=en]) #view{overflow-wrap:break-word}
 /* Text-and-button cards wrap the button below on narrow screens instead of squeezing the text into a thin column */
 .card.row{flex-wrap:wrap;gap:10px}.card.row>span{flex-basis:180px!important}
 /* Ring labels and long words in other languages */
@@ -1502,3 +1502,12 @@ body.ns-on{overflow:hidden}
 .hlink{position:relative;cursor:pointer}
 .hlink .hlgo{position:absolute;top:10px;right:10px;min-width:40px;min-height:40px;padding:0;font-size:24px;line-height:1;border-radius:50%;color:var(--mut)}
 .hlink>.lab,.hlink>h3,.hlink>.big,.hlink>p{margin-right:46px!important}
+/* no broken words in the Home header (seen in Spanish on Android) */
+.hero,.hero *{hyphens:manual;-webkit-hyphens:manual}.hero h1{overflow-wrap:normal;word-break:normal}
+/* longer Spanish words in tight spots: give the plan's set/rep boxes room on small screens, keep Help headings on the
+   screen, and let small labels break between syllables (correct Spanish typography) instead of mid-letter */
+@media (max-width:420px){html:not([lang^=en]) .pe .g3{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}}
+html:not([lang^=en]) .row>.lab,html:not([lang^=en]) .row .lab,html:not([lang^=en]) .row>span>span>b{hyphens:auto;-webkit-hyphens:auto}
+html:not([lang^=en]) .hero,html:not([lang^=en]) .hero *{hyphens:manual;-webkit-hyphens:manual}
+.helpi{flex-wrap:wrap}.helpi>div{flex:1 1 11em}
+.helph{min-width:0;max-width:100%;overflow-wrap:normal}#helplist .helph{font-size:clamp(19px,5.4vw,24px)}.helph img{flex:none;width:48px;height:48px}

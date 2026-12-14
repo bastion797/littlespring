@@ -216,7 +216,8 @@
         "js/night2.js"
       ],
       "help": [
-        "Smart alarm and snoring (Android app)"
+        "Smart alarm and snoring (Android app)",
+        "Your own alarm sound (Android app)"
       ],
       "badges": [
         "night"
@@ -527,6 +528,21 @@
       "privacy": "none: uses the nights already listed in Privacy",
       "feeds": "none",
       "art": "brand/littlespring-art-pack-15.md#Night screen"
+    },
+    {
+      "name": "First run: language, units and about you",
+      "files": [
+        "js/onboard.js"
+      ],
+      "help": [
+        "Language (English or Español)",
+        "Units (lb/kg, °F/°C)",
+        "Gender and calories"
+      ],
+      "badges": "none: setup, not a habit",
+      "privacy": "none: language, units and gender are settings, already in Settings",
+      "feeds": "none: it sets up the calorie target the rest of the app uses",
+      "art": "none: uses existing Sprig art"
     }
   ],
   "base": [

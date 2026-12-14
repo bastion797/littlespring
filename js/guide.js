@@ -115,6 +115,7 @@ const HELP=[
   ['Lab result charts','Body → Care → Lab results, or Hub → Vitals.',{p:'body',m:{bodyMode:'care'},sel:'#labsc',say:'Each test with two or more results gets a chart, with its typical target as a dashed line.'}],
   ['Your sleep schedule','Body → Sleep → Your sleep schedule.',{p:'body',m:{bodyMode:'sleep'},say:'Your usual bedtime and wake-up, and how many nights you kept them.'}],
   ['Smart alarm and snoring (Android app)','Body → Sleep → Smart alarm and snoring.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick a wake-up time and window, put the phone on the bed, and tap <b>Start night mode</b>.'}],
+  ['Your own alarm sound (Android app)','Body → Sleep → Smart alarm and snoring → Alarm sound.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Tap <b>Use my own sound</b> and pick a song or sound file from your phone. Tap <b>Test</b> to hear it.'}],
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
   ['Cycle tracking','Turn it on in Me → Settings → Goals and calories, then use Body → Cycle.',{p:'me',sel:'text:Goals and calories',say:'Tick <b>Track my cycle</b>. A Cycle tab appears in Body.'}],
   ['Yoga','Body → Yoga.',{p:'body',m:{bodyMode:'yoga'},sel:'text:Yoga',say:'Pick a short routine, or tell me what’s sore.'}],
@@ -170,7 +171,9 @@ const HELP=[
   ['Choose what shows in the app','Me → Settings → Appearance and layout → What are you interested in?',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b>. Anything you turn off is tucked away, and you can turn it back on here.'}],
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
-  ['Units (lb/kg)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator.'}],
+  ['Units (lb/kg, °F/°C)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.'}],
+  ['Language (English or Español)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English or Español. The whole app switches right away.'}],
+  ['Gender and calories','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
   ['Report a bug or send feedback','Help → Send feedback or report a problem, or tap Dewey.',{p:'help',sel:'[data-act=feedback]',say:'Pick bug, idea, confusing or love it, answer a few short questions, and add screenshots or a video if you like.'}],
   ['Check for updates','Me → Settings → About and sharing.',{p:'me',sel:'text:About and sharing',say:'Tap <b>Check for updates</b>.'}]]]];

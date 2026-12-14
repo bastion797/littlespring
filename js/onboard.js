@@ -1,0 +1,46 @@
+/* Littlespring · First-run choices (12.90).
+   1. Before anything else, pick your language (every language in LANGS that's ready shows up here automatically).
+   2. On "About you": units (metric or imperial, plus °C or °F), the details calories need (gender, age, height,
+      weight: required), and whether to track periods (on by default for female and non-binary; turn it off any time). */
+
+/* ---------- temperature follows the unit system unless you pick otherwise ---------- */
+function tempIsC(){const S=st.settings;return S.tempU?S.tempU==='c':S.unit==='kg'}
+
+/* ---------- 1. the language screen ---------- */
+const LANGFLAG={en:'Hello!',es:'¡Hola!'};
+function langPickShow(){const S=st.settings;let o=document.getElementById('langpick');
+ if(S.welcomed||S.langSet){if(o)o.remove();return}
+ const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
+ if(!o){o=document.createElement('div');o.id='langpick';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Language · Idioma');o.dataset.notr='1';document.body.appendChild(o)}
+ const cur=appLang();
+ o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/sprig-wave.webp" alt="" style="width:110px;height:110px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma</p>
+  <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
+  <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes.</p></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
+ S.lang=c;S.langSet=1;// metric is the usual choice outside the US: suggest it, still changeable on the next screens
+ if(!S.unitPicked&&c!=='en'&&S.unit!=='kg'){try{setUnit('kg')}catch(x){S.unit='kg'}}
+ save();const o=document.getElementById('langpick');if(o)o.remove();if(c!=='en')await i18nLoad(c);render()});
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{langPickShow()}catch(e){}return r}}
+setTimeout(()=>{try{langPickShow()}catch(e){}},0);
+
+/* ---------- 2. units: clearer labels, and °C / °F ---------- */
+unitSeg=function(){const S=st.settings,m=S.unit==='kg',c=tempIsC();
+ return`<div class="unitbox"><div class="lab" style="margin:10px 0 4px">Units</div><div class="seg" style="width:100%"><button data-act="usys" data-u="lb" aria-pressed="${!m}">Imperial: lb, ft, miles</button><button data-act="usys" data-u="kg" aria-pressed="${m}">Metric: kg, cm, km</button></div>
+ <div class="lab" style="margin:8px 0 4px">Temperature</div><div class="seg" style="width:100%"><button data-act="tempu" data-u="f" aria-pressed="${!c}">°F Fahrenheit</button><button data-act="tempu" data-u="c" aria-pressed="${c}">°C Celsius</button></div></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=tempu],[data-act=usys]');if(!b)return;const S=st.settings;S.unitPicked=1;
+ if(b.dataset.act==='tempu'){e.stopPropagation();S.tempU=b.dataset.u;delete S.gWx;save();render()}},true);
+
+/* ---------- 3. "About you": what's required, and period tracking ---------- */
+function cyDefault(sex){return sex==='f'||sex==='x'}
+function wzAboutExtra(){const S=st.settings,P=prof(),on=S.cyTouched?!!S.cycleOn:cyDefault(P.sex);
+ return`<div class="card" id="wzcycle"><label class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><input type="checkbox" id="wzcy" ${on?'checked':''} style="width:24px;min-height:24px;flex:none"><span><b>Track my periods</b><span class="lab" style="display:block">On for female and non-binary unless you turn it off. Change it any time in Me › Goals and calories.</span></span></label></div>`}
+{const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===1){const c=document.getElementById('calc');if(c&&!document.getElementById('wzneed')){c.insertAdjacentHTML('beforebegin','<p class="lab" id="wzneed" style="margin:-2px 0 8px"><b>Gender, age, height and weight are needed</b> to work out your calories. Everything else in setup is optional and can be added later.</p>');c.insertAdjacentHTML('afterend',wzAboutExtra())}}}catch(e){}return r}}
+// gender sets the period-tracking default until you choose yourself
+V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
+ if(t.id==='wzcy'){S.cyTouched=1;S.cycleOn=t.checked;S.cyAsked=1;save();return}
+ // during setup, refresh the calorie numbers when a detail changes (keeps focus on the field you moved to)
+ if(t.dataset&&t.dataset.c&&t.dataset.c!=='sex'&&!S.welcomed&&wzStep===1){setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.c;render();if(k){const n=document.querySelector(`[data-c="${k}"]`);if(n)n.focus({preventScroll:true})}},0);return}
+ if(t.dataset&&t.dataset.c==='sex'){setTimeout(()=>{if(!S.cyTouched){S.cycleOn=cyDefault(t.value);S.cyAsked=1;save()}const x=document.getElementById('wzcy');if(x)x.checked=S.cyTouched?!!S.cycleOn:cyDefault(t.value);
+  if(!S.welcomed&&wzStep===1)render()},0)}});
+// whatever setup ends with, save the period choice
+{const _f=finishWelcome;finishWelcome=function(){const S=st.settings;if(!S.cyTouched&&S.cycleOn==null&&prof().sex){S.cycleOn=cyDefault(prof().sex);S.cyAsked=1}return _f.apply(this,arguments)}}
