@@ -64,6 +64,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Or search ${FOODS.length.toLocaleString()} foods" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
  <div id="fdres"></div>
  ${recent.length?`<div class="lab" style="margin-top:12px">Tap to add again</div><div class="scrollx" style="margin-top:6px">${recent.map((r,i)=>`<button type="button" class="chip" data-act="refood" data-i="${i}">${esc(r.n)} · ${esc(r.k||0)}</button>`).join('')}</div>`:''}
+ ${outHTML()}
  <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b style="font-weight:600">Scan a barcode or enter your own</b><span class="mut">▾</span></summary>
  <form id="ff"><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Calories</span><input id="fk" inputmode="numeric"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="fp" inputmode="decimal"></label></div>
@@ -72,7 +73,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  ${finishDayHTML(d)}<div class="card"><h3 style="margin-bottom:8px">${d===today()?'Today’s food':'Food on '+fmtD(d)}</h3>${F.length?foodGroupsHTML(F)+`
  <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><span class="lab">Save foods you often eat together as a meal</span><span class="mut">▾</span></summary>
  <p class="lab" style="margin:0 0 6px">Tick the foods above, name the meal, then save.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></details>`:'<p class="lab" style="margin:0">Nothing logged yet. Add food above.</p>'}</div>
- ${outHTML()}${mealsHTML()}${waterHTML()}${fastHTML()}
+ ${mealsHTML()}${waterHTML()}${fastHTML()}
  <p class="mut" style="font-size:14px">Rough numbers are fine: logging most days matters more than precision.</p>`}
 const T={mode:'count',run:false,paused:false,t0:0,acc:0,laps:[],dur:60,rem:60,end:0,iv:{w:30,r:30,n:5},ph:'w',rd:1,lastS:-1,loop:null};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};

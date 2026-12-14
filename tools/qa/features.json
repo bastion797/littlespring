@@ -479,10 +479,12 @@
     {
       "name": "Dewey's coaching",
       "files": [
-        "js/coach.js"
+        "js/coach.js",
+        "js/coach2.js"
       ],
       "help": [
-        "Dewey’s coaching on each page"
+        "Dewey’s coaching on each page",
+        "Change your routine with Dewey"
       ],
       "badges": "none: a guide, not a habit",
       "privacy": "none: food answers and allergies stay on this device and only shape your meal plan",
@@ -506,7 +508,8 @@
     {
       "name": "Arrange Home by dragging",
       "files": [
-        "js/homedrag.js"
+        "js/homedrag.js",
+        "js/stay.js"
       ],
       "help": [
         "Customize Home"

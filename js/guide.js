@@ -77,6 +77,7 @@ const HELP=[
   ['Start today’s workout','Train → Today → Start workout. Check off sets as you go; rest timers start by themselves.',{p:'workout',sel:'[data-act=start]',say:'Tap <b>Start workout</b>. Check off each set as you finish it.'}],
   ['Swap today’s workout for a walk or other cardio','Train → Today → “Not feeling this one today?”',{p:'workout',sel:'text:Not feeling this one',say:'Pick <b>Walk instead</b>, other cardio, or a different routine just for today.'}],
   ['Change your plan or swap an exercise','Train → Plan. Swap, reorder, remove, add from the library, or pair two as a superset.',{p:'plan',sel:'[data-act=swap]',say:'Tap <b>Swap</b> to replace an exercise, or use the arrows to reorder. <b>Pair with next</b> makes a superset.'}],
+  ['Change your routine with Dewey','Train → Dewey’s card → Change my routine.',{p:'workout',sel:'#coachcard,#simplecard,[data-act=start]',say:'Turn on Dewey’s personal trainer help (tap him in the corner), then tap <b>Change my routine</b>. Answer a few questions and he picks the routine that fits.'}],
   ['Pick a ready-made routine','Train → Exercises lists routines and every exercise with GIFs.',{p:'library',sel:'text:Full body',say:'Tap a routine’s <b>Use this routine</b> to make it your plan.'}],
   ['See past workouts','Train → History.',{p:'history',say:'Every workout you’ve logged is here. Tap one to see or edit it.'}],
   ['Strength progress, records and the muscle map','Train → Progress.',{p:'progress',sel:'text:Strength',say:'Pick a lift to see its trend. Records and this week’s muscle map are here too.'}],
@@ -89,7 +90,7 @@ const HELP=[
  ['Food',[
   ['Log food','Eat → Food log. Search, say it, scan a barcode, or type it in.',{p:'food',sel:'#fdq',say:'Pick the meal, then search or tap <b>Say what you ate</b>.'}],
   ['Scan a barcode','Eat → Food log → Scan barcode.',{p:'food',art:'barcode',sel:'[data-act=scan]',say:'Tap <b>Scan barcode</b> and point the camera at the code.'}],
-  ['Eating out','Eat → Food log, under Today’s food: search restaurants and chains.',{p:'food',sel:'#outq',say:'Search a restaurant or dish and tap <b>Add</b>.'}],
+  ['Eating out','Eat → Food log → Add food → Eating out.',{p:'food',sel:'#outdet',say:'Open <b>Eating out</b> under Add food, search a restaurant or dish and tap <b>Add</b>. The main food search finds restaurant dishes too.'}],
   ['Plan your meals for the week','Eat → Meal plan → Fill empty meals.',{p:'meals',m:{mealMode:'plan'},sel:'[data-act=mauto]',flag:'gsMeals',say:'Tap <b>Fill empty meals</b>, or <b>+ Add</b> on any day to choose yourself.'}],
   ['Cook days and meal prep','Eat → Cook days.',{p:'meals',m:{mealMode:'cook'},say:'See what to cook on which day, and how leftovers carry over.'}],
   ['Find a recipe','Eat → Recipes, including “What can I cook?” from what you have.',{p:'meals',m:{mealMode:'recipes'},sel:'text:Recipe generator',say:'Search 1,000 recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.'}],

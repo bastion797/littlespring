@@ -73,6 +73,7 @@ def main():
             step(R, 'Encryption at rest', check_features.at_rest, b, base)
             step(R, 'App lock in setup', check_features.setup_lock, b, base)
             step(R, 'Security follow-ups', check_features.hardening, b, base)
+            step(R, 'Dewey walkthroughs, things stay put', check_features.coach_walk, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

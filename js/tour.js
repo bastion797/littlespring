@@ -34,7 +34,9 @@ function tourShow(){const s=tourL&&tourL[tourI];if(!s)return tourEnd();const [g,
  document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));
  if(P.m)Object.entries(P.m).forEach(([k,v])=>{if(k==='bodyMode')bodyMode=v;if(k==='mindMode')mindMode=v;if(k==='hubMode')hubMode=v;if(k==='mealMode'){mealMode=v;mealRecipe=null;mealPick=null}});
  if(tab===P.p)render();else go(P.p);scrollTo(0,0);
- setTimeout(()=>{if(!tourL)return;const el=P.sel?gsFind(P.sel):null;if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
+ setTimeout(()=>{if(!tourL)return;const el=P.sel?gsFind(P.sel):null;if(el){const dt=el.closest('details');if(dt&&!dt.open&&el.tagName!=='DETAILS')dt.open=true;el.classList.add('gs-hl');
+   // a text box sits in the top third, so the keyboard has room under it; anything else goes in the middle
+   const box=(s[3]||{}).kb?(document.querySelector(P.sel)||el):el;if(/^(INPUT|TEXTAREA)$/.test(box.tagName)||(s[3]||{}).kb){if(box!==el){el.classList.remove('gs-hl');box.classList.add('gs-hl')}box.scrollIntoView({block:'start'});scrollBy({top:-Math.round(innerHeight*.22)})}else el.scrollIntoView({block:'center',behavior:'smooth'})}
   let o=document.getElementById('tourbox');if(!o){o=document.createElement('div');o.id='tourbox';o.setAttribute('role','dialog');o.setAttribute('aria-label','Sprig’s tour');document.body.appendChild(o)}
   const last=tourI===tourL.length-1;
   const X=s[3]||{};o.innerHTML=`<img src="${X.img||`img/art/${TOURART[g]||'sprig-wave'}.webp`}" alt="" class="tour-sprig"><div class="gscoach-b"><p class="lab" style="margin:0 0 2px">${X.dewey?'Dewey’s walkthrough':'Sprig’s tour'} · ${tourI+1} of ${tourL.length}</p><p style="margin:0 0 8px">${typeof t==='function'?t(say):say}</p>
