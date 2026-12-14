@@ -3429,7 +3429,7 @@
 "Littlespring estimates what you really burn from your food log and weight trend. Off by default.": "Littlespring calcula lo que de verdad quemas a partir de tu registro de comida y la tendencia de tu peso. Desactivado por defecto.",
 "Littlespring feedback: {x}{x}": "Comentarios de Littlespring: {x}{x}",
 "Littlespring friend card (encrypted)": "Tarjeta de amistad de Littlespring (cifrada)",
-"Littlespring has a new address: bastion797.github.io/littlespring. The old one forwards you there, and your data comes with you.": "Littlespring tiene una nueva dirección: bastion797.github.io/littlespring. La anterior te lleva ahí, y tus datos vienen contigo.",
+"Littlespring has a new web address, ending in /littlespring. The old one forwards you there, and your data comes with you.": "Littlespring tiene una nueva dirección web, que termina en /littlespring. La anterior te lleva ahí, y tus datos vienen contigo.",
 "Littlespring is built on free and open work by many people. Thank you.": "Littlespring se basa en el trabajo libre y abierto de muchas personas. Gracias.",
 "Littlespring keeps everything encrypted with a key stored in this phone’s secure hardware, and the phone couldn’t open that key. Nothing has been changed or deleted.": "Littlespring guarda todo cifrado con una llave en el hardware seguro de este teléfono, y el teléfono no pudo abrir esa llave. No se cambió ni se borró nada.",
 "Littlespring never records or saves audio, only the foods you add. Online voice in a browser is processed by the browser maker (Google for Chrome).": "Littlespring nunca graba ni guarda audio, solo las comidas que agregas. La voz en línea en un navegador la procesa quien hace el navegador (Google en Chrome).",
