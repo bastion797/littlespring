@@ -2,7 +2,7 @@
    While night mode is on, the app shows a full-screen night picture with the time and your alarm, instead of the
    bright app. When the alarm rings, a big wake-up screen opens (over the lock screen on Android) with I'm up and
    Snooze. When night mode stops, a morning report shows how the night went. */
-const HAVE_NIGHTART=true; // set true when img/art/night-screen.webp and img/art/morning-report.webp arrive (art pack 15)
+const HAVE_NIGHTART=true,HAVE_NIGHTWIDE=false;   // HAVE_NIGHTWIDE: set true when img/art/night-screen-wide.webp arrives (art pack 17) // set true when img/art/night-screen.webp and img/art/morning-report.webp arrive (art pack 15)
 let nsHide=false,nsTimer=0,nsHold=0,nsRepId=null;
 const nsHM=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
 // a sentence with times filled in, translated as a whole
@@ -16,7 +16,7 @@ function nightScrShow(){const on=typeof nightSt!=='undefined'&&nightSt&&nightSt.
  if(!o){o=document.createElement('div');o.id='nightscr';o.setAttribute('role','dialog');o.setAttribute('aria-label','Night mode');document.body.appendChild(o)}
  document.body.classList.add('ns-on');
  const a=+nightSt.alarm,S=st.settings,win=+S.nightWin||0,perm=nightSt.fsi===false||(typeof NS!=='undefined'&&NS.notif&&NS.notif!=='granted');
- o.innerHTML=`<div class="ns-sky" aria-hidden="true"></div>${HAVE_NIGHTART?'<img class="ns-art full" src="img/art/night-screen.webp" alt="">':'<img class="ns-art" src="img/art/scene-sleep.webp" alt="">'}
+ o.innerHTML=`<div class="ns-sky" aria-hidden="true"></div>${HAVE_NIGHTART?(HAVE_NIGHTWIDE?'<picture><source media="(min-aspect-ratio: 4/5)" srcset="img/art/night-screen-wide.webp"><img class="ns-art full wide" src="img/art/night-screen.webp" alt=""></picture>':'<img class="ns-art full" src="img/art/night-screen.webp" alt="">'):'<img class="ns-art" src="img/art/scene-sleep.webp" alt="">'}
  <div class="ns-in"><div class="ns-time" aria-live="off">${esc(nsNow())}</div>
  <p class="ns-alarm">${a?'⏰ '+esc(win&&a-Date.now()>win*6e4?nsTx('Alarm {x} · between {x} and {x} if you’re in light sleep',nsHM(a),nsHM(a-win*6e4),nsHM(a)):nsTx('Alarm {x}',nsHM(a))):'Tracking your night, no alarm'}</p>
  <p class="ns-tip">Phone on the bed near your pillow, plugged in. Sleep well 🌙</p>
