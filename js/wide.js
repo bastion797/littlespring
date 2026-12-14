@@ -7,7 +7,7 @@
    Art pack 18 paints a tall scene for each area and season; until then the scene is built from the Home art. */
 const WAREA={home:'home',workout:'train',food:'eat',meals:'eat',body:'body',mind:'mind',hub:'hub',me:'me',garden:'me',help:'me',report:'me',library:'train'};
 const WSPRIG={home:'sprig-wave',train:'sprig-flex',eat:'sprig-chef',body:'sprig-stretch',mind:'sprig-meditate',hub:'sprig-doctor',me:'sprig-cheer'};
-const SIDEART=new Set([]);   // art pack 18 files in img/side/: 'sky-morning', … and '<area>-<season>', e.g. 'train-winter'
+const SIDEART=new Set(['body-autumn','body-spring','body-summer','body-winter','eat-autumn','eat-spring','eat-summer','eat-winter','home-autumn','home-spring','home-summer','home-winter','hub-autumn','hub-spring','hub-summer','hub-winter','me-autumn','me-spring','me-summer','me-winter','mind-autumn','mind-spring','mind-summer','mind-winter','sky-day','sky-morning','sky-night','sky-sunset','train-autumn','train-spring','train-summer','train-winter']);   // art pack 18 files in img/side/: 'sky-morning', … and '<area>-<season>', e.g. 'train-winter'
 const wArea=()=>WAREA[typeof tab!=='undefined'?tab:'home']||'home';
 const wHello=()=>{const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<22?'Good evening':'Good night'};
 

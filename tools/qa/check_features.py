@@ -2109,6 +2109,10 @@ def big_screens(R, browser, base):
     show(pg, "go('food')", 900)
     R.check('on a very wide window, the scene shows on the left and Today on the right', vis('#wscene') and vis('#wpanel'))
     R.check('the scene follows the area, season and time of day', ev("(()=>{const o=document.getElementById('wscene');return o.className.includes('ws-eat')&&o.className.includes('wss-'+homeSeason())&&o.className.includes('wst-'+homeTime())})()"))
+    R.check('the side scene uses its painted art (art pack 18)', ev("SIDEART.size") == 32 and ev("!!document.querySelector('#wscene .ws-land[style*=\"img/side/eat-\"]')"))
+    show(pg, "go('home')", 900)
+    R.check('Home uses the wide scenery on a big screen (art pack 17)', ev("HOMEWIDE.size") == 17 and ev("[...document.querySelectorAll('#view [style*=\"img/home/wide/\"]')].length") >= 3)
+    show(pg, "go('food')", 600)
     R.check('the page keeps room between them', ev("(()=>{const w=document.querySelector('#view>.wrap').getBoundingClientRect(),s=document.getElementById('wscene').getBoundingClientRect(),p=document.getElementById('wpanel').getBoundingClientRect();return w.left>=s.right-1&&w.right<=p.left+1})()"))
     ev("window.__w0=waterOn(today());document.querySelector('#wpanel [data-act=tdwater]').click()"); pg.wait_for_timeout(400)
     R.check('Today’s buttons work from the side panel', ev("waterOn(today())-__w0") == 1)
@@ -2136,5 +2140,53 @@ def big_screens(R, browser, base):
     R.check('it steps aside during meditation', ev("AMB.paused") is True)
     ev("MD.run=false;document.getElementById('ambbtn').click()"); pg.wait_for_timeout(300)
     R.check('the top-bar button turns it off', ev("AMB.on") is False and ev("st.settings.amb") is False)
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def tour_targets(R, browser, base):
+    """13.1: every step of Sprig's tour and all of Dewey's walkthroughs highlights its target and brings it to the
+    middle of the screen, clear of the header and Sprig's bubble, in English and Spanish; switching tabs yourself
+    ends a tour."""
+    import json
+    R.sec('Tours point at the right things (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    pg.wait_for_timeout(1500); clean(pg)
+    measure = """(()=>{const hl=document.querySelector('.gs-hl'),o=document.getElementById('tourbox');if(!hl)return 'nothing highlighted';if(!o)return 'no bubble';
+     const r=hl.getBoundingClientRect(),b=o.getBoundingClientRect(),h=document.querySelector('header.top'),ht=h&&getComputedStyle(h).position!=='static'?h.getBoundingClientRect().bottom:0;
+     if(r.width<2||r.height<2)return 'highlight is hidden';const top=Math.max(r.top,ht),bot=Math.min(r.bottom,b.top),need=Math.min(r.height,140);
+     return bot-top<need*0.9?'covered or off screen ('+Math.round(Math.max(0,bot-top))+' of '+Math.round(need)+' px)':''})()"""
+    run = """async(name)=>{const L=name==='tour'?TOUR:name==='stats'?STATWALK:COACHWALK[name];const out=[];if(name==='simple'){st.settings.trainMode='simple';save()}
+     for(let i=0;i<L.length;i++){if(!L[i][1].sel)continue;tourL=L.map(s=>s.slice());tourI=i;tourShow();await new Promise(r=>setTimeout(r,1250));const m=(""" + measure + """);if(m)out.push(name+' '+(i+1)+' ('+L[i][1].sel+'): '+m)}
+     tourStop();if(name==='simple'){st.settings.trainMode='full';save()}return out}"""
+    names = ['tour', 'stats'] + ev("Object.keys(COACHWALK)")
+    def check_all():
+        bad = []
+        for n in names: bad += ev(f"({run})({json.dumps(n)})")
+        return bad
+    bad = check_all()
+    R.check(f'all {len(names)} tours and walkthroughs: every step highlights its target, in the middle and clear of Sprig’s bubble', not bad, bad[:20])
+    ev("st.settings.lang='es';save();i18nLoad&&i18nLoad('es')"); pg.wait_for_timeout(1500); ev("render()"); pg.wait_for_timeout(500)
+    bad = check_all()
+    R.check('…in Spanish too', not bad, bad[:20])
+    pg.set_viewport_size({'width': 2560, 'height': 1300}); pg.wait_for_timeout(500)
+    ev("st.settings.lang='en';save();i18nLoad&&i18nLoad('en')"); pg.wait_for_timeout(900); ev("render()"); pg.wait_for_timeout(400)
+    bad = check_all()
+    R.check('…and on a big monitor, with the Today panel and side scene', not bad, bad[:20])
+    pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(500)
+    ev("st.settings.lang='en';save();i18nLoad&&i18nLoad('en')"); pg.wait_for_timeout(800); ev("location.hash='home'"); pg.wait_for_timeout(500)
+    ev("coachGo('meals:plan')"); pg.wait_for_timeout(1200)
+    R.check('the meal plan walkthrough starts on Plan settings', ev("!!document.querySelector('#plset.gs-hl')"))
+    ev("document.querySelector('#tourbox [data-tour=next]').click()"); pg.wait_for_timeout(900)
+    R.check('Next moves within the walkthrough without ending it', ev("!!document.getElementById('tourbox')"))
+    ev("location.hash='mind'"); pg.wait_for_timeout(700)
+    R.check('switching tabs yourself closes the tour', ev("!document.getElementById('tourbox')&&tourL===null&&!document.documentElement.classList.contains('touring')"))
+    ev("location.hash='home'"); pg.wait_for_timeout(500); ev("tourStart()"); pg.wait_for_timeout(900)
+    tabs = set()
+    for _ in range(6):
+        tabs.add(ev("tab")); ev("const b=document.querySelector('#tourbox [data-tour=next]');b&&b.click()"); pg.wait_for_timeout(900)
+    R.check('the whole-app tour still moves across tabs on its own', ev("!!document.getElementById('tourbox')") and len(tabs) >= 2, sorted(tabs))
+    ev("tourStop()")
     R.check('no errors', not errs, errs)
     ctx.close()

@@ -17,7 +17,7 @@ const COACHWALK={
  'mind:med':[['mind',{p:'mind',m:{mindMode:'med'},sel:'[data-act=mgo]'},'Pick how long you’d like, then tap <b>Begin</b>. I’ll guide your breathing the whole way.',DWMI]],
  'body:yoga':[['body',{p:'body',m:{bodyMode:'yoga'},sel:'[data-act=ygo]'},'Pick a flow and tap <b>Start</b>. Each pose shows how to do it. Only go as far as feels good.',DWMI]],
  'mind:grat':[['mind',{p:'mind',m:{mindMode:'grat'},sel:'#gr0'},'Write your first good thing here. Small things count, like a warm coffee or a kind message.',{...DWMI,kb:1}]],
- 'hub:over':[['hub',{p:'hub',m:{hubMode:'over'},sel:'text:Walking'},'Log your walk here. Even a few minutes counts.',DWMI]],
+ 'hub:over':[['hub',{p:'hub',m:{hubMode:'over'},sel:'text:Track a walk'},'Log your walk here. Even a few minutes counts.',DWMI]],
  simple:[['train',{p:'workout',sel:'#simplecard'},'This is your Simple plan: a few easy moves each day, and one bigger day a week.',DWTR],
   ['train',{p:'workout',sel:'#simplecard,[data-act=start]'},'Tap a move to see how it’s done, then check it off. That’s it for today.',DWTR]],
  self:[['self',{p:'body',m:{bodyMode:'self'},sel:'#sctoday'},'This is today’s self-care list. Tap each one as you do it, morning or evening.',DWMI],

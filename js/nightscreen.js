@@ -2,7 +2,7 @@
    While night mode is on, the app shows a full-screen night picture with the time and your alarm, instead of the
    bright app. When the alarm rings, a big wake-up screen opens (over the lock screen on Android) with I'm up and
    Snooze. When night mode stops, a morning report shows how the night went. */
-const HAVE_NIGHTART=true,HAVE_NIGHTWIDE=false;   // HAVE_NIGHTWIDE: set true when img/art/night-screen-wide.webp arrives (art pack 17) // set true when img/art/night-screen.webp and img/art/morning-report.webp arrive (art pack 15)
+const HAVE_NIGHTART=true,HAVE_NIGHTWIDE=true;    // HAVE_NIGHTWIDE: set true when img/art/night-screen-wide.webp arrives (art pack 17) // set true when img/art/night-screen.webp and img/art/morning-report.webp arrive (art pack 15)
 let nsHide=false,nsTimer=0,nsHold=0,nsRepId=null;
 const nsHM=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
 // a sentence with times filled in, translated as a whole

@@ -6,7 +6,7 @@
 
 // [page group, place (like the Help "Show me" places), what Sprig says]
 const TOUR=[
- ['home',{p:'home',sel:'.todaycard'},'This is <b>Home</b>. Your rings and today’s list live here: tap a ring to add water, food or a walk.'],
+ ['home',{p:'home',sel:'.todaycard,#wpanel'},'This is <b>Home</b>. Your rings and today’s list live here: tap a ring to add water, food or a walk.'],
  ['home',{p:'home',sel:'#lessoncard'},'Dewey has a short lesson for you most days. Tap <b>Start</b> when you have two minutes.'],
  ['home',{p:'home',sel:'.gcard'},'And this is my garden! You earn 🍃 leaves as you use the app, and spend them on decorations.'],
  ['train',{p:'workout',sel:'[data-act=start]'},'<b>Train</b> has today’s workout. Tap <b>Start workout</b> and check off each set. A walk counts too.'],
@@ -25,15 +25,17 @@ const TOUR=[
  ['end',{p:'home'},'That’s the tour! Good luck on your journey. Little steps every day add up, and I’ll be growing right alongside you. 🌱']];
 const TOURART={home:'sprig-wave',train:'sprig-flex',eat:'sprig-chef',body:'sprig-stretch',mind:'sprig-meditate',hub:'sprig-flag',me:'sprig-doctor',end:'still-tour-done'};
 const tourGroup=g=>g==='home'?'home':g;
-let tourL=null,tourI=0;
+let tourL=null,tourI=0,tourNav=0;
+// 13.1: switching tabs yourself ends the tour (the tour's own moves between pages don't)
+addEventListener('hashchange',()=>{if(tourL&&Date.now()-tourNav>900)tourStop()});
 
 function tourSteps(only){const off=tourOffSet();return TOUR.filter(([g,P])=>(!only||g===only)&&!off.has(P.p+'|'+(P.m?Object.values(P.m)[0]:'')))}
 function tourStart(only,list){gsClear&&gsClear();tourL=list||tourSteps(only);if(only&&!tourL.length)return toast('No tour for this page yet');tourI=0;tourShow()}
-function tourStop(){tourL=null;const o=document.getElementById('tourbox');if(o)o.remove();document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'))}
+function tourStop(){tourL=null;document.documentElement.classList.remove('touring');const o=document.getElementById('tourbox');if(o)o.remove();document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'))}
 function tourShow(){const s=tourL&&tourL[tourI];if(!s)return tourEnd();const [g,P,say]=s;
  document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));
  if(P.m)Object.entries(P.m).forEach(([k,v])=>{if(k==='bodyMode')bodyMode=v;if(k==='mindMode')mindMode=v;if(k==='hubMode')hubMode=v;if(k==='mealMode'){mealMode=v;mealRecipe=null;mealPick=null}});
- if(tab===P.p)render();else go(P.p);scrollTo(0,0);
+ tourNav=Date.now();document.documentElement.classList.add('touring');if(tab===P.p)render();else go(P.p);scrollTo(0,0);
  setTimeout(()=>{if(!tourL)return;const el=P.sel?gsFind(P.sel):null;if(el){const dt=el.closest('details');if(dt&&!dt.open&&el.tagName!=='DETAILS')dt.open=true;el.classList.add('gs-hl');
    // a text box sits in the top third, so the keyboard has room under it; anything else goes in the middle
    const box=(s[3]||{}).kb?(document.querySelector(P.sel)||el):el;if(/^(INPUT|TEXTAREA)$/.test(box.tagName)||(s[3]||{}).kb){if(box!==el){el.classList.remove('gs-hl');box.classList.add('gs-hl')}box.scrollIntoView({block:'start'});scrollBy({top:-Math.round(innerHeight*.22)})}else el.scrollIntoView({block:'center',behavior:'smooth'})}

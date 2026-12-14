@@ -52,7 +52,7 @@ function homeTime(){const h=new Date().getHours();return h>=5&&h<10?'morning':h>
 function homeSeason(){const m=new Date().getMonth()+1;return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
 // 12.99: wide windows (big monitors up to 21:9 ultrawide) use wider layers with more scenery at the sides, once art pack 17 is in.
 // The original scene sits at the same spot inside each wide layer, so Sprig's garden pieces line up the same way.
-const HOMEWIDE=new Set([]);   // names of layers in img/home/wide/, e.g. 'sky-day','far-winter','windows'
+const HOMEWIDE=new Set(['far-autumn','far-spring','far-summer','far-winter','front-autumn','front-spring','front-summer','front-winter','sky-day','sky-morning','sky-night','sky-sunset','windows','mid-spring','mid-summer','mid-autumn','mid-winter']);   // names of layers in img/home/wide/, e.g. 'sky-day','far-winter','windows'
 const homeWideOn=()=>{try{return HOMEWIDE.size>0&&matchMedia('(min-width:1800px)').matches}catch(e){return false}};
 try{matchMedia('(min-width:1800px)').addEventListener('change',()=>{if(HOMEWIDE.size&&typeof tab!=='undefined'&&(tab==='home'||tab==='garden'))render()})}catch(e){}
 function homeImg(n){return homeWideOn()&&HOMEWIDE.has(n)?`img/home/wide/${n}.webp`:`img/home/${n}.webp`}

@@ -17,10 +17,19 @@ const TEACH={workout:'workout',plan:'plan',library:'plan',history:'progress',pro
 function teachImg(P){if(P&&P.art)return`img/art/teach-${P.art}.webp`;const m=P&&P.m?Object.values(P.m)[0]:null,k=P?(m?P.p+':'+m:P.p):null;const t=(k&&TEACH[k])||(P&&TEACH[P.p]);return t?`img/art/teach-${t}.webp`:BUDDY_IMG}
 /* ---------- finding and pointing at things ---------- */
 // sel: a CSS selector, or 'text:Heading' to find a heading/summary/label by its words (opens a closed section if needed)
+// 13.1: text matches ignore emoji (the app draws them as pictures, so they're not in the text) and spacing, and also
+// match the words in the app's language
+const gsNorm=x=>String(x||'').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
+// the same words in the app's language: the dictionary keeps some headings with their emoji, so compare without them
+let gsTrC=null,gsTrL='';
+function gsTr(raw){if(typeof I18N==='undefined'||!I18N)return[];if(gsTrL!==I18L||!gsTrC){gsTrL=I18L;gsTrC=new Map();for(const [k,v] of Object.entries(I18N)){if(typeof v!=='string'||k.length>80)continue;const nk=gsNorm(k);if(nk&&!gsTrC.has(nk))gsTrC.set(nk,gsNorm(v))}}
+ const n=gsNorm(raw),out=[];if(gsTrC.has(n))out.push(gsTrC.get(n));else for(const [k,v] of gsTrC){if(k.startsWith(n)&&k.length-n.length<=2){out.push(v);break}}return out}
 function gsFind(sel){if(!sel)return null;let el;
- if(sel.startsWith('text:')){const w=sel.slice(5).toLowerCase();el=[...document.querySelectorAll('#view summary, #view h1, #view h2, #view h3, #view b, #view button')].find(e=>e.textContent.trim().toLowerCase().startsWith(w));
+ if(sel.startsWith('text:')){const raw=sel.slice(5),W=[...new Set([gsNorm(raw),gsNorm(typeof t==='function'?t(raw):raw),...gsTr(raw)])].filter(Boolean);
+  el=[...document.querySelectorAll('#view summary, #view h1, #view h2, #view h3, #view b, #view button')].find(e=>{const x=gsNorm(e.textContent);return W.some(w=>x.startsWith(w))});
   if(!el)return null;const d=el.closest('details');if(d&&!d.open)d.open=true;if(el.tagName==='SUMMARY')return el.parentElement;if(el.tagName==='BUTTON')return el;return el.closest('.card,details,form')||el}
- el=document.querySelector(sel);if(!el)return null;const d=el.closest('details');if(d&&!d.open)d.open=true;
+ // several choices ("a,b"): the first one that's actually showing, e.g. Home's Today tiles on a phone, the Today panel on a big screen
+ let L=[];try{L=[...document.querySelectorAll(sel)]}catch(e){}el=L.find(x=>{const r=x.getBoundingClientRect();return r.width>1&&r.height>1})||L[0]||null;if(!el)return null;const d=el.closest('details');if(d&&!d.open)d.open=true;
  if(el.matches('input'))return el.closest('.card,form')||el;return el}
 function gsClear(){document.querySelectorAll('.gs-hl').forEach(e=>e.classList.remove('gs-hl'));const c=document.getElementById('gscoach');if(c)c.remove()}
 function gsCoach(text,el,img){gsClear();if(el){el.classList.add('gs-hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
