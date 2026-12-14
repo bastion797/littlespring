@@ -556,7 +556,7 @@ def phone(R, browser, base, quick=False):
     R.check('the “Not this?” search box moves above the keyboard too', r[3] == 'q' and r[1] <= 844 - 330 and r[0] >= 0 and r[2], r)
     ev('lsKb(0,false);qaClose()')
     for name, nav, js, closed in [('quick add', 'home', "qaOpen('menu')", "document.getElementById('qa').hidden"),
-                                  ('meal picker', 'meals', "st.mealPlan={};mealWeek=wkStart(today());autoFillB();mealMode='plan';render();document.querySelector('[data-act=mpick]').click()", "!document.querySelector('[data-act=mpickx]')"),
+                                  ('meal picker', 'meals', "st.mealPlan={};mealWeek=wkStart(today());autoFillB();{const P=st.mealPlan[today()]=st.mealPlan[today()]||{};delete P[fillSet()[0]]}mealMode='plan';render();document.querySelector('[data-act=mpick]').click()", "!document.querySelector('[data-act=mpickx]')"),
                                   ('garden area', 'garden', "gArea='trail';render()", "gArea==='main'"),
                                   ('Customize Home', 'home', "homeEdit=true;render()", '!homeEdit')]:
         ev(f"go('{nav}')"); pg.wait_for_timeout(450); ev(js); pg.wait_for_timeout(300); h = ev('location.hash')
@@ -768,7 +768,7 @@ def cheers(R, browser, base):
     r3 = ev("(async()=>{" + T + "for(const x in cheerLast)delete cheerLast[x];c.classList.remove('show');cheerTouch=0;st.food.push({id:nid(),d:today(),n:'Synced',k:1});save();await w();return c.classList.contains('show')})()")
     R.check('entries that arrive by sync (not by your tap) stay quiet', r3 is False, r3)
     ev("st.settings.cheerMode='few';save();localStorage.removeItem('ls_cheerday')")
-    r4 = ev("(async()=>{" + T + "const WA=()=>st.walks.push({d:today(),m:15});const o=[];for(const f of [WO,F('Kiwi'),MO,JO,WA,GR,WO])o.push(await t(f));return o})()")
+    r4 = ev("(async()=>{" + T + "const WA=()=>st.walks.push({d:today(),m:15});const ws=wkStart(today());st.walks=st.walks.filter(w=>w.d<ws);for(let i=0;i<5;i++)st.walks.push({d:today(),m:10});save();const o=[];for(const f of [WO,F('Kiwi'),MO,JO,WA,GR,WO])o.push(await t(f));return o})()")
     R.check('with “A few a day”: at most 3 notes a day, one per kind, and the last one is kept for real progress (like “6 walks this week”)', r4 == [True, True, False, False, True, False, False], r4)
     show(pg, "go('me')", 500)
     ev("document.querySelectorAll('details.mesec').forEach(d=>d.open=true)")
@@ -925,8 +925,10 @@ def timing(R, browser, base):
     R.check('…and can suggest a timing goal for next week', ev("(()=>{const rw=recapWeek;recapWeek=()=>({ws:addD(today(),-13),we:addD(today(),-7)});try{return wgSuggest().some(g=>g.k==='sched'||g.k==='lateeat')}finally{recapWeek=rw}})()"))
     R.check('…and that goal’s progress counts nights or days', ev("(()=>{const g={k:'lateeat',n:5,ws:addD(today(),-7)};return typeof wgProgress(g)==='number'})()"))
     R.check('the week in review has a Sleep schedule slide', ev("(()=>{recapOpen();const ok=RC.slides.some(s=>s[1]==='Sleep schedule');document.getElementById('recap').remove();RC=null;return ok})()"))
-    show(pg, "hubMode='stats';go('hub')", 600)
+    # last week is always a full week of seeded data, even on a Monday
+    show(pg, "hubMode='stats';stP='week';stO=-1;go('hub')", 600)
     R.check('Hub › Stats breakdowns show bedtimes, nights on schedule and the last meal of the day', ev("(()=>{const t=document.getElementById('view').textContent;return /Bedtimes/.test(t)&&/nights on schedule/.test(t)&&/Last meal of the day/.test(t)})()"))
+    ev("stO=0")
     rl = ev("repLines(prevMonth(today().slice(0,7)),monthStats(prevMonth(today().slice(0,7)))).map(x=>x[0])")
     R.check('the monthly report lists sleep schedule and meal timing', any('Nights on schedule' in x for x in rl) and any('Usual last meal' in x for x in rl), rl)
     R.check('daily health notes are part of Health records in Privacy (export and delete)', ev("PRIV.find(p=>p[0]==='health')[3].includes('daily health notes')"))
