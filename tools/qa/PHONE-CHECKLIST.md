@@ -41,4 +41,10 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Alarm mix and match.** Smart alarm card → Alarm sound: Gentle build-up + No vibration: quiet start, no buzzing. Full volume + Vibrate: loud with buzzing. No sound: vibration only.
 - [ ] **Nights list.** Body › Sleep: the list fits the screen with headings, one week at a time. ‹ and › and the month picker show older nights.
 
+## New in 13.0 (build 42)
+
+- [ ] **Say it and Bedtime.** With app lock on, tap Say it on the Today widget: unlock, and Say it opens. Do it twice in a row; it works both times. Same for Bedtime (night mode starts).
+- [ ] **Sprig widget.** Tap Sprig: he winks and the voice panel opens over the home screen. Say what you ate; he winks again. Open Eat: the note asks which meal (it suggests one), then Turn into food logs.
+- [ ] **Quick bar.** Resize it taller and shorter: the little leaf on the left keeps its shape.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.
