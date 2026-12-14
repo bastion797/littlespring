@@ -1624,6 +1624,7 @@ def home_drag(R, browser, base):
     ev = pg.evaluate
     ev("location.hash='#home'"); pg.wait_for_timeout(800); clean(pg)
     R.check('every Home card can be dragged', ev("hdItems().length>=6"))
+    pg.wait_for_timeout(1500); clean(pg)   # the Monday week-in-review pops up a moment after Home opens
     ev("document.querySelector('[data-dk=\"k:next\"]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
     before = ev("hdItems().map(e=>e.dataset.dk)")
     x, y = ev("(()=>{const r=document.querySelector('[data-dk=\"k:next\"]').getBoundingClientRect();return [r.left+r.width/2,r.top+30]})()")
@@ -2056,5 +2057,30 @@ def sleep_log(R, browser, base):
     R.check('every night is still kept', ev("st.sleep.length") == 40)
     ev("document.documentElement.style.fontSize='150%';document.body.classList.add('bigtext');render()"); pg.wait_for_timeout(400)
     R.check('still fits with larger text', ev("document.getElementById('sllog').scrollWidth<=document.getElementById('sllog').clientWidth+1"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def art_pack_16(R, browser, base):
+    """12.98: the art from packs 14 to 16 is in place and shows where it belongs."""
+    R.sec('Art packs 14 to 16 (phone)')
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[2]
+    want = ['img/art/still-' + n + '.webp' for n in ('tour-hello', 'tour-done', 'interests', 'level-gentle', 'level-1', 'level-2', 'level-3', 'level-4', 'simple-day', 'selfcare', 'lang-hello', 'lock-sprig', 'read-record')] + \
+        ['img/art/coach-' + n + '.webp' for n in ('trainer', 'nutrition', 'yogi', 'selfcare', 'stats', 'zoom')] + ['img/art/night-screen.webp', 'img/art/morning-report.webp'] + \
+        ['img/emo/' + n + '.webp' for n in ('eye-care', 'skin-care', 'hair-care', 'teeth', 'nails', 'sunscreen', 'quick-workout', 'quick-meditate', 'quick-voice', 'sprig-head')] + \
+        ['native/res-extra/drawable-nodpi/' + n for n in ('ls_sprig_idle.webp', 'ls_sprig_wink1.webp', 'ls_sprig_wink2.webp', 'ls_sprig_wink3.webp', 'ls_sprig_night.webp', 'ls_card_today.9.png', 'ls_card_quick.9.png')]
+    miss = [w for w in want if not (root / w).exists()]
+    R.check('all 39 new pictures are in the app', not miss, miss)
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    def loaded(js, sel):
+        ev(js); pg.wait_for_timeout(900)
+        return ev(f"(()=>{{const i=document.querySelector({sel!r});return !!i&&i.complete&&i.naturalWidth>0}})()")
+    R.check('Self-care has its new picture and care icons', loaded("bodyMode='self';scData().on=['teeth-am','eye2020'];save();go('body')", "img[src*='still-selfcare']") and ev("document.querySelectorAll('#sctoday img.scico').length") >= 2)
+    R.check('the fitness levels use the new Sprig pictures', loaded("st.settings.trainLevel=null;st.settings.trainMode='simple';save();go('workout')", "img[src*='still-level-gentle']"))
+    R.check('Dewey’s trainer card uses his trainer picture', ev("COACH.train[1]") == 'coach-trainer' and ev("COACH.hub[1]") == 'coach-stats')
+    R.check('the night screen art is switched on', ev("HAVE_NIGHTART") is True)
+    R.check('the quick-log menu has its new icons', loaded("go('home');qaOpen('menu')", "#qabox img[src*='quick-voice']"))
     R.check('no errors', not errs, errs)
     ctx.close()

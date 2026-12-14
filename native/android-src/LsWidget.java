@@ -111,7 +111,7 @@ public class LsWidget extends AppWidgetProvider {
         // header
         v.setTextViewText(WgCore.id(ctx, "w_title"), WgCore.L(b, "Today"));
         v.setTextViewText(WgCore.id(ctx, "w_steps"), WgCore.L(b, "{n} of {m} steps").replace("{n}", WgCore.num(b, nf.format(steps))).replace("{m}", WgCore.num(b, nf.format(b.optLong("goal", 7000)))));
-        v.setTextViewText(WgCore.id(ctx, "w_say"), WgCore.L(b, "Say it") + " ↗");
+        v.setTextViewText(WgCore.id(ctx, "w_sayt"), WgCore.L(b, "Say it") + " ↗");
         v.setOnClickPendingIntent(WgCore.id(ctx, "w_head"), WgCore.open(ctx, "home"));
         v.setOnClickPendingIntent(WgCore.id(ctx, "w_say"), WgCore.open(ctx, "qasay"));
 

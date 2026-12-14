@@ -3,7 +3,7 @@
    text boxes in the top third so the keyboard has room. And the personal trainer now talks it through with you: your
    goal, time, equipment and any sore spots, then picks the routine that fits best, so changing your routine is just a
    chat with him. */
-const DWF={dewey:1,img:'img/art/teach-food.webp'},DWTR={dewey:1,img:'img/art/teach-workout.webp'},DWMI={dewey:1,img:'img/art/teach-meditate.webp'};
+const DWF={dewey:1,img:'img/art/coach-nutrition.webp'},DWTR={dewey:1,img:'img/art/coach-trainer.webp'},DWMI={dewey:1,img:'img/art/coach-yogi.webp'};
 const COACHWALK={
  food:[['eat',{p:'food',sel:'[data-act=fmeal][aria-pressed=true]'},'First, pick the meal you’re adding to. I guessed from the time of day.',DWF],
   ['eat',{p:'food',sel:'[data-act=voicefood]'},'The quickest way: tap <b>Say what you ate</b> and just talk, like “two eggs and toast”. I’ll find the foods.',DWF],

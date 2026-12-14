@@ -13,7 +13,7 @@ function langPickShow(){const S=st.settings;let o=document.getElementById('langp
  const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
  if(!o){o=document.createElement('div');o.id='langpick';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Language · Idioma');o.dataset.notr='1';document.body.appendChild(o)}
  const cur=appLang();
- o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/sprig-wave.webp" alt="" style="width:110px;height:110px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma</p>
+ o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma</p>
   <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
   <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes.</p></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
@@ -48,7 +48,7 @@ V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
 /* 12.92: the last setup step offers the app lock (fingerprint, face or PIN), ticked by default; people can untick it */
 const wzLockOK=()=>typeof NATIVE!=='undefined'&&NATIVE;
 function wzLockHTML(){const on=st.settings.wzLock!==false;
- return`<div class="card" id="wzlock"><label class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="wzlk" ${on?'checked':''} style="width:22px;min-height:22px;margin-top:2px"><span><b>Lock Littlespring with your fingerprint, face or PIN</b><br><span class="lab">Asks when you open the app, so nobody else can see your health data on this phone. Untick it if you’d rather not. You can change it any time in Me › Settings.</span></span></label></div>`}
+ return`<div class="card" id="wzlock"><img src="img/art/still-lock-sprig.webp" alt="" style="width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 6px"><label class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="wzlk" ${on?'checked':''} style="width:22px;min-height:22px;margin-top:2px"><span><b>Lock Littlespring with your fingerprint, face or PIN</b><br><span class="lab">Asks when you open the app, so nobody else can see your health data on this phone. Untick it if you’d rather not. You can change it any time in Me › Settings.</span></span></label></div>`}
 {const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===3&&wzLockOK()&&!document.getElementById('wzlock')){const n=document.querySelector('#view [data-act=wz][data-g=next]');const row=n&&n.closest('.row');if(row)row.insertAdjacentHTML('beforebegin',wzLockHTML())}}catch(e){}return r}}
 document.addEventListener('change',e=>{if(e.target.id==='wzlk'){st.settings.wzLock=e.target.checked;save()}});
 {const _f=finishWelcome;finishWelcome=function(){const S=st.settings,want=wzLockOK()&&S.wzLock!==false&&wzStep===3;const r=_f.apply(this,arguments);

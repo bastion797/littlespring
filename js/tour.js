@@ -23,7 +23,7 @@ const TOUR=[
  ['me',{p:'me',sel:'.mesum'},'<b>Me</b> has your goals and settings, sync, backups and reminders.'],
  ['me',{p:'help',sel:'.helphead'},'This is <b>Help</b>. Every tutorial lives here: search anything and tap <b>Show me</b>, and Dewey points right at it.'],
  ['end',{p:'home'},'That’s the tour! Good luck on your journey. Little steps every day add up, and I’ll be growing right alongside you. 🌱']];
-const TOURART={home:'sprig-wave',train:'sprig-flex',eat:'sprig-chef',body:'sprig-stretch',mind:'sprig-meditate',hub:'sprig-flag',me:'sprig-doctor',end:'sprig-cheer'};
+const TOURART={home:'sprig-wave',train:'sprig-flex',eat:'sprig-chef',body:'sprig-stretch',mind:'sprig-meditate',hub:'sprig-flag',me:'sprig-doctor',end:'still-tour-done'};
 const tourGroup=g=>g==='home'?'home':g;
 let tourL=null,tourI=0;
 
@@ -50,7 +50,7 @@ addEventListener('keydown',e=>{if(!tourL)return;if(e.key==='Escape'){tourStop()}
 
 /* ---------- the first question: tour, or explore? ---------- */
 function tourAsk(){const S=st.settings;S.tourAsked=1;save();let o=document.getElementById('tourask');if(!o){o=document.createElement('div');o.id='tourask';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Tour with Sprig?');document.body.appendChild(o)}
- o.hidden=false;o.innerHTML=`<div class="tourcard tourbubble"><img src="img/art/sprig-wave.webp" alt="Sprig waving" class="tour-sprig"><div class="tourtalk"><p style="margin:0">Would you like to start a tour or explore on your own?</p><p class="lab" style="margin:6px 0 0">The tour takes about a minute. You can ask Dewey for it any time.</p></div></div>
+ o.hidden=false;o.innerHTML=`<div class="tourcard tourbubble"><img src="img/art/still-tour-hello.webp" alt="Sprig with a map, waving" class="tour-sprig"><div class="tourtalk"><p style="margin:0">Would you like to start a tour or explore on your own?</p><p class="lab" style="margin:6px 0 0">The tour takes about a minute. You can ask Dewey for it any time.</p></div></div>
   <div class="tourcard tourbtns"><button class="pri wide" data-tour="go">🌱 Tour with Sprig</button><button class="wide" data-tour="own">Explore on my own</button></div>`;
  o.querySelector('[data-tour=go]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('#tourask [data-tour]');if(!b)return;document.getElementById('tourask').hidden=true;
@@ -71,7 +71,7 @@ const tourOffSet=()=>new Set((typeof lay==='function'&&lay().off)||[]);
 const intOn=k=>{const I=INTS.find(x=>x[0]===k),off=tourOffSet();return!I[3].every(id=>off.has(id))};
 let intOpenNow=false;
 function intOpen(){intOpenNow=true;let o=document.getElementById('intsheet');if(!o){o=document.createElement('div');o.id='intsheet';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','What are you interested in?');document.body.appendChild(o)}
- o.hidden=false;o.innerHTML=`<div class="tourcard"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><img src="img/art/sprig-cheer.webp" alt="" style="width:64px;height:64px;object-fit:contain;flex:none"><div><h2 style="margin:0">What are you interested in?</h2><p class="lab" style="margin:2px 0 0">Keep what you want. The rest is tucked away so the app feels simpler. Turn anything back on later in Me › Arrange tabs, or ask Dewey.</p></div></div>
+ o.hidden=false;o.innerHTML=`<div class="tourcard"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><img src="img/art/still-interests.webp" alt="" style="width:72px;height:72px;object-fit:contain;flex:none"><div><h2 style="margin:0">What are you interested in?</h2><p class="lab" style="margin:2px 0 0">Keep what you want. The rest is tucked away so the app feels simpler. Turn anything back on later in Me › Arrange tabs, or ask Dewey.</p></div></div>
   <div class="intlist">${INTS.map(([k,i,l])=>`<label class="introw"><input type="checkbox" data-int="${k}" ${intOn(k)?'checked':''}><span aria-hidden="true">${i}</span><span>${l}</span></label>`).join('')}</div>
   <p class="lab" style="margin:6px 0 10px">Home, your garden, settings and Help always stay.</p>
   <button class="pri wide" data-int="save">Done</button><button class="ghost wide" data-int="all" style="margin-top:6px">Keep everything</button></div>`}

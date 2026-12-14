@@ -1462,7 +1462,7 @@ body.hd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .ns-sky::after{transform:translate(9%,7%);animation:nstwinkle 6s ease-in-out infinite alternate}
 @keyframes nstwinkle{from{opacity:.25}to{opacity:.9}}
 .ns-art{position:relative;width:min(92vw,440px);max-height:36vh;object-fit:contain;margin:auto 0;filter:brightness(.72)}
-.ns-art.full{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;filter:brightness(.8)}
+.ns-art.full{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;filter:brightness(.66)}
 .ns-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(460px,100%);margin-top:auto}
 .ns-time{font-size:clamp(56px,18vw,96px);font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 #nightscr .ns-time{position:relative;order:-1;margin-bottom:4px}
@@ -1486,7 +1486,7 @@ body.ns-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ns-sky::after{animation:none}.ns-hold.holding .ns-fill{transition:none}}
 .ns-warn button{white-space:nowrap;flex:none}
 #nightscr{overflow-y:auto}
-#nightscr .ns-art{max-height:28vh}
+#nightscr .ns-art:not(.full){max-height:28vh}
 .ns-snd{width:100%;padding:10px 12px;border-radius:16px;background:#ffffff12;text-align:left;display:grid;gap:8px}
 .ns-sndtop{display:flex;gap:10px;align-items:center}
 .ns-play{width:48px;height:48px;min-width:48px;border-radius:50%;padding:0;font-size:18px}
@@ -1527,3 +1527,9 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
  .sltab td{display:block;border:0;padding:0;width:auto}.sltab .sld{grid-area:d}.sltab .slh{grid-area:h}.sltab .slq{grid-area:q}.sltab .slt{grid-area:t;align-self:center}.sltab .sla{grid-area:a}
  .sltab .sld .lab{display:inline}.sltab .slact{flex-wrap:nowrap}
  .sltab [data-l]::before{content:attr(data-l) " ";display:block;font-size:12px;color:var(--mut,#6b5a4e)}.sltab .slh::before{text-align:right}}
+/* 12.98: art packs 14 to 16 */
+.schban{width:100%;max-height:150px;object-fit:contain;display:block;margin:0 auto 8px}
+.schead:has(.schban){flex-direction:column;align-items:stretch;text-align:center}
+.scico{width:26px;height:26px;object-fit:contain;flex:none;align-self:center}
+.qlico{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto 4px}
+.langbtn{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;padding-top:8px;padding-bottom:8px}.langbtn span{font-size:.85em;font-weight:400;opacity:.9}

@@ -78,6 +78,7 @@ def main():
             step(R, 'What only the Android app can do', check_features.platform_card, b, base)
             step(R, 'Home-screen widgets', check_features.widgets_home, b, base)
             step(R, 'Nights list', check_features.sleep_log, b, base)
+            step(R, 'Art packs 14 to 16', check_features.art_pack_16, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

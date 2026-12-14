@@ -4,11 +4,11 @@
    on or off later by tapping Dewey in the corner. When one is on, a small card at the top of that page guides you. */
 
 // key: [role, picture, what Dewey asks]
-const COACH={train:['Personal trainer','teach-workout','Want me to be your personal trainer? I’ll start you with a few simple moves a day and build up as you get stronger.'],
- eat:['Nutritionist','teach-food','Want help with food? I’ll ask a few quick questions about how you eat and any allergies, then guide you from there.'],
- mind:['Meditation and yoga teacher','teach-meditate','Want me as your meditation and yoga teacher? I’ll suggest one short, calm practice each day.'],
- self:['Self-care guide','teach-care','Want help building a self-care routine? Eyes, teeth, skin and hair: small things that add up.'],
- hub:['Statistician','teach-stats','Want me to explain your numbers? I’ll point out one thing each day, or walk you through your stats.']};
+const COACH={train:['Personal trainer','coach-trainer','Want me to be your personal trainer? I’ll start you with a few simple moves a day and build up as you get stronger.'],
+ eat:['Nutritionist','coach-nutrition','Want help with food? I’ll ask a few quick questions about how you eat and any allergies, then guide you from there.'],
+ mind:['Meditation and yoga teacher','coach-yogi','Want me as your meditation and yoga teacher? I’ll suggest one short, calm practice each day.'],
+ self:['Self-care guide','coach-selfcare','Want help building a self-care routine? Eyes, teeth, skin and hair: small things that add up.'],
+ hub:['Statistician','coach-stats','Want me to explain your numbers? I’ll point out one thing each day, or walk you through your stats.']};
 const coachSt=()=>{const S=st.settings;if(!S.coach||typeof S.coach!=='object')S.coach={};return S.coach};
 function coachKey(){if(typeof tab==='undefined')return null;if(tab==='body'&&bodyMode==='self')return'self';const g=groupOf(tab);return['train','eat','mind','hub'].includes(g)?g:null}
 const coachImg=k=>`img/art/${COACH[k][1]}.webp`;
@@ -21,7 +21,7 @@ function coachBusy(){return!st.settings.welcomed||(typeof tourL!=='undefined'&&t
 function coachMaybeAsk(){const k=coachKey();if(!k||coachSt()[k]||coachAsked.has(k)||coachBusy())return;coachAsked.add(k);setTimeout(()=>{if(coachKey()===k&&!coachSt()[k]&&!coachBusy())coachAsk(k)},700)}
 function coachAsk(k){let o=document.getElementById('coachask');if(!o){o=document.createElement('div');o.id='coachask';o.className='tourask';o.setAttribute('role','dialog');document.body.appendChild(o)}
  o.setAttribute('aria-label','Dewey: '+COACH[k][0]);o.dataset.k=k;o.hidden=false;
- o.innerHTML=`<img src="${coachImg(k)}" alt="Dewey" class="coachzoom"><div class="tourcard" style="text-align:center"><div class="lab">Dewey · ${esc(COACH[k][0])}</div><p style="margin:6px 0 12px;font-size:1.08em;font-weight:600">${COACH[k][2]}</p>
+ o.innerHTML=`<img src="img/art/coach-zoom.webp" alt="Dewey" class="coachzoom"><div class="tourcard" style="text-align:center"><div class="lab">Dewey · ${esc(COACH[k][0])}</div><p style="margin:6px 0 12px;font-size:1.08em;font-weight:600">${COACH[k][2]}</p>
  <button class="pri wide" data-coach="yes">Yes, help me</button><button class="ghost wide" data-coach="no" style="margin-top:6px">No thanks</button><p class="lab" style="margin:8px 0 0">You can change this any time: tap me in the corner.</p></div>`;
  o.querySelector('[data-coach=yes]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('#coachask [data-coach]');if(!b)return;const o=document.getElementById('coachask'),k=o.dataset.k;o.hidden=true;
@@ -70,11 +70,11 @@ function statFact(){const F=[];const W=wts(),d=today(),ago=n=>{const x=new Date(
  const wk=wkDays(),m=wk.filter(x=>typeof movedOn==='function'&&movedOn(x)).length;if(m)F.push(m>1?`You moved on ${m} days so far this week. Consistency matters more than any single workout.`:'You moved on 1 day so far this week. Consistency matters more than any single workout.');
  const fd=wk.filter(x=>st.food.some(f=>f.d===x)).length;if(fd)F.push(fd>1?`You logged food on ${fd} days this week. More logged days make your calorie trend more reliable.`:'You logged food on 1 day this week. More logged days make your calorie trend more reliable.');
  return tC(F.length?F[dayN()%F.length]:'Log a few days of weight, sleep or food and I’ll start pointing out what I notice.')}
-const STATWALK=[['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:This week'},'Start here: your week at a glance, compared with the week before.',{dewey:1,img:'img/art/teach-stats.webp'}],
- ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Key insights'},'Key insights are patterns I found, like what lines up with better sleep or mood. They’re clues, not proof.',{dewey:1,img:'img/art/teach-stats.webp'}],
- ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Suggestions'},'Suggestions turn those patterns into one small thing to try.',{dewey:1,img:'img/art/teach-stats.webp'}],
- ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Breakdowns'},'Breakdowns let you dig into movement, food, body, mind and habits. Tap any one to open it.',{dewey:1,img:'img/art/teach-stats.webp'}],
- ['hub',{p:'hub',m:{hubMode:'over'},sel:'.recapcard'},'And every week, your week in review sums it all up in one place.',{dewey:1,img:'img/art/teach-stats.webp'}]];
+const STATWALK=[['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:This week'},'Start here: your week at a glance, compared with the week before.',{dewey:1,img:'img/art/coach-stats.webp'}],
+ ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Key insights'},'Key insights are patterns I found, like what lines up with better sleep or mood. They’re clues, not proof.',{dewey:1,img:'img/art/coach-stats.webp'}],
+ ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Suggestions'},'Suggestions turn those patterns into one small thing to try.',{dewey:1,img:'img/art/coach-stats.webp'}],
+ ['hub',{p:'hub',m:{hubMode:'stats'},sel:'text:Breakdowns'},'Breakdowns let you dig into movement, food, body, mind and habits. Tap any one to open it.',{dewey:1,img:'img/art/coach-stats.webp'}],
+ ['hub',{p:'hub',m:{hubMode:'over'},sel:'.recapcard'},'And every week, your week in review sums it all up in one place.',{dewey:1,img:'img/art/coach-stats.webp'}]];
 
 const coachBody={
  train(){const S=st.settings;

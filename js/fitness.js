@@ -4,11 +4,11 @@
    and switch to the full routines whenever you like. New people start on the Simple plan. */
 
 // [id, name, who it's for, daily minutes, picture]
-const FITLV=[['gentle','Gentle','Seated and standing moves. Good if you’re coming back after a break, working around pain, or want to start very easy.',10,'sprig-stretch'],
- ['1','Just starting','A few easy moves a day. No gym needed.',10,'grow-2-sprout'],
- ['2','Getting going','A little more each day, still short and simple.',15,'grow-3-sprig'],
- ['3','Steady','You move most days and want a bit more challenge.',20,'grow-4-leafy'],
- ['4','Strong','You’re used to working out and want a solid daily habit.',25,'grow-6-bloom']];
+const FITLV=[['gentle','Gentle','Seated and standing moves. Good if you’re coming back after a break, working around pain, or want to start very easy.',10,'still-level-gentle'],
+ ['1','Just starting','A few easy moves a day. No gym needed.',10,'still-level-1'],
+ ['2','Getting going','A little more each day, still short and simple.',15,'still-level-2'],
+ ['3','Steady','You move most days and want a bit more challenge.',20,'still-level-3'],
+ ['4','Strong','You’re used to working out and want a solid daily habit.',25,'still-level-4']];
 // moves for each level, from the exercise library
 const FITMOVES={gentle:['Seated marching','Chair squat','Wall push-up','Ankle circles','Seated knee extension (no weight)','Seated thoracic rotation','Neck side stretch','Seated hamstring stretch'],
  '1':['March in place','Chair squat','Wall push-up','Bird dog','Cat-cow','Standing calf stretch (wall)','Dead bug'],
@@ -74,7 +74,7 @@ document.addEventListener('change',e=>{if(e.target.id==='bigday'){st.settings.bi
  const kids=[...w.children];w.insertAdjacentHTML('afterbegin',simpleCardHTML());
  if(fitLv()&&!isBigDay()){const d=document.createElement('details');d.className='card simplefull';d.innerHTML='<summary><b>Want a full workout anyway?</b></summary>';kids.forEach(k=>d.appendChild(k));w.appendChild(d)}}catch(e){console.warn(e)}return r}}
 /* Plan page: a way back to the Simple plan */
-{const _p=typeof vPlan==='function'?vPlan:null;if(_p)vPlan=function(){const r=_p.apply(this,arguments);try{if(!simpleOn()){const w=document.querySelector('#view .wrap');if(w&&!w.querySelector('#simpleoffer'))w.insertAdjacentHTML('afterbegin',`<div class="card" id="simpleoffer"><b>Want it simpler?</b><p class="lab" style="margin:4px 0 8px">The Simple plan is a few easy moves a day and one bigger day a week, set to your level.</p><button data-act="trainsimple">Use the Simple plan</button></div>`)}}catch(e){}return r}}
+{const _p=typeof vPlan==='function'?vPlan:null;if(_p)vPlan=function(){const r=_p.apply(this,arguments);try{if(!simpleOn()){const w=document.querySelector('#view .wrap');if(w&&!w.querySelector('#simpleoffer'))w.insertAdjacentHTML('afterbegin',`<div class="card" id="simpleoffer"><div class="row" style="gap:12px;flex-wrap:nowrap;align-items:center"><img src="img/art/still-simple-day.webp" alt="" class="lvimg" style="width:80px;height:80px"><div style="flex:1;min-width:0"><b>Want it simpler?</b><p class="lab" style="margin:4px 0 8px">The Simple plan is a few easy moves a day and one bigger day a week, set to your level.</p><button data-act="trainsimple">Use the Simple plan</button></div></div></div>`)}}catch(e){}return r}}
 /* new people start on the Simple plan */
 {const _f=finishWelcome;finishWelcome=function(){const S=st.settings;if(S.trainMode==null&&!sessions().length)S.trainMode='simple';return _f.apply(this,arguments)}}
 if(typeof PRIV!=='undefined'&&!PRIV.some(x=>x[0]==='moves'))PRIV.push(['moves','🏃','Daily moves','The days you did your simple moves',()=>Object.keys(st.moves||{}).length,o=>({moves:o.moves}),()=>{st.moves={}}]);

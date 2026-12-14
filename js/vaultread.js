@@ -48,7 +48,7 @@ async function vrText(f,onPct){const buf=await vReadFile(f.id),bytes=new Uint8Ar
   return''}finally{bytes.fill(0)}}
 function vrHTML(r){const S=vrState[r.id];if(!(r.files||[]).length)return'';
  if(!S)return`<div class="vread" id="vr-${esc(r.id)}"><button class="ghost" data-act="vread" data-id="${esc(r.id)}">Read this record</button></div>`;
- if(S.busy)return`<div class="vread" id="vr-${esc(r.id)}"><p class="lab" style="margin:6px 0" role="status">Reading on this phone… <span class="vrpct">${S.pct?S.pct+'%':''}</span></p></div>`;
+ if(S.busy)return`<div class="vread" id="vr-${esc(r.id)}"><img src="img/art/still-read-record.webp" alt="" style="width:84px;height:84px;object-fit:contain;display:block;margin:6px auto 0"><p class="lab" style="margin:6px 0;text-align:center" role="status">Reading on this phone… <span class="vrpct">${S.pct?S.pct+'%':''}</span></p></div>`;
  const name=k=>(LABN[k]||[k,k])[1],unit=k=>(LABN[k]||[0,0,''])[2];
  return`<div class="vread card" id="vr-${esc(r.id)}" style="margin-top:8px">${S.err?`<p class="lab" style="margin:0">${esc(S.err)}</p>`:S.L.length?`<b>Found in this record</b><p class="lab" style="margin:2px 0 8px">Check each number against the report before adding it.</p>
   ${S.L.map((x,i)=>`<label class="row" style="gap:8px;flex-wrap:nowrap;margin:4px 0"><input type="checkbox" data-vri="${i}" ${x.on?'checked':''} style="width:22px;min-height:22px"><span style="flex:1;min-width:0"><b>${esc(name(x.k))}</b> <span class="lab">${esc(unit(x.k))}</span><span class="lab" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.line)}</span></span><input data-vrv="${i}" inputmode="decimal" value="${esc(x.v)}" style="width:5.5em" aria-label="${esc(name(x.k))}"></label>`).join('')}
