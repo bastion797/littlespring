@@ -44,3 +44,12 @@ V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
   if(!S.welcomed&&wzStep===1)render()},0)}});
 // whatever setup ends with, save the period choice
 {const _f=finishWelcome;finishWelcome=function(){const S=st.settings;if(!S.cyTouched&&S.cycleOn==null&&prof().sex){S.cycleOn=cyDefault(prof().sex);S.cyAsked=1}return _f.apply(this,arguments)}}
+
+/* 12.92: the last setup step offers the app lock (fingerprint, face or PIN), ticked by default; people can untick it */
+const wzLockOK=()=>typeof NATIVE!=='undefined'&&NATIVE;
+function wzLockHTML(){const on=st.settings.wzLock!==false;
+ return`<div class="card" id="wzlock"><label class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="wzlk" ${on?'checked':''} style="width:22px;min-height:22px;margin-top:2px"><span><b>Lock Littlespring with your fingerprint, face or PIN</b><br><span class="lab">Asks when you open the app, so nobody else can see your health data on this phone. Untick it if you’d rather not. You can change it any time in Me › Settings.</span></span></label></div>`}
+{const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===3&&wzLockOK()&&!document.getElementById('wzlock')){const n=document.querySelector('#view [data-act=wz][data-g=next]');const row=n&&n.closest('.row');if(row)row.insertAdjacentHTML('beforebegin',wzLockHTML())}}catch(e){}return r}}
+document.addEventListener('change',e=>{if(e.target.id==='wzlk'){st.settings.wzLock=e.target.checked;save()}});
+{const _f=finishWelcome;finishWelcome=function(){const S=st.settings,want=wzLockOK()&&S.wzLock!==false&&wzStep===3;const r=_f.apply(this,arguments);
+ if(want)setTimeout(()=>{nat('LSExtras','setLock',{on:true}).then(x=>{if(typeof NS!=='undefined')NS.lock={...(NS.lock||{}),...(x||{})};if(x&&x.on)toast('App lock on')}).catch(e=>toast(/confirm/i.test(String(e&&e.message||e))?'App lock stays off. Turn it on any time in Me › Settings.':'Set up a screen lock on your phone first, then turn on App lock in Me › Settings'))},600);return r}}

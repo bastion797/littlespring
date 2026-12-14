@@ -9,7 +9,7 @@ async function bkPhotos(){const out={progress:[],pics:{}};
 async function bkJSON(){const o=JSON.parse(JSON.stringify(st));o._backup={app:'Littlespring',v:typeof APP_VER!=='undefined'?APP_VER:'',at:Date.now()};
  if(bkWithPhotos()){const P=await bkPhotos();if(P.progress.length||Object.keys(P.pics).length)o._photos=P}return JSON.stringify(o)}
 async function bkPutPhotos(P){let n=0;if(!P)return 0;
- if(Array.isArray(P.progress)&&P.progress.length){try{const db=await phDB();for(const p of P.progress){try{await new Promise((res,rej)=>{const tx=db.transaction('p','readwrite');tx.objectStore('p').put({id:p.id,d:p.d,t:p.t,v:p.v,b:dataToBlob(p.data)});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});n++}catch(e){}}PH.loaded=false;PH.list=[]}catch(e){}}
+ if(Array.isArray(P.progress)&&P.progress.length){try{const db=await phDB();for(const p of P.progress){try{const pk=await phPack({id:p.id,d:p.d,t:p.t,v:p.v,b:dataToBlob(p.data)});await new Promise((res,rej)=>{const tx=db.transaction('p','readwrite');tx.objectStore('p').put(pk);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});n++}catch(e){}}PH.loaded=false;PH.list=[]}catch(e){}}
  for(const [k,v] of Object.entries(P.pics||{})){try{await picSet(k,v);n++}catch(e){}}return n}
 // what's in a backup, so an old one is easy to spot before it replaces newer data
 function bkSummary(o){const latest=[];const scan=v=>{if(Array.isArray(v))v.forEach(x=>{if(x&&typeof x.d==='string'&&/^\d{4}-\d\d-\d\d/.test(x.d))latest.push(x.d.slice(0,10))});};

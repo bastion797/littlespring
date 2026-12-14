@@ -3,3 +3,7 @@ native/android/
 tools/qa/out/
 tools/qa/node_modules/
 __pycache__/
+
+# signing keys never go in the repo
+*.jks
+*.keystore

@@ -173,6 +173,7 @@ const HELP=[
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
   ['Units (lb/kg, °F/°C)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.'}],
+  ['Is my data encrypted?','Me → Settings → Your data.',{p:'me',sel:'text:Your data',say:'In the Android app, everything Littlespring saves on your phone is encrypted with a key kept in the phone’s secure hardware. Sync and backups are encrypted with your passphrase, and medical records with their own passcode.'}],
   ['Language (English or Español)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English or Español. The whole app switches right away.'}],
   ['Gender and calories','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],

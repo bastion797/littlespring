@@ -1809,3 +1809,60 @@ def records_read(R, browser, base):
     R.check('tapping one logs it for today and the list stays open', ev("st.symptoms.some(s=>s.k==='Sore throat'&&s.d===today())") and ev("!!document.getElementById('symmore')"))
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def at_rest(R, browser, base):
+    """12.92: in the Android app everything saved on the phone is encrypted (AES-256-GCM, key locked by the Keystore)."""
+    R.sec('Encryption at rest (Android app)')
+    KEY = "window.LsKeyNative={dataKey:()=>'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',resetKey:()=>'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8='};"
+    ctx, pg, errs = open_app(browser, 'phone', base, init=KEY)
+    ev = pg.evaluate
+    R.check('encryption is on when the Android key is there', ev("ATREST.on"))
+    ev("st.food.push({id:nid(),d:today(),n:'SECRETFOOD',k:1});st.settings.waterGoal=8;save();localStorage.setItem('ls_test','plain SECRETX')"); pg.wait_for_timeout(600)
+    raw = ev("Object.keys(localStorage).map(k=>localStorage[k]).join('|')")
+    R.check('nothing readable is in the phone’s storage: every value is encrypted', 'SECRET' not in raw and all(v.startswith('ls1:') for v in ev("Object.keys(localStorage).map(k=>localStorage[k])")), raw[:200])
+    R.check('the app still reads its own data', ev("localStorage.getItem('ls_test')") == 'plain SECRETX' and ev("lsGet('wlog_v1').food.some(f=>f.n==='SECRETFOOD')"))
+    pg.reload(); pg.wait_for_timeout(1500)
+    R.check('after closing and opening the app, everything is still there', ev("st.food.some(f=>f.n==='SECRETFOOD')"))
+    # progress photo
+    ev("""(async()=>{const c=document.createElement('canvas');c.width=c.height=8;const b=await new Promise(r=>c.toBlob(r,'image/jpeg'));await phAdd(new File([b],'p.jpg',{type:'image/jpeg'}),'SECRETNOTE')})()"""); pg.wait_for_timeout(800)
+    rec = ev("""(async()=>{const db=await phDB();const L=await new Promise(r=>{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>r(q.result)});return L.map(x=>[Object.keys(x).sort().join(','),!!(x.b&&x.b.lsEnc),JSON.stringify(x).includes('SECRETNOTE')])})()""")
+    R.check('progress photos are encrypted, with only an id in the clear', rec and all(r[0] == 'b,id,m' and r[1] and not r[2] for r in rec), rec)
+    ev("PH.loaded=false"); ok = ev("(async()=>{await phLoad();return PH.list.some(p=>p.v==='SECRETNOTE'&&p.b instanceof Blob)})()")
+    R.check('…and open again in the app', ok)
+    R.check('no errors', not errs, errs)
+    ctx.close()
+    # data saved before 12.92 gets encrypted on the first start with the key
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.food.push({id:nid(),d:today(),n:'OLDFOOD',k:1});save()")
+    pg.add_init_script(KEY); pg.reload(); pg.wait_for_timeout(1500)
+    R.check('data saved before the update is encrypted the first time the new app opens', ev("Object.keys(localStorage).every(k=>localStorage[k].startsWith('ls1:'))") and ev("st.food.some(f=>f.n==='OLDFOOD')"))
+    ctx.close()
+    # a key that can't be unlocked: show a message and never write over the data
+    ctx, pg, errs = open_app(browser, 'phone', base, init=KEY)
+    ev = pg.evaluate
+    ev("st.food.push({id:nid(),d:today(),n:'KEEPME',k:1});save();ATREST.flush()")
+    before = ev("localStorage['wlog_v1']")
+    pg.add_init_script("window.LsKeyNative={dataKey:()=>'ERR'};"); pg.reload(); pg.wait_for_timeout(1500)
+    R.check('if the phone can’t unlock the key, a clear message shows instead of an empty app', ev("!!document.getElementById('atlock')"))
+    ev("try{save()}catch(e){}"); pg.wait_for_timeout(300)
+    R.check('…and the encrypted data is left untouched', ev("localStorage['wlog_v1']") == before)
+    ctx.close()
+
+
+def setup_lock(R, browser, base):
+    """12.92: setup's last step offers the app lock, ticked by default, and people can untick it."""
+    R.sec('App lock in setup (Android app)')
+    ctx, pg, errs = open_app(browser, 'phone', base, seed=False, init="window.__lock=[];window.Capacitor={isNativePlatform:()=>true,nativePromise:async(p,m,o)=>{if(m==='setLock'){__lock.push(o.on);return {on:o.on}}return {}}};")
+    ev = pg.evaluate
+    if not ev("typeof NATIVE!=='undefined'&&NATIVE"):
+        R.check('the test can pretend to be the Android app', False, 'NATIVE false'); ctx.close(); return
+    ev("const S=st.settings;S.welcomed=false;S.langSet=1;S.prof={sex:'f',age:30,hcm:165,w:70,act:'light',goal:'keep'};wzStep=3;save();render()"); pg.wait_for_timeout(500)
+    R.check('the last setup step offers the lock, already ticked', ev("!!document.getElementById('wzlk')&&document.getElementById('wzlk').checked"))
+    ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(1200)
+    R.check('finishing setup turns the lock on (Android asks to confirm)', ev("__lock") == [True], ev("__lock"))
+    ev("document.querySelectorAll('#tourask,#gscoach').forEach(x=>x.remove());const S=st.settings;S.welcomed=false;wzStep=3;__lock=[];save();render()"); pg.wait_for_timeout(400)
+    pg.uncheck('#wzlk'); ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(1200)
+    R.check('unticking it skips the lock', ev("__lock") == [], ev("__lock"))
+    ctx.close()

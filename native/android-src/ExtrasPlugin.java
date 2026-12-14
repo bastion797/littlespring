@@ -47,6 +47,9 @@ public class ExtrasPlugin extends Plugin {
     @Override
     public void load() {
         if (SleepDetect.isOn(getContext())) SleepDetect.register(getContext());
+        // the key for encrypting saved data, readable by the page while it loads (added before the first page loads)
+        try { getBridge().getWebView().addJavascriptInterface(new LsSec.Js(getContext()), "LsKeyNative"); } catch (Exception ignored) {}
+        new Thread(() -> LsSec.sealOldClips(getContext())).start();
     }
 
     // ---------- sleep ----------
@@ -545,11 +548,18 @@ public class ExtrasPlugin extends Plugin {
     @PluginMethod
     public void clipPlay(PluginCall call) {
         java.io.File f = clipFile(call); if (f == null || !f.exists()) { call.reject("no-clip"); return; }
-        try { if (clipMp != null) clipMp.release(); clipMp = new android.media.MediaPlayer(); clipMp.setDataSource(f.getAbsolutePath()); clipMp.prepare(); clipMp.start(); call.resolve(); }
+        try {
+            if (clipMp != null) clipMp.release();
+            // clips are encrypted: decrypt into a private temporary file just for playing, removed when it ends
+            java.io.File tmp = new java.io.File(getContext().getCacheDir(), "clip-play.wav"); byte[] b = LsSec.readFile(f);
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) { o.write(b); } java.util.Arrays.fill(b, (byte) 0);
+            clipMp = new android.media.MediaPlayer(); clipMp.setDataSource(tmp.getAbsolutePath()); clipMp.prepare();
+            clipMp.setOnCompletionListener(m -> tmp.delete()); clipMp.start(); call.resolve();
+        }
         catch (Exception e) { call.reject("play-failed"); }
     }
     @PluginMethod
-    public void clipStop(PluginCall call) { try { if (clipMp != null) { clipMp.stop(); clipMp.release(); clipMp = null; } } catch (Exception ignored) {} call.resolve(); }
+    public void clipStop(PluginCall call) { try { if (clipMp != null) { clipMp.stop(); clipMp.release(); clipMp = null; } } catch (Exception ignored) {} new java.io.File(getContext().getCacheDir(), "clip-play.wav").delete(); call.resolve(); }
     @PluginMethod
     public void clipDelete(PluginCall call) { java.io.File f = clipFile(call); if (f != null && f.exists()) f.delete(); call.resolve(); }
 

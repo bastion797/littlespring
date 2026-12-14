@@ -19,7 +19,8 @@ const CREDITS=[
   ['ZXing','Barcode reading, Apache License 2.0.','https://github.com/zxing-js/library'],
   ['Tesseract.js','Reading text from photos, Apache License 2.0.','https://github.com/naptha/tesseract.js'],
   ['PDF.js','Reading PDFs, by Mozilla, Apache License 2.0.','https://mozilla.github.io/pdf.js/'],
-  ['JSZip','Backups and exports, MIT license.','https://stuk.github.io/jszip/']]],
+  ['JSZip','Backups and exports, MIT license.','https://stuk.github.io/jszip/'],
+  ['noble-ciphers','Encrypting what the app saves on your phone, by Paul Miller, MIT license.','https://github.com/paulmillr/noble-ciphers']]],
  ['🎨','Art and words',[
   ['Sprig, Dewey and every picture','Made for Littlespring.',''],
   ['Spanish translation','Made for Littlespring.','']]]];

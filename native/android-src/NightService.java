@@ -180,8 +180,10 @@ public class NightService extends Service implements SensorEventListener {
             File f = new File(dir, "snore-" + at + ".wav");
             int len = ringBuf.length; byte[] pcm = new byte[len * 2];
             for (int i = 0; i < len; i++) { short v = ringBuf[(pos + i) % len]; pcm[i * 2] = (byte) (v & 0xff); pcm[i * 2 + 1] = (byte) ((v >> 8) & 0xff); }
-            FileOutputStream o = new FileOutputStream(f);
-            o.write(wavHeader(pcm.length, rate)); o.write(pcm); o.close();
+            // encrypted on the phone (12.92): only Littlespring can play it back
+            byte[] h = wavHeader(pcm.length, rate), all = new byte[h.length + pcm.length];
+            System.arraycopy(h, 0, all, 0, h.length); System.arraycopy(pcm, 0, all, h.length, pcm.length);
+            LsSec.writeSealed(f, all); java.util.Arrays.fill(all, (byte) 0); java.util.Arrays.fill(pcm, (byte) 0);
             clips.put(new JSONObject().put("t", at).put("f", f.getName()).put("s", len / rate));
         } catch (Exception ignored) {}
     }

@@ -537,7 +537,8 @@
       "help": [
         "Language (English or Español)",
         "Units (lb/kg, °F/°C)",
-        "Gender and calories"
+        "Gender and calories",
+        "Sounds, loading animation and app lock"
       ],
       "badges": "none: setup, not a habit",
       "privacy": "none: language, units and gender are settings, already in Settings",
@@ -577,6 +578,20 @@
         "connections"
       ],
       "art": "none: text chips"
+    },
+    {
+      "name": "Encryption on your phone",
+      "files": [
+        "js/atrest.js",
+        "js/atrest2.js"
+      ],
+      "help": [
+        "Is my data encrypted?"
+      ],
+      "badges": "none: a safety feature, not a habit",
+      "privacy": "none: stores nothing new; it encrypts what's already saved",
+      "feeds": "none: it protects data, it doesn't make any",
+      "art": "none: no pictures"
     }
   ],
   "base": [

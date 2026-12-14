@@ -13,8 +13,8 @@ async function gz(u8,on){if(!('CompressionStream' in window))return null;const s
 
 /* ---------- the last synced copy (base of the three-way merge) lives in IndexedDB ---------- */
 function syDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ls-sync',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function baseGet(){try{const db=await syDB();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get('base');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
-async function baseSet(v){try{const db=await syDB();await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'base');t.oncomplete=res;t.onerror=res})}catch(e){}}
+async function baseGet(){try{const db=await syDB();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get('base');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}).then(v=>typeof ATREST!=='undefined'?ATREST.openVal(v):v)}catch(e){return null}}
+async function baseSet(v){try{const db=await syDB();if(typeof ATREST!=='undefined')v=await ATREST.sealVal(v);await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'base');t.oncomplete=res;t.onerror=res})}catch(e){}}
 
 /* ---------- three-way merge ---------- */
 const J=x=>JSON.stringify(x),eq=(a,b)=>J(a)===J(b);
