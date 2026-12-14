@@ -1154,7 +1154,7 @@ def friends_flow(R, browser, base):
     R.check('Share my card shows a QR code', A.evaluate("!!document.querySelector('#fqr svg')"))
     A.screenshot(path=str(OUT / 'friend-qr.png'))
     link = A.evaluate("document.getElementById('fqrov').dataset.link")
-    R.check('…for a link to the app with the card inside', link.startswith('https://bastion797.github.io/workout-log/#f=F'), link[:60])
+    R.check('…for a link to the app with the card inside', link.startswith('https://bastion797.github.io/littlespring/#f=F'), link[:60])
     card = A.evaluate("fCard()")
     R.check('the card leaves out what you unticked (sleep and mood off)', 'm' not in card and 'g' in card and 's' in card, list(card.keys()))
     A.evaluate("document.querySelector('[data-act=fqrclose]').click()")
@@ -1915,6 +1915,7 @@ def coach_walk(R, browser, base):
     pg.click('[data-act=wadd][data-n="1"]'); pg.wait_for_timeout(700)
     t1 = ev("document.querySelector('[data-act=wadd][data-n=\"1\"]').getBoundingClientRect().top")
     R.check('tapping +1 glass leaves the button where it was', abs(t1 - t0) <= 3, [t0, t1])
+    R.check('…and the page doesn’t flash: the fade-in only plays when you arrive on a page', ev("document.documentElement.classList.contains('rr')&&getComputedStyle(document.querySelector('#view>*')).animationName==='none'"))
     ev("st.settings.coach={train:'on',eat:'on',mind:'off',self:'off',hub:'off'};st.nut=null;st.settings.nut={goals:['better'],done:today()};save()")
     show(pg, "go('food')", 600)
     ev("[...document.querySelectorAll('#coachcard [data-coach=go]')].find(b=>b.dataset.x==='food').click()"); pg.wait_for_timeout(1200)
@@ -1969,5 +1970,17 @@ def coach_more(R, browser, base):
     R.check('restoring a locked backup asks for its passphrase and brings the data back', not ev("st.food.some(f=>f.n==='AFTERBK')") and ev("st.plan.ex.length>0"))
     ev("st.settings.lastBackup=Date.now()-40*864e5;save()")
     R.check('after a month without a backup, Home reminds you', bool(ev("!!bkDue()")))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def platform_card(R, browser, base):
+    """12.96: on the web, PC, Mac, Linux or iPhone, Help lists what only the Android app can do."""
+    R.sec('What only the Android app can do (web)')
+    ctx, pg, errs = open_app(browser, 'pc', base)
+    ev = pg.evaluate
+    show(pg, "go('help')", 600)
+    txt = ev("(document.getElementById('platcard')||{}).textContent||''")
+    R.check('Help opens with what only the Android app can do, naming this computer', 'Android app' in txt and 'Smart alarm' in txt and ('PC' in txt or 'Linux' in txt or 'Mac' in txt), txt[:120])
     R.check('no errors', not errs, errs)
     ctx.close()

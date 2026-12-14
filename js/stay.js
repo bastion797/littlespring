@@ -16,6 +16,11 @@ function stayFix(){const A=stayA;if(!A||Date.now()-A.at>1500)return;if((typeof t
  if(document.body.classList.contains('kb'))return;// the keyboard is moving things on purpose
  let el=null;try{el=document.getElementById('view').querySelectorAll(A.sel)[A.i]||document.getElementById('view').querySelector(A.sel)}catch(x){}
  if(!el)return;const d=el.getBoundingClientRect().top-A.top;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}
+// no flash on taps: entrance animations (the page fading up, rings filling, pictures fading in) play when you arrive
+// on a page, not every time a tap redraws the page you're already on
+let stayKey='';
+const stayPageKey=()=>{const v=x=>x===undefined?'':String(x);return[typeof tab!=='undefined'?tab:'',location.hash,typeof bodyMode!=='undefined'?v(bodyMode):'',typeof mindMode!=='undefined'?v(mindMode):'',typeof hubMode!=='undefined'?v(hubMode):'',typeof mealMode!=='undefined'?v(mealMode):'',typeof libMode!=='undefined'?v(libMode):'',typeof mealRecipe!=='undefined'&&mealRecipe?mealRecipe.id||1:''].join('|')};
+{const _r=render;render=function(){const k=stayPageKey();document.documentElement.classList.toggle('rr',k===stayKey);stayKey=k;return _r.apply(this,arguments)}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(stayA&&Date.now()-stayA.at<1500){stayFix();requestAnimationFrame(stayFix);setTimeout(stayFix,120);setTimeout(stayFix,400)}}catch(e){}return r}}
 // anything that scrolls on purpose cancels the hold
 {const si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){stayA=null;return si.apply(this,arguments)}}

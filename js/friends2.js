@@ -6,7 +6,7 @@
    - Cheers: a wave or a short preset message, carried in your card. Shared challenges: join by code, each app tracks its own.
    - In the garden: friends' Sprigs visit, each friend has a friendship plant, and you can visit their garden.
    Saved in st.friends [{id,name,card,key,gist,at,added}] and st.fchal [{code,k,start,end,from}]; settings fid, fname, fshare, fcheers, fseen, fauto, fgist, fkey. */
-const APPURL='https://bastion797.github.io/workout-log/';
+const APPURL='https://bastion797.github.io/littlespring/';
 const friends=()=>Array.isArray(st.friends)?st.friends:(st.friends=[]);
 const fchal=()=>Array.isArray(st.fchal)?st.fchal:(st.fchal=[]);
 const fRand=n=>{const a=crypto.getRandomValues(new Uint8Array(n));return[...a].map(b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')};

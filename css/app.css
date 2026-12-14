@@ -1511,3 +1511,5 @@ html:not([lang^=en]) .row>.lab,html:not([lang^=en]) .row .lab,html:not([lang^=en
 html:not([lang^=en]) .hero,html:not([lang^=en]) .hero *{hyphens:manual;-webkit-hyphens:manual}
 .helpi{flex-wrap:wrap}.helpi>div{flex:1 1 11em}
 .helph{min-width:0;max-width:100%;overflow-wrap:normal}#helplist .helph{font-size:clamp(19px,5.4vw,24px)}.helph img{flex:none;width:48px;height:48px}
+/* a tap that redraws the same page doesn't replay entrance animations (no flash) */
+html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fadein,html.rr #view .bcel .bface{animation:none!important}

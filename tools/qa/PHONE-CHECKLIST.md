@@ -27,6 +27,8 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Reminders off the lock screen.** Lock the phone and wait for a reminder (or Settings → Reminders → send a test). Nothing shows on the lock screen; unlock and it's there. Turn off “Keep reminders off the lock screen” and the next one shows on the lock screen again.
 - [ ] **Read a medical record.** Body → Care → Medical records → open a record with a photo or PDF of blood work → Read this record. The numbers match the report; Add to Lab results puts them in Lab results.
 - [ ] **Update button.** When the “Update” bar shows, tap it. If there's a new Android build, it offers to download it; the download opens the installer.
+- [ ] **Gentle alarm and vibrate only (build 37).** Smart alarm card → How it wakes you → Gentle build-up, set the alarm a few minutes ahead: it starts quiet and reaches full volume in about a minute. Then try Vibrate only: no sound, just vibration until I’m up or Snooze.
+- [ ] **No flashing.** Tap +1 glass, check off a habit, tick a set: the page doesn’t blink or jump.
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

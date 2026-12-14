@@ -3,7 +3,7 @@
   "appName": "Littlespring",
   "webDir": "www",
   "server": {
-    "url": "https://bastion797.github.io/workout-log/",
+    "url": "https://bastion797.github.io/littlespring/",
     "errorPath": "offline.html"
   },
   "android": {

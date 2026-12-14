@@ -611,6 +611,19 @@
       "privacy": "none: it encrypts backups; it stores only the passphrase key, like Sync",
       "feeds": "none: it protects data",
       "art": "none: no pictures"
+    },
+    {
+      "name": "What this version can't do",
+      "files": [
+        "js/platform.js"
+      ],
+      "help": [
+        "What only the Android app can do"
+      ],
+      "badges": "none: information, not a habit",
+      "privacy": "none: stores nothing",
+      "feeds": "none: information only",
+      "art": "none: no pictures"
     }
   ],
   "base": [

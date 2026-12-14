@@ -75,6 +75,7 @@ def main():
             step(R, 'Security follow-ups', check_features.hardening, b, base)
             step(R, 'Dewey walkthroughs, things stay put', check_features.coach_walk, b, base)
             step(R, 'More from Dewey, locked backups', check_features.coach_more, b, base)
+            step(R, 'What only the Android app can do', check_features.platform_card, b, base)
             if mode == 'full':
                 import check_a11y, check_buttons
                 step(R, 'accessibility', check_a11y.run, b, base)

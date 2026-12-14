@@ -8,7 +8,7 @@
      every feedback issue in FEEDBACK.md. Issues on a public repo are public, and the form says so.
    - "email": also offered, opens your email app. */
 
-let FB_TO='',FB_GH='bastion797/workout-log';
+let FB_TO='',FB_GH='bastion797/littlespring';
 fetch('feedback-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{if(c&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email||''))FB_TO=c.email;if(c&&c.github!==undefined)FB_GH=/^[\w.-]+\/[\w.-]+$/.test(c.github)?c.github:''}).catch(()=>{});
 const FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love']];
 

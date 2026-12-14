@@ -52,7 +52,7 @@ function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='grante
 
 /* ---------- app updates from GitHub releases ---------- */
 async function natCheckUpdate(manual,quiet){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
-  const r=await fetch('https://api.github.com/repos/bastion797/workout-log/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
+  const r=await fetch('https://api.github.com/repos/bastion797/littlespring/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
   NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();
   // a new app build on its own also brings up the Update bar (12.93), not just the card on Home
@@ -65,7 +65,7 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='natnon'){natAskNotif();return}
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
  if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
- if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/workout-log/releases/latest','_blank');return}
+ if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/littlespring/releases/latest','_blank');return}
  });
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='lockgrace'){const ms=+t.value,old=(NS.lock&&NS.lock.grace)??30000;nat('LSExtras','setLockGrace',{ms}).then(r=>{const g=Number(r&&r.grace!=null?r.grace:ms);NS.lock={...(NS.lock||{}),grace:g};st.settings.lockGrace=g;save();toast(g===ms?'🔒 Saved: '+(LOCKN[g]||t.options[t.selectedIndex].text):'This Android app version couldn’t save that. Install the latest update (build 21), then try again.');render();nat('LSExtras','getLock').then(x=>{if(x){NS.lock={...NS.lock,...x,grace:Number(x.grace??g)};render()}}).catch(()=>{})}).catch(e=>{t.value=old;toast(/not implemented/i.test(String(e&&e.message||e))?'Update the app to change this (build 19).':'Not changed')});return}if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
