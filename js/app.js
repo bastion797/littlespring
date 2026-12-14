@@ -79,7 +79,16 @@ async function checkUpdate(manual){
  try{await r.update()}catch(e){manual&&toast('Couldn’t reach the update server. Try again in a moment.');return}
  const w=r.installing||r.waiting;
  if(!w){manual&&toast('You’re on the latest version ('+APP_VER+').');return}
- if(manual)applyUpdate(w);else{$('#upd').hidden=false;$('#updB').onclick=()=>{$('#upd').hidden=true;applyUpdate(w)}}}
+ if(manual)applyUpdate(w);else{$('#upd').hidden=false;$('#updB').onclick=()=>{$('#upd').hidden=true;updWithApp(w)};
+  // in the Android app, also look for a new app build right away, so the bar can say so
+  if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function')natCheckUpdate(true,true).then(()=>{if(NS.upd){const t=$('#upd small');if(t)t.textContent=updT('New features and a new Android app')}}).catch(()=>{})}}
+const updT=s=>typeof t==='function'?t(s):s;
+// 12.93: one tap on Update also checks for a new Android app build and offers to install it, so you don't have to dig in Me
+async function updWithApp(w){
+ if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function'){try{await natCheckUpdate(true,true)}catch(e){}
+  if(NS.upd&&await ask(updT('This update needs the new Android app too (build {n}). Download and install it now? Your data stays.').replace('{n}',NS.upd.b),updT('Download'))){
+   toast(updT('Downloading. Open the file when it finishes to install.'));location.href=NS.upd.url;setTimeout(()=>{if(w)applyUpdate(w)},2500);return}}
+ if(w)applyUpdate(w)}
 // One button checks everything: the Android app (if you're in it) and the app's pages.
 async function checkAllUpdates(){if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function'){toast('Checking for updates…');await natCheckUpdate(true,true);
   if(NS.upd){if(await ask(`A new Android app is ready (build ${NS.upd.b}, you have ${NS.info&&NS.info.build||'an older one'}). Download and install it now? Your data stays.`,'Download')){toast('Downloading. Open the file when it finishes to install.');location.href=NS.upd.url}return}}
@@ -165,7 +174,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='12.92',APP_NOTE='Locked up tight';
+const APP_VER='12.93',APP_NOTE='More private, by default';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

@@ -38,19 +38,25 @@ function natPlan(){const L=[],hm=t=>t.split(':').map(Number),add=(id,title,body,
 let natSig=null,natT=0;
 async function natReminders(force){if(!NATIVE)return;try{const P=await nat('LocalNotifications','checkPermissions');NS.notif=P&&P.display;
   const pend=await nat('LocalNotifications','getPending').catch(()=>({notifications:[]}));const ids=((pend&&pend.notifications)||[]).map(n=>({id:n.id}));
-  const L=natOn()&&NS.notif==='granted'?natPlan():[],sig=JSON.stringify(L);if(!force&&sig===natSig)return;natSig=sig;
+  const L=natOn()&&NS.notif==='granted'?natPlan():[];
+  // 12.93: reminders go on a channel Android keeps off the lock screen, so a medicine or habit name isn't shown to anyone
+  // who picks up the locked phone; they appear as usual once it's unlocked
+  if(st.settings.notifHide!==false&&L.length){try{await nat('LocalNotifications','createChannel',{id:'ls-private',name:'Reminders',description:'Littlespring reminders. Kept off the lock screen.',importance:3,visibility:-1})}catch(e){}L.forEach(n=>{n.channelId='ls-private'})}
+  const sig=JSON.stringify(L);if(!force&&sig===natSig)return;natSig=sig;
   if(ids.length)await nat('LocalNotifications','cancel',{notifications:ids});if(L.length)await nat('LocalNotifications','schedule',{notifications:L});NS.nCount=L.length}catch(e){NS.notif='error'}}
 async function natAskNotif(){try{const r=await nat('LocalNotifications','requestPermissions');NS.notif=r&&r.display;st.settings.natNotif=true;save();await natReminders(true);render();toast(NS.notif==='granted'?'Phone notifications on':'Notifications are blocked in Android settings')}catch(e){toast('Couldn’t turn on notifications')}}
 function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='granted';
  return`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>🔔 Phone notifications</b>${on?`<button class="vbtn" data-act="natnoff" aria-pressed="true">On</button>`:`<button class="pri" data-act="natnon">Turn on</button>`}</div>
  <p class="lab" style="margin:6px 0 0">${on?`${NS.nCount} reminders scheduled: meds, wind-down, movement breaks and workout days, from your settings in Care and Habits. They update when you change those settings.`:'Get meds, bedtime, movement-break and workout reminders as real notifications, no calendar needed.'}</p>
- ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label>`:''}</div>`}
+ ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="notifHide" ${st.settings.notifHide!==false?'checked':''} style="width:22px;min-height:22px"> Keep reminders off the lock screen (they show once you unlock)</label>`:''}</div>`}
 
 /* ---------- app updates from GitHub releases ---------- */
 async function natCheckUpdate(manual,quiet){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
   const r=await fetch('https://api.github.com/repos/bastion797/workout-log/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
-  NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();if(manual&&!quiet)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual&&!quiet)toast('Couldn’t check for updates')}}
+  NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();
+  // a new app build on its own also brings up the Update bar (12.93), not just the card on Home
+  if(NS.upd&&!manual){const u=$('#upd');if(u&&u.hidden){const T=x=>typeof t==='function'?t(x):x,sm=u.querySelector('small');if(sm)sm.textContent=T('A new Android app is ready');u.hidden=false;$('#updB').onclick=()=>{u.hidden=true;updWithApp(null)}}}if(manual&&!quiet)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual&&!quiet)toast('Couldn’t check for updates')}}
 function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
 function natAboutHTML(){if(!NATIVE)return'';const v=NS.info?String(NS.info.version||''):'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(v)}${NS.info&&NS.info.build&&!v.includes('build')?' (build '+esc(NS.info.build)+')':''}</p>`}
 
@@ -88,14 +94,15 @@ const LOCKN={0:'lock right away',30000:'30 seconds',60000:'1 minute',300000:'5 m
 function lockG(){const g=NS.lock&&NS.lock.grace!=null?Number(NS.lock.grace):st.settings.lockGrace!=null?Number(st.settings.lockGrace):30000;return isFinite(g)?g:30000}
 function natLockHTML(){if(!XOK())return natOldHTML('🔒 Lock the app');const L=NS.lock||{};
  return`<div class="card"><label class="row" style="gap:8px"><input type="checkbox" data-act="natlock" ${L.on?'checked':''} ${L.available===false?'disabled':''} style="width:22px;min-height:22px"> <b>🔒 Lock the app</b></label><p class="lab" style="margin:6px 0 0">${L.available===false?'Set up a fingerprint, face or screen lock in Android settings first.':'Asks for your fingerprint, face or phone PIN when you open Littlespring.'}</p>${L.on?`<label class="f" style="margin:10px 0 0"><span>Stay unlocked after I leave the app for</span><select id="lockgrace">${[[0,'No time: lock right away'],[30000,'30 seconds'],[60000,'1 minute'],[300000,'5 minutes'],[900000,'15 minutes'],[1800000,'30 minutes'],[3600000,'1 hour'],[14400000,'4 hours']].map(([v,l])=>`<option value="${v}" ${lockG()===v?'selected':''}>${l}</option>`).join('')}</select></label><p class="lab" style="margin:4px 0 0">Saved on this phone: <b>${esc(LOCKN[lockG()]||Math.round(lockG()/60000)+' minutes')}</b>. Changing this asks for your fingerprint, face or PIN.</p>`:''}</div>`}
-// Encrypted backup: AES-GCM 256, key from passphrase via PBKDF2-SHA256 (310k rounds). Key stays on this phone only.
+// Encrypted backup: AES-GCM 256, key from passphrase via PBKDF2-SHA256 (600k rounds since 12.93; older files say 310k and still open). Key stays on this phone only.
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function bkDerive(pass,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
-async function bkKey(){const K=lsGet('ls_bk_key');if(!K)return null;return{salt:K.salt,key:await crypto.subtle.importKey('raw',ub64(K.k),'AES-GCM',false,['encrypt'])}}
+const KDF_IT=600000;
+async function bkDerive(pass,salt,it){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:+it||310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function bkKey(){const K=lsGet('ls_bk_key');if(!K)return null;return{salt:K.salt,it:K.it||310000,key:await crypto.subtle.importKey('raw',ub64(K.k),'AES-GCM',false,['encrypt'])}}
 async function bkWrite(manual){try{const K=await bkKey();if(!K){if(manual)toast('Set a passphrase first');return}
  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},K.key,new TextEncoder().encode(JSON.stringify(st)));
- await nat('LSExtras','writeBackup',{data:JSON.stringify({littlespring:1,enc:'AES-GCM/PBKDF2-SHA256',it:310000,salt:K.salt,iv:b64(iv),ct:b64(ct)})});
+ await nat('LSExtras','writeBackup',{data:JSON.stringify({littlespring:1,enc:'AES-GCM/PBKDF2-SHA256',it:K.it,salt:K.salt,iv:b64(iv),ct:b64(ct)})});
  st.settings.encBk=Date.now();markBackup();if(manual){toast('Encrypted backup saved');render()}}catch(e){if(manual)toast(String(e&&e.message||e))}}
 function bkAuto(){if(XOK()&&NS.bkUri&&lsGet('ls_bk_key')&&Date.now()-(+st.settings.encBk||0)>20*36e5)bkWrite(false)}
 function natBkHTML(){if(!XOK())return natOldHTML('🔐 Automatic encrypted backup');const has=!!lsGet('ls_bk_key'),u=NS.bkUri,last=+st.settings.encBk;
@@ -110,13 +117,13 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
   nat('LSExtras','setSleep',{on}).then(r=>{NS.sleepOn=!!(r&&r.on);toast(on?(NS.sleepOn?'Sleep will be tracked automatically':'Couldn’t start sleep tracking'):'Automatic sleep off');render()}).catch(e=>toast(String(e&&e.message||e)));return}
  if(a==='natlock'){const on=b.checked;if(!NS.info){try{NS.info=await nat('App','getInfo')}catch(x){}}if(NS.info&&+NS.info.build<14){b.checked=!on;toast('App lock needs Android app build 14. Update in Me → About first.');return}nat('LSExtras','setLock',{on}).then(r=>{NS.lock={...(NS.lock||{}),...(r||{})};toast(r&&r.on?'App lock on':'App lock off');render()}).catch(e=>{b.checked=!on;toast(String(e&&e.message||e))});return}
  if(a==='bkset'){const p=$('#bkpass').value,p2=$('#bkpass2').value;if(p.length<8){toast('Use at least 8 characters');return}if(p!==p2){toast('The two passphrases don’t match');return}
-  const salt=crypto.getRandomValues(new Uint8Array(16)),k=await bkDerive(p,salt);lsSet('ls_bk_key',{salt:b64(salt),k:b64(await crypto.subtle.exportKey('raw',k))});toast('Passphrase set. Now choose where to save.');render();return}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),k=await bkDerive(p,salt,KDF_IT);lsSet('ls_bk_key',{salt:b64(salt),it:KDF_IT,k:b64(await crypto.subtle.exportKey('raw',k))});toast('Passphrase set. Now choose where to save.');render();return}
  if(a==='bkforget'){if(!await ask('Set a new passphrase? Older backups still need the old one.','Change'))return;lsSet('ls_bk_key',null);render();return}
  if(a==='bkpick'){try{const r=await nat('LSExtras','pickBackup');NS.bkUri=r&&r.uri;await bkWrite(true)}catch(e){toast(String(e&&e.message||e))}return}
  if(a==='bknow'){bkWrite(true);return}
  if(a==='bkrestore'){const pass=$('#bkrp').value;if(!pass){toast('Type the backup passphrase first');return}
   try{const r=await nat('LSExtras','openBackup'),o=JSON.parse(r.data);if(!o||!o.ct){await restore(o);return}
-   const k=await bkDerive(pass,ub64(o.salt)),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},k,ub64(o.ct));await restore(JSON.parse(new TextDecoder().decode(pt)))}
+   const k=await bkDerive(pass,ub64(o.salt),o.it||310000),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},k,ub64(o.ct));await restore(JSON.parse(new TextDecoder().decode(pt)))}
   catch(e){toast(/Cancel/.test(String(e&&e.message))?'Cancelled':'Wrong passphrase or not a Littlespring backup')}return}});
 if(NATIVE){const s1=save;save=function(){const r=s1.apply(this,arguments);natWidget();return r};
  const boot2=()=>{if(!XOK())return;natWidgetWater();natSleep();natWidget();nat('LSExtras','getLock').then(r=>{NS.lock=r}).catch(()=>{});nat('LSExtras','backupInfo').then(r=>{NS.bkUri=r&&r.uri;bkAuto()}).catch(()=>{})};

@@ -3,8 +3,8 @@
    - Send privately: the phone's share menu with the report and the files (email, Messages, Drive…).
    - Post on GitHub: opens the matching GitHub issue form (.github/ISSUE_TEMPLATE/<kind>.yml) filled in; files are dropped in there.
    Where it goes (feedback-config.json at the top of the project):
-   - "github": "owner/repo" → posted as a GitHub issue labeled "feedback". With a sync token that can write issues it posts
-     straight away; otherwise GitHub opens with the issue filled in. A workflow (.github/workflows/feedback.yml) keeps a list of
+   - "github": "owner/repo" → GitHub opens with the issue filled in, labeled "feedback" (since 12.93 it never posts
+     by itself with your sync token, so you see exactly what becomes public). A workflow (.github/workflows/feedback.yml) keeps a list of
      every feedback issue in FEEDBACK.md. Issues on a public repo are public, and the form says so.
    - "email": also offered, opens your email app. */
 
@@ -66,9 +66,7 @@ async function fbShare(T){const text=(FB_TO?`To: ${FB_TO}\n\n`:'')+T.body;
  return false}
 // public: GitHub's matching issue form, filled in (files are dropped in on GitHub)
 async function fbPostGH(T){const title=T.subject.replace(/^Littlespring feedback: /,'Feedback: '),det=(document.getElementById('fbdet')||{}).checked;
- if(!fbFiles.length)try{const c=typeof syCfg==='function'?syCfg():null;if(c&&c.token&&typeof gh==='function'){
-  const r=await fetch(`https://api.github.com/repos/${FB_GH}/issues`,{method:'POST',headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+c.token,'Content-Type':'application/json'},body:JSON.stringify({title,body:T.body,labels:['feedback']})});
-  if(r.ok)return'posted'}}catch(e){}
+ // 12.93: never posts by itself with your sync token: GitHub always opens so you see exactly what goes public
  const q=new URLSearchParams({template:fbKind+'.yml',title});Object.entries(T.V).forEach(([k,v])=>{if(v)q.set(k,v.slice(0,1500))});if(det)q.set('details',fbDetails().slice(0,1500));
  window.open(`https://github.com/${FB_GH}/issues/new?${q}`,'_blank','noopener');return'opened'}
 function fbClose(){const o=document.getElementById('fbsheet');if(o)o.hidden=true}

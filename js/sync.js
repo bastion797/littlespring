@@ -1,5 +1,5 @@
 /* Littlespring · Sync between your devices (phone app, PC browser, ...).
-   Your data is encrypted on the device (AES-GCM 256, key from your passphrase via PBKDF2-SHA256, 310k rounds)
+   Your data is encrypted on the device (AES-GCM 256, key from your passphrase via PBKDF2-SHA256, 600k rounds since 12.93; older syncs keep 310k)
    and stored as one file in a PRIVATE GitHub repository that you own. GitHub only ever sees scrambled bytes.
    Changes from both devices are merged item by item (three-way merge against the last synced copy). */
 
@@ -46,7 +46,7 @@ async function ghPut(doc,sha){const c=syCfg(),body={message:'Littlespring sync f
 /* ---------- encryption ---------- */
 async function syKey(){const c=syCfg();return crypto.subtle.importKey('raw',ub64(c.k),'AES-GCM',false,['encrypt','decrypt'])}
 async function seal(obj){const c=syCfg(),key=await syKey(),iv=crypto.getRandomValues(new Uint8Array(12));let pt=new TextEncoder().encode(J(obj)),z=0;const zz=await gz(pt,true);if(zz){pt=zz;z=1}
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,pt));return{littlespring:'sync',v:1,enc:'AES-GCM/PBKDF2-SHA256',it:310000,salt:c.salt,z,iv:b64(iv),ct:bytesB64(ct),at:Date.now(),dev:c.name||''}}
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,pt));return{littlespring:'sync',v:1,enc:'AES-GCM/PBKDF2-SHA256',it:c.it||310000,salt:c.salt,z,iv:b64(iv),ct:bytesB64(ct),at:Date.now(),dev:c.name||''}}
 async function open_(doc,key){key=key||await syKey();let pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(doc.iv)},key,b64Bytes(doc.ct)));if(doc.z)pt=await gz(pt,false);return JSON.parse(new TextDecoder().decode(pt))}
 
 /* ---------- one sync round ---------- */
@@ -75,10 +75,10 @@ async function syConnect(repo,token,pass,name){repo=repo.trim().replace(/^https?
  const tmp={repo,token:token.trim(),name};lsSet(SYK,tmp);
  try{const r=await gh('/repos/'+repo);if(r.status===401)throw new Error('GitHub didn’t accept that token');if(r.status===404)throw new Error('Can’t find that repository with this token. Check the name and that the token has access to it.');
   const j=await r.json();if(!j.private)throw new Error('That repository is public. Make it private first (Settings → General → Danger zone → Change visibility), so even the scrambled file stays out of sight.');
-  const rem=await ghGet();let salt,raw;
-  if(rem){if(!pass)throw new Error('Enter the passphrase you chose on your other device');salt=rem.doc.salt;const k=await bkDerive(pass,ub64(salt));try{await open_(rem.doc,k)}catch(e){throw new Error('That passphrase doesn’t match the one used on your other device')}raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
-  else{if(!pass||pass.length<8)throw new Error('Choose a passphrase of at least 8 characters');const s=crypto.getRandomValues(new Uint8Array(16));salt=b64(s);const k=await bkDerive(pass,s);raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
-  lsSet(SYK,{...tmp,salt,k:b64(raw)});await baseSet(null);await syncNow(true);syPaint();return true}
+  const rem=await ghGet();let salt,raw,it;
+  if(rem){if(!pass)throw new Error('Enter the passphrase you chose on your other device');salt=rem.doc.salt;it=rem.doc.it||310000;const k=await bkDerive(pass,ub64(salt),it);try{await open_(rem.doc,k)}catch(e){throw new Error('That passphrase doesn’t match the one used on your other device')}raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
+  else{if(!pass||pass.length<8)throw new Error('Choose a passphrase of at least 8 characters');const s=crypto.getRandomValues(new Uint8Array(16));salt=b64(s);it=KDF_IT;const k=await bkDerive(pass,s,it);raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
+  lsSet(SYK,{...tmp,salt,it,k:b64(raw)});await baseSet(null);await syncNow(true);syPaint();return true}
  catch(e){localStorage.removeItem(SYK);throw e}}
 function syLinkCode(){const c=syCfg();return'LS1.'+b64u(btoa(J({r:c.repo,t:c.token,k:c.k,s:c.salt})))}
 async function syUseCode(code,name){const m=String(code||'').trim().match(/LS1\.([\w-]+)/);if(!m)throw new Error('That isn’t a Littlespring link code');let o;try{o=JSON.parse(atob(ub64u(m[1])))}catch(e){throw new Error('That link code is damaged. Copy it again.')}

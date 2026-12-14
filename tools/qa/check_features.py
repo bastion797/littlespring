@@ -1330,8 +1330,8 @@ def feedback_github(R, browser, base):
     R.check('without a token, GitHub opens its idea form filled in', 'issues/new?template=idea.yml' in u and 'dark+garden' in u, u[:160])
     ev("(()=>{lsSet(SYK,{token:'test-token',repo:'someone/sync'})})()")
     ev("fbOpen('bug')"); pg.fill('#fbq-happened', 'The timer stopped'); ev("document.querySelector('[data-fb=gh]').click()"); pg.wait_for_timeout(800)
-    R.check('with a token, it posts the issue straight away with the feedback label', len(posted) == 1 and '"labels":["feedback"]' in (posted[0] or '') and 'The timer stopped' in (posted[0] or ''), str(posted)[:160])
-    R.check('no health data in the issue', not any(w in (posted[0] if posted else '') for w in ['kcal', 'weight', 'mood']))
+    u2 = ev("window.__u") or ''
+    R.check('even with a sync token, nothing is posted by itself: GitHub opens so you see what goes public', len(posted) == 0 and 'issues/new?template=bug.yml' in u2, [posted, u2[:120]])
     ev("lsSet(SYK,null)")
     R.check('no errors', not errs, errs); ctx.close()
 
@@ -1865,4 +1865,30 @@ def setup_lock(R, browser, base):
     ev("document.querySelectorAll('#tourask,#gscoach').forEach(x=>x.remove());const S=st.settings;S.welcomed=false;wzStep=3;__lock=[];save();render()"); pg.wait_for_timeout(400)
     pg.uncheck('#wzlk'); ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(1200)
     R.check('unticking it skips the lock', ev("__lock") == [], ev("__lock"))
+    ctx.close()
+
+
+def hardening(R, browser, base):
+    """12.93: stronger passphrase keys for new backups and syncs (older files still open); reminders kept off the lock screen."""
+    R.sec('Security follow-ups (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    r = ev("""(async()=>{const s=crypto.getRandomValues(new Uint8Array(16)),pt=new TextEncoder().encode('{"a":1}');
+      const kOld=await bkDerive('correct horse',s),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},kOld,pt);
+      const kOld2=await bkDerive('correct horse',s,310000);const back=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},kOld2,ct));
+      const kNew=await bkDerive('correct horse',s,KDF_IT);const a=new Uint8Array(await crypto.subtle.exportKey('raw',kOld)),b=new Uint8Array(await crypto.subtle.exportKey('raw',kNew));
+      return {old:back,it:KDF_IT,differs:a.some((x,i)=>x!==b[i])}})()""")
+    R.check('new backups and syncs use 600,000 rounds, and files made with 310,000 still open', r['it'] == 600000 and r['old'] == '{"a":1}' and r['differs'], r)
+    ctx.close()
+    # pretend to be the Android app for the reminders
+    ctx, pg, errs = open_app(browser, 'phone', base, init="window.__nc=[];window.Capacitor={isNativePlatform:()=>true,nativePromise:async(p,m,o)=>{__nc.push([m,o]);if(m==='checkPermissions')return{display:'granted'};if(m==='getPending')return{notifications:[]};return {}}};")
+    ev = pg.evaluate
+    ok = ev("""(async()=>{const P=natPlan;natPlan=()=>[{id:1,title:'💊 Test med',body:'x',schedule:{at:new Date(Date.now()+864e5)}}];st.settings.natNotif=true;
+      delete st.settings.notifHide;__nc=[];await natReminders(true);const a=__nc.find(c=>c[0]==='schedule'),ch=__nc.find(c=>c[0]==='createChannel');
+      __nc=[];st.settings.notifHide=false;await natReminders(true);const b=__nc.find(c=>c[0]==='schedule');natPlan=P;
+      return {hidden:!!(a&&a[1].notifications[0].channelId==='ls-private'&&ch&&ch[1].visibility===-1),shown:!!(b&&!b[1].notifications[0].channelId)}})()""")
+    R.check('reminders are kept off the lock screen by default, and can be shown again', ok and ok['hidden'] and ok['shown'], ok)
+    r = ev("""(async()=>{natCheckUpdate=async()=>{NS.upd={b:99,url:'#apkdl'}};let asked='';ask=async q=>{asked=q;return true};await updWithApp(null);await new Promise(r=>setTimeout(r,300));return [asked,location.hash]})()""")
+    R.check('the Update button checks for a new Android build and offers to install it', 'build 99' in r[0] and r[1] == '#apkdl', r)
+    R.check('no errors', not errs, errs)
     ctx.close()
