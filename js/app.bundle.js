@@ -1059,8 +1059,22 @@ function parseLine(l){const m=l.trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)?\s*(cup
  if(!m)return{q:null,u:'',n:l.trim(),sec:guessSec(l)};let u=(m[2]||'').toLowerCase();u=UNIT_SING[u]||u;const n=(m[3]||'').replace(/^of\s+/i,'').trim()||l.trim();return{q:parseQ(m[1]),u,n,sec:guessSec(n)}}
 var gPanOpen=false,gEdit=null,mealMode='plan',mealWeek=null,mealRecipe=null,mealPick=null,recFilter='All',recQ='',recAll=false,recServ=null,recEdit=null;
 var RF=['All','♥ Favorites','Breakfast','Lunch','Dinner','Snack','High protein','Low carb','Low sugar','🍔 Comfort food','500+ kcal','Budget','Under 400 kcal','Vegetarian','Vegan','Gluten-free','Dairy-free','Quick','Meal prep','Mine','👎 Not for me'];
-var DIETS=[['','Everything'],['vegetarian','Vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
-var fitsDiet=r=>!st.settings.diet||xTags(r.tags).includes(st.settings.diet);
+var DIETS=[['','Everything'],['meatlight','Meat-light'],['noredmeat','No red meat'],['pescatarian','Pescatarian'],['ovo-pescatarian','Ovo-pescatarian'],['vegetarian','Vegetarian'],['lacto-vegetarian','Lacto-vegetarian'],['ovo-vegetarian','Ovo-vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
+// 13.3: short plain-words notes for each way of eating (shown under the choice)
+var DIETNOTE={meatlight:'Mostly plants, fish and eggs. Meat or chicken a few times a week.',noredmeat:'Chicken, turkey and fish, but no beef, pork or lamb.',pescatarian:'Fish and seafood, eggs and dairy. No meat or chicken.','ovo-pescatarian':'Fish, seafood and eggs. No meat, chicken or dairy.',vegetarian:'Eggs and dairy, no meat or fish.','lacto-vegetarian':'Dairy but no eggs, meat or fish.','ovo-vegetarian':'Eggs but no dairy, meat or fish.',vegan:'Only plants.'};
+// what kind of protein (and dairy) a recipe has, worked out from its ingredients; used for ways of eating and skipped proteins
+var PROT=[['beef','Beef',/\b(beef|steak|brisket|veal|bison|venison)\b/i],['pork','Pork',/\b(pork|bacon|ham|sausages?|chorizo|prosciutto|pancetta|pepperoni|salami)\b/i],['lamb','Lamb',/\b(lamb|mutton)\b/i],
+ ['chicken','Chicken',/\bchicken\b/i],['turkey','Turkey',/\bturkey\b/i],['fish','Fish',/\b(fish|salmon|tuna|cod|tilapia|trout|sardines?|anchov(y|ies)|halibut|mackerel|haddock|pollock|mahi)\b/i],
+ ['shellfish','Shellfish',/\b(shrimp|prawns?|crab|lobster|clams?|mussels?|scallops?|oysters?|calamari|squid)\b/i],['egg','Eggs',/\beggs?\b(?!plant)|\begg whites?\b/i],['tofu','Tofu and soy',/\b(tofu|tempeh|edamame)\b/i],
+ ['beans','Beans and lentils',/\b(lentils?|chickpeas?|garbanzo|black beans?|kidney beans?|pinto beans?|white beans?|cannellini|navy beans?|refried beans)\b/i]];
+var recProt=r=>{if(r._pr)return r._pr;const S=new Set(),txt=(r.ing||[]).map(i=>i.n||'').join(' ; ')+' ; '+(r.name||'');PROT.forEach(([k,,re])=>{if(re.test(txt))S.add(k)});
+ const T=xTags(r.tags);if(T.includes('vegetarian'))['beef','pork','lamb','chicken','turkey','fish','shellfish'].forEach(k=>S.delete(k));if(T.includes('vegan'))S.delete('egg');
+ try{Object.defineProperty(r,'_pr',{value:S,enumerable:false})}catch(e){}return S};
+var isMeat=r=>{const P=recProt(r);return['beef','pork','lamb','chicken','turkey'].some(k=>P.has(k))};
+var DIETOK={meatlight:()=>true,noredmeat:r=>{const P=recProt(r);return!['beef','pork','lamb'].some(k=>P.has(k))},pescatarian:r=>!isMeat(r),'ovo-pescatarian':r=>!isMeat(r)&&!r.dairy,
+ 'lacto-vegetarian':r=>xTags(r.tags).includes('vegetarian')&&!recProt(r).has('egg'),'ovo-vegetarian':r=>xTags(r.tags).includes('vegetarian')&&!r.dairy};
+var skipPro=()=>{const N=st.settings.nut;return N&&Array.isArray(N.skip)?N.skip:[]};
+var fitsDiet=r=>{const d=st.settings.diet,K=skipPro();if(K.length){const P=recProt(r);if(K.some(k=>P.has(k)))return false}if(!d)return true;return DIETOK[d]?DIETOK[d](r):xTags(r.tags).includes(d)};
 var kLo=()=>{const a=+st.settings.kcalLo||0,b=+st.settings.kcalT||0;return a&&(!b||a<b)?a:0};
 function kcalNote(k,d){const kt=(+st.settings.kcalT||0)+(st.settings.kcalT?dayBonus(d||today()):0),kl=isTreat(d||today())?0:(kLo()?kLo()+exKcal(d||today()):0);if(!+st.settings.kcalT)return'';k=Math.round(k);
  if(k>kt)return `<span style="color:var(--warn)">${(k-kt).toLocaleString()} over your limit</span>`;
@@ -1099,7 +1113,8 @@ function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
  if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,cook:vCook,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
 function pfNote(){const S=st.settings,m=[];if(pfOn('pro')&&!+S.protT)m.push('set a protein goal');if(pfOn('mac')&&!+S.carbT&&!+S.fatT)m.push('set carb or fat goals');if(pfOn('bud')&&!+S.budget)m.push('add a weekly budget below');if(pfOn('cal')&&!+S.kcalT)m.push('set a calorie goal');return m.length?(document.body.classList.contains('wz')?'Fill in About you to plan around calories and protein, or add goals later in Me.':'To use these, '+m.join(', ')+' (Me → Settings → Goals).'):'The planner balances everything that’s ticked. Tap ↻ Re-plan to apply changes to meals already planned.'}
 function planSetSummary(){const FS=fillSet(),kt=st.settings.kcalT,T=typeof t==='function'?t:(x=>x);return [T('Plan for:')+' '+PGOALS.filter(([k])=>pfOn(k)).map(x=>T(x[1]).toLowerCase()).join(', '),MEALS.filter(([s])=>FS.includes(s)).map(x=>T(x[1])).join(', ')||T('No meals'),T(['','Cook every day','Cook every 2 days','Cook every 3 days'][cookEvery()]),kt?T((st.settings.fillTo==='lo'&&kLo()?'fill to '+kLo():'fill to '+kt)+' kcal'):'',PREFS.filter(([k])=>st.settings[k]).map(x=>T(x[1]).toLowerCase()).join(', ')].filter(Boolean).join(' · ')}
-function planSetHTML(inMe){const kt=st.settings.kcalT;const body=` <label class="f" style="margin:${inMe?0:10}px 0 0"><span>Plan meals that are</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>
+function planSetHTML(inMe){const kt=st.settings.kcalT;const body=` <label class="f" style="margin:${inMe?0:10}px 0 0"><span>Plan meals that are</span><select id="mdiet">${DIETS.map(([k,l])=>`<option value="${k}" ${(st.settings.diet||'')===k?'selected':''}>${l}</option>`).join('')}</select></label>${DIETNOTE[st.settings.diet]?`<p class="lab" style="margin:4px 0 0">${DIETNOTE[st.settings.diet]}</p>`:''}
+ <div class="lab" style="margin-top:10px">Skip these proteins</div><div class="chips" style="margin-top:4px">${PROT.map(([k,l])=>`<button class="chip" data-act="pskip" data-k="${k}" aria-pressed="${skipPro().includes(k)}">${l}</button>`).join('')}</div>
  <div class="lab" style="margin-top:10px">Plan for</div><div style="margin:6px 0 0">${PPRESETS.map(([k,l,L])=>`<button class="chip" data-act="ppreset" data-k="${k}" aria-pressed="${L.length===planFor().length&&L.every(x=>planFor().includes(x))}">${l}</button>`).join('')}</div>
  <div class="lab" style="margin-top:6px">Or pick any mix</div><div style="margin:6px 0 0">${PGOALS.map(([k,l])=>`<button class="chip" data-act="pgoal" data-k="${k}" aria-pressed="${pfOn(k)}">${pfOn(k)?'✓ ':''}${l}</button>`).join('')}</div>
  <p class="lab" style="margin:6px 0 0">${pfNote()}</p>
@@ -1464,14 +1479,17 @@ function planFor(){const S=st.settings;if(Array.isArray(S.planFor))return S.plan
 var pfOn=k=>planFor().includes(k);
 var fillAvoid=[];
 function autoFillB(){const B=+st.settings.budget||0;if(!B||!pfOn('bud'))return autoFill();const before=clone(st.mealPlan);let n=0;for(const w of [8,25,60,140]){st.mealPlan=clone(before);costW=w;n=autoFill();if(weekStats(mealWeek).cost<=B)break}costW=8;return n}
+// 13.3: other places this week (today onward, not eaten yet) where the same recipe is planned
+function mOthers(d,s,id){const O=[];weekDays(wkStart(d)).filter(x=>x>=today()).forEach(x=>{const P=st.mealPlan[x];if(P)MEALS.forEach(([m])=>{if((x!==d||m!==s)&&P[m]&&P[m].r===id&&!P[m].e)O.push([x,m])})});return O}
+function mSwapAll(O,id){O.forEach(([x,m])=>{const P=st.mealPlan[x];if(P&&P[m])P[m]=Object.assign({},P[m],{r:id})})}
 function autoFill(){const FS=fillSet(),ws=mealWeek,kt=pfOn('cal')?((st.settings.fillTo==='lo'&&kLo())||+st.settings.kcalT||0):0,PT=pfOn('pro')?(+st.settings.protT||0):0,CT=pfOn('mac')?(+st.settings.carbT||0):0,FT=pfOn('mac')?(+st.settings.fatT||0):0,VAR=pfOn('var'),EASY=pfOn('easy'),base=allRecipes().filter(r=>fitsDiet(r)&&!isNope(r)&&!hasNone(r)&&(st.settings.planTreats||!xTags(r.tags).includes('treat'))),R=base.filter(prefOK),used=[],CE=cookEvery();let n=0;const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
  const W={b:.3,l:.35,d:.4,s:.12},opts=s=>{const U=used.filter(x=>x.s===s).slice(VAR?(CE===1?-5:-2):-1).map(x=>x.id);const AV=typeof fillAvoid!=='undefined'?fillAvoid:[];let O=R.filter(r=>r.meal===s&&!U.includes(r.id)&&!AV.includes(r.id));if(O.length<3)O=R.filter(r=>r.meal===s);if(O.length<3)O=base.filter(r=>r.meal===s);return O};
- const days=weekDays(ws),have=new Set();days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r)r.keys.forEach(k=>have.add(k))}));
+ const days=weekDays(ws),have=new Set(),ML=st.settings.diet==='meatlight';let meatN=0;days.forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(r){r.keys.forEach(k=>have.add(k));if(ML&&!x.lo&&isMeat(r))meatN++}}));
  const B={};// current batch per slot: {r,sv,left}
  const pick=(s,d,aim,room,pa,ca,fa)=>{let best=null;const O0=opts(s),FV=O0.filter(r=>isFav(r)&&!used.some(u=>u.id===r.id));for(const O of [FV,O0]){best=null;O.forEach(r=>{const nw=r.keys.filter(k=>!have.has(k)&&!inPantry(k)).length;(s==='s'?[1,1.5,2]:[1,1.5,2,2.5,3]).forEach(sv=>{const kc=r.k*sv;if(room!=null&&kc>room)return;
-   const pg=r.p*sv,cg=(r.c||0)*sv,fg=(r.f||0)*sv;const sc=(aim!=null?Math.abs(kc-aim):0)+(pa!=null?(pg<pa?(pa-pg)*9:(pg-pa)*.8):0)+(ca!=null&&r.c!=null?Math.abs(cg-ca)*2.5:0)+(fa!=null&&r.f!=null?Math.abs(fg-fa)*5:0)+hmix(d+s+r.id+'|'+(st.settings.planSeed||''))%(VAR?50:st.settings.planSeed?45:8)+(sv>1?20*sv+(sv>2?40:0):0)+nw*(EASY?40:(CE===1?10:18))+(EASY?r.keys.length*6:0)+recCost(r,1)*sv*(pfOn('bud')?costW:0)-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
+   const pg=r.p*sv,cg=(r.c||0)*sv,fg=(r.f||0)*sv;const sc=(aim!=null?Math.abs(kc-aim):0)+(pa!=null?(pg<pa?(pa-pg)*9:(pg-pa)*.8):0)+(ca!=null&&r.c!=null?Math.abs(cg-ca)*2.5:0)+(fa!=null&&r.f!=null?Math.abs(fg-fa)*5:0)+hmix(d+s+r.id+'|'+(st.settings.planSeed||''))%(VAR?50:st.settings.planSeed?45:8)+(sv>1?20*sv+(sv>2?40:0):0)+nw*(EASY?40:(CE===1?10:18))+(EASY?r.keys.length*6:0)+recCost(r,1)*sv*(pfOn('bud')?costW:0)-(isFav(r)?60:0)+(hasDislike(r)?150:0)-(hasMore(r)?70:0)+(ML&&isMeat(r)?(meatN>=3?400:40):0);if(!best||sc<best.sc)best={r,sv,sc,kc}})});if(best&&(O===O0||aim==null||Math.abs(best.kc-aim)<=320))break}
   if(!best&&room!=null){const O=opts(s);if(O.length){const r=O.reduce((a,b)=>b.k<a.k?b:a);best={r,sv:1,kc:r.k}}}return best};
- const place=(Pd,s,c,lo)=>{Pd[s]=lo?{r:c.r.id,s:c.sv,lo:1}:{r:c.r.id,s:c.sv};if(!lo){used.push({s,id:c.r.id});c.r.keys.forEach(k=>have.add(k));B[s]={r:c.r,sv:c.sv,kc:c.r.k*c.sv,left:CE-1}}else B[s].left--;n++};
+ const place=(Pd,s,c,lo)=>{Pd[s]=lo?{r:c.r.id,s:c.sv,lo:1}:{r:c.r.id,s:c.sv};if(!lo){used.push({s,id:c.r.id});c.r.keys.forEach(k=>have.add(k));B[s]={r:c.r,sv:c.sv,kc:c.r.k*c.sv,left:CE-1};if(ML&&isMeat(c.r))meatN++}else B[s].left--;n++};
  days.filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d]||(st.mealPlan[d]={}),main=['b','l','d'].filter(s=>FS.includes(s)&&!Pd[s]),snack=FS.includes('s')&&!Pd.s;
   let left=kt?kt-dayTotals(d).k:null;const T0=dayTotals(d);let pl=PT?PT-T0.p:null,cl=CT?CT-T0.c:null,fl=FT?FT-T0.f:null;const sub=r=>{if(pl!=null)pl-=r.p*r.sv;if(cl!=null)cl-=(r.c||0)*r.sv;if(fl!=null)fl-=(r.f||0)*r.sv};
   main.forEach((s,i)=>{const rest=main.slice(i).reduce((a,x)=>a+W[x],0)+(snack?W.s:0),aim=kt?left*W[s]/rest:null,room=kt?left-main.slice(i+1).length*300:null,b=B[s];
@@ -1493,8 +1511,12 @@ V0.addEventListener('click',async ev=>{
  if(a==='mmode'){mealMode=b.dataset.m;mealRecipe=null;mealPick=null;recEdit=null;render();return}
  if(a==='mweek'){const d=new Date(mealWeek+'T12:00');d.setDate(d.getDate()+(+b.dataset.d));mealWeek=iso(d);render();return}
  if(a==='mauto'){const U=snap(),n=autoFillB();save();render();const B=+st.settings.budget||0,c=weekStats(mealWeek).cost;n?U('Added '+n+' meal'+(n===1?'':'s')+(B?(c<=B?' · within budget':' · '+money(c-B)+' over budget, the cheapest fit'):'')):toast(mealWeek<wkStart(today())?'That week is already over':'No empty meals to fill');return}
- if(a==='mswap'){const d=b.dataset.d,s=b.dataset.s,Pd=st.mealPlan[d];if(!Pd||!Pd[s])return;const U=snap(),old=Pd[s].r;delete Pd[s];st.settings.planSeed=(+st.settings.planSeed||0)+1;fillAvoid=[old];let n=0;try{n=autoFill()}finally{fillAvoid=[]}save();render();const r=Pd[s]&&recipeById(Pd[s].r);U(r?'Swapped for '+r.name:'No other recipe fits there');return}
+ if(a==='mswap'){const d=b.dataset.d,s=b.dataset.s,Pd=st.mealPlan[d];if(!Pd||!Pd[s])return;const old=Pd[s].r,O=mOthers(d,s,old),U=snap();delete Pd[s];st.settings.planSeed=(+st.settings.planSeed||0)+1;fillAvoid=[old];let n=0;try{n=autoFill()}finally{fillAvoid=[]}
+  const r=Pd[s]&&recipeById(Pd[s].r);save();render();if(!r){U('No other recipe fits there');return}
+  const all=O.length&&await ask('This meal is also planned on other days this week. Replace it there too?','Every day','Just this day');if(all){mSwapAll(O,r.id);save();render()}
+  U('Swapped for '+r.name);return}
  if(a==='mreplan'){st.settings.planSeed=(+st.settings.planSeed||0)+1;const U=snap();weekDays(mealWeek).filter(d=>d>=today()).forEach(d=>{const Pd=st.mealPlan[d];if(Pd)MEALS.forEach(([s])=>{if(Pd[s]&&!Pd[s].e)delete Pd[s]})});const n=autoFillB();save();render();U('Re-planned '+n+' meal'+(n===1?'':'s')+' with your goals');return}
+ if(a==='pskip'){const N=st.settings.nut&&typeof st.settings.nut==='object'?st.settings.nut:(st.settings.nut={}),L=Array.isArray(N.skip)?N.skip:(N.skip=[]),k=b.dataset.k,i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);save();render();return}
  if(a==='pgoal'){const k=b.dataset.k,L=planFor().slice(),i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);st.settings.planFor=L;save();render();return}
  if(a==='ppreset'){const P=PPRESETS.find(x=>x[0]===b.dataset.k);if(P){st.settings.planFor=P[2].slice();save();render();toast('Planner set to “'+P[1]+'”. Tap ↻ Re-plan to apply it.')}return}
  if(a==='mclear'){const U=snap();weekDays(mealWeek).forEach(d=>{const Pd=st.mealPlan[d];if(Pd)MEALS.forEach(([s])=>{if(Pd[s]&&!Pd[s].e)delete Pd[s]})});save();render();U('Week cleared (eaten meals kept)');return}
@@ -1502,7 +1524,9 @@ V0.addEventListener('click',async ev=>{
   grocAdd(items,src);save();mealMode='grocery';mealRecipe=null;mealPick=null;if(tab!=='meals')go('meals');else render();U('Grocery list updated'+(sk?' · skipped '+sk+' pantry item'+(sk===1?'':'s'):''));return}
  if(a==='mpick'){mealPick={d:b.dataset.d,s:b.dataset.s};recQ='';recAll=false;render();scrollTo(0,0);return}
  if(a==='mpickx'){mealPick=null;render();return}
- if(a==='mset'){const U=snap(),{d,s}=mealPick;(st.mealPlan[d]||(st.mealPlan[d]={}))[s]={r:b.dataset.id,s:1};mealPick=null;save();render();U('Added to '+(d===today()?'today':fmtD(d)));return}
+ if(a==='mset'){const {d,s}=mealPick,Pd=st.mealPlan[d]||(st.mealPlan[d]={}),old=Pd[s]&&!Pd[s].e?Pd[s].r:null,O=old&&old!==b.dataset.id?mOthers(d,s,old):[],U=snap();Pd[s]={r:b.dataset.id,s:1};mealPick=null;save();render();
+  if(O.length&&await ask('This meal is also planned on other days this week. Replace it there too?','Every day','Just this day')){mSwapAll(O,b.dataset.id);save();render();U('Replaced on every day it was planned');return}
+  U('Added to '+(d===today()?'today':fmtD(d)));return}
  if(a==='mserv'){const x=st.mealPlan[b.dataset.d][b.dataset.s],O=[1,1.5,2,.5],i=O.indexOf(x.s||1),wasE=x.e;if(wasE)setEaten(b.dataset.d,b.dataset.s,false);x.s=O[(i+1)%O.length];if(wasE)setEaten(b.dataset.d,b.dataset.s,true);save();render();return}
  if(a==='meat'){const x=(st.mealPlan[b.dataset.d]||{})[b.dataset.s];if(!x)return;const U=snap();setEaten(b.dataset.d,b.dataset.s,!x.e);if(x.e&&b.dataset.d===today()){const FS=fillSet(),slots=['b','l','d','s'].filter(k=>FS.includes(k)||(st.mealPlan[today()]||{})[k]),first=slots[0],last=slots.filter(k=>k!=='s').pop()||slots[slots.length-1];if(b.dataset.s===first&&fastSt().start!=null)fastEnd();else if(b.dataset.s===last)fastStart()}save();render();U(x.e?'Logged to your food diary':'Removed from your food diary');return}
  if(a==='mdel'){const U=snap();setEaten(b.dataset.d,b.dataset.s,false);delete st.mealPlan[b.dataset.d][b.dataset.s];save();render();U('Meal removed');return}
@@ -1586,7 +1610,7 @@ function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='f
  const more=q.length>=3?offHTML()+offStoreHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words and the store you pick are sent.</p>`:'';
  return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
 V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null;$('#fdres').innerHTML=foodResults(ev.target.value);if(!window.THRIVE_FOODS2)loadBigFoods().then(()=>{const q=$('#fdq');if(q&&q.value)$('#fdres').innerHTML=foodResults(q.value)})}});
-V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();toast(ev.target.value?'Auto-fill will plan '+ev.target.value+' meals':'Auto-fill will plan any meals')}});
+V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();render();toast(ev.target.value?'Auto-fill will plan meals that fit your way of eating':'Auto-fill will plan any meals')}});
 var fdSel=null,fdU=null,fdA=null;
 function fdEditor(f,i){const{U,def}=unitsFor(f);if(!fdU||!U.some(x=>x.u===fdU)){fdU=def.u;fdA=def.a}const c=unitCalc(f,fdU,fdA);
  return`<div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input id="fda" inputmode="decimal" value="${esc(fmtA(fdA))}" aria-label="Amount" style="width:76px;text-align:center"><select id="fdu" aria-label="Unit" style="flex:1">${unitOpts(U,fdU)}</select></div><div class="row" style="gap:4px;margin-top:6px;flex-wrap:wrap">${[[.25,'¼'],[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2'],[3,'3']].map(([v,l])=>`<button class="chip" aria-pressed="${+fdA===v}" data-act="fdqa" data-v="${v}" style="min-width:44px;min-height:36px;padding:0 10px">${l}</button>`).join('')}</div>
@@ -4681,6 +4705,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['13.3','2026-12-14','More ways to eat',['Dewey’s meal planning always starts from the first question, and Back is now on the left.','New ways of eating: meat-light, no red meat, pescatarian, ovo-pescatarian, lacto-vegetarian and ovo-vegetarian.','Skip proteins you don’t want, like pork or shellfish, from Dewey’s questions or Plan settings.','When you replace or swap a meal that’s planned on other days too, you choose: every day, or just that one.','Tests run side by side, so checking a new version is about twice as fast.']],
  ['13.2','2026-12-14','Faster start',['The app opens much faster: everything it needs now loads as one file, straight from your phone.','On a slow connection the app no longer waits for the internet before opening.','The weight widget now shows your latest weight from the app.']],
  ['13.1','2026-12-14','Tours that show you where to look',['Tours and Dewey’s walkthroughs now highlight the right thing at every step and bring it to the middle of the screen, clear of Sprig’s bubble, including on big screens and in Spanish.','The meal plan walkthrough starts on Plan settings again.','Switching tabs yourself during a tour now closes it.','New art for big screens: painted side scenes for every area in all four seasons, a wider Home scene, and a widescreen night screen.']],
  ['13.0','2026-12-14','Made for big screens',['On a wide window (the web app or the PC app), Today at a glance sits on the right: what’s left today, quick buttons, your next workout and Dewey’s tip.','On very wide windows, a painted scene for the area you’re in fills the left side. It follows the time of day and the season, with falling leaves, snow or fireflies.','Ambient music: soft music and nature sounds that change with the season and time of day, the same on every tab. Turn it on with the music button in the top bar or in Me › Settings › Appearance and layout.','Compact layout on big screens: Today as tiles, and forms and big buttons kept to a comfortable width. It’s on by default and can be turned off in the same place.','Setup uses the whole window on a computer, with the welcome picture beside the text.','Android app: tap the Sprig widget and he winks, then say what you ate. It\'s saved as a meal note; in Eat, pick the meal and turn it into foods.','Android app: the Quick bar widget\'s leaf no longer stretches when you resize it.']],
@@ -5412,7 +5437,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='13.2',APP_NOTE='Faster start';
+var APP_VER='13.3',APP_NOTE='More ways to eat';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -9350,7 +9375,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#coachask [data-
 /* ---------- the coach card ---------- */
 function coachCardHTML(k){const C=coachBody[k]();if(!C)return'';
  return`<div class="card coachcard" id="coachcard" data-k="${k}"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><img src="${coachImg(k)}" alt="" class="coachimg"><div style="flex:1;min-width:0"><div class="lab">Dewey · ${esc(COACH[k][0])}</div><p style="margin:2px 0 0">${C.say}</p></div><button class="ghost" data-coach="off" aria-label="Turn off Dewey’s ${esc(COACH[k][0].toLowerCase())} help" style="min-width:36px;padding:0">✕</button></div>
- ${C.html||''}${C.acts&&C.acts.length?`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${C.acts.map(([l,a,x],i)=>`<button class="${i?'':'pri'}" data-coach="${a}" ${x?`data-x="${esc(x)}"`:''}>${l}</button>`).join('')}</div>`:''}</div>`}
+ ${C.html||''}${C.acts&&C.acts.length?`<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${(()=>{const bk=A=>/back$/.test(A[1]),A=[...C.acts.filter(bk),...C.acts.filter(x=>!bk(x))],p=A.findIndex(x=>!bk(x));return A.map(([l,a,x],i)=>`<button class="${i===p?'pri':''}" data-coach="${a}" ${x?`data-x="${esc(x)}"`:''}>${l}</button>`).join('')})()}</div>`:''}</div>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const k=coachKey(),w=document.querySelector('#view .wrap');
  if(k&&w&&coachSt()[k]==='on'&&!w.querySelector('#coachcard')&&!(typeof draft!=='undefined'&&draft)){const h=coachCardHTML(k);if(h){const at=w.querySelector('.famrow')||w.querySelector('h1');at?at.insertAdjacentHTML('afterend',h):w.insertAdjacentHTML('afterbegin',h)}}
  coachMaybeAsk()}catch(e){console.warn(e)}return r}}
@@ -9369,7 +9394,7 @@ function nutData(){const S=st.settings;if(!S.nut||typeof S.nut!=='object')S.nut=
 // several goals can be chosen; they combine (losing weight while building muscle = a gentler cut with more protein)
 var nGoals=N=>Array.isArray(N.goals)?N.goals:N.goal?[N.goal]:[];
 function nKcal(G){const h=k=>G.includes(k);if(h('lose'))return h('gain')?-300:-500;if(h('keep'))return 0;if(h('gain'))return 250;return null}
-function nutSave(){const N=nutData(),S=st.settings,D=nutDraft;Object.assign(N,{goals:D.goals.slice(),diet:D.diet,allergies:D.all,other:D.other,done:today()});delete N.goal;
+function nutSave(){const N=nutData(),S=st.settings,D=nutDraft;Object.assign(N,{goals:D.goals.slice(),diet:D.diet,allergies:D.all,other:D.other,skip:(D.skip||[]).slice(),done:today()});delete N.goal;
  if(D.diet!=null)S.diet=D.diet;const kc=nKcal(D.goals);if(kc!=null){S.prof=S.prof||{};S.prof.goal=kc}
  const F=fprefs(),terms=NALL.filter(a=>D.all.includes(a[0])).flatMap(a=>a[2]).concat((D.other||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean));
  terms.forEach(t=>{const e=F.find(f=>dlTerm(f.n)===dlTerm(t));e?e.l='none':F.push({n:t,l:'none'})});if(typeof foodHits!=='undefined')foodHits.v++;
@@ -9403,9 +9428,10 @@ var coachBody={
   if(levelUpReady())return{say:'You’ve been so consistent! When you’re ready, try the next level up below.'};
   return{say:(movesLog()[today()]?tC('Nice work today.')+' ':'')+tC(TRTIPS[dayN()%TRTIPS.length]),acts:[['Change my level','level']]}},
  eat(){const N=nutData();
-  if(!N.done||nutDraft){nutDraft=nutDraft||{goals:nGoals(N).slice(),diet:N.diet!=null?N.diet:(st.settings.diet||''),all:N.allergies||[],other:N.other||''};const D=nutDraft;
+  if(!N.done||nutDraft){nutDraft=nutDraft||{goals:nGoals(N).slice(),diet:N.diet!=null?N.diet:(st.settings.diet||''),all:N.allergies||[],other:N.other||'',skip:(N.skip||[]).slice()};const D=nutDraft;
    if(nutStep===0)return{say:'Let’s start simple. What are your food goals right now? Pick as many as you like.',html:`<div class="chips" style="margin-top:8px">${NGOALS.map(([k,l])=>`<button class="chip" data-coach="ngoal" data-x="${k}" aria-pressed="${D.goals.includes(k)}">${l}</button>`).join('')}</div>${D.goals.includes('lose')&&D.goals.includes('gain')?'<p class="lab" style="margin:6px 0 0">Losing weight and building muscle work well together: a smaller calorie cut, plenty of protein and strength moves.</p>':''}`,acts:D.goals.length?[['Next ›','nnext']]:[]};
    if(nutStep===1)return{say:'Do you follow a way of eating?',html:`<div class="chips" style="margin-top:8px">${DIETS.map(([k,l])=>`<button class="chip" data-coach="ndiet" data-x="${k}" aria-pressed="${D.diet===k}">${l}</button>`).join('')}</div>`,acts:[['‹ Back','nback']]};
+   if(nutStep===2)return{say:'Any proteins you’d rather skip? I’ll leave them out of your meal plan.',html:`<div class="chips" style="margin-top:8px">${PROT.map(([k,l])=>`<button class="chip" data-coach="npro" data-x="${k}" aria-pressed="${(D.skip||[]).includes(k)}">${l}</button>`).join('')}</div>`,acts:[['‹ Back','nback'],[(D.skip||[]).length?'Next ›':'None, next ›','nnext2']]};
    return{say:'Any food allergies, or foods you never eat? I’ll keep them out of your meal plan.',html:`<div class="chips" style="margin-top:8px">${NALL.map(([k,l])=>`<button class="chip" data-coach="nall" data-x="${k}" aria-pressed="${D.all.includes(k)}">${l}</button>`).join('')}</div><input id="nother" placeholder="Anything else? e.g. mushrooms, coconut" value="${esc(D.other)}" aria-label="Other foods to avoid" style="margin-top:8px;width:100%"><p class="lab" style="margin:6px 0 0">Always check labels yourself: recipes and products can change, and I can miss an ingredient.</p>`,acts:[['Save','nsave'],['‹ Back','nback']]}}
   const G=nGoals(N).length?nGoals(N):['better'],TP=[...(G.includes('lose')&&G.includes('gain')?['Losing fat while building muscle: keep protein high at every meal and do strength moves 2 or 3 times a week.']:[]),...G.flatMap(g=>NTIPS[g]||[])],al=(N.allergies||[]).map(k=>(NALL.find(a=>a[0]===k)||[,k])[1]);
   return{say:tC(TP[dayN()%TP.length])+(al.length?' '+tC('I’m keeping {x} out of your meal plan.').replace('{x}',al.map(x=>tC(x).toLowerCase()).join(', ')):''),acts:[['Plan my week','go','meals:plan'],['Log a meal','go','food'],['Change my answers','nredo']]}},
@@ -9422,11 +9448,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('#coachcard [data
  if(a==='simple'){st.settings.trainMode='simple';save();go('workout');scrollTo(0,0);return}
  if(a==='level'){lvOpen=true;lvShow();return}
  if(a==='ngoal'){const G=nutDraft.goals,i=G.indexOf(x);if(i>=0)G.splice(i,1);else{G.push(x);const no={lose:'keep',keep:'lose'}[x];if(no&&G.includes(no))G.splice(G.indexOf(no),1)}render();return}
- if(a==='nnext'){nutStep=1;render();return}if(a==='ndiet'){nutDraft.diet=x;nutStep=2;render();return}
+ if(a==='nnext'){nutStep=1;render();return}if(a==='nnext2'){nutStep=3;render();return}
+ if(a==='npro'){const L=nutDraft.skip||(nutDraft.skip=[]),i=L.indexOf(x);i<0?L.push(x):L.splice(i,1);render();return}if(a==='ndiet'){nutDraft.diet=x;nutStep=2;render();return}
  if(a==='nall'){const A=nutDraft.all,i=A.indexOf(x);i<0?A.push(x):A.splice(i,1);nutDraft.other=($('#nother')||{}).value||nutDraft.other;render();return}
  if(a==='nback'){nutStep=Math.max(0,nutStep-1);render();return}
  if(a==='nsave'){nutDraft.other=($('#nother')||{}).value||'';nutSave();return}
- if(a==='nredo'){nutDraft={goals:nGoals(nutData()).slice(),diet:nutData().diet||'',all:(nutData().allergies||[]).slice(),other:nutData().other||''};nutStep=0;render();return}
+ if(a==='nredo'){nutDraft={goals:nGoals(nutData()).slice(),diet:nutData().diet||'',all:(nutData().allergies||[]).slice(),other:nutData().other||'',skip:(nutData().skip||[]).slice()};nutStep=0;render();return}
  if(a==='walk'){tourStart(null,STATWALK.slice());return}
  if(a==='go'){const [p,m]=x.split(':');if(p==='meals')mealMode=m||'plan';if(p==='mind')mindMode=m||'med';if(p==='body')bodyMode=m||'weight';if(p==='hub')hubMode=m||'over';go(p);scrollTo(0,0)}});
 
@@ -9524,23 +9551,25 @@ function coachCenter(){setTimeout(()=>{const c=document.getElementById('coachcar
    cook, then fills your week and walks you through it. */
 var NPLAN=[['How should I plan your meals? Pick what matters most.','pf',PGOALS],['Which meals should I plan for you?','fm',MEALS],['How often do you want to cook?','ce',[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days (meal prep)']]]];
 {const _e=coachBody.eat;coachBody.eat=function(){
-  if(nutDraft&&nutStep>=3){const D=nutDraft,[q,k,O]=NPLAN[nutStep-3],multi=k!=='ce';
+  if(nutDraft&&nutStep>=4){const D=nutDraft,[q,k,O]=NPLAN[nutStep-4],multi=k!=='ce';
    if(!D.pf){const G=D.goals||[];D.pf=['cal',...(G.includes('gain')?['pro']:[]),'var'];D.fm=fillSet().slice();D.ce=cookEvery()}
    const on=v=>multi?D[k].includes(v):D[k]===v;
-   return{say:tC(q),html:`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',6)}</p><div class="chips" style="margin-top:8px">${O.map(([v,l])=>`<button class="chip" data-coach="nplan" data-x="${esc(String(v))}" aria-pressed="${on(v)}">${tC(l)}</button>`).join('')}</div>`,
-    acts:[...(nutStep<5?[['Next ›','nplannext']]:[['Build my week','nbuild']]),['‹ Back','nback']]}}
+   return{say:tC(q),html:`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',7)}</p><div class="chips" style="margin-top:8px">${O.map(([v,l])=>`<button class="chip" data-coach="nplan" data-x="${esc(String(v))}" aria-pressed="${on(v)}">${tC(l)}</button>`).join('')}</div>`,
+    acts:[['‹ Back','nback'],...(nutStep<6?[['Next ›','nplannext']]:[['Build my week','nbuild']])]}}
   const r=_e.apply(this,arguments);
+  // 13.3: the first questions show where you are too (the whole walk is 7 questions)
+  if(nutDraft&&nutStep<4&&r)r.html=`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',7)}</p>`+(r.html||'');
   // the last intake question now leads on to planning instead of stopping
-  if(nutDraft&&nutStep===2&&r&&r.acts)r.acts=[['Plan my week ›','nplanstart'],...r.acts.map(a=>a[1]==='nsave'?['Just save','nsave']:a)];
+  if(nutDraft&&nutStep===3&&r&&r.acts)r.acts=[['Plan my week ›','nplanstart'],...r.acts.map(a=>a[1]==='nsave'?['Just save','nsave']:a)];
   if(!nutDraft&&r&&r.acts&&!r.acts.some(a=>a[1]==='nplanredo'))r.acts=r.acts.concat([['Plan my week with me','nplanredo']]);
   return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('#coachcard [data-coach]');if(!b)return;const a=b.dataset.coach,x=b.dataset.x;
- if(a==='nplanstart'){e.stopImmediatePropagation();nutDraft.other=($('#nother')||{}).value||'';nutStep=3;render();coachCenter();return}
- if(a==='nplanredo'){e.stopImmediatePropagation();const N=nutData();nutDraft={goals:nGoals(N).slice(),diet:N.diet||'',all:(N.allergies||[]).slice(),other:N.other||''};nutStep=3;render();coachCenter();return}
- if(a==='nplan'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k==='ce'){D.ce=+x;render();coachCenter();return}
+ if(a==='nplanstart'){e.stopImmediatePropagation();nutDraft.other=($('#nother')||{}).value||'';nutStep=4;render();coachCenter();return}
+ if(a==='nplanredo'){e.stopImmediatePropagation();const N=nutData();nutDraft={goals:nGoals(N).slice(),diet:N.diet||'',all:(N.allergies||[]).slice(),other:N.other||'',skip:(N.skip||[]).slice()};nutStep=0;render();coachCenter();return}
+ if(a==='nplan'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-4][1];if(k==='ce'){D.ce=+x;render();coachCenter();return}
   const L=D[k],i=L.indexOf(x);i>=0?L.splice(i,1):L.push(x);render();coachCenter();return}
- if(a==='nplannext'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k!=='ce'&&!D[k].length)return toast('Pick at least one');nutStep++;render();coachCenter();return}
- if(a==='nback'&&nutDraft&&nutStep>=3){e.stopImmediatePropagation();nutStep--;render();coachCenter();return}
+ if(a==='nplannext'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-4][1];if(k!=='ce'&&!D[k].length)return toast('Pick at least one');nutStep++;render();coachCenter();return}
+ if(a==='nback'&&nutDraft&&nutStep>=4){e.stopImmediatePropagation();nutStep--;render();coachCenter();return}
  if(a==='nbuild'){e.stopImmediatePropagation();const D=nutDraft,S=st.settings;S.planFor=D.pf.slice();S.fillMeals=D.fm.slice();S.cookEvery=D.ce;
   nutSave();mealWeek=wkStart(today());const U=snap(),n=autoFillB();save();
   later(()=>U(n?tC('Planned {n} meals for this week').replace('{n}',n):tC('Your week was already planned')));coachGo('meals:plan');return}},true);

@@ -75,6 +75,7 @@ STEPS = [
     ('Art packs 14 to 16', 'check_features', 'art_pack_16', ()),
     ('Big screens', 'check_features', 'big_screens', ()),
     ('Tours point at the right things', 'check_features', 'tour_targets', ()),
+    ('Ways of eating and replacing meals', 'check_features', 'nutrition_choices', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

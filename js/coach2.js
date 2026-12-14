@@ -82,23 +82,25 @@ function coachCenter(){setTimeout(()=>{const c=document.getElementById('coachcar
    cook, then fills your week and walks you through it. */
 const NPLAN=[['How should I plan your meals? Pick what matters most.','pf',PGOALS],['Which meals should I plan for you?','fm',MEALS],['How often do you want to cook?','ce',[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days (meal prep)']]]];
 {const _e=coachBody.eat;coachBody.eat=function(){
-  if(nutDraft&&nutStep>=3){const D=nutDraft,[q,k,O]=NPLAN[nutStep-3],multi=k!=='ce';
+  if(nutDraft&&nutStep>=4){const D=nutDraft,[q,k,O]=NPLAN[nutStep-4],multi=k!=='ce';
    if(!D.pf){const G=D.goals||[];D.pf=['cal',...(G.includes('gain')?['pro']:[]),'var'];D.fm=fillSet().slice();D.ce=cookEvery()}
    const on=v=>multi?D[k].includes(v):D[k]===v;
-   return{say:tC(q),html:`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',6)}</p><div class="chips" style="margin-top:8px">${O.map(([v,l])=>`<button class="chip" data-coach="nplan" data-x="${esc(String(v))}" aria-pressed="${on(v)}">${tC(l)}</button>`).join('')}</div>`,
-    acts:[...(nutStep<5?[['Next ›','nplannext']]:[['Build my week','nbuild']]),['‹ Back','nback']]}}
+   return{say:tC(q),html:`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',7)}</p><div class="chips" style="margin-top:8px">${O.map(([v,l])=>`<button class="chip" data-coach="nplan" data-x="${esc(String(v))}" aria-pressed="${on(v)}">${tC(l)}</button>`).join('')}</div>`,
+    acts:[['‹ Back','nback'],...(nutStep<6?[['Next ›','nplannext']]:[['Build my week','nbuild']])]}}
   const r=_e.apply(this,arguments);
+  // 13.3: the first questions show where you are too (the whole walk is 7 questions)
+  if(nutDraft&&nutStep<4&&r)r.html=`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',7)}</p>`+(r.html||'');
   // the last intake question now leads on to planning instead of stopping
-  if(nutDraft&&nutStep===2&&r&&r.acts)r.acts=[['Plan my week ›','nplanstart'],...r.acts.map(a=>a[1]==='nsave'?['Just save','nsave']:a)];
+  if(nutDraft&&nutStep===3&&r&&r.acts)r.acts=[['Plan my week ›','nplanstart'],...r.acts.map(a=>a[1]==='nsave'?['Just save','nsave']:a)];
   if(!nutDraft&&r&&r.acts&&!r.acts.some(a=>a[1]==='nplanredo'))r.acts=r.acts.concat([['Plan my week with me','nplanredo']]);
   return r}}
 document.addEventListener('click',e=>{const b=e.target.closest('#coachcard [data-coach]');if(!b)return;const a=b.dataset.coach,x=b.dataset.x;
- if(a==='nplanstart'){e.stopImmediatePropagation();nutDraft.other=($('#nother')||{}).value||'';nutStep=3;render();coachCenter();return}
- if(a==='nplanredo'){e.stopImmediatePropagation();const N=nutData();nutDraft={goals:nGoals(N).slice(),diet:N.diet||'',all:(N.allergies||[]).slice(),other:N.other||''};nutStep=3;render();coachCenter();return}
- if(a==='nplan'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k==='ce'){D.ce=+x;render();coachCenter();return}
+ if(a==='nplanstart'){e.stopImmediatePropagation();nutDraft.other=($('#nother')||{}).value||'';nutStep=4;render();coachCenter();return}
+ if(a==='nplanredo'){e.stopImmediatePropagation();const N=nutData();nutDraft={goals:nGoals(N).slice(),diet:N.diet||'',all:(N.allergies||[]).slice(),other:N.other||'',skip:(N.skip||[]).slice()};nutStep=0;render();coachCenter();return}
+ if(a==='nplan'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-4][1];if(k==='ce'){D.ce=+x;render();coachCenter();return}
   const L=D[k],i=L.indexOf(x);i>=0?L.splice(i,1):L.push(x);render();coachCenter();return}
- if(a==='nplannext'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k!=='ce'&&!D[k].length)return toast('Pick at least one');nutStep++;render();coachCenter();return}
- if(a==='nback'&&nutDraft&&nutStep>=3){e.stopImmediatePropagation();nutStep--;render();coachCenter();return}
+ if(a==='nplannext'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-4][1];if(k!=='ce'&&!D[k].length)return toast('Pick at least one');nutStep++;render();coachCenter();return}
+ if(a==='nback'&&nutDraft&&nutStep>=4){e.stopImmediatePropagation();nutStep--;render();coachCenter();return}
  if(a==='nbuild'){e.stopImmediatePropagation();const D=nutDraft,S=st.settings;S.planFor=D.pf.slice();S.fillMeals=D.fm.slice();S.cookEvery=D.ce;
   nutSave();mealWeek=wkStart(today());const U=snap(),n=autoFillB();save();
   later(()=>U(n?tC('Planned {n} meals for this week').replace('{n}',n):tC('Your week was already planned')));coachGo('meals:plan');return}},true);
