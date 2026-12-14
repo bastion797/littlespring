@@ -654,6 +654,33 @@
             "privacy": "none: stores nothing new",
             "feeds": "none: view only",
             "art": "reuses: pencil and close icons"
+        },
+        {
+            "name": "Big screens: Today panel, living side scene, compact layout",
+            "files": [
+                "js/wide.js"
+            ],
+            "help": [
+                "Big screens: Today panel and side scene",
+                "Compact layout on big screens"
+            ],
+            "badges": "none: layout",
+            "privacy": "none: stores only the compact setting",
+            "feeds": "none: shows existing data",
+            "art": "brand/littlespring-art-pack-18.md#Side scenes"
+        },
+        {
+            "name": "Ambient music",
+            "files": [
+                "js/ambient.js"
+            ],
+            "help": [
+                "Ambient music"
+            ],
+            "badges": "none: sound",
+            "privacy": "none: stores only the on/off and volume settings",
+            "feeds": "none: sound only",
+            "art": "none: no pictures"
         }
     ],
     "base": [

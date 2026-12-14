@@ -85,7 +85,11 @@ def main(F):
     if (W / 'card-today.png').exists():
         nine(W / 'card-today.png', NAT / 'ls_card_today.9.png', 600, (0.08, 0.55), (0.40, 0.88)); n += 1
     if (W / 'card-quick.png').exists():
-        nine(W / 'card-quick.png', NAT / 'ls_card_quick.9.png', 800, (0.20, 0.92), (0.35, 0.65)); n += 1
+        # the little leaf at the left end would stretch with the bar: lift it out as its own picture and paint cream under it
+        src = Image.open(W / 'card-quick.png').convert('RGB'); L = (55, 125, 195, 265)
+        leaf = src.crop(L); tmp = NAT / '_leaf.png'; leaf.save(tmp); fit(trim(key(tmp), 2), 128).save(NAT / 'ls_quick_leaf.webp', quality=90, method=6); tmp.unlink()
+        clean = src.copy(); clean.paste(src.crop((L[0] + 220, L[1], L[2] + 220, L[3])), (L[0], L[1]))
+        tmp = NAT / '_quick.png'; clean.save(tmp); nine(tmp, NAT / 'ls_card_quick.9.png', 800, (0.22, 0.80), (0.46, 0.54)); tmp.unlink(); n += 2
     print(f'{n} pictures imported')
 
 

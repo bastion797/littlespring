@@ -1536,3 +1536,101 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
 /* wide windows (PC, web, a phone turned sideways): the tall night picture shows whole, fading into the sky at its sides */
 @media (min-aspect-ratio:4/5){#nightscr .ns-art.full{object-fit:contain;-webkit-mask-image:radial-gradient(closest-side at 50% 58%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 58%,#000 55%,transparent 100%)}}
 @media (min-aspect-ratio:4/3){#nightscr picture .ns-art.full.wide{object-fit:cover;object-position:50% 70%;-webkit-mask-image:none;mask-image:none}}
+/* 12.99: big screens. Setup uses the whole window (no empty space where the menu goes), the Today list lines up with
+   the page, and pages keep growing on large monitors, with more card columns instead of empty margins. */
+@media (min-width:1000px){
+ body.wz{padding-left:0}
+ body.wz header.top .brand{visibility:visible}
+ body.wz #view>.wrap{display:block;max-width:1180px}
+ body.wz #view>.wrap>.card:not(.wzcard){max-width:900px;margin-inline:auto}
+ body.wz #view>.wrap>h2,body.wz #view>.wrap>p,body.wz #view>.wrap>.row,body.wz #view>.wrap>button{max-width:900px;margin-inline:auto}
+ #view>.todaycard{max-width:calc(1120px - 64px);margin-inline:auto;border-radius:22px}
+}
+@media (min-width:1100px){
+ .wzcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:44px;align-items:center;text-align:left!important;padding:40px 44px!important}
+ .wzcard>*{grid-column:2}
+ .wzcard>img.art{grid-column:1;grid-row:1/span 8;max-width:none!important;width:100%!important;align-self:center}
+ .wzcard>h1{font-size:48px;line-height:1.05;margin-top:0!important}
+ .wzcard>.pri.wide,.wzcard>.ghost{max-width:420px}
+}
+@media (min-width:1500px){#view>.todaycard{max-width:calc(1320px - 64px)}}
+@media (min-width:1800px){
+ .wrap,.subnav,.hero-in,.week,.legend{max-width:1720px}
+ .tabhero{max-width:1656px}
+ #view>.todaycard{max-width:1656px}
+ body.wz #view>.wrap{max-width:1320px}
+}
+@media (min-width:2300px){
+ .wrap,.subnav,.hero-in,.week,.legend{max-width:2120px}
+ .tabhero{max-width:2056px;max-height:320px}
+ #view>.todaycard{max-width:2056px}
+}
+@media (min-width:1800px){.tabhero.has-scene{aspect-ratio:auto;height:270px;max-height:none;background-size:cover}}
+@media (min-width:2300px){.tabhero.has-scene{height:300px}}
+/* 12.99: compact on big screens: Today becomes a centered row of tiles; forms and big buttons keep a comfortable width */
+@media (min-width:1000px){
+ html.compact .todaycard .tdlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,240px));justify-content:center;gap:12px;margin-top:10px}
+ html.compact .todaycard .tdrow{flex-direction:column;justify-content:space-between;text-align:center;gap:8px;padding:14px 12px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:18px;background:var(--bg)}
+ html.compact .todaycard .tde{font-size:30px;width:auto}
+ html.compact .todaycard .tdl{flex:none;width:100%}
+ html.compact .todaycard .tdbar{margin:8px auto 0;max-width:160px}
+ html.compact .todaycard .tdrow .chip{min-width:96px}
+ html.compact #view>.wrap>button.pri.wide,html.compact #view>.wrap>.pri.wide{justify-self:center;width:min(100%,520px);margin-inline:auto}
+}
+@media (min-width:1500px){
+ html.compact #view>.wrap>.card:has(.nf),html.compact #view>.wrap>#bodyc>.card:has(.nf),html.compact #view>.wrap>form.card,html.compact #view>.wrap>#bodyc>form.card{grid-column:span 2}
+ html.compact form.card .pri.wide,html.compact .card>.pri.wide{max-width:440px;margin-inline:auto;display:block}
+}
+@media (min-width:1800px){
+ html.compact #view>.wrap>.card:has(table),html.compact #view>.wrap>#bodyc>.card:has(table),html.compact #view>.wrap>.card:has(canvas),html.compact #view>.wrap>#bodyc>.card:has(canvas){grid-column:span 2}
+}
+
+/* 13.00: compact also covers forms and buttons one level down (Body, Eat) */
+@media (min-width:1000px){html.compact #bodyc>button.pri.wide,html.compact #bodyc>.pri.wide{justify-self:center;width:min(100%,520px);margin-inline:auto;display:block}}
+@media (min-width:1500px){html.compact #view>.wrap>#bodyc>div:has(>form.card){grid-column:span 2}}
+@media (min-width:2400px){#view>.wrap,#view>.wrap>#bodyc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 13.00: big screens. Right: Today at a glance (1600 px+). Left: a living scene for the area you're in (2000 px+). */
+#wpanel,#wscene{display:none}
+@media (min-width:1600px){
+ body:not(.wz){padding-right:320px}
+ body:not(.wz) #wpanel{display:flex}
+ #wpanel{position:fixed;top:0;right:0;bottom:0;width:320px;flex-direction:column;gap:14px;padding:20px 18px 28px;background:var(--card);border-left:1px solid var(--line);overflow-y:auto;z-index:30;box-shadow:-4px 0 24px rgba(60,20,8,.06)}
+ body:not(.wz) #fab{right:352px!important}body:not(.wz) #micfab{right:352px!important}
+ body:not(.wz) #view>.todaycard{display:none}
+ .wphead{display:flex;align-items:center;gap:12px}.wphead b{font-size:22px}
+ .wpsec{background:var(--bg);border-radius:18px;padding:12px 14px;margin:0}
+ .wpbar+.wpbar{margin-top:8px}.wpbar .tdbar{display:block;margin-top:4px}
+ .wpquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wpquick button{min-height:44px;padding:6px 4px;font-size:14px}
+ .wprow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.wprow:first-of-type{border-top:0}
+ .wprow .tde{font-size:20px;width:26px;text-align:center}.wprow .tdl{flex:1;min-width:0;font-size:14px;font-weight:600}.wprow .chip{margin:0;min-width:58px;justify-content:center}
+ .wptip{display:flex;gap:10px;align-items:flex-start;font-size:14px}.wpdewey{width:46px;height:46px;object-fit:contain;flex:none}
+}
+@media (min-width:2000px){
+ body:not(.wz){padding-left:calc(var(--side) + 380px)}
+ body:not(.wz) #wscene{display:block}
+ #wscene{position:fixed;top:0;bottom:0;left:var(--side);width:380px;overflow:hidden;z-index:1;background:#bcd7ee}
+ body:not(.wz) #toast,body:not(.wz) #undo,body:not(.wz) #upd{left:calc(var(--side) + 404px)}
+}
+#wscene>i,#wscene>div{position:absolute;inset:0;pointer-events:none}
+.ws-sky{background-size:cover;background-position:50% 30%}
+.ws-far{top:auto!important;height:40%;background-size:auto 100%;background-position:48% 100%;background-repeat:no-repeat}
+.ws-front{top:auto!important;height:22%;background-size:auto 100%;background-position:52% 100%;background-repeat:no-repeat}
+.ws-land{background-size:cover;background-position:50% 100%}
+.ws-sprig{position:absolute;left:50%;bottom:9%;width:58%;max-height:42%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 8px 16px rgba(0,0,0,.25));animation:wsbob 6s ease-in-out infinite}
+@keyframes wsbob{50%{transform:translateX(-50%) translateY(-6px)}}
+.ws-fx .fxp{animation-duration:16s}
+#wscene .ws-fx .fxp{animation-name:wsfall}
+@keyframes wsfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(320deg)}}
+.wss-summer .ws-fx .fxp{top:auto;bottom:12%;width:14px;height:14px;animation-name:fxfloat}
+.ws-dusk{background:linear-gradient(180deg,rgba(40,20,80,.05),rgba(60,30,90,.28))}
+.wst-night .ws-dusk{background:linear-gradient(180deg,rgba(10,10,40,.25),rgba(10,10,40,.55))}
+.wst-night .ws-far,.wst-night .ws-front,.wst-night .ws-land,.wst-night .ws-sprig{filter:brightness(.55) saturate(.8)}
+.wst-sunset .ws-far,.wst-sunset .ws-front,.wst-sunset .ws-land{filter:brightness(.85) sepia(.15)}
+.ws-stars{background-image:radial-gradient(1.6px 1.6px at 12% 14%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 68% 9%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 40% 26%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 84% 30%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 26% 38%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 58% 44%,#fff 50%,transparent 51%);animation:twinkle 5s ease-in-out infinite alternate}
+.ws-flies b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6a8;box-shadow:0 0 10px 4px rgba(255,240,140,.55);animation:wsfly 7s ease-in-out infinite}
+@keyframes wsfly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(14px,-22px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ws-sprig,.ws-flies b,.ws-stars{animation:none}}
+.ambbtn{background:none;border:0;color:inherit;width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;padding:0;min-height:0;opacity:.75}
+.ambbtn[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.18)}
+@media (min-width:1000px){.ambbtn{display:inline-flex}}

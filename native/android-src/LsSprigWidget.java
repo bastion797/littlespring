@@ -9,8 +9,8 @@ import android.widget.RemoteViews;
 import java.util.Calendar;
 
 /**
- * 12.97: just Sprig on your home screen, with nothing behind him. Tap him to talk (Say it), and when you leave the
- * app afterwards he gives a little wink. At night he shows his sleepy pose.
+ * 12.97: just Sprig on your home screen, with nothing behind him. Tap him and he winks, then say what you ate:
+ * it's saved as a meal note to turn into foods later. At night he shows his sleepy pose.
  */
 public class LsSprigWidget extends AppWidgetProvider {
     @Override
@@ -26,7 +26,9 @@ public class LsSprigWidget extends AppWidgetProvider {
         }
         int d = WgCore.dr(ctx, pose);
         if (d != 0) v.setImageViewResource(WgCore.id(ctx, "s_img"), d);
-        v.setOnClickPendingIntent(WgCore.id(ctx, "s_root"), WgCore.open(ctx, "sprig"));
+        // 13.0: tapping Sprig winks and opens the little voice panel over the home screen: say what you ate, saved as a
+        // meal note you can put on any meal later in Eat. It doesn't open the app.
+        v.setOnClickPendingIntent(WgCore.id(ctx, "s_root"), WgCore.voice(ctx, "any"));
         return v;
     }
 

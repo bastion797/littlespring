@@ -56,7 +56,8 @@ public class WidgetVoice extends Activity {
         super.onCreate(s);
         b = WgCore.bundle(this);
         String m = getIntent().getStringExtra("ml");
-        if (m != null && m.matches("breakfast|lunch|dinner|snack")) meal = m;
+        if (m != null && m.matches("breakfast|lunch|dinner|snack|any")) meal = m;
+        if ("any".equals(meal)) LsSprigWidget.wink(this);   // Sprig winks as the panel opens
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         getWindow().setDimAmount(0.45f);
         String mealName = WgCore.L(b, meal.substring(0, 1).toUpperCase() + meal.substring(1));
@@ -74,7 +75,7 @@ public class WidgetVoice extends Activity {
         root.addView(card, lp);
 
         TextView title = new TextView(this);
-        title.setText(WgCore.L(b, "Say what you had for {x}").replace("{x}", mealName));
+        title.setText("any".equals(meal) ? WgCore.L(b, "What did you eat?") : WgCore.L(b, "Say what you had for {x}").replace("{x}", mealName));
         title.setTextColor(Color.parseColor("#3B2A20")); title.setTextSize(18); title.setTypeface(null, android.graphics.Typeface.BOLD);
         card.addView(title);
         status = new TextView(this);
@@ -182,7 +183,8 @@ public class WidgetVoice extends Activity {
         try {
             WgCore.buzz(this);
             String mealName = WgCore.L(b, meal.substring(0, 1).toUpperCase() + meal.substring(1));
-            WgCore.push(this, new JSONObject().put("t", "note").put("ml", meal).put("x", x), WgCore.L(b, "Note saved for {x}").replace("{x}", mealName));
+            WgCore.push(this, new JSONObject().put("t", "note").put("ml", meal).put("x", x), "any".equals(meal) ? WgCore.L(b, "Meal note saved") : WgCore.L(b, "Note saved for {x}").replace("{x}", mealName));
+            if ("any".equals(meal)) LsSprigWidget.wink(this);
         } catch (Exception ignored) {}
         finish();
     }

@@ -2023,6 +2023,13 @@ def widgets_home(R, browser, base):
     R.check('turning a note into food opens the check-and-add list with what you said', ev("!document.getElementById('qa').hidden&&qaMode==='voice'&&!!qaFood&&qaFood.items.length>=2"), ev("qaFood&&qaFood.items.map(i=>i.said)"))
     ev("window.__f0=st.food.length;const b=document.querySelector('#qabox [data-q=vadd]');b&&b.click()"); pg.wait_for_timeout(800)
     R.check('once the foods are added, the note is gone and the foods are on breakfast', ev("(st.mealNotes||[]).length") == 0 and ev("st.food.length-__f0") >= 2 and ev("st.food.slice(__f0).every(f=>f.ml==='breakfast')"), ev("JSON.stringify(st.food.slice(__f0).map(f=>[f.n,f.ml]))"))
+    ev("""__wg.ev=JSON.stringify([{t:'note',ml:'any',x:'a banana and a coffee',d:today(),at:new Date(today()+'T13:00').getTime()}]);natWidgetWater()"""); pg.wait_for_timeout(600)
+    ev("go('food')"); pg.wait_for_timeout(700)
+    R.check('a note from the Sprig widget asks which meal, suggesting one from the time it was said', ev("document.querySelector('#mealnotes [data-act=mnml][data-m=lunch]').getAttribute('aria-pressed')") == 'true')
+    ev("document.querySelector('#mealnotes [data-act=mnml][data-m=snack]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('#mealnotes [data-act=mnconv]').click()"); pg.wait_for_timeout(2500)
+    ev("window.__f1=st.food.length;const b=document.querySelector('#qabox [data-q=vadd]');b&&b.click()"); pg.wait_for_timeout(800)
+    R.check('…and its foods go on the meal you picked', ev("st.food.length-__f1") >= 1 and ev("st.food.slice(__f1).every(f=>f.ml==='snack')") and ev("(st.mealNotes||[]).length") == 0, ev("JSON.stringify(st.food.slice(__f1).map(f=>[f.n,f.ml]))"))
     ev("go('me');setTimeout(()=>document.querySelectorAll('#view details').forEach(d=>d.open=true),300)"); pg.wait_for_timeout(900)
     R.check('Settings has a Home-screen widgets card', ev("!!document.getElementById('wgset')"))
     ev("document.querySelector('#wgset [data-act=wghab][data-id=h2]').click()"); pg.wait_for_timeout(400)
@@ -2086,5 +2093,48 @@ def art_pack_16(R, browser, base):
     R.check('Dewey’s trainer card uses his trainer picture', ev("COACH.train[1]") == 'coach-trainer' and ev("COACH.hub[1]") == 'coach-stats')
     R.check('the night screen art is switched on', ev("HAVE_NIGHTART") is True)
     R.check('the quick-log menu has its new icons', loaded("go('home');qaOpen('menu')", "#qabox img[src*='quick-voice']"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def big_screens(R, browser, base):
+    """13.00: big screens get Today at a glance on the right and a living scene on the left; compact layout is a setting;
+    ambient music plays app-wide when turned on."""
+    R.sec('Big screens, compact layout and ambient music (PC)')
+    ctx, pg, errs = open_app(browser, 'pc', base)
+    ev = pg.evaluate
+    OV = open(__import__('pathlib').Path(__file__).with_name('overflow.js')).read()
+    vis = lambda sel: ev(f"(()=>{{const e=document.querySelector({sel!r});return !!e&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0}})()")
+    pg.set_viewport_size({'width': 2560, 'height': 1300}); pg.wait_for_timeout(1500); clean(pg)
+    show(pg, "go('food')", 900)
+    R.check('on a very wide window, the scene shows on the left and Today on the right', vis('#wscene') and vis('#wpanel'))
+    R.check('the scene follows the area, season and time of day', ev("(()=>{const o=document.getElementById('wscene');return o.className.includes('ws-eat')&&o.className.includes('wss-'+homeSeason())&&o.className.includes('wst-'+homeTime())})()"))
+    R.check('the page keeps room between them', ev("(()=>{const w=document.querySelector('#view>.wrap').getBoundingClientRect(),s=document.getElementById('wscene').getBoundingClientRect(),p=document.getElementById('wpanel').getBoundingClientRect();return w.left>=s.right-1&&w.right<=p.left+1})()"))
+    ev("window.__w0=waterOn(today());document.querySelector('#wpanel [data-act=tdwater]').click()"); pg.wait_for_timeout(400)
+    R.check('Today’s buttons work from the side panel', ev("waterOn(today())-__w0") == 1)
+    pg.set_viewport_size({'width': 1700, 'height': 1000}); pg.wait_for_timeout(500); show(pg, "go('food')", 700)
+    R.check('a medium-wide window shows Today but not the scene', vis('#wpanel') and not vis('#wscene'))
+    pg.set_viewport_size({'width': 1280, 'height': 900}); pg.wait_for_timeout(500); show(pg, "go('food')", 700)
+    R.check('a laptop-sized window shows neither', not vis('#wpanel') and not vis('#wscene'))
+    bad = []
+    for w in (1700, 2560):
+        pg.set_viewport_size({'width': w, 'height': 1200}); pg.wait_for_timeout(400)
+        for label, js in PAGES:
+            try: show(pg, js, 300)
+            except Exception: continue
+            bad += [f'{w} {label}: {x}' for x in ev(OV)]
+            if ev("document.documentElement.scrollWidth>innerWidth+1"): bad.append(f'{w} {label}: scrolls sideways')
+    R.check('every page fits beside the side columns', not bad, bad[:20])
+    R.check('compact layout is on by default', ev("document.documentElement.classList.contains('compact')"))
+    show(pg, "go('me');setTimeout(()=>document.querySelectorAll('#view details').forEach(d=>d.open=true),100)", 600)
+    ev("document.querySelector('#bigset [data-act=compactset]').click()"); pg.wait_for_timeout(300)
+    R.check('it can be turned off in Settings', not ev("document.documentElement.classList.contains('compact')") and ev("st.settings.compact") is False)
+    ev("document.querySelector('#bigset [data-act=ambset]').click()"); pg.wait_for_timeout(1500)
+    R.check('ambient music turns on and plays its first chord', ev("AMB.on&&AMB.started&&AMB.tmr.length>0") and ev("st.settings.amb") is True)
+    R.check('the music button in the top bar shows it’s on', ev("document.getElementById('ambbtn').getAttribute('aria-pressed')") == 'true')
+    ev("MD.run=true"); pg.wait_for_timeout(2600)
+    R.check('it steps aside during meditation', ev("AMB.paused") is True)
+    ev("MD.run=false;document.getElementById('ambbtn').click()"); pg.wait_for_timeout(300)
+    R.check('the top-bar button turns it off', ev("AMB.on") is False and ev("st.settings.amb") is False)
     R.check('no errors', not errs, errs)
     ctx.close()

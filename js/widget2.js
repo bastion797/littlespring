@@ -2,7 +2,9 @@
    Today: water, your chosen habits, mood, a weight stepper, meal voice notes and a Bedtime button.
    Quick bar: four buttons you pick. Sprig: just him; tap to talk, and he winks when you're done.
    Taps on the home screen wait in a small encrypted list on the phone; the app adds them here the next time it opens. */
-const WGMEAL={b:'breakfast',l:'lunch',d:'dinner',s:'snack'},WGMEALN={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack'};
+const WGMEAL={b:'breakfast',l:'lunch',d:'dinner',s:'snack'},WGMEALN={breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',snack:'Snack',any:'Any meal'};
+// a note from the Sprig widget isn't tied to a meal yet: suggest one from the time it was said
+const mnGuess=n=>{const h=new Date(n.t||Date.now()).getHours();return h>=4&&h<11?'breakfast':h<15?'lunch':h>=17&&h<22?'dinner':'snack'};
 const wgT=x=>typeof t==='function'?t(x):x;
 function wgHabs(){const L=H.hlist(),S=st.settings,ids=(Array.isArray(S.wgHabs)&&S.wgHabs.length?S.wgHabs:L.map(x=>x.id)).filter(id=>L.some(x=>x.id===id));return ids.slice(0,4).map(id=>L.find(x=>x.id===id))}
 const WGQOPT=()=>[['water','+ Water'],['walk','+10 min walk'],['meal','Note a meal'],['say','Say it'],['bed','Bedtime'],...H.hlist().map(x=>['hab:'+x.id,x.name])];
@@ -20,7 +22,7 @@ function wgBundle(){const d=today(),hd=H.habits()[d]||{},S=st.settings,mo=(moods
   quick:wgQuick().map(k=>({k,l:wgT(QL[k]||k)})),
   L:Object.fromEntries([['Today'],['Water'],['Habits'],['Mood'],['Weight'],['Food'],['Sleep'],['Undo'],['Say it'],['Bedtime'],['✓ Save'],['Breakfast'],['Lunch'],['Dinner'],['Snack'],['Pick habits in the app'],
    ['{n} of {m} glasses'],['{n} of {m} steps'],['Added 1 glass'],['Took away 1 glass'],['{x} done'],['{x} not done'],['Mood set to {n} of 5'],['Weight saved: {x}'],['Tap Save to log {x}'],['+10 min walk added'],['Note saved for {x}'],
-   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood']].map(([k])=>[k,wgT(k)]))}}
+   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood'],['What did you eat?'],['Meal note saved'],['Any meal']].map(([k])=>[k,wgT(k)]))}}
 // what goes to the widgets: the old fields (older Android app) and the full bundle
 {const _w=natWidget;natWidget=function(){_w.apply(this,arguments);if(!XOK())return;clearTimeout(natWidget._t);natWidget._t=setTimeout(()=>{try{const B=wgBundle(),d=B.day,k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0);
  nat('LSExtras','setWidget',{day:d,line:'',goal:B.goal,k,kt:+st.settings.kcalT||0,p,pt:+st.settings.protT||0,w:B.w,wt:B.wt,tip:'',json:JSON.stringify(B)}).catch(()=>{})}catch(e){}},900)}}
@@ -43,12 +45,13 @@ natWidgetWater=async function(){if(!XOK())return;let r=null;try{r=await nat('LSE
 let mnPending=null;
 function mealNotesHTML(){const N=(st.mealNotes||[]).slice().sort((a,b)=>a.t-b.t);if(!N.length)return'';
  return`<div class="card" id="mealnotes"><h3>Meal notes from your home screen</h3><p class="lab" style="margin:2px 0 8px">You said these on the widget. Turn each one into food logs when you’re ready.</p>
- ${N.map(n=>`<div class="mnote" style="border-top:1px solid var(--line);padding:8px 0"><div class="lab">${esc(t(WGMEALN[n.ml]||'Snack'))}${n.d!==today()?' · '+esc(fmtD(n.d)):''}</div><p style="margin:2px 0 6px">“${esc(n.x)}”</p>
+ ${N.map(n=>`<div class="mnote" style="border-top:1px solid var(--line);padding:8px 0"><div class="lab">${esc(t(WGMEALN[n.ml]||'Snack'))}${n.d!==today()?' · '+esc(fmtD(n.d)):''}</div><p style="margin:2px 0 6px">“${esc(n.x)}”</p>${n.ml==='any'?`<div class="lab" style="margin:0 0 4px">Which meal was it?</div><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">${['breakfast','lunch','dinner','snack'].map(m=>`<button class="chip" data-act="mnml" data-id="${esc(n.id)}" data-m="${m}" aria-pressed="${(n.pick||mnGuess(n))===m}">${esc(t(WGMEALN[m]))}</button>`).join('')}</div>`:''}
   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="pri" data-act="mnconv" data-id="${esc(n.id)}">Turn into food logs</button><button class="ghost del" data-act="mndel" data-id="${esc(n.id)}" aria-label="Delete this note">✕</button></div></div>`).join('')}</div>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='food'&&!document.getElementById('mealnotes')){const h=mealNotesHTML();if(h){const w=document.querySelector('#view .wrap'),h1=w&&w.querySelector('h1');h1?h1.insertAdjacentHTML('afterend',h):w&&w.insertAdjacentHTML('afterbegin',h)}}}catch(e){}return r}}
+V0.addEventListener('click',e=>{const c=e.target.closest('[data-act=mnml]');if(c){const n=(st.mealNotes||[]).find(x=>x.id===c.dataset.id);if(n){n.pick=c.dataset.m;save();render()}return}});
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=mnconv],[data-act=mndel]');if(!b)return;const N=st.mealNotes||[],n=N.find(x=>x.id===b.dataset.id);if(!n)return;
  if(b.dataset.act==='mndel'){const U=snap();st.mealNotes=N.filter(x=>x!==n);save();render();U('Note deleted');return}
- mnPending=n.id;fdMealPick=n.ml;fdMealAt=Date.now();foodDay=n.d<today()?n.d:null;qaOpen('voice');qaFood=null;qaRender();
+ mnPending=n.id;fdMealPick=n.ml==='any'?(n.pick||mnGuess(n)):n.ml;fdMealAt=Date.now();foodDay=n.d<today()?n.d:null;qaOpen('voice');qaFood=null;qaRender();
  loadBigFoods().then(()=>{const B=bestHeard([n.x]);qaFood={txt:n.x,items:B?B.items:parseSpokenFood(n.x)};qaRender()})});
 // once the foods are added, the note is done
 document.addEventListener('click',e=>{if(!mnPending||!e.target.closest('#qabox [data-q=vadd]'))return;const id=mnPending;
