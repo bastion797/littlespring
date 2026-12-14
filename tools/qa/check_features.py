@@ -1768,6 +1768,8 @@ def first_run(R, browser, base):
     R.check('picking a file sends it to the Android app and shows its name', ev("st.settings.alarmName") == 'Birds' and 'Birds' in ev("document.getElementById('alsnd').textContent"), ev("JSON.stringify(_as)"))
     ev("document.querySelector('[data-act=nightsndclear]').click()"); pg.wait_for_timeout(400)
     R.check('“Use the phone’s alarm” goes back to the phone’s sound', not ev("st.settings.alarmName") and ev("_as.some(x=>x[0]==='alarmSoundClear')"))
+    ev("Capacitor.nativePromise=async(p,m,o)=>{_as.push([m,o&&(o.name||o.style)]);return {}};document.querySelector('[data-act=nightstyle][data-k=ramp]').click()"); pg.wait_for_timeout(300)
+    R.check('the alarm can build up gently or just vibrate, and the choice goes to the Android app', ev("st.settings.alarmStyle") == 'ramp' and ev("_as.some(x=>x[0]==='alarmStyle'&&x[1]==='ramp')") and ev("document.querySelector('[data-act=nightstyle][data-k=ramp]').getAttribute('aria-pressed')") == 'true', ev("JSON.stringify(_as)"))
     R.check('no errors', not errs, errs)
     ctx.close()
 
@@ -1871,6 +1873,13 @@ def setup_lock(R, browser, base):
 def hardening(R, browser, base):
     """12.93: stronger passphrase keys for new backups and syncs (older files still open); reminders kept off the lock screen."""
     R.sec('Security follow-ups (phone)')
+    import pathlib, re as _re
+    root = pathlib.Path(__file__).resolve().parents[2]
+    an = (root / 'native' / 'apply-native.js').read_text(); hc = (root / 'js' / 'hc.js').read_text()
+    keep = _re.search(r"HC_KEEP = \[([^\]]*)\]", an).group(1)
+    R.check('Health Connect is read-only: no write permission, and the app never writes to it', 'WRITE_' not in keep and hc.count('write:[]') >= 2 and not _re.search(r"nat\('Health','(save|write|insert|delete)", hc), keep)
+    jv = ''.join((root / 'native' / 'android-src' / f).read_text() for f in ['StepStore.java', 'SleepDetect.java', 'WalkService.java', 'NightService.java', 'ExtrasPlugin.java'])
+    R.check('the Android app’s own step, sleep, walk, night and widget records are saved encrypted', jv.count('LsSec.encStr(') >= 5, jv.count('LsSec.encStr('))
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
     r = ev("""(async()=>{const s=crypto.getRandomValues(new Uint8Array(16)),pt=new TextEncoder().encode('{"a":1}');
@@ -1923,5 +1932,42 @@ def coach_walk(R, browser, base):
     R.check('…then picks a routine that fits (back-friendly, about 20 minutes)', 'My pick for you' in txt and ('Back' in txt or 'Core' in txt), txt[:200])
     ev("document.querySelector('#coachcard [data-coach=truse]').click()"); pg.wait_for_timeout(1200)
     R.check('using it makes it your plan, sets 3 workouts a week and shows you where to start', ev("st.settings.target") == 3 and ev("!!document.getElementById('tourbox')") and ev("/Back|Core/.test(st.plan.name)"), [ev("st.plan.name"), ev("st.settings.target")])
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def coach_more(R, browser, base):
+    """12.95: nutritionist builds your week, self-care walkthrough, 'something hurts' swap, locked backups and the monthly reminder."""
+    R.sec('More from Dewey, locked backups (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.settings.coach={train:'on',eat:'on',mind:'off',self:'on',hub:'off'};st.settings.nut={};save()")
+    show(pg, "go('food')", 600)
+    C = lambda a, x=None: ev(f"document.querySelector('#coachcard [data-coach={a}]{'' if x is None else '[data-x=\"'+x+'\"]'}').click()") or pg.wait_for_timeout(250)
+    C('ngoal', 'lose'); C('nnext'); C('ndiet', ''); C('nplanstart')
+    R.check('after the food questions, the nutritionist asks how to plan your week', 'How should I plan' in ev("document.getElementById('coachcard').textContent"))
+    C('nplan', 'bud'); C('nplannext'); C('nplannext'); C('nplan', '3'); C('nbuild'); pg.wait_for_timeout(1200)
+    R.check('“Build my week” saves your choices, fills the week and walks you through the plan', ev("st.settings.cookEvery") == 3 and ev("st.settings.planFor.includes('bud')") and ev("Object.keys(st.mealPlan||{}).length>0") and ev("!!document.getElementById('tourbox')"), [ev("st.settings.cookEvery"), ev("st.settings.planFor")])
+    ev("tourStop()")
+    show(pg, "bodyMode='self';go('body')", 600)
+    ev("[...document.querySelectorAll('#coachcard [data-coach=go]')].find(b=>b.dataset.x==='self').click()"); pg.wait_for_timeout(1000)
+    R.check('the self-care guide can walk you through the page', ev("!!document.getElementById('tourbox')&&!!document.querySelector('.gs-hl')"))
+    ev("tourStop()")
+    ev("st.plan.ex=prepEx(['Goblet box squat','Chest-supported row','Glute bridge','Dead bug'].map(n=>LBY[n]));draft=null;save()")
+    show(pg, "go('workout')", 600)
+    C('hurt'); C('hurtq', 'knees'); C('hurtgo'); pg.wait_for_timeout(300)
+    names = ev("draft?draft.ex.map(e=>e.name):[]")
+    R.check('“Something hurts today” swaps today’s knee-heavy moves and keeps your plan', bool(names) and 'Goblet box squat' not in names and 'Chest-supported row' in names and ev("st.plan.ex.some(e=>e.name==='Goblet box squat')"), names)
+    # locked backups
+    show(pg, "go('me')", 600)
+    ev("document.querySelector('#bklp1').value='blue kettle tuesdays';document.querySelector('#bklp2').value='blue kettle tuesdays';document.querySelector('[data-act=bklockset]').click()"); pg.wait_for_timeout(1500)
+    s = ev("(async()=>await bkJSON())()")
+    R.check('with a passphrase, backup files are encrypted', '"ct"' in s and 'Goblet' not in s and ev("!!document.getElementById('bklock')"), s[:80])
+    ev("st.food.push({id:nid(),d:today(),n:'AFTERBK',k:1});save()")
+    ev("(s=>{window.ask=async()=>true;restore(JSON.parse(s))})", s)
+    pg.wait_for_timeout(300); pg.fill('#bkpwi', 'blue kettle tuesdays'); ev("document.querySelector('[data-bkpw=ok]').click()"); pg.wait_for_timeout(1500)
+    R.check('restoring a locked backup asks for its passphrase and brings the data back', not ev("st.food.some(f=>f.n==='AFTERBK')") and ev("st.plan.ex.length>0"))
+    ev("st.settings.lastBackup=Date.now()-40*864e5;save()")
+    R.check('after a month without a backup, Home reminds you', bool(ev("!!bkDue()")))
     R.check('no errors', not errs, errs)
     ctx.close()

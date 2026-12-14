@@ -52,13 +52,14 @@ public class LsWidget extends AppWidgetProvider {
             steps = new JSONObject(StepStore.daysJson(ctx)).optLong(day, 0);
         } catch (Exception ignored) {}
         SharedPreferences sp = ctx.getSharedPreferences("ls_widget", Context.MODE_PRIVATE);
-        boolean fresh = sp.getString("day", "").equals(day);
-        long goal = sp.getLong("goal", 7000);
-        long k = fresh ? sp.getLong("k", 0) : 0, kt = sp.getLong("kt", 0);
-        long p = fresh ? sp.getLong("p", 0) : 0, pt = sp.getLong("pt", 0);
-        long w = (fresh ? sp.getLong("w", 0) : 0) + (sp.getString("pday", "").equals(day) ? sp.getInt("pwater", 0) : 0);
-        long wt = sp.getLong("wt", 8);
-        String tip = fresh ? sp.getString("tip", "") : "";
+        JSONObject d; try { d = new JSONObject(LsSec.decStr(sp.getString("data", null), "{}")); } catch (Exception ex) { d = new JSONObject(); }
+        boolean fresh = d.optString("day", "").equals(day);
+        long goal = d.optLong("goal", 7000);
+        long k = fresh ? d.optLong("k", 0) : 0, kt = d.optLong("kt", 0);
+        long p = fresh ? d.optLong("p", 0) : 0, pt = d.optLong("pt", 0);
+        long w = (fresh ? d.optLong("w", 0) : 0) + (sp.getString("pday", "").equals(day) ? sp.getInt("pwater", 0) : 0);
+        long wt = d.optLong("wt", 8);
+        String tip = fresh ? d.optString("tip", "") : "";
         if (tip.isEmpty()) tip = "Tap to open Littlespring";
         NumberFormat nf = NumberFormat.getIntegerInstance();
         v.setTextViewText(id(ctx, "w_tip"), tip);

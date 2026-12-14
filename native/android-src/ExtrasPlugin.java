@@ -80,10 +80,15 @@ public class ExtrasPlugin extends Plugin {
     // ---------- widget ----------
     @PluginMethod
     public void setWidget(PluginCall call) {
-        SharedPreferences.Editor e = prefs("ls_widget").edit().putString("day", call.getString("day", "")).putString("line", call.getString("line", "")).putLong("goal", num(call, "goal", 7000L));
-        e.putLong("k", num(call, "k", 0L)).putLong("kt", num(call, "kt", 0L)).putLong("p", num(call, "p", 0L)).putLong("pt", num(call, "pt", 0L))
-         .putLong("w", num(call, "w", 0L)).putLong("wt", num(call, "wt", 8L)).putString("tip", call.getString("tip", ""));
-        e.apply();
+        // 12.95: today's numbers for the widget are kept encrypted, as one bundle
+        try {
+            org.json.JSONObject o = new org.json.JSONObject().put("day", call.getString("day", "")).put("line", call.getString("line", "")).put("goal", num(call, "goal", 7000L))
+                .put("k", num(call, "k", 0L)).put("kt", num(call, "kt", 0L)).put("p", num(call, "p", 0L)).put("pt", num(call, "pt", 0L))
+                .put("w", num(call, "w", 0L)).put("wt", num(call, "wt", 8L)).put("tip", call.getString("tip", ""));
+            SharedPreferences sp = prefs("ls_widget");
+            sp.edit().remove("day").remove("line").remove("goal").remove("k").remove("kt").remove("p").remove("pt").remove("w").remove("wt").remove("tip")
+              .putString("data", LsSec.encStr(o.toString())).apply();
+        } catch (Exception ignored) {}
         LsWidget.refresh(getContext());
         call.resolve();
     }
@@ -533,7 +538,7 @@ public class ExtrasPlugin extends Plugin {
     @PluginMethod
     public void nightResult(PluginCall call) {
         SharedPreferences p = NightService.prefs(getContext());
-        String last = p.getString("last", null);
+        String last = LsSec.decStr(p.getString("last", null), null);
         JSObject r = new JSObject();
         try { if (last != null) { org.json.JSONObject o = new org.json.JSONObject(last); if (o.optBoolean("done") || !NightService.running) { r.put("night", JSObject.fromJSONObject(o)); if (!call.getBoolean("keep", false)) p.edit().remove("last").apply(); } } } catch (Exception ignored) {}
         call.resolve(r);
@@ -600,6 +605,11 @@ public class ExtrasPlugin extends Plugin {
     }
     @PluginMethod
     public void alarmSoundStop(PluginCall call) { alarmSoundStopNow(); call.resolve(); }
+    @PluginMethod
+    public void alarmStyle(PluginCall call) {
+        String s = call.getString("style", "sound"); if (!"ramp".equals(s) && !"vibrate".equals(s)) s = "sound";
+        NightService.prefs(getContext()).edit().putString("alarmStyle", s).apply(); call.resolve();
+    }
 
     // ---------- print the current page (appointment summary) ----------
     @PluginMethod

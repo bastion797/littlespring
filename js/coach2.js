@@ -20,6 +20,10 @@ const COACHWALK={
  'hub:over':[['hub',{p:'hub',m:{hubMode:'over'},sel:'text:Walking'},'Log your walk here. Even a few minutes counts.',DWMI]],
  simple:[['train',{p:'workout',sel:'#simplecard'},'This is your Simple plan: a few easy moves each day, and one bigger day a week.',DWTR],
   ['train',{p:'workout',sel:'#simplecard,[data-act=start]'},'Tap a move to see how it’s done, then check it off. That’s it for today.',DWTR]],
+ self:[['self',{p:'body',m:{bodyMode:'self'},sel:'#sctoday'},'This is today’s self-care list. Tap each one as you do it, morning or evening.',DWMI],
+  ['self',{p:'body',m:{bodyMode:'self'},sel:'text:Choose your routines'},'Open <b>Choose your routines</b> to add more, like skin care, stretching or screen breaks.',DWMI],
+  ['self',{p:'body',m:{bodyMode:'self'},sel:'#scname'},'Something that isn’t listed? Type your own here and pick when you do it.',{...DWMI,kb:1}],
+  ['self',{p:'body',m:{bodyMode:'self'},sel:'text:Where these tips come from'},'Every tip comes from a health group like the ADA or AAD. You can read the sources here.',DWMI]],
  routine:[['train',{p:'workout',sel:'[data-act=start]'},'Here’s your new routine. Tap <b>Start workout</b> when you’re ready and I’ll guide every set.',DWTR],
   ['train',{p:'plan'},'You can change any exercise, the sets or the weights here in <b>Plan</b> whenever you like.',DWTR]]};
 function coachGo(x){const L=COACHWALK[x];if(L&&typeof tourStart==='function'){tourStart(null,L.map(s=>s.slice()));return true}return false}
@@ -72,3 +76,64 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#coachcard
  if(a==='simple'){e.stopImmediatePropagation();trDraft=null;st.settings.trainMode='simple';save();coachGo('simple');return}
  if(a==='go'&&COACHWALK[x]){e.stopImmediatePropagation();coachGo(x);return}},true);
 function coachCenter(){setTimeout(()=>{const c=document.getElementById('coachcard');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},60)}
+
+/* ---------- the nutritionist builds your week (12.95) ----------
+   After goals, way of eating and allergies, Dewey asks what matters when he plans, which meals, and how often you
+   cook, then fills your week and walks you through it. */
+const NPLAN=[['How should I plan your meals? Pick what matters most.','pf',PGOALS],['Which meals should I plan for you?','fm',MEALS],['How often do you want to cook?','ce',[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days (meal prep)']]]];
+{const _e=coachBody.eat;coachBody.eat=function(){
+  if(nutDraft&&nutStep>=3){const D=nutDraft,[q,k,O]=NPLAN[nutStep-3],multi=k!=='ce';
+   if(!D.pf){const G=D.goals||[];D.pf=['cal',...(G.includes('gain')?['pro']:[]),'var'];D.fm=fillSet().slice();D.ce=cookEvery()}
+   const on=v=>multi?D[k].includes(v):D[k]===v;
+   return{say:tC(q),html:`<p class="lab" style="margin:2px 0 0">${tC('Question {x} of {n}').replace('{x}',nutStep+1).replace('{n}',6)}</p><div class="chips" style="margin-top:8px">${O.map(([v,l])=>`<button class="chip" data-coach="nplan" data-x="${esc(String(v))}" aria-pressed="${on(v)}">${tC(l)}</button>`).join('')}</div>`,
+    acts:[...(nutStep<5?[['Next ›','nplannext']]:[['Build my week','nbuild']]),['‹ Back','nback']]}}
+  const r=_e.apply(this,arguments);
+  // the last intake question now leads on to planning instead of stopping
+  if(nutDraft&&nutStep===2&&r&&r.acts)r.acts=[['Plan my week ›','nplanstart'],...r.acts.map(a=>a[1]==='nsave'?['Just save','nsave']:a)];
+  if(!nutDraft&&r&&r.acts&&!r.acts.some(a=>a[1]==='nplanredo'))r.acts=r.acts.concat([['Plan my week with me','nplanredo']]);
+  return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('#coachcard [data-coach]');if(!b)return;const a=b.dataset.coach,x=b.dataset.x;
+ if(a==='nplanstart'){e.stopImmediatePropagation();nutDraft.other=($('#nother')||{}).value||'';nutStep=3;render();coachCenter();return}
+ if(a==='nplanredo'){e.stopImmediatePropagation();const N=nutData();nutDraft={goals:nGoals(N).slice(),diet:N.diet||'',all:(N.allergies||[]).slice(),other:N.other||''};nutStep=3;render();coachCenter();return}
+ if(a==='nplan'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k==='ce'){D.ce=+x;render();coachCenter();return}
+  const L=D[k],i=L.indexOf(x);i>=0?L.splice(i,1):L.push(x);render();coachCenter();return}
+ if(a==='nplannext'){e.stopImmediatePropagation();const D=nutDraft,k=NPLAN[nutStep-3][1];if(k!=='ce'&&!D[k].length)return toast('Pick at least one');nutStep++;render();coachCenter();return}
+ if(a==='nback'&&nutDraft&&nutStep>=3){e.stopImmediatePropagation();nutStep--;render();coachCenter();return}
+ if(a==='nbuild'){e.stopImmediatePropagation();const D=nutDraft,S=st.settings;S.planFor=D.pf.slice();S.fillMeals=D.fm.slice();S.cookEvery=D.ce;
+  nutSave();mealWeek=wkStart(today());const U=snap(),n=autoFillB();save();
+  later(()=>U(n?tC('Planned {n} meals for this week').replace('{n}',n):tC('Your week was already planned')));coachGo('meals:plan');return}},true);
+
+// self-care: a walkthrough of the page
+{const _s=coachBody.self;coachBody.self=function(){const r=_s.apply(this,arguments)||{};r.acts=(r.acts||[]).concat([['Walk me through it','go','self']]);return r}}
+
+/* ---------- "Something hurts today" (12.95) ----------
+   Tell the trainer where it hurts and he swaps just today's moves that load that spot for gentler ones of the same
+   kind (your plan stays as it is). Pain that's sharp, new or getting worse is a reason to stop and see a professional. */
+const HURT=[['back','Lower back',/deadlift|good morning|row|squat|lunge|split|step-up|swing|overhead|press|plank|thrust/i],
+ ['knees','Knees',/squat|lunge|split|step-up|wall sit|leg extension|jump|step|march/i],
+ ['shoulders','Shoulders',/press|push-up|overhead|lateral|raise|pulldown|fly|dip|plank/i],
+ ['wrists','Wrists',/push-up|plank|press|curl|bird dog|extension/i],
+ ['neck','Neck',/shoulder press|overhead|shrug|crunch|sit-up|y-raise|y raise/i],
+ ['hips','Hips',/squat|lunge|split|step-up|thrust|bridge|clamshell|leg raise/i]];
+let hurtPick=null,hurtDone=null;
+function hurtSwap(areas){const R=areas.map(a=>(HURT.find(h=>h[0]===a)||[])[2]).filter(Boolean),bad=n=>R.some(r=>r.test(n));
+ const src=(typeof draft!=='undefined'&&draft&&draft.ex)?draft.ex:st.plan.ex,used=new Set(src.map(e=>e.name)),out=[],sw=[];
+ for(const e of src){if(!bad(e.name)){out.push(LBY[e.name]||e);continue}
+  const alt=LIB.find(x=>x.cat===e.cat&&!bad(x.name)&&!used.has(x.name)&&eqOK(x))||LIB.find(x=>['Mobility','Stretch','Core'].includes(x.cat)&&!bad(x.name)&&!used.has(x.name)&&eqOK(x));
+  if(alt){used.add(alt.name);out.push(alt);sw.push([e.name,alt.name])}else sw.push([e.name,null])}
+ return{ex:out,sw}}
+{const _t=coachBody.train;coachBody.train=function(){
+  if(hurtPick){return{say:tC('Sorry it hurts. Where is it?'),html:`<div class="chips" style="margin-top:8px">${HURT.map(([k,l])=>`<button class="chip" data-coach="hurtq" data-x="${k}" aria-pressed="${hurtPick.includes(k)}">${tC(l)}</button>`).join('')}</div><p class="lab" style="margin:6px 0 0">${tC('Sharp, new or worsening pain is a sign to stop and check with a doctor or physical therapist.')}</p>`,acts:[...(hurtPick.length?[['Make today gentler','hurtgo']]:[]),['Cancel','hurtcancel']]}}
+  if(hurtDone&&hurtDone.d===today()){const S=hurtDone.sw;return{say:S.length?tC('Today’s workout is gentler on that spot:'):tC('Nothing in today’s workout loads that spot, so you’re good to go. Go easy anyway.'),
+   html:S.length?`<ul style="margin:6px 0 0;padding-left:18px">${S.map(([a,b])=>`<li>${esc(tC(a))} → ${b?esc(tC(b)):tC('skipped today')}</li>`).join('')}</ul>`:'',acts:[['Start workout','hurtstart'],['Undo','hurtundo']]}}
+  const r=_t.apply(this,arguments);if(r)r.acts=(r.acts||[]).concat([['Something hurts today','hurt']]);return r}}
+document.addEventListener('click',async e=>{const b=e.target.closest('#coachcard [data-coach]');if(!b)return;const a=b.dataset.coach,x=b.dataset.x;
+ if(!/^hurt/.test(a))return;e.stopImmediatePropagation();
+ if(a==='hurt'){hurtPick=[];render();coachCenter();return}
+ if(a==='hurtq'){const i=hurtPick.indexOf(x);i>=0?hurtPick.splice(i,1):hurtPick.push(x);render();coachCenter();return}
+ if(a==='hurtcancel'){hurtPick=null;render();return}
+ if(a==='hurtgo'){if(draft&&!await ask(tC('You have a workout in progress. Start a gentler version instead? The sets you’ve done so far won’t be kept.'),tC('Make it gentler')))return;const H=hurtSwap(hurtPick),U=snap(true);hurtDone={d:today(),sw:H.sw,areas:hurtPick.slice()};hurtPick=null;
+  if(H.sw.length){draft=null;startDraft({name:st.plan.name,ex:prepEx(H.ex)})}
+  save();render();coachCenter();if(H.sw.length)U(tC('Today’s workout is gentler'));return}
+ if(a==='hurtundo'){hurtDone=null;draft=null;lsSet(LSD,null);save();render();return}
+ if(a==='hurtstart'){coachGo('routine');return}},true);

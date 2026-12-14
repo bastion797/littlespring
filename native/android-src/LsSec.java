@@ -70,6 +70,19 @@ public final class LsSec {
     /** Start over with a new data key (only when the old one can't be unlocked and the person chose to start fresh). */
     static synchronized String resetKey(Context ctx) { if (!"ERR".equals(dataKey(ctx))) return cached; cached = null; ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove("dk").commit(); return dataKey(ctx); }
 
+    // ---------- small saved values (steps, sleep detection, walks, night summary, widget numbers) ----------
+    private static final String SP = "lse1:";
+    /** Encrypt a short text for SharedPreferences; if the Keystore fails, keep it as is rather than lose it. */
+    static String encStr(String s) {
+        if (s == null) return null;
+        try { return SP + Base64.encodeToString(seal(s.getBytes(java.nio.charset.StandardCharsets.UTF_8)), Base64.NO_WRAP); } catch (Exception e) { return s; }
+    }
+    /** Read a value saved by encStr (or saved before 12.95, in the clear). */
+    static String decStr(String s, String def) {
+        if (s == null) return def; if (!s.startsWith(SP)) return s;
+        try { return new String(open(Base64.decode(s.substring(SP.length()), Base64.NO_WRAP)), java.nio.charset.StandardCharsets.UTF_8); } catch (Exception e) { return def; }
+    }
+
     // ---------- files (snore clips) ----------
     static boolean isSealed(File f) {
         try (FileInputStream in = new FileInputStream(f)) { byte[] h = new byte[4]; return in.read(h) == 4 && java.util.Arrays.equals(h, MAGIC); } catch (Exception e) { return false; }

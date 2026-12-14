@@ -76,7 +76,7 @@ public final class StepStore {
         String day = today();
         JSONObject days;
         try {
-            days = new JSONObject(sp.getString("days", "{}"));
+            days = new JSONObject(LsSec.decStr(sp.getString("days", null), "{}"));
         } catch (JSONException e) {
             days = new JSONObject();
         }
@@ -100,11 +100,11 @@ public final class StepStore {
             }
             for (String k : old) days.remove(k);
         } catch (JSONException ignored) {}
-        sp.edit().putFloat("last", counter).putString("days", days.toString()).putLong("at", System.currentTimeMillis()).apply();
+        sp.edit().putFloat("last", counter).putString("days", LsSec.encStr(days.toString())).putLong("at", System.currentTimeMillis()).apply();
     }
 
     public static String daysJson(Context ctx) {
-        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("days", "{}");
+        return LsSec.decStr(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("days", null), "{}");
     }
 
     public static long lastAt(Context ctx) {

@@ -50,7 +50,7 @@ public class SleepDetect extends BroadcastReceiver {
     }
 
     public static String json(Context ctx) {
-        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("segs", "[]");
+        return LsSec.decStr(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("segs", null), "[]");
     }
 
     @Override
@@ -59,7 +59,7 @@ public class SleepDetect extends BroadcastReceiver {
         List<SleepSegmentEvent> ev = SleepSegmentEvent.extractEvents(intent);
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         try {
-            JSONArray a = new JSONArray(sp.getString("segs", "[]"));
+            JSONArray a = new JSONArray(LsSec.decStr(sp.getString("segs", null), "[]"));
             for (SleepSegmentEvent e : ev) {
                 if (e.getStatus() != SleepSegmentEvent.STATUS_SUCCESSFUL) continue;
                 boolean dup = false;
@@ -72,7 +72,7 @@ public class SleepDetect extends BroadcastReceiver {
             }
             JSONArray keep = new JSONArray();
             for (int i = Math.max(0, a.length() - 120); i < a.length(); i++) keep.put(a.get(i));
-            sp.edit().putString("segs", keep.toString()).apply();
+            sp.edit().putString("segs", LsSec.encStr(keep.toString())).apply();
         } catch (JSONException ignored) {}
     }
 }

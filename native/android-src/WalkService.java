@@ -191,7 +191,7 @@ public class WalkService extends Service {
             w.put("steps", steps);
             w.put("m", Math.round(dist));
             w.put("gps", gps);
-            sp.edit().putString("tracked", w.toString()).apply();
+            sp.edit().putString("tracked", LsSec.encStr(w.toString())).apply();
         } catch (JSONException ignored) {}
     }
 

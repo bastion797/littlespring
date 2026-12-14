@@ -58,7 +58,12 @@ let ins7C=null;
 function alarmSoundHTML(){const S=st.settings,n=S.alarmName;
  return`<div id="alsnd" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.08))"><div class="ex-top"><span><b>Alarm sound</b><br><span class="lab">${n?esc(n):'Your phone’s alarm sound'}</span></span></div>
  <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="chip" data-act="nightsndpick">Use my own sound</button><button class="chip" data-act="nightsndtest">▶ Test</button>${n?'<button class="chip" data-act="nightsndclear">Use the phone’s alarm</button>':''}</div>
+ <div class="lab" style="margin:10px 0 4px">How it wakes you</div><div class="row" style="gap:6px;flex-wrap:wrap">${[['sound','Sound'],['ramp','Gentle build-up'],['vibrate','Vibrate only']].map(([k,l])=>`<button class="chip" data-act="nightstyle" data-k="${k}" aria-pressed="${(S.alarmStyle||'sound')===k}">${l}</button>`).join('')}</div>
+ <p class="lab" style="margin:4px 0 0">${S.alarmStyle==='ramp'?'Starts quiet and reaches full volume in about a minute.':S.alarmStyle==='vibrate'?'No sound: the phone vibrates until you tap I’m up or Snooze.':'Full volume right away, with vibration.'}</p>
  <input type="file" id="alsndf" accept="audio/*" hidden></div>`}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=nightstyle]');if(!b)return;st.settings.alarmStyle=b.dataset.k;save0();render();nat('LSExtras','alarmStyle',{style:b.dataset.k}).catch(()=>toast('Update the Android app to choose how the alarm wakes you'))});
+// make sure the Android app has the latest choice when night mode starts
+V0.addEventListener('click',e=>{if(e.target.closest('[data-act=nightgo]'))nat('LSExtras','alarmStyle',{style:st.settings.alarmStyle||'sound'}).catch(()=>{})},true);
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=nightsnd]');if(!b)return;const a=b.dataset.act,S=st.settings;
  if(a==='nightsndpick'){const f=$('#alsndf');if(f)f.click();return}
  if(a==='nightsndtest'){if(b.dataset.on){b.dataset.on='';b.textContent=t('▶ Test');try{await nat('LSExtras','alarmSoundStop')}catch(x){}return}

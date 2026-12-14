@@ -200,13 +200,16 @@ public class NightService extends Service implements SensorEventListener {
 
     private void startRing() {
         if (ringing) return; ringing = true;
-        try {
+        // 12.95: how the alarm wakes you: "sound" (default), "ramp" (starts quiet, full volume in about a minute) or "vibrate" (no sound)
+        String style = prefs(this).getString("alarmStyle", "sound");
+        if (!"vibrate".equals(style)) try {
             Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM); if (u == null) u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
             ring = new MediaPlayer(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             // the sound the person picked in the app, if any; the phone's own alarm otherwise
             String own = prefs(this).getString("alarmSound", null); boolean ok = false;
             if (own != null && new java.io.File(own).exists()) { try { ring.setDataSource(own); ring.setLooping(true); ring.prepare(); ok = true; } catch (Exception e) { ring.reset(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()); } }
             if (!ok) { ring.setDataSource(this, u); ring.setLooping(true); ring.prepare(); }
+            if ("ramp".equals(style)) { ring.setVolume(0.05f, 0.05f); rampUp(); }
             ring.start();
         } catch (Exception ignored) {}
         try {
@@ -220,12 +223,23 @@ public class NightService extends Service implements SensorEventListener {
         js("window.lsNightRing&&lsNightRing()");
     }
 
+    private final android.os.Handler rampH = new android.os.Handler(android.os.Looper.getMainLooper());
+    private void rampUp() {
+        final long t0 = System.currentTimeMillis();
+        rampH.post(new Runnable() { public void run() {
+            if (!ringing || ring == null) return;
+            float f = Math.min(1f, 0.05f + (System.currentTimeMillis() - t0) / 60000f * 0.95f);
+            try { ring.setVolume(f * f, f * f); } catch (Exception e) { return; }
+            if (f < 1f) rampH.postDelayed(this, 1000);
+        } });
+    }
+
     private void js(String code) {
         try { if (MainActivity.self != null) MainActivity.self.runOnUiThread(() -> { try { MainActivity.self.getBridge().getWebView().evaluateJavascript(code, null); } catch (Exception ignored) {} }); } catch (Exception ignored) {}
     }
 
     private void stopRing() {
-        ringing = false;
+        ringing = false; rampH.removeCallbacksAndMessages(null);
         try { if (ring != null) { ring.stop(); ring.release(); } } catch (Exception ignored) {}
         ring = null;
         try { android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE); if (v != null) v.cancel(); } catch (Exception ignored) {}
@@ -241,7 +255,7 @@ public class NightService extends Service implements SensorEventListener {
             SharedPreferences p = prefs(this);
             JSONObject o = new JSONObject().put("start", started).put("end", System.currentTimeMillis()).put("alarm", alarmAt).put("woke", p.getLong("woke", 0))
                 .put("move", b).put("sound", s).put("snoreMin", Math.round(snoreSec / 60.0)).put("clips", clips).put("done", done);
-            p.edit().putString("last", o.toString()).putBoolean("on", !done).apply();
+            p.edit().putString("last", LsSec.encStr(o.toString())).putBoolean("on", !done).apply();
         } catch (Exception ignored) {}
     }
 

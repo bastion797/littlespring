@@ -189,7 +189,7 @@ public class StepsPlugin extends Plugin {
     @PluginMethod
     public void walkResult(PluginCall call) {
         android.content.SharedPreferences sp = getContext().getSharedPreferences("ls_walks", Context.MODE_PRIVATE);
-        String t = sp.getString("tracked", null);
+        String t = LsSec.decStr(sp.getString("tracked", null), null);
         JSObject r = new JSObject();
         if (t != null) {
             try {

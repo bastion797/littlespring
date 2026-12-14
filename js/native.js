@@ -41,7 +41,7 @@ async function natReminders(force){if(!NATIVE)return;try{const P=await nat('Loca
   const L=natOn()&&NS.notif==='granted'?natPlan():[];
   // 12.93: reminders go on a channel Android keeps off the lock screen, so a medicine or habit name isn't shown to anyone
   // who picks up the locked phone; they appear as usual once it's unlocked
-  if(st.settings.notifHide!==false&&L.length){try{await nat('LocalNotifications','createChannel',{id:'ls-private',name:'Reminders',description:'Littlespring reminders. Kept off the lock screen.',importance:3,visibility:-1})}catch(e){}L.forEach(n=>{n.channelId='ls-private'})}
+  if(st.settings.notifHide!==false&&L.length){try{await nat('LocalNotifications','createChannel',{id:'ls-private',name:typeof t==='function'?t('Reminders'):'Reminders',description:typeof t==='function'?t('Littlespring reminders. Kept off the lock screen.'):'Littlespring reminders. Kept off the lock screen.',importance:3,visibility:-1})}catch(e){}L.forEach(n=>{n.channelId='ls-private'})}
   const sig=JSON.stringify(L);if(!force&&sig===natSig)return;natSig=sig;
   if(ids.length)await nat('LocalNotifications','cancel',{notifications:ids});if(L.length)await nat('LocalNotifications','schedule',{notifications:L});NS.nCount=L.length}catch(e){NS.notif='error'}}
 async function natAskNotif(){try{const r=await nat('LocalNotifications','requestPermissions');NS.notif=r&&r.display;st.settings.natNotif=true;save();await natReminders(true);render();toast(NS.notif==='granted'?'Phone notifications on':'Notifications are blocked in Android settings')}catch(e){toast('Couldn’t turn on notifications')}}

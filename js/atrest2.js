@@ -8,3 +8,8 @@ async function atrestMigrate(){if(typeof ATREST==='undefined'||!ATREST.on||lsGet
  try{const b=await baseGet();if(b)await baseSet(b)}catch(e){}
  lsSet('ls_atrestIdb',2)}
 setTimeout(()=>{atrestMigrate().catch(()=>{})},4000);
+
+// 12.95: say plainly whether what's saved here is encrypted
+function atRestNote(){const on=typeof ATREST!=='undefined'&&ATREST.on;
+ return on?`<p class="lab" id="atnote" style="margin:6px 0 0">Everything Littlespring saves on this phone is encrypted, with the key kept in the phone’s secure hardware.</p>`
+  :`<p class="lab" id="atnote" style="margin:6px 0 0">In a web browser, Littlespring can’t encrypt what it saves the way the Android app does: your browser and device protect it. For health data, the Android app is the safer place.</p>`}

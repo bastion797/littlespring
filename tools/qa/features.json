@@ -217,7 +217,8 @@
       ],
       "help": [
         "Smart alarm and snoring (Android app)",
-        "Your own alarm sound (Android app)"
+        "Your own alarm sound (Android app)",
+        "Gentle alarm or vibrate only (Android app)"
       ],
       "badges": [
         "night"
@@ -484,7 +485,9 @@
       ],
       "help": [
         "Dewey’s coaching on each page",
-        "Change your routine with Dewey"
+        "Change your routine with Dewey",
+        "Something hurts today",
+        "Plan your week with the nutritionist"
       ],
       "badges": "none: a guide, not a habit",
       "privacy": "none: food answers and allergies stay on this device and only shape your meal plan",
@@ -594,6 +597,19 @@
       "badges": "none: a safety feature, not a habit",
       "privacy": "none: stores nothing new; it encrypts what's already saved",
       "feeds": "none: it protects data, it doesn't make any",
+      "art": "none: no pictures"
+    },
+    {
+      "name": "Locked backups",
+      "files": [
+        "js/backup3.js"
+      ],
+      "help": [
+        "Lock your backups with a passphrase"
+      ],
+      "badges": "none: a safety feature, not a habit",
+      "privacy": "none: it encrypts backups; it stores only the passphrase key, like Sync",
+      "feeds": "none: it protects data",
       "art": "none: no pictures"
     }
   ],
