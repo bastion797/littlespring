@@ -1,33 +1,48 @@
 package app.littlespring;
 
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
-import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.RemoteViews;
+import java.util.Calendar;
 
-/** Sprig on your home screen: tap him for the quick-log screen, or "Say it" to log anything by voice. */
+/**
+ * 12.97: just Sprig on your home screen, with nothing behind him. Tap him to talk (Say it), and when you leave the
+ * app afterwards he gives a little wink. At night he shows his sleepy pose.
+ */
 public class LsSprigWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) {
-        for (int id : ids) m.updateAppWidget(id, build(ctx));
+        for (int id : ids) m.updateAppWidget(id, build(ctx, null));
     }
 
-    static RemoteViews build(Context ctx) {
+    static RemoteViews build(Context ctx, String pose) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), ctx.getResources().getIdentifier("ls_sprig", "layout", ctx.getPackageName()));
-        go(ctx, v, "s_root", "quick", 51);
-        go(ctx, v, "s_say", "qasay", 52);
+        if (pose == null) {
+            int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+            pose = h >= 22 || h < 6 ? "ls_sprig_night" : "ls_sprig_idle";
+        }
+        int d = WgCore.dr(ctx, pose);
+        if (d != 0) v.setImageViewResource(WgCore.id(ctx, "s_img"), d);
+        v.setOnClickPendingIntent(WgCore.id(ctx, "s_root"), WgCore.open(ctx, "sprig"));
         return v;
     }
 
-    private static void go(Context ctx, RemoteViews v, String view, String where, int req) {
-        Intent i = new Intent(ctx, MainActivity.class).putExtra("go", where);
-        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        v.setOnClickPendingIntent(id(ctx, view), PendingIntent.getActivity(ctx, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    private static void show(Context ctx, String pose) {
+        try {
+            AppWidgetManager m = AppWidgetManager.getInstance(ctx);
+            for (int id : WgCore.ids(ctx, LsSprigWidget.class)) m.updateAppWidget(id, build(ctx, pose));
+        } catch (Exception ignored) {}
     }
 
-    private static int id(Context ctx, String n) {
-        return ctx.getResources().getIdentifier(n, "id", ctx.getPackageName());
+    /** A short wink: three frames, then back to resting. */
+    static void wink(final Context ctx) {
+        final Context c = ctx.getApplicationContext();
+        Handler h = new Handler(Looper.getMainLooper());
+        String[] f = {"ls_sprig_wink1", "ls_sprig_wink2", "ls_sprig_wink3", "ls_sprig_wink2"};
+        for (int i = 0; i < f.length; i++) { final String p = f[i]; h.postDelayed(() -> show(c, p), 120L * i); }
+        h.postDelayed(() -> show(c, null), 120L * f.length + 400);
     }
 }

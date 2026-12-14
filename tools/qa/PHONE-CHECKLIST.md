@@ -31,4 +31,14 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **No flashing.** Tap +1 glass, check off a habit, tick a set: the page doesn’t blink or jump.
 - [ ] **Updates keep your data.** Your garden, habits, food log and weigh-ins are all still there after installing the update.
 
+## New in 12.97 (build 39)
+
+- [ ] **Today widget logs on the spot.** Long-press the home screen → Widgets → Littlespring → the big one. Without opening the app: tap +, a habit, a mood face, and step the weight then ✓ Save. Each tap darkens the button, buzzes once, and the bottom line says what was added. Undo takes the last one back. Open the app: everything you tapped is there.
+- [ ] **Meal notes.** On the Today widget tap Breakfast and say what you had (or type it). The button gets a ✓. Open the app → Eat: the note is there; Turn into food logs → check → Add. The foods land on Breakfast and the note goes away.
+- [ ] **Bedtime.** Tap Bedtime ↗ on the widget: the app opens and night mode starts.
+- [ ] **Quick bar.** Add “Littlespring quick bar”. Change its buttons in Me › Settings › Home-screen widgets; the widget updates. Turn off the buzz and turn on Hide numbers: no buzz, and numbers show as dots.
+- [ ] **Sprig widget.** Add “Sprig”: just him, no card behind. Tap him: Say it opens. Log something and leave the app: he winks.
+- [ ] **Alarm mix and match.** Smart alarm card → Alarm sound: Gentle build-up + No vibration: quiet start, no buzzing. Full volume + Vibrate: loud with buzzing. No sound: vibration only.
+- [ ] **Nights list.** Body › Sleep: the list fits the screen with headings, one week at a time. ‹ and › and the month picker show older nights.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

@@ -85,11 +85,30 @@ public class ExtrasPlugin extends Plugin {
             org.json.JSONObject o = new org.json.JSONObject().put("day", call.getString("day", "")).put("line", call.getString("line", "")).put("goal", num(call, "goal", 7000L))
                 .put("k", num(call, "k", 0L)).put("kt", num(call, "kt", 0L)).put("p", num(call, "p", 0L)).put("pt", num(call, "pt", 0L))
                 .put("w", num(call, "w", 0L)).put("wt", num(call, "wt", 8L)).put("tip", call.getString("tip", ""));
+            // 12.97: the full widget bundle (habits, mood, weight, labels in the app's language)
+            String js = call.getString("json", null);
+            if (js != null && js.length() < 60000) try { o.put("b", new org.json.JSONObject(js)); } catch (Exception ignored) {}
             SharedPreferences sp = prefs("ls_widget");
             sp.edit().remove("day").remove("line").remove("goal").remove("k").remove("kt").remove("p").remove("pt").remove("w").remove("wt").remove("tip")
               .putString("data", LsSec.encStr(o.toString())).apply();
         } catch (Exception ignored) {}
-        LsWidget.refresh(getContext());
+        WgCore.refreshAll(getContext());
+        call.resolve();
+    }
+
+    /** 12.97: everything tapped on the widgets since the app last opened (then cleared). */
+    @PluginMethod
+    public void widgetEvents(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("ev", WgCore.take(getContext()));
+        call.resolve(r);
+        WgCore.refreshAll(getContext());
+    }
+
+    /** 12.97: Sprig winks on the home screen when you're done. */
+    @PluginMethod
+    public void sprigWink(PluginCall call) {
+        LsSprigWidget.wink(getContext());
         call.resolve();
     }
 
@@ -608,7 +627,11 @@ public class ExtrasPlugin extends Plugin {
     @PluginMethod
     public void alarmStyle(PluginCall call) {
         String s = call.getString("style", "sound"); if (!"ramp".equals(s) && !"vibrate".equals(s)) s = "sound";
-        NightService.prefs(getContext()).edit().putString("alarmStyle", s).apply(); call.resolve();
+        // 12.97: sound (full / ramp / none) and vibration are chosen separately; never silent and still
+        String snd = call.getString("sound", "vibrate".equals(s) ? "none" : "ramp".equals(s) ? "ramp" : "full");
+        if (!"ramp".equals(snd) && !"none".equals(snd)) snd = "full";
+        Boolean vb = call.getBoolean("vib", true); boolean vib = vb == null || vb || "none".equals(snd);
+        NightService.prefs(getContext()).edit().putString("alarmStyle", s).putString("alarmSnd", snd).putBoolean("alarmVib", vib).apply(); call.resolve();
     }
 
     // ---------- print the current page (appointment summary) ----------

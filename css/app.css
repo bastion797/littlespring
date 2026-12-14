@@ -1513,3 +1513,17 @@ html:not([lang^=en]) .hero,html:not([lang^=en]) .hero *{hyphens:manual;-webkit-h
 .helph{min-width:0;max-width:100%;overflow-wrap:normal}#helplist .helph{font-size:clamp(19px,5.4vw,24px)}.helph img{flex:none;width:48px;height:48px}
 /* a tap that redraws the same page doesn't replay entrance animations (no flash) */
 html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fadein,html.rr #view .bcel .bface{animation:none!important}
+/* 12.97: list of nights fits the phone width */
+#sllog{overflow:hidden;container:sllog/inline-size}
+.sltab{table-layout:fixed;font-size:14px;margin-top:8px}.sltab th{font-size:12px;font-weight:600;color:var(--mut,#6b5a4e);padding:6px 3px}.sltab td{padding:7px 3px;vertical-align:middle;overflow-wrap:anywhere}
+.sltab th:nth-child(1){width:21%}.sltab th:nth-child(2){width:29%}.sltab th:nth-child(3){width:13%}.sltab th:nth-child(4){width:16%}.sltab th:nth-child(5){width:21%}
+.sltab td.r{white-space:normal}.sltab .slact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px}.sltab .slact button{min-height:40px;min-width:36px;padding:4px 4px;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#slmon{font-size:14px;min-height:40px}
+.sltab .sld .lab{display:block}
+/* larger text: each night becomes two short lines, with small labels in place of the headings */
+@container sllog (max-width:19.5em){.sltab,.sltab tbody{display:block}.sltab thead{display:none}
+ .sltab tr{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"d h q" "t t a";gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ .sltab td{display:block;border:0;padding:0;width:auto}.sltab .sld{grid-area:d}.sltab .slh{grid-area:h}.sltab .slq{grid-area:q}.sltab .slt{grid-area:t;align-self:center}.sltab .sla{grid-area:a}
+ .sltab .sld .lab{display:inline}.sltab .slact{flex-wrap:nowrap}
+ .sltab [data-l]::before{content:attr(data-l) " ";display:block;font-size:12px;color:var(--mut,#6b5a4e)}.sltab .slh::before{text-align:right}}

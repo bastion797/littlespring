@@ -202,17 +202,20 @@ public class NightService extends Service implements SensorEventListener {
         if (ringing) return; ringing = true;
         // 12.95: how the alarm wakes you: "sound" (default), "ramp" (starts quiet, full volume in about a minute) or "vibrate" (no sound)
         String style = prefs(this).getString("alarmStyle", "sound");
-        if (!"vibrate".equals(style)) try {
+        // 12.97: sound and vibration mix and match; older settings fall back to the single style
+        String snd = prefs(this).getString("alarmSnd", "vibrate".equals(style) ? "none" : "ramp".equals(style) ? "ramp" : "full");
+        boolean vib = prefs(this).getBoolean("alarmVib", true) || "none".equals(snd);
+        if (!"none".equals(snd)) try {
             Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM); if (u == null) u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
             ring = new MediaPlayer(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             // the sound the person picked in the app, if any; the phone's own alarm otherwise
             String own = prefs(this).getString("alarmSound", null); boolean ok = false;
             if (own != null && new java.io.File(own).exists()) { try { ring.setDataSource(own); ring.setLooping(true); ring.prepare(); ok = true; } catch (Exception e) { ring.reset(); ring.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()); } }
             if (!ok) { ring.setDataSource(this, u); ring.setLooping(true); ring.prepare(); }
-            if ("ramp".equals(style)) { ring.setVolume(0.05f, 0.05f); rampUp(); }
+            if ("ramp".equals(snd)) { ring.setVolume(0.05f, 0.05f); rampUp(); }
             ring.start();
         } catch (Exception ignored) {}
-        try {
+        if (vib) try {
             android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
             long[] p = {0, 700, 1000};
             if (v != null) { if (Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createWaveform(p, 0)); else v.vibrate(p, 0); }

@@ -2,7 +2,7 @@
    export or delete each kind of data. Plus a gentle pointer to set up sync for using more than one device. */
 const PRIV=[
  ['work','🏋️','Workouts','Every workout, set and note',()=>sessions().length,o=>({logs:o.logs}),()=>{st.logs={}}],
- ['food','🥗','Food log','Everything you’ve eaten, with nutrients',()=>st.food.length,o=>({food:o.food}),()=>{st.food=[]}],
+ ['food','🥗','Food log','Everything you’ve eaten, with nutrients, and meal notes from the widget',()=>st.food.length+(st.mealNotes||[]).length,o=>({food:o.food,mealNotes:o.mealNotes}),()=>{st.food=[];st.mealNotes=[]}],
  ['body','⚖️','Weight and waist','Weigh-ins and waist measurements',()=>st.weights.length+(st.waist||[]).length,o=>({weights:o.weights,waist:o.waist}),()=>{st.weights=[];st.waist=[]}],
  ['sleep','😴','Sleep','Nights, ratings and interruptions',()=>st.sleep.length,o=>({sleep:o.sleep}),()=>{st.sleep=[]}],
  ['mind','🧘','Mood, journal and gratitude','Mood check-ins, journal notes, gratitude, meditation, habits',()=>(st.moods||[]).length+(st.journal||[]).length+(st.grat||[]).length+(st.medit||[]).length,o=>({moods:o.moods,journal:o.journal,grat:o.grat,medit:o.medit,habits:o.habits,habitList:o.habitList}),()=>{st.moods=[];st.journal=[];st.grat=[];st.medit=[];st.habits={}}],

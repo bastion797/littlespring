@@ -1768,8 +1768,15 @@ def first_run(R, browser, base):
     R.check('picking a file sends it to the Android app and shows its name', ev("st.settings.alarmName") == 'Birds' and 'Birds' in ev("document.getElementById('alsnd').textContent"), ev("JSON.stringify(_as)"))
     ev("document.querySelector('[data-act=nightsndclear]').click()"); pg.wait_for_timeout(400)
     R.check('“Use the phone’s alarm” goes back to the phone’s sound', not ev("st.settings.alarmName") and ev("_as.some(x=>x[0]==='alarmSoundClear')"))
-    ev("Capacitor.nativePromise=async(p,m,o)=>{_as.push([m,o&&(o.name||o.style)]);return {}};document.querySelector('[data-act=nightstyle][data-k=ramp]').click()"); pg.wait_for_timeout(300)
-    R.check('the alarm can build up gently or just vibrate, and the choice goes to the Android app', ev("st.settings.alarmStyle") == 'ramp' and ev("_as.some(x=>x[0]==='alarmStyle'&&x[1]==='ramp')") and ev("document.querySelector('[data-act=nightstyle][data-k=ramp]').getAttribute('aria-pressed')") == 'true', ev("JSON.stringify(_as)"))
+    ev("Capacitor.nativePromise=async(p,m,o)=>{_as.push([m,o&&JSON.stringify(o)]);return {}};document.querySelector('[data-act=nightmix][data-k=ramp]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('[data-act=nightvib][data-k=\"0\"]').click()"); pg.wait_for_timeout(300)
+    R.check('sound and vibration mix and match: gentle build-up with no vibration goes to the Android app', ev("st.settings.alarmSnd") == 'ramp' and ev("st.settings.alarmVib") is False and ev("_as.some(x=>x[0]==='alarmStyle'&&x[1].includes('\"sound\":\"ramp\"')&&x[1].includes('\"vib\":false'))") and ev("document.querySelector('[data-act=nightmix][data-k=ramp]').getAttribute('aria-pressed')") == 'true', ev("JSON.stringify(_as)"))
+    ev("document.querySelector('[data-act=nightmix][data-k=none]').click()"); pg.wait_for_timeout(300)
+    R.check('choosing no sound turns vibration back on, so the alarm is never silent and still', ev("st.settings.alarmSnd") == 'none' and ev("st.settings.alarmVib") is True)
+    ev("document.querySelector('[data-act=nightvib][data-k=\"0\"]').click()"); pg.wait_for_timeout(300)
+    R.check('vibration can’t be turned off while there is no sound', ev("st.settings.alarmVib") is True)
+    ev("st.settings.alarmSnd='full';st.settings.alarmVib=true;save0();render()"); pg.wait_for_timeout(200)
+    R.check('full volume with vibration is the default line', 'Full volume right away, with vibration' in ev("document.getElementById('alsnd').textContent"))
     R.check('no errors', not errs, errs)
     ctx.close()
 
@@ -1982,5 +1989,72 @@ def platform_card(R, browser, base):
     show(pg, "go('help')", 600)
     txt = ev("(document.getElementById('platcard')||{}).textContent||''")
     R.check('Help opens with what only the Android app can do, naming this computer', 'Android app' in txt and 'Smart alarm' in txt and ('PC' in txt or 'Linux' in txt or 'Mac' in txt), txt[:120])
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+WG_MOCK = """window.__wg={set:[],wink:0,ev:null};window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:()=>true,Plugins:{},addListener(){},
+ nativePromise(p,m,o){if(p==='LSExtras'&&m==='setWidget'){__wg.set.push(o);return Promise.resolve({})}
+  if(p==='LSExtras'&&m==='widgetEvents'){const e=__wg.ev;__wg.ev=null;return Promise.resolve({ev:e||'[]'})}
+  if(p==='LSExtras'&&m==='sprigWink'){__wg.wink++;return Promise.resolve({})}
+  if(p==='LSExtras'&&m==='getLock')return Promise.resolve({on:false,available:true,locked:false,grace:30000});
+  if(p==='App'&&m==='getInfo')return Promise.resolve({build:'99',version:'1'});return Promise.resolve({})}};"""
+
+
+def widgets_home(R, browser, base):
+    """12.97: widgets log on the home screen; the app picks up the taps, meal notes turn into food, settings."""
+    R.sec('Home-screen widgets (simulated phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base, init=WG_MOCK)
+    ev = pg.evaluate
+    pg.wait_for_timeout(3000)
+    ev("st.habitList=[{id:'h1',name:'Stretch'},{id:'h2',name:'Read'}];st.settings.unit='lb';st.weights=[{d:addD(today(),-3),w:172.4}];save()"); pg.wait_for_timeout(1500)
+    B = ev("(()=>{const s=__wg.set.filter(x=>x.json).pop();return s?JSON.parse(s.json):null})()")
+    R.check('the app sends the widgets your habits, last weight and labels', bool(B) and [h['n'] for h in B['habs']] == ['Stretch', 'Read'] and B['wlast'] == 172.4 and B['L'].get('Undo') == 'Undo', B and {k: B[k] for k in ('habs', 'wlast')})
+    R.check('the old fields still go too, for an older Android app', ev("__wg.set.some(x=>x.w!=null&&x.goal)"))
+    R.check('the Quick bar starts with water, a walk, your first habit and Say it', B and [q['k'] for q in B['quick']] == ['water', 'walk', 'hab:h1', 'say'], B and B['quick'])
+    ev("""__wg.ev=JSON.stringify([{t:'water',n:1,d:today()},{t:'water',n:1,d:today()},{t:'hab',id:'h1',on:true,d:today()},{t:'mood',m:4,d:today()},{t:'weight',w:171.9,d:today()},{t:'walk',m:10,d:today()},{t:'note',ml:'breakfast',x:'oatmeal, a banana and greek yogurt',d:today()}]);
+     window.__w0=waterOn(today());natWidgetWater()"""); pg.wait_for_timeout(800)
+    R.check('taps from the home screen are added when the app opens', ev("waterOn(today())-__w0") == 2 and ev("!!(st.habits[today()]||{}).u_h1") and ev("moods().find(x=>x.d===today()).m") == 4 and ev("st.weights.find(x=>x.d===today()).w") == 171.9 and ev("st.walks.some(w=>w.d===today()&&w.m>=10)"), ev("JSON.stringify({w:waterOn(today()),m:moods()})"))
+    R.check('a meal said on the widget waits as a note', ev("(st.mealNotes||[]).length") == 1 and ev("st.mealNotes[0].ml") == 'breakfast')
+    ev("go('food')"); pg.wait_for_timeout(800)
+    R.check('Eat shows the meal note with “Turn into food logs”', ev("!!document.querySelector('#mealnotes [data-act=mnconv]')") and 'oatmeal' in ev("document.getElementById('mealnotes').textContent"))
+    ev("document.querySelector('#mealnotes [data-act=mnconv]').click()"); pg.wait_for_timeout(2500)
+    R.check('turning a note into food opens the check-and-add list with what you said', ev("!document.getElementById('qa').hidden&&qaMode==='voice'&&!!qaFood&&qaFood.items.length>=2"), ev("qaFood&&qaFood.items.map(i=>i.said)"))
+    ev("window.__f0=st.food.length;const b=document.querySelector('#qabox [data-q=vadd]');b&&b.click()"); pg.wait_for_timeout(800)
+    R.check('once the foods are added, the note is gone and the foods are on breakfast', ev("(st.mealNotes||[]).length") == 0 and ev("st.food.length-__f0") >= 2 and ev("st.food.slice(__f0).every(f=>f.ml==='breakfast')"), ev("JSON.stringify(st.food.slice(__f0).map(f=>[f.n,f.ml]))"))
+    ev("go('me');setTimeout(()=>document.querySelectorAll('#view details').forEach(d=>d.open=true),300)"); pg.wait_for_timeout(900)
+    R.check('Settings has a Home-screen widgets card', ev("!!document.getElementById('wgset')"))
+    ev("document.querySelector('#wgset [data-act=wghab][data-id=h2]').click()"); pg.wait_for_timeout(400)
+    R.check('you can choose which habits show on Today', ev("JSON.stringify(wgHabs().map(x=>x.id))") == '["h1"]')
+    ev("const s=document.querySelector('#wgset [data-wgq=\"1\"]');s.value='bed';s.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(400)
+    R.check('Quick bar buttons can be swapped', ev("wgQuick()[1]") == 'bed')
+    ev("document.querySelector('#wgset [data-wgset=buzz]').click();document.querySelector('#wgset [data-wgset=hide]').click()"); pg.wait_for_timeout(1500)
+    B = ev("JSON.parse(__wg.set.filter(x=>x.json).pop().json)")
+    R.check('the buzz can be turned off and numbers hidden on widgets', B['buzz'] is False and B['hide'] is True)
+    ev("location.hash='sprig'"); pg.wait_for_timeout(900)
+    R.check('tapping Sprig opens Say it', ev("!document.getElementById('qa').hidden"))
+    ev("Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(300)
+    R.check('Sprig winks on the home screen when you leave', ev("__wg.wink") == 1)
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def sleep_log(R, browser, base):
+    """12.97: the list of nights fits a phone, one week at a time, with headings and a month picker."""
+    R.sec('Nights list (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.sleep=[];for(let i=0;i<40;i++){const d=addD(today(),-i);st.sleep.push({id:'s'+i,d,bed:'23:10',wake:'07:05',h:7.9,q:4})}save();bodyMode='sleep';go('body')"); pg.wait_for_timeout(900)
+    R.check('the list has headings for each column', ev("[...document.querySelectorAll('#sllog thead th')].slice(0,4).map(x=>x.textContent).join('|')") == 'Night|Bed – wake|Hours|Quality')
+    R.check('it shows one week of nights', ev("document.querySelectorAll('#sllog tbody tr').length") == 7)
+    R.check('it fits the screen with no sideways scrolling', ev("(()=>{const c=document.getElementById('sllog');return c.scrollWidth<=c.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()"), ev("[document.getElementById('sllog').scrollWidth,document.getElementById('sllog').clientWidth]"))
+    ev("document.querySelector('[data-act=slpg][data-d=\"1\"]').click()"); pg.wait_for_timeout(400)
+    R.check('‹ shows the week before', ev("document.querySelector('#sllog tbody tr td').textContent").find(ev("new Date(addD(today(),-7)+'T12:00').toLocaleDateString(appLang(),{month:'short',day:'numeric'})")) >= 0)
+    m = ev("addD(today(),-35).slice(0,7)")
+    ev(f"const s=document.getElementById('slmon');s.value='{m}';s.dispatchEvent(new Event('change',{{bubbles:true}}))"); pg.wait_for_timeout(400)
+    R.check('the month picker jumps to that month', ev("document.getElementById('slmon').value") == m and ev("[...document.querySelectorAll('#sllog tbody tr')].length") > 0)
+    R.check('every night is still kept', ev("st.sleep.length") == 40)
+    ev("document.documentElement.style.fontSize='150%';document.body.classList.add('bigtext');render()"); pg.wait_for_timeout(400)
+    R.check('still fits with larger text', ev("document.getElementById('sllog').scrollWidth<=document.getElementById('sllog').clientWidth+1"))
     R.check('no errors', not errs, errs)
     ctx.close()

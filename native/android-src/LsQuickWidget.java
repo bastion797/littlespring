@@ -1,13 +1,16 @@
 package app.littlespring;
 
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
-import android.content.Intent;
 import android.widget.RemoteViews;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/** A small one-row widget: + water, say it, log food, sleep sounds and start a walk, one tap each. */
+/**
+ * 12.97: the Quick bar: four buttons you choose in the app (Me › Settings › Home-screen widgets). Water, a walk,
+ * a habit and a meal note log right on the home screen; Say it and Bedtime open the app (dashed outline, ↗).
+ */
 public class LsQuickWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) {
@@ -16,22 +19,49 @@ public class LsQuickWidget extends AppWidgetProvider {
 
     static RemoteViews build(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), ctx.getResources().getIdentifier("ls_quick", "layout", ctx.getPackageName()));
-        Intent add = new Intent(ctx, LsWidget.class).setAction(LsWidget.ADD_WATER);
-        v.setOnClickPendingIntent(id(ctx, "q_water"), PendingIntent.getBroadcast(ctx, 41, add, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        go(ctx, v, "q_say", "qasay", 45);
-        go(ctx, v, "q_food", "qafood", 42);
-        go(ctx, v, "q_sound", "sounds", 43);
-        go(ctx, v, "q_walk", "startwalk", 44);
+        JSONObject b = WgCore.bundle(ctx);
+        JSONArray q = WgCore.queue(ctx), Q = b.optJSONArray("quick");
+        if (Q == null || Q.length() < 4) {
+            Q = new JSONArray();
+            String[][] def = {{"water", "+ Water"}, {"walk", "+10 min walk"}, {"meal", "Note a meal"}, {"say", "Say it ↗"}};
+            for (String[] d : def) try { Q.put(new JSONObject().put("k", d[0]).put("l", d[1])); } catch (Exception ignored) {}
+        }
+        for (int i = 0; i < 4; i++) {
+            int vid = WgCore.id(ctx, "q_b" + i);
+            JSONObject x = Q.optJSONObject(i);
+            String k = x == null ? "water" : x.optString("k", "water"), l = x == null ? "" : x.optString("l", "");
+            String bg = "ls_w_btn";
+            if (k.equals("water")) {
+                l = l + (b.optBoolean("hide") ? "" : "\n" + WgCore.water(b, q) + " / " + b.optLong("wt", 8));
+                v.setOnClickPendingIntent(vid, WgCore.tap(ctx, "water", "1"));
+            } else if (k.equals("walk")) {
+                v.setOnClickPendingIntent(vid, WgCore.tap(ctx, "walk", ""));
+            } else if (k.startsWith("hab:")) {
+                String hid = k.substring(4);
+                boolean on = WgCore.habOn(b, q, hid);
+                if (on) { l = "✓ " + l; bg = "ls_w_on"; }
+                v.setOnClickPendingIntent(vid, WgCore.tap(ctx, "hab", hid));
+            } else if (k.equals("meal")) {
+                String ml = b.optString("meal", "snack");
+                if (!ml.matches("breakfast|lunch|dinner|snack")) ml = "snack";
+                v.setOnClickPendingIntent(vid, WgCore.voice(ctx, ml));
+            } else if (k.equals("bed")) {
+                bg = "ls_w_app"; if (!l.contains("↗")) l = l + " ↗";
+                v.setOnClickPendingIntent(vid, WgCore.open(ctx, "bedtime"));
+            } else {
+                bg = "ls_w_app"; if (!l.contains("↗")) l = l + " ↗";
+                v.setOnClickPendingIntent(vid, WgCore.open(ctx, "qasay"));
+            }
+            v.setTextViewText(vid, l);
+            v.setInt(vid, "setBackgroundResource", WgCore.dr(ctx, bg));
+        }
         return v;
     }
 
-    private static void go(Context ctx, RemoteViews v, String view, String where, int req) {
-        Intent i = new Intent(ctx, MainActivity.class).putExtra("go", where);
-        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        v.setOnClickPendingIntent(id(ctx, view), PendingIntent.getActivity(ctx, req, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    }
-
-    private static int id(Context ctx, String n) {
-        return ctx.getResources().getIdentifier(n, "id", ctx.getPackageName());
+    public static void refresh(Context ctx) {
+        try {
+            AppWidgetManager m = AppWidgetManager.getInstance(ctx);
+            for (int id : WgCore.ids(ctx, LsQuickWidget.class)) m.updateAppWidget(id, build(ctx));
+        } catch (Exception ignored) {}
     }
 }
