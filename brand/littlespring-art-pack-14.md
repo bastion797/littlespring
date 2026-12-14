@@ -11,6 +11,9 @@ Art for the tour (12.83) and the next two stages: Dewey as a coach on each tab, 
 
 ## Paste into every prompt
 
+Sprig has no legs or feet: he is a little plant in a terracotta pot, the pot always sits on the ground, and only his leaves move, like arms.
+
+
 > Cozy storybook sticker style matching the attached references: thick warm dark-brown (cocoa) outline, soft painted shading, gentle highlights, warm palette of sage green, terracotta, cream, butter yellow and dusty rose. Simple, bold shapes that still read at small sizes. Flat #FF00FF magenta background with no shadow and nothing touching the edges. No text unless asked.
 
 File names in the zip are given in `code`. Put stills in `stills/`, Dewey coach poses in `dewey/`, emoji in `emoji/` and widget art in `widget/`.
@@ -25,7 +28,7 @@ File names in the zip are given in `code`. Put stills in `stills/`, Dewey coach 
 
 **`stills/tour-done.png`** (800 × 800, the last tour step: "Good luck on your journey")
 
-> Sprig standing at the start of a winding garden path that leads off toward soft hills and a rising sun, a small backpack on his pot, one leaf raised in a cheerful goodbye wave. Hopeful, the start of an adventure.
+> Sprig in his pot, sitting at the start of a winding garden path that leads off toward soft hills and a rising sun, a small backpack on his pot, one leaf raised in a cheerful goodbye wave. Hopeful, the start of an adventure.
 
 **`stills/interests.png`** (800 × 800, the "What are you interested in?" card)
 
@@ -64,14 +67,14 @@ Dewey offers his help the first time you open each tab. Each pose is shown large
 Shown when you pick your level on Train (it changes what you start with, and you can change it any time). Make each one 512 × 512.
 
 **`stills/level-1.png`** Just starting: Sprig as a tiny seed sprout, stretching one leaf up.
-**`stills/level-2.png`** Getting going: Sprig as a small sprout taking a brisk little walk.
-**`stills/level-3.png`** Steady: Sprig as a leafy sprig doing a squat with a small dumbbell.
+**`stills/level-2.png`** Getting going: Sprig as a small sprout in his pot, leaning forward with both leaves pumping like a power walker's arms.
+**`stills/level-3.png`** Steady: Sprig as a leafy sprig in his pot, curling a small dumbbell in one leaf.
 **`stills/level-4.png`** Strong: Sprig in full bloom lifting a bigger dumbbell, proud.
-**`stills/level-gentle.png`** Gentle or returning (older bodies, injuries, coming back after a break): Sprig doing a slow seated stretch in a chair, a soft cushion behind him.
+**`stills/level-gentle.png`** Gentle or returning (older bodies, injuries, coming back after a break): Sprig in his pot on a soft cushion, gently stretching both leaves up and to one side.
 
 **`stills/simple-day.png`** (800 × 800, the Simple plan card: "a little movement every day")
 
-> Sprig with a small checklist of three tiny round dots (no text), one checked, standing beside a pair of sneakers and a jump rope. Easy and light.
+> Sprig with a small checklist of three tiny round dots (no text), one checked, in his pot beside a coiled jump rope and a small water bottle. Easy and light.
 
 ## Self-care
 
