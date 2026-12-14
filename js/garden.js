@@ -134,7 +134,7 @@ V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(
 
 /* ================= the living garden scene (garden page) ================= */
 const GSLOT=[[7,5,1],[21,15,.85],[35,3,1.05],[66,4,1.05],[80,14,.85],[93,5,1]];   // x %, bottom %, scale
-function gardenSceneHTML(){const g=GD(),t=typeof homeTime==='function'?homeTime():'day',s=typeof homeSeason==='function'?homeSeason():'spring',u=n=>`style="background-image:url(img/home/${n}.webp)"`,sun=t==='night'?'moon-night':'sun-'+t;
+function gardenSceneHTML(){const g=GD(),t=typeof homeTime==='function'?homeTime():'day',s=typeof homeSeason==='function'?homeSeason():'spring',u=n=>`style="background-image:url(${typeof homeImg==='function'?homeImg(n):'img/home/'+n+'.webp'})"`,sun=t==='night'?'moon-night':'sun-'+t;
  const fx=RM()?'':[...Array(8)].map((_,i)=>`<b class="fxp" style="left:${(i*13+5)%100}%;animation-delay:-${(i*2.1).toFixed(1)}s;animation-duration:${(12+i%3*2.5).toFixed(1)}s;--dx:${(i%2?1:-1)*(20+i*5)}px;background-image:url(img/home/fx-${s}-${i%6}.webp)"></b>`).join('');
  const deco=g.placed.slice(0,MAXPLACE).map((id,i)=>{const it=GI(id),sl=GSLOT[i];return it?`<button class="gsd" data-act="gtap" style="left:${sl[0]}%;bottom:${sl[1]}%;--s:${sl[2]};animation-delay:-${i*.7}s" aria-label="${esc(it[1])}">${gFace(it,72)}</button>`:''}).join('');
  return`<div class="gsc hs-${s} ht-${t}"><i class="l-sky" ${u('sky-'+t)}></i><i class="l-sun" ${u(sun)}></i><i class="l-far" ${u('far-'+s)}></i><i class="l-mid" ${u('mid-'+s)}></i>${t==='sunset'||t==='night'?`<i class="l-win" ${u('windows')}></i>`:''}<i class="l-front" ${u('front-'+s)}></i><div class="l-fx">${fx}</div>

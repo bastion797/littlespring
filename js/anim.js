@@ -50,6 +50,12 @@ function levelUp(from,p){const a=growStage(from),b=growStage(p.level),grew=a[1]!
 /* Living Home scene: season from the date, time of day from the clock. */
 function homeTime(){const h=new Date().getHours();return h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'sunset':'night'}
 function homeSeason(){const m=new Date().getMonth()+1;return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
-function heroLayers(){const t=homeTime(),s=homeSeason(),u=n=>`style="background-image:url(img/home/${n}.webp)"`,sun=t==='night'?'moon-night':'sun-'+t;
+// 12.99: wide windows (big monitors up to 21:9 ultrawide) use wider layers with more scenery at the sides, once art pack 17 is in.
+// The original scene sits at the same spot inside each wide layer, so Sprig's garden pieces line up the same way.
+const HOMEWIDE=new Set([]);   // names of layers in img/home/wide/, e.g. 'sky-day','far-winter','windows'
+const homeWideOn=()=>{try{return HOMEWIDE.size>0&&matchMedia('(min-width:1800px)').matches}catch(e){return false}};
+try{matchMedia('(min-width:1800px)').addEventListener('change',()=>{if(HOMEWIDE.size&&typeof tab!=='undefined'&&(tab==='home'||tab==='garden'))render()})}catch(e){}
+function homeImg(n){return homeWideOn()&&HOMEWIDE.has(n)?`img/home/wide/${n}.webp`:`img/home/${n}.webp`}
+function heroLayers(){const t=homeTime(),s=homeSeason(),u=n=>`style="background-image:url(${homeImg(n)})"`,sun=t==='night'?'moon-night':'sun-'+t;
  const fx=RM()?'':[...Array(9)].map((_,i)=>`<b class="fxp" style="left:${(i*11+7)%100}%;animation-delay:-${(i*2.3).toFixed(1)}s;animation-duration:${(11+i%4*2.5).toFixed(1)}s;--dx:${(i%2?1:-1)*(20+i*6)}px;background-image:url(img/home/fx-${s}-${i%6}.webp)"></b>`).join('');
  return`<div class="hero-layers hs hs-${s} ht-${t}" aria-hidden="true"><i class="l-sky" ${u('sky-'+t)}></i><i class="l-sun" ${u(sun)}></i><i class="l-far" ${u('far-'+s)}></i><i class="l-mid" ${u('mid-'+s)}></i>${t==='sunset'||t==='night'?`<i class="l-win" ${u('windows')}></i>`:''}<i class="l-front" ${u('front-'+s)}></i><div class="l-fx">${fx}</div>${typeof gardenDecoHTML==='function'?gardenDecoHTML():''}</div>`}

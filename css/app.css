@@ -1535,4 +1535,4 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
 .langbtn{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;padding-top:8px;padding-bottom:8px}.langbtn span{font-size:.85em;font-weight:400;opacity:.9}
 /* wide windows (PC, web, a phone turned sideways): the tall night picture shows whole, fading into the sky at its sides */
 @media (min-aspect-ratio:4/5){#nightscr .ns-art.full{object-fit:contain;-webkit-mask-image:radial-gradient(closest-side at 50% 58%,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 58%,#000 55%,transparent 100%)}}
-@media (min-aspect-ratio:4/5){#nightscr picture .ns-art.full.wide{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
+@media (min-aspect-ratio:4/3){#nightscr picture .ns-art.full.wide{object-fit:cover;object-position:50% 70%;-webkit-mask-image:none;mask-image:none}}
