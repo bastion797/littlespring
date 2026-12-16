@@ -258,7 +258,7 @@ function vPlan(){
  <label class="f"><span>Counted as</span><select data-p="unit">${['reps','per side','sec','min'].map(o=>`<option ${o===e.unit?'selected':''}>${o}</option>`).join('')}</select></label></div>
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
- <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
+ <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue&&I18N?sayT(e.cue):e.cue)}</textarea></label>
  <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${i<P.ex.length-1?`<button class="ghost" data-act="sspair" aria-pressed="${!!e.ss}">${e.ss?'⇄ Paired with next':'⇄ Pair with next'}</button>`:''}<button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>

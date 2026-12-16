@@ -275,6 +275,16 @@ def phone(R, browser, base, quick=False):
     R.check('start-up: the full recipe library arrives right after the app opens', (nrx or 0) >= 1000, nrx)
     hm = ev("""(()=>{const d=today(),old=st.mealPlan[d];st.mealPlan[d]={d:{r:'g-bowl-teriyaki-chicken',s:1}};const ok=mealsTodayHTML().includes('Teriyaki chicken bowls');if(old)st.mealPlan[d]=old;else delete st.mealPlan[d];render();return ok})()""")
     R.check('start-up: Home shows planned meals from the full recipe library', hm)
+    # 14.11 review: vegan recipes had honey, and vegan soups only said "low-sodium broth" (could mean chicken broth)
+    vb = ev("allRecipes().filter(r=>r.tags.includes('vegan')&&r.ing.some(i=>/\\bhoney\\b|^(low-sodium )?broth$/i.test(i.n||i.name||''))).map(r=>r.id)")
+    R.check('vegan recipes use no honey and always say vegetable broth', vb == [] and ev("allRecipes().some(r=>r.id==='g-bowl-korean-tempeh'&&r.ing.some(i=>(i.n||i.name)==='maple syrup'))"), vb)
+    # 14.11 review: built-in form cues on Train › Plan stayed English because they sit in an editable box
+    ev("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    show(pg, "go('plan')", 500)
+    cu = ev("[st.plan.ex[0].cue,(document.querySelector('textarea[data-p=cue]')||{}).value]")
+    R.check('Train › Plan shows the built-in form cue in your language, and the saved cue stays as it was until you edit it', cu[1] and cu[1] != cu[0] and cu[1] == ev("sayT(st.plan.ex[0].cue)"), cu)
+    ev("delete st.settings.lang;save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
+    show(pg, "go('home')", 400)
     # 12.56 review fixes
     gw = ev("""(()=>{const S=st.settings,keep=[S.badgeLog,S.badgesGot];const ids=progress().badges.filter(b=>b.ok).slice(0,3).map(b=>b.id);S.badgeLog=ids.map((id,i)=>({id,d:'2026-11-0'+(i+3)}));
       try{const box=document.createElement('div');box.innerHTML=GAREAS.find(a=>a.id==='badgewalk').extra(gstats());const s=box.querySelector('.gstone');go('garden');gCard({title:s.dataset.gt,how:s.dataset.gh,when:s.dataset.gw,kind:'badge'});const c=document.getElementById('gcard');return c&&c.querySelector('.gc-when')?c.querySelector('.gc-when').textContent:'no date line'}finally{S.badgeLog=keep[0];S.badgesGot=keep[1]}})()""")
