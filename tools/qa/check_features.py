@@ -1751,6 +1751,29 @@ def first_run(R, browser, base):
     R.check('setup goes on once the needed details are in', ev("wzStep") == 2)
     R.check('no errors', not errs, errs)
     ctx.close()
+    R.sec('Fixed bugs stay fixed: setup height in feet and inches (phone)')
+    # 14.3: typing 5 ft then tapping inches re-drew the form with "0" in inches and the cursor before it,
+    # so typing 6 gave "60" inches and a 10 ft height (calories far too high)
+    ctx, pg, errs = open_app(browser, 'phone', base, seed=False)
+    ev = pg.evaluate
+    ev("const S=st.settings;S.welcomed=false;S.langSet=1;S.unit='lb';delete S.prof;wzStep=1;save();render()"); pg.wait_for_timeout(600)
+    pg.select_option('[data-c=sex]', 'f'); pg.wait_for_timeout(300)
+    for k, v in [('age', '34'), ('hft', '5'), ('hin', '6'), ('w', '160')]:
+        pg.tap(f'[data-c={k}]'); pg.wait_for_timeout(300); pg.keyboard.type(v, delay=60); pg.wait_for_timeout(200)
+    pg.tap('#calc h3'); pg.wait_for_timeout(400)
+    hc = ev("prof().hcm")
+    R.check('setup: typing 5 ft then 6 in (tapping each box) saves 5 ft 6 in', hc and abs(hc - 167.6) < 0.5, [hc, ev("[...document.querySelectorAll('[data-c=hft],[data-c=hin]')].map(e=>e.value)")])
+    # 14.3: in Me › Goals and calories, tapping the next box after typing lost focus (the form re-drew under your finger)
+    ev("st.settings.welcomed=true;delete st.settings.prof;save();go('me')"); pg.wait_for_timeout(700)
+    ev("document.getElementById('calc').closest('details')&&(document.getElementById('calc').closest('details').open=true)")
+    pg.locator('[data-c=age]').scroll_into_view_if_needed()
+    for k, v in [('age', '34'), ('hft', '5'), ('hin', '6'), ('w', '160')]:
+        pg.tap(f'[data-c={k}]'); pg.wait_for_timeout(300); pg.keyboard.type(v, delay=60); pg.wait_for_timeout(200)
+    pg.tap('#calc h3'); pg.wait_for_timeout(400)
+    p2 = ev("prof()")
+    R.check('Me › Goals and calories: typing in each box in turn keeps every value (focus stays where you tap)', p2.get('age') == 34 and abs((p2.get('hcm') or 0) - 167.6) < 0.5 and p2.get('w') == 160, p2)
+    R.check('no errors', not errs, errs)
+    ctx.close()
     R.sec('Spanish everywhere (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate

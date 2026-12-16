@@ -73,7 +73,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <form id="ff"><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Calories</span><input id="fk" inputmode="numeric"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="fp" inputmode="decimal"></label></div>
  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><label class="f" style="margin:0"><span>Net carbs</span><input id="fc" inputmode="decimal" placeholder="g"></label><label class="f" style="margin:0"><span>Sugar</span><input id="fs" inputmode="decimal" placeholder="g"></label><label class="f" style="margin:0"><span>Fat</span><input id="ff2" inputmode="decimal" placeholder="g"></label></div>
- <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="pri" style="flex:1">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div></form></details></div>
+ <div class="row" style="margin-top:12px"><button class="pri" style="flex:1 0 auto">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div></form></details></div>
  ${finishDayHTML(d)}<div class="card"><h3 style="margin-bottom:8px">${d===today()?'Today’s food':'Food on '+fmtD(d)}</h3>${F.length?foodGroupsHTML(F)+`
  <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><span class="lab">Save foods you often eat together as a meal</span><span class="mut">▾</span></summary>
  <p class="lab" style="margin:0 0 6px">Tick the foods above, name the meal, then save.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></details>`:'<p class="lab" style="margin:0">Nothing logged yet. Add food above.</p>'}</div>
@@ -379,7 +379,9 @@ V0.addEventListener('change',ev=>{const t=ev.target;
   if(k==='sex')P.sex=v;else if(k==='act')P.act=+v;else if(k==='goal')P.goal=+v;else if(k==='age')P.age=Math.round(num(v)||0)||'';
   else if(k==='hcm')P.hcm=num(v)||'';else if(k==='w')P.w=num(v)||'';
   else if(k==='hft'||k==='hin'){const ft=k==='hft'?num(v)||0:Math.floor((+P.hcm||0)/2.54/12),inch=k==='hin'?num(v)||0:Math.round((+P.hcm||0)/2.54-Math.floor((+P.hcm||0)/2.54/12)*12);const tot=ft*12+inch;P.hcm=tot>0?r1(tot*2.54):''}
-  st.settings.prof=P;save();if(!st.settings.welcomed)return;render();setTimeout(()=>{const el=document.querySelector(`[data-c="${k}"]`);el&&el.scrollIntoView({block:'center'})},0)}
+  st.settings.prof=P;save();if(!st.settings.welcomed)return;
+  // redraw once focus has moved, then put it back in the box you tapped (with the cursor at the end), so the keyboard stays up
+  setTimeout(()=>{const a=document.activeElement,ak=a&&a.dataset&&a.dataset.c,av=ak&&a.tagName==='INPUT'?a.value:null;render();const el=document.querySelector(`[data-c="${ak||k}"]`);if(!el)return;el.scrollIntoView({block:'center'});if(ak){el.focus({preventScroll:true});if(av!=null&&el.tagName==='INPUT'){el.value=av;try{el.setSelectionRange(av.length,av.length)}catch(e){}}}},0)}
 });
 
 /* ---------- v7: pain anywhere + pain finder ---------- */

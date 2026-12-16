@@ -545,7 +545,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <form id="ff"><label class="f"><span>What did you eat?</span><input id="fn" required placeholder="e.g. Chicken and rice" autocomplete="off"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Calories</span><input id="fk" inputmode="numeric"></label><label class="f" style="margin:0"><span>Protein (g)</span><input id="fp" inputmode="decimal"></label></div>
  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><label class="f" style="margin:0"><span>Net carbs</span><input id="fc" inputmode="decimal" placeholder="g"></label><label class="f" style="margin:0"><span>Sugar</span><input id="fs" inputmode="decimal" placeholder="g"></label><label class="f" style="margin:0"><span>Fat</span><input id="ff2" inputmode="decimal" placeholder="g"></label></div>
- <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="pri" style="flex:1">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div></form></details></div>
+ <div class="row" style="margin-top:12px"><button class="pri" style="flex:1 0 auto">Add</button><button type="button" data-act="scan">📷 Scan barcode</button></div></form></details></div>
  ${finishDayHTML(d)}<div class="card"><h3 style="margin-bottom:8px">${d===today()?'Today’s food':'Food on '+fmtD(d)}</h3>${F.length?foodGroupsHTML(F)+`
  <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><span class="lab">Save foods you often eat together as a meal</span><span class="mut">▾</span></summary>
  <p class="lab" style="margin:0 0 6px">Tick the foods above, name the meal, then save.</p><div class="row" style="flex-wrap:nowrap"><input id="mname" placeholder="Meal name, e.g. Usual breakfast" style="flex:1"><button data-act="savemeal">Save meal</button></div></details>`:'<p class="lab" style="margin:0">Nothing logged yet. Add food above.</p>'}</div>
@@ -851,7 +851,9 @@ V0.addEventListener('change',ev=>{const t=ev.target;
   if(k==='sex')P.sex=v;else if(k==='act')P.act=+v;else if(k==='goal')P.goal=+v;else if(k==='age')P.age=Math.round(num(v)||0)||'';
   else if(k==='hcm')P.hcm=num(v)||'';else if(k==='w')P.w=num(v)||'';
   else if(k==='hft'||k==='hin'){const ft=k==='hft'?num(v)||0:Math.floor((+P.hcm||0)/2.54/12),inch=k==='hin'?num(v)||0:Math.round((+P.hcm||0)/2.54-Math.floor((+P.hcm||0)/2.54/12)*12);const tot=ft*12+inch;P.hcm=tot>0?r1(tot*2.54):''}
-  st.settings.prof=P;save();if(!st.settings.welcomed)return;render();setTimeout(()=>{const el=document.querySelector(`[data-c="${k}"]`);el&&el.scrollIntoView({block:'center'})},0)}
+  st.settings.prof=P;save();if(!st.settings.welcomed)return;
+  // redraw once focus has moved, then put it back in the box you tapped (with the cursor at the end), so the keyboard stays up
+  setTimeout(()=>{const a=document.activeElement,ak=a&&a.dataset&&a.dataset.c,av=ak&&a.tagName==='INPUT'?a.value:null;render();const el=document.querySelector(`[data-c="${ak||k}"]`);if(!el)return;el.scrollIntoView({block:'center'});if(ak){el.focus({preventScroll:true});if(av!=null&&el.tagName==='INPUT'){el.value=av;try{el.setSelectionRange(av.length,av.length)}catch(e){}}}},0)}
 });
 
 /* ---------- v7: pain anywhere + pain finder ---------- */
@@ -4712,6 +4714,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.3','2026-12-16','Height and typing fixes',['Setup: typing your height in feet and inches now saves the right height. Before, 5 ft 6 in could turn into 10 ft and give you far too many calories. If your calories looked high, check your height in Me › Goals and calories.','Me › Goals and calories: tapping the next box after typing keeps the keyboard up and your cursor in that box.','Portuguese: the Add button in Add food no longer gets squeezed next to Scan barcode.']],
  ['14.2','2026-12-16','Honest about translations',['Settings now says when a language was translated by AI and hasn’t been checked by a native speaker yet.','A new Report a translation button (and a Translation choice in feedback) lets you tell us what reads oddly and what it should say.','The first language screen mentions it too.']],
  ['14.1','2026-12-16','Routine names in your language',['Built-in workout routine names now show in your language everywhere: the Home workout card, the routine name on your plan, and the Different routine list with its exercises. Routines you made and named yourself keep your own name.']],
  ['14.0','2026-12-16','Seven languages',['Littlespring now speaks French, German, Chinese (Simplified) and Japanese, along with English, Spanish and Portuguese. Pick yours in Me › Settings: every page, food name, recipe and grocery item switches.','Voice logging understands every language, like “deux œufs brouillés et un café”, “zwei Rühreier und einen Kaffee”, “两个炒鸡蛋和一杯咖啡” or “スクランブルエッグ2個とコーヒー”.','The first-time language screen lists every language, each in its own words.','Numbers written the French way (1 900) and a few lists that stayed in English are now translated.']],
@@ -5448,7 +5451,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.2',APP_NOTE='Honest about translations';
+var APP_VER='14.3',APP_NOTE='Height and typing fixes';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -9118,7 +9121,9 @@ function wzAboutExtra(){const S=st.settings,P=prof(),on=S.cyTouched?!!S.cycleOn:
 V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
  if(t.id==='wzcy'){S.cyTouched=1;S.cycleOn=t.checked;S.cyAsked=1;save();return}
  // during setup, refresh the calorie numbers when a detail changes (keeps focus on the field you moved to)
- if(t.dataset&&t.dataset.c&&t.dataset.c!=='sex'&&!S.welcomed&&wzStep===1){setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.c;render();if(k){const n=document.querySelector(`[data-c="${k}"]`);if(n)n.focus({preventScroll:true})}},0);return}
+ if(t.dataset&&t.dataset.c&&t.dataset.c!=='sex'&&!S.welcomed&&wzStep===1){setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.c,av=k&&a.tagName==='INPUT'?a.value:null;render();if(k){const n=document.querySelector(`[data-c="${k}"]`);if(n){n.focus({preventScroll:true});
+   // keep what's in the box you moved to (not a filled-in “0”) and put the cursor at the end, so typing 6 in inches never becomes 60
+   if(av!=null&&n.tagName==='INPUT'){n.value=av;try{n.setSelectionRange(av.length,av.length)}catch(e){}}}}},0);return}
  if(t.dataset&&t.dataset.c==='sex'){setTimeout(()=>{if(!S.cyTouched){S.cycleOn=cyDefault(t.value);S.cyAsked=1;save()}const x=document.getElementById('wzcy');if(x)x.checked=S.cyTouched?!!S.cycleOn:cyDefault(t.value);
   if(!S.welcomed&&wzStep===1)render()},0)}});
 // whatever setup ends with, save the period choice

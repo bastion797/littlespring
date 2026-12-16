@@ -46,7 +46,9 @@ function wzAboutExtra(){const S=st.settings,P=prof(),on=S.cyTouched?!!S.cycleOn:
 V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
  if(t.id==='wzcy'){S.cyTouched=1;S.cycleOn=t.checked;S.cyAsked=1;save();return}
  // during setup, refresh the calorie numbers when a detail changes (keeps focus on the field you moved to)
- if(t.dataset&&t.dataset.c&&t.dataset.c!=='sex'&&!S.welcomed&&wzStep===1){setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.c;render();if(k){const n=document.querySelector(`[data-c="${k}"]`);if(n)n.focus({preventScroll:true})}},0);return}
+ if(t.dataset&&t.dataset.c&&t.dataset.c!=='sex'&&!S.welcomed&&wzStep===1){setTimeout(()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.c,av=k&&a.tagName==='INPUT'?a.value:null;render();if(k){const n=document.querySelector(`[data-c="${k}"]`);if(n){n.focus({preventScroll:true});
+   // keep what's in the box you moved to (not a filled-in “0”) and put the cursor at the end, so typing 6 in inches never becomes 60
+   if(av!=null&&n.tagName==='INPUT'){n.value=av;try{n.setSelectionRange(av.length,av.length)}catch(e){}}}}},0);return}
  if(t.dataset&&t.dataset.c==='sex'){setTimeout(()=>{if(!S.cyTouched){S.cycleOn=cyDefault(t.value);S.cyAsked=1;save()}const x=document.getElementById('wzcy');if(x)x.checked=S.cyTouched?!!S.cycleOn:cyDefault(t.value);
   if(!S.welcomed&&wzStep===1)render()},0)}});
 // whatever setup ends with, save the period choice
