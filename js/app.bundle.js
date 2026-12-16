@@ -1613,7 +1613,7 @@ function foodScore1(n,i,q,ws){if(/[\u3040-\u30ff\u3400-\u9fff]/.test(q))return w
 function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='function')q=fold(q);if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
  const qa=aliasQ(q),wa=qa?qa.split(/[\s,]+/).filter(Boolean):null,OR=new Set(offRes||[]);
  const L=FOODS.map((f,i)=>({f,i,sc:Math.min(foodScore(f,i,q,ws),qa?foodScore(f,i,qa,wa):99)})).filter(x=>x.sc<99&&!OR.has(x.i)&&!foodHidden(x.f[0])).sort((a,b)=>a.sc-b.sc).slice(0,12);
- const more=q.length>=3?offHTML()+offStoreHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words and the store you pick are sent.</p>`:'';
+ const more=q.length>=3?offHTML()+offStoreHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words, the store you pick and the app’s language are sent.</p>`:'';
  return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
 V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null;$('#fdres').innerHTML=foodResults(ev.target.value);if(!window.THRIVE_FOODS2)loadBigFoods().then(()=>{const q=$('#fdq');if(q&&q.value)$('#fdres').innerHTML=foodResults(q.value)})}});
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();render();toast(ev.target.value?'Auto-fill will plan meals that fit your way of eating':'Auto-fill will plan any meals')}});
@@ -2195,12 +2195,14 @@ function tidyEntry(e){if(!e||e.nm)return e;
 var ALIASQ=[['spring mix','mixed greens'],['mesclun','mixed greens'],['salad mix','mixed greens'],['baby greens','mixed greens'],['field greens','mixed greens'],['garbanzo','chickpeas'],['scallion','green onions'],['aubergine','eggplant'],['courgette','zucchini'],['capsicum','bell pepper'],['prawn','shrimp'],['mozzarella pearls','mozzarella'],['mozz','mozzarella'],['evoo','olive oil'],['pb','peanut butter'],['oj','orange juice'],['greek yoghurt','greek yogurt'],['yoghurt','yogurt'],['ground chicken','chicken, ground'],['chicken thighs','chicken thigh'],['chicken thigh','chicken, thigh']];
 var aliasQ=q=>{q=String(q).toLowerCase();for(const[a,b]of ALIASQ)if(q.includes(a))return q.replace(a,b);return null};
 var offBusy=false,offLast=0,offRes=null;
-/* stores you can narrow the online search to (Open Food Facts store tags; US products only when a store is picked) */
+/* stores you can narrow the online search to (Open Food Facts store tags; in English, US products only when a store is picked) */
 var OFFSTORES=[['walmart','Walmart'],['costco','Costco'],['trader-joe-s','Trader Joe’s'],['whole-foods','Whole Foods'],['target','Target'],['kroger','Kroger'],['aldi','Aldi'],['lidl','Lidl'],['wegmans','Wegmans'],['shoprite','ShopRite'],['stop-shop','Stop & Shop'],['safeway','Safeway'],['meijer','Meijer'],['h-e-b','H-E-B'],['publix','Publix'],['sam-s-club','Sam’s Club'],['amazon','Amazon'],['7-eleven','7-Eleven']];
 var offStore=()=>{const v=(st.settings||{}).offStore||'';return OFFSTORES.some(x=>x[0]===v)?v:''};
 var offStoreName=v=>(OFFSTORES.find(x=>x[0]===v)||[,''])[1];
 function offStoreHTML(){const v=offStore();return`<label class="lab" for="offstore" style="display:block;margin:10px 0 4px">Store</label><select id="offstore" style="width:100%"><option value="">Any store</option>${OFFSTORES.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`}
-function offFood(p){const N=p.nutriments||{};let k100=+N['energy-kcal_100g'];if(!(k100>=0)&&+N.energy_100g>0)k100=+N.energy_100g/4.184;if(!(k100>=0))return null;
+/* the app's language for Open Food Facts: search and names in that language first, English as a fallback */
+var offLang=()=>{const l=typeof appLang==='function'?appLang():'en';return /^[a-z]{2}$/.test(l)?l:'en'};
+function offFood(p){const N=p.nutriments||{},L=offLang();if(L!=='en'&&p['product_name_'+L])p={...p,product_name:p['product_name_'+L]};let k100=+N['energy-kcal_100g'];if(!(k100>=0)&&+N.energy_100g>0)k100=+N.energy_100g/4.184;if(!(k100>=0))return null;
  const pr100=+N.proteins_100g||0,name=cleanName(String([p.brands&&String(p.brands).split(',')[0].trim(),p.product_name].filter(Boolean).join(' ')).replace(/\s+/g,' ').trim().slice(0,90));if(!name)return null;
  const sq=+p.serving_quantity,ss=String(p.serving_size||'').replace(/\s+/g,' ').trim().slice(0,40);
  const g=sq>0&&sq<2000?sq:100,por=sq>0&&ss?ss.replace(/\s*\(.*\)\s*$/,'')||ss:'100 g';
@@ -2209,10 +2211,10 @@ function offFood(p){const N=p.nutriments||{};let k100=+N['energy-kcal_100g'];if(
  return[name,/^\d/.test(por)?por:'1 serving',Math.round(k100*g/100),Math.round(pr100*g/10)/10,'Pantry',g,0,nut]}
 async function offSearch(q){q=String(q||'').trim();if(q.length<2||offBusy)return;const now=Date.now();if(now-offLast<6500){toast('One moment, then try again');return}offLast=now;offBusy=true;
  const r=$('#fdres');if(r)r.innerHTML='<p class="lab" style="margin:8px 0">Searching packaged foods online…</p>';
- const F='code,product_name,brands,nutriments,serving_size,serving_quantity',S=offStore();let hits=[],busy=false;
- const legacy=async n=>{try{const x=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size='+n+'&search_terms='+encodeURIComponent(q)+(S?'&tagtype_0=stores&tag_contains_0=contains&tag_0='+S+'&tagtype_1=countries&tag_contains_1=contains&tag_1=united-states':'')+'&fields='+F);if(x.ok){const j=await x.json();hits=j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}};
+ const L=offLang(),F='code,product_name,brands,nutriments,serving_size,serving_quantity'+(L!=='en'?',product_name_'+L:''),S=offStore();let hits=[],busy=false;
+ const legacy=async n=>{try{const x=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size='+n+'&search_terms='+encodeURIComponent(q)+'&lc='+L+(S?'&tagtype_0=stores&tag_contains_0=contains&tag_0='+S+(L==='en'?'&tagtype_1=countries&tag_contains_1=contains&tag_1=united-states':''):'')+'&fields='+F);if(x.ok){const j=await x.json();hits=j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}};
  if(S)await legacy(20);
- else{try{const x=await fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=12&langs=en&fields='+F);if(x.ok){const j=await x.json();hits=j.hits||j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}
+ else{try{const x=await fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=12&langs='+(L==='en'?'en':L+',en')+'&boost_phrase=true&fields='+F);if(x.ok){const j=await x.json();hits=j.hits||j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}
   if(!hits.length)await legacy(12)}
  offRes=null;if(!hits.length&&busy&&navigator.onLine)toast('The food database is busy. Try again in a minute.')
  offBusy=false;const seen=new Set();offRes=[];
@@ -4718,6 +4720,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.5','2026-12-16','Food search in your language',['Searching packaged foods online now looks in your language first, so French, German, Spanish, Portuguese, Chinese and Japanese products are easier to find, and they show their name in your language when Open Food Facts has it','Picking a store like Lidl or Aldi no longer limits the online search to US products when the app isn’t in English']],
  ['14.4','2026-12-16','Clearer privacy',['A new, fuller privacy policy lists everything that ever leaves your phone, in all seven languages. Find it in Me › Your data and privacy.','A consumer health data notice for Washington, Nevada and Connecticut: your health data stays on your device and is never sold or shared.','Lab results and blood pressure use plainer words, like “Above the usual range”, instead of medical terms.','Getting ready for Google Play: the Play version will get its updates from the Play Store.']],
  ['14.3','2026-12-16','Height and typing fixes',['Setup: typing your height in feet and inches now saves the right height. Before, 5 ft 6 in could turn into 10 ft and give you far too many calories. If your calories looked high, check your height in Me › Goals and calories.','Me › Goals and calories: tapping the next box after typing keeps the keyboard up and your cursor in that box.','Portuguese: the Add button in Add food no longer gets squeezed next to Scan barcode.']],
  ['14.2','2026-12-16','Honest about translations',['Settings now says when a language was translated by AI and hasn’t been checked by a native speaker yet.','A new Report a translation button (and a Translation choice in feedback) lets you tell us what reads oddly and what it should say.','The first language screen mentions it too.']],
@@ -5456,7 +5459,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.4',APP_NOTE='Clearer privacy';
+var APP_VER='14.5',APP_NOTE='Food search in your language';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7042,7 +7045,7 @@ var PRIV=[
  ['hub','👟','Steps and imported health data','Steps, heart rate and data from your phone or other apps',()=>Object.keys((st.hub||{}).steps||{}).length,o=>({hub:o.hub}),()=>{st.hub={steps:{},hr:{},src:{}}}],
  ['meals','🍳','Meal plans, recipes and groceries','Your plans, own recipes, grocery list, pantry and receipts',()=>(st.recipes||[]).length+Object.keys(st.mealPlan||{}).length+(st.grocery||[]).length,o=>({mealPlan:o.mealPlan,recipes:o.recipes,grocery:o.grocery,receipts:o.receipts,meals:o.meals}),()=>{st.mealPlan={};st.recipes=[];st.grocery=[];st.receipts=[];st.meals=[]}],
  ['garden','🌱','Garden, badges and goals','Garden items, badge history, goals with dates',()=>(st.settings.badgeLog||[]).length+goals2().length,o=>({garden:o.garden,goals2:o.goals2,badgeLog:o.settings&&o.settings.badgeLog}),()=>{st.garden={};st.goals2=[];st.settings.badgeLog=[];st.settings.badgesGot=[]}]];
-function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one) is sent to Open Food Facts (a free public database). Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
+function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one, and the app’s language) is sent to Open Food Facts (a free public database). Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last 3 months used in Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);

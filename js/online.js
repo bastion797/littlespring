@@ -3,12 +3,14 @@
 const ALIASQ=[['spring mix','mixed greens'],['mesclun','mixed greens'],['salad mix','mixed greens'],['baby greens','mixed greens'],['field greens','mixed greens'],['garbanzo','chickpeas'],['scallion','green onions'],['aubergine','eggplant'],['courgette','zucchini'],['capsicum','bell pepper'],['prawn','shrimp'],['mozzarella pearls','mozzarella'],['mozz','mozzarella'],['evoo','olive oil'],['pb','peanut butter'],['oj','orange juice'],['greek yoghurt','greek yogurt'],['yoghurt','yogurt'],['ground chicken','chicken, ground'],['chicken thighs','chicken thigh'],['chicken thigh','chicken, thigh']];
 const aliasQ=q=>{q=String(q).toLowerCase();for(const[a,b]of ALIASQ)if(q.includes(a))return q.replace(a,b);return null};
 let offBusy=false,offLast=0,offRes=null;
-/* stores you can narrow the online search to (Open Food Facts store tags; US products only when a store is picked) */
+/* stores you can narrow the online search to (Open Food Facts store tags; in English, US products only when a store is picked) */
 const OFFSTORES=[['walmart','Walmart'],['costco','Costco'],['trader-joe-s','Trader Joe’s'],['whole-foods','Whole Foods'],['target','Target'],['kroger','Kroger'],['aldi','Aldi'],['lidl','Lidl'],['wegmans','Wegmans'],['shoprite','ShopRite'],['stop-shop','Stop & Shop'],['safeway','Safeway'],['meijer','Meijer'],['h-e-b','H-E-B'],['publix','Publix'],['sam-s-club','Sam’s Club'],['amazon','Amazon'],['7-eleven','7-Eleven']];
 const offStore=()=>{const v=(st.settings||{}).offStore||'';return OFFSTORES.some(x=>x[0]===v)?v:''};
 const offStoreName=v=>(OFFSTORES.find(x=>x[0]===v)||[,''])[1];
 function offStoreHTML(){const v=offStore();return`<label class="lab" for="offstore" style="display:block;margin:10px 0 4px">Store</label><select id="offstore" style="width:100%"><option value="">Any store</option>${OFFSTORES.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`}
-function offFood(p){const N=p.nutriments||{};let k100=+N['energy-kcal_100g'];if(!(k100>=0)&&+N.energy_100g>0)k100=+N.energy_100g/4.184;if(!(k100>=0))return null;
+/* the app's language for Open Food Facts: search and names in that language first, English as a fallback */
+const offLang=()=>{const l=typeof appLang==='function'?appLang():'en';return /^[a-z]{2}$/.test(l)?l:'en'};
+function offFood(p){const N=p.nutriments||{},L=offLang();if(L!=='en'&&p['product_name_'+L])p={...p,product_name:p['product_name_'+L]};let k100=+N['energy-kcal_100g'];if(!(k100>=0)&&+N.energy_100g>0)k100=+N.energy_100g/4.184;if(!(k100>=0))return null;
  const pr100=+N.proteins_100g||0,name=cleanName(String([p.brands&&String(p.brands).split(',')[0].trim(),p.product_name].filter(Boolean).join(' ')).replace(/\s+/g,' ').trim().slice(0,90));if(!name)return null;
  const sq=+p.serving_quantity,ss=String(p.serving_size||'').replace(/\s+/g,' ').trim().slice(0,40);
  const g=sq>0&&sq<2000?sq:100,por=sq>0&&ss?ss.replace(/\s*\(.*\)\s*$/,'')||ss:'100 g';
@@ -17,10 +19,10 @@ function offFood(p){const N=p.nutriments||{};let k100=+N['energy-kcal_100g'];if(
  return[name,/^\d/.test(por)?por:'1 serving',Math.round(k100*g/100),Math.round(pr100*g/10)/10,'Pantry',g,0,nut]}
 async function offSearch(q){q=String(q||'').trim();if(q.length<2||offBusy)return;const now=Date.now();if(now-offLast<6500){toast('One moment, then try again');return}offLast=now;offBusy=true;
  const r=$('#fdres');if(r)r.innerHTML='<p class="lab" style="margin:8px 0">Searching packaged foods online…</p>';
- const F='code,product_name,brands,nutriments,serving_size,serving_quantity',S=offStore();let hits=[],busy=false;
- const legacy=async n=>{try{const x=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size='+n+'&search_terms='+encodeURIComponent(q)+(S?'&tagtype_0=stores&tag_contains_0=contains&tag_0='+S+'&tagtype_1=countries&tag_contains_1=contains&tag_1=united-states':'')+'&fields='+F);if(x.ok){const j=await x.json();hits=j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}};
+ const L=offLang(),F='code,product_name,brands,nutriments,serving_size,serving_quantity'+(L!=='en'?',product_name_'+L:''),S=offStore();let hits=[],busy=false;
+ const legacy=async n=>{try{const x=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size='+n+'&search_terms='+encodeURIComponent(q)+'&lc='+L+(S?'&tagtype_0=stores&tag_contains_0=contains&tag_0='+S+(L==='en'?'&tagtype_1=countries&tag_contains_1=contains&tag_1=united-states':''):'')+'&fields='+F);if(x.ok){const j=await x.json();hits=j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}};
  if(S)await legacy(20);
- else{try{const x=await fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=12&langs=en&fields='+F);if(x.ok){const j=await x.json();hits=j.hits||j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}
+ else{try{const x=await fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=12&langs='+(L==='en'?'en':L+',en')+'&boost_phrase=true&fields='+F);if(x.ok){const j=await x.json();hits=j.hits||j.products||[]}else if(x.status===503||x.status===429)busy=true}catch(e){}
   if(!hits.length)await legacy(12)}
  offRes=null;if(!hits.length&&busy&&navigator.onLine)toast('The food database is busy. Try again in a minute.')
  offBusy=false;const seen=new Set();offRes=[];

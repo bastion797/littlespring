@@ -1402,6 +1402,22 @@ def off_store(R, browser, base):
     R.check('only that store’s products are asked for', any('tag_0=trader-joe-s' in u for u in seen), seen[-1:] )
     R.check('results say which store they came from', ev("/at Trader Joe/.test(document.getElementById('fdres').innerText)&&/Greek Nonfat Yogurt/.test(document.getElementById('fdres').innerText)"))
     R.check('privacy page mentions the store', ev("/the store, if you pick one/.test(privOut.toString())"))
+    R.check('in English, a store search asks for US products', 'united-states' in (seen[-1] if seen else ''), seen[-1:])
+    # 14.3: the online search uses the app's language (it used to search English names only)
+    sal = []
+    def fake2(route):
+        sal.append(route.request.url)
+        body = '{"hits":[{"code":"2","product_name":"Plain yogurt","product_name_fr":"Yaourt nature","brands":"Danone","serving_size":"125 g","serving_quantity":125,"nutriments":{"energy-kcal_100g":60,"proteins_100g":4}}]}'
+        route.fulfill(status=200, content_type='application/json', body=body)
+    pg.unroute('**search.openfoodfacts.org/**'); pg.route('**search.openfoodfacts.org/**', fake2)
+    ev("(()=>{st.settings.lang='fr';const s=document.getElementById('offstore');s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(200)
+    ev("offLast=0;offSearch('yaourt')"); pg.wait_for_timeout(800)
+    R.check('in French, the online search looks in French names first', any('langs=fr,en' in u and 'product_name_fr' in u for u in sal), sal[-1:])
+    R.check('in French, products show their French name', ev("/Danone Yaourt nature/.test(document.getElementById('fdres').innerText)"))
+    ev("(()=>{const s=document.getElementById('offstore');s.value='lidl';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(200)
+    ev("offLast=0;offSearch('yaourt')"); pg.wait_for_timeout(800)
+    R.check('in French, a store search is not limited to US products', bool(seen) and 'tag_0=lidl' in seen[-1] and 'united-states' not in seen[-1] and 'lc=fr' in seen[-1], seen[-1:])
+    ev("st.settings.lang='en'")
     R.check('no errors', not errs, errs); ctx.close()
 
 
