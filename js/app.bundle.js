@@ -5781,7 +5781,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#qa [data-sp=feedback
 
 var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
-var I18N_READY=['en','es','pt','fr','de'];
+var I18N_READY=['en','es','pt','fr','de','zh'];
 var langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 var I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
