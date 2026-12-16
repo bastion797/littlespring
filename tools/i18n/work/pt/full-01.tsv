@@ -1,0 +1,699 @@
+696	Rotini com tofu, espinafre, alho e feijão-branco
+697	Frango com limão e ervas, brócolis e batata-doce na assadeira
+698	Sobrecoxa de frango com páprica defumada, brócolis e batata-doce na assadeira
+699	Porco com alho e parmesão, brócolis e batata-doce na assadeira
+700	Salmão à italiana com brócolis e batata-doce na assadeira
+701	Camarão cajun com brócolis e batata-doce na assadeira
+702	Bacalhau fresco com mel e mostarda, brócolis e batata-doce na assadeira
+703	Tofu com limão e ervas, brócolis e batata-doce na assadeira
+704	Grão-de-bico com páprica defumada, brócolis e batata-doce na assadeira
+705	Frango à italiana com couve-de-bruxelas e abóbora na assadeira
+706	Sobrecoxa de frango cajun com couve-de-bruxelas e abóbora na assadeira
+707	Porco com mel e mostarda, couve-de-bruxelas e abóbora na assadeira
+708	Salmão com limão e ervas, couve-de-bruxelas e abóbora na assadeira
+709	Camarão com páprica defumada, couve-de-bruxelas e abóbora na assadeira
+710	Bacalhau fresco com alho e parmesão, couve-de-bruxelas e abóbora na assadeira
+711	Tofu à italiana com couve-de-bruxelas e abóbora na assadeira
+712	Grão-de-bico cajun com couve-de-bruxelas e abóbora na assadeira
+713	Frango com limão e ervas, pimentões e cebolas na assadeira
+714	Sobrecoxa de frango com páprica defumada, pimentões e cebolas na assadeira
+715	Porco com alho e parmesão, pimentões e cebolas na assadeira
+716	Salmão à italiana com pimentões e cebolas na assadeira
+717	Camarão cajun com pimentões e cebolas na assadeira
+718	Bacalhau fresco com mel e mostarda, pimentões e cebolas na assadeira
+719	Tofu com limão e ervas, pimentões e cebolas na assadeira
+720	Grão-de-bico com páprica defumada, pimentões e cebolas na assadeira
+721	Frango à italiana com vagem e batatas na assadeira
+722	Sobrecoxa de frango cajun com vagem e batatas na assadeira
+723	Porco com mel e mostarda, vagem e batatas na assadeira
+724	Salmão com limão e ervas, vagem e batatas na assadeira
+725	Camarão com páprica defumada, vagem e batatas na assadeira
+726	Bacalhau fresco com alho e parmesão, vagem e batatas na assadeira
+727	Tofu à italiana com vagem e batatas na assadeira
+728	Grão-de-bico cajun com vagem e batatas na assadeira
+729	Frango com limão e ervas, abobrinha e tomates na assadeira
+730	Sobrecoxa de frango com páprica defumada, abobrinha e tomates na assadeira
+731	Porco com alho e parmesão, abobrinha e tomates na assadeira
+732	Salmão à italiana com abobrinha e tomates na assadeira
+733	Camarão cajun com abobrinha e tomates na assadeira
+734	Bacalhau fresco com mel e mostarda, abobrinha e tomates na assadeira
+735	Tofu com limão e ervas, abobrinha e tomates na assadeira
+736	Grão-de-bico com páprica defumada, abobrinha e tomates na assadeira
+737	Frango à italiana com couve-flor e cenouras na assadeira
+738	Sobrecoxa de frango cajun com couve-flor e cenouras na assadeira
+739	Porco com mel e mostarda, couve-flor e cenouras na assadeira
+740	Salmão com limão e ervas, couve-flor e cenouras na assadeira
+741	Camarão com páprica defumada, couve-flor e cenouras na assadeira
+742	Bacalhau fresco com alho e parmesão, couve-flor e cenouras na assadeira
+743	Tofu à italiana com couve-flor e cenouras na assadeira
+744	Grão-de-bico cajun com couve-flor e cenouras na assadeira
+745	Frango salteado com alho
+746	Sobrecoxa de frango salteada com alho
+747	Bife salteado com alho
+748	Porco salteado com alho
+749	Camarão salteado com alho
+750	Tofu salteado com alho
+751	Tempeh salteado com alho
+752	Carne salteada com alho
+753	Salmão salteado com alho
+754	Frango salteado com molho de pimenta doce
+755	Bife salteado com molho de pimenta doce
+756	Porco salteado com molho de pimenta doce
+757	Camarão salteado com molho de pimenta doce
+758	Tofu salteado com molho de pimenta doce
+759	Tempeh salteado com molho de pimenta doce
+760	Carne salteada com molho de pimenta doce
+761	Salmão salteado com molho de pimenta doce
+762	Frango salteado com pimenta-do-reino
+763	Sobrecoxa de frango salteada com pimenta-do-reino
+764	Bife salteado com pimenta-do-reino
+765	Camarão salteado com pimenta-do-reino
+766	Tofu salteado com pimenta-do-reino
+767	Tempeh salteado com pimenta-do-reino
+768	Carne salteada com pimenta-do-reino
+769	Salmão salteado com pimenta-do-reino
+770	Frango salteado kung pao
+771	Sobrecoxa de frango salteada kung pao
+772	Bife salteado kung pao
+773	Porco salteado kung pao
+774	Camarão salteado kung pao
+775	Tempeh salteado kung pao
+776	Carne salteada kung pao
+777	Frango salteado com castanha-de-caju
+778	Sobrecoxa de frango salteada com castanha-de-caju
+779	Bife salteado com castanha-de-caju
+780	Porco salteado com castanha-de-caju
+781	Camarão salteado com castanha-de-caju
+782	Tofu salteado com castanha-de-caju
+783	Tempeh salteado com castanha-de-caju
+784	Frango salteado Szechuan
+785	Bife salteado Szechuan
+786	Porco salteado Szechuan
+787	Camarão salteado Szechuan
+788	Tofu salteado Szechuan
+789	Tempeh salteado Szechuan
+790	Carne salteada Szechuan
+791	Frango salteado com gengibre e cebolinha
+792	Sobrecoxa de frango salteada com gengibre e cebolinha
+793	Bife salteado com gengibre e cebolinha
+794	Porco salteado com gengibre e cebolinha
+795	Tofu salteado com gengibre e cebolinha
+796	Tempeh salteado com gengibre e cebolinha
+797	Carne salteada com gengibre e cebolinha
+798	Salmão salteado com gengibre e cebolinha
+799	Frango salteado com laranja, mais leve
+800	Sobrecoxa de frango salteada com laranja, mais leve
+801	Bife salteado com laranja, mais leve
+802	Porco salteado com laranja, mais leve
+803	Camarão salteado com laranja, mais leve
+804	Tofu salteado com laranja, mais leve
+805	Sopa de legumes caprichada com frango e vagem
+806	Sopa de legumes com sobrecoxa de frango
+807	Sopa de legumes com peru
+808	Sopa de legumes com carne
+809	Sopa de legumes com tofu
+810	Sopa de legumes com grão-de-bico
+811	Sopa de legumes com lentilha
+812	Sopa de legumes com feijão preto
+813	Sopa de tortilha com frango e tomate assado no fogo
+814	Sopa de tortilha com peru
+815	Sopa de tortilha com camarão
+816	Sopa de tortilha com feijão preto
+817	Sopa de tortilha com bacalhau fresco
+818	Sopa de frango com feijão-branco e couve
+819	Sopa de sobrecoxa de frango com feijão-branco e couve
+820	Sopa de peru com feijão-branco e couve
+821	Sopa de carne com feijão-branco e couve
+822	Sopa de tofu com feijão-branco e couve
+823	Sopa de curry com coco e sobrecoxa de frango
+824	Sopa de curry com coco e camarão
+825	Sopa de curry com coco e tofu
+826	Sopa de curry com coco e grão-de-bico
+827	Sopa de curry com coco e lentilha
+828	Sopa de curry com coco e bacalhau fresco
+829	Sopa de macarrão com missô, gengibre e frango
+830	Sopa de macarrão com missô, gengibre e sobrecoxa de frango
+831	Sopa de macarrão com missô, gengibre e camarão
+832	Sopa de tomate e pimentão com frango
+833	Sopa de tomate e pimentão com peru
+834	Sopa de tomate e pimentão com carne
+835	Sopa de tomate e pimentão com camarão
+836	Sopa de tomate e pimentão com tofu
+837	Sopa de tomate e pimentão com grão-de-bico
+838	Sopa de tomate e pimentão com lentilha
+839	Sopa de tomate e pimentão com feijão preto
+840	Sopa de frango com limão e orzo
+841	Sopa de grão-de-bico com limão e orzo
+842	Sopa de lentilha com limão e orzo
+843	Chili de frango
+844	Chili de sobrecoxa de frango
+845	Chili de peru
+846	Chili de carne
+847	Chili de grão-de-bico
+848	Chili de lentilha
+849	Salada Caesar mais leve com frango
+850	Salada Caesar mais leve com salmão
+851	Salada Caesar mais leve com camarão
+852	Salada Caesar mais leve com bife
+853	Salada Caesar mais leve com tofu
+854	Salada Caesar mais leve com grão-de-bico
+855	Salada Caesar mais leve com sobrecoxa de frango
+856	Salada Cobb com frango
+857	Salada Cobb com salmão
+858	Salada Cobb com camarão
+859	Salada Cobb com bife
+860	Salada Cobb com sobrecoxa de frango
+861	Salada grega com salmão
+862	Salada grega com camarão
+863	Salada grega com bife
+864	Salada grega com tofu
+865	Salada grega com grão-de-bico
+866	Salada grega com peru
+867	Salada grega com sobrecoxa de frango
+868	Salada grega com tempeh
+869	Salada estilo Southwest com frango
+870	Salada estilo Southwest com camarão
+871	Salada estilo Southwest com bife
+872	Salada estilo Southwest com grão-de-bico
+873	Salada estilo Southwest com peru
+874	Salada estilo Southwest com sobrecoxa de frango
+875	Salada estilo Southwest com tempeh
+876	Salada asiática de gergelim com frango
+877	Salada asiática de gergelim com camarão
+878	Salada asiática de gergelim com tofu
+879	Salada asiática de gergelim com grão-de-bico
+880	Salada asiática de gergelim com peru
+881	Salada asiática de gergelim com sobrecoxa de frango
+882	Salada asiática de gergelim com tempeh
+883	Salada de espinafre e morango com salmão
+884	Salada de espinafre e morango com camarão
+885	Salada de espinafre e morango com bife
+886	Salada de espinafre e morango com tofu
+887	Salada de espinafre e morango com grão-de-bico
+888	Salada de espinafre e morango com ovo
+889	Salada de espinafre e morango com tempeh
+890	Salada de couve e maçã com frango
+891	Salada de couve e maçã com salmão
+892	Salada de couve e maçã com camarão
+893	Salada de couve e maçã com bife
+894	Salada de couve e maçã com grão-de-bico
+895	Salada de couve e maçã com ovo
+896	Salada de couve e maçã com sobrecoxa de frango
+897	Salada de couve e maçã com tempeh
+898	Salada de outono com frango
+899	Salada de outono com salmão
+900	Salada de outono com bife
+901	Salada de outono com tofu
+902	Salada de outono com grão-de-bico
+903	Salada de outono com ovo
+904	Salada de outono com sobrecoxa de frango
+905	Wraps club de frango
+906	Wraps club de peru
+907	Wraps club de bife
+908	Wraps de frango com homus e legumes
+909	Wraps de peru com homus e legumes
+910	Wraps de bife com homus e legumes
+911	Wraps de salmão com homus e legumes
+912	Wraps de tofu com homus e legumes
+913	Wraps de grão-de-bico com homus e legumes
+914	Wraps de camarão com homus e legumes
+915	Wraps de ovo com homus e legumes
+916	Wraps de frango com ranch
+917	Wraps de peru com ranch
+918	Wraps de bife com ranch
+919	Wraps de grão-de-bico com ranch
+920	Wraps de camarão com ranch
+921	Wraps de ovo com ranch
+922	Pitas gregas de frango
+923	Pitas gregas de bife
+924	Pitas gregas de salmão
+925	Pitas gregas de tofu
+926	Pitas gregas de grão-de-bico
+927	Pitas gregas de camarão
+928	Pitas gregas de ovo
+929	Sanduíches de frango ao pesto
+930	Sanduíches de bife ao pesto
+931	Sanduíches de tofu ao pesto
+932	Sanduíches de grão-de-bico ao pesto
+933	Sanduíches de camarão ao pesto
+934	Wraps de alface com frango
+935	Wraps de alface com peru
+936	Wraps de alface com bife
+937	Wraps de alface com salmão
+938	Wraps de alface com tofu
+939	Wraps de alface com camarão
+940	Mingau de aveia com mirtilo e pasta de amendoim
+941	Overnight oats de mirtilo com pasta de amendoim
+942	Overnight oats de mirtilo com amêndoas
+943	Overnight oats de mirtilo com iogurte grego
+944	Overnight oats de mirtilo com proteína
+945	Overnight oats de mirtilo com nozes
+946	Overnight oats de mirtilo com chia
+947	Overnight oats de banana com pasta de amendoim
+948	Overnight oats de banana com amêndoas
+949	Overnight oats de banana com iogurte grego
+950	Overnight oats de banana com proteína
+951	Overnight oats de banana com nozes
+952	Overnight oats de banana com chia
+953	Overnight oats de maçã e canela com pasta de amendoim
+954	Overnight oats de maçã e canela com amêndoas
+955	Overnight oats de maçã e canela com iogurte grego
+956	Overnight oats de maçã e canela com proteína
+957	Overnight oats de maçã e canela com nozes
+958	Overnight oats de maçã e canela com chia
+959	Overnight oats de morango com pasta de amendoim
+960	Overnight oats de morango com amêndoas
+961	Overnight oats de morango com iogurte grego
+962	Overnight oats de morango com proteína
+963	Overnight oats de morango com nozes
+964	Overnight oats de morango com chia
+965	Overnight oats de pêssego com pasta de amendoim
+966	Overnight oats de pêssego com amêndoas
+967	Overnight oats de pêssego com iogurte grego
+968	Overnight oats de pêssego com proteína
+969	Overnight oats de pêssego com nozes
+970	Overnight oats de pêssego com chia
+971	Mingau de aveia com framboesa e pasta de amendoim
+972	Mingau de aveia com framboesa e amêndoas
+973	Mingau de aveia com framboesa e iogurte grego
+974	Mingau de aveia com framboesa e proteína
+975	Mingau de aveia com framboesa e nozes
+976	Mingau de aveia com framboesa e chia
+977	Mingau de aveia com cereja e pasta de amendoim
+978	Mingau de aveia com cereja e amêndoas
+979	Mingau de aveia com cereja e iogurte grego
+980	Mingau de aveia com cereja e proteína
+981	Mingau de aveia com cereja e nozes
+982	Mingau de aveia com cereja e chia
+983	Mingau de aveia com manga e pasta de amendoim
+984	Mingau de aveia com manga e amêndoas
+985	Mingau de aveia com manga e iogurte grego
+986	Mingau de aveia com manga e proteína
+987	Mingau de aveia com manga e nozes
+988	Mingau de aveia com manga e chia
+989	Mingau de aveia com especiarias de abóbora e pasta de amendoim
+990	Mingau de aveia com especiarias de abóbora e amêndoas
+991	Mingau de aveia com especiarias de abóbora e iogurte grego
+992	Mingau de aveia com especiarias de abóbora e proteína
+993	Mingau de aveia com especiarias de abóbora e nozes
+994	Mingau de aveia com especiarias de abóbora e chia
+995	Mingau de aveia com pera, gengibre e pasta de amendoim
+996	Mingau de aveia com pera, gengibre e amêndoas
+997	Mingau de aveia com pera, gengibre e iogurte grego
+998	Mingau de aveia com pera, gengibre e proteína
+999	Mingau de aveia com pera, gengibre e nozes
+1000	Mingau de aveia com pera, gengibre e chia
+1001	Shake de proteína com frutas vermelhas
+1002	Smoothie de iogurte com frutas vermelhas
+1003	Smoothie de soja com frutas vermelhas
+1004	Smoothie de kefir com frutas vermelhas
+1005	Shake de proteína tropical
+1006	Smoothie de iogurte tropical
+1007	Smoothie de soja tropical
+1008	Smoothie de kefir tropical
+1009	Shake de proteína com pasta de amendoim e banana
+1010	Smoothie de iogurte com pasta de amendoim e banana
+1011	Smoothie de soja com pasta de amendoim e banana
+1012	Smoothie de kefir com pasta de amendoim e banana
+1013	Shake de proteína com chocolate e cereja
+1014	Smoothie de iogurte com chocolate e cereja
+1015	Smoothie de soja com chocolate e cereja
+1016	Smoothie de kefir com chocolate e cereja
+1017	Shake de proteína verde
+1018	Smoothie verde de iogurte
+1019	Smoothie verde de soja
+1020	Smoothie verde de kefir
+1021	Shake de proteína com morango e banana
+1022	Smoothie de iogurte com morango e banana
+1023	Smoothie de soja com morango e banana
+1024	Smoothie de kefir com morango e banana
+1025	Shake de proteína sabor torta de pêssego
+1026	Smoothie de iogurte sabor torta de pêssego
+1027	Smoothie de soja sabor torta de pêssego
+1028	Smoothie de kefir sabor torta de pêssego
+1029	Shake de proteína sabor mocha
+1030	Smoothie de iogurte sabor mocha
+1031	Smoothie de soja sabor mocha
+1032	Smoothie de kefir sabor mocha
+1033	Shake de proteína sabor muffin de mirtilo
+1034	Smoothie de iogurte sabor muffin de mirtilo
+1035	Smoothie de soja sabor muffin de mirtilo
+1036	Smoothie de kefir sabor muffin de mirtilo
+1037	Shake de proteína sabor torta de abóbora
+1038	Smoothie de iogurte sabor torta de abóbora
+1039	Smoothie de soja sabor torta de abóbora
+1040	Smoothie de kefir sabor torta de abóbora
+1041	Omelete de espinafre e feta
+1042	Ovos mexidos com espinafre e feta
+1043	Muffins de clara com espinafre e feta
+1044	Omelete Denver
+1045	Ovos mexidos Denver
+1046	Muffins de ovo Denver
+1047	Omelete de cogumelos e queijo suíço
+1048	Ovos mexidos com cogumelos e queijo suíço
+1049	Muffins de ovo com cogumelos e queijo suíço
+1050	Omelete caprese
+1051	Ovos mexidos caprese
+1052	Muffins de ovo caprese
+1053	Omelete de legumes da horta
+1054	Ovos mexidos com legumes da horta
+1055	Muffins de ovo com legumes da horta
+1056	Omelete de linguiça de frango e pimentão
+1057	Ovos mexidos com linguiça de frango e pimentão
+1058	Muffins de ovo com linguiça de frango e pimentão
+1059	Omelete de salmão defumado e endro
+1060	Ovos mexidos com salmão defumado e endro
+1061	Muffins de ovo com salmão defumado e endro
+1062	Omelete de brócolis e cheddar
+1063	Ovos mexidos com brócolis e cheddar
+1064	Muffins de ovo com brócolis e cheddar
+1065	Omelete estilo Southwest
+1066	Ovos mexidos estilo Southwest
+1067	Muffins de ovo estilo Southwest
+1068	Omelete de couve e queijo de cabra
+1069	Ovos mexidos com couve e queijo de cabra
+1070	Muffins de ovo com couve e queijo de cabra
+1071	Omelete de bacon de peru e tomate
+1072	Ovos mexidos com bacon de peru e tomate
+1073	Muffins de ovo com bacon de peru e tomate
+1074	Omelete de aspargos e parmesão
+1075	Ovos mexidos com aspargos e parmesão
+1076	Muffins de ovo com aspargos e parmesão
+1077	Torrada de fermentação natural com abacate e ovo
+1078	Torrada com ricota e frutas vermelhas
+1079	Torrada com pasta de amendoim e banana
+1080	Torrada com salmão defumado
+1081	Torrada com cottage e tomate
+1082	Torrada com homus e pepino
+1083	Torrada com pasta de amêndoas e maçã
+1084	Torrada com ovo e queijo
+1085	Torrada com feijão amassado e abacate
+1086	Torrada com atum e abacate
+1087	Torrada caprese
+1088	Torrada com cogumelos e alho
+1089	Parfait de iogurte com frutas vermelhas
+1090	Bowl de iogurte com chia e frutas vermelhas
+1091	Parfait de iogurte tropical
+1092	Bowl de iogurte com chia tropical
+1093	Parfait de iogurte sabor torta de maçã
+1094	Bowl de iogurte com chia sabor torta de maçã
+1095	Parfait de iogurte com pasta de amendoim e geleia
+1096	Bowl de iogurte com chia, pasta de amendoim e geleia
+1097	Parfait de iogurte com chocolate e cereja
+1098	Bowl de iogurte com chia, chocolate e cereja
+1099	Parfait de iogurte com limão e mirtilo
+1100	Bowl de iogurte com chia, limão e mirtilo
+1101	Parfait de iogurte com banana e nozes
+1102	Bowl de iogurte com chia, banana e nozes
+1103	Parfait de iogurte sabor cobbler de pêssego
+1104	Bowl de iogurte com chia sabor cobbler de pêssego
+1105	Bolinhas energéticas de pasta de amendoim com gotas de chocolate
+1106	Bolinhas energéticas de coco e amêndoas
+1107	Bolinhas energéticas de aveia e uva-passa
+1108	Bolinhas energéticas de limão e castanha-de-caju
+1109	Bolinhas energéticas de brownie
+1110	Bolinhas energéticas de pasta de amendoim e geleia
+1111	Bolinhas energéticas de pão de mel
+1112	Bolinhas energéticas de matcha
+1113	Homus clássico com legumes
+1114	Homus de pimentão vermelho assado com legumes
+1115	Homus de alho assado com legumes
+1116	Homus de beterraba com legumes
+1117	Homus de jalapeño e coentro com legumes
+1118	Homus de tomate seco com legumes
+1119	Homus de edamame com legumes
+1120	Pasta de feijão-branco com alecrim e legumes
+1121	Enroladinhos de presunto e queijo
+1122	Copinhos de pepino com cottage
+1123	Pasta de iogurte com canela e maçã
+1124	Salsão com pasta de amendoim e uva-passa
+1125	Espetinhos caprese
+1126	Pera com gouda
+1127	Edamame com chili e limão
+1128	Enroladinhos de peru com picles
+1129	Chocolate amargo e amêndoas
+1130	Maçã e cheddar
+1131	Salada de atum com biscoitos integrais
+1132	Cottage com pêssegos
+1133	Bowl de iogurte com pasta de amendoim
+1134	Amêndoas assadas com alecrim
+1135	Bolinhas congeladas de banana com pasta de amendoim
+1136	Snacks de alga e edamame
+1137	Cookies de aveia e uva-passa
+1138	Cookies snickerdoodle
+1139	Cookies de pasta de amendoim
+1140	Cookies de chocolate duplo
+1141	Cookies de chocolate branco e macadâmia
+1142	Cookies de açúcar com cobertura
+1143	Cookies de M&M
+1144	Cookies macios de gengibre e melaço
+1145	Muffins de mirtilo estilo padaria
+1146	Muffins com gotas de chocolate estilo padaria
+1147	Muffins de banana e nozes estilo padaria
+1148	Muffins de limão e semente de papoula estilo padaria
+1149	Muffins de canela com farofa doce estilo padaria
+1150	Muffins com especiarias de abóbora estilo padaria
+1151	Muffins de chocolate duplo estilo padaria
+1152	Muffins de maçã e canela estilo padaria
+1153	Pizza margherita
+1154	Pizza suprema
+1155	Pizza de frango barbecue
+1156	Pizza de frango Buffalo
+1157	Pizza havaiana
+1158	Pizza branca de alho
+1159	Pizza para os amantes de carne
+1160	Pizza de legumes
+1161	Cheeseburgers com bacon
+1162	Hambúrgueres de cogumelos e queijo suíço
+1163	Hambúrgueres barbecue com anéis de cebola
+1164	Patty melts
+1165	Smash burgers duplos
+1166	Hambúrgueres de jalapeño e pepper jack
+1167	Milkshake de baunilha
+1168	Milkshake de morango
+1169	Milkshake de cookies and cream
+1170	Milkshake de pasta de amendoim
+1171	Milkshake de menta com gotas de chocolate
+1172	Milkshake de caramelo salgado
+1173	Barrinhas de limão
+1174	Cheesecake clássico
+1175	Cobbler de pêssego
+1176	Barrinhas de arroz crocante
+1177	Bolo três leites
+1178	Bolinhas de churros assadas
+1179	Pudim de chocolate caseiro
+1180	Shortcake de morango
+1181	Bolo de cenoura com cobertura de cream cheese
+1182	Barrinhas de s’mores
+1183	Arroz frito com porco estilo delivery
+1184	Frango General Tso’s
+1185	Batatas fritas com bacon e queijo
+1186	Quesadilla clássica de queijo
+1187	Sloppy joes clássicos
+1188	Corn dogs caseiros
+1189	Macarrão Alfredo com frango gratinado
+1190	Torta de frango
+1191	Bolo de carne com purê de batata
+1192	Shepherd’s pie
+1193	Panquecas com bacon e ovos
+1194	Biscoito com linguiça, ovo e queijo
+1195	Asinhas de frango Buffalo fritas com queijo azul
+1196	Nachos supremos de frango
+1197	Queijo quente de muçarela com pesto
+1198	Sanduíches French dip
+1199	iogurte grego natural desnatado
+1200	frutas vermelhas
+1201	granola
+1202	mel
+1203	ovos
+1204	claras de ovo líquidas
+1205	espinafre baby
+1206	pimentão
+1207	azeite
+1208	pão integral
+1209	sal e pimenta
+1210	aveia em flocos
+1211	leite desnatado
+1212	iogurte grego natural
+1213	sementes de chia
+1214	banana
+1215	canela
+1216	banana madura
+1217	queijo cottage light
+1218	fermento em pó
+1219	spray de óleo
+1220	tortilhas integrais
+1221	feijão preto
+1222	cheddar ralado
+1223	salsa
+1224	leite de amêndoas sem açúcar
+1225	banana congelada
+1226	pasta de amendoim
+1227	feta esfarelado
+1228	leite
+1229	tomates-cereja
+1230	pepino
+1231	tempero everything bagel
+1232	abacate
+1233	pimenta calabresa em flocos
+1234	suco de limão
+1235	leite de soja sem açúcar
+1236	xarope de bordo
+1237	extrato de baunilha
+1238	tofu extrafirme
+1239	cúrcuma
+1240	bananas maduras
+1241	mirtilos
+1242	peru moído 93% magro
+1243	batatas-doces médias
+1244	cebola
+1245	páprica defumada
+1246	tomate triturado
+1247	alho
+1248	cominho em pó
+1249	páprica
+1250	whey ou proteína vegetal em pó
+1251	frutas vermelhas congeladas
+1252	tortilhas de milho
+1253	coentro
+1254	maçã
+1255	nozes picadas
+1256	bagel thin integral
+1257	cream cheese light
+1258	salmão defumado
+1259	alcaparras
+1260	cogumelos
+1261	tortilha integral
+1262	peito de frango
+1263	quinoa
+1264	brócolis
+1265	pimentões
+1266	cebola roxa
+1267	limão
+1268	alho em pó
+1269	peito de peru fatiado
+1270	homus
+1271	tomate
+1272	atum em água
+1273	maionese light
+1274	salsão
+1275	alface
+1276	lentilha seca
+1277	cenouras
+1278	tomate em cubos
+1279	caldo de legumes com pouco sódio
+1280	grão-de-bico
+1281	orégano seco
+1282	arroz integral
+1283	milho congelado
+1284	alface-romana
+1285	limão
+1286	tempero para taco
+1287	frango moído
+1288	castanhas-d’água
+1289	cebolinha
+1290	gengibre ralado
+1291	molho de soja com pouco sódio
+1292	molho hoisin
+1293	óleo de gergelim
+1294	alface-manteiga
+1295	pimentão vermelho
+1296	limões
+1297	feijão-branco
+1298	azeitonas kalamata
+1299	salsinha
+1300	alface-romana picada
+1301	parmesão ralado
+1302	mostarda Dijon
+1303	ovos cozidos
+1304	abobrinha
+1305	feijão cannellini
+1306	macarrão integral pequeno
+1307	couve
+1308	tempero italiano
+1309	tomate em cubos com pimenta
+1310	caldo de frango com pouco sódio
+1311	pimenta em pó
+1312	batata-doce grande
+1313	tahine
+1314	mix de folhas verdes
+1315	vinagre balsâmico
+1316	camarão cozido
+1317	rotini integral
+1318	pesto de manjericão
+1319	bolinhas de muçarela
+1320	pão pita integral
+1321	cenoura ralada
+1322	ovo cozido
+1323	bacon de peru
+1324	queijo azul esfarelado
+1325	vinagrete light
+1326	macarrão soba
+1327	edamame sem casca
+1328	cenoura
+1329	vinagre de arroz
+1330	gergelim
+1331	arroz integral cozido (frio)
+1332	ervilhas e cenouras congeladas
+1333	filés de salmão (5 oz cada)
+1334	batatas baby
+1335	feijão vermelho
+1336	caldo com pouco sódio
+1337	legumes congelados para saltear
+1338	amido de milho
+1339	carne moída 93% magra
+1340	alface picada
+1341	pico de gallo
+1342	camarão cru, descascado
+1343	espaguete integral
+1344	sobrecoxas de frango sem osso e sem pele
+1345	vagem
+1346	leite de coco light
+1347	pasta de curry
+1348	floretes de brócolis
+1349	ovo
+1350	farinha de rosca integral
+1351	molho marinara
+1352	abóbora-espaguete grande
+1353	limões-sicilianos
+1354	filés de bacalhau fresco (6 oz cada)
+1355	cuscuz marroquino integral
+1356	arroz integral cozido
+1357	muçarela ralada
+1358	tortilhas integrais pequenas
+1359	molho vermelho de enchilada
+1360	aspargos
+1361	tomilho seco
+1362	fraldinha
+1363	curry em pó
+1364	pães de hambúrguer integrais
+1365	mostarda
+1366	lombo de porco
+1367	maçãs
+1368	molho teriyaki
+1369	massa de lasanha integral
+1370	ricota semidesnatada
+1371	lentilha marrom seca
+1372	linguiças de frango pré-cozidas
+1373	couve-flor triturada
+1374	tempero cajun
+1375	macarrão de arroz
+1376	repolho ralado
+1377	sriracha
+1378	pimenta verde em cubos
+1379	filés de tilápia (6 oz cada)
+1380	ervilhas congeladas
+1381	manteiga
+1382	tempero de limão e pimenta
+1383	bife de alcatra
+1384	batatas-doces pequenas
+1385	mix de repolho para salada
+1386	minicenouras
+1387	tempero ranch
+1388	palitos de pepino e pimentão
+1389	edamame congelado na vagem
+1390	flor de sal
+1391	palito de picles de pepino com endro
+1392	linhaça moída
+1393	minigotas de chocolate amargo
+1394	pasta de amêndoas
