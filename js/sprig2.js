@@ -7,7 +7,7 @@ function sprigStage(){try{const g=growStage(progress().level);return{key:g[1].re
  // at night he keeps his growth stage and sleeps in it (nightcap and all), so Leafy stays Leafy after bedtime
  const night=typeof lsNight==='function'&&lsNight(),motion=!(typeof RM==='function'&&RM()),zz=night&&SPRIG_SLEEP.has(s.key);
  const src=zz?`img/art/anim-sleep-${s.key}${motion?'':'-poster'}.webp`:SPRIG_ANIM.has(s.key)?`img/art/anim-idle-${s.key}${night||!motion?'-poster':''}.webp`:`img/art/${s.img}.webp`;
- return h.replace('src="img/art/anim-idle.webp" alt="Sprig"',`src="${src}" alt="Sprig, ${esc(s.name.toLowerCase())}${night?', asleep':''}"`).replace('class="sprig-av"',`class="sprig-av stage-own stage-${s.key}${(SPRIG_ANIM.has(s.key)&&!night)||zz?'':' stage-still'}${night?' stage-night':''}"`)}}
+ return h.replace('src="img/art/anim-idle.webp" alt="Sprig"',`src="${src}" alt="Sprig, ${esc(I18N?t(s.name):s.name.toLowerCase())}${night?', '+esc(I18N?t('asleep'):'asleep'):''}"`).replace('class="sprig-av"',`class="sprig-av stage-own stage-${s.key}${(SPRIG_ANIM.has(s.key)&&!night)||zz?'':' stage-still'}${night?' stage-night':''}"`)}}
 // taps play Sprig's moves; at other growth stages he hops in his own look instead, so it doesn't change mid-tap
 {const _p=sprigPlay;sprigPlay=function(b,anim,ms){if(b&&b.classList.contains('stage-own')){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('hop'),700);return}return _p.apply(this,arguments)}}
 /* After the app opens (and after updates), quietly download the pictures you're about to see:

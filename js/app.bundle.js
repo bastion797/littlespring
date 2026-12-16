@@ -432,7 +432,7 @@ function vPlan(){
  <label class="f"><span>Counted as</span><select data-p="unit">${['reps','per side','sec','min'].map(o=>`<option ${o===e.unit?'selected':''}>${o}</option>`).join('')}</select></label></div>
  <div class="g3"><label class="f" style="grid-column:span 2"><span>Uses weights</span><select data-p="weighted"><option value="1" ${e.weighted?'selected':''}>Yes</option><option value="0" ${e.weighted?'':'selected'}>No, bodyweight</option></select></label>
  <label class="f"><span>Start (${u})</span><input data-p="w" inputmode="decimal" value="${esc(e.w)}"></label></div>
- <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue)}</textarea></label>
+ <label class="f"><span>Form cue</span><textarea data-p="cue">${esc(e.cue&&I18N?sayT(e.cue):e.cue)}</textarea></label>
  <div class="row"><button data-act="swap">Swap</button><button class="ghost" data-act="pprompt">GIF prompt</button><label class="btn ghost" style="background:none;color:var(--mut)">${PIC.cache[e.name]||BUNDLED[e.name]?'Replace GIF':'Add GIF'}<input type="file" accept="image/*,video/*" data-pic="${esc(e.name)}" hidden></label>${i<P.ex.length-1?`<button class="ghost" data-act="sspair" aria-pressed="${!!e.ss}">${e.ss?'⇄ Paired with next':'⇄ Pair with next'}</button>`:''}<button class="ghost" data-act="up" ${i?'':'disabled'}>Up</button><button class="ghost" data-act="down" ${i<P.ex.length-1?'':'disabled'}>Down</button><button class="ghost del" data-act="rmex">Remove</button></div></div>`).join('')}
  <div class="row" style="margin:8px 0 16px"><button data-act="browse">+ Add from library</button><button class="ghost" data-act="addcustom">+ Custom exercise</button></div>
  <button data-act="saverout" style="width:100%">Save this plan to My routines</button>
@@ -4768,6 +4768,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.14','2026-12-16','Small fixes from the app review',['Vegan meal plans no longer include honey: the Korean tofu and tempeh bowls use maple syrup instead.','Vegan soups now say vegetable broth, so the grocery list won’t lead you to chicken broth.','Exercise form tips on Train › Plan now show in your language until you change them.','A few labels in Chinese and Japanese are now translated, and Sprig’s picture description follows your language.']],
  ['14.13','2026-12-16','Updates arrive again',['Installed copies update and work offline again: since 14.9, one removed file stopped new versions from being saved on your device.','Opening the privacy policy or another page on the website no longer replaces the app’s offline copy.','New beta download page with install steps for Android, iPhone, iPad and computers, in English and Spanish.']],
  ['14.12','2026-12-16','Easier sync, almost ready',['Sync is getting an easier setup: sign in with Google and choose a passphrase, no GitHub tokens. It shows up in Me › Settings › Sync as soon as it’s switched on.','Your data is still encrypted on your device before it leaves, and Littlespring only gets its own hidden folder in your Google Drive, not your other files.','Already syncing with GitHub? You’ll get a Move to Google Drive button that keeps your passphrase.','The privacy pages explain Google Drive sync in all 7 languages.']],
  ['14.11','2026-12-16','A calmer start',['New here? Right after the welcome screen, pick what you want help with first. Only those parts show at the start, so the app feels calmer.','Setup skips the steps you don’t need, Getting started lists only what you picked, and Home leaves out cards for the rest.','Add more any time with one tap from the Want help with more? card on Home, or in Me › Settings › Choose what shows. Nothing is removed.','If you already use Littlespring, nothing changes for you.']],
@@ -5435,7 +5436,7 @@ function sprigStage(){try{const g=growStage(progress().level);return{key:g[1].re
  // at night he keeps his growth stage and sleeps in it (nightcap and all), so Leafy stays Leafy after bedtime
  const night=typeof lsNight==='function'&&lsNight(),motion=!(typeof RM==='function'&&RM()),zz=night&&SPRIG_SLEEP.has(s.key);
  const src=zz?`img/art/anim-sleep-${s.key}${motion?'':'-poster'}.webp`:SPRIG_ANIM.has(s.key)?`img/art/anim-idle-${s.key}${night||!motion?'-poster':''}.webp`:`img/art/${s.img}.webp`;
- return h.replace('src="img/art/anim-idle.webp" alt="Sprig"',`src="${src}" alt="Sprig, ${esc(s.name.toLowerCase())}${night?', asleep':''}"`).replace('class="sprig-av"',`class="sprig-av stage-own stage-${s.key}${(SPRIG_ANIM.has(s.key)&&!night)||zz?'':' stage-still'}${night?' stage-night':''}"`)}}
+ return h.replace('src="img/art/anim-idle.webp" alt="Sprig"',`src="${src}" alt="Sprig, ${esc(I18N?t(s.name):s.name.toLowerCase())}${night?', '+esc(I18N?t('asleep'):'asleep'):''}"`).replace('class="sprig-av"',`class="sprig-av stage-own stage-${s.key}${(SPRIG_ANIM.has(s.key)&&!night)||zz?'':' stage-still'}${night?' stage-night':''}"`)}}
 // taps play Sprig's moves; at other growth stages he hops in his own look instead, so it doesn't change mid-tap
 {const _p=sprigPlay;sprigPlay=function(b,anim,ms){if(b&&b.classList.contains('stage-own')){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove('hop'),700);return}return _p.apply(this,arguments)}}
 /* After the app opens (and after updates), quietly download the pictures you're about to see:
@@ -5625,7 +5626,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.13',APP_NOTE='Updates arrive again';
+var APP_VER='14.14',APP_NOTE='Small fixes from the app review';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
