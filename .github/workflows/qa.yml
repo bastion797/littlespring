@@ -47,3 +47,26 @@ jobs:
           name: qa-report
           path: tools/qa/out/
           retention-days: 14
+
+  # 15.0: the Android app carries its own copy of the web app and updates it from this list, so phones only get
+  # versions that passed QA. Published as the pre-release "web-update" (never "latest", which the APK updater uses).
+  web-update:
+    needs: qa
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Publish the app file list for the Android app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HEAD=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$HEAD" != "$GITHUB_SHA" ]; then echo "main has moved on to $HEAD; its own QA run publishes it."; exit 0; fi
+          python3 tools/webfiles.py manifest out
+          gh release view web-update >/dev/null 2>&1 || gh release create web-update --prerelease --latest=false --title "App files for the Android app" --notes "Used by the Android app to update its own copy of Littlespring. Nothing to download here: get the app from the latest android-N release."
+          gh release upload web-update out/web-files.json.gz out/web-version.json --clobber
+          cat out/web-version.json

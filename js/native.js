@@ -6,6 +6,9 @@ const NS={steps:null,info:null,upd:null,notif:null,nCount:0};
 // 14.4: the Google Play build adds "LittlespringPlay" to its user agent (.github/workflows/android-play.yml). Play only allows
 // updates through Play, so that build never looks for, offers or downloads app files; the GitHub APK keeps its own updater.
 const PLAYB=NATIVE&&/LittlespringPlay/.test(navigator.userAgent||'');if(PLAYB)NS.upd=false;
+// 15.0: the Android app (build 46+) carries its own copy of these files and serves them at the site root; older builds
+// load the live website under /littlespring/. LSAPK is true only in the new app.
+const LSAPK=NATIVE&&!/^\/littlespring(\/|$)/.test(location.pathname);
 const PLAYURL='https://play.google.com/store/apps/details?id=app.littlespring';
 
 /* ---------- steps from the phone's step sensor ---------- */
@@ -55,6 +58,23 @@ function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='grante
  return`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>🔔 Phone notifications</b>${on?`<button class="vbtn" data-act="natnoff" aria-pressed="true">On</button>`:`<button class="pri" data-act="natnon">Turn on</button>`}</div>
  <p class="lab" style="margin:6px 0 0">${on?`${NS.nCount} reminders scheduled: meds, wind-down, movement breaks and workout days, from your settings in Care and Habits. They update when you change those settings.`:'Get meds, bedtime, movement-break and workout reminders as real notifications, no calendar needed.'}</p>
  ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="notifHide" ${st.settings.notifHide!==false?'checked':''} style="width:22px;min-height:22px"> Keep reminders off the lock screen (they show once you unlock)</label>`:''}</div>`}
+
+/* ---------- 15.0: updates of the app's own files inside the Android app ----------
+   The phone downloads only the files that changed (after they passed QA on GitHub) and switches to them when you tap
+   Update or next open the app. If a new version doesn't start, it goes back to the last one that did (WebUpdate.java). */
+let natWebT=0;
+async function natWebCheck(manual){if(!LSAPK)return;if(manual&&!navigator.onLine){toast('You’re offline. Connect to the internet and try again.');return}
+ if(!manual&&Date.now()-natWebT<30*60e3)return;natWebT=Date.now();manual&&toast('Checking for updates…');
+ let r=null;try{r=await nat('LSWeb','check')}catch(e){}NS.web=r;
+ if(r&&r.pending){if(manual){natWebApply();return}const u=$('#upd');if(u&&u.hidden){u.hidden=false;$('#updB').onclick=()=>{u.hidden=true;updWithApp(null)}}return}
+ if(manual)toast(r&&r.error&&!r.checking?'Couldn’t reach the update server. Try again in a moment.':'You’re on the latest version ('+APP_VER+').')}
+async function natWebApply(){if(!LSAPK)return;toast('Updating…');try{const r=await nat('LSWeb','apply');if(!r||!r.ok)toast('You’re on the latest version ('+APP_VER+').')}catch(e){}}
+if(LSAPK){
+ // this version started: tell the phone, so it keeps it (a version that never gets here is rolled back)
+ setTimeout(()=>{if(window.__lsBundleOK||sessionStorage.getItem('ls_nobundle')==='1')nat('LSWeb','ready',{ver:APP_VER}).then(r=>{NS.web=r}).catch(()=>{})},1500);
+ // once: the old copy the website's service worker kept (the app used to load the live site) isn't used any more
+ setTimeout(async()=>{try{if(localStorage.getItem('ls_swgone'))return;const R=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(R.map(x=>x.unregister()));
+  const K=window.caches?await caches.keys():[];await Promise.all(K.filter(k=>/^littlespring-/.test(k)).map(k=>caches.delete(k)));localStorage.setItem('ls_swgone','1')}catch(e){}},5000)}
 
 /* ---------- app updates from GitHub releases ---------- */
 async function natCheckUpdate(manual,quiet){if(!NATIVE)return;if(PLAYB){NS.upd=false;if(manual&&!quiet)toast('Updates come through Google Play');return}try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;

@@ -42,9 +42,13 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StepsPlugin.class);
         registerPlugin(ExtrasPlugin.class);
         registerPlugin(DrivePlugin.class);   // 14.12: Google sign-in for Drive sync
+        registerPlugin(WebPlugin.class);
         // Google Play build only: the tip jar (TipPlugin is copied in by apply-native.js when LS_PLAY=1)
         try { registerPlugin(Class.forName("app.littlespring.TipPlugin").asSubclass(com.getcapacitor.Plugin.class)); } catch (Throwable ignored) {}
         super.onCreate(savedInstanceState);
+        // 15.0: the app's files come from inside the APK (plus small updates of changed files), not the live website
+        WebUpdate.init(this, getBridge());
+        getBridge().getWebView().postDelayed(() -> new Thread(WebUpdate::check).start(), 8000);
         EdgeToEdge.enable(this);
         // Make room for the keyboard exactly once. On Android 11+ we do it ourselves from the keyboard
         // insets, so the window must not also resize (that shrank the page twice and left an orange gap).
@@ -137,6 +141,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onPause() {
         super.onPause();
+        WebUpdate.resumed = false;
         // sounds are playing: keep the page running so they carry on in the background and with the screen off
         if (SoundService.running) {
             try { WebView w = (WebView) getBridge().getWebView(); w.onResume(); w.resumeTimers(); } catch (Exception ignored) {}
@@ -171,6 +176,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        WebUpdate.resumed = true;
+        // look for app file updates at most every 3 hours while the app is in use
+        long chk = WebUpdate.app != null ? WebUpdate.prefs().getLong("checked", 0) : 0;
+        if (chk > 0 && System.currentTimeMillis() - chk > 3 * 3600_000L) new Thread(WebUpdate::check).start();
         if (!lockOn()) {
             hideLock();
             return;

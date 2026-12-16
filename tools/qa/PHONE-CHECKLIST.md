@@ -78,3 +78,10 @@ Only once the Google setup is done (the Sync card shows *Sign in with Google*):
 - [ ] **Moving from GitHub.** If the phone used GitHub sync before: Move to Google Drive. It asks for Google once, keeps your passphrase, and says Sync now uses your Google Drive.
 
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.
+
+## New in 15.0 (build 47 or later): the app lives inside the Android app
+- [ ] **Everything is still there.** Install the new build over the old one and open it. Your garden, food log, habits, weigh-ins, photos, settings and sync are all exactly as before (the app keeps the same web address on the phone, so nothing moves).
+- [ ] **Opens offline.** Turn on airplane mode, close the app fully and open it again. It opens normally; log some water and a food.
+- [ ] **Big things online.** Still in airplane mode, search a store-brand grocery item or start a long soundscape: it may say it needs internet. Turn the internet back on, try again, then go offline: now it works offline too.
+- [ ] **Updates.** With internet on, wait for a newer version of the website (or check Me › About › Check for updates). The Update bar shows; tap it, and the app reloads on the new version with its What's new.
+- [ ] **Links and sharing.** Privacy policy, Help and share links open as before.

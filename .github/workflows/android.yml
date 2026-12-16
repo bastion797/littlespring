@@ -38,6 +38,8 @@ jobs:
       - name: Create and customize the Android project
         working-directory: native
         run: |
+          # 15.0: the app's own files go inside the APK (big online-only folders stay on the website)
+          python3 ../tools/webfiles.py copy web
           npm install --no-audit --no-fund
           npx cap add android
           VN="$(grep -o "APP_VER='[^']*'" ../js/app.js | cut -d"'" -f2) (build ${{ github.run_number }})"

@@ -1,10 +1,11 @@
 {
   "appId": "app.littlespring",
   "appName": "Littlespring",
-  "webDir": "www",
+  "webDir": "web",
   "server": {
-    "url": "https://bastion797.github.io/littlespring/",
-    "errorPath": "offline.html"
+    "hostname": "bastion797.github.io",
+    "androidScheme": "https",
+    "appStartPath": "/start.html"
   },
   "android": {
     "backgroundColor": "#FFF2E6"

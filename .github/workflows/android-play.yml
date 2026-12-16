@@ -49,6 +49,8 @@ jobs:
         env:
           LS_PLAY: '1'
         run: |
+          # 15.0: the app's own files go inside the APK (big online-only folders stay on the website)
+          python3 ../tools/webfiles.py copy web
           npm install --no-audit --no-fund
           npx cap add android
           # Play version codes start at 1000 so they never collide with the GitHub APK build numbers

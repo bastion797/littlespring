@@ -73,6 +73,7 @@ const waitActive=w=>new Promise(res=>{if(!w||w.state==='activated')return res();
 function reloadFresh(){location.replace(location.pathname+'?u='+Date.now()+location.hash)}
 async function applyUpdate(w){updating=true;toast('Updating…');try{w&&w.postMessage('skip')}catch(e){}await waitActive(w);reloadFresh()}
 async function checkUpdate(manual){
+ if(typeof LSAPK!=='undefined'&&LSAPK&&typeof natWebCheck==='function')return natWebCheck(manual);   // 15.0: the Android app updates its own copy
  if(!navigator.onLine){manual&&toast('You’re offline. Connect to the internet and try again.');return}
  const r=await getReg();if(!r){manual&&toast('Checking…');if(manual)setTimeout(reloadFresh,400);return}
  manual&&toast('Checking for updates…');
@@ -88,7 +89,7 @@ async function updWithApp(w){
  if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function'){try{await natCheckUpdate(true,true)}catch(e){}
   if(NS.upd&&await ask(updT('This update needs the new Android app too (build {n}). Download and install it now? Your data stays.').replace('{n}',NS.upd.b),updT('Download'))){
    toast(updT('Downloading. Open the file when it finishes to install.'));location.href=NS.upd.url;setTimeout(()=>{if(w)applyUpdate(w)},2500);return}}
- if(w)applyUpdate(w)}
+ if(w)applyUpdate(w);else if(typeof LSAPK!=='undefined'&&LSAPK&&typeof natWebApply==='function')natWebApply()}
 // One button checks everything: the Android app (if you're in it) and the app's pages.
 async function checkAllUpdates(){if(typeof NATIVE!=='undefined'&&NATIVE&&typeof natCheckUpdate==='function'){toast('Checking for updates…');await natCheckUpdate(true,true);
   if(NS.upd){if(await ask(`A new Android app is ready (build ${NS.upd.b}, you have ${NS.info&&NS.info.build||'an older one'}). Download and install it now? Your data stays.`,'Download')){toast('Downloading. Open the file when it finishes to install.');location.href=NS.upd.url}return}}
@@ -174,7 +175,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='14.14',APP_NOTE='Small fixes from the app review';
+const APP_VER='15.0',APP_NOTE='The Android app works offline';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -187,7 +188,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(autoBackup,1500);setTimeout(()=>loadBigFoods().then(()=>{if(tab==='food'&&!($('#fdq')||{}).value)render()}),1200);
 if(st.settings.ver!==APP_VER){const first=!st.settings.ver&&!sessions().length;if(!first&&st.settings.ver){st.settings.wnFrom=st.settings.ver;delete st.settings.wnSeen}st.settings.ver=APP_VER;save();if(!first)setTimeout(()=>toast('Updated to version '+APP_VER+'. See what’s new on Home.'),600)}
 picLoadAll().then(()=>{if(Object.keys(PIC.cache).length&&(tab==='library'||(tab==='workout'&&!draft)))render()});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// 15.0: the Android app carries its own files and updates them itself, so it needs no service worker
+if(!(typeof LSAPK!=='undefined'&&LSAPK)&&'serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* keyboard open → give the screen to what you're typing */
 (()=>{const vv=window.visualViewport,full=()=>Math.max(window.screen.height*.6,0);let base=window.innerHeight;

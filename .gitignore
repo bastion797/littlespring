@@ -7,3 +7,4 @@ __pycache__/
 # signing keys never go in the repo
 *.jks
 *.keystore
+native/web/
