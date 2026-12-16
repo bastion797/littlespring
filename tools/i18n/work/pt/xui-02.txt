@@ -1,0 +1,378 @@
+768	Idea: a small thing you usually take for granted
+769	If the trend stays flat for {n}-{n} weeks, small changes help: a few more steps, a bit more protein, a look at portions.
+770	If you drink, finishing earlier in the evening and drinking water alongside helps.
+771	Ignore it completely
+772	In a review of 7 studies, breaking up sitting with 2 to 5 minutes of light walking lowered blood sugar and insulin after meals. Walking worked better than just standing.
+773	In a sleep study, a large dose of caffeine (400 mg, about 2 to 3 cups of coffee) taken even 6 hours before bed cut sleep by more than an hour. People didn’t notice.
+774	In a well-known study, people repeated a new daily behavior after the same cue. On average it took 66 days to feel automatic, but it ranged from 18 to 254 days.
+775	In about {n} day
+776	In about {n} days
+777	In the Android app, everything Littlespring saves on your phone is encrypted with a key kept in the phone’s secure hardware. Sync and backups are encrypted with your passphrase, and medical records with their own passcode.
+778	In the US, call or text 988 to reach the 988 Suicide & Crisis Lifeline, any time, day or night. If you’re in danger, call 911.
+779	In the US, one standard drink has 14 grams of pure alcohol: 12 oz of regular beer, 5 oz of wine, or 1.5 oz of spirits. Many pours and cocktails are more than one.
+780	In the study, caffeine taken 6 hours before bed:
+781	In the week before your period you sleep about {n} h less than other weeks.
+782	In the week before your period you sleep about {n} h more than other weeks.
+783	Include
+784	Indian
+785	Ingredients
+786	Injured
+787	Inseparable
+788	Insurance
+789	Intervals
+790	Iron
+791	Iron · {n} XP en total
+792	Iron · {n} XP total
+793	Is 10,000 steps magic? Not quite. Here’s what the research found.
+794	It burns more calories
+795	It disrupts sleep in the second half of the night.
+796	It doesn’t have to be fast. An easy stroll counts.
+797	It fades
+798	It gives fast results
+799	It keeps growing
+800	It makes no difference
+801	It names the moment and the action.
+802	It starts gradually around 30 and speeds up later in life.
+803	It takes your body around {n} minutes to signal that you’ve eaten enough.
+804	It turns into real hunger
+805	It went from {n} to {n}
+806	It went up about 24%
+807	It {x}.
+808	Italian
+809	It’s as strict as possible
+810	It’s bedtime
+811	I’ll explore on my own
+812	I’ll show you around each page in about a minute. Or explore on your own, and you can ask Dewey for the tour any time.
+813	I’ll take a short walk
+814	I’m craving something
+815	I’m keeping {x} out of your meal plan.
+816	I’m stressed
+817	Jack-o’-lantern
+818	Japanese
+819	Jog
+820	Join
+821	Journal
+822	Journal: filters and pivotal moments
+823	Joyful
+824	Jungle
+825	Just do it again today; one miss barely matters
+826	Keep a habit 3+ days in a week
+827	Keep my weight the same
+828	Keeping a bottle where you can see it makes drinking more automatic.
+829	Kindness keeps people going.
+830	Kite
+831	Knees
+832	Korean
+833	Korean fried chicken
+834	Kung pao chicken
+835	LDL cholesterol (mg/dL)
+836	Lacto-vegetarian
+837	Lamb
+838	Large
+839	Largest
+840	Lasagna
+841	Last
+842	Last night was short. A gentle day may suit you better: gentle yoga or an easy walk still counts.
+843	Last one was
+844	Last week: {n}
+845	Last year
+846	Last: {x}
+847	Lasting change comes from habits you can live with.
+848	Late
+849	Late caffeine costs you about {n} minutes of sleep that night.
+850	Late meals
+851	Later
+852	Latin
+853	Legend
+854	Length
+855	Leptin helps tell your brain you’ve had enough. Ghrelin makes you hungry. In a study with two nights of short sleep, leptin dropped about 18% and ghrelin rose about 28%.
+856	Less
+857	Less: Amount
+858	Lessons
+859	Lessons you’ve read
+860	Let’s look back at how you grew.
+861	Let’s start simple. What’s your main food goal right now?
+862	Level set: {x}
+863	Level {n}
+864	Level {n} · badges
+865	Level {x} · {x}
+866	Light
+867	Lighter, more broken sleep later in the night
+868	Link a 3-minute meditation to something you already do, like brushing your teeth at night.
+869	List
+870	Littlespring’s calorie target is a starting estimate. Watch your 7-day average weight for a few weeks and adjust slowly.
+871	Lock
+872	Locked
+873	Locked after 3 minutes without a tap.
+874	Locking it up…
+875	Log
+876	Log a vital sign
+877	Log food on 7 days
+878	Log food on at least {n} of the last {n} days for an estimate ({n} so far).
+879	Log food on {n} different days in total
+880	Log food on {x} days
+881	Log last night here. Scroll down and tap <b>Edit</b> on a night to fix it.
+882	Log your first workout
+883	Log your mood {n} times in total
+884	Log your mood {x} times
+885	Log your sleep on {n} nights in total
+886	Log {n} glasses of water in total
+887	Log {n} symptoms
+888	Log {n} walks in total
+889	Log {n} weigh-ins in total
+890	Logged today: {n} kg
+891	Logged today: {n} lb
+892	Lonely
+893	Long 2-minute static holds
+894	Long nights on your usual schedule averaged a mood of {n}.
+895	Look at other signs: how your clothes fit, your energy, your strength, your sleep.
+896	Look at your average sleep in Body › Sleep. How close is it to 7 hours?
+897	Look at your kitchen and ask: what’s the easiest thing to grab?
+898	Look up
+899	Loved
+900	Low
+901	Lower back: {n} series
+902	Lower back: {n} sets
+903	Lower by {n}
+904	Lunch
+905	Luteal
+906	Maintenance
+907	Make this
+908	Making good options easy to reach works without willpower.
+909	Male
+910	Mark {n} medicine or supplement doses as taken
+911	Mark {x} doses as taken
+912	Master
+913	Meal
+914	Meal prep · {n} servings
+915	Measurements
+916	Meat-light
+917	Medical records
+918	Meditate
+919	Meditate 3 times
+920	Meditate once
+921	Meditate {n} minutes in total
+922	Meditated {n} min
+923	Meditation
+924	Meditation days haven't shown a mood lift yet.
+925	Meditation minutes
+926	Mediterranean
+927	Mexican
+928	Migraine
+929	Milk
+930	Mind
+931	Mind {n}/{n}
+932	Mind → Sleep sounds
+933	Mind: {n} min
+934	Mindful
+935	Mine
+936	Minestrone soup
+937	Minutes
+938	Miso soup and edamame
+939	Mochi ice cream ({n})
+940	Moisturize
+941	Moment named
+942	Mon
+943	Monday
+944	Month
+945	Monthly
+946	Mood
+947	Mood check-ins
+948	Mood check-ins, journal notes, gratitude, meditation, habits · nothing yet
+949	Mood check-ins, journal notes, gratitude, meditation, habits · {n} item
+950	Mood check-ins, journal notes, gratitude, meditation, habits · {n} items
+951	Mood down {n}% vs last week.
+952	Mood good
+953	Mood great
+954	Mood low
+955	Mood mostly good
+956	Mood mostly good.
+957	Mood mostly great
+958	Mood mostly great.
+959	Mood mostly low
+960	Mood mostly low.
+961	Mood mostly okay
+962	Mood mostly okay.
+963	Mood mostly rough
+964	Mood mostly rough.
+965	Mood okay
+966	Mood rough
+967	Mood set to {n} of 5
+968	Mood up {n}% vs last week.
+969	Mood {n}
+970	Mood: {n} out of {n} on average
+971	Moods
+972	More
+973	More steps helped up to roughly 6,000 to 8,000 a day for older adults.
+974	More than 9 hours can be fine too, depending on the person.
+975	More: Amount
+976	Morning
+977	Morning light helps sleep and mood. Walks count here too.
+978	Morning workouts come with better afternoon energy ({n} vs {n}).
+979	Most logged: {x}.
+980	Mostly water your body is holding on to
+981	Motivation
+982	Move
+983	Move Dewey back to the top right
+984	Move breaks as often as every 15 minutes
+985	Move {n} days in a row (a workout, yoga or a walk each day)
+986	Move {x} days in a row (workout, yoga or a walk)
+987	Movement
+988	Movement {n}/{n}
+989	Multiply every number on the label by 2.5.
+990	Muscle helps you move, keeps your bones strong, and helps your body use sugar.
+991	Muscle recovery
+992	Muscles use sugar from the meal as you walk.
+993	My mixes
+994	Name
+995	Name what you’ll try
+996	Nature
+997	Nausea
+998	Neck
+999	Needs gym machines
+1000	Neither is wrong. Noticing which one it is gives you a choice. Try Help right now when you’re not sure.
+1001	Never
+1002	New Sounds page in Mind: 46 sounds to mix (rain, ocean, rivers, wind, birds, fire, singing bowls, noise and more), each with its own volume.
+1003	New badge: {x}
+1004	New badges for experiments, night mode, a steady sleep schedule, emotion words, afternoon energy, therapy notes and friends. There's no badge for fasting: Littlespring doesn't reward eating less.
+1005	New encrypted backups and syncs use a stronger passphrase key (600,000 rounds, up from 310,000). Older backups and syncs keep working.
+1006	New features are waiting
+1007	New in Body › Care: Medical records. Keep visit summaries, lab results, scans and more, with photos and PDFs. It’s locked with your own passcode and everything is encrypted on your phone, even titles and dates, so it can’t be read if it’s ever copied off the phone. It locks itself when you leave, and on Android screenshots are blocked while it’s open (with the new app build).
+1008	New limit {n} kcal
+1009	New pictures across the app: Dewey's lessons, Help right now, What should I eat?, the lab notebook, rest days, therapy notes, Sprig's letter, night mode, maintenance and lab results.
+1010	Next
+1011	Next craving, open Help right now and try the 3-minute wave.
+1012	Next one {x}
+1013	Next session:
+1014	Next time you want a snack between meals, have a glass of water first and wait 10 minutes.
+1015	Next visit:
+1016	Night mode is still on. Open Body › Sleep to stop it
+1017	Night-blooming flowers grew in Sprig’s garden: {n} nights on your schedule!
+1018	Nights on schedule
+1019	Nights tracked with the smart alarm, and saved snore clips
+1020	Nights tracked with the smart alarm, and saved snore clips · nothing yet
+1021	Nights tracked with the smart alarm, saved snore clips and your own alarm sound · nothing yet
+1022	Nights, ratings and interruptions · nothing yet
+1023	Nights, ratings and interruptions · {n} item
+1024	Nights, ratings and interruptions · {n} items
+1025	Nivel {n} · badges
+1026	No days picked = every day
+1027	No food logged yet. Even rough logging helps.
+1028	No meals
+1029	No meals planned this week. Use ✨ Fill empty meals in the meal plan first.
+1030	No pivotal moments yet. Tap ☆ on an entry to pin it.
+1031	No sleep logged. Try it this week!
+1032	No, only 10 minutes or more counts
+1033	No; it breaks up sleep later in the night
+1034	Noise
+1035	Noise and binaural tones: made by Littlespring on your phone.
+1036	Non-binary
+1037	None
+1038	None listed
+1039	None logged
+1040	Not once
+1041	Not this?
+1042	Not tracked yet: {x}
+1043	Note
+1044	Nothing
+1045	Nothing matches all of these. Try turning a filter off.
+1046	Nothing matches. Try another word or filter.
+1047	Notice no change
+1048	Notice your stomach, not your thoughts.
+1049	Nutrition
+1050	Nutritionist
+1051	Oats
+1052	Oddly, your mood is a bit lower after long nights ({n} vs {n}).
+1053	Off
+1054	Okay
+1055	Older updates are folded up here; tap one to open it
+1056	On a wide window (the web app or the PC app), Today at a glance sits on the right: what's left today, quick buttons, your next workout and Dewey's tip.
+1057	On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.
+1058	On average your bedtime lands {n} minutes from your usual, your wake-up {n} minutes.
+1059	On days you eat within a {n}-hour window you take in about {n} fewer calories than on long eating days.
+1060	On very wide windows, a painted scene for the area you're in fills the left side. It follows the time of day and the season, with falling leaves, snow or fireflies.
+1061	On your usual sleep schedule {n} of {n} nights, ate close to bedtime on {n} of {n} days.
+1062	On your usual sleep schedule {n} of {n} nights.
+1063	On {d}, sounds stop if the screen locks or you switch apps. Leave Littlespring open; the screen can dim. Turn off the silent switch if you hear nothing.
+1064	One app for your workouts, meals, grocery list, weight, sleep and aches. Everything stays private on this phone.
+1065	One big meal doesn’t change your trend. Get back to your usual habits at the next meal.
+1066	One file is over 25 MB. Try a smaller photo or PDF.
+1067	One meal can’t undo weeks of good habits. Your next choice is just as important as your last.
+1068	Only after 80
+1069	Only after workouts
+1070	Only calories and protein are known for this food.
+1071	Only first thing in the morning
+1072	Open
+1073	Open <b>Appearance and layout</b> and tap <b>Choose what shows</b>. Anything you turn off is tucked away, and you can turn it back on here.
+1074	Open Appearance and layout and tap Choose what shows. Anything you turn off is tucked away, and you can turn it back on here.
+1075	Open Body weight
+1076	Open Eating out under Add food, search a restaurant or dish and tap Add. The main food search finds restaurant dishes too.
+1077	Open More measurements to add chest, hips, arm, thigh or body fat.
+1078	Open Pain
+1079	Open Walking
+1080	Open a record with a PDF or photo of your blood work and tap Read this record. Littlespring reads it on this phone and finds cholesterol, A1C, vitamin D and more for you to check before adding.
+1081	Open your program
+1082	Opens your email app, ready to send to {x}.
+1083	Optional
+1084	Or type the barcode number
+1085	Orchard
+1086	Order in or pick up
+1087	Other
+1088	Other steps
+1089	Other steps {n}
+1090	Outdoor time hasn't lifted your mood so far.
+1091	Over 5,000 more foods and dishes from the USDA’s dietary survey database: pupusas, tamales, arepas, empanadas, plantains, pho, biryani, curries, dumplings, sushi, injera, falafel, kimchi and lots more, each with calories, protein, carbs and sensible portions
+1092	Overdue: book {x}
+1093	Overview
+1094	Overwhelmed
+1095	Ovo-pescatarian
+1096	Ovo-vegetarian
+1097	PMS
+1098	Page {n} of {n}
+1099	Pages
+1100	Pain
+1101	Pain during workouts is lower after {n}+ hours of sleep ({n} vs {n} out of {n}).
+1102	Pain was higher after long nights of sleep ({n} vs {n}).
+1103	Panicky
+1104	Parties, dinners out and holidays are part of life. You don’t need to skip them.
+1105	Passcode
+1106	Paste it in a message to whoever shared the app with you.
+1107	Path
+1108	Path · Winter event
+1109	Pathfinder
+1110	Patterns
+1111	People also felt about 24% hungrier, especially for sweet, salty and starchy foods.
+1112	Pepperoni pizza ({n} slices)
+1113	Period
+1114	Period days, flow and symptoms · nothing yet
+1115	Period days, flow and symptoms · {n} item
+1116	Period days, flow and symptoms · {n} items
+1117	Periods
+1118	Pescatarian
+1119	Phase {n} · Build strength: {n} workouts a week with a rest day between, {n} sets each.
+1120	Phone
+1121	Photos
+1122	Physical hunger builds slowly and isn’t picky.
+1123	Physical hunger builds slowly, comes with an empty feeling in your stomach, and almost any food sounds good.
+1124	Pick Fiber or Protein to see foods you already eat, and recipes, that are high in it.
+1125	Pick Full volume, Gentle build-up or No sound, then choose Vibrate or No vibration. Mix them however you like.
+1126	Pick a challenge. Days count automatically from what you log, and you get a little slack for missed days.
+1127	Pick a few routines for your eyes, teeth, skin and hair. Start small.
+1128	Pick a food
+1129	Pick a wake-up time and window, put the phone on the bed, and tap Start night mode.
+1130	Pick at least one
+1131	Pick cook, order in or either, choose a mood like Comfort or High protein, and tap Pick something.
+1132	Pick routines for your eyes, teeth, skin and hair, then check them off. Tap Add a simple starter routine if you’re not sure where to begin.
+1133	Pick something so small it feels almost too easy. You can always do more.
+1134	Pick the days of the week, a day of the month (or the last day, or something like the second Tuesday), a date each year, the time and a start date. Quick picks include weekdays, weekends and every 2, 3 or 4 weeks.
+1135	Pin as a pivotal moment
+1136	Pivotal moment
+1137	Plan for: {x}
+1138	Plan meals for {n} days in total
+1139	Plan meals for {x} days
+1140	Plan my week
+1141	Plan the hard moments
+1142	Plan your {n} workout now: pick the days and the app will remind you.
+1143	Plan your {n} workouts now: pick the days and the app will remind you.
+1144	Planning
+1145	Planning what you’ll do in a tricky moment, before it happens, makes it much easier to follow through. These are called if-then plans.

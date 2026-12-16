@@ -2248,3 +2248,27 @@ def nutrition_choices(R, browser, base):
     R.check('Plan settings can skip a protein (Pork)', ev("st.settings.nut.skip.includes('pork')") and ev("document.querySelector('[data-act=pskip][data-k=pork]').getAttribute('aria-pressed')") == 'true')
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def portuguese(R, browser, base):
+    """13.4: Portuguese (Brazil): every screen, dates, voice, food names, recipes and voice food logging."""
+    R.sec('Portuguese (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "go('me')", 400)
+    R.check('Português is in the language list', 'pt' in ev("[...document.querySelectorAll('#langsel option')].map(o=>o.value)"))
+    pg.select_option('#langsel', 'pt'); pg.wait_for_timeout(1500)
+    r = ev("[document.querySelector('nav.tabs').textContent.includes('Início'),document.documentElement.lang,speechLang(),new Date(2026,11,5).toLocaleDateString(undefined,{weekday:'long'}),t('Food log'),t('Settings')]")
+    R.check('in Portuguese: tabs, dates and words switch', r[0] and r[1] == 'pt-BR' and r[2] == 'pt-BR' and r[3] == 'sábado' and r[4] == 'Registro de refeições' and r[5] == 'Ajustes', r)
+    pg.wait_for_function("typeof FOODL!=='undefined'&&!!FOODL&&FOODL.lang==='pt'", timeout=8000)
+    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS3&&FOODS.length>9000", timeout=15000)
+    r = ev("""(()=>{const say=s=>parseSpokenFood(s).filter(i=>i.m).map(i=>i.m.n+'×'+i.q);return {
+      a:say('dois ovos mexidos, uma banana e um café'),c:say('uma xícara de arroz integral'),
+      name:foodName('Bananas, raw'),ing:ingTxt({q:2,u:'',n:'banana'},1),
+      s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults('feijão preto');return d.textContent})()}})()""")
+    R.check('Portuguese voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['c'] and r['c'][0].startswith('Brown rice'), r)
+    R.check('food names, amounts and search work in Portuguese', r['name'] != 'Bananas, raw' and r['ing'] == '2 bananas' and 'Black beans' in r['s'], r)
+    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0])]})()")
+    R.check('recipe ingredients and steps read in Portuguese', r2[0].startswith('1 xícara de') and r2[1] != ev("recipeById('veggie-egg-scramble').steps[0]"), r2)
+    R.check('no errors', not errs, errs)
+    ctx.close()

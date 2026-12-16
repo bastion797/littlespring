@@ -1601,7 +1601,7 @@ V0.addEventListener('submit',ev=>{const id=ev.target.id;
 var FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;
 // a food matches by its English name or, in another language, by its translated name (accents ignored)
 function foodScore(f,i,q,ws){const a=foodScore1(f[0].toLowerCase(),i,q,ws),alt=typeof foodAlt==='function'?foodAlt(f[0]):'';return alt?Math.min(a,foodScore1(alt,i,q,ws)):a}
-function foodScore1(n,i,q,ws){const T=n.split(/[^a-z0-9]+/).filter(Boolean);
+function foodScore1(n,i,q,ws){if(/[\u3040-\u30ff\u3400-\u9fff]/.test(q))return ws.every(w=>n.includes(w))?(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+n.length/60:99;const T=n.split(/[^a-z0-9]+/).filter(Boolean);
  if(!ws.every(w=>T.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.replace(/e?s$/,''))))))return ws.every(w=>n.includes(w))?6+n.length/100:99;
  return(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+(FOODODD.test(n)?.6:0)+n.length/60}
 function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='function')q=fold(q);if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
@@ -1817,9 +1817,11 @@ function porTsp(por){const m=String(por).match(/^(\d+\/\d+|\d+(?:\.\d+)?)\s*(cup
 // words that describe a food without naming it; they don't count against a match
 var NEUW=new Set(['whole','cooked','raw','fresh','plain','regular','prepared','frozen','mixture','homemade','style','unenriched','enriched','boneless','skinless','without','salt','added','ns','nfs','as','to','in','or','type']);
 var NUMRX='(?:\\d+(?:\\.\\d+)?|a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|couple|few|dozen)';
-function spokenWords(ch){return ch.split(/[^a-z0-9']+/).filter(w=>w&&!STOPW.has(w)).map(stem)}
+// Chinese and Japanese don't put spaces between words: each character counts as a word when matching
+var CJKR='\\u3040-\\u30ff\\u3400-\\u9fff\\uf900-\\ufaff',cjkS=s=>String(s).replace(new RegExp('(['+CJKR+'])','g'),' $1 '),TOKX=new RegExp("[^a-z0-9'"+CJKR+"]+");
+function spokenWords(ch){return cjkS(ch).split(TOKX).filter(w=>w&&!STOPW.has(w)).map(stem)}
 // split a food name into words once and remember it (main words, words in brackets)
-var FTOK=new Map();function foodTok(low){let T=FTOK.get(low);if(T)return T;const main=low.replace(/\(.*?\)/g,' ').split(/[^a-z0-9']+/).filter(Boolean).map(stem),par=((low.match(/\((.*?)\)/g)||[]).join(' ')).split(/[^a-z0-9']+/).filter(Boolean).map(stem),N=main.filter(w=>!NEUW.has(w));
+var FTOK=new Map();function foodTok(low){let T=FTOK.get(low);if(T)return T;const main=cjkS(low.replace(/\(.*?\)/g,' ')).split(TOKX).filter(Boolean).map(stem),par=cjkS((low.match(/\((.*?)\)/g)||[]).join(' ')).split(TOKX).filter(Boolean).map(stem),N=main.filter(w=>!NEUW.has(w));
  T={N,par,ALL:N.concat(par),raw:/\braw\b/.test(low)?'raw':/\bcrud[oa]s?\b/.test(low)?'crudo':''};FTOK.set(low,T);return T}
 // what most people mean when they say just one word
 var VDEF={rice:'White rice (cooked)',chicken:'Chicken breast',egg:'Egg',eggs:'Egg',toast:'Bread, wheat, toasted',bread:'Whole-grain bread',oatmeal:'Instant oatmeal packet',oats:'Rolled oats (dry)',milk:'2% milk',coffee:'Coffee (black)',pasta:'Pasta (cooked)',steak:'Sirloin steak',fries:'French fries',burger:'Cheeseburger',pizza:'Pizza (cheese)',salmon:'Salmon',potato:'Potato',apple:'Apple',banana:'Banana','scrambled eggs':'Egg, whole, cooked, scrambled','scrambled egg':'Egg, whole, cooked, scrambled'};
@@ -4240,7 +4242,7 @@ var HELP=[
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
-  ['Language (English or Español)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English or Español. The whole app switches right away.'}],
+  ['Language (English, Español or Português)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English, Español or Português. The whole app switches right away.'}],
   ['Gender and calories','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
   ['Report a bug or send feedback','Help → Send feedback or report a problem, or tap Dewey.',{p:'help',sel:'[data-act=feedback]',say:'Pick bug, idea, confusing or love it, answer a few short questions, and add screenshots or a video if you like.'}],
@@ -5776,9 +5778,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#qa [data-sp=feedback
    anything else filled in at run time; a translation can reorder them as {1}, {2}… Untranslated text stays in English.
    Dates and numbers follow the chosen language too. Tools: tools/i18n/extract.py (keys) and tools/i18n/check.py (gaps). */
 
-var LANGS={en:['English','en-US'],es:['Español','es-419']};
+var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
-var I18N_READY=['en','es'];
+var I18N_READY=['en','es','pt'];
 var langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 var I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
@@ -5852,7 +5854,7 @@ window.__i18nP=i18nLoad(appLang());
    English name, so your log, backups and sync work the same in any language. */
 var FOOD_LANGS=['es'];
 var FOODL=null,FLPREP=null;const FLC=new Map();
-var fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+var fold=s=>String(s).toLowerCase().replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC');
 // a food's name in the app's language (or the English name if there's none)
 function foodName(n){if(!FOODL||!n)return n;let r=FLC.get(n);if(r!=null)return r;r=FOODL.full[n];
  if(r==null){const P=String(n).split(','),T=P.map(p=>FOODL.seg[p.trim().toLowerCase()]);
@@ -5879,14 +5881,17 @@ var FLU={es:{w:{cup:'taza',cups:'tazas',large:'grande',small:'pequeño',medium:'
   pack:'paquete',pouches:'bolsitas',containers:'envases',carton:'cartón',cartons:'cartones',dozen:'docena',pinch:'pizca',dash:'chorrito',clove:'diente',cloves:'dientes',head:'cabeza',bunch:'manojo',sprig:'ramita',sheet:'hoja'},
  fem:/^(taza|tazas|rebanada|rebanadas|pieza|piezas|porción|porciones|lata|latas|bolsa|botella|botellas|pechuga|barra|galleta|galletas|papa|pizza|tortilla|tortillas|orden|tira|tiras|mazorca|hoja|hojas|cucharada|cucharadas|cucharadita|medida|medidas|bebida|cabeza|docena)$/,
  phrase:[[/\bns as to size\b/gi,'tamaño sin especificar'],[/\bns as to [a-z ]+$/gi,'sin especificar'],[/\bpalm-size portions?\b/g,'porción del tamaño de la palma'],[/\bfist-size portions?\b/g,'porción del tamaño del puño'],[/\bthumb-size portions?\b/g,'porción del tamaño del pulgar'],[/\bguideline amount\b/g,'cantidad de referencia'],
-  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'tamaño botana'],[/\bextra-large\b/g,'extra grande'],[/\bfun size\b/g,'tamaño mini']]}};
+  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'tamaño botana'],[/\bextra-large\b/g,'extra grande'],[/\bfun size\b/g,'tamaño mini']],
+ size:{small:['pequeño','pequeña'],medium:['mediano','mediana'],large:['grande','grande'],big:['grande','grande']},after:true,plS:true,gap:' ',of:'de',
+ plNum:r=>r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grande|mediano|pequeño)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)}};
 function fU(s){if(!FOODL||s==null)return s;const X=FLU[FOODL.lang];if(!X)return s;let r=String(s);for(const[a,b]of X.phrase)r=r.replace(a,b);
- // "medium bowl" → "tazón mediano": in Spanish the size goes after the thing
- r=r.replace(/\b(small|medium|large|big)\s+([a-z]+)\b/gi,(m,a,n)=>{const nn=X.w[n.toLowerCase()];if(!nn)return m;const f=X.fem.test(nn.split(' ')[0]),pl=/s$/.test(nn.split(' ')[0]);
-  let adj=a.toLowerCase()==='small'?(f?'pequeña':'pequeño'):a.toLowerCase()==='medium'?(f?'mediana':'mediano'):'grande';if(pl)adj+=adj.endsWith('e')?'s':'s';return nn+' '+adj});
+ // "medium bowl" → "tazón mediano": in Spanish, Portuguese and French the size goes after the thing and agrees with it
+ if(X.size)r=r.replace(/\b(small|medium|large|big)\s+([a-z]+)\b/gi,(m,a,n)=>{const nn=X.w[n.toLowerCase()];if(!nn)return m;const h=nn.split(' ')[0],f=!!(X.fem&&X.fem.test(h)),pl=!!(X.plS&&/s$/.test(h));
+  let adj=(X.size[a.toLowerCase()]||[a,a])[f?1:0];if(pl&&!/s$/.test(adj))adj+='s';return X.after?nn+' '+adj:adj+X.gap+nn});
  r=r.replace(/\b[a-zA-Z][a-zA-Z\-]*\b/g,w=>{const v=X.w[w.toLowerCase()];return v||w});
+ if(X.gap==='')r=r.replace(/([\u3040-\u30ff\u3400-\u9fff])\s+(?=[\u3040-\u30ff\u3400-\u9fff])/g,'$1');
  // "2 large" → "2 grandes"
- return r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grande|mediano|pequeño)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)}
+ return X.plNum?X.plNum(r):r}
 
 /* how people say what they ate, per language. Words are lower case without accents. */
 var FLX={es:{
@@ -5927,18 +5932,18 @@ var FLAGREE={es:S=>{const h=fold(String(S[0]).trim().split(/\s+/)[0]);
 var FLADD={stop:[],neu:[],vdef:[]};
 function flUndo(){FLADD.stop.forEach(w=>STOPW.delete(w));FLADD.neu.forEach(w=>NEUW.delete(w));FLADD.vdef.forEach(k=>delete VDEF[k]);FLADD.stop=[];FLADD.neu=[];FLADD.vdef=[];FLSTEM=null;FLPREP=null;FLSOLO=null;FLMIN=4}
 function flApply(code){flUndo();const X=FLX[code];if(!X)return;
- X.stop.split(' ').forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});X.neu.split(' ').forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
- Object.entries(X.vdef).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem;FLPREP=s=>flPrep(s,X);FLSOLO=new Set(X.solo.split(' ').map(stem));FLMIN=X.minPre||4}
+ (X.stop||'').split(' ').filter(Boolean).forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});(X.neu||'').split(' ').filter(Boolean).forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
+ Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
 function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];
-  if(w==='un'&&nx==='par'&&W[i+2]==='de'){out.push('2');i+=2;continue}
+  if((w==='un'||w==='um')&&nx==='par'&&W[i+2]==='de'){out.push('2');i+=2;continue}
   if((w==='una'||w==='un')&&nx==='docena'){out.push('12');i+=W[i+2]==='de'?2:1;continue}
-  if(w==='media'||w==='medio'){out.push('half');continue}
+  if(w==='media'||w==='medio'||w==='meia'||w==='meio'){out.push('half');continue}
   if(w==='a')continue; // "a la plancha": not the English "a"
   if(w in X.num){out.push(String(X.num[w]));continue}
-  if(w==='unos'||w==='unas')continue;
-  if(w in X.unit){let u=X.unit[w],j=i+1;const sz=X.size[W[j]];if(sz)j++;if(W[j]==='de'||W[j]==='del')j++;
+  if(w==='unos'||w==='unas'||w==='uns'||w==='umas')continue;
+  if(w in X.unit){let u=X.unit[w],j=i+1;const sz=X.size[W[j]];if(sz)j++;if(W[j]==='de'||W[j]==='del'||W[j]==='do'||W[j]==='da')j++;
    if(u==='plate'&&W[i+1]==='hondo'){u='bowl';j=Math.max(j,i+2)}out.push((sz?sz+' ':'')+u+' of');i=j-1;continue}
   if(new RegExp('^(?:'+X.split+')$').test(w)){out.push(',');continue}
   out.push(w)}
@@ -5960,9 +5965,54 @@ var FLPL={es:w=>/[sxz]$/i.test(w)?w:/[aeiouáéó]$/i.test(w)?w+'s':w.replace(/�
 {const _it=ingTxt;ingTxt=function(i,sc){if(!FOODL)return _it(i,sc);const q=i.q!=null?i.q*sc:null,pl=q!=null&&q>1;let u=i.u||'';
  const b=u.split(' ')[0];if(pl&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=foodName(i.n);
  if(pl&&!u&&FLPL[FOODL.lang]&&!/[()]/.test(n)){const W=n.split(' ');W[0]=FLPL[FOODL.lang](W[0]);n=W.join(' ')}
- return [q!=null?fmtQ(q):'',u?fU(u)+' de':'',n].filter(Boolean).join(' ')}}
+ const X=FLU[FOODL.lang]||{},of=X.of==null?'de':X.of,sp=X.gap==null?' ':X.gap;
+ return [q!=null?fmtQ(q):'',u?fU(u)+(of&&sp?' ':'')+of:'',n].filter(Boolean).join(sp)}}
 {const _lb=loadBigFoods;loadBigFoods=function(){return _lb().then(r=>{flInject();return r})}}
 (window.__i18nP||Promise.resolve()).then(()=>flLoad(I18L));
+
+;
+
+/* ---- js/foodlang2.js ---- */
+/* Littlespring · food words for more languages (13.4): units shown with amounts, and how people say what they ate.
+   Same shape as the Spanish entries in foodlang.js. Words in FLX are lower case without accents. */
+FOOD_LANGS.push('pt');
+
+FLU.pt={w:{cup:'xícara',cups:'xícaras',large:'grande',small:'pequeno',medium:'médio',slice:'fatia',slices:'fatias',piece:'pedaço',pieces:'pedaços',regular:'normal',size:'tamanho',or:'ou',serving:'porção',servings:'porções',
+  inch:'polegada',inches:'polegadas',cooked:'cozido',miniature:'miniatura',sandwich:'sanduíche',can:'lata',cans:'latas',package:'pacote',yields:'rende',single:'individual',container:'pote',fillet:'filé',bag:'saco',
+  tablespoon:'colher de sopa',tablespoons:'colheres de sopa',tbsp:'c. sopa',tsp:'c. chá',teaspoon:'colher de chá',teaspoons:'colheres de chá',diced:'em cubos',thin:'fino',nfs:'sem especificação',drink:'bebida',bite:'mordida',bites:'mordidas',bottle:'garrafa',bottles:'garrafas',
+  whole:'inteiro',of:'de',egg:'ovo',eggs:'ovos',thick:'grosso',per:'por',with:'com',bar:'barra',roll:'pãozinho',packet:'sachê',packets:'sachês',stick:'palito',chopped:'picado',drumstick:'coxa',breast:'peito',thigh:'sobrecoxa',
+  snack:'lanche',bone:'osso',slider:'mini-hambúrguer',pancake:'panqueca',shell:'casca',patty:'hambúrguer',without:'sem',crust:'massa',chicken:'frango',fruit:'fruta',pouch:'sachê',steak:'bife',fish:'peixe',pie:'torta',
+  potato:'batata',sauce:'molho',skin:'pele',cookie:'biscoito',cookies:'biscoitos',shredded:'ralado',mashed:'amassado',sliced:'fatiado',salad:'salada',cracker:'bolacha',bread:'pão',link:'gomo',wing:'asa',boneless:'sem osso',
+  frozen:'congelado',cake:'bolo',box:'caixa',cream:'creme',order:'porção',meal:'refeição',raw:'cru',half:'metade',scoop:'colher-medida',scoops:'colheres-medida',quarter:'quarto',bowl:'tigela',bowls:'tigelas',hamburger:'hambúrguer',nut:'castanha',
+  halves:'metades',chop:'bisteca',cubes:'cubos',cube:'cubo',juice:'suco',bun:'pão',spear:'lança',chunk:'pedaço',chunks:'pedaços',ear:'espiga',kernel:'grão',layer:'camada',bean:'feijão',biscuit:'biscoito',leaf:'folha',leaves:'folhas',
+  cone:'casquinha',double:'duplo',square:'quadrado',strip:'tira',strips:'tiras',wedge:'gomo',glass:'copo',glasses:'copos',pod:'vagem',handful:'punhado',handfuls:'punhados',plate:'prato',plates:'pratos',mug:'caneca',mugs:'canecas',
+  portion:'porção',portions:'porções',spoonful:'colherada',shot:'dose',shots:'doses',tortilla:'tortilha',tortillas:'tortilhas',taco:'taco',tacos:'tacos',
+  pack:'pacote',pouches:'sachês',containers:'potes',carton:'caixa',cartons:'caixas',dozen:'dúzia',pinch:'pitada',dash:'pingo',clove:'dente',cloves:'dentes',head:'cabeça',bunch:'maço',sprig:'raminho',sheet:'folha'},
+ fem:/^(xícara|xícaras|fatia|fatias|porção|porções|polegada|polegadas|lata|latas|colher|colheres|bebida|mordida|mordidas|garrafa|garrafas|barra|coxa|sobrecoxa|panqueca|casca|massa|fruta|torta|batata|pele|bolacha|asa|caixa|refeição|metade|tigela|tigelas|castanha|bisteca|lança|espiga|camada|folha|folhas|casquinha|tira|tiras|vagem|caneca|canecas|colherada|dose|doses|tortilha|tortilhas|dúzia|pitada|cabeça)$/,
+ phrase:[[/\bns as to size\b/gi,'tamanho não especificado'],[/\bns as to [a-z ]+$/gi,'não especificado'],[/\bpalm-size portions?\b/g,'porção do tamanho da palma'],[/\bfist-size portions?\b/g,'porção do tamanho do punho'],[/\bthumb-size portions?\b/g,'porção do tamanho do polegar'],[/\bguideline amount\b/g,'quantidade de referência'],
+  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'tamanho lanche'],[/\bextra-large\b/g,'extragrande'],[/\bfun size\b/g,'tamanho mini']],
+ size:{small:['pequeno','pequena'],medium:['médio','média'],large:['grande','grande'],big:['grande','grande']},after:true,plS:true,gap:' ',of:'de',
+ plNum:r=>r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grande|médio|pequeno)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)};
+
+FLX.pt={
+ stop:'de do da dos das o a os as um uma uns umas e ou com em no na nos nas ao meu minha pra para por que comi come comemos tomei bebi tomamos almocei jantei lanchei hoje ontem so pouco pouquinho algo mais tambem cafe-da-manha almoco jantar lanche refeicao xicara xicaras tigela tigelas prato pratos copo copos pedaco pedacos fatia fatias porcao porcoes grande grandes pequeno pequena medio media',
+ neu:'cozido cozida cozidos cozidas cru crua fresco fresca natural caseiro caseira preparado preparada congelado congelada inteiro inteira sem com de do da o a os as ao e ou em tipo estilo sal adicionado especificar feito feita',
+ num:{um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,quinze:15,vinte:20,trinta:30},
+ unit:{xicara:'cup',xicaras:'cups',colher:'tbsp',colheres:'tbsp',grama:'g',gramas:'g',onca:'oz',oncas:'oz',libra:'lb',libras:'lb',quilo:'kg',quilos:'kg',
+  tigela:'bowl',tigelas:'bowls',prato:'plate',pratos:'plates',copo:'glass',copos:'glasses',fatia:'slice',fatias:'slices',rodela:'slice',rodelas:'slices',punhado:'handful',punhados:'handfuls',lata:'can',latas:'cans',
+  garrafa:'bottle',garrafas:'bottles',scoop:'scoop',scoops:'scoops',concha:'scoop',conchas:'scoops',mordida:'bite',mordidas:'bites',dose:'shot',doses:'shots'},
+ size:{grande:'large',grandes:'large',medio:'medium',media:'medium',medios:'medium',medias:'medium',pequeno:'small',pequena:'small',pequenos:'small',pequenas:'small'},
+ // Portugal and Brazil words → the word the app uses
+ syn:{pequeno_almoco:'cafe-da-manha',natas:'creme',fiambre:'presunto',ananas:'abacaxi',sumo:'suco',gelado:'sorvete',bica:'cafe',pequeno:'pequeno',morangos:'morangos',feijao:'feijao',aipim:'mandioca',macaxeira:'mandioca',
+  bolacha:'biscoito',bolachas:'biscoitos',refri:'refrigerante',coca:'refrigerante',cerva:'cerveja',breja:'cerveja',iogurt:'iogurte'},
+ vdef:{arroz:'White rice (cooked)',frango:'Chicken breast',ovo:'Egg',ovos:'Egg',pao:'Whole-grain bread','pao torrado':'Bread, wheat, toasted',torrada:'Bread, wheat, toasted',aveia:'Instant oatmeal packet',leite:'2% milk',cafe:'Coffee (black)',
+  macarrao:'Pasta (cooked)',massa:'Pasta (cooked)',bife:'Sirloin steak','batata frita':'French fries','batatas fritas':'French fries',hamburguer:'Cheeseburger',pizza:'Pizza (cheese)',salmao:'Salmon',batata:'Potato',batatas:'Potato',maca:'Apple',banana:'Banana',
+  'ovos mexidos':'Egg, whole, cooked, scrambled','ovo mexido':'Egg, whole, cooked, scrambled',feijao:'Black beans',abacate:'Avocado','arroz integral':'Brown rice (cooked)','suco de laranja':'Orange juice',refrigerante:'Soft drink, cola',salada:'Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing',cereal:'Cereal, ready-to-eat, NFS'},
+ solo:'grelhado grelhada assado assada forno cozido cozida vapor cru crua empanado empanada verde verdes vermelho vermelha branco branca preto preta amarelo amarela picante doce doces salgado salgada frio fria quente grande pequeno medio frito frita',
+ stem:w=>{w=w.replace(/oes$/,'ao').replace(/aes$/,'ao').replace(/s$/,'');return w},minPre:5,
+ split:'e|depois|tambem|mais|alem'};
+
+FLPL.pt=w=>/s$/i.test(w)?w:/ão$/i.test(w)?w.replace(/ão$/,'ões'):/[aeiouáéó]$/i.test(w)?w+'s':/[rz]$/i.test(w)?w+'es':/l$/i.test(w)?w.replace(/l$/,'is'):w+'s';
 
 ;
 
@@ -8903,15 +8953,15 @@ if(typeof foodName==='function'){const _fn=foodName;foodName=function(n){const r
 function tempIsC(){const S=st.settings;return S.tempU?S.tempU==='c':S.unit==='kg'}
 
 /* ---------- 1. the language screen ---------- */
-var LANGFLAG={en:'Hello!',es:'¡Hola!'};
+var LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!'};
 function langPickShow(){const S=st.settings;let o=document.getElementById('langpick');
  if(S.welcomed||S.langSet){if(o)o.remove();return}
  const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
  if(!o){o=document.createElement('div');o.id='langpick';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Language · Idioma');o.dataset.notr='1';document.body.appendChild(o)}
  const cur=appLang();
- o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma</p>
+ o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma · Escolha seu idioma</p>
   <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
-  <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes.</p></div>`}
+  <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes. · Você pode mudar quando quiser em Eu › Ajustes.</p></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
  S.lang=c;S.langSet=1;// metric is the usual choice outside the US: suggest it, still changeable on the next screens
  if(!S.unitPicked&&c!=='en'&&S.unit!=='kg'){try{setUnit('kg')}catch(x){S.unit='kg'}}

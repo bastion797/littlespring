@@ -1,0 +1,366 @@
+1146	Plateaus are normal and often temporary.
+1147	Platinum
+1148	Play
+1149	Play sleep sounds
+1150	Playing
+1151	Plus {n} minutes of meditation 🧘
+1152	Pond
+1153	Pond · Spring event
+1154	Pork
+1155	Posted on GitHub, where anyone can read it. Please leave out private health details.
+1156	Prescription
+1157	Press and hold any card on Home for a moment, then drag it where you want it. Tap Customize Home to choose which cards show.
+1158	Preview
+1159	Private: photos stay on this phone and aren’t in backups. Same spot, same light and same pose every {n} to {n} weeks works best.
+1160	Private: photos stay on this phone. They’re included in your backup files (you can turn that off in Me → Backup).
+1161	Programs in studies often ran for 8 weeks. You don’t need long sessions: a few minutes most days is a fine start, and it adds up.
+1162	Progress
+1163	Promising yourself to eat less
+1164	Protein
+1165	Protein averaged {n} g de your {n} g goal. Add eggs, Greek yogurt or chicken to breakfast.
+1166	Protein averaged {n} g of your {n} g goal. Add eggs, Greek yogurt or chicken to breakfast.
+1167	Protein goal
+1168	Protein goal days
+1169	Protein goal hit on {n} days
+1170	Protein is the most filling nutrient, and it helps you keep muscle as you get fitter.
+1171	Protein keeps you full
+1172	Protein: {n}/{n} g
+1173	Proud
+1174	Psychiatry notes
+1175	Pulse
+1176	Putting a fruit bowl on the counter
+1177	QR code unavailable. Use Send link.
+1178	Quads
+1179	Quads: {n} series
+1180	Quads: {n} sets
+1181	Question {x} of {n}
+1182	Quick
+1183	Rain
+1184	Rain, snow, clouds and storms show in the garden. Uses your rough location (to about {n} km), sent only to the free Open-Meteo weather service.
+1185	Rainy days come with a lower mood ({n} vs {n}). Daylight lamps or a walk between showers may help.
+1186	Rash
+1187	Rate
+1188	Rate last night ({n} h)
+1189	Rate your effort from 0 (sitting) to 10 (all-out). Moderate is about a 5 or 6. Vigorous starts around a 7 or 8.
+1190	Re-import any time; days you already have are updated, and things you typed in yourself are kept.
+1191	Reach level {n}
+1192	Reach level {n} (earn XP from anything you log)
+1193	Reached
+1194	Read
+1195	Read Sprig’s letter
+1196	Read again
+1197	Read {n} of Dewey’s lessons
+1198	Reading PDFs, by Mozilla, Apache License 2.0.
+1199	Reading text from photos, Apache License 2.0.
+1200	Ready when you are.
+1201	Recent
+1202	Recent errors:
+1203	Recipes
+1204	Recordings shared on freesound.org, Wikimedia Commons and Pixabay, under CC0, public domain, the Pixabay license or CC BY. Each recordist is listed under Sleep sounds › Sound credits.
+1205	Records aren’t in sync or your regular backup. Export an encrypted copy to keep them safe; only your passcode or recovery code can open it.
+1206	Recovering
+1207	Recovery
+1208	Refresh
+1209	Regular
+1210	Regularly sleeping less than 7 hours is linked with weight gain, diabetes, high blood pressure, heart disease, depression, weaker immunity and more pain.
+1211	Relaxed
+1212	Remember how that day felt.
+1213	Remind me to book
+1214	Reminders
+1215	Reminders on Android show Dewey (build 24)
+1216	Remove
+1217	Repeats
+1218	Replace
+1219	Reset
+1220	Reset my plan to this
+1221	Rest
+1222	Rest {n} seconds
+1223	Rest, sick and injured days, and your answers to Dewey’s questions · nothing yet
+1224	Rest.
+1225	Rested
+1226	Restless
+1227	Restore
+1228	Result
+1229	Rice, beans and plantains
+1230	Riding out a craving for {n} minutes made it weaker {n} of {n} times.
+1231	Right after a meal
+1232	Rising
+1233	River
+1234	Rookie
+1235	Rough
+1236	Round {n}. Work.
+1237	Routines
+1238	Run
+1239	Sad
+1240	Salad
+1241	Salmon sushi roll set
+1242	Salt makes your body hold water for a day or two.
+1243	Same as your first result ({x}).
+1244	Sat
+1245	Saturday
+1246	Save
+1247	Save as a note to fix later
+1248	Save what I said as a note to fix later
+1249	Save your recovery code
+1250	Save {n} of your own recipes
+1251	Saved as a note in Mind › Journal
+1252	Saved in the record’s notes (encrypted)
+1253	Saved in your food log. Tap it later to fix the calories
+1254	Saved “{x}”
+1255	Say hi to Sprig on the Home screen
+1256	Scan QR code
+1257	Scarecrow
+1258	Scared
+1259	Scientist
+1260	Screen-free evenings come with about {n} more minutes of sleep.
+1261	Screen-free evenings haven't changed your sleep yet.
+1262	Screen-free nights
+1263	Scrolling your phone
+1264	Search
+1265	Search a restaurant or dish and tap <b>Add</b>.
+1266	Search a restaurant or dish, like Royal Greens or tikka, and tap Add. Wonder numbers are estimates.
+1267	Search {n}+ dishes and drinks from the {n} restaurants on Wonder when you log food, or find them in Eating out. Wonder doesn’t publish nutrition, so the numbers for its dishes are careful estimates; drinks use their usual label values.
+1268	Search {n},{n} menu items and products when you log food: {n} chains like McDonald’s, Starbucks, Burger King, Chipotle, Chick-fil-A and Dunkin’, and store brands from Trader Joe’s, Costco’s Kirkland, Whole Foods, Walmart, Target, Aldi, Goya and more.
+1269	Seasonal event
+1270	Second
+1271	Seconds
+1272	Sections
+1273	See all
+1274	See sleep trend
+1275	Self-care
+1276	Self-compassion
+1277	Self-kindness isn’t letting yourself off the hook. It’s what keeps you going.
+1278	Sesame
+1279	Session and visit notes, and things to bring up · nothing yet
+1280	Sessions
+1281	Set a wind-down reminder in Body › Sleep, and try the 20-minute rule this week.
+1282	Sets
+1283	Sets done down {n}% vs last week.
+1284	Sets done up {n}% vs last week.
+1285	Settings
+1286	Settled
+1287	Setup now offers to lock the app with your fingerprint, face or PIN, already ticked. Untick it if you'd rather not.
+1288	Sex
+1289	Share
+1290	Sharp, new or worsening pain is a sign to stop and check with a doctor or physical therapist.
+1291	Sheet-pan
+1292	Shellfish
+1293	Short sleep raises hunger and cravings.
+1294	Shoulders
+1295	Shoulders: {n} series
+1296	Shoulders: {n} sets
+1297	Show me around
+1298	Show more ({n} left)
+1299	Shower
+1300	Showing the first {n} of {n} pages.
+1301	Showing {n} of {n}. Search for more, like a restaurant or a dish.
+1302	Sick
+1303	Side
+1304	Side view
+1305	Silence
+1306	Silver
+1307	Sit-to-stand
+1308	Sitting a long time stiffens the lower back.
+1309	Skin
+1310	Skip
+1311	Skip dinner to make up for it
+1312	Skip proteins you don't want, like pork or shellfish, from Dewey's questions or Plan settings.
+1313	Skipping meals
+1314	Sky
+1315	Sky · Summer event
+1316	Sled
+1317	Sleep
+1318	Sleep (hours)
+1319	Sleep experts from the American Academy of Sleep Medicine and the Sleep Research Society agree: adults should sleep 7 or more hours a night, regularly.
+1320	Sleep last night
+1321	Sleep nights by length: {x}
+1322	Sleep sounds playing
+1323	Sleep timer · fades out at the end
+1324	Sleep {n} h
+1325	Sleep {n} hours or more on {n} nights (not necessarily in a row)
+1326	Sleep {n}/{n}
+1327	Sleep: {n} hours a night on average ({n} nights logged)
+1328	Sleeping in an hour or more past your usual wake-up comes with lower energy ({n} vs {n}), even with the extra sleep.
+1329	Sleeping more than 9 hours may be right for young adults, people catching up on lost sleep, or people who are ill.
+1330	Slept {n} hours
+1331	Slow breathing calms your nervous system.
+1332	Small and specific habits are the ones people keep.
+1333	Small steps win
+1334	Smart alarm and snoring
+1335	Smoothie
+1336	Snack
+1337	Sneezing
+1338	Snooze 9 minutes
+1339	Snoozing for 9 minutes 😴
+1340	Snoring
+1341	Snow-Sprig
+1342	So a better night’s sleep can make eating well easier the next day, without any extra willpower.
+1343	So the alarm can wake you even when the phone is locked, allow full-screen alarms for Littlespring.
+1344	So the alarm can wake you even when the phone is locked, allow notifications for Littlespring.
+1345	Sodium
+1346	Some at every meal
+1347	Some foods today have no carb or sugar info (typed by hand or logged before this update), so these totals may be low.
+1348	Some values aren’t known for this food.
+1349	Sometimes
+1350	Sometimes it’s thirst. If it’s hunger, eat.
+1351	Sound
+1352	Sounds
+1353	Sounds are now compact buttons; the volume for each sound in your mix is in the top card.
+1354	Sources
+1355	Soy
+1356	Spaghetti and meatballs
+1357	Sparklers
+1358	Special {n}/{n}
+1359	Spend {n} minutes working out in total
+1360	Split
+1361	Sports
+1362	Spotting
+1363	Spreading it across the day works better than one big serving at dinner. Aim for some at every meal: eggs, yogurt, beans, fish, chicken, tofu.
+1364	Spreading it out helps fullness and muscle.
+1365	Sprig and garden
+1366	Sprig waving
+1367	Sprig, {x}, asleep
+1368	Sprig’s tour · {n} of {n}
+1369	Sprig’s whole tour
+1370	Sprouting
+1371	Stack it
+1372	Standing
+1373	Start
+1374	Start with your last period
+1375	Start {n} kg
+1376	Start {n} lb
+1377	Start {n} workouts after {n} PM
+1378	Start {n} workouts before {n} AM
+1379	Starting
+1380	Starting around age 30, people naturally lose about 3 to 5% of their muscle mass each decade. Over time that means less strength and harder everyday tasks.
+1381	Starts quiet and reaches full volume in about a minute.
+1382	Starving
+1383	Statistician
+1384	Stats and reports
+1385	Stay in your maintenance range {n} weeks in a row
+1386	Steady
+1387	Steel
+1388	Step goal days
+1389	Step goal hit on {n} days
+1390	Steps
+1391	Steps, heart rate and data from your phone or other apps · nothing yet
+1392	Steps, heart rate and data from your phone or other apps · {n} item
+1393	Steps, heart rate and data from your phone or other apps · {n} items
+1394	Stiffness
+1395	Still to book: {x}
+1396	Stir-fry
+1397	Stop
+1398	Stop sleep sounds
+1399	Stop sounds
+1400	Stopped
+1401	Stops in {n}:{n}
+1402	Stopwatch
+1403	Store
+1404	Streak
+1405	Stream
+1406	Strength
+1407	Strength matters
+1408	Strength {n}/{n}
+1409	Stress can make comfort food feel like relief, and that’s a very human reaction.
+1410	Stressed
+1411	Strong
+1412	Stubby Sprig in every animation, new scenes, 36 badges and 22 icons
+1413	Style
+1414	Suggested
+1415	Suggested from your age
+1416	Suggested from your height and weight
+1417	Suggested from your recent workouts
+1418	Summary
+1419	Summary copied
+1420	Sun
+1421	Sunday
+1422	Sunflowers
+1423	Superset: back to {x}
+1424	Superset: straight to {x}
+1425	Swap
+1426	Sweating
+1427	Sweet
+1428	Swelling
+1429	Swim
+1430	Swipe left or right to switch between a tab’s pages; swipe a food, weigh-in or night left to delete it (with Undo)
+1431	Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.
+1432	Switch sides
+1433	Symptom tracker
+1434	Symptoms
+1435	Symptoms: tap More symptoms for about 90 more, in groups like stomach, breathing, skin and mood, with a search box.
+1436	TSH (thyroid) (mIU/L)
+1437	Take a photo
+1438	Take a tour?
+1439	Take a {n}-minute walk
+1440	Takeaways
+1441	Taken as planned about {n}% of the time
+1442	Talk to yourself like you’d talk to a friend: “That was a tough day. What would help tomorrow?”
+1443	Tandoori chicken
+1444	Tap
+1445	Tap Filling per calorie to see the foods you eat that give the most food for their calories.
+1446	Tap Recovery to see which muscles are still recovering and which are good to train.
+1447	Tap Share my card to show your QR code, or Add a friend to scan theirs.
+1448	Tap Sprig {n} times
+1449	Tap Take Sprig’s tour here, or tap Dewey in the corner on any page for a tour of just that page.
+1450	Tap Turn into food logs to check the foods and add them to that meal.
+1451	Tap Use my own sound and pick a song or sound file from your phone. Tap Test to hear it.
+1452	Tap a food’s name, change Time eaten and save. Connections use it to look at meal timing.
+1453	Tap again to change how strong it was; a fourth tap removes it.
+1454	Tap any symptoms and write a private note about how you feel today.
+1455	Tap any symptoms and write a private note about how you feel today. Tap More symptoms for about {n} more, grouped and searchable.
+1456	Tap me to add things quickly, or for help.
+1457	Tap sounds below to mix them, or start with a ready-made mix.
+1458	Tap the area and get a gentle flow that avoids straining it.
+1459	Tap “Finish day” in the food log on {n} days
+1460	Tapping things like +1 glass no longer makes the page jump: what you tapped stays in place and the animation plays in the middle of the screen. Pages only move for the keyboard or when Dewey or Sprig point at something.
+1461	Teeth
+1462	Telescope
+1463	Tell us what you think! It goes straight to the person who makes Littlespring.
+1464	Temperature
+1465	Test
+1466	Thai
+1467	Thanks!
+1468	Thanks! Dewey added that to your notes.
+1469	Thanks! Press Send in your email app 💚
+1470	Thanks! Your feedback was posted 💚
+1471	That can leave you more tired and hungrier the next day.
+1472	That doesn’t look like a Littlespring friend link
+1473	That’s over 50 MB. Try a shorter video
+1474	That’s the weekly amount health guidelines recommend. Nice.
+1475	That’s why Littlespring shows a {n}-day average. The trend over weeks tells the real story.
+1476	The %DV shows how much of a day’s amount one serving gives you. 5% or less is low. 20% or more is high.
+1477	The 0 to 10 scale
+1478	The 10,000-step goal started in a marketing campaign in Japan, not a study.
+1479	The 2025–2030 Dietary Guidelines advise drinking less alcohol for better overall health. Alcohol also adds calories without filling you up, and it can lower your guard around food.
+1480	The 2025–2030 Dietary Guidelines for Americans suggest 1.2 to 1.6 grams per kilogram a day, with protein at every meal. For a 70 kg (154 lb) adult that’s about 84 to 112 grams.
+1481	The American Academy of Sleep Medicine strongly recommends cognitive behavioral therapy for insomnia (CBT-I). It combines learning about sleep with habits like stimulus control and sleep restriction, usually over 4 to 8 sessions.
+1482	The Daily Value for fiber on food labels is 28 grams a day. Beans, lentils, whole grains, vegetables, fruit, nuts and seeds are good sources.
+1483	The National Academies set an adequate intake of about 3.7 liters a day for men and 2.7 liters for women. That’s total water from drinks and food, not just plain water.
+1484	The Sprig widget opens just this quick-log screen, so you can log and get on with your day. <b>Say it</b> on the widget goes straight to voice.
+1485	The Sprig widget opens just this quick-log screen, so you can log and get on with your day. Say it on the widget goes straight to voice.
+1486	The days before your period. Sleep, mood and cravings can shift; go easy on yourself.
+1487	The days you did your simple moves · nothing yet
+1488	The easiest time to start a new habit is right after one you already have.
+1489	The first REM period comes about 90 minutes in.
+1490	The first time you open Train, Eat, Mind, Self-care or Hub, Dewey offers to help: as your personal trainer, nutritionist, meditation and yoga teacher, self-care guide or statistician. Say no and he stays quiet; tap him in the corner to change your mind.
+1491	The goal isn’t a perfect diet for a few months. It’s habits you’d happily keep for years.
+1492	The habit you already have becomes the trigger for the new one.
+1493	The list shows one week. Tap ‹ for the week before, or pick a month to jump there. Every night is kept.
+1494	The long-standing Recommended Dietary Allowance is 0.8 grams of protein per kilogram of body weight a day. It was set as the amount that prevents a shortfall, not an ideal.
+1495	The old rule “cut 3,500 calories, lose a pound” is too simple. As your weight changes, the energy your body uses changes too, so progress slows over time. NIH researchers built their Body Weight Planner to account for this.
+1496	The researchers suggested treating weekend-to-weekday swings as normal, not as weight gain. That’s why Littlespring shows a 7-day average.
+1497	The scale hasn’t moved for {n} days. What’s most likely?
+1498	The scale is broken
+1499	The scale reads about {n} kg higher the next morning after eating close to bedtime. That’s mostly food and water still in you, not fat.
+1500	The scale reads about {n} lb higher the next morning after eating close to bedtime. That’s mostly food and water still in you, not fat.
+1501	The second edition dropped the old rule that activity only counts in 10-minute bouts. Short bits of movement throughout the day add up.
+1502	Theme
+1503	Therapy
+1504	Therapy notes
+1505	They work for tough moments: “If I’m offered cake at work, then I’ll take a small piece and eat it slowly.” “If I’m tired after work, then I’ll do just 5 minutes.”
+1506	Thigh
+1507	Thigh (cm)
+1508	Thigh (in)
+1509	Think of one tricky moment in your week and write an if-then plan for it.
+1510	Third
+1511	Thirst can feel a lot like hunger or tiredness.

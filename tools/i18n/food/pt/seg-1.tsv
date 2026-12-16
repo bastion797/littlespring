@@ -1,0 +1,5067 @@
+0	porco
+1	fresco
+2	carcaça
+3	cru
+4	toucinho
+5	barriga
+6	pernil (presunto)
+7	inteiro
+8	cozido
+9	assado
+10	sopa
+11	legumes vegetariana
+12	enlatado
+13	preparado com volume igual de água
+14	legumes com carne
+15	caldo de carne ou caldo em cubo
+16	em pó
+17	preparado com água
+18	caldo de carne
+19	em cubos
+20	caldo de galinha ou caldo em cubo
+21	seco
+22	caldo de galinha em cubos
+23	creme de frango
+24	mistura
+25	cebola
+26	peru com legumes
+27	acerola
+28	(cereja-das-antilhas)
+29	suco de acerola
+30	maçãs
+31	sem casca
+32	cozido
+33	micro-ondas
+34	adoçado
+35	fatiado
+36	escorrido
+37	não aquecido
+38	aquecido
+39	desidratado (baixa umidade)
+40	sulfurado
+41	cru
+42	ensopado
+43	seco
+44	sem adição de açúcar
+45	metade da alcatra
+46	metade do pernil
+47	lombo
+48	braseado
+49	grelhado
+50	tomate
+51	frango com macarrão
+52	carne com cogumelos
+53	frango com cogumelos
+54	bisque de tomate
+55	damascos
+56	em água
+57	sólidos e líquidos
+58	em suco
+59	em calda extra leve
+60	em calda leve
+61	em calda grossa
+62	com adição de açúcar
+63	congelado
+64	sem açúcar
+65	desidratado (baixa umidade)
+66	néctar de damasco
+67	sem adição de ácido ascórbico
+68	paleta (costeletas ou assados)
+69	com osso
+70	paleta (costeletas)
+71	paleta (assados)
+72	lombo central (costeletas)
+73	comercial
+74	macarrão lámen
+75	qualquer sabor
+76	brócolis com queijo
+77	concentrado
+78	canjiquinha de milho
+79	branco
+80	normal e rápido
+81	cozido em água
+82	semolina de trigo
+83	aveia
+84	não enriquecido
+85	abacates
+86	todas as variedades comerciais
+87	califórnia
+88	flórida
+89	bananas
+90	desidratado
+91	ou banana em pó
+92	amoras
+93	suco de amora
+94	cerejas
+95	azedas
+96	calda grossa
+97	mirtilos
+98	silvestres
+99	boysenberries
+100	fruta-pão
+101	carambola
+102	(carambola)
+103	carissa
+104	(ameixa-de-natal)
+105	cherimoia
+106	lombo traseiro (costeletas)
+107	lombo traseiro (assados)
+108	filé-mignon
+109	contrafilé (costeletas)
+110	sem osso
+111	contrafilé (assados)
+112	molho
+113	amendoim
+114	feito de coco
+115	água
+116	açúcar
+117	amendoins
+118	pesto
+119	pronto para servir
+120	refrigerado
+121	não perecível
+122	pimenta picante
+123	sriracha
+124	caldo de legumes
+125	pronto para servir
+126	mistura para molho de queijo
+127	chowder de frango com milho
+128	com pedaços
+129	marca única
+130	chowder de frango com cogumelos
+131	chowder de batata com presunto
+132	hambúrguer de alcatra com legumes
+133	feijão com bacon
+134	carne com legumes e cevada
+135	frango com macarrão de estrelinha
+136	ervilha partida com presunto e bacon
+137	instantâneo
+138	enriquecido
+139	natural
+140	com canela e especiarias
+141	com uvas-passas e especiarias
+142	cereal quente natural de trigo integral
+143	amarelo
+144	azedo
+145	vermelho
+146	doce
+147	sem caroço
+148	em calda extra grossa
+149	maçãs silvestres
+150	cranberries
+151	molho de cranberry
+152	relish de cranberry e laranja
+153	groselhas
+154	preta europeia
+155	vermelha e branca
+156	zante
+157	pinha
+158	(coração-de-boi)
+159	tâmaras
+160	deglet noor
+161	sabugueiro
+162	figos
+163	lombo central (assados)
+164	costela central (costeletas ou assados)
+165	costela central (costeletas)
+166	carne e legumes
+167	queijo
+168	massa
+169	espaguete/marinara
+170	sódio reduzido
+171	molho gravy
+172	escuro instantâneo
+173	carne instantâneo
+174	peru instantâneo
+175	mistura para alfredo
+176	pimentas
+177	picante
+178	chili
+179	vermelha madura
+180	verde imatura
+181	caldo de peixe
+182	baixo sódio
+183	com água
+184	para micro-ondas
+185	groselhas-espinhosas
+186	goji berries
+187	toranja
+188	rosa, vermelha e branca
+189	todas as regiões
+190	rosa e vermelha
+191	califórnia e arizona
+192	gomos
+193	costela central (assados)
+194	lombo traseiro (costeletas ou assados)
+195	ervilha
+196	creme de cogumelos
+197	sopa de batata
+198	mistura seca
+199	caldo de galinha
+200	inglês
+201	legumes com frango
+202	carne ou aves
+203	preparado
+204	carne com cogumelos
+205	em pedaços
+206	strogonoff de carne
+207	com pedaços
+208	caldo em cubos e granulado
+209	suco de toranja
+210	enlatado ou engarrafado
+211	concentrado congelado
+212	não diluído
+213	rosa ou vermelha
+214	com adição de cálcio
+215	uvas
+216	muscadínia
+217	suco de uva
+218	com adição de ácido ascórbico
+219	tipo americano (casca solta)
+220	vermelha ou verde (tipo europeu
+221	como thompson sem sementes)
+222	thompson sem sementes
+223	physalis
+224	(camapu ou poha)
+225	goiabas
+226	comum
+227	morango
+228	molho de goiaba
+229	jaca
+230	jambolão
+231	(jambolão)
+232	jujuba
+233	chinesa
+234	kiwi
+235	verde
+236	kumquats
+237	salsa
+238	caseiro
+239	ralo
+240	médio
+241	grosso
+242	pimenta ou picante
+243	caldo
+244	carne bovina
+245	feito em casa
+246	frango
+247	peixe
+248	hoisin
+249	ostra
+250	minestrone
+251	com menos/reduzido sódio
+252	teriyaki
+253	sabor carne
+254	sabor frango
+255	bolo de carne barbecue
+256	beerwurst
+257	salame de cerveja
+258	porco e carne bovina
+259	linguiça
+260	berliner
+261	morcela
+262	bockwurst
+263	vitela
+264	mortadela tipo bologna
+265	carne bovina e porco
+266	limões-sicilianos
+267	sem casca
+268	suco de limão-siciliano
+269	suco de limão-siciliano de concentrado
+270	concentração normal
+271	casca de limão-siciliano
+272	limões
+273	suco de limão
+274	lichias
+275	loganberries
+276	longans
+277	nêsperas
+278	abricó-do-pará
+279	(mamey)
+280	mangas
+281	mangostão
+282	em calda
+283	manga
+284	melão cantalupo
+285	melões
+286	casaba
+287	melão honeydew
+288	bolinhas de melão
+289	amoras-brancas
+290	creme de aspargos
+291	preparado com volume igual de leite
+292	frango com legumes, batata e queijo
+293	creme de salsão
+294	legumes
+295	peru
+296	bratwurst
+297	braunschweiger (linguiça de fígado)
+298	brotwurst
+299	gomo
+300	salsicha com queijo
+301	salsicha defumada com queijo
+302	patê de frango
+303	chorizo
+304	bolo de carne enlatada
+305	em gelatina
+306	bolo de carne marca holandesa
+307	salsicha
+308	presunto
+309	picado
+310	não enlatado
+311	embalado (96% sem gordura
+312	com adição de água)
+313	normal (aprox. 11% de gordura)
+314	moído
+315	pasta de salada de presunto
+316	bolo ou rolo de presunto e queijo
+317	pasta de presunto e queijo
+318	queijo de porco
+319	nectarinas
+320	ohelo
+321	azeitonas
+322	maduras
+323	enlatadas (pequenas a extragrandes)
+324	enlatadas (jumbo a supercolossais)
+325	em conserva
+326	laranjas
+327	valência
+328	baía
+329	com casca
+330	suco de laranja
+331	gelado
+332	inclui de concentrado
+333	casca de laranja
+334	suco de laranja e toranja
+335	tangerinas
+336	(mexericas)
+337	creme de cebola
+338	ensopado de ostra
+339	knackwurst
+340	knockwurst
+341	bologna de lebanon
+342	queijo de fígado
+343	linguiça de fígado
+344	liverwurst
+345	rosbife
+346	estilo delicatéssen
+347	pré-embalado
+348	frios
+349	peito de peru
+350	pouco sal
+351	pré-embalado ou de delicatéssen
+352	mortadela
+353	bolo de carne com azeitona
+354	pastrami
+355	patê
+356	fígado de frango
+357	fígado de ganso
+358	defumado
+359	fígado
+360	não especificado
+361	italiano
+362	bolo de carne apimentado
+363	pepperoni
+364	bolo de carne com picles e pimentão
+365	linguiça polonesa
+366	bolo de carne luxury
+367	bolo de carne mother's
+368	bolo de carne picnic
+369	linguiça de porco
+370	gomo/hambúrguer
+371	frito na frigideira
+372	suco de tangerina
+373	mamões
+374	mamão
+375	néctar de mamão
+376	maracujá
+377	(granadilha)
+378	roxo
+379	suco de maracujá
+380	pêssegos
+381	calda extra leve
+382	com especiarias
+383	néctar de pêssego
+384	creme de batata
+385	preparado pela receita
+386	com manteiga
+387	agridoce
+388	linguiça de porco e carne bovina
+389	pasta de salada de aves para sanduíche
+390	salame
+391	seco ou duro
+392	pasta para sanduíche
+393	linguiça defumada em gomo
+394	com adição de leite em pó desnatado
+395	thuringer
+396	cervelat
+397	linguiça de verão
+398	viena
+399	linguiça honey roll
+400	linguiça luncheon
+401	linguiça marca new england
+402	peras
+403	néctar de pera
+404	caquis
+405	japonês
+406	nativo
+407	abacaxi
+408	todas as variedades
+409	pedaços
+410	suco de abacaxi
+411	pitanga
+412	(pitanga)
+413	bacon de peru
+414	e linguiça de carne bovina
+415	com pouca gordura
+416	e peru
+417	sem gordura
+418	pasta de liverwurst
+419	pasta de rosbife
+420	menos sódio
+421	gomos
+422	polonesa
+423	carne bovina com frango
+424	com queijo cheddar
+425	de verão
+426	palitos
+427	linguiças de café da manhã
+428	suave
+429	swisswurst
+430	com queijo suíço
+431	palitos de bacon e carne bovina
+432	carne bovina e peru
+433	light
+434	98% sem gordura
+435	barra de cereal com leite
+436	barra de cereal de arroz e trigo
+437	bananas-da-terra
+438	ameixas
+439	romãs
+440	figos-da-índia
+441	ameixas secas
+442	seca (ameixas secas)
+443	suco de ameixa seca
+444	pomelo
+445	marmelos
+446	uvas-passas
+447	douradas sem sementes
+448	sem sementes
+449	com sementes
+450	rambutã
+451	framboesas
+452	preparado com volume igual de leite semidesnatado (2%)
+453	sem pele
+454	yachtwurst
+455	com pistache
+456	peito de frango
+457	sem gordura
+458	sabor mesquite
+459	assado no forno
+460	kielbasa
+461	peru e carne bovina
+462	rolo de peito de frango assado no forno
+463	porco e peru
+464	mel
+465	bolo de carne com macarrão e queijo
+466	50% menos sódio
+467	sabor trufa
+468	peito
+469	sabor limão e pimenta
+470	97% sem gordura
+471	de rotisseria
+472	corte de delicatéssen
+473	carne
+474	scrapple
+475	incaparina
+476	mistura seca (farinhas de milho e soja)
+477	ruibarbo
+478	com açúcar
+479	vinagreira
+480	jambos
+481	sapoti
+482	sapota
+483	mamey
+484	graviola
+485	morangos
+486	pinhas
+487	(fruta-do-conde)
+488	tamarindos
+489	melancia
+490	cerejas marrasquino
+491	feijoa
+492	asiática
+493	salada de frutas em calda
+494	calda leve
+495	feijão preto
+496	feijão com porco
+497	feijão com salsicha
+498	macarrão com carne
+499	totalmente cozido
+500	no micro-ondas
+501	linguiça de carne bovina
+502	pré-cozido
+503	linguiça de peru
+504	linguiça de porco e peru
+505	delicatéssen
+506	temperado de rotisseria
+507	carne e aves
+508	grelhado
+509	com gordura reduzida
+510	suco de maçã
+511	purê de maçã
+512	rosa
+513	bartlett
+514	anjou vermelha
+515	bosc
+516	anjou verde
+517	medjool
+518	durião
+519	cru ou congelado
+520	purê de ameixa seca
+521	gumbo de frango
+522	frango com arroz
+523	chili com carne
+524	caldo
+525	consomê
+526	almôndegas
+527	estilo italiano
+528	bacon
+529	frango ou peru
+530	menor teor de sódio
+531	extramagro
+532	e carne bovina
+533	frutas cristalizadas
+534	abiyuch
+535	rowal
+536	variedades tradicionais
+537	variedade extradoce
+538	clementinas
+539	néctar de graviola
+540	néctar de goiaba
+541	néctar de manga
+542	néctar de tamarindo
+543	suco de romã
+544	engarrafado
+545	suco
+546	mistura de maçã e uva
+547	frito
+548	murici
+549	calda
+550	polpa de naranjilla (lulo)
+551	kino (kiwano)
+552	cogumelos com cevada
+553	partida com presunto
+554	creme de camarão
+555	tomate com arroz
+556	peru com macarrão
+557	bordo e açúcar mascavo
+558	mistura de suco de laranja e abacaxi
+559	red delicious
+560	golden delicious
+561	granny smith
+562	gala
+563	fuji
+564	com sucralose
+565	composto de cortes comerciais aparados
+566	perna (coxão mole)
+567	empanado
+568	não empanado
+569	costela
+570	chá
+571	limão-siciliano
+572	diet
+573	de ervas
+574	exceto camomila
+575	preparado
+576	mistura de achocolatado
+577	com aspartame
+578	gaseificado
+579	cola
+580	cola de fast-food
+581	bebida de suco de ponche de frutas
+582	bebida sabor laranja
+583	tipo café da manhã
+584	baixa caloria
+585	da torneira
+586	potável
+587	de poço
+588	licor
+589	café
+590	53 proof
+591	café com creme
+592	34 proof
+593	feijões
+594	preto
+595	cranberry (romano)
+596	francês
+597	great northern
+598	vermelho
+599	todos os tipos
+600	vermelho da califórnia
+601	royal red
+602	branco miúdo
+603	paleta
+604	inteira (braço e lâmina)
+605	braço
+606	costeleta de paleta
+607	paleta
+608	alcatra
+609	em cubos para ensopado (perna e paleta)
+610	fraldinha
+611	bife
+612	ancho
+613	ponta menor (costelas 10-12)
+614	maminha da alcatra
+615	assado de maminha
+616	coxão
+617	bife de coxão mole
+618	bebida de laranja
+619	com suco e polpa
+620	da rede pública
+621	coquetel de suco de cranberry
+622	bebida de laranja para café da manhã
+623	pronto para beber
+624	com adição de nutrientes
+625	carioca
+626	branco pequeno
+627	favas
+628	farinha de alfarroba
+629	grão-de-bico (garbanzo
+630	bengal gram)
+631	chili com feijão
+632	feijão-fradinho
+633	catjang
+634	comum (fradinho
+635	crowder
+636	southern)
+637	enlatado com porco
+638	moído
+639	australiano
+640	assado de costela
+641	cabra
+642	assado de acém
+643	america's beef roast
+644	ponta de agulha
+645	fraldinha interna
+646	fraldinha externa
+647	propel zero
+648	sabor frutas
+649	sem gás
+650	mistura para whiskey sour
+651	com adição de potássio e sódio
+652	whiskey sour
+653	destilado
+654	todos (gim
+655	rum
+656	vodca
+657	uísque) 94 proof
+658	uísque) 100 proof
+659	63 proof
+660	vinho
+661	de sobremesa
+662	limonada
+663	preparado com água destilada
+664	camomila
+665	uísque) 86 proof
+666	uísque) 90 proof
+667	bebida gaseificada
+668	refrigerante sabor chocolate
+669	sem álcool
+670	genérico
+671	mistura sabor chocolate para leite
+672	lentilhas
+673	feijão-fava
+674	grande
+675	semente fina (baby)
+676	tremoços
+677	feijão-mariposa
+678	feijão-lablab
+679	feijão-mungo
+680	macarrão
+681	bifum ou macarrão de feijão-mungo
+682	feijão-urd
+683	ervilhas
+684	partida
+685	espanhol
+686	valência
+687	acém
+688	costela
+689	miolo da alcatra
+690	cerveja
+691	normal
+692	todos
+693	light
+694	daiquiri
+695	piña colada
+696	leite de amêndoas
+697	sabor baunilha
+698	tequila sunrise
+699	energético
+700	cítrico
+701	mistura de uísque e pó
+702	powerade zero ion4
+703	sem calorias
+704	sabores variados
+705	de mesa
+706	merlot
+707	virgínia
+708	farinha de amendoim
+709	desengordurada
+710	feijão-guandu
+711	sem carne
+712	extensor de carne
+713	soja
+714	madura cozida
+715	salgado
+716	torrado a seco
+717	missô
+718	natto
+719	tempeh
+720	farinha de soja
+721	integral
+722	com pouca gordura
+723	farelo de soja
+724	bebida de soja
+725	original e baunilha
+726	não enriquecido
+727	concentrado proteico de soja
+728	produzido por extração com álcool
+729	isolado proteico de soja
+730	preparado a partir do item 14028
+731	creme de menta
+732	72 proof
+733	uísque) 80 proof
+734	horchata
+735	várias marcas
+736	todos com sementes de morro
+737	bebida suplemento de refeição
+738	sabor amendoim
+739	bebida de suco de fruta
+740	açúcar reduzido
+741	com adição de vitamina e
+742	leite de arroz
+743	molho de soja feito de soja e trigo (shoyu)
+744	molho de soja feito de soja (tamari)
+745	molho de soja feito de proteína vegetal hidrolisada
+746	tofu
+747	seco-congelado (koyadofu)
+748	okara
+749	salgado e fermentado (fuyu)
+750	feijão-de-metro
+751	feijão-de-asa
+752	homus
+753	feito em casa
+754	falafel
+755	vitaminas a e d
+756	hambúrgueres vegetais ou de soja
+757	pasta de amendoim para passar
+758	pasta de amendoim
+759	cremosa
+760	enriquecido com vitaminas e minerais
+761	cordeiro
+762	gim
+763	90 proof
+764	80 proof
+765	uísque
+766	86 proof
+767	chocolate
+768	bebida de açaí
+769	isolado de whey protein em pó
+770	energético com água gaseificada e xarope de milho rico em frutose
+771	sem açúcar
+772	chocolate em pó
+773	sem adição de açúcar
+774	sem polpa
+775	proteína em pó à base de whey
+776	proteína em pó à base de soja
+777	bebida sabor fruta
+778	menos de 3% de suco
+779	não enriquecido com vitamina c
+780	hibisco
+781	mais de 3% de suco
+782	rico em vitamina c
+783	mistura para shake nutricional
+784	rico em proteína
+785	anchova
+786	europeia
+787	enlatada em óleo
+788	robalo
+789	de água doce
+790	espécies variadas
+791	listrado
+792	anchova-azul
+793	lota
+794	peixe-manteiga
+795	carpa
+796	calor seco
+797	bagre
+798	de canal
+799	empanado e frito
+800	caviar
+801	preto e vermelho
+802	granulado
+803	cisco
+804	bacalhau
+805	do atlântico
+806	sólidos e líquido
+807	seco e salgado
+808	do pacífico
+809	cru (pode ter sido congelado antes)
+810	farinha de grão-de-bico (besan)
+811	extrafirme
+812	preparado com nigari
+813	duro
+814	feijão refrito
+815	vegetariano
+816	frijoles rojos volteados (feijão refrito
+817	enlatado)
+818	bife de filé-mignon
+819	bife de contrafilé
+820	sem a capa
+821	refrigerante cítrico verde-amarelado com cafeína
+822	maltado de chocolate
+823	preparado com leite desnatado
+824	água de coco
+825	cabernet sauvignon
+826	cabernet franc
+827	pinot noir
+828	syrah
+829	barbera
+830	zinfandel
+831	petite sirah
+832	clarete
+833	corvina
+834	bolota
+835	dourado-do-mar
+836	corvina-de-água-doce
+837	de água doce
+838	enguia
+839	palitos de peixe
+840	peixes chatos (linguado e solha)
+841	gefilte fish
+842	receita doce
+843	garoupa
+844	hadoque
+845	halibute
+846	do atlântico e do pacífico
+847	da groenlândia
+848	arenque
+849	bebida de soja (todos os sabores)
+850	enriquecido
+851	com pouca gordura
+852	desnatado
+853	miolo da alcatra
+854	lombo curto
+855	bife porterhouse
+856	usda choice
+857	usda select
+858	lemberger
+859	sangiovese
+860	carignane
+861	pinot gris (grigio)
+862	chenin blanc
+863	fumé blanc
+864	bebida de suco de legumes e frutas
+865	müller-thurgau
+866	água com gás
+867	gewürztraminer
+868	colheita tardia
+869	sémillon
+870	cream soda
+871	riesling
+872	sauvignon blanc
+873	ginger ale
+874	pinot blanc
+875	moscatel
+876	refrigerante de uva
+877	exceto cola ou pepper
+878	sem cafeína
+879	refrigerante de limão
+880	sem cafeína
+881	contém cafeína e adoçantes
+882	laranja
+883	borgonha
+884	tipo pepper
+885	contém cafeína
+886	defumado
+887	ling
+888	lingcod
+889	cavala
+890	xaréu
+891	cavala-rei
+892	do pacífico e xaréu
+893	peixe-leite
+894	tamboril
+895	tainha
+896	perca-do-oceano
+897	faneca
+898	do oceano
+899	perca
+900	lúcio
+901	do norte
+902	walleye
+903	escamudo
+904	do alasca
+905	bife t-bone
+906	patinho
+907	assado
+908	root beer
+909	gamay
+910	mourvèdre
+911	chardonnay
+912	bebida de suco de kiwi e morango
+913	bebida de chocolate
+914	à base de leite e soja
+915	pronto para beber
+916	maltado de chocolate em pó
+917	preparado com leite 1%
+918	limonada de limão
+919	alta cafeína
+920	mistura para bebida sabor alfarroba
+921	preparado com leite integral
+922	leite de coco
+923	enriquecido com cálcio
+924	vitaminas a
+925	b12
+926	d2
+927	baunilha
+928	à base de leite
+929	bebida de suco de limonada light
+930	enriquecido com vitaminas e e c
+931	mistura para bebida sabor chocolate
+932	água tônica
+933	calor seco (pode ter sido congelado antes)
+934	pampo
+935	peixe-pedra
+936	ovas
+937	peixe-relógio
+938	peixe-carvão-do-pacífico
+939	salmão
+940	chinook
+941	keta
+942	enlatado com espinha
+943	coho
+944	calor úmido
+945	conteúdo total da lata
+946	sockeye
+947	enxaguado em água da torneira
+948	cozido com sal
+949	carne moída
+950	70% carne magra / 30% gordura
+951	esfarelada
+952	dourada na frigideira
+953	bolo de carne
+954	assado
+955	hambúrguer cozido
+956	grelhado na frigideira
+957	hambúrguer
+958	bife de raquete
+959	peito bovino
+960	metade plana
+961	sem osso cru
+962	blend de café da manhã
+963	calda de chocolate
+964	gelado
+965	mocha
+966	oolong
+967	suco de mariscos e tomate
+968	ginseng e mel
+969	enriquecido com vitamina c
+970	preparado com água da torneira
+971	descafeinado
+972	metade da cafeína
+973	sardinha
+974	enlatada em óleo com espinha
+975	enlatada em molho de tomate com espinha
+976	scup
+977	robalo-do-mar
+978	pescada
+979	sável
+980	americano
+981	tubarão
+982	empanado e frito
+983	sargo
+984	eperlano
+985	arco-íris
+986	vermelho
+987	spot
+988	esturjão
+989	sucker
+990	peixe-sol
+991	semente de abóbora
+992	surimi
+993	peixe-espada
+994	peixe-batata
+995	torrado em óleo
+996	torrado a seco
+997	assado ou bife de paleta
+998	bebida de suco de aloe vera
+999	com chicória
+1000	chicória
+1001	truta
+1002	atum
+1003	atum-rabilho
+1004	enlatado em água
+1005	bonito-listrado
+1006	albacora-laje
+1007	salada de atum
+1008	pregado
+1009	peixe-branco
+1010	merlúcio
+1011	peixe-lobo
+1012	olhete
+1013	caranguejo
+1014	real-do-alasca
+1015	azul
+1016	bolinhos de caranguejo
+1017	receita caseira
+1018	dungeness
+1019	queen
+1020	lagostim
+1021	tipo cremoso
+1022	pasta de amendoim com ômega-3
+1023	cremoso
+1024	tradicional
+1025	sem adição de sal
+1026	produzido por lavagem ácida
+1027	tipo potássio
+1028	molho de soja
+1029	feito de proteína vegetal hidrolisada
+1030	firme
+1031	preparado com sulfato de cálcio
+1032	substituto de café
+1033	bebida de cereais
+1034	bebida de suco de cranberry e maçã
+1035	cerveja de malte
+1036	limonada alcoólica
+1037	bebida de suco de cranberry e damasco
+1038	bebida de suco de cranberry e uva
+1039	mistura sabor gemada
+1040	lagosta
+1041	camarão
+1042	lagosta-espinhosa
+1043	abalone
+1044	marisco
+1045	líquido
+1046	choco
+1047	mexilhão
+1048	polvo
+1049	oriental
+1050	maior teor alcoólico
+1051	bebida de malte alcoólica
+1052	rosé
+1053	bebida de suco de frutas cítricas
+1054	bebida de ponche de frutas
+1055	sem adição de nutrientes
+1056	vieira
+1057	lula
+1058	búzio
+1059	não especificado
+1060	(lox)
+1061	sólidos com espinha e líquido
+1062	bebida de uva
+1063	pêssego
+1064	bebida de suco de uva
+1065	bebida sabor limonada
+1066	mistura para bebida maltada
+1067	natural
+1068	à base de leite.
+1069	com adição de vitamina c
+1070	bebida de malte
+1071	inclui cerveja sem álcool
+1072	de cativeiro
+1073	concha
+1074	assado ou grelhado
+1075	bebida de suco de laranja e damasco
+1076	bebida de suco de abacaxi e toranja
+1077	bebida de suco de abacaxi e laranja
+1078	mistura para bebida sabor morango
+1079	adoçado com sacarina sódica
+1080	sabor limão
+1081	tilápia
+1082	sem pele e sem espinhas
+1083	cru (não congelado antes)
+1084	cozido (não congelado antes)
+1085	de riacho
+1086	estado de nova york
+1087	azuki
+1088	yokan
+1089	preparado com feijão azuki e açúcar
+1090	simples ou vegetariano
+1091	com carne bovina
+1092	com salsichas
+1093	com porco
+1094	com porco e molho doce
+1095	com porco e molho de tomate
+1096	nova zelândia
+1097	importado
+1098	músculo dianteiro
+1099	costeleta/bife de pernil
+1100	costeleta de lombo
+1101	carré - parcialmente limpo
+1102	paleta de corte quadrado
+1103	ovo
+1104	espinafre
+1105	chow mein
+1106	soba
+1107	somen
+1108	sem adição de sal
+1109	integral
+1110	espaguete
+1111	farinhas de trigo
+1112	pão
+1113	farinha ou farelo de cevada
+1114	farinha de malte de cevada
+1115	farinha de aveia
+1116	parcialmente sem farelo
+1117	macarrão de arroz
+1118	quinoa
+1119	farelo de aveia
+1120	torrado
+1121	aveia
+1122	pita
+1123	proteico (inclui glúten)
+1124	pumpernickel
+1125	uva-passa
+1126	calorias reduzidas
+1127	centeio
+1128	trigo
+1129	farelo de arroz
+1130	mistura para muffin de mirtilo artificial
+1131	pudins
+1132	pronto para comer
+1133	preparado com leite 2%
+1134	cremes de ovos
+1135	arroz
+1136	tapioca
+1137	renina
+1138	espelta
+1139	teff
+1140	com adição de sal
+1141	grão de milho
+1142	farinha de milho
+1143	integral
+1144	azul (farinha de milho roxo)
+1145	massa de milho
+1146	fubá
+1147	degerminado
+1148	com fermento
+1149	peneirado
+1150	com adição de farinha de trigo
+1151	canjica
+1152	farinha de trigo
+1153	para todos os usos
+1154	enriquecido com cálcio
+1155	arroz branco
+1156	grão longo
+1157	farelo de trigo
+1158	preparado pela receita
+1159	feito com leite em pó desnatado
+1160	feito com leite semidesnatado (2%)
+1161	farinha de rosca
+1162	ralado
+1163	palitos de pão
+1164	recheio de pão
+1165	broa de milho
+1166	biscoitos salgados
+1167	tipo sanduíche com recheio de queijo
+1168	waffles
+1169	leitelho
+1170	pronto para aquecer
+1171	waffle
+1172	massa de torta
+1173	tipo biscoito
+1174	biscoito graham
+1175	massa pronta
+1176	doces
+1177	praliné
+1178	sobremesas geladas
+1179	tipo picolé de gelo
+1180	fruta
+1181	creme de coco
+1182	sobremesas
+1183	pastilhas
+1184	coberturas
+1185	coco e castanhas
+1186	sabor cream cheese
+1187	flan
+1188	pudim de caramelo
+1189	parboilizado
+1190	grão médio
+1191	grão curto
+1192	semolina
+1193	enriquecido com proteína
+1194	cozido (n x 6,25)
+1195	não branqueado
+1196	seco (n x 6,25)
+1197	cozido sem sal
+1198	bolo
+1199	angel food
+1200	tipo pudim
+1201	cenoura
+1202	fudge de cereja com cobertura de chocolate
+1203	preparado pela receita sem cobertura
+1204	preparado pela receita com cobertura de coco
+1205	bolo de café
+1206	recheado com creme e cobertura de chocolate
+1207	canela com farofa doce
+1208	chocolate alemão
+1209	massa alta
+1210	cru
+1211	feito com farinha enriquecida
+1212	gotas de chocolate
+1213	tostadas
+1214	milho
+1215	bolo de queijo salvadorenho (quesadilla salvadoreña)
+1216	tipo bolo inglês
+1217	pan de torta salvadorenho
+1218	pan dulce
+1219	pão doce de fermento
+1220	keikitos (muffins)
+1221	item de padaria latina
+1222	massa folhada
+1223	pastelitos de guava (pastéis de goiabada)
+1224	pão de alho
+1225	preparado com manteiga
+1226	fofo
+1227	sorvetes
+1228	picolés de fruta e suco
+1229	grãos de café cobertos com chocolate amargo
+1230	farinha de painço
+1231	farinha de sorgo
+1232	trigo mole
+1233	refinado
+1234	grão integral
+1235	51% trigo integral
+1236	restante semolina enriquecida
+1237	pão de mel
+1238	mármore
+1239	abacaxi invertido
+1240	shortcake
+1241	tipo biscoito
+1242	bolinhos
+1243	recheado com creme
+1244	chocolate com cobertura
+1245	pão de ló
+1246	dietético especial (inclui sabor limão)
+1247	rolinhos de canela
+1248	com cobertura (inclui honey buns)
+1249	biscoitos de água e sal
+1250	trigo integral (inclui multigrãos)
+1251	trigo branco
+1252	bagels
+1253	carolina
+1254	bomba
+1255	recheado com creme ou pudim
+1256	tortilhas
+1257	pronto para assar ou fritar
+1258	farinha
+1259	batata
+1260	focaccia
+1261	pão achatado italiano
+1262	grãos de café cobertos com chocolate ao leite
+1263	limão
+1264	picolé
+1265	frozen yogurts
+1266	sorvete expresso
+1267	cremes de fruta
+1268	maçã
+1269	geleias e conservas
+1270	geleias
+1271	fudge
+1272	chocolate com marshmallow
+1273	com castanhas
+1274	preparado pela receita
+1275	geleia de laranja
+1276	melaço
+1277	pectina
+1278	cheesecake preparado com mistura
+1279	tipo sem forno
+1280	biscoitos
+1281	brownies
+1282	tipo bolo (inclui trolley cakes)
+1283	wafers de chocolate
+1284	massa refrigerada
+1285	feito com margarina
+1286	sanduíche de chocolate
+1287	com recheio de creme
+1288	com recheio extra de creme
+1289	barrinhas de figo
+1290	da sorte
+1291	recheios de torta
+1292	cereja
+1293	banana
+1294	açúcares
+1295	mascavo
+1296	refinado
+1297	de confeiteiro
+1298	bordo
+1299	biscoitos de gengibre
+1300	biscoitos graham
+1301	simples ou com mel (inclui canela)
+1302	coberto com chocolate
+1303	biscoitos champanhe
+1304	com suco e casca de limão
+1305	marshmallow
+1306	coberto com chocolate (inclui tortinhas de marshmallow)
+1307	com uvas-passas
+1308	sanduíche de pasta de amendoim
+1309	tipo macio
+1310	xarope de frutas
+1311	tipo favo de mel
+1312	com pasta de amendoim
+1313	sabor frutas
+1314	xaropes
+1315	tipo fudge
+1316	escuro
+1317	rico em frutose
+1318	malte
+1319	sorgo
+1320	misturas de mesa
+1321	panqueca
+1322	com 2% de bordo
+1323	cana e 15% de bordo
+1324	de refinaria
+1325	e açúcar
+1326	coberturas
+1327	butterscotch ou caramelo
+1328	creme de marshmallow
+1329	castanhas em calda
+1330	preparado com margarina
+1331	metade da ponta de agulha
+1332	metade da ponta
+1333	músculo (dianteiro e traseiro)
+1334	dietético especial
+1335	wafer de açúcar
+1336	wafers de açúcar com recheio de creme
+1337	sanduíche de baunilha com recheio de creme
+1338	massa folhada
+1339	pronto para assar
+1340	wafers de baunilha
+1341	com menos gordura
+1342	com mais gordura
+1343	tipo sanduíche com recheio de pasta de amendoim
+1344	pão sueco
+1345	glacê
+1346	puxa-puxa
+1347	toffee
+1348	divinity
+1349	abacaxi com coco
+1350	chips de banana
+1351	matzá
+1352	torrada melba
+1353	centeio (inclui pumpernickel)
+1354	leite
+1355	torrada tipo rusk
+1356	wafers
+1357	temperado
+1358	biscoitos de água e sal (inclui de ostra
+1359	soda
+1360	sopa)
+1361	tipo salgadinho padrão
+1362	sanduíche
+1363	com recheio de queijo
+1364	com recheio de pasta de amendoim
+1365	farinha de biscoito
+1366	massa de carolina
+1367	croissants
+1368	manteiga
+1369	butterscotch
+1370	alfarroba
+1371	balas de caramelo
+1372	rolinho sabor chocolate
+1373	chocolate para culinária
+1374	quadradinhos
+1375	cobertura de confeiteiro
+1376	iogurte
+1377	chocolate meio amargo
+1378	chocolate doce
+1379	fondant coberto com chocolate doce
+1380	salgadinho
+1381	batatas chips
+1382	feito de batata desidratada
+1383	batata palha
+1384	bolachas de milho
+1385	chips de tortilha
+1386	assado sem gordura
+1387	salgadinhos de queijo
+1388	à base de milho
+1389	pipoca
+1390	calda de açúcar/caramelo
+1391	croutons
+1392	folhado dinamarquês
+1393	canela
+1394	castanhas (inclui amêndoa
+1395	uva-passa com castanhas
+1396	canela com castanhas)
+1397	donuts
+1398	tipo bolo
+1399	simples (inclui sem açúcar
+1400	tradicional)
+1401	coberto com chocolate ou glaceado
+1402	açucarado ou glaceado
+1403	cruller francês
+1404	glaceado
+1405	fermentado com levedura
+1406	glaceado (inclui honey buns)
+1407	com recheio de geleia
+1408	muffins ingleses
+1409	com propionato de cálcio (inclui fermentação natural)
+1410	chocolate branco
+1411	cremoso
+1412	baunilha francesa
+1413	sorbet de leite
+1414	chips de inhame
+1415	feito com manteiga
+1416	com adição de óleo
+1417	potássio
+1418	sódio
+1419	sem adição de sal
+1420	damasco
+1421	com adição de potássio
+1422	músculo
+1423	dianteiro
+1424	traseiro
+1425	magra e gordura separáveis
+1426	85% magra / 15% gordura
+1427	gordura intermuscular
+1428	gordura subcutânea
+1429	miolos
+1430	demolhado e frito
+1431	alcatra
+1432	assado rápido
+1433	multigrãos (inclui granola)
+1434	multigrãos
+1435	torrado (inclui granola)
+1436	uva-passa e canela (inclui maçã e canela)
+1437	uva-passa e canela
+1438	torrado (inclui maçã e canela)
+1439	rabanada
+1440	hush puppies
+1441	casquinhas de sorvete
+1442	tipo bolo ou wafer
+1443	tipo enrolado
+1444	muffins
+1445	mirtilo
+1446	tipo torradeira
+1447	fondant
+1448	baunilha com castanhas
+1449	balas de goma
+1450	balas de gelatina de amido
+1451	jujubas
+1452	amêndoas confeitadas
+1453	cacau
+1454	pó seco
+1455	alto teor de gordura ou café da manhã
+1456	processado com álcali
+1457	quadradinhos macios de frutas e castanhas
+1458	fraldinha
+1459	cordeiro moído
+1460	coração
+1461	demolhado e cozido em fogo baixo
+1462	moleja
+1463	testículos
+1464	língua - corte suíço
+1465	costeletas de paleta de corte quadrado
+1466	frito rápido
+1467	sela de lombo
+1468	músculo traseiro
+1469	costeletas de pescoço
+1470	panquecas simples
+1471	pronto para aquecer (inclui de leitelho)
+1472	panquecas
+1473	completa (inclui de leitelho)
+1474	completa
+1475	incompleta (inclui de leitelho)
+1476	incompleta
+1477	trigo-sarraceno
+1478	torta
+1479	creme de banana
+1480	preparado com mistura
+1481	marshmallows
+1482	halva
+1483	chocolate ao leite
+1484	mexicano
+1485	creme de avelã sabor chocolate
+1486	amendoins cobertos com chocolate ao leite
+1487	uvas-passas cobertas com chocolate ao leite
+1488	baixo carboidrato
+1489	45-59% de sólidos de cacau
+1490	60-69% de sólidos de cacau
+1491	70-85% de sólidos de cacau
+1492	para culinária
+1493	contém açúcar e sucralose
+1494	demerara
+1495	substituto de açúcar
+1496	barra crocante com recheio de pasta de amendoim
+1497	canadense
+1498	adoçante
+1499	agave
+1500	paleta em rede
+1501	enrolado
+1502	carré - totalmente limpo
+1503	assado lento
+1504	mousse de chocolate
+1505	tortas fritas
+1506	limão com merengue
+1507	recheio de frutas secas
+1508	noz-pecã
+1509	abóbora
+1510	creme de baunilha
+1511	tipo padrão
+1512	com amêndoas
+1513	com cereal de arroz
+1514	trufas
+1515	extrato de ervas em pó da folha de estévia
+1516	snacks de fruta
+1517	rico em vitamina c
+1518	geleias
+1519	conservas
+1520	geleias de laranja
+1521	adoçado com suco de fruta
+1522	tamarindo
+1523	barra de coco
+1524	sem cobertura de chocolate
+1525	grão de amaranto
+1526	farinha de araruta
+1527	cevada
+1528	com casca
+1529	pernil
+1530	coxão mole
+1531	sem a capa
+1532	escalope
+1533	costeleta
+1534	músculo dianteiro
+1535	ossobuco
+1536	só gordura externa
+1537	só gordura entre os músculos
+1538	massa filo
+1539	popovers
+1540	pãezinhos
+1541	para o jantar
+1542	de hambúrguer ou cachorro-quente
+1543	duro (inclui kaiser)
+1544	strudel
+1545	pães doces
+1546	massa refrigerada com cobertura
+1547	cascas de taco
+1548	barra de amendoim
+1549	pé de moleque
+1550	crocante de gergelim
+1551	perolado
+1552	trigo-sarraceno em grão
+1553	farinha de trigo-sarraceno
+1554	de grão inteiro
+1555	trigo para quibe
+1556	farelo de milho
+1557	bruto
+1558	amido de milho
+1559	cuscuz marroquino
+1560	painço
+1561	arroz integral
+1562	gordura externa
+1563	gordura entre os músculos
+1564	massa de wonton (inclui massa de rolinho primavera)
+1565	sem uvas-passas
+1566	proteína
+1567	(inclui glúten)
+1568	gérmen de trigo
+1569	tortinhas de torradeira
+1570	açúcar mascavo e canela
+1571	tipo torradeira com uvas-passas
+1572	creme de ovos
+1573	sobremesas de gelatina
+1574	calorias reduzidas
+1575	gelatinas
+1576	mousse
+1577	chiclete
+1578	pré-cozido ou instantâneo
+1579	glutinoso
+1580	farinha de arroz
+1581	grão de centeio
+1582	farinha de centeio
+1583	grão de sorgo
+1584	perolado
+1585	triticale
+1586	farinha de triticale
+1587	com propionato de cálcio (inclui cebola
+1588	papoula
+1589	gergelim)
+1590	canela e uva-passa
+1591	biscoitos amanteigados
+1592	simples ou de leitelho
+1593	ovo e cebola
+1594	wafer de baunilha
+1595	pronto para aquecer
+1596	mistura seca (inclui mistura para muffin de milho)
+1597	sem suco e casca de limão
+1598	pouco sal (inclui de ostra
+1599	topo sem sal (inclui de ostra
+1600	crocante de maçã
+1601	vermelho duro de primavera
+1602	vermelho duro de inverno
+1603	vermelho mole de inverno
+1604	branco duro
+1605	branco mole
+1606	durum
+1607	branqueada
+1608	mistura para tortilha
+1609	germinado
+1610	arroz selvagem
+1611	sem glúten
+1612	fresco refrigerado
+1613	como comprado
+1614	feito com ovo
+1615	feito sem ovo
+1616	macarrão
+1617	grãos mistos
+1618	pão integral de boston
+1619	trigo partido
+1620	francês ou vienense (inclui fermentação natural)
+1621	francês ou vienense
+1622	torrado (inclui fermentação natural)
+1623	pão irlandês de soda
+1624	multigrãos
+1625	torrado (inclui integral)
+1626	fruta (inclui maçã
+1627	morango)
+1628	framboesa
+1629	sem propionato de cálcio (inclui fermentação natural)
+1630	com propionato de cálcio (inclui fermentação natural)
+1631	sem cálcio adicionado
+1632	baixo sódio
+1633	torta de café da manhã
+1634	sobrecoxa
+1635	de ave inteira
+1636	com solução adicionada
+1637	partes avulsas
+1638	carne e pele
+1639	asa
+1640	coxa
+1641	barra de sobremesa láctea
+1642	feito com leite semidesnatado
+1643	suplemento nutricional para pessoas com diabetes
+1644	mistura mexicana
+1645	produto de queijo
+1646	processado pasteurizado
+1647	enriquecido com vitamina d
+1648	sem vitamina d adicionada
+1649	alimento de queijo
+1650	pasteurizado
+1651	grego
+1652	estabilizado
+1653	com glicose reduzida
+1654	queijo cremoso para passar
+1655	base de queijo americano ou cheddar
+1656	cheddar
+1657	sorvete
+1658	sorvete de máquina
+1659	picolé de sorvete
+1660	palito ou nugget
+1661	com cobertura crocante
+1662	desnatado ou sem gordura
+1663	suíço
+1664	massa empanada
+1665	carne escura
+1666	costas
+1667	feijão com presunto
+1668	caldo de carne enlatado
+1669	queso cotija
+1670	curado forte
+1671	muçarela
+1672	baixa umidade
+1673	semidesnatado
+1674	ralado
+1675	evaporado
+1676	2% de gordura
+1677	com vitamina a e vitamina d adicionadas
+1678	leite integral
+1679	desnatado
+1680	para assar
+1681	carne, pele, miúdos e pescoço
+1682	ganso-do-canadá
+1683	carne do peito
+1684	miúdos
+1685	cozido em fogo baixo
+1686	carne clara
+1687	para ensopado
+1688	e miúdos e pescoço
+1689	canja de frango com macarrão encorpada
+1690	frango com arroz
+1691	frango e legumes
+1692	frango com legumes
+1693	sopa cremosa de mariscos
+1694	estilo manhattan
+1695	manhattan
+1696	sabores que não chocolate
+1697	coberto com chocolate e castanhas
+1698	casquinha de sundae
+1699	sorvete light
+1700	picolé de creme com laranja
+1701	creme
+1702	creme leve (meio leite, meio creme)
+1703	pimenta-da-jamaica
+1704	semente de anis
+1705	manjericão
+1706	folha de louro
+1707	semente de alcaravia
+1708	cardamomo
+1709	semente de aipo
+1710	cerefólio
+1711	pimenta em pó
+1712	capões
+1713	pato
+1714	doméstico
+1715	ganso
+1716	galinha-d'angola
+1717	faisão
+1718	só a carne
+1719	codorna
+1720	estilo nova inglaterra
+1721	caldo e consomê de carne
+1722	lentilha com presunto
+1723	cogumelo com caldo de carne
+1724	cravo
+1725	folha de coentro
+1726	semente de coentro
+1727	semente de cominho
+1728	curry em pó
+1729	semente de endro
+1730	endro
+1731	semente de erva-doce
+1732	semente de feno-grego
+1733	alho em pó
+1734	gengibre
+1735	macis
+1736	manjerona
+1737	semente de mostarda
+1738	noz-moscada
+1739	cebola em pó
+1740	orégano
+1741	páprica
+1742	salsinha
+1743	pimenta
+1744	vermelha ou caiena
+1745	semente de papoula
+1746	tempero para aves
+1747	pombo jovem
+1748	(pombo)
+1749	carne clara sem pele
+1750	pele da ave inteira
+1751	(clara e escura)
+1752	pele da ave inteira (clara e escura)
+1753	moela
+1754	todas as classes
+1755	au jus
+1756	cogumelo
+1757	tipo não especificado
+1758	sofrito
+1759	barbecue
+1760	ameixa
+1761	pizza
+1762	sálvia
+1763	segurelha
+1764	estragão
+1765	tomilho
+1766	cúrcuma
+1767	mostarda
+1768	tempero de torta de abóbora
+1769	alecrim
+1770	açafrão
+1771	sal
+1772	vinagre
+1773	de maçã
+1774	extrato de baunilha
+1775	alcaparras
+1776	raiz-forte
+1777	hortelã-pimenta
+1778	hortelã
+1779	vinho tinto
+1780	balsâmico
+1781	mistura de temperos
+1782	sazón
+1783	coentro e urucum
+1784	taco
+1785	original
+1786	gordura
+1787	sebo bovino
+1788	banha
+1789	peru da ave inteira
+1790	pescoço
+1791	carne escura da ave inteira
+1792	tomate com carne e macarrão
+1793	legumes encorpada
+1794	carne encorpada
+1795	legumes com caldo de carne
+1796	creme de legumes
+1797	molho para salada
+1798	molho russo
+1799	molho de gergelim
+1800	mil ilhas
+1801	molho francês
+1802	molho italiano
+1803	molho mil ilhas
+1804	maionese
+1805	com picles picado
+1806	óleos não especificados
+1807	óleo de soja
+1808	para salada ou cozinha
+1809	(parcialmente hidrogenado)
+1810	óleo de farelo de arroz
+1811	óleo de gérmen de trigo
+1812	óleo de amendoim
+1813	óleo de coco
+1814	azeite de oliva
+1815	óleo de palma
+1816	óleo de gergelim
+1817	óleo de girassol
+1818	linoleico (menos de 60%)
+1819	margarina
+1820	soja (hidrogenada)
+1821	da ave inteira
+1822	frango para fritar e assar
+1823	costas da ave inteira
+1824	galinha jovem
+1825	só a pele
+1826	com caldo
+1827	patê de foie gras
+1828	enlatado (patê de fígado de ganso)
+1829	em cubos
+1830	carne clara e escura
+1831	peru com molho
+1832	pré-temperado
+1833	sobrecoxa de peru
+1834	assado de peru
+1835	palitos de peru
+1836	empanado
+1837	aves
+1838	desossado mecanicamente
+1839	das costas e do pescoço com pele
+1840	óleo de manteiga
+1841	anidro
+1842	brick
+1843	brie
+1844	camembert
+1845	alcaravia
+1846	cheshire
+1847	colby
+1848	cottage
+1849	cremoso
+1850	coalhada grande ou pequena
+1851	com fruta
+1852	sem creme
+1853	2% de gordura do leite
+1854	1% de gordura do leite
+1855	edam
+1856	feta
+1857	fontina
+1858	gjetost
+1859	gouda
+1860	gruyère
+1861	vinagre e óleo
+1862	semente de algodão
+1863	óleo
+1864	óleo de manteiga de cacau
+1865	óleo de semente de algodão
+1866	linoleico
+1867	(aprox. 65%)
+1868	óleo de cártamo
+1869	(mais de 70%)
+1870	óleo vegetal
+1871	palmiste
+1872	óleo de semente de papoula
+1873	óleo de semente de tomate
+1874	óleo de semente de chá
+1875	óleo de semente de uva
+1876	sebo de carneiro
+1877	óleo de noz
+1878	óleo de amêndoa
+1879	óleo de caroço de damasco
+1880	óleo de lecitina de soja
+1881	óleo de avelã
+1882	óleo de babaçu
+1883	óleo de karité
+1884	molho de queijo azul ou roquefort
+1885	óleo de cupuaçu
+1886	(parcialmente hidrogenado) e semente de algodão
+1887	das costas e do pescoço sem pele
+1888	de galinhas maduras
+1889	de carcaças de peru
+1890	peru moído
+1891	galeto
+1892	sem caldo
+1893	sabor barbecue
+1894	aquecido (micro-ondas)
+1895	hambúrguer de frango
+1896	tiras de peito de frango
+1897	limburger
+1898	monterey
+1899	leite semidesnatado
+1900	muenster
+1901	neufchâtel
+1902	parmesão
+1903	port salut
+1904	provolone
+1905	ricota
+1906	romano
+1907	roquefort
+1908	tilsit
+1909	enriquecido com vitamina d
+1910	pimentão
+1911	óleo de manteiga de noz-moscada
+1912	óleo de manteiga de ucuúba
+1913	óleo de abacate
+1914	óleo de canola
+1915	óleo de mostarda
+1916	alto oleico (70% ou mais)
+1917	tipo margarina
+1918	mistura de margarina e manteiga
+1919	óleo de soja e manteiga
+1920	óleo de aveia
+1921	óleo de peixe
+1922	fígado de bacalhau
+1923	menhaden
+1924	totalmente hidrogenado
+1925	tablete
+1926	gordura da carne (banha
+1927	sebo de carneiro)
+1928	gordura animal
+1929	gordura de bacon
+1930	pés
+1931	tempero original
+1932	embalado a frio
+1933	leve (creme para café ou de mesa)
+1934	creme de leite fresco leve
+1935	creme de leite fresco
+1936	batido
+1937	cobertura de creme
+1938	pressurizado
+1939	fermentado
+1940	gemada
+1941	molho azedo
+1942	sem gordura de leite
+1943	tipo creme com recheio
+1944	recheado
+1945	com mistura de óleos vegetais hidrogenados
+1946	com óleo de ácido láurico
+1947	substituto de creme
+1948	com óleo de ácido láurico e caseinato de sódio
+1949	cobertura para sobremesa
+1950	80% de gordura
+1951	composto
+1952	pote
+1953	creme vegetal
+1954	60% de gordura
+1955	tablete/pote/frasco
+1956	creme de margarina
+1957	aproximadamente 48% de gordura
+1958	20% de gordura
+1959	molho ranch
+1960	tetraz-de-colar
+1961	1,5 onça preparada com 1/2 xícara de leite
+1962	semissólido
+1963	substitutos do leite
+1964	3,25% de gordura do leite
+1965	com vitamina d adicionada
+1966	de produtor
+1967	3,7% de gordura do leite
+1968	com vitamina a e vitamina d adicionadas (sem gordura ou desnatado)
+1969	líquido
+1970	sem vitamina a e vitamina d adicionadas
+1971	com cálcio reduzido
+1972	creme vegetal tipo margarina
+1973	67-70% de gordura
+1974	bebida de chocolate
+1975	chocolate quente
+1976	humano
+1977	maduro
+1978	búfala indiana
+1979	ovelha
+1980	milk-shakes
+1981	chocolate encorpado
+1982	baunilha encorpado
+1983	soro de leite
+1984	ácido
+1985	8 gramas de proteína por 8 onças
+1986	12 gramas de proteína por 8 onças
+1987	leite desnatado
+1988	13 gramas de proteína por 8 onças
+1989	11 gramas de proteína por 8 onças
+1990	9 gramas de proteína por 8 onças
+1991	10 gramas de proteína por 8 onças
+1992	molho de mel e mostarda
+1993	molho em spray
+1994	mel e mostarda
+1995	semente de papoula
+1996	gema
+1997	açucarado
+1998	cozido duro
+1999	omelete
+2000	pochê
+2001	mexido
+2002	flocos
+2003	caesar
+2004	molho
+2005	óleo de linhaça
+2006	contém linhaça fatiada adicionada
+2007	com azeite de oliva
+2008	tipo maionese
+2009	esfarelado na frigideira
+2010	hambúrgueres
+2011	93% magro
+2012	7% de gordura
+2013	85% magro
+2014	15% de gordura
+2015	pele (coxas e sobrecoxas)
+2016	substituto de ovo
+2017	sem vitamina a e vitamina d adicionadas (sem gordura ou desnatado)
+2018	com vitamina a adicionada
+2019	tipo duro
+2020	tipo semimole
+2021	tipo mole
+2022	substituto de queijo
+2023	molho de queijo
+2024	queso añejo
+2025	queso asadero
+2026	queso chihuahua
+2027	cheddar ou colby
+2028	1% de gordura
+2029	creme azedo
+2030	cobertura de parmesão
+2031	leite desnatado
+2032	cobertura batida sem gordura reddi wip
+2033	com adoçante de baixa caloria
+2034	ralado seco
+2035	com sabor
+2036	mistura
+2037	variedade de frutas
+2038	suplemento de proteína
+2039	muscle milk
+2040	muscle milk light
+2041	doce de leite
+2042	líquido ou congelado
+2043	branco seco
+2044	queso seco
+2045	frangos para grelhar ou fritar
+2046	queso fresco
+2047	queso blanco
+2048	barra ou palito
+2049	coberto de chocolate
+2050	sanduíche de sorvete
+2051	sanduíche de biscoito com sorvete
+2052	feito com sorvete light
+2053	sorvete sem gordura
+2054	cozido em fogo baixo
+2055	pele
+2056	de partes avulsas
+2057	de carne escura
+2058	raquete
+2059	paleta para assar
+2060	bife de paleta
+2061	95% carne magra / 5% gordura
+2062	90% carne magra / 10% gordura
+2063	85% carne magra / 15% gordura
+2064	80% carne magra / 20% gordura
+2065	paleta
+2066	filé da paleta
+2067	medalhão
+2068	patinho
+2069	ponta do patinho
+2070	bifes do topo e centro da paleta
+2071	centro do patinho
+2072	coxão duro
+2073	coxão duro inferior
+2074	alimentado a pasto
+2075	wagyu
+2076	marmoreio australiano nota 9
+2077	75% carne magra / 25% gordura
+2078	costelas estilo country do miolo do acém
+2079	bife do miolo do acém
+2080	paleta para panela
+2081	bife do peixinho
+2082	acém para ensopado
+2083	bife de sob a pá
+2084	sob a pá para panela
+2085	coxão mole para assar
+2086	lagarto para assar
+2087	bife de lagarto
+2088	filé-mignon para assar
+2089	sob a pá para panela ou bife
+2090	bife do centro de sob a pá
+2091	corte denver
+2092	pretzels
+2093	macio
+2094	sem sal
+2095	sabor normal (manteiga)
+2096	feito com óleo de palma
+2097	bife do ventre
+2098	fraldinha interna
+2099	fraldinha externa
+2100	bife de ancho
+2101	costelas das costas
+2102	acém bolar
+2103	peito, ponta do umbigo
+2104	peito, ponta da ponta
+2105	miolo do acém
+2106	cube roll
+2107	lagarto
+2108	reto
+2109	músculo traseiro
+2110	coxão mole
+2111	carne bovina industrial
+2112	raquete
+2113	costelas preparadas
+2114	centro da alcatra
+2115	contrafilé
+2116	macarrão com queijo
+2117	prato pronto enlatado
+2118	espaguete com molho de carne
+2119	prato pronto congelado
+2120	macarrão com carne ao molho de tomate
+2121	massa com salsicha fatiada ao molho de tomate
+2122	torta de peru
+2123	torta de carne
+2124	ravióli
+2125	recheado com queijo
+2126	teor de gordura não especificado
+2127	recheado com carne
+2128	com molho de tomate ou de carne
+2129	chili com carne e feijão
+2130	carne ensopada
+2131	torta de frango
+2132	lasanha
+2133	sem feijão
+2134	com almôndegas ao molho de tomate
+2135	massa ao molho de tomate
+2136	sem carne
+2137	lasanha com carne e molho
+2138	burrito
+2139	carne e feijão
+2140	feijão e queijo
+2141	93% carne magra / 7% gordura
+2142	93% carne magra /7% gordura
+2143	97% carne magra / 3% gordura
+2144	97% carne magra /3% gordura
+2145	rolinhos primavera
+2146	macarrão com queijo com mistura de molho em pó
+2147	de caixinha
+2148	filé de alcatra
+2149	alcatra pequena para assar
+2150	lean pockets
+2151	almôndegas e muçarela
+2152	tigelas para micro-ondas
+2153	salada de batata com ovo
+2154	porco desfiado ao molho barbecue
+2155	corn dogs
+2156	nuggets
+2157	carne escura e branca
+2158	pré-cozido
+2159	não reaquecido
+2160	carne branca
+2161	lasanha à bolonhesa
+2162	tiras de frango
+2163	alcatra pequena para assar/filé
+2164	ancho pequeno para assar/filé
+2165	bife da capa do ancho
+2166	filé de ancho
+2167	mistura de arroz e aletria
+2168	preparado com margarina 80%
+2169	ancho pequeno para assar
+2170	bife de maminha
+2171	ovos
+2172	mistura congelada
+2173	pomba
+2174	cozido (inclui pombo jovem)
+2175	estilo oriental
+2176	soja
+2177	queijo de coalho
+2178	batatas
+2179	curado
+2180	magro e gordo
+2181	maionese e tipo maionese
+2182	bacon e tomate
+2183	tipo suco
+2184	sem sódio adicionado
+2185	baixa caloria ou diet
+2186	suco de tomate e legumes
+2187	sem osso
+2188	bebida sabor chocolate
+2189	à base de soro e leite
+2190	suco de cranberry
+2191	folhas de nabo
+2192	carne clara ou escura
+2193	sem pele e sem osso
+2194	palmito
+2195	com legumes
+2196	cheddar ou americano
+2197	com branqueador
+2198	com vitamina c adicionada
+2199	pasta de extrato de levedura
+2200	suco com creme
+2201	iogurte de tofu
+2202	de arroz (saquê)
+2203	tufado
+2204	água-viva
+2205	pãozinho
+2206	bolillo
+2207	biscoito
+2208	baunilha com caramelo
+2209	coco
+2210	e cobertura de chocolate
+2211	pouca gordura e sódio
+2212	barra de café da manhã
+2213	base de flocos de milho com fruta
+2214	molho de maionese
+2215	sem colesterol
+2216	óleo de milho
+2217	e oliva
+2218	de mesa
+2219	frutose
+2220	flocos de aipo
+2221	de bichinhos
+2222	com cobertura ou glacê
+2223	multigrãos
+2224	amanteigado ou de açúcar
+2225	com cobertura ou recheio de chocolate
+2226	com glacê ou cobertura
+2227	integral
+2228	recheado de aveia
+2229	sabor chocolate
+2230	conserva caseira
+2231	mistura para coquetel
+2232	concentrado
+2233	todos os sabores exceto chocolate
+2234	glúten de trigo
+2235	(de baía e de mar)
+2236	no vapor
+2237	de cana
+2238	caracol
+2239	natural ou com mel
+2240	com trigo integral
+2241	macaron de coco
+2242	amanteigado
+2243	coberto de chocolate
+2244	de hambúrguer ou cachorro-quente
+2245	trigo/trigo partido
+2246	tipo recheado
+2247	recheado com pasta de amendoim
+2248	integral branco
+2249	de hambúrguer
+2250	torradinhas finas
+2251	biscoitos de água
+2252	recheado com gotas de chocolate
+2253	feito com cereal de arroz
+2254	com cereal de arroz e gotas de chocolate
+2255	chips de arroz integral
+2256	pretzel
+2257	com cobertura dura de chocolate
+2258	barra de frutas vermelhas
+2259	wafer de chocolate
+2260	wafer de limão
+2261	recheado de baunilha
+2262	multissementes e multigrãos
+2263	em formato de peixinho
+2264	palitos de biscoito cobertos de creme de chocolate
+2265	biscoito de camarão
+2266	biscoitos de arroz
+2267	biscoito maria
+2268	groselha
+2269	bebida sabor fruta
+2270	mistura em pó
+2271	presunto de peru
+2272	embalado ou fatiado na hora
+2273	multigrãos (inclui integral)
+2274	biscoitos de bichinhos (inclui araruta
+2275	biscoitos de chá)
+2276	sobremesa láctea
+2277	sem gordura de leite
+2278	cobertura batida
+2279	molho de pimenta-do-reino
+2280	reduzido em calorias ou diet
+2281	sem colesterol
+2282	barra de granola
+2283	coberto de chocolate ao leite
+2284	creme de óleo vegetal e manteiga
+2285	linguiça de peru e porco
+2286	a granel
+2287	hambúrguer ou gomo
+2288	feito com tofu
+2289	verde
+2290	à base de tomate
+2291	tártaro
+2292	coquetel
+2293	pasta para petiscar
+2294	salsa con queso
+2295	queijo com salsa, média
+2296	batata rösti
+2297	frito na frigideira com óleo de canola
+2298	batatas-doces
+2299	fritas
+2300	corte xadrez
+2301	bolinhos de batata-doce
+2302	polpa amarela
+2303	sal adicionado no processamento
+2304	em gomos
+2305	corte transversal
+2306	raiz de gengibre
+2307	com adoçante artificial
+2308	em conserva picante
+2309	purê
+2310	sabor arroz pilaf
+2311	adoçado sem açúcar
+2312	linguiça de porco com arroz em gomos
+2313	pré-assado
+2314	tipo maionese
+2315	papad
+2316	bolacha de arroz
+2317	biscoito (inclui mini bolachas de arroz hain)
+2318	molho para salada de repolho
+2319	prensado a frio
+2320	com lactose reduzida
+2321	feito de pasta de amendoim
+2322	carne com cevada
+2323	enchilada
+2324	wasabi
+2325	feijão
+2326	sabor original
+2327	mistura em caixa com molho de queijo
+2328	taquitos
+2329	frango e queijo
+2330	aquecido no forno
+2331	carne e queijo
+2332	mistura para massa
+2333	macarrão cheeseburger clássico
+2334	carne clássica
+2335	lasanha italiana
+2336	arroz amarelo temperado
+2337	mistura em sachê
+2338	rolinhos de pizza
+2339	guioza ou wonton
+2340	porco e legumes
+2341	tablete ou pote
+2342	bebida de suco de laranja
+2343	gomas
+2344	gomas de sementes (inclui alfarroba
+2345	guar)
+2346	óleo de milho e canola
+2347	enriquecido com cálcio (sem gordura ou desnatado)
+2348	macarrão com queijo
+2349	feito de mistura embalada com menos gordura
+2350	pastel doce
+2351	molho à base de tomate
+2352	para micro-ondas
+2353	lasanha italiana de quatro queijos
+2354	mistura de arroz espanhol
+2355	sobrecoxas
+2356	reaquecido
+2357	mistura de arroz
+2358	sabor queijo
+2359	mistura de manteiga e margarina
+2360	molho caesar
+2361	salada de repolho
+2362	green goddess
+2363	queijo azul ou roquefort
+2364	sem açúcar (com sacarina sódica)
+2365	qualquer sabor
+2366	caramelo com castanhas
+2367	bolinho cozido
+2368	recheado com batata ou queijo
+2369	recheado com ovo
+2370	carne e queijo
+2371	branco e selvagem
+2372	bife salisbury com molho
+2373	biscoito de café da manhã com ovo e queijo
+2374	torrone
+2375	balas de goma
+2376	sem açúcar ou baixa caloria (sorbitol)
+2377	dietético ou baixa caloria (sorbitol)
+2378	pouco açúcar ou baixa caloria
+2379	sem açúcar
+2380	bebida
+2381	mistura para milk-shake
+2382	não chocolate
+2383	barras de café da manhã
+2384	coco (inclui barra de granola)
+2385	estilo ranch
+2386	aletria
+2387	feito de soja
+2388	líquido do feijão vermelho cozido
+2389	frios fatiados
+2390	filés vegetarianos
+2391	bolo de carne ou hambúrguer vegetariano
+2392	rabanetes
+2393	estilo havaiano
+2394	repolho
+2395	estilo japonês
+2396	berinjela
+2397	culinário
+2398	sacarina (sacarina sódica)
+2399	pó para café da manhã instantâneo
+2400	não reconstituído
+2401	pedacinhos de bacon
+2402	substituto de manteiga
+2403	sem gordura
+2404	molho de tomate
+2405	substituto de chantilly
+2406	dietético
+2407	feito de mistura em pó
+2408	tipo sorvete
+2409	sundae
+2410	base de cream cheese
+2411	parte comestível total
+2412	fatia
+2413	grelhado na frigideira
+2414	presunto com sucos naturais
+2415	fatiado em espiral
+2416	alcatra
+2417	produto de presunto e água
+2418	presunto, com água adicionada
+2419	vagem comestível
+2420	embalagem normal
+2421	verde (inclui baby e tipo lesuer)
+2422	ervilha e cenoura
+2423	ervilha e cebola
+2424	pimentões
+2425	salteado
+2426	bifes para sanduíche
+2427	em lascas
+2428	formado e fatiado fino
+2429	tiras de café da manhã
+2430	cru ou não aquecido
+2431	carne bovina curada (corned beef)
+2432	carne picada
+2433	feijão-guandu
+2434	cru
+2435	cozido
+2436	poi
+2437	brotos de erva-de-cancro
+2438	(poke)
+2439	polpa e casca
+2440	russet
+2441	polpa
+2442	cozida com casca
+2443	cozida sem casca
+2444	pimenta ardida
+2445	sem sementes
+2446	costelinhas
+2447	com leite integral e margarina
+2448	gratinado em camadas
+2449	feito em casa com manteiga
+2450	gratinado
+2451	feito em casa com receita usando manteiga
+2452	flocos sem leite
+2453	forma seca
+2454	grânulos sem leite
+2455	grânulos com leite
+2456	com casca
+2457	casca com sal
+2458	feito em casa com receita usando margarina
+2459	feito em casa com margarina
+2460	paleta para panela
+2461	acém para assar
+2462	ponta grossa (costelas 6-9)
+2463	bife da capa do pernil
+2464	paleta e peito
+2465	frito na frigideira com óleo de canola
+2466	com molho de manteiga
+2467	o'brien
+2468	bolinhos de batata
+2469	pré-frito
+2470	extrudado
+2471	farinha de batata
+2472	salada de batata
+2473	flores de abóbora
+2474	petit tender
+2475	petit tender da paleta
+2476	ponta de alcatra do pernil para assar
+2477	84% magro / 16% gordura
+2478	96% magro / 4% gordura
+2479	72% magro / 28% gordura
+2480	lombo de porco
+2481	costelinhas das costas
+2482	só a parte magra
+2483	cozido e assado
+2484	costelinhas estilo country
+2485	mistura para torta de abóbora
+2486	beldroega
+2487	oriental
+2488	rutabagas
+2489	salsifi
+2490	(ostra vegetal)
+2491	chucrute
+2492	alga marinha
+2493	ágar
+2494	musgo-irlandês
+2495	kelp
+2496	nori
+2497	flor de sesbânia
+2498	folhas de abóbora
+2499	salteado
+2500	tomates
+2501	em suco de tomate
+2502	suco de tomate
+2503	enlatado, com adição
+2504	grãos inteiros
+2505	(bisteca)
+2506	pré-fatiado
+2507	sódio reduzido/baixo
+2508	bacon canadense
+2509	sementes de alfafa
+2510	folhas de amaranto
+2511	sagitária
+2512	picado ou em folhas
+2513	abóbora
+2514	pescoço torto e reto
+2515	sólido
+2516	abobrinha
+2517	inclui a casca
+2518	de inverno
+2519	abóbora-bolota
+2520	abóbora-manteiga
+2521	cremoso
+2522	embalado a vácuo
+2523	grãos cortados da espiga
+2524	grãos na espiga
+2525	paleta do braço
+2526	(boston butt)
+2527	paleta (bifes)
+2528	boston (bifes)
+2529	boston (para assar)
+2530	alcachofras
+2531	(globo ou francesa)
+2532	aspargos
+2533	melão-de-são-caetano
+2534	pontas das folhas
+2535	vagens
+2536	brotos de bambu
+2537	enlatado
+2538	congelado
+2539	fordhook
+2540	baby
+2541	hubbard
+2542	ou assado
+2543	succotash
+2544	(milho e fava)
+2545	com milho cremoso
+2546	espinafre-d'água
+2547	(repolho-gambá)
+2548	espinafre-d'água (repolho-gambá)
+2549	folhas de batata-doce
+2550	batata-doce
+2551	assada com casca
+2552	de vagem
+2553	com leite integral e manteiga
+2554	ketchup
+2555	picles
+2556	pepino
+2557	endro ou endro kosher
+2558	exposto à luz ultravioleta
+2559	cogumelos
+2560	portobello
+2561	doce (inclui picles doce)
+2562	condimento de picles
+2563	cachorro-quente
+2564	endro
+2565	liofilizado
+2566	em grão
+2567	todos os estilos
+2568	escorrido sem sal
+2569	beterrabas
+2570	folhas de beterraba
+2571	folhas de taro
+2572	brotos de taro
+2573	taro
+2574	taitiano
+2575	com pimenta verde
+2576	produtos de tomate
+2577	com extrato adicionado
+2578	com purê adicionado
+2579	tomate em pó
+2580	com cogumelos
+2581	com cebola
+2582	com ervas e queijo
+2583	pimentões verdes
+2584	e salsão
+2585	com pedacinhos de tomate
+2586	radicchio
+2587	tomatillos
+2588	seco ao sol
+2589	conservado em óleo
+2590	erva-doce
+2591	bulbo
+2592	rúcula
+2593	cenouras
+2594	palma
+2595	enoki
+2596	couve-flor
+2597	brócolis
+2598	acelga chinesa
+2599	capim-limão (citronela)
+2600	fava
+2601	na vagem
+2602	folhas de uva
+2603	extramagro (aproximadamente 5% de gordura)
+2604	extramagro (aproximadamente 4% de gordura)
+2605	normal (aproximadamente 13% de gordura)
+2606	fatia central
+2607	estilo country
+2608	favas
+2609	pontas
+2610	brócolis rabe
+2611	couve-de-bruxelas
+2612	raiz de bardana
+2613	petasites
+2614	(fuki)
+2615	samambaiaçu
+2616	nabos
+2617	folhas de nabo e nabos
+2618	coquetel de suco de legumes
+2619	misto
+2620	bertalha
+2621	(basella)
+2622	castanhas-d'água
+2623	(matai)
+2624	agrião
+2625	abóbora-d'água
+2626	(melão chinês de conserva)
+2627	folhas de feijão-alado
+2628	jalapeño
+2629	serrano
+2630	ancho
+2631	húngara
+2632	pasilla
+2633	chowchow
+2634	com couve-flor, cebola e mostarda
+2635	epazote
+2636	epilóbio
+2637	folhas
+2638	bertalha
+2639	fungos
+2640	orelha-de-pau
+2641	de palha
+2642	raiz
+2643	taioba (yautia)
+2644	maitake
+2645	brotos de samambaia
+2646	sementes de fruta-pão
+2647	sementes de castanha-de-fruta-pão
+2648	sementes de chia
+2649	farinha de semente de algodão
+2650	parcialmente desengordurada (sem glândulas)
+2651	pouca gordura (sem glândulas)
+2652	farelo de semente de algodão
+2653	semente de cânhamo
+2654	sementes de lótus
+2655	toucinho salgado
+2656	rolo de paleta
+2657	repolho crespo
+2658	bok choy
+2659	pak choi
+2660	kimchi
+2661	acelga chinesa (pe-tsai)
+2662	cardo
+2663	mandioca
+2664	tubérculo de feijão-alado
+2665	inhame
+2666	jacatupé (jicama)
+2667	estilo harvard
+2668	borragem
+2669	cebolinha
+2670	labaça
+2671	eppaw
+2672	vagens de moringa
+2673	couve
+2674	escocesa
+2675	alho-poró
+2676	(bulbo e parte de baixo das folhas)
+2677	moyashi
+2678	rabanete branco
+2679	chalotas
+2680	sementes de abóbora sem casca
+2681	sementes de cártamo sem casca
+2682	farelo de semente de cártamo
+2683	parcialmente desengordurado
+2684	sementes de gergelim
+2685	torrado
+2686	sementes de gergelim sem casca
+2687	torrado, com adição (descascado)
+2688	farinha de gergelim
+2689	farelo de gergelim
+2690	sementes de girassol sem casca
+2691	torrado no óleo
+2692	pasta de semente de girassol
+2693	farinha de semente de girassol
+2694	bolotas
+2695	farinha de bolota
+2696	integral
+2697	amêndoas
+2698	sem pele
+2699	torrado a seco, com adição
+2700	torrado no óleo, com adição
+2701	pasta de amêndoa
+2702	nozes de faia
+2703	castanhas-do-pará
+2704	com pele
+2705	nozes-brancas
+2706	castanhas-de-caju
+2707	extramagro e normal
+2708	salsão
+2709	alface-de-talo
+2710	acelga
+2711	chuchu
+2712	endívia
+2713	folhas de chicória
+2714	raízes de chicória
+2715	couve-manteiga
+2716	coentro
+2717	aipo-rábano
+2718	estilo espanhol
+2719	suco de cenoura
+2720	pudim de milho
+2721	com leite integral
+2722	suflê de espinafre
+2723	cristalizado
+2724	espirulina
+2725	wakame
+2726	pasta de castanha-de-caju
+2727	natural, com adição
+2728	castanhas portuguesas
+2729	cozido e no vapor
+2730	com casca
+2731	sem casca
+2732	polpa de coco
+2733	seco (desidratado)
+2734	sem açúcar
+2735	embalado
+2736	cru (líquido extraído da polpa ralada)
+2737	cru (líquido extraído da polpa ralada com água)
+2738	enlatado (líquido extraído da polpa ralada com água)
+2739	água de coco
+2740	avelãs
+2741	nozes de ginkgo
+2742	nozes-pecã silvestres
+2743	macadâmias
+2744	lavado com água da torneira
+2745	milho com pimentões vermelho e verde
+2746	alface-de-cordeiro
+2747	feijão-fradinho
+2748	vagens novas com sementes
+2749	feijão-de-metro
+2750	agrião-de-jardim
+2751	de horta
+2752	panquecas de batata
+2753	sementes de rabanete
+2754	triturado
+2755	araruta
+2756	castanhas mistas
+2757	com amendoim
+2758	sem amendoim
+2759	nozes-pecã
+2760	nozes-de-pili
+2761	pinhões
+2762	pinhão americano
+2763	pistaches
+2764	nozes
+2765	inglesas
+2766	sementes de algodão sem casca
+2767	torrado (sem glândulas)
+2768	sementes de abóbora
+2769	folhas de dente-de-leão
+2770	edamame
+2771	endívia
+2772	escarola
+2773	alho
+2774	cabaça
+2775	de flor branca (cabaça)
+2776	bucha
+2777	folhas de moringa
+2778	feijão-lablabe
+2779	tupinambos
+2780	orelha-de-judas
+2781	(pepeao)
+2782	pepeao
+2783	pasta de gergelim
+2784	pasta
+2785	rico em gordura
+2786	sementes de melancia sem casca
+2787	congelado (líquido extraído da polpa ralada com água)
+2788	sementes de sisymbrium
+2789	pasta de amêndoa
+2790	tahine
+2791	de sementes cruas moídas na pedra
+2792	formulado
+2793	à base de trigo
+2794	todos os sabores exceto macadâmia
+2795	seco (descascado)
+2796	torrado com mel
+2797	linhaça
+2798	juta
+2799	erva para panela
+2800	kanpyo
+2801	(tiras de cabaça seca)
+2802	shiitake
+2803	cantarelo
+2804	morel
+2805	couve-rábano
+2806	ançarinha-branca
+2807	(bulbo e parte de baixo das folhas)
+2808	alface
+2809	manteiga (inclui tipos boston e bibb)
+2810	alface-romana
+2811	americana (inclui tipos crespos)
+2812	folha verde
+2813	raiz de lótus
+2814	floretes
+2815	talos
+2816	comum (dinamarquês
+2817	doméstico
+2818	e tipos pontudos)
+2819	armazenado
+2820	levemente salgado
+2821	tipo de grão não especificado
+2822	com amendoim
+2823	sem amendoim
+2824	bifes de contrafilé
+2825	gordura derretida
+2826	inhame-da-montanha
+2827	havaí
+2828	ou cogumelo paris
+2829	mostarda-folha
+2830	folha roxa
+2831	espinafre-mostarda
+2832	(tendergreen)
+2833	espinafre-da-nova-zelândia
+2834	quiabo
+2835	joelho de porco em conserva
+2836	cebolas
+2837	flocos desidratados
+2838	cebolinhas (inclui talos e bulbo)
+2839	verde jovem
+2840	só as folhas
+2841	galesa
+2842	anéis de cebola
+2843	aquecido no forno
+2844	pastinacas
+2845	sem especificação
+2846	semidesnatado (2%)
+2847	semidesnatado (1%)
+2848	desnatado
+2849	sem lactose
+2850	kefir
+2851	leite de cabra
+2852	reconstituído
+2853	teor de gordura não especificado
+2854	leite vegetal
+2855	leite de soja
+2856	leite de aveia
+2857	tipo de leite ou sabor não especificado
+2858	tipo de leite não especificado
+2859	leite semidesnatado
+2860	sabores que não fruta
+2861	com aveia
+2862	iogurte em tubo
+2863	pasta de chipotle
+2864	à base de iogurte
+2865	pasta de cebola
+2866	pasta ranch
+2867	pasta de espinafre
+2868	pasta tzatziki
+2869	pasta de legumes
+2870	parfait de iogurte
+2871	frozen yogurt
+2872	sanduíche de frozen yogurt
+2873	picolé de frozen yogurt
+2874	casquinha de frozen yogurt
+2875	casquinha de waffle
+2876	leite achocolatado
+2877	chocolate quente / cacau
+2878	feito com leite integral ou semidesnatado (2%)
+2879	feito com leite semidesnatado (1%) ou desnatado
+2880	feito com leite vegetal
+2881	com chantilly
+2882	nesquik
+2883	feito com água
+2884	leite de morango
+2885	desnatado
+2886	maltado
+2887	milk-shake
+2888	milk-shake com malte
+2889	fast food
+2890	licuado ou batido
+2891	vitamina de frutas
+2892	com fruta inteira e laticínio
+2893	com proteína adicionada
+2894	bebida de suco tipo vitamina
+2895	com laticínio
+2896	bebida láctea de chocolate
+2897	cacau em pó
+2898	pó para bebida de chocolate
+2899	pó para bebida de morango
+2900	leveza não especificada
+2901	fresco
+2902	ou creme leve
+2903	creme para café
+2904	soja
+2905	imitação
+2906	com ingredientes adicionais
+2907	gelato
+2908	coberto de chocolate
+2909	barra de sorvete com chocolate
+2910	casquinha de sorvete
+2911	em bolas
+2912	refrigerante com sorvete
+2913	sundae de sorvete
+2914	cobertura de frutas
+2915	banana split
+2916	calda quente de chocolate
+2917	calda de caramelo
+2918	batido com doces ou biscoitos
+2919	de fast food
+2920	sanduíche de sorvete light
+2921	picolé de sorvete light
+2922	picolé de chocolate
+2923	casquinha de sorvete light
+2924	todos os sabores
+2925	pudim
+2926	creme de ovos
+2927	crème brûlée
+2928	firni
+2929	pudim indiano
+2930	feito de mistura em pó
+2931	pudim de banana
+2932	barfi
+2933	sobremesa indiana
+2934	trifle
+2935	tiramisù
+2936	molho branco
+2937	azul ou roquefort
+2938	colby jack
+2939	gouda ou edam
+2940	semidesnatado
+2941	port salut
+2942	paneer
+2943	queijo mexicano curado
+2944	queijo cottage
+2945	de fazenda
+2946	coalhada seca
+2947	queijo branco porto-riquenho
+2948	cream cheese
+2949	misturas americano e suíço
+2950	alimento de queijo processado
+2951	processado
+2952	com vinho
+2953	base de queijo suíço
+2954	lata pressurizada
+2955	imitação de queijo
+2956	com gelatina
+2957	com gelatina e fruta
+2958	com gelatina e legumes
+2959	bola de queijo
+2960	pasta de alcachofra
+2961	pasta de espinafre e alcachofra
+2962	pasta de frutos do mar
+2963	pasta de queijo com pimenta
+2964	pasta de queijo
+2965	cobertura de pizza de queijo
+2966	cobertura de pizza de legumes
+2967	cobertura de pizza de carne
+2968	cobertura de pizza de carne e legumes
+2969	fondue de queijo
+2970	suflê de queijo
+2971	welsh rarebit
+2972	sanduíche de queijo
+2973	queijo americano
+2974	no pão branco
+2975	no pão de trigo
+2976	queijo cheddar
+2977	queijo com menos gordura
+2978	misto-quente de queijo
+2979	molho alfredo
+2980	molho alfredo com legumes
+2981	molho alfredo com carne
+2982	molho alfredo com carne e legumes
+2983	molho alfredo com frango
+2984	molho alfredo com frango e legumes
+2985	molho alfredo com frutos do mar
+2986	molho alfredo com frutos do mar e legumes
+2987	palitos de muçarela
+2988	ou frito
+2989	queijo muçarela
+2990	e manjericão
+2991	com molho de azeite e vinagre
+2992	tipo de carne não especificado
+2993	gordura comida não especificada
+2994	em cubos
+2995	ancho
+2996	magro e gordura comidos
+2997	só a parte magra comida
+2998	contrafilé
+2999	t-bone
+3000	empanado à moda country
+3001	rabada
+3002	ossos do pescoço
+3003	costela curta
+3004	cabeça de boi
+3005	carne de panela
+3006	carne para ensopado
+3007	curado
+3008	bife para sanduíche
+3009	em lascas
+3010	cozido na gordura
+3011	carne-seca bovina
+3012	carnitas
+3013	carne-seca de porco
+3014	empanado
+3015	recheado
+3016	presunto cru
+3017	bacon de porco
+3018	fresco não especificado
+3019	defumado ou curado
+3020	bacon ou barriga de porco
+3021	toucinho das costas
+3022	costelas
+3023	torresmos
+3024	orelhas
+3025	ossos
+3026	pés de porco
+3027	joelho de porco
+3028	pururuca
+3029	corte não especificado
+3030	coxas de frango falsas
+3031	coelho
+3032	cervo
+3033	carne-seca de cervo
+3034	linguiça de cervo
+3035	alce
+3036	urso
+3037	caribu
+3038	bisão
+3039	marmota
+3040	gambá
+3041	esquilo
+3042	castor
+3043	guaxinim
+3044	tatu
+3045	javali
+3046	avestruz
+3047	parte e modo de preparo não especificados
+3048	pele comida não especificada
+3049	pele comida
+3050	pele não comida
+3051	parte não especificada
+3052	ou assado
+3053	grelhado sem molho
+3054	grelhado com molho
+3055	pele / empanado comido
+3056	pele / empanado não comido
+3057	modo de preparo não especificado
+3058	a partir de cru
+3059	a partir de pré-cozido
+3060	de fast food / restaurante
+3061	ou assado com marinada
+3062	preparado sem pele
+3063	empanado comido
+3064	coxa e sobrecoxa de frango
+3065	coxa e sobrecoxa
+3066	coxa de frango
+3067	sobrecoxa de frango
+3068	de restaurante
+3069	asa de frango
+3070	asinhas de frango com molho picante
+3071	asinhas de frango com outros molhos ou temperos
+3072	asinhas de frango
+3073	a partir de pré-cozido
+3074	de outras origens
+3075	com molho picante
+3076	pescoço ou costelas
+3077	sobrecu
+3078	pele de frango
+3079	pés de frango
+3080	rolo de frango
+3081	filé de frango
+3082	nuggets de frango
+3083	da merenda escolar
+3084	a partir de congelado
+3085	tiras de frango
+3086	assado ou frito
+3087	peru, carne clara ou escura
+3088	pequinês
+3089	galeto
+3090	pasta ou patê
+3091	moleja
+3092	língua
+3093	língua de panela
+3094	estilo porto-riquenho
+3095	dobradinha
+3096	tripas de porco
+3097	estômago de porco
+3098	linguiça bovina com queijo
+3099	com queijo
+3100	queijo de porco
+3101	feito de qualquer tipo de carne
+3102	linguiça italiana
+3103	feito de qualquer tipo de carne
+3104	linguiça de peru ou frango
+3105	linguiça de peru ou frango e porco
+3106	salsicha viena
+3107	linguiça em conserva
+3108	presunto fatiado
+3109	tipo bloco
+3110	spam
+3111	pasta de carne ou carne enlatada
+3112	pasta de salada de frango
+3113	tipo não especificado
+3114	linguado
+3115	sardinhas
+3116	coxas de rã
+3117	lula
+3118	tartaruga
+3119	frutos do mar com concha
+3120	mariscos
+3121	no vapor ou cozido
+3122	casca mole
+3123	mexilhões
+3124	ostras
+3125	vieiras
+3126	escargot
+3127	carne de churrasco
+3128	carne com molho à base de tomate
+3129	carne à bourguignon
+3130	guisada
+3131	chili com carne
+3132	chili com carne e feijão
+3133	sloppy joe
+3134	sem pão
+3135	carne com molho
+3136	carne com creme ou molho branco
+3137	carne seca ao creme
+3138	almôndegas suecas com creme ou molho branco
+3139	carne com molho de cogumelos
+3140	carne com molho à base de soja
+3141	bife teriyaki
+3142	curry de carne
+3143	curry de carne com arroz
+3144	carne de churrasco
+3145	com molho
+3146	sem molho
+3147	carne agridoce
+3148	carne moída temperada e ensopada
+3149	estilo mexicano
+3150	steak tartare
+3151	carne seca ensopada
+3152	presunto ou porco com molho
+3153	porco de churrasco
+3154	porco agridoce
+3155	estrogonofe de presunto
+3156	presunto ou porco com molho de cogumelos
+3157	presunto ou porco com molho à base de tomate
+3158	linguiça com molho à base de tomate
+3159	molho de linguiça
+3160	porco ou presunto com molho à base de soja
+3161	cachorro-quente com chili
+3162	salsichas com molho à base de tomate
+3163	porco com pimenta e tomate
+3164	porco ensopado
+3165	cordeiro ou carneiro com molho
+3166	cabrito ensopado
+3167	escalopinho de vitela
+3168	vitela ao marsala
+3169	vitela à parmegiana
+3170	vitela cordon bleu
+3171	cervo com molho à base de tomate
+3172	cervo com molho
+3173	frango ou peru à caçadora
+3174	molho de espaguete com frango
+3175	molho de espaguete com frango e legumes
+3176	frango ensopado com molho à base de tomate
+3177	chili com frango e feijão
+3178	chili com frango
+3179	frango com molho
+3180	fricassê de frango ou peru
+3181	peru com molho
+3182	frango ou peru com molho cremoso
+3183	frango ou peru com molho de cogumelos
+3184	frango ou peru teriyaki
+3185	frango de churrasco
+3186	frango ou peru agridoce
+3187	sem legumes
+3188	curry de frango
+3189	curry de frango com arroz
+3190	frango com molho mole
+3191	frango ou peru com molho de queijo
+3192	frango ou peru cordon bleu
+3193	frango ou peru à parmegiana
+3194	frango com laranja
+3195	frango com gergelim
+3196	frango à kiev
+3197	frango recheado
+3198	coxa ou peito
+3199	peixe com creme ou molho branco
+3200	sem atum ou lagosta
+3201	timbale ou musse de peixe
+3202	coquetel de camarão
+3203	atum com creme ou molho branco
+3204	frutos do mar thermidor
+3205	molho de frutos do mar
+3206	molho de espaguete com frutos do mar
+3207	molho de espaguete com frutos do mar e legumes
+3208	camarão com molho de lagosta
+3209	camarão agridoce
+3210	molho de peixe
+3211	camarão ao alho e óleo
+3212	peixe com molho à base de tomate
+3213	curry de peixe
+3214	curry de peixe com arroz
+3215	camarão teriyaki
+3216	ceviche
+3217	caranguejos ao molho à base de tomate
+3218	camarão ao molho de alho
+3219	ensopado
+3220	bolo de carne
+3221	carne com molho à base de tomate
+3222	molho de espaguete com carne
+3223	molho de espaguete com carne e legumes
+3224	carne bovina e suína moídas
+3225	carne com molho
+3226	carne com batatas
+3227	carne com batatas ao molho cremoso
+3228	molho branco ou de cogumelos
+3229	picadinho
+3230	picadinho de carne curada
+3231	carne com batatas ao molho de queijo
+3232	carne moída com batatas
+3233	carne com macarrão
+3234	carne e macarrão com molho de queijo
+3235	carne e macarrão com molho à base de tomate
+3236	chili com macarrão
+3237	carne e macarrão com molho
+3238	carne e macarrão com creme ou molho branco
+3239	estrogonofe de carne com macarrão
+3240	carne e macarrão com molho de cogumelos
+3241	carne e macarrão com molho à base de soja
+3242	carne com arroz
+3243	biryani com carne
+3244	carne e arroz com molho à base de tomate
+3245	almôndegas com arroz ao molho à base de tomate
+3246	carne e arroz com molho
+3247	carne e arroz com molho cremoso
+3248	carne e arroz com molho de cogumelos
+3249	almôndegas com arroz ao molho de cogumelos
+3250	carne e arroz com molho à base de soja
+3251	carne e arroz com molho de queijo
+3252	bolo de carne bovina
+3253	com molho à base de tomate
+3254	beef wellington
+3255	hambúrguer de carne curada
+3256	carne ensopada com batatas
+3257	bolo de carne com presunto
+3258	presunto e macarrão com creme ou molho branco
+3259	presunto e arroz com molho de cogumelos
+3260	presunto ou porco com recheio
+3261	croquete de presunto
+3262	porco e arroz com molho à base de tomate
+3263	linguiça e arroz com molho à base de tomate
+3264	linguiça e arroz com molho de cogumelos
+3265	linguiça e arroz com molho de queijo
+3266	linguiça e macarrão com creme ou molho branco
+3267	presunto com macarrão
+3268	presunto ou porco com arroz
+3269	presunto ou porco e batatas com molho
+3270	presunto ou porco e batatas com molho de queijo
+3271	pés de porco ensopados
+3272	com massa
+3273	bolo de cordeiro ou carneiro
+3274	cordeiro ou carneiro e batatas com molho
+3275	cordeiro ou carneiro e batatas com molho à base de tomate
+3276	cordeiro ou carneiro e macarrão com molho
+3277	bolo de carne de cervo
+3278	cervo e macarrão com creme ou molho branco
+3279	picadinho de frango ou peru
+3280	frango ou peru e batatas com molho
+3281	frango ou peru com macarrão
+3282	frango ou peru e macarrão com molho
+3283	frango ou peru e macarrão com molho de cogumelos
+3284	frango ou peru e macarrão com creme ou molho branco
+3285	frango ou peru e macarrão com molho de queijo
+3286	frango ou peru tetrazzini
+3287	frango ou peru e macarrão com molho à base de tomate
+3288	frango ou peru e macarrão com molho à base de soja
+3289	frango ou peru com arroz
+3290	biryani com frango
+3291	frango ou peru e arroz com molho cremoso
+3292	frango ou peru e arroz com molho de cogumelos
+3293	frango ou peru e arroz com molho à base de tomate
+3294	frango ou peru e arroz com molho à base de soja
+3295	frango ou peru com bolinhos cozidos
+3296	frango ou peru com recheio
+3297	bolinho de frango ou peru
+3298	ou croquete
+3299	suflê de frango ou peru
+3300	bolo de carne de frango ou peru
+3301	bolinho ou hambúrguer
+3302	gefilte fish
+3303	bolinho ou hambúrguer de salmão
+3304	camarão com macarrão
+3305	camarão e macarrão com molho
+3306	camarão e macarrão com molho de cogumelos
+3307	camarão e macarrão com creme ou molho branco
+3308	camarão e macarrão com molho à base de soja
+3309	camarão e macarrão com molho de queijo
+3310	camarão e macarrão com molho de tomate
+3311	bolinho ou hambúrguer de atum
+3312	bolinho ou hambúrguer de marisco
+3313	linguado recheado com caranguejo
+3314	lagosta com recheio de pão
+3315	mariscos casino
+3316	camarão recheado com caranguejo
+3317	torrada de camarão
+3318	kani
+3319	suflê de frutos do mar
+3320	macarrão com atum ao creme ou molho branco
+3321	macarrão com atum ao molho de cogumelos
+3322	atum e arroz com molho de cogumelos
+3323	peixe e arroz com molho à base de tomate
+3324	peixe e arroz com molho cremoso
+3325	peixe e arroz com molho de cogumelos
+3326	peixe e macarrão com molho de cogumelos
+3327	frutos do mar e macarrão com molho à base de tomate
+3328	salmão ensopado
+3329	empanado
+3330	com molho
+3331	bolo de carne bovina e suína
+3332	vitela e porco
+3333	salsichas viena ensopadas com batatas
+3334	carne bovina e suína moídas com batatas
+3335	e legumes, incluindo cenoura
+3336	e/ou folhas verde-escuras; sem molho
+3337	e legumes
+3338	sem cenoura
+3339	e folhas verde-escuras; sem molho
+3340	e legumes, sem cenoura
+3341	escondidinho de carne
+3342	e/ou folhas verde-escuras; molho
+3343	e folhas verde-escuras; molho
+3344	e/ou folhas verde-escuras; molho cremoso
+3345	molho branco
+3346	ou molho de cogumelos
+3347	e folhas verde-escuras; molho cremoso
+3348	e/ou folhas verde-escuras; molho à base de tomate
+3349	e folhas verde-escuras; molho à base de tomate
+3350	e/ou folhas verde-escuras; molho de queijo
+3351	e folhas verde-escuras; molho de queijo
+3352	e/ou folhas verde-escuras; molho à base de soja
+3353	e folhas verde-escuras; molho à base de soja
+3354	chow mein ou chop suey de carne com macarrão
+3355	e/ou folhas verde-escuras; molho de cogumelos
+3356	e folhas verde-escuras; molho de cogumelos
+3357	charutos de repolho com carne e arroz
+3358	charutos de folha de uva com carne e arroz
+3359	torta salgada
+3360	bolinhos cozidos
+3361	pimentão recheado
+3362	presunto ou porco
+3363	macarrão e legumes, sem cenoura
+3364	chow mein ou chop suey de porco com macarrão
+3365	porco agridoce com arroz
+3366	cordeiro ou carneiro
+3367	e legumes, incluindo cenoura
+3368	charutos de folha de uva com cordeiro e arroz
+3369	coelho ensopado
+3370	cervo
+3371	e queijo
+3372	chow mein ou chop suey de frango ou peru com macarrão
+3373	recheio
+3374	e folhas verde-escuras; sem molho
+3375	e/ou folhas verde-escuras; molho
+3376	e folhas verde-escuras; molho
+3377	fricassê de frango
+3378	paella de frutos do mar
+3379	chow mein ou chop suey de camarão com macarrão
+3380	camarão à crioula
+3381	com arroz
+3382	torta de atum com macarrão e legumes
+3383	creme ou molho branco
+3384	e/ou folhas verde-escuras; molho de queijo
+3385	bouillabaisse
+3386	torta de atum com macarrão, legumes e molho de cogumelos
+3387	bacalhau com legumes amiláceos
+3388	bacalhau à biscainha
+3389	chow mein ou chop suey
+3390	com macarrão
+3391	paella
+3392	vários tipos de carne
+3393	dobradinha ensopada
+3394	com batatas
+3395	gumbo com arroz
+3396	jambalaya com carne e arroz
+3397	carne bovina e legumes com cenoura
+3398	e/ou folhas verde-escuras; sem batata
+3399	carne bovina e legumes sem cenoura
+3400	e folhas verde-escuras; sem batata
+3401	espetinho de carne bovina com legumes
+3402	sem batata
+3403	carne bovina com legumes e cenoura
+3404	bife suíço
+3405	enroladinhos de carne
+3406	recheados com legumes ou mistura de carne
+3407	carne bovina com legumes sem cenoura
+3408	molho de cogumelos
+3409	molho à base de shoyu
+3410	carne com brócolis
+3411	carne bovina à moda sichuan
+3412	carne bovina à moda hunan
+3413	chow mein ou chop suey de carne bovina
+3414	sem macarrão
+3415	carne bovina kung pao
+3416	bife acebolado com pimentão
+3417	com ovo e cebola
+3418	salada de carne
+3419	recheio de taco de carne: carne bovina
+3420	molho de taco
+3421	carne bovina e legumes salteados no shoyu
+3422	bife acebolado
+3423	repolho com joelho de porco
+3424	salada de presunto ou de porco
+3425	salsichas ou cachorros-quentes com chucrute
+3426	carne de porco e legumes com cenoura
+3427	verduras com presunto ou carne de porco
+3428	molho à base de shoyu
+3429	carne de porco e legumes
+3430	carne de porco e agrião com molho à base de shoyu
+3431	carne de porco kung pao
+3432	porco moo shu
+3433	sem panqueca chinesa
+3434	carne de porco e cebola com molho à base de shoyu
+3435	picadinho de porco
+3436	presunto e legumes com cenoura e brócolis
+3437	e/ou folhas verde-escuras; sem batata
+3438	presunto e legumes sem cenoura
+3439	carne de porco e legumes sem cenoura
+3440	chow mein ou chop suey de porco
+3441	carne de porco e legumes sem cenoura
+3442	linguiça e legumes com cenoura
+3443	linguiça e legumes
+3444	linguiça com pimentão
+3445	e folhas verde-escuras; sem batata
+3446	espetinho de porco com legumes
+3447	espetinho de cordeiro com legumes
+3448	frango ou peru e legumes com cenoura
+3449	frango ou peru e legumes sem cenoura
+3450	espetinho de frango ou peru com legumes
+3451	frango ou peru à crioula
+3452	sem arroz
+3453	frango ou peru à la king com legumes e cenoura
+3454	ou molho à base de sopa
+3455	frango ou peru à la king com legumes sem cenoura
+3456	frango ou peru divan
+3457	frango do general tso
+3458	moo goo gai pan
+3459	frango kung pao
+3460	frango com amêndoas
+3461	chow mein ou chop suey de frango ou peru
+3462	salada de frango ou peru
+3463	feita com maionese
+3464	salada de frango ou peru com castanhas e/ou frutas
+3465	salada de frango ou peru com ovo
+3466	feita com maionese light
+3467	feita com molho tipo maionese
+3468	feita com molho tipo maionese light
+3469	feita com molho cremoso
+3470	feita com molho cremoso light
+3471	feita com molho italiano
+3472	feita com molho italiano light
+3473	feita com qualquer molho sem gordura
+3474	salada verde com frango ou peru
+3475	frango e/ou peru
+3476	tomate e/ou cenoura
+3477	outros legumes
+3478	sem molho
+3479	outros legumes, sem tomate e cenoura
+3480	salada verde com frango ou peru, bacon e queijo
+3481	alface e/ou verduras
+3482	salada verde com bacon e queijo
+3483	salada verde com frango ou peru e queijo
+3484	salada verde com queijo
+3485	salada verde oriental com frango ou peru
+3486	castanhas
+3487	salada verde oriental com frango ou peru e macarrão crocante
+3488	macarrão crocante
+3489	salada caesar com frango ou peru
+3490	salada caesar
+3491	sem batata
+3492	batatas registradas à parte
+3493	salada de caranguejo
+3494	salada de lagosta
+3495	salada de salmão
+3496	chow mein ou chop suey de camarão
+3497	salada de camarão
+3498	salada de frutos do mar
+3499	salada de atum com queijo
+3500	salada de atum com ovo
+3501	salada verde com camarão
+3502	legumes, sem tomate e cenoura
+3503	salada de kani
+3504	tempurá
+3505	salada verde com frutos do mar
+3506	ostras rockefeller
+3507	lomi salmon
+3508	camarão e legumes com cenoura
+3509	camarão e legumes sem cenoura
+3510	espetinho de camarão com legumes
+3511	sem arroz
+3512	camarão kung pao
+3513	torta de atum com legumes e molho de cogumelos
+3514	mistura de frutos do mar e legumes com cenoura
+3515	mistura de frutos do mar e legumes sem cenoura
+3516	peixe e legumes com cenoura
+3517	peixe e legumes sem cenoura
+3518	peixe e legumes sem cenoura
+3519	espetinho de peixe com legumes
+3520	peixe frito com molho
+3521	lagosta com molho
+3522	salada de polvo
+3523	salada de bacalhau
+3524	serenata
+3525	lau lau
+3526	antepasto com presunto
+3527	legumes
+3528	fígados
+3529	com ovos e cebola
+3530	bovino ou de vitela
+3531	e cebolas
+3532	tripas de porco ensopadas
+3533	moela ensopada
+3534	gumbo
+3535	wrap
+3536	sanduíche de churrasco
+3537	sanduíche sloppy joe
+3538	no pão branco de hambúrguer
+3539	no pão integral de hambúrguer
+3540	sanduíche de carne de churrasco
+3541	mini cheeseburger
+3542	cheeseburger
+3543	1 hambúrguer pequeno
+3544	cheeseburger (Burger King)
+3545	Whopper Jr com queijo (Burger King)
+3546	cheeseburger (McDonald's)
+3547	da cantina da escola
+3548	1 hambúrguer médio
+3549	Quarter Pounder (McDonald's)
+3550	Whopper com queijo (Burger King)
+3551	Quarter Pounder com queijo (McDonald's)
+3552	1 hambúrguer grande
+3553	cheeseburger duplo
+3554	2 hambúrgueres pequenos
+3555	2 hambúrgueres médios
+3556	2 hambúrgueres grandes
+3557	cheeseburger duplo (Burger King)
+3558	cheeseburger duplo (McDonald's)
+3559	McDouble (McDonald's)
+3560	Big Mac (McDonald's)
+3561	mini hambúrguer
+3562	hambúrguer (Burger King)
+3563	Whopper Jr (Burger King)
+3564	hambúrguer (McDonald's)
+3565	Whopper (Burger King)
+3566	hambúrguer duplo
+3567	sanduíche de almôndega
+3568	sanduíche de bolo de carne
+3569	hambúrguer com chili
+3570	com ou sem queijo
+3571	no pão de hambúrguer
+3572	sanduíche de carne enlatada no pão branco
+3573	sanduíche de carne enlatada no pão integral
+3574	sanduíche reuben
+3575	sanduíche de rosbife no pão branco
+3576	sanduíche de rosbife no pão integral
+3577	sanduíche french dip
+3578	sanduíche de bife no pão branco
+3579	sanduíche de bife no pão integral
+3580	sanduíche de bife com queijo no pão branco
+3581	sanduíche de bife com queijo no pão integral
+3582	sanduíche de gyro
+3583	wrap de hambúrguer
+3584	sanduíche de presunto no pão branco
+3585	sanduíche de presunto no pão integral
+3586	sanduíche de presunto
+3587	de restaurante
+3588	wrap de presunto
+3589	sanduíche de pasta de presunto no pão branco
+3590	sanduíche de pasta de presunto no pão integral
+3591	sanduíche cubano
+3592	sanduíche de costela de churrasco
+3593	sanduíche de porco de churrasco
+3594	sanduíche de porco
+3595	sanduíche de tomate no pão branco
+3596	sanduíche de tomate no pão integral
+3597	sanduíche de peru no pão branco
+3598	sanduíche de peru no pão integral
+3599	sanduíche de peru
+3600	wrap de peru
+3601	sanduíche de frango frio
+3602	sanduíche de salada de frango no pão branco
+3603	sanduíche de salada de frango no pão integral
+3604	wrap de salada de frango
+3605	club sandwich no pão branco
+3606	club sandwich no pão integral
+3607	club sandwich
+3608	sanduíche de frango de churrasco
+3609	sanduíche de filé de frango
+3610	biscoito americano com filé de frango
+3611	sem especificar se frito ou grelhado
+3612	no pão branco de hambúrguer; com queijo
+3613	wrap de filé de frango
+3614	hambúrguer de peru ou frango
+3615	sanduíche de peixe
+3616	sanduíche de bolinho de caranguejo
+3617	sanduíche de bolinho de salmão
+3618	sanduíche de frutos do mar fritos
+3619	wrap de peixe
+3620	sanduíche de sardinha
+3621	sanduíche de salada de atum no pão branco
+3622	sanduíche de salada de atum no pão integral
+3623	wrap de salada de atum
+3624	sanduíche de salada de frutos do mar
+3625	sanduíche de mortadela no pão branco
+3626	sanduíche de mortadela no pão integral
+3627	corn dog
+3628	enroladinho de salsicha
+3629	sanduíche de salame no pão branco
+3630	sanduíche de salame no pão integral
+3631	sanduíche italiano no pão branco
+3632	sanduíche italiano no pão integral
+3633	sanduíche italiano
+3634	sanduíche de linguiça italiana no pão branco
+3635	sanduíche de linguiça italiana no pão integral
+3636	sanduíche de Spam
+3637	cachorro-quente
+3638	no pão de forma
+3639	cachorro-quente com chili
+3640	sanduíche de frios variados no pão branco
+3641	sanduíche de frios variados no pão integral
+3642	sanduíche de frios variados
+3643	wrap de frios variados
+3644	sanduíche de peru e presunto no pão branco
+3645	sanduíche de peru e presunto no pão integral
+3646	sanduíche de peru e presunto
+3647	refeição congelada
+3648	prato de carne bovina
+3649	refeição congelada
+3650	carne bovina com legumes
+3651	refeição congelada diet
+3652	prato de bife salisbury
+3653	purê de batata
+3654	sueco
+3655	ao molho
+3656	carne bovina com spätzle ou arroz
+3657	prato de frango
+3658	ou nuggets
+3659	porção grande de carne
+3660	frango teriyaki com arroz e legumes
+3661	frango com arroz e legumes
+3662	frango e legumes gratinados com arroz
+3663	prato principal congelado diet
+3664	prato de frango e legumes com arroz
+3665	frango com macarrão e molho de queijo
+3666	prato de frango e legumes com macarrão
+3667	frango em molho à base de shoyu
+3668	arroz e legumes
+3669	prato de frango e legumes com macarrão e molho cremoso
+3670	peru com legumes
+3671	peixe ao molho de manteiga e limão com acompanhamento amiláceo
+3672	camarão e legumes ao molho com macarrão
+3673	prato de bolo de carne
+3674	bolo de carne com batatas
+3675	almôndega
+3676	pho
+3677	com carne
+3678	pepperpot
+3679	sopa ou caldo de carne
+3680	pozole
+3681	sopa italiana de casamento
+3682	porco ou presunto
+3683	caldo
+3684	sopa ou caldo de galinha
+3685	agridoce picante
+3686	sopa de mariscos manhattan
+3687	sopa cremosa de mariscos new england
+3688	bisque
+3689	gumbo de lagosta
+3690	gumbo de camarão
+3691	peixe ou camarão
+3692	feito com shoyu
+3693	molho de ostra
+3694	molho mole
+3695	cozido ou pochê
+3696	sem especificar a gordura
+3697	frito sem gordura adicionada
+3698	frito na margarina
+3699	frito no óleo
+3700	frito na manteiga
+3701	frito na banha ou gordura de carne
+3702	frito com óleo em spray
+3703	sem especificar o tipo de gordura
+3704	sem gordura adicionada
+3705	com gordura adicionada
+3706	só a clara
+3707	só a gema
+3708	ovo de pata
+3709	ovo de gansa
+3710	ovo de codorna
+3711	benedict
+3712	recheado
+3713	salada de ovo
+3714	huevos rancheros
+3715	ovos assados com pão
+3716	leite e carne
+3717	egg foo yung
+3718	egg foo yung de frango
+3719	egg foo yung de porco
+3720	egg foo yung de camarão
+3721	egg foo yung de carne bovina
+3722	omelete ou ovo mexido
+3723	feito com óleo
+3724	feito com banha ou gordura de carne
+3725	feito com óleo em spray
+3726	com queijo e carne
+3727	com tomate
+3728	com legumes verde-escuros
+3729	com tomate e legumes verde-escuros
+3730	sem gordura adicionada
+3731	com legumes que não sejam verde-escuros e/ou tomate
+3732	com queijo e tomate
+3733	com queijo e legumes verde-escuros
+3734	e legumes verde-escuros
+3735	com queijo e legumes que não sejam verde-escuros e/ou tomate
+3736	com carne e tomate
+3737	com carne e legumes verde-escuros
+3738	com carne e legumes que não sejam verde-escuros e/ou tomate
+3739	e tomate
+3740	e legumes que não sejam verde-escuros e/ou tomate
+3741	com batata e/ou cebola
+3742	sanduíche de salada de ovo no pão branco
+3743	sanduíche de salada de ovo no pão integral
+3744	sopa de ovo
+3745	omelete de claras
+3746	clara de ovo
+3747	com queijo e legumes
+3748	com carne e legumes
+3749	suspiros
+3750	sanduíche de ovo no pão branco
+3751	com carne e queijo
+3752	sanduíche de ovo no pão integral
+3753	sanduíche de ovo no muffin inglês
+3754	com linguiça
+3755	com bacon
+3756	com presunto
+3757	sanduíche de ovo no croissant
+3758	sanduíche de ovo no biscoito americano
+3759	com linguiça e queijo
+3760	com bacon e queijo
+3761	sanduíche de ovo no bagel
+3762	sanduíche de ovo na panqueca
+3763	sanduíche de clara de ovo
+3764	sanduíche de biscoito americano com bacon
+3765	sanduíche de biscoito americano com presunto
+3766	sanduíche de biscoito americano com linguiça
+3767	sanduíche de muffin inglês com linguiça
+3768	sanduíche de panqueca com linguiça
+3769	burrito de ovo
+3770	de grão seco
+3771	de lata
+3772	feijão-branco
+3773	feijão-preto
+3774	feijão-preto com carne
+3775	fava
+3776	feijão-rosinha
+3777	feijão-rajado
+3778	feijão-rajado com carne
+3779	feijão-vermelho
+3780	feijão-vermelho com carne
+3781	feijão peruano
+3782	feijão cozido ao forno
+3783	feijão cozido ao forno de fast food / restaurante
+3784	feijão com tomate
+3785	salada de feijão-preto
+3786	feijão refrito com carne
+3787	pasta de feijão
+3788	feita com feijão refrito
+3789	pasta em camadas
+3790	molho de feijão-preto
+3791	feijão com salsicha
+3792	feijão com porco
+3793	feijão com carne
+3794	bolinho de feijão
+3795	feijão-fradinho
+3796	grão-de-bico
+3797	ervilha seca partida
+3798	ervilha com wasabi
+3799	dal
+3800	chips de feijão
+3801	grelhado ou assado na grelha
+3802	sambar
+3803	ensopado de legumes
+3804	curry de lentilha
+3805	curry de lentilha com arroz
+3806	grãos de soja torrados
+3807	chips de soja
+3808	tofu
+3809	queijo de tofu
+3810	molho de missô
+3811	molho hoisin
+3812	molho teriyaki
+3813	molho inglês
+3814	frito por imersão
+3815	feito de soja
+3816	proteína texturizada de soja
+3817	sobremesa congelada
+3818	sem lactose
+3819	missô ou tofu
+3820	ervilha partida
+3821	lentilha
+3822	mulligatawny
+3823	tira de bacon
+3824	linguiça de café da manhã
+3825	hambúrguer
+3826	ou fatia
+3827	fatia de frios
+3828	carne vegetal
+3829	salame ou peru
+3830	hambúrguer vegetal
+3831	tofu e legumes com cenoura
+3832	com molho à base de shoyu
+3833	tofu e legumes sem cenoura
+3834	filé
+3835	ensopado vegetariano
+3836	strogonoff vegetariano
+3837	hambúrguer vegetariano
+3838	sanduíche de falafel
+3839	cru
+3840	castanha-do-pará
+3841	castanha de caju
+3842	avelãs
+3843	exceto torrado com mel
+3844	com menos sódio e menos açúcar
+3845	com menos açúcar
+3846	pasta de amendoim e geleia
+3847	pasta de amendoim e creme de chocolate
+3848	pasta de soja
+3849	molho de amendoim
+3850	com pasta de amendoim comum
+3851	com pasta de amendoim com menos gordura
+3852	sanduíche de pasta de amendoim e geleia
+3853	geleia comum
+3854	geleia com menos açúcar
+3855	produto industrializado congelado sem casca
+3856	sanduíche de pasta de amêndoa
+3857	sanduíche de pasta de amêndoa e geleia
+3858	sanduíche de Nutella no pão branco
+3859	sanduíche de Nutella no pão integral
+3860	usado para cozinhar
+3861	mix de castanhas e frutas secas
+3862	mix de castanhas
+3863	mix de castanhas e frutas
+3864	mix de castanhas com chocolate
+3865	mix de castanhas com pretzels
+3866	cereal
+3867	ou granola
+3868	sementes de abóbora
+3869	sementes de girassol
+3870	linhaça
+3871	mix de sementes
+3872	sem especificar a farinha principal
+3873	receita caseira ou comprado em padaria
+3874	farelo
+3875	sem especificar o tipo de farelo
+3876	branco com espiral integral
+3877	cubano
+3878	naan
+3879	grego
+3880	armênio
+3881	pão sírio com frutas
+3882	fubá e melaço
+3883	chalá
+3884	com queijo parmesão
+3885	com queijo derretido
+3886	com menos calorias e/ou rico em fibras
+3887	branco ou sem especificação
+3888	com frutas e/ou castanhas
+3889	fórmula especial
+3890	com fibras adicionadas
+3891	fermentação natural
+3892	bruschetta
+3893	massa
+3894	pão de cachorro-quente
+3895	pão de hambúrguer
+3896	pão de ovos
+3897	pão de sub
+3898	pão de submarino
+3899	bolillo
+3900	sem cobertura
+3901	rolinho de canela
+3902	com cobertura
+3903	sem cobertura
+3904	com cobertura de açúcar
+3905	com uvas-passas e glacê
+3906	cuca
+3907	tipo fermentado
+3908	croissant
+3909	brioche
+3910	pão doce espanhol
+3911	bagel
+3912	com frutas que não sejam uvas-passas
+3913	recheio de pão feito com ovo
+3914	palitos de pão
+3915	fast food / restaurante
+3916	recheado ou coberto com queijo derretido
+3917	muffin
+3918	torrada de anis
+3919	panetone
+3920	torrada zwieback
+3921	receita caseira ou comprado em padaria
+3922	chapati ou roti
+3923	puri
+3924	paratha
+3925	trigo germinado
+3926	trigo ou trigo partido
+3927	com frutas e castanhas
+3928	centeio marmorizado e pumpernickel
+3929	farinha de girassol
+3930	injera
+3931	pão etíope
+3932	sem glúten
+3933	biscoito americano
+3934	de massa refrigerada
+3935	biscoito americano com frutas
+3936	scone
+3937	receita caseira
+3938	recheio de pão de milho
+3939	muffin de milho
+3940	bolinho ou tortinha de farinha de milho
+3941	broa de milho
+3942	massa de gordita/sope
+3943	sem recheio
+3944	bolinho de milho frito
+3945	panqueca de milho
+3946	pudim de fubá
+3947	tortilha
+3948	casca de taco
+3949	arepa dominicana
+3950	farelo com frutas
+3951	popover
+3952	castanhas
+3953	bolo ou cupcake
+3954	bolo anjo
+3955	floresta negra
+3956	torta boston cream
+3957	cheesecake
+3958	chocolate com cobertura branca
+3959	de padaria
+3960	de mistura pronta
+3961	chocolate com cobertura de chocolate
+3962	sem cobertura
+3963	sem farinha
+3964	bolinho industrializado
+3965	bolo de frutas
+3966	bolo de sorvete
+3967	rocambole
+3968	bolo inglês
+3969	red velvet
+3970	de especiarias
+3971	torta
+3972	tres leches
+3973	invertido
+3974	branco com cobertura branca
+3975	branco com cobertura de chocolate
+3976	bolo de morango com chantilly
+3977	massa crua
+3978	amêndoa
+3979	biscotti
+3980	brownie
+3981	sem especificar a cobertura
+3982	sem cobertura
+3983	com cobertura ou recheio
+3984	barra
+3985	com chocolate
+3986	feito com aveia e coco
+3987	sem forno
+3988	chocolate ou fudge
+3989	torta de marshmallow
+3990	com recheio extra
+3991	sanduíche de chocolate e baunilha
+3992	biscoito graham com chocolate e marshmallow
+3993	barrinha de biscoito
+3994	e biscoitos graham
+3995	barrinha recheada com frutas
+3996	barrinha de figo
+3997	casquinha
+3998	wafer ou bolo
+3999	granola
+4000	biscoito champanhe
+4001	quadradinho de limão
+4002	macaron
+4003	com coco
+4004	marshmallow e pasta de amendoim
+4005	com cereal de aveia
+4006	suspiro
+4007	lebkuchen
+4008	rico em fibras
+4009	sem especificar uvas-passas
+4010	com gotas de chocolate
+4011	com recheio de pasta de amendoim e geleia
+4012	com chocolate e pasta de amendoim
+4013	pasta de amendoim com cereal de arroz
+4014	pfeffernüsse
+4015	pizzelle
+4016	sanduíche de uvas-passas
+4017	recheado com creme
+4018	bolinha de rum
+4019	que não seja de chocolate nem baunilha
+4020	Pocky
+4021	barra de toffee
+4022	recheio extra
+4023	com cobertura ou recheio que não seja de chocolate
+4024	rugelach
+4025	de açúcar ou simples
+4026	frutas vermelhas
+4027	key lime
+4028	creme de chocolate
+4029	pizza doce
+4030	creme de pasta de amendoim
+4031	creme de abacaxi
+4032	massa de torta
+4033	cobbler
+4034	crumble
+4035	bolinho frito
+4036	sem glacê
+4037	sem recheio nem cobertura
+4038	sopaipilla
+4039	sem calda nem mel
+4040	sopaipilla com calda ou mel
+4041	crepe
+4042	recheado com chocolate
+4043	recheado com frutas
+4044	tamal
+4045	baklava
+4046	basbousa
+4047	recheado com frutas
+4048	com recheio de pasta de feijão ou de semente de lótus
+4049	com recheio de pasta de feijão e gema salgada
+4050	feito com farinha de arroz
+4051	tipo biscoito
+4052	folhado
+4053	com ou sem glacê
+4054	folhados de queijo
+4055	principalmente farinha e água
+4056	empanada
+4057	doce de café da manhã
+4058	simples ou com especiarias
+4059	donut
+4060	tipo bolo
+4061	açúcar de confeiteiro
+4062	com glacê
+4063	cobertura de chocolate
+4064	com cobertura de chocolate
+4065	bolinhas de donut
+4066	churros
+4067	beignet
+4068	geleia
+4069	recheado com creme de confeiteiro
+4070	tipo farofa ou pão rápido
+4071	barra de cereal ou granola (General Mills Fiber One Chewy Bar)
+4072	barra de cereal ou granola (Kellogg's Nutri-Grain Cereal Bar)
+4073	barra de cereal ou granola (Kellogg's Nutri-Grain Yogurt Bar)
+4074	barra de cereal ou granola (Kellogg's Nutri-Grain Fruit and Nut Bar)
+4075	barra Milk 'n Cereal
+4076	barra de cereal ou granola (Kellogg's Special K Bar)
+4077	barra de cereal ou granola (Kashi Chewy)
+4078	barra de cereal ou granola (Kashi Crunchy)
+4079	barra de cereal ou granola (KIND Fruit and Nut Bar)
+4080	barra de cereal ou granola (General Mills Nature Valley Chewy Trail Mix)
+4081	barra de cereal ou granola
+4082	com cobertura de iogurte (General Mills Nature Valley Chewy Granola Bar)
+4083	barra de cereal ou granola (General Mills Nature Valley Sweet and Salty Granola Bar)
+4084	barra de cereal ou granola (General Mills Nature Valley Crunchy Granola Bar)
+4085	barra de cereal ou granola (Quaker Chewy Granola Bar)
+4086	barra de cereal ou granola (Quaker Chewy 90 Calorie Granola Bar)
+4087	barra de cereal ou granola (Quaker Chewy 25% Less Sugar Granola Bar)
+4088	barra de cereal ou granola (Quaker Chewy Dipps Granola Bar)
+4089	barra de cereal ou granola (Quaker Granola Bites)
+4090	barrinha
+4091	frutas e castanhas
+4092	barra de cereal ou granola com castanhas
+4093	com cobertura que não é de chocolate
+4094	com cobertura de iogurte que não é de chocolate
+4095	tâmara
+4096	com cobertura de iogurte
+4097	massa de cereal com recheio de frutas
+4098	barra nutricional (Balance Original Bar)
+4099	barra nutricional (Clif Bar)
+4100	barra nutricional (Clif Kids Organic Zbar)
+4101	barra nutricional (PowerBar)
+4102	barra nutricional (Slim Fast Original Meal Bar)
+4103	barra nutricional (Snickers Marathon Protein Bar)
+4104	barra nutricional (South Beach Living Meal Bar)
+4105	barra nutricional (South Beach Living High Protein Bar)
+4106	barra nutricional (Tiger's Milk)
+4107	barra nutricional (Zone Perfect Classic Crunch)
+4108	barra nutricional ou substituta de refeição
+4109	biscoitos graham (Teddy Grahams)
+4110	com recheio
+4111	biscoito de café da manhã
+4112	biscoito de água e sal
+4113	trigo trançado
+4114	amanteigado (Ritz)
+4115	de queijo (Cheez-It)
+4116	de queijo (Goldfish)
+4117	pão sírio
+4118	chips
+4119	arroz e castanhas
+4120	bolacha de pipoca
+4121	papel de arroz
+4122	recheado com pasta de amendoim (Ritz)
+4123	recheado com queijo
+4124	recheado com queijo (Ritz)
+4125	wonton
+4126	tradicional (Triscuit)
+4127	com sabor (Triscuit)
+4128	tradicional (Wheat Thins)
+4129	com sabor (Wheat Thins)
+4130	milho torrado
+4131	chips de milho
+4132	tradicional (Fritos)
+4133	com sabor (Fritos)
+4134	salgadinho de milho sabor queijo
+4135	salgadinho de milho sabor queijo (Cheetos)
+4136	sabor queijo nacho (Doritos)
+4137	sabor cool ranch (Doritos)
+4138	outros sabores (Doritos)
+4139	mix de petiscos
+4140	reestruturado
+4141	chips de pão sírio
+4142	de cinema
+4143	com manteiga adicionada
+4144	sem manteiga adicionada
+4145	feita na pipoqueira de ar
+4146	estourada no óleo
+4147	sabor manteiga
+4148	sabor queijo
+4149	kettle
+4150	caramelizada
+4151	chips de pipoca
+4152	outros sabores
+4153	sabores doces
+4154	anéis sabor cebola
+4155	chips de camarão
+4156	chips de pretzel
+4157	com cobertura de chocolate branco
+4158	com cobertura de iogurte
+4159	com manteiga
+4160	sem manteiga
+4161	com cobertura de açúcar e canela
+4162	com cobertura ou sabor
+4163	coberto com carne
+4164	coberto com queijo
+4165	recheado com queijo
+4166	chips multigrãos (Sun Chips)
+4167	tradicional (Chex Mix)
+4168	chips de bagel
+4169	chips de biscoito
+4170	escolar
+4171	palitos de rabanada
+4172	panqueca chinesa
+4173	bolo de arroz glutinoso
+4174	idli
+4175	dosa
+4176	bolo de arroz glutinoso e feijão seco
+4177	funnel cake com açúcar
+4178	funnel cake com açúcar e frutas
+4179	macarrão de arroz longo
+4180	feito de feijão-mungo
+4181	canjiquinha
+4182	comum ou instantâneo
+4183	angu de fubá
+4184	masa harina
+4185	feito com leite
+4186	sabor maple
+4187	creme de arroz
+4188	com leite
+4189	cozido com mel
+4190	congee
+4191	arroz amarelo
+4192	100%
+4193	integral e selvagem
+4194	cozido com gordura
+4195	creme de trigo
+4196	cereal de trigo integral
+4197	cereal de trigo
+4198	sabor chocolate
+4199	cereal de farelo de aveia
+4200	argolinhas
+4201	crocante
+4202	bolinhas de chocolate
+4203	torrada com canela
+4204	arroz crocante de chocolate
+4205	quadradinhos de milho
+4206	flocos de milho
+4207	bolinhas de milho
+4208	arroz crocante
+4209	flocos de farelo
+4210	trigo desfiado
+4211	argolinhas de frutas
+4212	crocante de frutas
+4213	cachos de aveia
+4214	mel e castanhas
+4215	quadradinhos de aveia
+4216	aveia açucarada com marshmallows
+4217	quadradinhos de arroz
+4218	k's
+4219	bolinhas com sabor
+4220	quadradinhos de trigo
+4221	bolinhas simples
+4222	flocos de trigo
+4223	outro
+4224	chilaquiles
+4225	frito pie
+4226	pizza mexicana
+4227	salada de taco ou tostada com carne
+4228	salada de taco ou tostada com frango
+4229	salada de taco ou tostada
+4230	salada de taco ou tostada com carne e creme azedo
+4231	salada de taco ou tostada com frango e creme azedo
+4232	sem carne, com creme azedo
+4233	tortilha de milho
+4234	com feijão
+4235	tortilha de trigo
+4236	sem queijo
+4237	só queijo
+4238	com feijão e arroz
+4239	bowl de burrito
+4240	carne bovina ou de porco
+4241	torta de tamal com carne
+4242	nachos
+4243	gordita
+4244	chimichanga
+4245	quesadilla
+4246	taquito
+4247	fajita
+4248	pupusa
+4249	massa fina
+4250	massa grossa
+4251	de restaurante ou fast food
+4252	sem especificar o tipo de massa
+4253	massa média
+4254	borda recheada
+4255	queijo extra
+4256	queijo com legumes
+4257	pizza de queijo com legumes extras
+4258	pizza de pepperoni
+4259	com pepperoni
+4260	pizza com carne que não seja pepperoni
+4261	com carne que não seja pepperoni
+4262	pizza com carne extra
+4263	pizza com carne e legumes
+4264	pizza com carne extra e legumes extras
+4265	pizza com carne e frutas
+4266	pizza com feijão e legumes
+4267	pizza branca
+4268	calzone
+4269	massa fina integral
+4270	massa grossa integral
+4271	queijo e legumes
+4272	massa fina sem glúten
+4273	massa grossa sem glúten
+4274	pizza de café da manhã com ovo
+4275	rolinho primavera
+4276	com camarão
+4277	com carne bovina e/ou de porco
+4278	com frango ou peru
+4279	rolinho com carne e/ou camarão
+4280	legumes e papel de arroz
+4281	não frito
+4282	guioza
+4283	folhados
+4284	recheados com carne de caranguejo e cream cheese
+4285	palito de fubá
+4286	quibe
+4287	bacalaítos fritos
+4288	hallacas
+4289	pierogi
+4290	nhoque
+4291	knish
+4292	pão bao
+4293	recheado com ovo e queijo
+4294	recheado com carne / frango
+4295	spanakopita
+4296	samosa
+4297	quiche com carne
+4298	aves ou peixe
+4299	quiche de espinafre
+4300	quiche de queijo
+4301	pastel assado ou hot pocket
+4302	pizza pocket
+4303	frutos do mar
+4304	pastel assado ou lean pocket
+4305	pastel assado ou pocket de café da manhã
+4306	biscoito americano com molho gravy
+4307	pão de milho com frango
+4308	farofa de fubá com frango ou peru e legumes
+4309	recheio com ostras
+4310	recheio com frango ou peru e legumes
+4311	recheio com carne e legumes
+4312	lasanha com carne
+4313	lasanha com carne e espinafre
+4314	lasanha com frango ou peru
+4315	e espinafre
+4316	sem especificar o recheio
+4317	com molho de tomate
+4318	com molho cremoso
+4319	com molho à bolonhesa
+4320	recheado com queijo e espinafre
+4321	recheado com queijo e espinafre
+4322	manicotti
+4323	recheado com legumes e queijo
+4324	conchas recheadas
+4325	recheado com queijo e espinafre
+4326	com frango
+4327	com peixe e/ou frutos do mar
+4328	tortellini
+4329	com molho vinagrete
+4330	recheado com espinafre
+4331	canelone
+4332	recheado com queijo e espinafre
+4333	macarrão chow fun com carne e legumes
+4334	macarrão chow fun com legumes
+4335	lo mein
+4336	pad thai
+4337	pad thai com frango
+4338	pad thai com frutos do mar
+4339	pad thai com carne
+4340	adobo
+4341	macarrão com atum
+4342	feito de mistura pronta
+4343	tipo Easy Mac
+4344	macarrão com queijo e atum
+4345	macarrão com queijo e carne
+4346	preparado com mistura Hamburger Helper
+4347	macarrão com queijo e tomate
+4348	macarrão com queijo e salsicha
+4349	macarrão com queijo e ovo
+4350	macarrão com queijo e frango ou peru
+4351	macarrão com molho à base de tomate
+4352	queijo e carne
+4353	macarrão com molho à base de tomate e queijo
+4354	macarrão com legumes
+4355	sem molho
+4356	macarrão com molho
+4357	merenda escolar
+4358	e legumes adicionados
+4359	macarrão com molho e carne
+4360	macarrão com molho à base de tomate e carne
+4361	macarrão com molho à base de tomate e frango
+4362	macarrão com molho à base de tomate e frutos do mar
+4363	macarrão com molho cremoso
+4364	macarrão com molho cremoso e legumes
+4365	receita caseira
+4366	macarrão com molho cremoso e carne
+4367	macarrão com molho cremoso e frango
+4368	macarrão com molho cremoso e frutos do mar
+4369	com molho à base de tomate e legumes
+4370	com molho à base de tomate e carne
+4371	com molho à base de tomate e frango
+4372	com molho à base de tomate e frutos do mar
+4373	com molho cremoso e carne
+4374	com molho cremoso e frango
+4375	com molho cremoso e frutos do mar
+4376	macarrão com molho à base de tomate e feijão ou lentilha
+4377	macarrão
+4378	com queijo e atum
+4379	macarrão temperado
+4380	yat ga mein com carne
+4381	ou frango
+4382	salada de macarrão
+4383	salada de macarrão com ovo
+4384	salada de macarrão com atum
+4385	salada de macarrão com carne de caranguejo
+4386	salada de macarrão com camarão
+4387	salada de macarrão com atum e ovo
+4388	salada de macarrão com frango
+4389	salada de macarrão com queijo
+4390	salada de macarrão com carne
+4391	pudim de macarrão
+4392	bibimbap
+4393	coreano
+4394	tteokbokki
+4395	sushi
+4396	uramaki
+4397	abacate
+4398	uramaki de atum
+4399	coberto com caranguejo
+4400	coberto com enguia
+4401	coberto com salmão
+4402	coberto com camarão
+4403	coberto com atum
+4404	coberto com ovo
+4405	paella de frutos do mar
+4406	arroz caldoso com frango
+4407	arroz caldoso com frango e batata
+4408	arroz ensopado
+4409	arroz com lula
+4410	arroz com salsicha
+4411	arroz com chouriço
+4412	arroz com feijão ensopado
+4413	e/ou frutos do mar
+4414	com ovo
+4415	biryani de legumes
+4416	arroz com feijão
+4417	arroz com feijão-vermelho
+4418	arroz com feijão-preto
+4419	arroz com feijão-rajado
+4420	feijão com arroz branco
+4421	feijão-vermelho com arroz branco
+4422	feijão-preto com arroz branco
+4423	feijão-rajado com arroz branco
+4424	com milho
+4425	com ervilha
+4426	com cenoura
+4427	com ervilha e cenoura
+4428	com tomate e/ou molho à base de tomate
+4429	com legumes verde-escuros
+4430	com cenoura e tomate e/ou molho à base de tomate
+4431	com legumes verde-escuros e tomate e/ou molho à base de tomate
+4432	com cenoura e legumes verde-escuros
+4433	legumes verde-escuros
+4434	e tomate e/ou molho à base de tomate
+4435	com outros legumes
+4436	com lentilha
+4437	cozido com leite de coco
+4438	feijão com arroz integral
+4439	feijão-vermelho com arroz integral
+4440	feijão-preto com arroz integral
+4441	feijão-rajado com arroz integral
+4442	com tomate e/ou molho à base de tomate
+4443	charutinho de folha de uva com arroz
+4444	bolinho de arroz
+4445	pimentão recheado
+4446	com arroz e carne
+4447	tomate recheado
+4448	arroz pilaf
+4449	arroz cajun com miúdos
+4450	mistura de arroz temperado
+4451	mistura de arroz temperado com queijo
+4452	arroz temperado
+4453	mistura de arroz e macarrão temperados
+4454	arroz à espanhola
+4455	arroz à espanhola com carne moída
+4456	farofa de arroz
+4457	arroz com uvas-passas
+4458	sobremesa ou salada de arroz com frutas
+4459	com molho à base de queijo e/ou creme
+4460	molho à base de queijo e/ou creme
+4461	com legumes e molho gravy
+4462	upma
+4463	vada
+4464	tabule
+4465	sanduíche de legumes no pão branco
+4466	sanduíche de legumes no pão integral
+4467	wrap de legumes
+4468	sanduíche de geleia
+4469	macarrão com legumes em molho à base de tomate
+4470	prato de espaguete com almôndegas
+4471	panquecas com linguiça
+4472	macarrão
+4473	bolinho de matzá
+4474	miojo
+4475	com água adicionada
+4476	tigela de lámen
+4477	tigela de lámen com carne bovina
+4478	tigela de lámen com frango
+4479	tigela de lámen com peixe
+4480	tigela de lámen com carne e ovo
+4481	vegetariano com ovo
+4482	sopa de aletria
+4483	substituto de carne
+4484	à base de cereais e proteína vegetal
+4485	clementina
+4486	kumquat
+4487	recheio de torta de limão
+4488	em calda
+4489	tangerina
+4490	espremido na hora
+4491	sem especificar a forma
+4492	engarrafado ou de caixinha
+4493	com cálcio adicionado
+4494	mistura de sucos de frutas
+4495	100% suco
+4496	figo
+4497	pera
+4498	caqui
+4499	ameixa seca
+4500	recheio de torta de maçã
+4501	melão
+4502	carambola
+4503	marrasquino
+4504	recheio de torta de cereja
+4505	pitaia
+4506	goiaba
+4507	kiwi
+4508	lichia
+4509	nectarina
+4510	maracujá
+4511	romã
+4512	frutas vermelhas
+4513	mirtilos
+4514	recheio de torta de mirtilo
+4515	ambrosia
+4516	salada de frutas
+4517	fresco ou cru
+4518	sem frutas cítricas
+4519	com frutas cítricas
+4520	mistura de frutas
+4521	salada de maçã com molho
+4522	com molho de salada ou maionese
+4523	com cobertura batida sem lactose
+4524	com marshmallows
+4525	com pudim
+4526	com frutas cítricas
+4527	suflê de limão
+4528	guacamole
+4529	guacamole com tomate
+4530	chutney
+4531	salada de abacaxi com molho
+4532	picolé de suco de frutas
+4533	sorbet
+4534	suco de frutas
+4535	mistura de suco de cranberry
+4536	sidra de maçã
+4537	suco de mirtilo
+4538	sem mistura
+4539	suco de mamão
+4540	suco de maracujá
+4541	suco de morango
+4542	suco de melancia
+4543	com a fruta inteira
+4544	sem laticínios
+4545	néctar de frutas
+4546	néctar de banana
+4547	néctar de melão cantalupo
+4548	néctar de maracujá
+4549	néctar
+4550	sem casca
+4551	de fruta fresca
+4552	com casca
+4553	batatas ensopadas
+4554	só a batata de pratos porto-riquenhos
+4555	molho e outros ingredientes registrados à parte
+4556	batata de carne assada recheada porto-riquenha
+4557	batata de ensopado de carne porto-riquenho
+4558	batata de fricassê de frango porto-riquenho
+4559	sabor creme azedo e cebola
+4560	outros sabores
+4561	ondulada
+4562	estourada
+4563	em formato de batata frita
+4564	chips de legumes
+4565	de fast food ou restaurante
+4566	de mistura desidratada
+4567	batata frita
+4568	sem especificar se fresca ou congelada
+4569	com chili
+4570	com chili e queijo
+4571	batata dourada na frigideira
+4572	de restaurante / fast food
+4573	cascas de batata sem cobertura
+4574	cascas de batata
+4575	com queijo e bacon
+4576	hambúrguer de batata
+4577	bolinhas de batata
+4578	frito ou assado
+4579	sem especificar se frito ou assado
+4580	com creme azedo
+4581	à alemã
+4582	panqueca de batata
+4583	lefse
+4584	batatas ensopadas com tomate
+4585	batata com carne
+4586	banana-da-terra
+4587	cozida no óleo
+4588	cozida na manteiga ou margarina
+4589	chips de banana-da-terra
+4590	mandioca frita
+4591	beiju
+4592	pão de mandioca
+4593	fufu
+4594	salada caesar
+4595	com alface romana
+4596	verduras
+4597	ançarinha-branca
+4598	folhas de erva-dos-cachos
+4599	espinafre gratinado com queijo
+4600	palak paneer
+4601	chana saag
+4602	folhas de nabo
+4603	melão-de-são-caetano
+4604	ou folhas de rabanete
+4605	crisântemo
+4606	ou folhas de feijão
+4607	brócolis gratinado com macarrão
+4608	brócolis gratinado com arroz
+4609	brócolis frito
+4610	salada
+4611	salada com maçã
+4612	suco de beterraba
+4613	abóbora de inverno
+4614	suflê
+4615	gratinado ou em purê
+4616	batata-doce frita
+4617	chips de batata-doce
+4618	bolinhas de batata-doce
+4619	tomate verde frito
+4620	tomate seco
+4621	coquetel de suco de tomate
+4622	ketchup
+4623	molho de tomate apimentado
+4624	pico de gallo
+4625	molho de enchilada
+4626	salsa verde ou salsa
+4627	molho tailandês picante
+4628	molho de tomate para macarrão
+4629	molho de tomate para macarrão com legumes
+4630	molho à vodca com tomate e creme de leite
+4631	molho barbecue
+4632	molho búfalo
+4633	molho para carne
+4634	molho rosé
+4635	tempero porto-riquenho com presunto
+4636	tempero porto-riquenho sem presunto e molho de tomate
+4637	salada de tomate e pepino feita com tomate
+4638	e vinagre
+4639	creme de tomate
+4640	enlatado / de caixinha
+4641	legume cru
+4642	brotos
+4643	brotos de alfafa
+4644	alcachofra
+4645	broto de feijão
+4646	vagem
+4647	brocoflor
+4648	cacto
+4649	bulbo de erva-doce
+4650	berinjela
+4651	jicama
+4652	boston
+4653	mix de folhas para salada
+4654	ervilha
+4655	rabanete
+4656	rutabaga
+4657	ervilha-torta
+4658	abobrinha
+4659	nabo
+4660	suco de legumes variados
+4661	suco de salsão
+4662	salada de brócolis com couve-flor
+4663	e molho
+4664	salada de brócolis ralado
+4665	salada de repolho
+4666	namasu de pepino e legumes
+4667	salada de pepino
+4668	feita com molho de creme azedo
+4669	salada de pepino feita com pepino e vinagre
+4670	salada de legumes variados com tomate e/ou cenoura
+4671	salada de legumes variados sem tomate e cenoura
+4672	salada com abacate
+4673	e/ou cenoura
+4674	com ou sem outros legumes
+4675	salada com queijo
+4676	salada com ovo
+4677	murcha
+4678	com molho de bacon
+4679	salada de sete camadas
+4680	salada de alface feita com uma combinação de cebola
+4681	pimentão verde
+4682	e/ou bacon
+4683	salada grega
+4684	salada de espinafre
+4685	salada cobb
+4686	vagem frita
+4687	vagem-amarela
+4688	bardana
+4689	chuchu
+4690	flores de sesbânia
+4691	ou lírio
+4692	palmito
+4693	pimentão vermelho em conserva
+4694	amarelo ou verde
+4695	abóbora-espaguete
+4696	castanha-d'água
+4697	abóbora-d'água
+4698	fermento
+4699	feijão-de-lima e milho
+4700	salada de feijão
+4701	vagem amarela e/ou verde
+4702	pimentão e cebola
+4703	seleta de legumes clássica
+4704	ervilha e milho
+4705	ratatouille
+4706	tipo ensopado
+4707	brócolis e couve-flor
+4708	couve-flor e cenoura
+4709	legumes salteados à oriental
+4710	jai
+4711	comida de monge
+4712	mistura de legumes
+4713	vagem gratinada
+4714	à moda sichuan
+4715	couve-flor frita
+4716	chiles rellenos
+4717	recheados com carne e queijo
+4718	pimenta jalapeño recheada
+4719	gratinado ou pudim
+4720	berinjela frita
+4721	pasta de berinjela
+4722	berinjela à parmegiana
+4723	berinjela com queijo e molho de tomate
+4724	cogumelos fritos
+4725	quiabo frito
+4726	anéis de cebola fritos
+4727	salada de ervilha
+4728	salada de ervilha com queijo
+4729	abobrinha frita
+4730	gratinado com tomate e queijo
+4731	gratinado
+4732	com arroz e molho de tomate
+4733	com molho de queijo
+4734	tempurá de legumes
+4735	pakora
+4736	curry de legumes
+4737	curry de legumes com arroz
+4738	relish
+4739	picles
+4740	molho de mostarda e mel
+4741	tapenade de azeitona
+4742	molho de pimenta
+4743	jalapeños
+4744	pasta de wasabi
+4745	borscht
+4746	gaspacho
+4747	sopa de cebola francesa
+4748	batatas recheadas fritas
+4749	banana-da-terra verde com torresmo
+4750	torta de carne com banana-da-terra madura
+4751	pasteles porto-riquenhos
+4752	charutinho de repolho
+4753	com carne e arroz
+4754	prato sírio
+4755	berinjela gratinada com carne
+4756	suco de legumes e frutas
+4757	smoothie de frutas e legumes
+4758	smoothie de legumes
+4759	gordura de mesa
+4760	óleo ou gordura de mesa
+4761	banha ou gordura de carne
+4762	gordura vegetal
+4763	sem especificar se vegetal ou animal
+4764	ghee
+4765	manteiga clarificada
+4766	molho de alho
+4767	molho de manteiga e limão
+4768	molho holandês
+4769	molho tártaro
+4770	molho de raiz-forte
+4771	molho pesto
+4772	molho para batata frita
+4773	molho de curry
+4774	manteiga de mel
+4775	para saladas
+4776	para sanduíches
+4777	molho de bacon e tomate
+4778	molho francês ou catalina
+4779	feito com vinagre e óleo
+4780	maionese vegana
+4781	molho para salada tipo maionese
+4782	molho de abacate
+4783	molho italiano cremoso
+4784	molho de semente de papoula
+4785	molho de gergelim
+4786	molho de frutas
+4787	molho ou marinada coreana
+4788	para usar com legumes
+4789	molho cremoso
+4790	molho à base de shoyu
+4791	para usar em sanduíche
+4792	refinado ou em torrões
+4793	de confeiteiro
+4794	mistura de adoçante e açúcar
+4795	sucralose
+4796	estévia
+4797	fruta-dos-monges
+4798	sacarina
+4799	aspartame
+4800	xarope para panqueca
+4801	xarope de milho
+4802	calda de mirtilo
+4803	calda simples
+4804	xarope de morango para bebidas
+4805	adoçante líquido de agave
+4806	cobertura
+4807	castanhas e calda
+4808	creme de avelã com chocolate
+4809	glacê
+4810	pasta de caramelo
+4811	pasta de chocolate
+4812	pasta doce
+4813	molho agridoce
+4814	calda para sobremesa
+4815	molho de pato
+4816	geleia
+4817	geleia
+4818	creme de frutas
+4819	adoçado com suco de frutas
+4820	goiabada
+4821	doce de batata-doce
+4822	pasta de feijão
+4823	gelatina
+4824	gelatina com frutas
+4825	salada de gelatina com legumes
+4826	haupia
+4827	raspadinha italiana
+4828	picolé
+4829	geladinho
+4830	raspadinha
+4831	bala
+4832	bala coberta de chocolate
+4833	bombom de chocolate
+4834	chocolate com castanhas
+4835	chocolate com cereal
+4836	recheado com biscoito
+4837	gotas de chocolate
+4838	granulado
+4839	chocolate amargo
+4840	chocolate amargo com castanhas
+4841	chocolate branco
+4842	recheado com caramelo
+4843	recheado com caramelo e castanhas
+4844	recheado com coco
+4845	recheado com creme
+4846	recheado com nougat
+4847	recheado com nougat e castanhas
+4848	chocolate com frutas secas
+4849	sem chocolate
+4850	ladoo
+4851	bolinha
+4852	alcaçuz
+4853	caramelo
+4854	nougat com castanhas
+4855	menta
+4856	bala de goma
+4857	pirulito
+4858	pastilhas para tosse
+4859	algodão-doce
+4860	balinhas sabor fruta
+4861	confeito
+4862	confeito com castanhas
+4863	tira de fruta desidratada
+4864	sem especificar se coado ou solúvel
+4865	mistura de comum e descafeinado
+4866	turco
+4867	espresso
+4868	macchiato
+4869	café com leite
+4870	latte
+4871	com leite vegetal
+4872	bebida gelada de café
+4873	com leite vegetal e chantilly
+4874	café mocha
+4875	bebida gelada de café mocha
+4876	café gelado
+4877	já com leite e adoçado
+4878	latte gelado
+4879	café mocha gelado
+4880	50% menos cafeína
+4881	já com leite e adoçado com açúcar
+4882	reconstituído
+4883	adoçado com açúcar
+4884	já com leite e adoçado com adoçante
+4885	já com leite
+4886	adoçado com adoçante
+4887	café com chicória
+4888	cappuccino
+4889	engarrafado/enlatado
+4890	bebida de chicória
+4891	em folha
+4892	de ervas
+4893	bebida de milho
+4894	bubble
+4895	kombucha
+4896	adoçado
+4897	bebida de chá gelado / limonada
+4898	refrigerante
+4899	água tônica
+4900	tipo Dr Pepper
+4901	sem cafeína
+4902	com cafeína
+4903	sabor fruta ou baunilha
+4904	não cítrico
+4905	refresco de tamarindo
+4906	ponche de frutas
+4907	feito com suco de frutas e refrigerante
+4908	sem álcool
+4909	mistura para margarita
+4910	raspadinha de bebida
+4911	bebida de suco de cranberry
+4912	bebida de suco de legumes e frutas
+4913	bebida de suco de frutas (Sunny D)
+4914	bebida de suco de laranja
+4915	40-50% de suco
+4916	bebida de suco de maçã
+4917	bebida de suco de romã
+4918	bebida de suco de frutas (Capri Sun)
+4919	com cálcio adicionado (Sunny D)
+4920	frescavena
+4921	atole de aveia
+4922	caldo de cana
+4923	atole
+4924	atole de chocolate
+4925	shirley temple
+4926	isotônico
+4927	concentrado em pó
+4928	bebida alcoólica de malte
+4929	sidra alcoólica
+4930	hard seltzer
+4931	sabor café
+4932	brandy alexander
+4933	bloody mary
+4934	cape cod
+4935	shot de gelatina
+4936	alcoólico
+4937	gimlet
+4938	gim-tônica
+4939	greyhound
+4940	jägerbomb
+4941	kamikaze
+4942	margarita
+4943	martini
+4944	michelada
+4945	mimosa
+4946	mint julep
+4947	mojito
+4948	moscow mule
+4949	old fashioned
+4950	orange blossom
+4951	rob roy
+4952	rusty nail
+4953	hi-fi
+4954	seabreeze
+4955	seven and seven
+4956	tom collins
+4957	uísque com soda
+4958	uísque com água
+4959	uísque com cola
+4960	uísque com cola diet
+4961	uísque com ginger ale
+4962	cuba-libre
+4963	rum com cola diet
+4964	conhaque com cola
+4965	vodca com soda
+4966	vodca com limonada
+4967	vodca com cola
+4968	vodca com cola diet
+4969	vodca com energético
+4970	vodca com água
+4971	vodca com tônica
+4972	sloe gin fizz
+4973	black russian
+4974	white russian
+4975	ponche de champanhe
+4976	singapore sling
+4977	mai tai
+4978	long island iced tea
+4979	fuzzy navel
+4980	bebida alcoólica de café
+4981	daiquiri frozen
+4982	margarita frozen
+4983	gin fizz
+4984	quente com manteiga
+4985	espumante
+4986	wine cooler
+4987	sangria
+4988	spritzer de vinho
+4989	glögg
+4990	conhaque
+4991	tequila
+4992	bebida à base de água
+4993	bebida ou shake nutricional
+4994	pronto para beber (Boost)
+4995	pronto para beber (Boost Plus)
+4996	pronto para beber (Carnation Instant Breakfast)
+4997	pronto para beber (Ensure)
+4998	pronto para beber (Ensure Plus)
+4999	sem açúcar (Glucerna)
+5000	pronto para beber (Muscle Milk)
+5001	light (Muscle Milk)
+5002	pronto para beber (Slim Fast)
+5003	sem açúcar (Slim Fast)
+5004	à base de soja
+5005	mistura nutricional em pó (Carnation Instant Breakfast)
+5006	mistura nutricional em pó
+5007	sem açúcar (Carnation Instant Breakfast)
+5008	mistura nutricional em pó (EAS Whey Protein Powder)
+5009	mistura nutricional em pó (EAS Soy Protein Powder)
+5010	rico em proteína (Herbalife)
+5011	mistura nutricional em pó (Isopure)
+5012	mistura nutricional em pó (Muscle Milk)
+5013	mistura nutricional em pó (Slim Fast)
+5014	rico em proteína (Slim Fast)
+5015	à base de whey
+5016	à base de soja
+5017	energético (Full Throttle)
+5018	energético (Monster)
+5019	energético (Mountain Dew Amp)
+5020	energético (No Fear)
+5021	energético (No Fear Motherload)
+5022	energético (NOS)
+5023	energético (Red Bull)
+5024	energético (Rockstar)
+5025	energético (SoBe Energize Energy Juice Drink)
+5026	energético (Vault)
+5027	baixa caloria (Monster)
+5028	sem açúcar (Monster)
+5029	sem açúcar (Mountain Dew Amp)
+5030	sem açúcar (No Fear)
+5031	sem açúcar (NOS)
+5032	energético (Ocean Spray Cran-Energy Juice Drink)
+5033	sem açúcar (Red Bull)
+5034	sem açúcar (Rockstar)
+5035	sem açúcar (Vault)
+5036	energético (XS)
+5037	energético (XS Gold Plus)
+5038	isotônico (Gatorade G)
+5039	isotônico (Powerade)
+5040	baixa caloria (Gatorade G2)
+5041	baixa caloria (Powerade Zero)
+5042	reposição de líquidos
+5043	solução de eletrólitos
+5044	glicose 5% em água
+5045	mistura de açaí
+5046	queijo como ingrediente de sanduíches
+5047	queijo e queso como ingrediente
+5048	carne bovina como ingrediente de receitas
+5049	carne de café da manhã como ingrediente de omelete
+5050	frango como ingrediente de receitas
+5051	como ingrediente
+5052	filé de peixe
+5053	frito como ingrediente de sanduíches
+5054	empanado ou massa como ingrediente de alimentos
+5055	pão integral como ingrediente de sanduíches
+5056	pão integral de hambúrguer como ingrediente de sanduíches
+5057	pimentão vermelho
+5058	legumes verde-escuros como ingrediente de omelete
+5059	tomate como ingrediente de omelete
+5060	outros legumes como ingrediente de omelete
+5061	mirepoix
+5062	legumes como ingrediente de curry
+5063	legumes como ingrediente de sopas
+5064	legumes como ingrediente de ensopados
+5065	molho como ingrediente de hambúrgueres
+5066	óleo industrial como ingrediente de alimentos

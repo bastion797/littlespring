@@ -1,0 +1,376 @@
+1839	Your 7-day average over a few weeks
+1840	Your Connections can show how sleep affects your mood and energy.
+1841	Your afternoon energy is better when you eat before {n} am ({n} vs {n}).
+1842	Your afternoon energy is lower after a big lunch ({n} vs {n}). A lighter lunch and a snack later may help.
+1843	Your average weight this week is {n} kg, about the same as last week. Averages smooth out water and salt, so they tell the real story.
+1844	Your average weight this week is {n} kg, {n} kg above last week. Averages smooth out water and salt, so they tell the real story.
+1845	Your average weight this week is {n} kg, {n} kg below last week. Averages smooth out water and salt, so they tell the real story.
+1846	Your average weight this week is {n} lb, about the same as last week. Averages smooth out water and salt, so they tell the real story.
+1847	Your average weight this week is {n} lb, {n} lb above last week. Averages smooth out water and salt, so they tell the real story.
+1848	Your average weight this week is {n} lb, {n} lb below last week. Averages smooth out water and salt, so they tell the real story.
+1849	Your backups are locked with your passphrase. Keep it written down: without it they can’t be opened.
+1850	Your body is asking for a lighter day. A gentle day may suit you better: gentle yoga or an easy walk still counts.
+1851	Your energy is better on days you drink half your water by {n} pm ({n} vs {n}).
+1852	Your energy is better on days you drink half your water by {n} pm ({x} vs {x})
+1853	Your energy is higher on days after a {n}+ hour fast ({n} vs {n}).
+1854	Your energy is higher on days you eat by {n} am ({n} vs {n}) than when your first meal is after noon.
+1855	Your energy is low. A gentle day may suit you better: gentle yoga or an easy walk still counts.
+1856	Your energy is lower in the week before your period ({n} vs {n}).
+1857	Your energy is lower on days you end a {n}+ hour fast ({n} vs {n}). A shorter fast may suit you better.
+1858	Your energy is lower on rainy days ({n} vs {n}).
+1859	Your energy is lower the day after a high-sugar day ({n} vs {n}).
+1860	Your energy is lower the day after eating close to bedtime ({n} vs {n}).
+1861	Your energy is lower the day after late caffeine ({n} vs {n}).
+1862	Your energy usually drops in the afternoon ({n} in the morning, {n} after noon).
+1863	Your estimated burn:
+1864	Your first lesson is above.
+1865	Your first one counts the most
+1866	Your habits stopped working
+1867	Your level, every badge and how to earn XP.
+1868	Your mood dips a little on workout days ({n} vs {n}). Maybe go easier?
+1869	Your mood dips in the week before your period ({n} vs {n} out of {n}). Planning lighter days then may help.
+1870	Your mood is better after nights on your usual schedule ({n} vs {n} out of {n}) than after nights an hour or more off.
+1871	Your mood is better after {n}+ hours of sleep ({n} vs {n} out of {n}).
+1872	Your mood is better on days you eat by {n} am ({n} vs {n}).
+1873	Your mood is higher in the week before your period ({n} vs {n} out of {n}).
+1874	Your mood is lower in the week before your period ({n} vs {n} out of {n}).
+1875	Your mood is lower on hot days ({n} vs {n} out of {n}).
+1876	Your one bigger day this week. Do the workout below, or take a {n}-minute walk. Both count.
+1877	Your plans, own recipes, grocery list, pantry and receipts · nothing yet
+1878	Your plans, own recipes, grocery list, pantry and receipts · {n} item
+1879	Your plans, own recipes, grocery list, pantry and receipts · {n} items
+1880	Your protein target is on the Food log.
+1881	Your rough location (to about {n} km) goes to Open-Meteo for the weather. Turn it off in the garden.
+1882	Your routines and the days you checked them off · nothing yet
+1883	Your sleep quality is a bit lower after workouts ({n} vs {n}). An earlier workout might help.
+1884	Your sleep quality is {n} points higher after workout days.
+1885	Your surroundings shape your choices more than willpower does.
+1886	Your week
+1887	Your weight can swing a few pounds or a kilo or two from day to day. Water, salt, carbs, your cycle and even when you last ate all play a part.
+1888	Your weight has held about steady over the last few weeks (+{n} lb/week). Lowering your calories by {n} should restart progress.
+1889	Your weight is up 1 kg the morning after a salty dinner. What’s most likely?
+1890	You’re not feeling great. A gentle day may suit you better: gentle yoga or an easy walk still counts.
+1891	You’ve finished all {n} lessons. Dewey will start again from the beginning, and they read differently the second time.
+1892	Zero
+1893	a drop in air pressure
+1894	a hot day
+1895	a night off your usual schedule
+1896	about {n} kcal a day
+1897	about {n} kcal · {n} g protein
+1898	age
+1899	alcohol the day before
+1900	avg {n} / {n}
+1901	avg {n} h
+1902	better
+1903	bored
+1904	budget
+1905	calories
+1906	cheered:
+1907	day
+1908	days
+1909	e.g. First 5K, New job, Moved to NYC
+1910	eating close to bedtime the night before
+1911	fill to {n} kcal
+1912	fingerprint, face or PIN when you open the app
+1913	fitbit.com → Settings → Data export, then pick the zip.
+1914	gender
+1915	glasses
+1916	happy
+1917	height
+1918	hot tea, plain, Wonder
+1919	late caffeine the day before
+1920	less than an hour
+1921	lonely
+1922	minutes
+1923	month
+1924	months
+1925	nights
+1926	nights on schedule
+1927	none
+1928	nothing yet
+1929	of {n} days
+1930	of {n} ✓
+1931	only
+1932	optional
+1933	protein
+1934	sad
+1935	sec
+1936	servings
+1937	snack pack, Wonder
+1938	stressed
+1939	takeout.google.com → Fit → export, then pick “Daily activity metrics.csv” (or the zip).
+1940	the week before your period
+1941	tired
+1942	today
+1943	variety
+1944	week
+1945	weeks
+1946	weight
+1947	worse
+1948	year
+1949	years
+1950	{n} / {n} XP to level {n}
+1951	{n} XP to level {n} · “{x}” at level {n}
+1952	{n} a day
+1953	{n} active minutes
+1954	{n} all-round days
+1955	{n} back-care weeks
+1956	{n} calm sessions
+1957	{n} challenges
+1958	{n} check-ins this week. You know yourself a little better each time.
+1959	{n} checkups
+1960	{n} comebacks
+1961	{n} day
+1962	{n} day late
+1963	{n} days finished
+1964	{n} days in a row of logging food. Keep it going!
+1965	{n} days in {n} days
+1966	{n} days late
+1967	{n} days of food logs
+1968	{n} days of meals planned
+1969	{n} days planned
+1970	{n} days ▾
+1971	{n} dic: not done
+1972	{n} different foods
+1973	{n} different routines
+1974	{n} doses taken
+1975	{n} entries
+1976	{n} entry
+1977	{n} friend
+1978	{n} friends
+1979	{n} g carbs
+1980	{n} g carbs · {n} g fat
+1981	{n} g fat
+1982	{n} g protein a day
+1983	{n} g protein a day (goal {n} g)
+1984	{n} glass of water
+1985	{n} glasses
+1986	{n} glasses of water
+1987	{n} gratitude notes
+1988	{n} h average sleep
+1989	{n} h of sleep a night · mood {n} out of {n}
+1990	{n} habit check-offs
+1991	{n} hours of sleep
+1992	{n} hours of sleep a night, mood mostly good.
+1993	{n} hours of sleep a night, mood mostly great.
+1994	{n} hours of sleep a night, mood mostly low.
+1995	{n} hours of sleep a night, mood mostly okay.
+1996	{n} hours of sleep a night, mood mostly rough.
+1997	{n} hours of sleep a night.
+1998	{n} hours walking
+1999	{n} idea matches.
+2000	{n} ideas match.
+2001	{n} journal entries
+2002	{n} kcal a day on average · {n} day logged
+2003	{n} kcal a day on average · {n} day logged · {n} under your limit
+2004	{n} kcal a day on average · {n} days logged
+2005	{n} kcal a day on average · {n} days logged · {n} under your limit
+2006	{n} leaves to spend
+2007	{n} left
+2008	{n} left today.
+2009	{n} limit
+2010	{n} logged
+2011	{n} meditation minutes
+2012	{n} million lifetime steps
+2013	{n} min meditation logged 🧘
+2014	{n} min · about {n} kcal · {n} g protein
+2015	{n} minute walk
+2016	{n} minutes walking
+2017	{n} mood check-ins
+2018	{n} new badge
+2019	{n} new badges
+2020	{n} night of sleep logged
+2021	{n} nights in {n} days
+2022	{n} nights logged
+2023	{n} nights of {n}+ hours
+2024	{n} nov: not done
+2025	{n} of them came right after a short night, so you may have been catching up.
+2026	{n} of those {n} long nights started or ended an hour or more off your usual times, which can leave you groggy.
+2027	{n} of {n}
+2028	{n} of {n} days
+2029	{n} of {n} days this week. The bigger dot is your bigger day.
+2030	{n} of {n} done today. Tap to check things off.
+2031	{n} of {n} glasses
+2032	{n} of {n} lessons read
+2033	{n} of {n} minutes
+2034	{n} of {n} nights
+2035	{n} of {n} nights on your usual times
+2036	{n} of {n} read. A new one unlocks each day.
+2037	{n} of {n} workouts
+2038	{n} own recipes
+2039	{n} oz bottle, Wonder
+2040	{n} oz can, Wonder
+2041	{n} oz pouch, Wonder
+2042	{n} oz, black, Wonder
+2043	{n} oz, whole milk, Wonder
+2044	{n} per side
+2045	{n} personal bests
+2046	{n} restaurant dishes
+2047	{n} routines
+2048	{n} sec
+2049	{n} sets
+2050	{n} sets · {n} minutes
+2051	{n} shield
+2052	{n} since {x}
+2053	{n} steps
+2054	{n} steps added up across every day in the app (including days imported from Health Connect)
+2055	{n} steps in one day
+2056	{n} symptoms logged
+2057	{n} thing logged 🌱
+2058	{n} things logged 🌱
+2059	{n} this week
+2060	{n} this week · limit {n}
+2061	{n} times
+2062	{n} times in {n} days
+2063	{n} treat per {n} workouts (a {n}-min walk day counts as ½). It adds {n} kcal to that day’s limit. You can bank up to {n}
+2064	{n} vital signs
+2065	{n} waist measurements
+2066	{n} walking minutes
+2067	{n} walks
+2068	{n} walks this week. Every step adds up!
+2069	{n} walks · {n} / {n}
+2070	{n} water goal days
+2071	{n} week in range
+2072	{n} week on target · {n} days in a row
+2073	{n} weekend workouts
+2074	{n} weekend workouts · {n} / {n}
+2075	{n} weeks in a row on target
+2076	{n} weeks in range
+2077	{n} weeks on target · {n} day in a row
+2078	{n} weeks on target · {n} days in a row
+2079	{n} weigh-ins
+2080	{n} weigh-ins this month. Your trend is getting clearer.
+2081	{n} workout
+2082	{n} workout a week, {n} sets each, light weights. Week {n} of {n}.
+2083	{n} workout after {n} PM
+2084	{n} workout and {n} minutes of walking.
+2085	{n} workout and {n} minutes of walking. Target hit!
+2086	{n} workout minutes
+2087	{n} workout started before {n} AM
+2088	{n} workout this week
+2089	{n} workout · {n} glasses of water a day
+2090	{n} workout.
+2091	{n} workout. Target hit!
+2092	{n} workouts a week, {n} sets each, light weights. Week {n} of {n}.
+2093	{n} workouts after {n} PM
+2094	{n} workouts and {n} minutes of walking.
+2095	{n} workouts and {n} minutes of walking. Target hit!
+2096	{n} workouts before {n} AM
+2097	{n} workouts started before {n} AM
+2098	{n} workouts this week
+2099	{n} workouts this week. You’re on a roll!
+2100	{n} workouts · {n} glasses of water a day
+2101	{n} workouts · {n} min walking · {n} glasses of water a day
+2102	{n} workouts · {n} steps · {n} min walking · {n} glasses of water a day
+2103	{n} workouts.
+2104	{n} workouts. Target hit!
+2105	{n} yoga flows
+2106	{n} · A little
+2107	{n} · Hungry
+2108	{n} · Not at all
+2109	{n} · Starving
+2110	{n} · Very hungry
+2111	{n} × {n} per side
+2112	{n}% of the night was still
+2113	{n}% of the way there, now around {n} kg.
+2114	{n}% of the way there, now around {n} lb.
+2115	{n}-day average {n} kg.
+2116	{n}-day average {n} lb.
+2117	{n}-hour fast reached
+2118	{n}-week streak
+2119	{n}-{n}-{n}-{n}-{n} grounding
+2120	{n}:{n} goal
+2121	{n}M total steps
+2122	{n}k lifetime steps
+2123	{n}k total steps
+2124	{n}× a week
+2125	{x} Send a copy to Google Drive or yourself.
+2126	{x} common NYC orders
+2127	{x} demonstration, {x}
+2128	{x} down {n}% vs last week ({x} a day).
+2129	{x} grew into Sprig’s garden · event goal done
+2130	{x} grew into Sprig’s garden · experiment done
+2131	{x} grew into Sprig’s garden · friend added
+2132	{x} grew into Sprig’s garden · {n} nights on your schedule
+2133	{x} meditation or breathing sessions
+2134	{x} minutes of meditation
+2135	{x} minutes of walking
+2136	{x} minutes of workouts
+2137	{x} new personal bests
+2138	{x} of {x} glasses
+2139	{x} of {x} glasses today
+2140	{x} saved. Nice work.
+2141	{x} showed up on {n} of {n} days after a night off your usual schedule, compared with {n} of {n} other days.
+2142	{x} showed up on {n} of {n} days after a short night, compared with {n} of {n} other days.
+2143	{x} showed up on {n} of {n} days after drinking, compared with {n} of {n} other days.
+2144	{x} showed up on {n} of {n} days after eating close to bedtime, compared with {n} of {n} other days.
+2145	{x} showed up on {n} of {n} days in the week before your period, compared with {n} of {n} other days.
+2146	{x} showed up on {n} of {n} days when the air pressure dropped, compared with {n} of {n} other days.
+2147	{x} steps in total
+2148	{x} up {n}% vs last week ({x} a day).
+2149	{x} week on target · {x} days in a row
+2150	{x} weeks in a row on your weekly target
+2151	{x} weeks on target · {x} day in a row
+2152	{x} · Lesson {n} of {n}
+2153	{x} · about {n} kcal · {n} g protein (a rough guess for one restaurant portion)
+2154	{x} · {n} min logged
+2155	{x}, period
+2156	{x}, period, selected
+2157	{x}, selected
+2158	{x}: today?
+2159	{x}: yesterday?
+2160	{x}: {n} day, at worst mild ({x})
+2161	{x}: {n} day, at worst moderate ({x})
+2162	{x}: {n} day, at worst strong ({x})
+2163	{x}: {n} days, at worst mild ({x})
+2164	{x}: {n} days, at worst moderate ({x})
+2165	{x}: {n} days, at worst strong ({x})
+2166	{x}: {n} sets
+2167	{x}Level {x} · {x}
+2168	{x}’s garden · Sprig is {x}
+2169	· Earn your first badge
+2170	· Finish a seasonal event
+2171	· every year
+2172	· every {n} months
+2173	· every {n} years
+2174	· {n} day logged
+2175	· {n} days logged
+2176	· {n} entries
+2177	· {n} g carbs
+2178	· {n} g carbs · {n} g fat
+2179	× the amount you logged
+2180	“After I pour my morning coffee, I’ll drink a glass of water.” Your coffee becomes the reminder.
+2181	“I already had a cookie, so the day is ruined.” This thinking turns one small choice into a whole bad day.
+2182	“If I get home starving, then I’ll have yogurt while I cook”
+2183	“If it’s {n} pm and I want a snack, then I’ll make a cup of tea first.”
+2184	“I’ll try harder this week”
+2185	“No snacks ever”
+2186	“{x}” is over 25 MB.
+2187	↻ Re-plan replaces meals you haven’t eaten yet using your goals
+2188	■ Stop
+2189	○ Do {n} workouts
+2190	○ Log food on {n} days
+2191	○ Sleep {n}+ hours on {n} nights
+2192	○ Walk {n} minutes
+2193	⭐ Highlights · {n} pivotal moment
+2194	⭐ Highlights · {n} pivotal moments
+2195	⭐ Pinned as a pivotal moment
+2196	⭐ Pivotal
+2197	⭐ Saved as a pivotal moment
+2198	🌱 Suggestions
+2199	🎧 Playing
+2200	🎧 Your mix
+2201	🎯 Goals with dates
+2202	🎵 Use my own sound
+2203	🏋️ Workouts
+2204	💡 Key insights
+2205	💧 Water
+2206	💾 Save this mix
+2207	📄 Read this record
+2208	📊 All my stats and reports
+2209	📎 Read this record
+2210	📝 Notes
+2211	📱 Using Littlespring on {d}
+2212	📲 Add Littlespring to your Home Screen
+2213	🙏 Gratitude
+2214	🚿 Water goal! Sprig watered the garden

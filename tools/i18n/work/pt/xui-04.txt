@@ -1,0 +1,327 @@
+1512	This is called habit stacking. It works because the old habit already happens on its own.
+1513	This week, glance at your 7-day average weight in Body instead of the daily number.
+1514	Thriving
+1515	Thu
+1516	Thunderstorm
+1517	Thursday
+1518	Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode.
+1519	Tick Ambient music for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode.
+1520	Tick Track my cycle. A Cycle tab appears in Body.
+1521	Time
+1522	Time to book: {x}
+1523	Time.
+1524	Timer
+1525	Tired
+1526	Titan
+1527	Title
+1528	Today
+1529	Today is your bigger day
+1530	Today logs water, habits, mood, weight and meal notes right on your home screen. The Quick bar has four buttons you choose. Sprig opens Say it.
+1531	Today went off track
+1532	Today: Injured
+1533	Today: Rest day
+1534	Today: Sick
+1535	Today: {n} easy moves, about {n} minutes
+1536	Today: {n} min
+1537	Today: {x}
+1538	Today’s practice:
+1539	Today’s weight in kg
+1540	Today’s weight in lb
+1541	Tomorrow: {x}
+1542	Tomorrow’s forecast: Rain is expected tomorrow. A little daylight in the morning can help on rainy days.
+1543	Tomorrow’s forecast: Tomorrow will be hot. Hot days have been harder on you, so keep water close.
+1544	Tomorrow’s forecast: You ate close to bedtime tonight. In the past that meant less sleep or a heavier morning, so plan an easy start tomorrow.
+1545	Tomorrow’s forecast: You had a drink today. Extra water before bed should help tomorrow morning.
+1546	Tomorrow’s forecast: You had caffeine after your cutoff. Your notes say that tends to cost you rest, so try to wind down early.
+1547	Tomorrow’s forecast: You worked out late. Give yourself a slower wind-down tonight so you still fall asleep on time.
+1548	Tomorrow’s forecast: You’re past your usual bedtime. Nights on your schedule come with better mood and energy for you.
+1549	Tonkotsu ramen
+1550	Too many tries. Wait {n} min and try again.
+1551	Took away 1 glass
+1552	Toothache
+1553	Total cholesterol (mg/dL)
+1554	Tough
+1555	Tour this page
+1556	Tours and Dewey's walkthroughs now highlight the right thing at every step and bring it to the middle of the screen, clear of Sprig's bubble, including on big screens and in Spanish.
+1557	Track blood pressure, heart rate and lab results. Ranges are general adult guidelines; your lab and doctor may use different ones.
+1558	Track your cycle?
+1559	Track {x} symptoms
+1560	Tracking your night, no alarm
+1561	Trailblazer
+1562	Train
+1563	Train → Today → Start workout. Check off sets as you go; rest timers start by themselves.
+1564	Training
+1565	Training {n}/{n}
+1566	Treating themselves with kindness
+1567	Treehouse
+1568	Trend
+1569	Triceps
+1570	Triceps: {n} series
+1571	Triceps: {n} sets
+1572	Triglycerides (mg/dL)
+1573	Try 10 sit-to-stands from a chair today. It’s in the exercise library.
+1574	Try a 3-minute meditation in Mind today.
+1575	Try box breathing: in {n}, hold {n}, out {n}, hold {n}. It takes the edge off.
+1576	Try having your last coffee at least 6 hours before bed this week, and get some daylight in the morning.
+1577	Try putting your fork down between bites, or eating without a screen for one meal a day.
+1578	Try this
+1579	Try {n} different routines
+1580	Try {x}
+1581	Try:
+1582	Tue
+1583	Tuesday
+1584	Tulips
+1585	Turkey
+1586	Turkey club sandwich
+1587	Turn on Adjust my calorie target each week. It learns from your food log and weight trend.
+1588	Turn on Dewey’s personal trainer help (tap him in the corner), then tap Change my routine. Answer a few questions and he picks the routine that fits.
+1589	Turn the loading animation, song, and app lock on or off here.
+1590	Twice a week covers the basics.
+1591	Type
+1592	Uncheck
+1593	Under 10 breaths a minute.
+1594	Under 60 seconds
+1595	Under 60 seconds per muscle had a trivial effect; 60 seconds or more had a bigger one.
+1596	Under <b>How it wakes you</b>, pick <b>Gentle build-up</b> to start quiet and get louder over a minute, or <b>Vibrate only</b> for no sound.
+1597	Under How it wakes you, pick Gentle build-up to start quiet and get louder over a minute, or Vibrate only for no sound.
+1598	Under the SIL Open Font License 1.1.
+1599	Underwater
+1600	Undo
+1601	Units
+1602	Units (lb/kg)
+1603	Unlock
+1604	Unlocking…
+1605	Unpin this moment
+1606	Unpinned
+1607	Unsaturated fats (olive oil, nuts, avocado, fish) are the ones to lean on. The guidelines keep the limit on saturated fat at under 10% of daily calories, about 20 grams on a 2,000-calorie day.
+1608	Unstoppable
+1609	Until {x}
+1610	Up late!
+1611	Up to 50 MB in all. Check they don’t show private health details.
+1612	Up {x} since your first result ({x}).
+1613	Update
+1614	Update ready
+1615	Updates automatically.
+1616	Upper back: {n} series
+1617	Upper back: {n} sets
+1618	Ups and downs of a few kg from water and salt are normal.
+1619	Ups and downs of a few lb from water and salt are normal.
+1620	Use Help right now {n} times
+1621	Use at least 8 characters.
+1622	Use the bed for sleep. Go to bed when sleepy. If you can’t sleep after about 20 minutes, get up, do something calm in dim light, and come back when sleepy. Wake at the same time every day.
+1623	Use {n} kcal as my target
+1624	Usual first meal
+1625	Usual last meal
+1626	Vaccination
+1627	Variety
+1628	Veg patch · Autumn event
+1629	Veg patch · Thanksgiving
+1630	Vegan
+1631	Vegetable lo mein
+1632	Vegetarian
+1633	Veggie burrito bowl
+1634	Veggie-packed
+1635	Vibrate
+1636	Vibrate only
+1637	Vietnamese
+1638	View
+1639	Vigorous effort starts around 7 or 8.
+1640	Visit Sprig’s garden to decorate.
+1641	Visit on Halloween
+1642	Visit on Independence Day
+1643	Visit on Lunar New Year
+1644	Visit on New Year
+1645	Visit on Spring festival
+1646	Visit on St. Patrick’s
+1647	Visit on Thanksgiving
+1648	Visit on Valentine’s
+1649	Visit on Winter holidays
+1650	Visit on Your birthday
+1651	Visitors
+1652	Visitors · Autumn event
+1653	Visitors · Spring event
+1654	Visitors · Spring festival
+1655	Visitors · Summer event
+1656	Vitals
+1657	Vitals, medicines, symptoms, check-ups and your emergency card
+1658	Vitals, medicines, symptoms, check-ups and your emergency card · nothing yet
+1659	Vitals, medicines, symptoms, check-ups and your emergency card · {n} item
+1660	Vitals, medicines, symptoms, check-ups and your emergency card · {n} items
+1661	Vitals, medicines, symptoms, daily health notes, check-ups and your emergency card · {n} items
+1662	Vitamin B12 (pg/mL)
+1663	Vitamin D (ng/mL)
+1664	Voice
+1665	Voice logging listens in Spanish too (Android build 27). Food names, recipes and older What’s new notes are still in English for now
+1666	Volume
+1667	Vomiting
+1668	Waist measurements
+1669	Wait {n} minutes, then check again
+1670	Wake-ups a night
+1671	Walk
+1672	Walk 10 miles (steps count)
+1673	Walk {n} minutes in total
+1674	Walk {n} steps in a single day
+1675	Walker
+1676	Walking
+1677	Walking {n} min
+1678	Walking: {n}/{n} min
+1679	Walks
+1680	Walks {n}
+1681	Walks {n})
+1682	Wanderer
+1683	Want a quick tour?
+1684	Want to switch to maintenance? Littlespring will help you stay in a comfortable range around {n} kg instead of counting down.
+1685	Want to switch to maintenance? Littlespring will help you stay in a comfortable range around {n} lb instead of counting down.
+1686	Wanting dessert because everyone else is having some
+1687	Water
+1688	Water averaged {n} glasses. Keep a bottle at your desk.
+1689	Water down {n}% vs last week.
+1690	Water goal hit on {n} days
+1691	Water goal reached. Sprig’s garden is sparkling!
+1692	Water logged
+1693	Water up {n}% vs last week.
+1694	Water {n} of {n}
+1695	Water {n}/{n}
+1696	Water · {x}
+1697	Water: {n}/{n}
+1698	We slowly lose muscle as we age unless we use it. Two strength sessions a week makes a real difference.
+1699	Weather
+1700	Weather forecasts for the garden and the heat tips. Data under CC BY 4.0.
+1701	Wed
+1702	Wednesday
+1703	Week
+1704	Week {n} of {n}
+1705	Weekdays
+1706	Weekends
+1707	Weekends run about {n} minutes later than weekdays. A shift that size can feel like jet lag on Monday.
+1708	Weekly
+1709	Weekly backup.
+1710	Weeks now start on {x}
+1711	Weigh in at least {n} times in the last {n} weeks for an estimate ({n} so far).
+1712	Weigh this much less than your first weigh-in
+1713	Weigh-in
+1714	Weigh-ins and waist measurements · nothing yet
+1715	Weigh-ins and waist measurements · {n} item
+1716	Weigh-ins and waist measurements · {n} items
+1717	Weigh-ins, waist and body measurements · nothing yet
+1718	Weigh-ins, waist and body measurements · {n} item
+1719	Weigh-ins, waist and body measurements · {n} items
+1720	Weight
+1721	Weight down {n} lb over this week.
+1722	Weight goal with a date
+1723	Weight up {n} lb over this week.
+1724	Weight {n} kg
+1725	Weight {n} lb
+1726	Weird
+1727	Well rested.
+1728	What makes a habit worth keeping?
+1729	What makes habit stacking work?
+1730	What usually happens to a craving if you wait a few minutes?
+1731	What you just added gets a quick highlight; in a workout the next set scrolls into view by itself
+1732	What’s a good way to eat protein?
+1733	What’s one quick way to calm stress?
+1734	Wheezing
+1735	When a day goes off track, pick one small thing for right now, like a glass of water or a short walk.
+1736	When energy in and energy out match over weeks, weight stays about the same. Eat a little more than you use and weight drifts up; a little less and it drifts down.
+1737	When is a short walk especially helpful for blood sugar?
+1738	When the smart alarm rings and you open the app, a cozy good-morning screen shows with an I'm up button.
+1739	When you can do all your sets and reps with good form, add a small amount, often 2 to 10%. Then build up the reps again.
+1740	When you eat within {n} hours of bed you sleep about {n} minutes less.
+1741	When you replace or swap a meal that's planned on other days too, you choose: every day, or just that one.
+1742	When you search foods or scan a barcode, the food name or barcode is sent to Open Food Facts (a free public database). Nothing about you.
+1743	When your last caffeine is {n}+ hours before bed you sleep about {n} minutes more than when it’s under {n} hours.
+1744	When you’re ready, you could add “{x}”.
+1745	Where 10,000 came from
+1746	Where Littlespring’s food data, weather, sounds, fonts and code come from, with their licenses.
+1747	Which adds the most volume for the fewest calories?
+1748	Which habit is most likely to stick?
+1749	Which is an example of changing your environment?
+1750	Which meals should I plan for you?
+1751	Which of Dewey’s lessons you read and your answers · nothing yet
+1752	While night mode is on, the app shows a dark night screen. Hold End night mode at the bottom to end it early. Sleep sounds can be played and changed right there. When the alarm rings, tap I’m up or Snooze, then see your morning report.
+1753	Why
+1754	Why does eating slowly help you feel full?
+1755	Why the scale jumps
+1756	Willpower
+1757	Windmill
+1758	Winter
+1759	With Match my weather on, Connections also compares hot days, rain and air pressure.
+1760	With the nutritionist on, tap Plan my week with me. Answer a few questions and Dewey fills your week, then shows you around the plan.
+1761	With the personal trainer on, tap Something hurts today and pick where. Dewey swaps just today’s moves that load that spot for gentler ones.
+1762	Woke you {n} min early, in light sleep
+1763	Workout
+1764	Workouts
+1765	Workouts down {n}% vs last week.
+1766	Workouts logged
+1767	Workouts up {n}% vs last week.
+1768	Workouts {n}
+1769	Workouts {n} ·
+1770	Workouts: {n}/{n} wk
+1771	Wrists
+1772	Write
+1773	Write a kind note to yourself
+1774	Write as much or as little as you like
+1775	Write the email
+1776	Write two lines
+1777	Write {n} gratitude notes in total
+1778	Write {n} journal entries in total
+1779	Year
+1780	Year in pixels
+1781	Yearly
+1782	Yes
+1783	Yoga flow
+1784	You ate more than planned at lunch. What helps most?
+1785	You averaged {n} h of sleep. A set bedtime and the wind-down reminder (Mind → Habits) can help you reach {n}.
+1786	You averaged {n} hours of sleep over {n} nights this week. Experts suggest {n} or more for adults.
+1787	You can now do 3 sets of 12 easily with good form. What’s a good next step?
+1788	You can ride it out: notice it, breathe, and watch it change. This is called urge surfing.
+1789	You can’t fall asleep after 20 minutes. What does stimulus control suggest?
+1790	You could see yourself doing it for years
+1791	You did it on {n} of {n} days.
+1792	You don’t have to remove anything. Adding a side salad or a bowl of soup before a meal often means you eat less of the rest, without trying.
+1793	You eat a whole bag that says “2.5 servings per container”. How much did you eat?
+1794	You eat about {n} more calories a day in the week before your period. That’s common and nothing to fight.
+1795	You eat about {n} more calories after a full night of sleep.
+1796	You feel better on workout days ({n} vs {n} out of {n}).
+1797	You feel snacky an hour after lunch. A good first step is:
+1798	You finished every course!
+1799	You gained 1 kg of fat
+1800	You gained {n} lb of fat
+1801	You have more energy after nights on your usual schedule ({n} vs {n} out of {n}).
+1802	You haven’t backed up yet. Tap Save to phone now.
+1803	You hit your target of {n}
+1804	You hit your target of {n} More than last week!
+1805	You hit your target this week: {n} workout and {n} minutes of walking. I grew a little taller watching you.
+1806	You hit your target this week: {n} workout. I grew a little taller watching you.
+1807	You hit your target this week: {n} workouts and {n} minutes of walking. I grew a little taller watching you.
+1808	You hit your target this week: {n} workouts. I grew a little taller watching you.
+1809	You hit your target.
+1810	You last ate about {x} ago. Notice your stomach, not your thoughts.
+1811	You logged food on {n} days this week. More logged days make your calorie trend more reliable.
+1812	You move from light sleep to deep sleep to REM, then start again, several times a night. You first reach REM about 90 minutes after falling asleep.
+1813	You moved on {n} day this week and walked {n} minutes. Every one of those counts.
+1814	You moved on {n} day this week. Every one of those counts.
+1815	You moved on {n} days so far this week. Consistency matters more than any single workout.
+1816	You moved on {n} days this week and walked {n} minutes. Every one of those counts.
+1817	You moved on {n} days this week. Every one of those counts.
+1818	You practiced today. Lovely.
+1819	You rate your mood higher on days you meditate ({n} vs {n}).
+1820	You reached your goal
+1821	You should cut calories drastically
+1822	You sleep about {n} minutes less after workouts that end within {n} hours of bed.
+1823	You sleep about {n} minutes less in the week before your period.
+1824	You sleep about {n} minutes less on hot nights. A cooler bedroom may help.
+1825	You sleep about {n} minutes longer after {n}+ step days.
+1826	You sleep about {n} minutes more in the week before your period.
+1827	You slept {n} hours a night on average. A little more sleep would help everything else feel easier.
+1828	You slept {n} hours a night on average. Well rested looks good on you.
+1829	You wake up less rested after caffeine past your cutoff ({n} vs {n} out of {n}).
+1830	You wake up less rested after eating close to bedtime ({n} vs {n} out of {n}).
+1831	You wake up less rested after late workouts ({n} vs {n} out of {n}). Earlier in the day may suit you better.
+1832	You wake up more at night when a lot of your water comes after {n} pm ({n} vs {n} times). Drinking more earlier may help.
+1833	You wake up more during the night after late workouts ({n} vs {n} times).
+1834	You wake up more often after late caffeine ({n} vs {n} times a night).
+1835	You wake up more rested when you keep your usual bedtime and wake-up ({n} vs {n} out of {n}).
+1836	You wake up with more energy after {n}+ hours ({n} vs {n} out of {n}).
+1837	You weigh {n} lb ({n} kg) more than yesterday after a salty dinner. What happened?
+1838	You woke up tired. A gentle day may suit you better: gentle yoga or an easy walk still counts.

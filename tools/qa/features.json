@@ -684,6 +684,7 @@
         }
     ],
     "base": [
+        "js/foodlang2.js",
         "js/load.js",
         "js/boot.js",
         "js/debug.js",

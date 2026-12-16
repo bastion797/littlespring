@@ -195,7 +195,7 @@ const HELP=[
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
-  ['Language (English or Español)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English or Español. The whole app switches right away.'}],
+  ['Language (English, Español or Português)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English, Español or Português. The whole app switches right away.'}],
   ['Gender and calories','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
   ['Report a bug or send feedback','Help → Send feedback or report a problem, or tap Dewey.',{p:'help',sel:'[data-act=feedback]',say:'Pick bug, idea, confusing or love it, answer a few short questions, and add screenshots or a video if you like.'}],

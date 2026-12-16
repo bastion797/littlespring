@@ -9,6 +9,7 @@
 Work batches live in tools/i18n/work/<lang>/<kind>-NN.txt, one "index<TAB>English" per line. A translator writes
 tools/i18n/work/<lang>/<kind>-NN.tsv with the same indexes: "index<TAB>translation". Kinds:
   ui     app text   (indexes into tools/i18n/keys.json)
+  xui    more app text, found on screen (indexes into tools/i18n/extra-keys.json)
   full   food names (indexes into tools/i18n/food/keys.json "full")
   seg    pieces of the big USDA food names ("seg")
   steps  recipe steps ("steps")
@@ -21,19 +22,21 @@ ROOT = Path(__file__).resolve().parents[2]
 I = ROOT / 'tools/i18n'
 KEYS = json.loads((I / 'keys.json').read_text())
 FK = json.loads((I / 'food/keys.json').read_text())
+# app text Spanish picked up from the screen (tools/i18n/check.py) that the code scan doesn't list; kind "xui"
+XK = json.loads((I / 'extra-keys.json').read_text()) if (I / 'extra-keys.json').exists() else []
 ES = json.loads((I / 'es/done.json').read_text())
 PH = re.compile(r'\{[xn]\}|\{add\}|\{d\}')
 TAG = re.compile(r'</?\w+>')
 
 
 def keyset(kind):
-    return KEYS if kind == 'ui' else FK[kind]
+    return KEYS if kind == 'ui' else XK if kind == 'xui' else FK[kind]
 
 
 def todo(kind, lang):
     """Indexes still to translate for one kind."""
     K = keyset(kind)
-    if kind == 'ui':
+    if kind in ('ui', 'xui'):
         done = json.loads((I / lang / 'done.json').read_text()) if (I / lang / 'done.json').exists() else {}
         want = [i for i, k in enumerate(K) if k in ES and ES[k] != k]
     else:
@@ -51,7 +54,7 @@ def todo(kind, lang):
 def make(lang, words=2600):
     W = I / 'work' / lang
     W.mkdir(parents=True, exist_ok=True)
-    for kind in ('ui', 'full', 'seg', 'steps'):
+    for kind in ('ui', 'xui', 'full', 'seg', 'steps'):
         K, L = keyset(kind), todo(kind, lang)
         n0 = len(list(W.glob(f'{kind}-*.txt')))
         cur, w, B = [], 0, []
@@ -101,13 +104,18 @@ def merge(lang):
     n = 0
     for f in sorted(W.glob('ui-*.tsv')):
         shutil.copy(f, D / f'w{n:03d}.tsv'); n += 1
+    # extra app text: build.py reads miss-<k>.tsv against miss-keys-<k>.json
+    for f in sorted(W.glob('xui-*.tsv')):
+        k = 'x' + f.stem.split('-')[1]
+        (D / f'miss-keys-{k}.json').write_text(json.dumps(XK, ensure_ascii=False))
+        shutil.copy(f, D / f'miss-{k}.tsv')
     # strings Spanish keeps as they are (names) stay as they are here too
     done = json.loads((D / 'done.json').read_text()) if (D / 'done.json').exists() else {}
     for k, v in ES.items():
         if k == v and k not in done: done[k] = k
     (D / 'done.json').write_text(json.dumps(done, ensure_ascii=False, indent=0, sort_keys=True))
     subprocess.run([sys.executable, str(I / 'build.py'), lang], check=True)
-    for f in sorted(W.glob('ui-*.tsv')): f.rename(f.with_suffix('.tsv.merged'))
+    for f in sorted(list(W.glob('ui-*.tsv')) + list(W.glob('xui-*.tsv'))): f.rename(f.with_suffix('.tsv.merged'))
     # food: one file per kind in tools/i18n/food/<lang>/
     FD = I / 'food' / lang; FD.mkdir(exist_ok=True)
     for kind in ('full', 'seg', 'steps'):
@@ -123,7 +131,7 @@ def merge(lang):
 
 
 def status(lang):
-    for kind in ('ui', 'full', 'seg', 'steps'):
+    for kind in ('ui', 'xui', 'full', 'seg', 'steps'):
         L = todo(kind, lang)
         print(f'{kind}: {len(L)} left')
 

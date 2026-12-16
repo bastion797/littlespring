@@ -87,13 +87,13 @@ function flApply(code){flUndo();const X=FLX[code];if(!X)return;
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
 function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];
-  if(w==='un'&&nx==='par'&&W[i+2]==='de'){out.push('2');i+=2;continue}
+  if((w==='un'||w==='um')&&nx==='par'&&W[i+2]==='de'){out.push('2');i+=2;continue}
   if((w==='una'||w==='un')&&nx==='docena'){out.push('12');i+=W[i+2]==='de'?2:1;continue}
-  if(w==='media'||w==='medio'){out.push('half');continue}
+  if(w==='media'||w==='medio'||w==='meia'||w==='meio'){out.push('half');continue}
   if(w==='a')continue; // "a la plancha": not the English "a"
   if(w in X.num){out.push(String(X.num[w]));continue}
-  if(w==='unos'||w==='unas')continue;
-  if(w in X.unit){let u=X.unit[w],j=i+1;const sz=X.size[W[j]];if(sz)j++;if(W[j]==='de'||W[j]==='del')j++;
+  if(w==='unos'||w==='unas'||w==='uns'||w==='umas')continue;
+  if(w in X.unit){let u=X.unit[w],j=i+1;const sz=X.size[W[j]];if(sz)j++;if(W[j]==='de'||W[j]==='del'||W[j]==='do'||W[j]==='da')j++;
    if(u==='plate'&&W[i+1]==='hondo'){u='bowl';j=Math.max(j,i+2)}out.push((sz?sz+' ':'')+u+' of');i=j-1;continue}
   if(new RegExp('^(?:'+X.split+')$').test(w)){out.push(',');continue}
   out.push(w)}
