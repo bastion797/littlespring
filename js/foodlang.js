@@ -83,7 +83,9 @@ const FLADD={stop:[],neu:[],vdef:[]};
 function flUndo(){FLADD.stop.forEach(w=>STOPW.delete(w));FLADD.neu.forEach(w=>NEUW.delete(w));FLADD.vdef.forEach(k=>delete VDEF[k]);FLADD.stop=[];FLADD.neu=[];FLADD.vdef=[];FLSTEM=null;FLPREP=null;FLSOLO=null;FLMIN=4}
 function flApply(code){flUndo();const X=FLX[code];if(!X)return;
  (X.stop||'').split(' ').filter(Boolean).forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});(X.neu||'').split(' ').filter(Boolean).forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
- Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
+ Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}
+  // Chinese and Japanese are read one character at a time, so also file the spaced-out form
+  const kc=cjkS(k0).trim().split(/\s+/).filter(w=>!STOPW.has(w)).join(' ');if(kc!==k&&!(kc in VDEF)){VDEF[kc]=v;FLADD.vdef.push(kc)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
 function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').replace(/,/g,' , ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];

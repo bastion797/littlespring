@@ -77,6 +77,10 @@ STEPS = [
     ('Tours point at the right things', 'check_features', 'tour_targets', ()),
     ('Ways of eating and replacing meals', 'check_features', 'nutrition_choices', ()),
     ('Portuguese', 'check_features', 'portuguese', ()),
+    ('French', 'check_features', 'french', ()),
+    ('German', 'check_features', 'german', ()),
+    ('Chinese', 'check_features', 'chinese', ()),
+    ('Japanese', 'check_features', 'japanese', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

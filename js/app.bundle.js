@@ -1438,7 +1438,7 @@ function gratStreak(){const days=new Set(grat().map(g=>g.d));let s=0;const d=new
 function vGrat(){const G=grat(),td=G.find(g=>g.d===today()),seed=Math.floor(new Date(today()+'T12:00')/864e5),pr=GPROMPTS[seed%GPROMPTS.length],old=G.filter(g=>g.d<iso(new Date(Date.now()-14*864e5))),mem=old.length?old[seed%old.length]:null;
  const list=G.slice().sort((a,b)=>a.d<b.d?1:-1),shown=gratAll?list:list.slice(0,7);
  return `<img src="img/art/gratitude.webp" alt="Lanterns rising into an evening sky" class="banner-art fadein" style="max-width:420px"><div class="card"><h3>🙏 Gratitude journal</h3><p class="lab" style="margin:2px 0 8px">Three good things from today, big or small. Streak: <b>${gratStreak()} day${gratStreak()===1?'':'s'}</b> · ${G.length} entr${G.length===1?'y':'ies'}</p>
- <form id="gratf">${[0,1,2].map(i=>`<input id="gr${i}" placeholder="${i===0?esc('Idea: '+(typeof t==='function'?t(pr):pr).toLowerCase()):i+1+'.'}" value="${esc(td&&td.t[i]||'')}" style="margin-top:${i?6:0}px" aria-label="Good thing ${i+1}" autocomplete="off">`).join('')}
+ <form id="gratf">${[0,1,2].map(i=>`<input id="gr${i}" placeholder="${i===0?esc((typeof t==='function'?t('Idea:'):'Idea:')+' '+(typeof t==='function'?t(pr):pr).toLowerCase()):i+1+'.'}" value="${esc(td&&td.t[i]||'')}" style="margin-top:${i?6:0}px" aria-label="Good thing ${i+1}" autocomplete="off">`).join('')}
  <button class="pri wide" style="margin-top:10px">${td?'Update today':'Save today'}</button></form></div>
  ${mem?`<div class="card" style="border-left:4px solid var(--acc)"><div class="lab">From ${fmtD(mem.d)}</div><p style="margin:4px 0 0">You were grateful for: ${esc(mem.t.filter(Boolean).join(' · '))}</p></div>`:''}
  ${list.length?`<div class="card"><h3>Past entries</h3>${shown.map(g=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${g.d===today()?'Today':fmtD(g.d)}</b><button class="ghost" data-act="grdel" data-id="${esc(g.id)}" aria-label="Delete entry from ${fmtD(g.d)}" style="min-height:32px;padding:0 6px">✕</button></div><ul style="margin:4px 0 0;padding-left:20px">${g.t.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
@@ -1836,7 +1836,8 @@ function rankFoods(ch,C){const W=spokenWords(ch);if(!W.length)return[];const R=[
   if(T.raw&&!said.has('raw')&&!said.has(T.raw))sc-=.12;
   return sc};
  C.forEach(c=>{const low=c.n.toLowerCase(),alt=typeof foodAlt==='function'?foodAlt(c.n):'';let sc=one(c,low);if(alt){const s2=one(c,alt);if(s2>sc)sc=s2}if(sc<0)return;
-  if(pref&&low===pref)sc+=.25;
+  // the usual food for a word said on its own; Chinese and Japanese match character by character, so it needs a bigger nudge there
+  if(pref&&low===pref)sc+=new RegExp('['+CJKR+']').test(ch)?.5:.25;
   R.push({...c,sc})});
  R.sort((x,y)=>y.sc-x.sc);const seen=new Set(),out=[];for(const r of R){const k=r.n.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=7)break}return out}
 function itemFrom(said,unit,q0,best,alts){const ok=!!best&&best.sc>=.5;let q=q0;
@@ -3164,7 +3165,7 @@ function vStats(){const cur=stRange(stP,stO),prev=stRange(stP,stO-1),M=METRICS()
  ${breakdownHTML(cur.days)}
  ${live.length?STATCATS.map(([c,ic])=>{const L=live.filter(m=>m[1]===c);return L.length?`<details class="card" open><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:40px"><h3 style="margin:0">${ic} ${c}</h3><span class="mut">▾</span></summary>${L.map(row).join('')}</details>`:''}).join('')
   :'<div class="card"><p class="lab" style="margin:0">Nothing recorded yet. Log a workout, food, sleep or a mood check, and your stats appear here.</p></div>'}
- ${live.length<M.length?`<p class="lab">Not tracked yet: ${M.filter(m=>!live.includes(m)).map(m=>esc(m[2])).join(', ')}.</p>`:''}
+ ${live.length<M.length?`<p class="lab">Not tracked yet: ${M.filter(m=>!live.includes(m)).map(m=>esc(typeof t==='function'?t(m[2]):m[2])).join(', ')}.</p>`:''}
  <div class="row" style="gap:6px;margin:6px 0 12px"><button class="pri" data-act="stshare">Share this report</button><button data-act="hubexp">Download all data (CSV)</button></div>`;
  if(stExp){const m=M.find(x=>x[0]===stExp);if(m){const B=stBuckets(m,stP,cur.days);const goal={steps:stepGoal(),sleep:7,prot:+st.settings.protT||0,kcal:+st.settings.kcalT||0,sugar:+st.settings.sugarT||0,carb:+st.settings.carbT||0,water:typeof waterGoal==='function'?waterGoal():0,out:typeof outGoal==='function'?outGoal():0,weight:+st.settings.goal||0}[m[0]]||null,over=['kcal','sugar','carb','na','caf','drinks'].includes(m[0]);
   regChart(()=>BARK.has(m[0])&&!(stP==='year'&&m[4]==='avg')?barChart($('#stchart'),B,{lab:m[3]||m[2].toLowerCase(),color:PAL[STATCATS.findIndex(c=>c[0]===m[1])%PAL.length],goal:stP==='year'&&m[4]==='sum'?null:goal,goalLab:over?'Limit':'Goal',over,year:stP==='year'}):lineChart($('#stchart'),B,{lab:m[3]||m[2].toLowerCase(),color:'var(--acc)',goal,empty:'Needs two or more '+(stP==='year'?'months':'days')+' with data'}))}}}
@@ -4707,6 +4708,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.0','2026-12-16','Seven languages',['Littlespring now speaks French, German, Chinese (Simplified) and Japanese, along with English, Spanish and Portuguese. Pick yours in Me › Settings: every page, food name, recipe and grocery item switches.','Voice logging understands every language, like “deux œufs brouillés et un café”, “zwei Rühreier und einen Kaffee”, “两个炒鸡蛋和一杯咖啡” or “スクランブルエッグ2個とコーヒー”.','The first-time language screen lists every language, each in its own words.','Numbers written the French way (1 900) and a few lists that stayed in English are now translated.']],
  ['13.4','2026-12-16','Português',['Littlespring now speaks Portuguese (Brazil). Pick Português in Settings and every page, food name, recipe and grocery item switches.','Voice logging understands Portuguese too, like “dois ovos mexidos e um café”.','A few words that stayed in English in Spanish are fixed: the sleep list headings, the Match phone theme, days left in seasonal events and challenge lengths.','The month picker in the sleep list stays on the month you picked.']],
  ['13.3','2026-12-14','More ways to eat',['Dewey’s meal planning always starts from the first question, and Back is now on the left.','New ways of eating: meat-light, no red meat, pescatarian, ovo-pescatarian, lacto-vegetarian and ovo-vegetarian.','Skip proteins you don’t want, like pork or shellfish, from Dewey’s questions or Plan settings.','When you replace or swap a meal that’s planned on other days too, you choose: every day, or just that one.','Tests run side by side, so checking a new version is about twice as fast.']],
  ['13.2','2026-12-14','Faster start',['The app opens much faster: everything it needs now loads as one file, straight from your phone.','On a slow connection the app no longer waits for the internet before opening.','The weight widget now shows your latest weight from the app.']],
@@ -5440,7 +5442,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='13.4',APP_NOTE='Português';
+var APP_VER='14.0',APP_NOTE='Seven languages';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -5781,21 +5783,21 @@ document.addEventListener('click',e=>{if(e.target.closest('#qa [data-sp=feedback
 
 var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
-var I18N_READY=['en','es','pt','fr','de','zh'];
+var I18N_READY=['en','es','pt','fr','de','zh','ja'];
 var langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 var I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
 function speechLang(){return(LANGS[I18L]||LANGS.en)[1]}
 
 /* ---------- looking up a translation ---------- */
-var i18nNum=/(?<![\w{])\d[\d,.]*/g;
+var i18nNum=/(?<![\w{])\d(?:[\d,.]|[\u202f\u00a0 ](?=\d{3}(?!\d)))*/g; // 1,900 · 1.900 · 1 900 (French)
 function i18nFill(tr,vals){let k=0;return tr.replace(/\{(\d+|n|x)\}/g,(m,g)=>{const v=/\d/.test(g)?vals[+g-1]:vals[k++];return v==null?m:v})}
 function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return raw;
  let r=I18N[core];
  if(r==null){const nums=core.match(i18nNum);if(nums){const k=core.replace(i18nNum,'{n}');if(I18N[k]!=null)r=i18nFill(I18N[k],nums)}}
  // a leading emoji or arrow (“😮‍💨 Snoring”, “→ Sled”) keeps its place and the words after it are translated
  if(r==null){const q=core.match(/^((?:[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]|[→•·✓✔︎]\ufe0f?)+\s*)(\S[\s\S]*)$/u);if(q){const y=t(q[2]);if(y!==q[2])r=q[1]+y}}
- if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
+ if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.\u202f\u00a0 ]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
  // “Oats · 1 cup”, “Level 2 · Rookie”: pieces joined with · are translated one by one (food names too)
  if(r==null&&core.includes(' · ')&&!t.inDot){t.inDot=1;try{const P=core.split(' · '),Q=P.map(p=>{let y=t(p);if(y===p&&typeof fN==='function')y=fN(p);return y});if(Q.some((q,i)=>q!==P[i]))r=Q.join(' · ')}finally{t.inDot=0}}
  return r==null?raw:m[1]+r+m[3]}
@@ -5934,7 +5936,9 @@ var FLADD={stop:[],neu:[],vdef:[]};
 function flUndo(){FLADD.stop.forEach(w=>STOPW.delete(w));FLADD.neu.forEach(w=>NEUW.delete(w));FLADD.vdef.forEach(k=>delete VDEF[k]);FLADD.stop=[];FLADD.neu=[];FLADD.vdef=[];FLSTEM=null;FLPREP=null;FLSOLO=null;FLMIN=4}
 function flApply(code){flUndo();const X=FLX[code];if(!X)return;
  (X.stop||'').split(' ').filter(Boolean).forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});(X.neu||'').split(' ').filter(Boolean).forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
- Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
+ Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}
+  // Chinese and Japanese are read one character at a time, so also file the spaced-out form
+  const kc=cjkS(k0).trim().split(/\s+/).filter(w=>!STOPW.has(w)).join(' ');if(kc!==k&&!(kc in VDEF)){VDEF[kc]=v;FLADD.vdef.push(kc)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
 function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').replace(/,/g,' , ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];
@@ -6112,7 +6116,7 @@ FLU.zh={w:{cup:'杯',cups:'杯',large:'大',small:'小',medium:'中',slice:'片'
   spoonful:'勺',strip:'条',strips:'条',leaf:'片',leaves:'片',chunk:'块',chunks:'块',cube:'块',cubes:'块',wedge:'块',square:'块',sheet:'张',roll:'个',bun:'个',patty:'个',link:'根',wing:'个鸡翅',ear:'根',with:'配',without:'不加',per:'每'},
  phrase:[[/\bns as to size\b/gi,'份量不详'],[/\bns as to [a-z ]+$/gi,'不详'],[/\bpalm-size portions?\b/g,'手掌大小的一份'],[/\bfist-size portions?\b/g,'拳头大小的一份'],[/\bthumb-size portions?\b/g,'拇指大小的一份'],[/\bguideline amount\b/g,'参考量'],[/\bfl oz\b/g,'液量盎司'],[/\bsnack-size\b/g,'小包装'],[/\bextra-large\b/g,'特大'],[/\bfun size\b/g,'迷你']],
  size:{small:['小','小'],medium:['中','中'],large:['大','大'],big:['大','大']},after:false,gap:'',of:''};
-FLX.zh={stop:'的 了 我 吃 喝 过 点 些',neu:'的 熟 生 新 鲜 家 常 做 加 不 和',num:{},unit:{},size:{},syn:{},vdef:{},solo:'',stem:w=>w,split:'和|跟|还有|然后|以及|再',
+FLX.zh={stop:'的 了 我 吃 喝 过 点 些',neu:'的 熟 生 新 鲜 家 常 做 加 不 和',num:{},unit:{},size:{},syn:{},vdef:{'炒鸡蛋':'Egg, whole, cooked, scrambled','炒蛋':'Egg, whole, cooked, scrambled','鸡蛋':'Egg','蛋':'Egg','咖啡':'Coffee (black)','米饭':'White rice (cooked)','白米饭':'White rice (cooked)','糙米饭':'Brown rice (cooked)','糙米':'Brown rice (cooked)','香蕉':'Banana','牛奶':'2% milk','面包':'Whole-grain bread','吐司':'Bread, wheat, toasted','燕麦':'Instant oatmeal packet','燕麦片':'Instant oatmeal packet','鸡胸肉':'Chicken breast','鸡肉':'Chicken breast','三文鱼':'Salmon','苹果':'Apple','薯条':'French fries','汉堡':'Cheeseburger','披萨':'Pizza (cheese)','意大利面':'Pasta (cooked)','牛油果':'Avocado','橙汁':'Orange juice','可乐':'Soft drink, cola','土豆':'Potato'},solo:'',stem:w=>w,split:'和|跟|还有|然后|以及|再',
  sep:'，、,;；。',ctr:'个|根|杯|碗|片|块|份|只|条|盘|勺|瓶|罐|把|颗|粒|根|串|盒|包',cu:{杯:'cup',碗:'bowl',片:'slice',盘:'plate',勺:'tbsp',瓶:'bottle',罐:'can',把:'handful'},
  lead:'我|今天|早上|中午|晚上|早餐|午餐|晚餐|吃了|喝了|吃|喝|了|还|又|再',trail:'了|吧|啊',prep:(s,X)=>cjkPrep(s,X)};
 FLU.ja={w:{cup:'カップ',cups:'カップ',large:'大',small:'小',medium:'中',slice:'枚',slices:'枚',piece:'個',pieces:'個',regular:'普通',size:'サイズ',or:'または',serving:'人前',servings:'人前',inch:'インチ',inches:'インチ',cooked:'調理済み',
@@ -6122,7 +6126,7 @@ FLU.ja={w:{cup:'カップ',cups:'カップ',large:'大',small:'小',medium:'中'
   spoonful:'さじ',strip:'切れ',strips:'切れ',leaf:'枚',leaves:'枚',chunk:'切れ',chunks:'切れ',cube:'個',cubes:'個',wedge:'切れ',square:'切れ',sheet:'枚',roll:'個',bun:'個',patty:'枚',link:'本',wing:'本',ear:'本',with:'付き',without:'なし',per:'あたり'},
  phrase:[[/\bns as to size\b/gi,'サイズ不明'],[/\bns as to [a-z ]+$/gi,'不明'],[/\bpalm-size portions?\b/g,'手のひら大'],[/\bfist-size portions?\b/g,'こぶし大'],[/\bthumb-size portions?\b/g,'親指大'],[/\bguideline amount\b/g,'目安量'],[/\bfl oz\b/g,'液量オンス'],[/\bsnack-size\b/g,'小袋'],[/\bextra-large\b/g,'特大'],[/\bfun size\b/g,'ミニ']],
  size:{small:['小','小'],medium:['中','中'],large:['大','大'],big:['大','大']},after:false,gap:'',of:''};
-FLX.ja={stop:'を は が に の で と も 食 飲',neu:'の 生 自 家 製 調 理 済 み 入 り な し',num:{},unit:{},size:{},syn:{},vdef:{},solo:'',stem:w=>w,split:'と|そして|それから|あと|に加えて',
+FLX.ja={stop:'を は が に の で と も 食 飲',neu:'の 生 自 家 製 調 理 済 み 入 り な し',num:{},unit:{},size:{},syn:{},vdef:{'スクランブルエッグ':'Egg, whole, cooked, scrambled','いり卵':'Egg, whole, cooked, scrambled','卵':'Egg','たまご':'Egg','ゆで卵':'Egg','コーヒー':'Coffee (black)','ご飯':'White rice (cooked)','ごはん':'White rice (cooked)','白米':'White rice (cooked)','玄米':'Brown rice (cooked)','玄米ご飯':'Brown rice (cooked)','バナナ':'Banana','牛乳':'2% milk','パン':'Whole-grain bread','トースト':'Bread, wheat, toasted','オートミール':'Instant oatmeal packet','鶏むね肉':'Chicken breast','鶏肉':'Chicken breast','チキン':'Chicken breast','鮭':'Salmon','サーモン':'Salmon','りんご':'Apple','リンゴ':'Apple','フライドポテト':'French fries','ハンバーガー':'Cheeseburger','ピザ':'Pizza (cheese)','パスタ':'Pasta (cooked)','アボカド':'Avocado','オレンジジュース':'Orange juice','コーラ':'Soft drink, cola','じゃがいも':'Potato'},solo:'',stem:w=>w,split:'と|そして|それから|あと|に加えて',
  sep:'、，,;；。',ctr:'個|本|杯|枚|切れ|皿|つ|カップ|人前|口|缶|袋|粒|膳|切',cu:{カップ:'cup',杯:'cup',枚:'slice',切れ:'slice',切:'slice',皿:'plate',缶:'can',膳:'bowl'},
  lead:'今日|朝|昼|夜|朝ごはん|昼ごはん|晩ごはん|朝食|昼食|夕食|私は|わたしは',trail:'を食べました|を飲みました|を食べた|を飲んだ|食べた|飲んだ|を|です|でした|も',prep:(s,X)=>cjkPrep(s,X)};
 

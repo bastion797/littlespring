@@ -5,21 +5,21 @@
 
 const LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
-const I18N_READY=['en','es','pt','fr','de','zh'];
+const I18N_READY=['en','es','pt','fr','de','zh','ja'];
 const langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 let I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
 function speechLang(){return(LANGS[I18L]||LANGS.en)[1]}
 
 /* ---------- looking up a translation ---------- */
-const i18nNum=/(?<![\w{])\d[\d,.]*/g;
+const i18nNum=/(?<![\w{])\d(?:[\d,.]|[\u202f\u00a0 ](?=\d{3}(?!\d)))*/g; // 1,900 · 1.900 · 1 900 (French)
 function i18nFill(tr,vals){let k=0;return tr.replace(/\{(\d+|n|x)\}/g,(m,g)=>{const v=/\d/.test(g)?vals[+g-1]:vals[k++];return v==null?m:v})}
 function t(s){if(!I18N||s==null)return s;const raw=String(s),m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return raw;
  let r=I18N[core];
  if(r==null){const nums=core.match(i18nNum);if(nums){const k=core.replace(i18nNum,'{n}');if(I18N[k]!=null)r=i18nFill(I18N[k],nums)}}
  // a leading emoji or arrow (“😮‍💨 Snoring”, “→ Sled”) keeps its place and the words after it are translated
  if(r==null){const q=core.match(/^((?:[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]|[→•·✓✔︎]\ufe0f?)+\s*)(\S[\s\S]*)$/u);if(q){const y=t(q[2]);if(y!==q[2])r=q[1]+y}}
- if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
+ if(r==null){const w=core.slice(0,core.search(/\s|$/)),cands=(I18P.byFirst[w]||[]).concat(I18P.any);for(const p of cands){const x=core.match(p.re);if(x){r=i18nFill(p.tr,x.slice(1).map(v=>{if(/^[\d,.\u202f\u00a0 ]+$/.test(v))return v;const y=t(v);if(y!==v)return y;const z=v.replace(/[.!?,]$/,'');const w=t(z);return w!==z?w+v.slice(z.length):v}));break}}}
  // “Oats · 1 cup”, “Level 2 · Rookie”: pieces joined with · are translated one by one (food names too)
  if(r==null&&core.includes(' · ')&&!t.inDot){t.inDot=1;try{const P=core.split(' · '),Q=P.map(p=>{let y=t(p);if(y===p&&typeof fN==='function')y=fN(p);return y});if(Q.some((q,i)=>q!==P[i]))r=Q.join(' · ')}finally{t.inDot=0}}
  return r==null?raw:m[1]+r+m[3]}

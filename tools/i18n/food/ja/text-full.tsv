@@ -1,0 +1,2380 @@
+Apple	りんご
+Banana	バナナ
+Orange	オレンジ
+Pear	洋なし
+Grapes	ぶどう
+Strawberries	いちご
+Blueberries	ブルーベリー
+Raspberries	ラズベリー
+Mixed berries	ミックスベリー
+Pineapple	パイナップル
+Mango	マンゴー
+Watermelon	スイカ
+Cantaloupe	カンタロープメロン
+Peach	桃
+Kiwi	キウイ
+Clementine	クレメンタイン
+Cherries	さくらんぼ
+Avocado	アボカド
+Raisins	レーズン
+Dates	デーツ
+Broccoli	ブロッコリー
+Spinach (raw)	ほうれん草（生）
+Kale	ケール
+Mixed greens	ミックスリーフ
+Romaine lettuce	ロメインレタス
+Carrots	にんじん
+Baby carrots	ベビーキャロット
+Bell pepper	パプリカ
+Cucumber	きゅうり
+Tomato	トマト
+Cherry tomatoes	ミニトマト
+Zucchini	ズッキーニ
+Cauliflower	カリフラワー
+Green beans	さやいんげん
+Asparagus	アスパラガス
+Brussels sprouts	芽キャベツ
+Mushrooms	マッシュルーム
+Onion	玉ねぎ
+Celery	セロリ
+Cabbage	キャベツ
+Sweet potato	さつまいも
+Potato	じゃがいも
+Corn	とうもろこし
+Peas	グリーンピース
+Edamame (shelled)	枝豆（むき）
+Frozen mixed vegetables	冷凍ミックスベジタブル
+Riced cauliflower	カリフラワーライス
+Salsa	サルサ
+Pico de gallo	ピコ・デ・ガヨ
+Coleslaw mix	コールスローミックス
+Chicken breast	鶏むね肉
+Chicken thigh (skinless)	鶏もも肉（皮なし）
+Rotisserie chicken (no skin)	ロティサリーチキン（皮なし）
+Ground turkey 93%	ターキーひき肉 93%
+Turkey breast (deli)	ターキーブレスト（デリ）
+Ground beef 93%	牛ひき肉 93%
+Ground beef 80%	牛ひき肉 80%
+Sirloin steak	サーロインステーキ
+Flank steak	フランクステーキ
+Pork tenderloin	豚ヒレ肉
+Pork chop	ポークチョップ
+Bacon	ベーコン
+Turkey bacon	ターキーベーコン
+Chicken sausage	チキンソーセージ
+Ham (deli)	ハム（デリ）
+Salmon	サーモン
+Tuna (canned in water)	ツナ缶（水煮）
+Cod	タラ
+Tilapia	ティラピア
+Shrimp	エビ
+Smoked salmon	スモークサーモン
+Sardines (canned)	イワシ（缶詰）
+Beef jerky	ビーフジャーキー
+Tofu (extra-firm)	豆腐（木綿・固め）
+Tempeh	テンペ
+Black beans	黒豆
+Chickpeas	ひよこ豆
+Kidney beans	キドニービーンズ
+Lentils (cooked)	レンズ豆（加熱済み）
+Pinto beans	ピントビーンズ
+Hummus	フムス
+Veggie burger	ベジバーガー
+Seitan	セイタン
+Egg	卵
+Egg whites	卵白
+Greek yogurt (nonfat, plain)	ギリシャヨーグルト（無脂肪・プレーン）
+Greek yogurt (2%, plain)	ギリシャヨーグルト（2%・プレーン）
+Flavored yogurt	フレーバーヨーグルト
+Cottage cheese (low-fat)	カッテージチーズ（低脂肪）
+Skim milk	スキムミルク
+2% milk	低脂肪乳 2%
+Whole milk	牛乳
+Almond milk (unsweetened)	アーモンドミルク（無糖）
+Soy milk (unsweetened)	豆乳（無調整）
+Oat milk	オーツミルク
+Cheddar cheese	チェダーチーズ
+Mozzarella (part-skim)	モッツァレラ（部分脱脂）
+String cheese (light)	ストリングチーズ（ライト）
+Feta cheese	フェタチーズ
+Parmesan (grated)	パルメザン（粉）
+Cream cheese (light)	クリームチーズ（ライト）
+Butter	バター
+Sour cream	サワークリーム
+Ricotta (part-skim)	リコッタ（部分脱脂）
+Swiss cheese	スイスチーズ
+Kefir	ケフィア
+Whole-grain bread	全粒粉パン
+White bread	食パン
+Bagel	ベーグル
+Bagel thin	ベーグルシン
+English muffin	イングリッシュマフィン
+Whole-wheat tortilla (8 in)	全粒粉トルティーヤ（8インチ）
+Flour tortilla (10 in)	小麦粉トルティーヤ（10インチ）
+Corn tortilla	コーントルティーヤ
+Pita (whole-wheat)	ピタパン（全粒粉）
+Hamburger bun	ハンバーガーバンズ
+Brown rice (cooked)	玄米ご飯
+White rice (cooked)	ご飯
+Quinoa (cooked)	キヌア（加熱済み）
+Pasta (cooked)	パスタ（ゆで）
+Whole-wheat pasta (cooked)	全粒粉パスタ（ゆで）
+Rolled oats (dry)	ロールドオーツ（乾燥）
+Instant oatmeal packet	インスタントオートミール（1袋）
+Granola	グラノーラ
+Cheerios	Cheerios
+Bran flakes	ブランフレーク
+Couscous (cooked)	クスクス（加熱済み）
+Rice cakes	ライスケーキ
+Crackers (whole-grain)	クラッカー（全粒粉）
+Popcorn (air-popped)	ポップコーン（ノンオイル）
+Pretzels	プレッツェル
+Soba noodles (cooked)	そば（ゆで）
+Rice noodles (cooked)	ライスヌードル（ゆで）
+Waffle (frozen)	ワッフル（冷凍）
+Pancakes	パンケーキ
+Peanut butter	ピーナッツバター
+Almond butter	アーモンドバター
+Almonds	アーモンド
+Walnuts	くるみ
+Cashews	カシューナッツ
+Peanuts	ピーナッツ
+Mixed nuts	ミックスナッツ
+Pumpkin seeds	かぼちゃの種
+Chia seeds	チアシード
+Ground flaxseed	フラックスシードパウダー
+Olive oil	オリーブオイル
+Mayo	マヨネーズ
+Light mayo	ライトマヨネーズ
+Tahini	タヒニ
+Pesto	ジェノベーゼソース
+Ketchup	ケチャップ
+Mustard	マスタード
+Ranch dressing	ランチドレッシング
+Light vinaigrette	ライトビネグレット
+Balsamic vinegar	バルサミコ酢
+Soy sauce (low-sodium)	醤油（減塩）
+Honey	はちみつ
+Maple syrup	メープルシロップ
+Sugar	砂糖
+Jam	ジャム
+Marinara sauce	マリナーラソース
+BBQ sauce	BBQソース
+Teriyaki sauce	照り焼きソース
+Guacamole	ワカモレ
+Protein bar	プロテインバー
+Granola bar	グラノーラバー
+Dark chocolate	ダークチョコレート
+Potato chips	ポテトチップス
+Tortilla chips	トルティーヤチップス
+Cookie	クッキー
+Ice cream	アイスクリーム
+Frozen yogurt	フローズンヨーグルト
+Protein powder (whey)	プロテインパウダー（ホエイ）
+Protein shake (ready to drink)	プロテインシェイク（そのまま飲める）
+Coffee (black)	コーヒー（ブラック）
+Latte (2% milk)	ラテ（低脂肪乳 2%）
+Orange juice	オレンジジュース
+Soda	炭酸飲料
+Diet soda	ダイエット炭酸飲料
+Sports drink	スポーツドリンク
+Beer	ビール
+Light beer	ライトビール
+Wine	ワイン
+Sparkling water	炭酸水
+Turkey sandwich	ターキーサンドイッチ
+Cheeseburger	チーズバーガー
+Pizza (cheese)	ピザ（チーズ）
+Chicken burrito	チキンブリトー
+Burrito bowl (chicken)	ブリトーボウル（チキン）
+Caesar salad with chicken	チキンシーザーサラダ
+Chicken nuggets	チキンナゲット
+French fries	フライドポテト
+Sushi roll (California)	巻き寿司（カリフォルニアロール）
+Pad thai	パッタイ
+Chicken noodle soup	チキンヌードルスープ
+Frozen meal (lean)	冷凍食品（ヘルシー）
+Mac and cheese	マカロニチーズ
+Fried rice	チャーハン
+Spaghetti with meat sauce	ミートソーススパゲッティ
+Greek yogurt berry bowl	ギリシャヨーグルトのベリーボウル
+Veggie egg scramble with toast	野菜のスクランブルエッグとトースト
+Protein overnight oats	プロテインオーバーナイトオーツ
+Banana cottage cheese pancakes	バナナとカッテージチーズのパンケーキ
+Freezer breakfast burritos	作り置き朝食ブリトー
+Peanut butter banana smoothie	ピーナッツバターバナナスムージー
+Spinach feta egg muffins	ほうれん草とフェタのエッグマフィン
+Savory cottage cheese bowl	カッテージチーズのおかずボウル
+Avocado egg toast	アボカドエッグトースト
+Berry chia pudding	ベリーのチアプディング
+Tofu veggie scramble	豆腐と野菜のスクランブル
+Baked oatmeal cups	焼きオートミールカップ
+Turkey sweet potato hash	ターキーとさつまいものハッシュ
+Shakshuka with toast	シャクシュカとトースト
+Berry protein smoothie	ベリープロテインスムージー
+Huevos rancheros bowl	ウエボス・ランチェロスボウル
+Apple cinnamon oatmeal	りんごとシナモンのオートミール
+Smoked salmon bagel thin	スモークサーモンのベーグルシン
+Egg white veggie omelet	卵白と野菜のオムレツ
+Breakfast quesadilla	朝食ケサディーヤ
+Chicken quinoa meal-prep bowls	チキンとキヌアの作り置きボウル
+Turkey hummus wrap	ターキーとフムスのラップ
+Lighter tuna salad sandwich	ヘルシーなツナサラダサンド
+Hearty lentil soup	具だくさんレンズ豆スープ
+Chickpea Greek salad	ひよこ豆のギリシャ風サラダ
+Chicken burrito bowls	チキンブリトーボウル
+Asian chicken lettuce wraps	アジア風チキンのレタス包み
+Quinoa black bean salad	キヌアと黒豆のサラダ
+Mediterranean tuna and white bean salad	地中海風ツナと白いんげん豆のサラダ
+Lighter chicken Caesar wrap	ヘルシーなチキンシーザーラップ
+Greek yogurt egg salad sandwich	ギリシャヨーグルトの卵サラダサンド
+Veggie minestrone soup	野菜のミネストローネ
+Chicken tortilla soup	チキントルティーヤスープ
+Sweet potato chickpea Buddha bowl	さつまいもとひよこ豆のブッダボウル
+Turkey avocado salad	ターキーとアボカドのサラダ
+Shrimp avocado salad	エビとアボカドのサラダ
+Chicken pesto pasta salad	チキンのジェノベーゼパスタサラダ
+Hummus veggie pita	フムスと野菜のピタサンド
+Lighter Cobb salad	ヘルシーなコブサラダ
+Sesame soba edamame bowl	ごま風味のそばと枝豆のボウル
+Chicken veggie fried rice	チキンと野菜のチャーハン
+Sheet-pan salmon and vegetables	天板で焼くサーモンと野菜
+Turkey and bean chili	ターキーと豆のチリ
+Chicken vegetable stir-fry	チキンと野菜の炒め物
+Lean beef tacos	赤身牛肉のタコス
+Garlic shrimp zucchini pasta	ガーリックシュリンプのズッキーニパスタ
+Paprika chicken, sweet potato and green beans	パプリカチキンとさつまいも、さやいんげん
+Tofu vegetable curry	豆腐と野菜のカレー
+Turkey meatballs with spaghetti squash	ターキーミートボールとそうめんかぼちゃ
+Greek chicken souvlaki bowls	ギリシャ風チキンスブラキボウル
+Baked cod with tomatoes and olives	タラのトマトとオリーブ焼き
+Turkey stuffed peppers	ターキーのパプリカ詰め
+Black bean sweet potato enchiladas	黒豆とさつまいものエンチラーダ
+One-pan lemon garlic chicken and asparagus	ワンパンで作るレモンガーリックチキンとアスパラガス
+Beef and broccoli	牛肉とブロッコリーの炒め物
+Chickpea spinach curry	ひよこ豆とほうれん草のカレー
+Turkey burgers with sweet potato fries	ターキーバーガーとさつまいもフライ
+Pork tenderloin with apples and green beans	豚ヒレ肉とりんご、さやいんげん
+Salmon teriyaki rice bowls	サーモン照り焼き丼
+Turkey zucchini lasagna	ターキーのズッキーニラザニア
+Sheet-pan chicken fajitas	天板で焼くチキンファヒータ
+Lentil bolognese	レンズ豆のボロネーゼ
+Cajun shrimp and sausage skillet	ケイジャン風エビとソーセージのスキレット
+Lighter baked chicken parmesan	ヘルシーなチキンパルミジャーナ
+Thai peanut chicken noodles	タイ風ピーナッツチキンヌードル
+Crispy tofu stir-fry	カリカリ豆腐の炒め物
+Chicken sausage sheet-pan dinner	天板で焼くチキンソーセージディナー
+White chicken chili	ホワイトチキンチリ
+Chicken vegetable soup	チキンと野菜のスープ
+Lemon pepper tilapia with rice and peas	レモンペッパーティラピアとご飯、グリーンピース
+Steak with sweet potato and broccoli	ステーキとさつまいも、ブロッコリー
+Veggie black bean quesadillas	野菜と黒豆のケサディーヤ
+Egg roll in a bowl	エッグロール・イン・ア・ボウル
+Apple and peanut butter	りんごとピーナッツバター
+Cottage cheese and berries	カッテージチーズとベリー
+Hummus and crunchy veggies	フムスとシャキシャキ野菜
+Hard-boiled eggs and carrots	ゆで卵とにんじん
+Greek yogurt ranch dip and veggies	ギリシャヨーグルトのランチディップと野菜
+Crispy roasted chickpeas	カリカリローストひよこ豆
+Edamame with sea salt	枝豆の塩ゆで
+Turkey cheese roll-ups	ターキーとチーズのロールアップ
+No-bake energy bites	焼かないエナジーボール
+Banana with almond butter	バナナとアーモンドバター
+Rice cakes with cottage cheese and tomato	ライスケーキのカッテージチーズとトマトのせ
+Small trail mix	トレイルミックス（少量）
+Chocolate protein shake	チョコプロテインシェイク
+Pear and string cheese	洋なしとストリングチーズ
+Frozen yogurt berry bark	フローズンヨーグルトのベリーバーク
+Steak and eggs with garlicky spinach	ステーキと卵、ガーリックほうれん草
+Big veggie omelet with chicken sausage and avocado	チキンソーセージとアボカド入り野菜たっぷりオムレツ
+Smoked salmon and avocado breakfast plate	スモークサーモンとアボカドの朝食プレート
+Spicy turkey and egg breakfast skillet	スパイシーなターキーと卵の朝食スキレット
+Almond flour pancakes	アーモンド粉のパンケーキ
+Big chicken avocado salad bowl	チキンとアボカドの大きなサラダボウル
+Salmon niçoise salad	サーモンのニース風サラダ
+Bunless burger bowl	バンズなしバーガーボウル
+Tuna avocado salad	ツナとアボカドのサラダ
+Chicken shawarma bowl with cauliflower rice	チキンシャワルマボウル（カリフラワーライス）
+Thai beef salad	タイ風牛肉サラダ
+Steak with chimichurri and roasted vegetables	ステーキのチミチュリとロースト野菜
+Crispy salmon with avocado salsa	カリッと焼いたサーモンのアボカドサルサ
+Lemon chicken thighs with olives and cauliflower	レモンチキンもも肉とオリーブ、カリフラワー
+Pork chops with green beans almondine	ポークチョップといんげんのアマンディーヌ
+Shrimp cauliflower fried rice	エビのカリフラワーチャーハン
+Low-carb beef and broccoli	低糖質の牛肉とブロッコリー炒め
+Turkey kofta with tahini sauce and salad	ターキーのコフタ、タヒニソースとサラダ
+Coconut chicken curry over cauliflower rice	ココナッツチキンカレー（カリフラワーライス）
+Chicken sausage, peppers and onions	チキンソーセージとパプリカ、玉ねぎ
+Chicken fajita bowl, no rice	チキンファヒータボウル（ご飯なし）
+Zucchini noodle turkey bolognese	ズッキーニヌードルのターキーボロネーゼ
+Guacamole and veggie sticks	ワカモレと野菜スティック
+Handful of mixed nuts	ミックスナッツひとつかみ
+Hard-boiled eggs with avocado	ゆで卵とアボカド
+Turkey avocado roll-ups	ターキーとアボカドのロールアップ
+Chicken tacos with lime slaw	チキンタコス、ライムスロー添え
+Slow-cooker salsa chicken tacos	スロークッカーで作るサルサチキンタコス
+Crispy-baked fish tacos	カリッと焼いたフィッシュタコス
+Chili-lime shrimp tacos	チリライムシュリンプタコス
+Black bean and sweet potato tacos	黒豆とさつまいものタコス
+Chicken taco bowls	チキンタコボウル
+Turkey taco lettuce wraps	ターキータコのレタス包み
+Easy pork carnitas tacos	簡単ポークカルニタスタコス
+Egg and black bean breakfast tacos	卵と黒豆の朝食タコス
+Protein French toast	プロテインフレンチトースト
+Turkey bacon egg sandwich	ターキーベーコンエッグサンド
+Sweet potato and egg hash	さつまいもと卵のハッシュ
+Fluffy cottage cheese pancakes	ふわふわカッテージチーズパンケーキ
+Yogurt granola parfait	ヨーグルトグラノーラパフェ
+Spinach mushroom frittata	ほうれん草とマッシュルームのフリッタータ
+Peanut butter banana oatmeal	ピーナッツバターバナナオートミール
+Egg and veggie breakfast wrap	卵と野菜の朝食ラップ
+Mango matcha protein smoothie	マンゴー抹茶プロテインスムージー
+Smoked salmon scramble	スモークサーモンのスクランブルエッグ
+Chicken caprese sandwich	チキンカプレーゼサンド
+Crunchy Asian chicken salad	シャキシャキアジア風チキンサラダ
+Baked falafel pita	焼きファラフェルのピタサンド
+Turkey club wrap	ターキークラブラップ
+Creamy tomato basil soup	クリーミートマトバジルスープ
+Grilled cheese with tomato	トマト入りグリルドチーズサンド
+Salmon poke-style bowl	サーモンのポケ風ボウル
+Classic chicken noodle soup	定番チキンヌードルスープ
+Mediterranean quinoa salad	地中海風キヌアサラダ
+Buffalo chicken wrap	バッファローチキンラップ
+Vegetable egg fried rice	野菜と卵のチャーハン
+Warm lentil salad with feta	温かいレンズ豆サラダ、フェタ添え
+Lighter chicken tikka masala	ヘルシーなチキンティッカマサラ
+Spaghetti with lean meat sauce	赤身肉のミートソーススパゲッティ
+Honey garlic salmon with rice	ハニーガーリックサーモンとご飯
+Sheet-pan chicken shawarma wraps	天板で焼くチキンシャワルマラップ
+Beef and veggie lo mein	牛肉と野菜のローメン
+BBQ chicken stuffed sweet potatoes	BBQチキンを詰めたさつまいも
+Shrimp scampi	シュリンプスキャンピ
+Ginger pork and green bean stir-fry	生姜風味の豚肉といんげんの炒め物
+Chicken enchilada skillet	チキンエンチラーダのスキレット
+Pesto salmon with roasted tomatoes	ジェノベーゼサーモンとローストトマト
+Turkey sloppy joes	ターキーのスロッピージョー
+Lighter chicken marsala	ヘルシーなチキンマルサラ
+Three-bean veggie chili	3種の豆の野菜チリ
+Korean ground beef bowls	韓国風牛ひき肉丼
+Cauliflower mac and cheese	カリフラワーのマカロニチーズ
+Crispy baked chicken wings	カリッと焼いた手羽先
+Lemon herb pork chops and potatoes	レモンハーブのポークチョップとじゃがいも
+Oven fish and chips	オーブンで作るフィッシュ＆チップス
+Teriyaki chicken and pineapple	照り焼きチキンとパイナップル
+Lighter butter chicken	ヘルシーなバターチキン
+Spinach ricotta vegetable lasagna	ほうれん草とリコッタの野菜ラザニア
+Mongolian beef with broccoli	モンゴリアンビーフとブロッコリー
+Greek turkey burgers	ギリシャ風ターキーバーガー
+Ratatouille with chicken	ラタトゥイユとチキン
+Lighter chicken pad thai	ヘルシーなチキンパッタイ
+Banana protein muffins	バナナプロテインマフィン
+Cottage cheese with pineapple	カッテージチーズとパイナップル
+Greek yogurt deviled eggs	ギリシャヨーグルトのデビルドエッグ
+Tuna cucumber bites	ツナときゅうりのひと口おつまみ
+Chocolate protein pudding	チョコプロテインプディング
+Apple nachos	りんごナチョス
+Parmesan popcorn	パルメザンポップコーン
+Hummus and turkey snack box	フムスとターキーのスナックボックス
+Dark chocolate strawberries	ダークチョコいちご
+Baked cinnamon apples with yogurt	焼きシナモンりんごとヨーグルト
+Chocolate banana nice cream	チョコバナナのナイスクリーム
+Chocolate protein mug cake	チョコプロテインマグケーキ
+Frozen yogurt berry bites	フローズンヨーグルトのベリーバイツ
+Classic buttermilk pancakes	定番バターミルクパンケーキ
+Homemade cinnamon rolls	手作りシナモンロール
+Biscuits and sausage gravy	ビスケットとソーセージグレイビー
+Bacon, egg and cheese bagel	ベーコンエッグチーズベーグル
+Classic French toast	定番フレンチトースト
+Chocolate chip waffles	チョコチップワッフル
+Philly cheesesteak	フィリーチーズステーキ
+Classic grilled cheese	定番グリルドチーズサンド
+Classic BLT	定番BLTサンド
+Fried chicken tenders and fries	フライドチキンテンダーとフライドポテト
+Loaded beef nachos	具だくさんビーフナチョス
+Chili cheese dogs	チリチーズドッグ
+Homemade pepperoni pizza	手作りペパロニピザ
+Classic cheeseburger and fries	定番チーズバーガーとフライドポテト
+Southern fried chicken	南部風フライドチキン
+Baked mac and cheese	焼きマカロニチーズ
+Fettuccine Alfredo	フェットチーネ・アルフレド
+Spaghetti carbonara	スパゲッティ・カルボナーラ
+Classic meat lasagna	定番ミートラザニア
+Takeout-style orange chicken	テイクアウト風オレンジチキン
+Classic chicken parmesan	定番チキンパルミジャーナ
+Oven BBQ baby back ribs	オーブンで焼くBBQベビーバックリブ
+Big beef and cheese burritos	ビーフとチーズの大きなブリトー
+Fried shrimp basket	エビフライバスケット
+Chocolate chip cookies	チョコチップクッキー
+Fudgy brownies	濃厚ブラウニー
+Chocolate layer cake	チョコレートレイヤーケーキ
+Classic apple pie	定番アップルパイ
+Banana bread	バナナブレッド
+Hot fudge sundae	ホットファッジサンデー
+Chocolate milkshake	チョコレートミルクシェイク
+Mozzarella sticks	モッツァレラスティック
+Loaded potato skins	具だくさんポテトスキン
+Movie-theater butter popcorn	映画館風バターポップコーン
+Beef jerky and almonds	ビーフジャーキーとアーモンド
+Teriyaki chicken bowls with brown rice	照り焼きチキン玄米ボウル
+Teriyaki chicken thigh bowls with jasmine rice	照り焼き鶏ももジャスミンライスボウル
+Teriyaki turkey bowls with cauliflower rice	照り焼きターキーのカリフラワーライスボウル
+Teriyaki beef bowls with quinoa	照り焼きビーフのキヌアボウル
+Teriyaki pork bowls with jasmine rice	照り焼きポークのジャスミンライスボウル
+Teriyaki salmon bowls with cauliflower rice	照り焼きサーモンのカリフラワーライスボウル
+Teriyaki shrimp bowls with quinoa	照り焼きエビのキヌアボウル
+Teriyaki tofu bowls with brown rice	照り焼き豆腐の玄米ボウル
+Teriyaki cod bowls with cauliflower rice	照り焼きタラのカリフラワーライスボウル
+Burrito chicken bowls with quinoa	ブリトー風チキンのキヌアボウル
+Burrito chicken thigh bowls with brown rice	ブリトー風鶏ももの玄米ボウル
+Burrito beef salad bowls	ブリトー風ビーフサラダボウル
+Burrito steak bowls with quinoa	ブリトー風ステーキのキヌアボウル
+Burrito pork bowls with brown rice	ブリトー風ポークの玄米ボウル
+Burrito salmon bowls with cauliflower rice	ブリトー風サーモンのカリフラワーライスボウル
+Burrito tofu bowls with quinoa	ブリトー風豆腐のキヌアボウル
+Burrito chickpea bowls with brown rice	ブリトー風ひよこ豆の玄米ボウル
+Burrito tempeh bowls with cauliflower rice	ブリトー風テンペのカリフラワーライスボウル
+Greek chicken bowls with brown rice	ギリシャ風チキンの玄米ボウル
+Greek chicken thigh bowls with quinoa	ギリシャ風鶏もものキヌアボウル
+Greek turkey bowls with farro	ギリシャ風ターキーのファッロボウル
+Greek beef salad bowls	ギリシャ風ビーフサラダボウル
+Greek salmon bowls with quinoa	ギリシャ風サーモンのキヌアボウル
+Greek shrimp bowls with farro	ギリシャ風エビのファッロボウル
+Greek tofu salad bowls	ギリシャ風豆腐サラダボウル
+Greek egg bowls with quinoa	ギリシャ風卵のキヌアボウル
+Greek lentil bowls with farro	ギリシャ風レンズ豆のファッロボウル
+Greek cod salad bowls	ギリシャ風タラのサラダボウル
+Thai peanut chicken bowls with cauliflower rice	タイ風ピーナッツチキンのカリフラワーライスボウル
+Thai peanut turkey bowls with brown rice	タイ風ピーナッツターキーの玄米ボウル
+Thai peanut beef bowls with quinoa	タイ風ピーナッツビーフのキヌアボウル
+Thai peanut steak bowls with cauliflower rice	タイ風ピーナッツステーキのカリフラワーライスボウル
+Thai peanut pork noodle bowls	タイ風ピーナッツポークのヌードルボウル
+Thai peanut shrimp bowls with quinoa	タイ風ピーナッツシュリンプのキヌアボウル
+Thai peanut tofu bowls with cauliflower rice	タイ風ピーナッツ豆腐のカリフラワーライスボウル
+Thai peanut chickpea noodle bowls	タイ風ピーナッツひよこ豆のヌードルボウル
+Thai peanut egg bowls with quinoa	タイ風ピーナッツ卵のキヌアボウル
+Thai peanut lentil bowls with cauliflower rice	タイ風ピーナッツレンズ豆のカリフラワーライスボウル
+Korean chicken bowls with jasmine rice	韓国風チキンのジャスミンライスボウル
+Korean chicken thigh bowls with brown rice	韓国風鶏ももの玄米ボウル
+Korean beef bowls with jasmine rice	韓国風ビーフのジャスミンライスボウル
+Korean steak bowls with brown rice	韓国風ステーキの玄米ボウル
+Korean pork bowls with cauliflower rice	韓国風ポークのカリフラワーライスボウル
+Korean shrimp bowls with brown rice	韓国風エビの玄米ボウル
+Korean tofu bowls with cauliflower rice	韓国風豆腐のカリフラワーライスボウル
+Korean tempeh bowls with jasmine rice	韓国風テンペのジャスミンライスボウル
+Korean egg bowls with brown rice	韓国風卵の玄米ボウル
+BBQ chicken thigh and sweet potato bowls	BBQ鶏ももとさつまいものボウル
+BBQ turkey bowls with brown rice	BBQターキーの玄米ボウル
+BBQ beef bowls with quinoa	BBQビーフのキヌアボウル
+BBQ pork and sweet potato bowls	BBQポークとさつまいものボウル
+BBQ shrimp bowls with brown rice	BBQシュリンプの玄米ボウル
+BBQ tofu bowls with quinoa	BBQ豆腐のキヌアボウル
+BBQ chickpea salad bowls	BBQひよこ豆のサラダボウル
+BBQ black bean bowls with brown rice	BBQ黒豆の玄米ボウル
+Pesto chicken bowls with farro	ジェノベーゼチキンのファッロボウル
+Pesto chicken thigh salad bowls	ジェノベーゼ鶏もものサラダボウル
+Pesto steak bowls with quinoa	ジェノベーゼステーキのキヌアボウル
+Pesto salmon salad bowls	ジェノベーゼサーモンのサラダボウル
+Pesto shrimp bowls with quinoa	ジェノベーゼシュリンプのキヌアボウル
+Pesto tofu bowls with farro	ジェノベーゼ豆腐のファッロボウル
+Pesto egg bowls with quinoa	ジェノベーゼ卵のキヌアボウル
+Pesto cod bowls with farro	ジェノベーゼタラのファッロボウル
+Coconut curry chicken bowls with jasmine rice	ココナッツカレーチキンのジャスミンライスボウル
+Coconut curry chicken thigh bowls with brown rice	ココナッツカレー鶏ももの玄米ボウル
+Coconut curry beef bowls with quinoa	ココナッツカレービーフのキヌアボウル
+Coconut curry pork bowls with jasmine rice	ココナッツカレーポークのジャスミンライスボウル
+Coconut curry salmon bowls with brown rice	ココナッツカレーサーモンの玄米ボウル
+Coconut curry tofu bowls with quinoa	ココナッツカレー豆腐のキヌアボウル
+Coconut curry chickpea bowls with jasmine rice	ココナッツカレーひよこ豆のジャスミンライスボウル
+Coconut curry tempeh bowls with brown rice	ココナッツカレーテンペの玄米ボウル
+Coconut curry egg bowls with cauliflower rice	ココナッツカレー卵のカリフラワーライスボウル
+Coconut curry lentil bowls with jasmine rice	ココナッツカレーレンズ豆のジャスミンライスボウル
+Coconut curry cod bowls with brown rice	ココナッツカレータラの玄米ボウル
+Mediterranean chicken salad bowls	地中海風チキンサラダボウル
+Mediterranean turkey bowls with quinoa	地中海風ターキーのキヌアボウル
+Mediterranean beef bowls with farro	地中海風ビーフのファッロボウル
+Mediterranean steak salad bowls	地中海風ステーキサラダボウル
+Mediterranean pork bowls with brown rice	地中海風ポークの玄米ボウル
+Mediterranean shrimp bowls with farro	地中海風エビのファッロボウル
+Mediterranean tofu salad bowls	地中海風豆腐サラダボウル
+Mediterranean chickpea bowls with brown rice	地中海風ひよこ豆の玄米ボウル
+Mediterranean tempeh bowls with quinoa	地中海風テンペのキヌアボウル
+Mediterranean black bean salad bowls	地中海風黒豆サラダボウル
+Mediterranean lentil bowls with brown rice	地中海風レンズ豆の玄米ボウル
+Mediterranean cod bowls with quinoa	地中海風タラのキヌアボウル
+Honey garlic chicken thigh bowls with cauliflower rice	ハニーガーリック鶏もものカリフラワーライスボウル
+Honey garlic turkey bowls with jasmine rice	ハニーガーリックターキーのジャスミンライスボウル
+Honey garlic beef bowls with brown rice	ハニーガーリックビーフの玄米ボウル
+Honey garlic steak bowls with cauliflower rice	ハニーガーリックステーキのカリフラワーライスボウル
+Honey garlic salmon bowls with brown rice	ハニーガーリックサーモンの玄米ボウル
+Honey garlic shrimp bowls with cauliflower rice	ハニーガーリックシュリンプのカリフラワーライスボウル
+Honey garlic tofu bowls with jasmine rice	ハニーガーリック豆腐のジャスミンライスボウル
+Honey garlic cod bowls with cauliflower rice	ハニーガーリックタラのカリフラワーライスボウル
+Lemon herb chicken bowls with quinoa	レモンハーブチキンのキヌアボウル
+Lemon herb chicken thigh bowls with farro	レモンハーブ鶏もものファッロボウル
+Lemon herb turkey salad bowls	レモンハーブターキーのサラダボウル
+Lemon herb pork bowls with quinoa	レモンハーブポークのキヌアボウル
+Lemon herb salmon bowls with farro	レモンハーブサーモンのファッロボウル
+Lemon herb shrimp salad bowls	レモンハーブシュリンプのサラダボウル
+Lemon herb chickpea bowls with quinoa	レモンハーブひよこ豆のキヌアボウル
+Lemon herb tempeh bowls with farro	レモンハーブテンペのファッロボウル
+Lemon herb egg salad bowls	レモンハーブ卵のサラダボウル
+Lemon herb black bean and sweet potato bowls	レモンハーブ黒豆とさつまいものボウル
+Lemon herb cod bowls with farro	レモンハーブタラのファッロボウル
+Chipotle chicken and sweet potato bowls	チポトレチキンとさつまいものボウル
+Chipotle chicken thigh salad bowls	チポトレ鶏もものサラダボウル
+Chipotle turkey bowls with brown rice	チポトレターキーの玄米ボウル
+Chipotle steak and sweet potato bowls	チポトレステーキとさつまいものボウル
+Chipotle pork salad bowls	チポトレポークのサラダボウル
+Chipotle salmon bowls with brown rice	チポトレサーモンの玄米ボウル
+Chipotle tofu and sweet potato bowls	チポトレ豆腐とさつまいものボウル
+Chipotle chickpea salad bowls	チポトレひよこ豆のサラダボウル
+Chipotle tempeh bowls with brown rice	チポトレテンペの玄米ボウル
+Chipotle egg bowls with cauliflower rice	チポトレ卵のカリフラワーライスボウル
+Chipotle lentil salad bowls	チポトレレンズ豆のサラダボウル
+Chipotle cod bowls with brown rice	チポトレタラの玄米ボウル
+Cajun chicken and sweet potato bowls	ケイジャンチキンとさつまいものボウル
+Cajun turkey bowls with cauliflower rice	ケイジャンターキーのカリフラワーライスボウル
+Cajun beef and sweet potato bowls	ケイジャンビーフとさつまいものボウル
+Cajun steak bowls with brown rice	ケイジャンステーキの玄米ボウル
+Cajun pork bowls with cauliflower rice	ケイジャンポークのカリフラワーライスボウル
+Cajun shrimp bowls with brown rice	ケイジャンシュリンプの玄米ボウル
+Cajun tofu bowls with cauliflower rice	ケイジャン豆腐のカリフラワーライスボウル
+Cajun chickpea and sweet potato bowls	ケイジャンひよこ豆とさつまいものボウル
+Cajun egg bowls with cauliflower rice	ケイジャン卵のカリフラワーライスボウル
+Cajun black bean and sweet potato bowls	ケイジャン黒豆とさつまいものボウル
+Cajun lentil bowls with brown rice	ケイジャンレンズ豆の玄米ボウル
+Cajun cod bowls with cauliflower rice	ケイジャンタラのカリフラワーライスボウル
+Sesame ginger chicken thigh bowls with brown rice	ごま生姜鶏ももの玄米ボウル
+Sesame ginger turkey bowls with quinoa	ごま生姜ターキーのキヌアボウル
+Sesame ginger beef bowls with cauliflower rice	ごま生姜ビーフのカリフラワーライスボウル
+Sesame ginger steak noodle bowls	ごま生姜ステーキのヌードルボウル
+Sesame ginger salmon bowls with quinoa	ごま生姜サーモンのキヌアボウル
+Sesame ginger shrimp bowls with cauliflower rice	ごま生姜シュリンプのカリフラワーライスボウル
+Sesame ginger tofu noodle bowls	ごま生姜豆腐のヌードルボウル
+Sesame ginger egg bowls with quinoa	ごま生姜卵のキヌアボウル
+Sesame ginger lentil bowls with cauliflower rice	ごま生姜レンズ豆のカリフラワーライスボウル
+Sesame ginger cod noodle bowls	ごま生姜タラのヌードルボウル
+Harissa chicken bowls with farro	ハリッサチキンのファッロボウル
+Harissa turkey salad bowls	ハリッサターキーのサラダボウル
+Harissa beef bowls with quinoa	ハリッサビーフのキヌアボウル
+Harissa steak bowls with farro	ハリッサステーキのファッロボウル
+Harissa salmon salad bowls	ハリッササーモンのサラダボウル
+Harissa shrimp bowls with quinoa	ハリッサシュリンプのキヌアボウル
+Harissa tofu bowls with farro	ハリッサ豆腐のファッロボウル
+Harissa chickpea and sweet potato bowls	ハリッサひよこ豆とさつまいものボウル
+Harissa egg bowls with quinoa	ハリッサ卵のキヌアボウル
+Harissa black bean bowls with farro	ハリッサ黒豆のファッロボウル
+Harissa lentil and sweet potato bowls	ハリッサレンズ豆とさつまいものボウル
+Street-style chicken tacos	ストリート風チキンタコス
+Street-style chicken thigh tacos	ストリート風鶏ももタコス
+Street-style turkey tacos	ストリート風ターキータコス
+Street-style beef tacos	ストリート風ビーフタコス
+Street-style steak tacos	ストリート風ステーキタコス
+Street-style salmon tacos	ストリート風サーモンタコス
+Street-style cod tacos	ストリート風タラのタコス
+Street-style tofu tacos	ストリート風豆腐タコス
+Street-style black bean tacos	ストリート風黒豆タコス
+Street-style tempeh tacos	ストリート風テンペタコス
+Street-style lentil tacos	ストリート風レンズ豆タコス
+Chipotle slaw chicken thigh tacos	チポトレスローの鶏ももタコス
+Chipotle slaw turkey tacos	チポトレスローのターキータコス
+Chipotle slaw beef tacos	チポトレスローのビーフタコス
+Chipotle slaw pork tacos	チポトレスローのポークタコス
+Chipotle slaw salmon tacos	チポトレスローのサーモンタコス
+Chipotle slaw shrimp tacos	チポトレスローのシュリンプタコス
+Chipotle slaw cod tacos	チポトレスローのタラのタコス
+Chipotle slaw black bean tacos	チポトレスローの黒豆タコス
+Chipotle slaw chickpea tacos	チポトレスローのひよこ豆タコス
+Chipotle slaw tempeh tacos	チポトレスローのテンペタコス
+Chipotle slaw lentil tacos	チポトレスローのレンズ豆タコス
+Mango salsa chicken thigh tacos	マンゴーサルサの鶏ももタコス
+Mango salsa turkey tacos	マンゴーサルサのターキータコス
+Mango salsa beef tacos	マンゴーサルサのビーフタコス
+Mango salsa steak tacos	マンゴーサルサのステーキタコス
+Mango salsa pork tacos	マンゴーサルサのポークタコス
+Mango salsa shrimp tacos	マンゴーサルサのシュリンプタコス
+Mango salsa cod tacos	マンゴーサルサのタラのタコス
+Mango salsa tofu tacos	マンゴーサルサの豆腐タコス
+Mango salsa chickpea tacos	マンゴーサルサのひよこ豆タコス
+Mango salsa lentil tacos	マンゴーサルサのレンズ豆タコス
+Baja chicken tacos	バハ風チキンタコス
+Baja chicken thigh tacos	バハ風鶏ももタコス
+Baja turkey tacos	バハ風ターキータコス
+Baja steak tacos	バハ風ステーキタコス
+Baja pork tacos	バハ風ポークタコス
+Baja salmon tacos	バハ風サーモンタコス
+Baja shrimp tacos	バハ風シュリンプタコス
+Baja tofu tacos	バハ風豆腐タコス
+Baja chickpea tacos	バハ風ひよこ豆タコス
+Al pastor-style chicken tacos	アル・パストール風チキンタコス
+Al pastor-style chicken thigh tacos	アル・パストール風鶏ももタコス
+Al pastor-style turkey tacos	アル・パストール風ターキータコス
+Al pastor-style steak tacos	アル・パストール風ステーキタコス
+Al pastor-style pork tacos	アル・パストール風ポークタコス
+Al pastor-style salmon tacos	アル・パストール風サーモンタコス
+Al pastor-style shrimp tacos	アル・パストール風シュリンプタコス
+Al pastor-style cod tacos	アル・パストール風タラのタコス
+Al pastor-style black bean tacos	アル・パストール風黒豆タコス
+Al pastor-style tempeh tacos	アル・パストール風テンペタコス
+Korean chicken tacos	韓国風チキンタコス
+Korean chicken thigh tacos	韓国風鶏ももタコス
+Korean beef tacos	韓国風ビーフタコス
+Korean steak tacos	韓国風ステーキタコス
+Korean pork tacos	韓国風ポークタコス
+Korean salmon tacos	韓国風サーモンタコス
+Korean tofu tacos	韓国風豆腐タコス
+Korean tempeh tacos	韓国風テンペタコス
+Avocado crema chicken tacos	アボカドクレマのチキンタコス
+Avocado crema chicken thigh tacos	アボカドクレマの鶏ももタコス
+Avocado crema turkey tacos	アボカドクレマのターキータコス
+Avocado crema steak tacos	アボカドクレマのステーキタコス
+Avocado crema pork tacos	アボカドクレマのポークタコス
+Avocado crema salmon tacos	アボカドクレマのサーモンタコス
+Avocado crema shrimp tacos	アボカドクレマのシュリンプタコス
+Avocado crema tofu tacos	アボカドクレマの豆腐タコス
+Avocado crema black bean tacos	アボカドクレマの黒豆タコス
+Avocado crema chickpea tacos	アボカドクレマのひよこ豆タコス
+Avocado crema tempeh tacos	アボカドクレマのテンペタコス
+Marinara chicken penne	マリナーラチキンペンネ
+Marinara turkey spaghetti	マリナーラターキースパゲッティ
+Marinara shrimp rotini	マリナーラシュリンプロティーニ
+Marinara chickpea linguine	マリナーラひよこ豆リングイネ
+Marinara beef rigatoni	マリナーラビーフリガトーニ
+Marinara tofu orzo	マリナーラ豆腐オルゾ
+Marinara chicken thigh fusilli	マリナーラ鶏ももフジッリ
+Pesto chicken farfalle	ジェノベーゼチキンファルファッレ
+Pesto shrimp spaghetti	ジェノベーゼシュリンプスパゲッティ
+Pesto salmon rotini	ジェノベーゼサーモンロティーニ
+Pesto chickpea linguine	ジェノベーゼひよこ豆リングイネ
+Pesto tofu rigatoni	ジェノベーゼ豆腐リガトーニ
+Pesto chicken thigh orzo	ジェノベーゼ鶏ももオルゾ
+Lemon garlic chicken fusilli	レモンガーリックチキンフジッリ
+Lemon garlic turkey farfalle	レモンガーリックターキーファルファッレ
+Lemon garlic salmon spaghetti	レモンガーリックサーモンスパゲッティ
+Lemon garlic chickpea rotini	レモンガーリックひよこ豆ロティーニ
+Lemon garlic tofu linguine	レモンガーリック豆腐リングイネ
+Lemon garlic chicken thigh rigatoni	レモンガーリック鶏ももリガトーニ
+Creamy tomato chicken orzo	クリーミートマトのチキンオルゾ
+Creamy tomato turkey fusilli	クリーミートマトのターキーフジッリ
+Creamy tomato shrimp farfalle	クリーミートマトのシュリンプファルファッレ
+Creamy tomato salmon penne	クリーミートマトのサーモンペンネ
+Creamy tomato beef rotini	クリーミートマトのビーフロティーニ
+Creamy tomato tofu linguine	クリーミートマトの豆腐リングイネ
+Creamy tomato chicken thigh rigatoni	クリーミートマトの鶏ももリガトーニ
+Spicy arrabbiata chicken orzo	ピリ辛アラビアータのチキンオルゾ
+Spicy arrabbiata turkey fusilli	ピリ辛アラビアータのターキーフジッリ
+Spicy arrabbiata shrimp farfalle	ピリ辛アラビアータのシュリンプファルファッレ
+Spicy arrabbiata chickpea penne	ピリ辛アラビアータのひよこ豆ペンネ
+Spicy arrabbiata tofu rotini	ピリ辛アラビアータの豆腐ロティーニ
+Spicy arrabbiata chicken thigh linguine	ピリ辛アラビアータの鶏ももリングイネ
+Lighter Alfredo chicken rigatoni	ヘルシーなアルフレドチキンリガトーニ
+Lighter Alfredo shrimp orzo	ヘルシーなアルフレドシュリンプオルゾ
+Lighter Alfredo salmon fusilli	ヘルシーなアルフレドサーモンフジッリ
+Lighter Alfredo chickpea farfalle	ヘルシーなアルフレドひよこ豆ファルファッレ
+Lighter Alfredo chicken thigh penne	ヘルシーなアルフレド鶏ももペンネ
+Puttanesca chicken spaghetti	プッタネスカのチキンスパゲッティ
+Puttanesca shrimp linguine	プッタネスカのシュリンプリングイネ
+Puttanesca chickpea rigatoni	プッタネスカのひよこ豆リガトーニ
+Puttanesca beef orzo	プッタネスカのビーフオルゾ
+Puttanesca tofu fusilli	プッタネスカの豆腐フジッリ
+Lighter vodka sauce chicken farfalle	ヘルシーなウォッカソースのチキンファルファッレ
+Lighter vodka sauce turkey penne	ヘルシーなウォッカソースのターキーペンネ
+Lighter vodka sauce shrimp spaghetti	ヘルシーなウォッカソースのシュリンプスパゲッティ
+Lighter vodka sauce beef linguine	ヘルシーなウォッカソースのビーフリングイネ
+Lighter vodka sauce chicken thigh rigatoni	ヘルシーなウォッカソースの鶏ももリガトーニ
+Roasted red pepper chicken orzo	焼きパプリカのチキンオルゾ
+Roasted red pepper turkey fusilli	焼きパプリカのターキーフジッリ
+Roasted red pepper shrimp farfalle	焼きパプリカのシュリンプファルファッレ
+Roasted red pepper salmon penne	焼きパプリカのサーモンペンネ
+Roasted red pepper chickpea spaghetti	焼きパプリカのひよこ豆スパゲッティ
+Roasted red pepper beef rotini	焼きパプリカのビーフロティーニ
+Roasted red pepper chicken thigh rigatoni	焼きパプリカの鶏ももリガトーニ
+Garlic spinach and white bean chicken orzo	ガーリックほうれん草と白いんげん豆のチキンオルゾ
+Garlic spinach and white bean turkey fusilli	ガーリックほうれん草と白いんげん豆のターキーフジッリ
+Garlic spinach and white bean shrimp farfalle	ガーリックほうれん草と白いんげん豆のシュリンプファルファッレ
+Garlic spinach and white bean salmon penne	ガーリックほうれん草と白いんげん豆のサーモンペンネ
+Garlic spinach and white bean chickpea spaghetti	ガーリックほうれん草と白いんげん豆のひよこ豆スパゲッティ
+Garlic spinach and white bean tofu rotini	ガーリックほうれん草と白いんげん豆の豆腐ロティーニ
+Lemon herb sheet-pan chicken with broccoli and sweet potato	天板で焼くレモンハーブチキン、ブロッコリーとさつまいも
+Smoked paprika sheet-pan chicken thigh with broccoli and sweet potato	天板で焼くスモークパプリカ鶏もも、ブロッコリーとさつまいも
+Garlic parmesan sheet-pan pork with broccoli and sweet potato	天板で焼くガーリックパルメザンポーク、ブロッコリーとさつまいも
+Italian sheet-pan salmon with broccoli and sweet potato	天板で焼くイタリアン風サーモン、ブロッコリーとさつまいも
+Cajun sheet-pan shrimp with broccoli and sweet potato	天板で焼くケイジャンシュリンプ、ブロッコリーとさつまいも
+Honey mustard sheet-pan cod with broccoli and sweet potato	天板で焼くハニーマスタードのタラ、ブロッコリーとさつまいも
+Lemon herb sheet-pan tofu with broccoli and sweet potato	天板で焼くレモンハーブ豆腐、ブロッコリーとさつまいも
+Smoked paprika sheet-pan chickpea with broccoli and sweet potato	天板で焼くスモークパプリカひよこ豆、ブロッコリーとさつまいも
+Italian sheet-pan chicken with Brussels sprouts and butternut squash	天板で焼くイタリアン風チキン、芽キャベツとバターナッツかぼちゃ
+Cajun sheet-pan chicken thigh with Brussels sprouts and butternut squash	天板で焼くケイジャン鶏もも、芽キャベツとバターナッツかぼちゃ
+Honey mustard sheet-pan pork with Brussels sprouts and butternut squash	天板で焼くハニーマスタードポーク、芽キャベツとバターナッツかぼちゃ
+Lemon herb sheet-pan salmon with Brussels sprouts and butternut squash	天板で焼くレモンハーブサーモン、芽キャベツとバターナッツかぼちゃ
+Smoked paprika sheet-pan shrimp with Brussels sprouts and butternut squash	天板で焼くスモークパプリカシュリンプ、芽キャベツとバターナッツかぼちゃ
+Garlic parmesan sheet-pan cod with Brussels sprouts and butternut squash	天板で焼くガーリックパルメザンのタラ、芽キャベツとバターナッツかぼちゃ
+Italian sheet-pan tofu with Brussels sprouts and butternut squash	天板で焼くイタリアン風豆腐、芽キャベツとバターナッツかぼちゃ
+Cajun sheet-pan chickpea with Brussels sprouts and butternut squash	天板で焼くケイジャンひよこ豆、芽キャベツとバターナッツかぼちゃ
+Lemon herb sheet-pan chicken with peppers and onions	天板で焼くレモンハーブチキン、パプリカと玉ねぎ
+Smoked paprika sheet-pan chicken thigh with peppers and onions	天板で焼くスモークパプリカ鶏もも、パプリカと玉ねぎ
+Garlic parmesan sheet-pan pork with peppers and onions	天板で焼くガーリックパルメザンポーク、パプリカと玉ねぎ
+Italian sheet-pan salmon with peppers and onions	天板で焼くイタリアン風サーモン、パプリカと玉ねぎ
+Cajun sheet-pan shrimp with peppers and onions	天板で焼くケイジャンシュリンプ、パプリカと玉ねぎ
+Honey mustard sheet-pan cod with peppers and onions	天板で焼くハニーマスタードのタラ、パプリカと玉ねぎ
+Lemon herb sheet-pan tofu with peppers and onions	天板で焼くレモンハーブ豆腐、パプリカと玉ねぎ
+Smoked paprika sheet-pan chickpea with peppers and onions	天板で焼くスモークパプリカひよこ豆、パプリカと玉ねぎ
+Italian sheet-pan chicken with green beans and potatoes	天板で焼くイタリアン風チキン、さやいんげんとじゃがいも
+Cajun sheet-pan chicken thigh with green beans and potatoes	天板で焼くケイジャン鶏もも、さやいんげんとじゃがいも
+Honey mustard sheet-pan pork with green beans and potatoes	天板で焼くハニーマスタードポーク、さやいんげんとじゃがいも
+Lemon herb sheet-pan salmon with green beans and potatoes	天板で焼くレモンハーブサーモン、さやいんげんとじゃがいも
+Smoked paprika sheet-pan shrimp with green beans and potatoes	天板で焼くスモークパプリカシュリンプ、さやいんげんとじゃがいも
+Garlic parmesan sheet-pan cod with green beans and potatoes	天板で焼くガーリックパルメザンのタラ、さやいんげんとじゃがいも
+Italian sheet-pan tofu with green beans and potatoes	天板で焼くイタリアン風豆腐、さやいんげんとじゃがいも
+Cajun sheet-pan chickpea with green beans and potatoes	天板で焼くケイジャンひよこ豆、さやいんげんとじゃがいも
+Lemon herb sheet-pan chicken with zucchini and tomatoes	天板で焼くレモンハーブチキン、ズッキーニとトマト
+Smoked paprika sheet-pan chicken thigh with zucchini and tomatoes	天板で焼くスモークパプリカ鶏もも、ズッキーニとトマト
+Garlic parmesan sheet-pan pork with zucchini and tomatoes	天板で焼くガーリックパルメザンポーク、ズッキーニとトマト
+Italian sheet-pan salmon with zucchini and tomatoes	天板で焼くイタリアン風サーモン、ズッキーニとトマト
+Cajun sheet-pan shrimp with zucchini and tomatoes	天板で焼くケイジャンシュリンプ、ズッキーニとトマト
+Honey mustard sheet-pan cod with zucchini and tomatoes	天板で焼くハニーマスタードのタラ、ズッキーニとトマト
+Lemon herb sheet-pan tofu with zucchini and tomatoes	天板で焼くレモンハーブ豆腐、ズッキーニとトマト
+Smoked paprika sheet-pan chickpea with zucchini and tomatoes	天板で焼くスモークパプリカひよこ豆、ズッキーニとトマト
+Italian sheet-pan chicken with cauliflower and carrots	天板で焼くイタリアン風チキン、カリフラワーとにんじん
+Cajun sheet-pan chicken thigh with cauliflower and carrots	天板で焼くケイジャン鶏もも、カリフラワーとにんじん
+Honey mustard sheet-pan pork with cauliflower and carrots	天板で焼くハニーマスタードポーク、カリフラワーとにんじん
+Lemon herb sheet-pan salmon with cauliflower and carrots	天板で焼くレモンハーブサーモン、カリフラワーとにんじん
+Smoked paprika sheet-pan shrimp with cauliflower and carrots	天板で焼くスモークパプリカシュリンプ、カリフラワーとにんじん
+Garlic parmesan sheet-pan cod with cauliflower and carrots	天板で焼くガーリックパルメザンのタラ、カリフラワーとにんじん
+Italian sheet-pan tofu with cauliflower and carrots	天板で焼くイタリアン風豆腐、カリフラワーとにんじん
+Cajun sheet-pan chickpea with cauliflower and carrots	天板で焼くケイジャンひよこ豆、カリフラワーとにんじん
+Garlic chicken stir-fry	チキンのガーリック炒め
+Garlic chicken thigh stir-fry	鶏もものガーリック炒め
+Garlic steak stir-fry	ステーキのガーリック炒め
+Garlic pork stir-fry	豚肉のガーリック炒め
+Garlic shrimp stir-fry	エビのガーリック炒め
+Garlic tofu stir-fry	豆腐のガーリック炒め
+Garlic tempeh stir-fry	テンペのガーリック炒め
+Garlic beef stir-fry	牛肉のガーリック炒め
+Garlic salmon stir-fry	サーモンのガーリック炒め
+Sweet chili chicken stir-fry	チキンのスイートチリ炒め
+Sweet chili steak stir-fry	ステーキのスイートチリ炒め
+Sweet chili pork stir-fry	豚肉のスイートチリ炒め
+Sweet chili shrimp stir-fry	エビのスイートチリ炒め
+Sweet chili tofu stir-fry	豆腐のスイートチリ炒め
+Sweet chili tempeh stir-fry	テンペのスイートチリ炒め
+Sweet chili beef stir-fry	牛肉のスイートチリ炒め
+Sweet chili salmon stir-fry	サーモンのスイートチリ炒め
+Black pepper chicken stir-fry	チキンの黒こしょう炒め
+Black pepper chicken thigh stir-fry	鶏ももの黒こしょう炒め
+Black pepper steak stir-fry	ステーキの黒こしょう炒め
+Black pepper shrimp stir-fry	エビの黒こしょう炒め
+Black pepper tofu stir-fry	豆腐の黒こしょう炒め
+Black pepper tempeh stir-fry	テンペの黒こしょう炒め
+Black pepper beef stir-fry	牛肉の黒こしょう炒め
+Black pepper salmon stir-fry	サーモンの黒こしょう炒め
+Kung pao chicken stir-fry	チキンのカンパオ炒め
+Kung pao chicken thigh stir-fry	鶏もものカンパオ炒め
+Kung pao steak stir-fry	ステーキのカンパオ炒め
+Kung pao pork stir-fry	豚肉のカンパオ炒め
+Kung pao shrimp stir-fry	エビのカンパオ炒め
+Kung pao tempeh stir-fry	テンペのカンパオ炒め
+Kung pao beef stir-fry	牛肉のカンパオ炒め
+Cashew chicken stir-fry	チキンのカシューナッツ炒め
+Cashew chicken thigh stir-fry	鶏もものカシューナッツ炒め
+Cashew steak stir-fry	ステーキのカシューナッツ炒め
+Cashew pork stir-fry	豚肉のカシューナッツ炒め
+Cashew shrimp stir-fry	エビのカシューナッツ炒め
+Cashew tofu stir-fry	豆腐のカシューナッツ炒め
+Cashew tempeh stir-fry	テンペのカシューナッツ炒め
+Szechuan chicken stir-fry	チキンの四川風炒め
+Szechuan steak stir-fry	ステーキの四川風炒め
+Szechuan pork stir-fry	豚肉の四川風炒め
+Szechuan shrimp stir-fry	エビの四川風炒め
+Szechuan tofu stir-fry	豆腐の四川風炒め
+Szechuan tempeh stir-fry	テンペの四川風炒め
+Szechuan beef stir-fry	牛肉の四川風炒め
+Ginger scallion chicken stir-fry	チキンの生姜ねぎ炒め
+Ginger scallion chicken thigh stir-fry	鶏ももの生姜ねぎ炒め
+Ginger scallion steak stir-fry	ステーキの生姜ねぎ炒め
+Ginger scallion pork stir-fry	豚肉の生姜ねぎ炒め
+Ginger scallion tofu stir-fry	豆腐の生姜ねぎ炒め
+Ginger scallion tempeh stir-fry	テンペの生姜ねぎ炒め
+Ginger scallion beef stir-fry	牛肉の生姜ねぎ炒め
+Ginger scallion salmon stir-fry	サーモンの生姜ねぎ炒め
+Lighter orange chicken stir-fry	ヘルシーなオレンジチキン炒め
+Lighter orange chicken thigh stir-fry	ヘルシーなオレンジ風味の鶏もも炒め
+Lighter orange steak stir-fry	ヘルシーなオレンジ風味のステーキ炒め
+Lighter orange pork stir-fry	ヘルシーなオレンジ風味の豚肉炒め
+Lighter orange shrimp stir-fry	ヘルシーなオレンジ風味のエビ炒め
+Lighter orange tofu stir-fry	ヘルシーなオレンジ風味の豆腐炒め
+Hearty chicken and green bean vegetable soup	チキンといんげんの具だくさん野菜スープ
+Chicken thigh vegetable soup	鶏ももの野菜スープ
+Turkey vegetable soup	ターキーの野菜スープ
+Beef vegetable soup	牛肉の野菜スープ
+Tofu vegetable soup	豆腐の野菜スープ
+Chickpea vegetable soup	ひよこ豆の野菜スープ
+Lentil vegetable soup	レンズ豆の野菜スープ
+Black bean vegetable soup	黒豆の野菜スープ
+Fire-roasted chicken tortilla soup	直火焼きトマトのチキントルティーヤスープ
+Turkey tortilla soup	ターキートルティーヤスープ
+Shrimp tortilla soup	エビのトルティーヤスープ
+Black bean tortilla soup	黒豆のトルティーヤスープ
+Cod tortilla soup	タラのトルティーヤスープ
+Chicken white bean and kale soup	チキンと白いんげん豆、ケールのスープ
+Chicken thigh white bean and kale soup	鶏ももと白いんげん豆、ケールのスープ
+Turkey white bean and kale soup	ターキーと白いんげん豆、ケールのスープ
+Beef white bean and kale soup	牛肉と白いんげん豆、ケールのスープ
+Tofu white bean and kale soup	豆腐と白いんげん豆、ケールのスープ
+Chicken thigh coconut curry soup	鶏もものココナッツカレースープ
+Shrimp coconut curry soup	エビのココナッツカレースープ
+Tofu coconut curry soup	豆腐のココナッツカレースープ
+Chickpea coconut curry soup	ひよこ豆のココナッツカレースープ
+Lentil coconut curry soup	レンズ豆のココナッツカレースープ
+Cod coconut curry soup	タラのココナッツカレースープ
+Chicken miso ginger noodle soup	チキンの味噌生姜ヌードルスープ
+Chicken thigh miso ginger noodle soup	鶏ももの味噌生姜ヌードルスープ
+Shrimp miso ginger noodle soup	エビの味噌生姜ヌードルスープ
+Chicken tomato and pepper soup	チキンとトマト、パプリカのスープ
+Turkey tomato and pepper soup	ターキーとトマト、パプリカのスープ
+Beef tomato and pepper soup	牛肉とトマト、パプリカのスープ
+Shrimp tomato and pepper soup	エビとトマト、パプリカのスープ
+Tofu tomato and pepper soup	豆腐とトマト、パプリカのスープ
+Chickpea tomato and pepper soup	ひよこ豆とトマト、パプリカのスープ
+Lentil tomato and pepper soup	レンズ豆とトマト、パプリカのスープ
+Black bean tomato and pepper soup	黒豆とトマト、パプリカのスープ
+Chicken lemon orzo soup	チキンのレモンオルゾスープ
+Chickpea lemon orzo soup	ひよこ豆のレモンオルゾスープ
+Lentil lemon orzo soup	レンズ豆のレモンオルゾスープ
+Chicken chili	チキンチリ
+Chicken thigh chili	鶏もものチリ
+Turkey chili	ターキーチリ
+Beef chili	ビーフチリ
+Chickpea chili	ひよこ豆のチリ
+Lentil chili	レンズ豆のチリ
+Lighter Caesar salad with chicken	ヘルシーなシーザーサラダ（チキン）
+Lighter Caesar salad with salmon	ヘルシーなシーザーサラダ（サーモン）
+Lighter Caesar salad with shrimp	ヘルシーなシーザーサラダ（エビ）
+Lighter Caesar salad with steak	ヘルシーなシーザーサラダ（ステーキ）
+Lighter Caesar salad with tofu	ヘルシーなシーザーサラダ（豆腐）
+Lighter Caesar salad with chickpea	ヘルシーなシーザーサラダ（ひよこ豆）
+Lighter Caesar salad with chicken thigh	ヘルシーなシーザーサラダ（鶏もも）
+Cobb salad with chicken	コブサラダ（チキン）
+Cobb salad with salmon	コブサラダ（サーモン）
+Cobb salad with shrimp	コブサラダ（エビ）
+Cobb salad with steak	コブサラダ（ステーキ）
+Cobb salad with chicken thigh	コブサラダ（鶏もも）
+Greek salad with salmon	ギリシャ風サラダ（サーモン）
+Greek salad with shrimp	ギリシャ風サラダ（エビ）
+Greek salad with steak	ギリシャ風サラダ（ステーキ）
+Greek salad with tofu	ギリシャ風サラダ（豆腐）
+Greek salad with chickpea	ギリシャ風サラダ（ひよこ豆）
+Greek salad with turkey	ギリシャ風サラダ（ターキー）
+Greek salad with chicken thigh	ギリシャ風サラダ（鶏もも）
+Greek salad with tempeh	ギリシャ風サラダ（テンペ）
+Southwest salad with chicken	サウスウエストサラダ（チキン）
+Southwest salad with shrimp	サウスウエストサラダ（エビ）
+Southwest salad with steak	サウスウエストサラダ（ステーキ）
+Southwest salad with chickpea	サウスウエストサラダ（ひよこ豆）
+Southwest salad with turkey	サウスウエストサラダ（ターキー）
+Southwest salad with chicken thigh	サウスウエストサラダ（鶏もも）
+Southwest salad with tempeh	サウスウエストサラダ（テンペ）
+Asian sesame salad with chicken	アジア風ごまサラダ（チキン）
+Asian sesame salad with shrimp	アジア風ごまサラダ（エビ）
+Asian sesame salad with tofu	アジア風ごまサラダ（豆腐）
+Asian sesame salad with chickpea	アジア風ごまサラダ（ひよこ豆）
+Asian sesame salad with turkey	アジア風ごまサラダ（ターキー）
+Asian sesame salad with chicken thigh	アジア風ごまサラダ（鶏もも）
+Asian sesame salad with tempeh	アジア風ごまサラダ（テンペ）
+Spinach strawberry salad with salmon	ほうれん草といちごのサラダ（サーモン）
+Spinach strawberry salad with shrimp	ほうれん草といちごのサラダ（エビ）
+Spinach strawberry salad with steak	ほうれん草といちごのサラダ（ステーキ）
+Spinach strawberry salad with tofu	ほうれん草といちごのサラダ（豆腐）
+Spinach strawberry salad with chickpea	ほうれん草といちごのサラダ（ひよこ豆）
+Spinach strawberry salad with egg	ほうれん草といちごのサラダ（卵）
+Spinach strawberry salad with tempeh	ほうれん草といちごのサラダ（テンペ）
+Kale apple salad with chicken	ケールとりんごのサラダ（チキン）
+Kale apple salad with salmon	ケールとりんごのサラダ（サーモン）
+Kale apple salad with shrimp	ケールとりんごのサラダ（エビ）
+Kale apple salad with steak	ケールとりんごのサラダ（ステーキ）
+Kale apple salad with chickpea	ケールとりんごのサラダ（ひよこ豆）
+Kale apple salad with egg	ケールとりんごのサラダ（卵）
+Kale apple salad with chicken thigh	ケールとりんごのサラダ（鶏もも）
+Kale apple salad with tempeh	ケールとりんごのサラダ（テンペ）
+Harvest salad with chicken	ハーベストサラダ（チキン）
+Harvest salad with salmon	ハーベストサラダ（サーモン）
+Harvest salad with steak	ハーベストサラダ（ステーキ）
+Harvest salad with tofu	ハーベストサラダ（豆腐）
+Harvest salad with chickpea	ハーベストサラダ（ひよこ豆）
+Harvest salad with egg	ハーベストサラダ（卵）
+Harvest salad with chicken thigh	ハーベストサラダ（鶏もも）
+Chicken club wraps	チキンクラブラップ
+Turkey club wraps	ターキークラブラップ
+Steak club wraps	ステーキクラブラップ
+Chicken hummus veggie wraps	チキンとフムスの野菜ラップ
+Turkey hummus veggie wraps	ターキーとフムスの野菜ラップ
+Steak hummus veggie wraps	ステーキとフムスの野菜ラップ
+Salmon hummus veggie wraps	サーモンとフムスの野菜ラップ
+Tofu hummus veggie wraps	豆腐とフムスの野菜ラップ
+Chickpea hummus veggie wraps	ひよこ豆とフムスの野菜ラップ
+Shrimp hummus veggie wraps	エビとフムスの野菜ラップ
+Egg hummus veggie wraps	卵とフムスの野菜ラップ
+Chicken ranch wraps	チキンのランチラップ
+Turkey ranch wraps	ターキーのランチラップ
+Steak ranch wraps	ステーキのランチラップ
+Chickpea ranch wraps	ひよこ豆のランチラップ
+Shrimp ranch wraps	エビのランチラップ
+Egg ranch wraps	卵のランチラップ
+Chicken Greek pitas	チキンのギリシャ風ピタ
+Steak Greek pitas	ステーキのギリシャ風ピタ
+Salmon Greek pitas	サーモンのギリシャ風ピタ
+Tofu Greek pitas	豆腐のギリシャ風ピタ
+Chickpea Greek pitas	ひよこ豆のギリシャ風ピタ
+Shrimp Greek pitas	エビのギリシャ風ピタ
+Egg Greek pitas	卵のギリシャ風ピタ
+Chicken pesto sandwiches	チキンのジェノベーゼサンド
+Steak pesto sandwiches	ステーキのジェノベーゼサンド
+Tofu pesto sandwiches	豆腐のジェノベーゼサンド
+Chickpea pesto sandwiches	ひよこ豆のジェノベーゼサンド
+Shrimp pesto sandwiches	エビのジェノベーゼサンド
+Chicken lettuce wraps	チキンのレタス包み
+Turkey lettuce wraps	ターキーのレタス包み
+Steak lettuce wraps	ステーキのレタス包み
+Salmon lettuce wraps	サーモンのレタス包み
+Tofu lettuce wraps	豆腐のレタス包み
+Shrimp lettuce wraps	エビのレタス包み
+Blueberry peanut butter oatmeal	ブルーベリーとピーナッツバターのオートミール
+Blueberry peanut butter overnight oats	ブルーベリーとピーナッツバターのオーバーナイトオーツ
+Blueberry almond overnight oats	ブルーベリーとアーモンドのオーバーナイトオーツ
+Blueberry Greek yogurt overnight oats	ブルーベリーとギリシャヨーグルトのオーバーナイトオーツ
+Blueberry protein overnight oats	ブルーベリーのプロテインオーバーナイトオーツ
+Blueberry walnut overnight oats	ブルーベリーとくるみのオーバーナイトオーツ
+Blueberry chia overnight oats	ブルーベリーとチアのオーバーナイトオーツ
+Banana peanut butter overnight oats	バナナとピーナッツバターのオーバーナイトオーツ
+Banana almond overnight oats	バナナとアーモンドのオーバーナイトオーツ
+Banana Greek yogurt overnight oats	バナナとギリシャヨーグルトのオーバーナイトオーツ
+Banana protein overnight oats	バナナのプロテインオーバーナイトオーツ
+Banana walnut overnight oats	バナナとくるみのオーバーナイトオーツ
+Banana chia overnight oats	バナナとチアのオーバーナイトオーツ
+Apple cinnamon peanut butter overnight oats	りんごシナモンとピーナッツバターのオーバーナイトオーツ
+Apple cinnamon almond overnight oats	りんごシナモンとアーモンドのオーバーナイトオーツ
+Apple cinnamon Greek yogurt overnight oats	りんごシナモンとギリシャヨーグルトのオーバーナイトオーツ
+Apple cinnamon protein overnight oats	りんごシナモンのプロテインオーバーナイトオーツ
+Apple cinnamon walnut overnight oats	りんごシナモンとくるみのオーバーナイトオーツ
+Apple cinnamon chia overnight oats	りんごシナモンとチアのオーバーナイトオーツ
+Strawberry peanut butter overnight oats	いちごとピーナッツバターのオーバーナイトオーツ
+Strawberry almond overnight oats	いちごとアーモンドのオーバーナイトオーツ
+Strawberry Greek yogurt overnight oats	いちごとギリシャヨーグルトのオーバーナイトオーツ
+Strawberry protein overnight oats	いちごのプロテインオーバーナイトオーツ
+Strawberry walnut overnight oats	いちごとくるみのオーバーナイトオーツ
+Strawberry chia overnight oats	いちごとチアのオーバーナイトオーツ
+Peach peanut butter overnight oats	桃とピーナッツバターのオーバーナイトオーツ
+Peach almond overnight oats	桃とアーモンドのオーバーナイトオーツ
+Peach Greek yogurt overnight oats	桃とギリシャヨーグルトのオーバーナイトオーツ
+Peach protein overnight oats	桃のプロテインオーバーナイトオーツ
+Peach walnut overnight oats	桃とくるみのオーバーナイトオーツ
+Peach chia overnight oats	桃とチアのオーバーナイトオーツ
+Raspberry peanut butter oatmeal	ラズベリーとピーナッツバターのオートミール
+Raspberry almond oatmeal	ラズベリーとアーモンドのオートミール
+Raspberry Greek yogurt oatmeal	ラズベリーとギリシャヨーグルトのオートミール
+Raspberry protein oatmeal	ラズベリーのプロテインオートミール
+Raspberry walnut oatmeal	ラズベリーとくるみのオートミール
+Raspberry chia oatmeal	ラズベリーとチアのオートミール
+Cherry peanut butter oatmeal	さくらんぼとピーナッツバターのオートミール
+Cherry almond oatmeal	さくらんぼとアーモンドのオートミール
+Cherry Greek yogurt oatmeal	さくらんぼとギリシャヨーグルトのオートミール
+Cherry protein oatmeal	さくらんぼのプロテインオートミール
+Cherry walnut oatmeal	さくらんぼとくるみのオートミール
+Cherry chia oatmeal	さくらんぼとチアのオートミール
+Mango peanut butter oatmeal	マンゴーとピーナッツバターのオートミール
+Mango almond oatmeal	マンゴーとアーモンドのオートミール
+Mango Greek yogurt oatmeal	マンゴーとギリシャヨーグルトのオートミール
+Mango protein oatmeal	マンゴーのプロテインオートミール
+Mango walnut oatmeal	マンゴーとくるみのオートミール
+Mango chia oatmeal	マンゴーとチアのオートミール
+Pumpkin spice peanut butter oatmeal	パンプキンスパイスとピーナッツバターのオートミール
+Pumpkin spice almond oatmeal	パンプキンスパイスとアーモンドのオートミール
+Pumpkin spice Greek yogurt oatmeal	パンプキンスパイスとギリシャヨーグルトのオートミール
+Pumpkin spice protein oatmeal	パンプキンスパイスのプロテインオートミール
+Pumpkin spice walnut oatmeal	パンプキンスパイスとくるみのオートミール
+Pumpkin spice chia oatmeal	パンプキンスパイスとチアのオートミール
+Pear ginger peanut butter oatmeal	洋なし生姜とピーナッツバターのオートミール
+Pear ginger almond oatmeal	洋なし生姜とアーモンドのオートミール
+Pear ginger Greek yogurt oatmeal	洋なし生姜とギリシャヨーグルトのオートミール
+Pear ginger protein oatmeal	洋なし生姜のプロテインオートミール
+Pear ginger walnut oatmeal	洋なし生姜とくるみのオートミール
+Pear ginger chia oatmeal	洋なし生姜とチアのオートミール
+Mixed berry protein shake	ミックスベリープロテインシェイク
+Mixed berry yogurt smoothie	ミックスベリーのヨーグルトスムージー
+Mixed berry soy smoothie	ミックスベリーの豆乳スムージー
+Mixed berry kefir smoothie	ミックスベリーのケフィアスムージー
+Tropical protein shake	トロピカルプロテインシェイク
+Tropical yogurt smoothie	トロピカルヨーグルトスムージー
+Tropical soy smoothie	トロピカル豆乳スムージー
+Tropical kefir smoothie	トロピカルケフィアスムージー
+Peanut butter banana protein shake	ピーナッツバターバナナプロテインシェイク
+Peanut butter banana yogurt smoothie	ピーナッツバターバナナのヨーグルトスムージー
+Peanut butter banana soy smoothie	ピーナッツバターバナナの豆乳スムージー
+Peanut butter banana kefir smoothie	ピーナッツバターバナナのケフィアスムージー
+Chocolate cherry protein shake	チョコチェリープロテインシェイク
+Chocolate cherry yogurt smoothie	チョコチェリーのヨーグルトスムージー
+Chocolate cherry soy smoothie	チョコチェリーの豆乳スムージー
+Chocolate cherry kefir smoothie	チョコチェリーのケフィアスムージー
+Green protein shake	グリーンプロテインシェイク
+Green yogurt smoothie	グリーンヨーグルトスムージー
+Green soy smoothie	グリーン豆乳スムージー
+Green kefir smoothie	グリーンケフィアスムージー
+Strawberry banana protein shake	いちごバナナプロテインシェイク
+Strawberry banana yogurt smoothie	いちごバナナのヨーグルトスムージー
+Strawberry banana soy smoothie	いちごバナナの豆乳スムージー
+Strawberry banana kefir smoothie	いちごバナナのケフィアスムージー
+Peach pie protein shake	ピーチパイプロテインシェイク
+Peach pie yogurt smoothie	ピーチパイのヨーグルトスムージー
+Peach pie soy smoothie	ピーチパイの豆乳スムージー
+Peach pie kefir smoothie	ピーチパイのケフィアスムージー
+Mocha protein shake	モカプロテインシェイク
+Mocha yogurt smoothie	モカヨーグルトスムージー
+Mocha soy smoothie	モカ豆乳スムージー
+Mocha kefir smoothie	モカケフィアスムージー
+Blueberry muffin protein shake	ブルーベリーマフィン風プロテインシェイク
+Blueberry muffin yogurt smoothie	ブルーベリーマフィン風ヨーグルトスムージー
+Blueberry muffin soy smoothie	ブルーベリーマフィン風豆乳スムージー
+Blueberry muffin kefir smoothie	ブルーベリーマフィン風ケフィアスムージー
+Pumpkin pie protein shake	パンプキンパイ風プロテインシェイク
+Pumpkin pie yogurt smoothie	パンプキンパイ風ヨーグルトスムージー
+Pumpkin pie soy smoothie	パンプキンパイ風豆乳スムージー
+Pumpkin pie kefir smoothie	パンプキンパイ風ケフィアスムージー
+Spinach feta omelet	ほうれん草とフェタのオムレツ
+Spinach feta egg scramble	ほうれん草とフェタのスクランブルエッグ
+Spinach feta egg white muffins	ほうれん草とフェタの卵白マフィン
+Denver omelet	デンバーオムレツ
+Denver egg scramble	デンバー風スクランブルエッグ
+Denver egg muffins	デンバー風エッグマフィン
+Mushroom Swiss omelet	マッシュルームとスイスチーズのオムレツ
+Mushroom Swiss egg scramble	マッシュルームとスイスチーズのスクランブルエッグ
+Mushroom Swiss egg muffins	マッシュルームとスイスチーズのエッグマフィン
+Caprese omelet	カプレーゼオムレツ
+Caprese egg scramble	カプレーゼ風スクランブルエッグ
+Caprese egg muffins	カプレーゼ風エッグマフィン
+Garden veggie omelet	ガーデン野菜のオムレツ
+Garden veggie egg scramble	ガーデン野菜のスクランブルエッグ
+Garden veggie egg muffins	ガーデン野菜のエッグマフィン
+Chicken sausage and pepper omelet	チキンソーセージとパプリカのオムレツ
+Chicken sausage and pepper egg scramble	チキンソーセージとパプリカのスクランブルエッグ
+Chicken sausage and pepper egg muffins	チキンソーセージとパプリカのエッグマフィン
+Smoked salmon dill omelet	スモークサーモンとディルのオムレツ
+Smoked salmon dill egg scramble	スモークサーモンとディルのスクランブルエッグ
+Smoked salmon dill egg muffins	スモークサーモンとディルのエッグマフィン
+Broccoli cheddar omelet	ブロッコリーとチェダーのオムレツ
+Broccoli cheddar egg scramble	ブロッコリーとチェダーのスクランブルエッグ
+Broccoli cheddar egg muffins	ブロッコリーとチェダーのエッグマフィン
+Southwest omelet	サウスウエストオムレツ
+Southwest egg scramble	サウスウエスト風スクランブルエッグ
+Southwest egg muffins	サウスウエスト風エッグマフィン
+Kale and goat cheese omelet	ケールとゴートチーズのオムレツ
+Kale and goat cheese egg scramble	ケールとゴートチーズのスクランブルエッグ
+Kale and goat cheese egg muffins	ケールとゴートチーズのエッグマフィン
+Turkey bacon and tomato omelet	ターキーベーコンとトマトのオムレツ
+Turkey bacon and tomato egg scramble	ターキーベーコンとトマトのスクランブルエッグ
+Turkey bacon and tomato egg muffins	ターキーベーコンとトマトのエッグマフィン
+Asparagus and parmesan omelet	アスパラガスとパルメザンのオムレツ
+Asparagus and parmesan egg scramble	アスパラガスとパルメザンのスクランブルエッグ
+Asparagus and parmesan egg muffins	アスパラガスとパルメザンのエッグマフィン
+Sourdough avocado and egg toast	サワードウのアボカドエッグトースト
+Ricotta berry toast	リコッタとベリーのトースト
+Peanut butter banana toast	ピーナッツバターバナナトースト
+Smoked salmon toast	スモークサーモントースト
+Cottage cheese tomato toast	カッテージチーズとトマトのトースト
+Hummus cucumber toast	フムスときゅうりのトースト
+Almond butter apple toast	アーモンドバターとりんごのトースト
+Egg and cheese toast	卵とチーズのトースト
+Smashed bean and avocado toast	つぶし豆とアボカドのトースト
+Tuna avocado toast	ツナとアボカドのトースト
+Caprese toast	カプレーゼトースト
+Garlic mushroom toast	ガーリックマッシュルームトースト
+Berry yogurt parfait	ベリーのヨーグルトパフェ
+Berry yogurt chia bowl	ベリーのヨーグルトチアボウル
+Tropical yogurt parfait	トロピカルヨーグルトパフェ
+Tropical yogurt chia bowl	トロピカルヨーグルトチアボウル
+Apple pie yogurt parfait	アップルパイ風ヨーグルトパフェ
+Apple pie yogurt chia bowl	アップルパイ風ヨーグルトチアボウル
+PB&J yogurt parfait	PB&Jヨーグルトパフェ
+PB&J yogurt chia bowl	PB&Jヨーグルトチアボウル
+Chocolate cherry yogurt parfait	チョコチェリーのヨーグルトパフェ
+Chocolate cherry yogurt chia bowl	チョコチェリーのヨーグルトチアボウル
+Lemon blueberry yogurt parfait	レモンブルーベリーのヨーグルトパフェ
+Lemon blueberry yogurt chia bowl	レモンブルーベリーのヨーグルトチアボウル
+Banana nut yogurt parfait	バナナナッツのヨーグルトパフェ
+Banana nut yogurt chia bowl	バナナナッツのヨーグルトチアボウル
+Peach cobbler yogurt parfait	ピーチコブラー風ヨーグルトパフェ
+Peach cobbler yogurt chia bowl	ピーチコブラー風ヨーグルトチアボウル
+Peanut butter chocolate chip energy bites	ピーナッツバターチョコチップのエナジーボール
+Coconut almond energy bites	ココナッツアーモンドのエナジーボール
+Oatmeal raisin energy bites	オートミールレーズンのエナジーボール
+Lemon cashew energy bites	レモンカシューのエナジーボール
+Brownie energy bites	ブラウニー風エナジーボール
+PB&J energy bites	PB&Jエナジーボール
+Gingerbread energy bites	ジンジャーブレッド風エナジーボール
+Matcha energy bites	抹茶エナジーボール
+Classic hummus with veggies	定番フムスと野菜
+Roasted red pepper hummus with veggies	焼きパプリカのフムスと野菜
+Roasted garlic hummus with veggies	ローストガーリックのフムスと野菜
+Beet hummus with veggies	ビーツのフムスと野菜
+Jalapeño cilantro hummus with veggies	ハラペーニョとパクチーのフムスと野菜
+Sun-dried tomato hummus with veggies	ドライトマトのフムスと野菜
+Edamame hummus with veggies	枝豆のフムスと野菜
+White bean rosemary dip with veggies	白いんげん豆とローズマリーのディップと野菜
+Ham and cheese roll-ups	ハムとチーズのロールアップ
+Cottage cheese cucumber cups	カッテージチーズのきゅうりカップ
+Cinnamon yogurt dip with apple	シナモンヨーグルトディップとりんご
+Peanut butter celery with raisins	ピーナッツバターセロリ、レーズンのせ
+Caprese skewers	カプレーゼ串
+Pear with gouda	洋なしとゴーダ
+Chili-lime edamame	チリライム枝豆
+Turkey pickle roll-ups	ターキーとピクルスのロールアップ
+Dark chocolate and almonds	ダークチョコとアーモンド
+Apple and cheddar	りんごとチェダー
+Tuna salad on whole-grain crackers	ツナサラダの全粒粉クラッカーのせ
+Cottage cheese with peaches	カッテージチーズと桃
+Peanut butter yogurt bowl	ピーナッツバターヨーグルトボウル
+Rosemary roasted almonds	ローズマリー風味のローストアーモンド
+Frozen banana peanut butter bites	冷凍バナナのピーナッツバターバイツ
+Seaweed snacks and edamame	韓国のりスナックと枝豆
+Oatmeal raisin cookies	オートミールレーズンクッキー
+Snickerdoodle cookies	スニッカードゥードル
+Peanut butter cookies	ピーナッツバタークッキー
+Double chocolate cookies	ダブルチョコクッキー
+White chocolate macadamia cookies	ホワイトチョコマカダミアクッキー
+Frosted sugar cookies	アイシングシュガークッキー
+M&M cookies	M&Mクッキー
+Chewy ginger molasses cookies	しっとりジンジャーモラセスクッキー
+Bakery-style blueberry muffins	ベーカリー風ブルーベリーマフィン
+Bakery-style chocolate chip muffins	ベーカリー風チョコチップマフィン
+Bakery-style banana nut muffins	ベーカリー風バナナナッツマフィン
+Bakery-style lemon poppy seed muffins	ベーカリー風レモンポピーシードマフィン
+Bakery-style cinnamon crumb muffins	ベーカリー風シナモンクランブルマフィン
+Bakery-style pumpkin spice muffins	ベーカリー風パンプキンスパイスマフィン
+Bakery-style double chocolate muffins	ベーカリー風ダブルチョコマフィン
+Bakery-style apple cinnamon muffins	ベーカリー風アップルシナモンマフィン
+Margherita pizza	マルゲリータピザ
+Supreme pizza	スプリームピザ
+BBQ chicken pizza	BBQチキンピザ
+Buffalo chicken pizza	バッファローチキンピザ
+Hawaiian pizza	ハワイアンピザ
+White garlic pizza	ホワイトガーリックピザ
+Meat lover's pizza	ミートラバーズピザ
+Veggie pizza	ベジタブルピザ
+Bacon cheeseburgers	ベーコンチーズバーガー
+Mushroom Swiss burgers	マッシュルームスイスバーガー
+BBQ onion ring burgers	BBQオニオンリングバーガー
+Patty melts	パティメルト
+Double smash burgers	ダブルスマッシュバーガー
+Jalapeño pepper jack burgers	ハラペーニョとペッパージャックのバーガー
+Vanilla milkshake	バニラミルクシェイク
+Strawberry milkshake	いちごミルクシェイク
+Cookies and cream milkshake	クッキー＆クリームミルクシェイク
+Peanut butter milkshake	ピーナッツバターミルクシェイク
+Mint chocolate chip milkshake	ミントチョコチップミルクシェイク
+Salted caramel milkshake	塩キャラメルミルクシェイク
+Lemon bars	レモンバー
+Classic cheesecake	定番チーズケーキ
+Peach cobbler	ピーチコブラー
+Rice crispy treats	ライスクリスピートリート
+Tres leches cake	トレスレチェケーキ
+Baked churro bites	焼きチュロスバイツ
+Homemade chocolate pudding	手作りチョコプリン
+Strawberry shortcake	いちごのショートケーキ
+Carrot cake with cream cheese frosting	クリームチーズフロスティングのキャロットケーキ
+S’mores bars	スモアバー
+Takeout-style pork fried rice	テイクアウト風ポークチャーハン
+General Tso’s chicken	左宗棠鶏（General Tso’s chicken）
+Loaded bacon cheese fries	ベーコンチーズのせフライドポテト
+Classic cheese quesadilla	定番チーズケサディーヤ
+Classic sloppy joes	定番スロッピージョー
+Homemade corn dogs	手作りアメリカンドッグ
+Chicken Alfredo pasta bake	チキンアルフレドのパスタグラタン
+Chicken pot pie	チキンポットパイ
+Meatloaf with mashed potatoes	ミートローフとマッシュポテト
+Shepherd’s pie	シェパーズパイ
+Pancakes with bacon and eggs	パンケーキとベーコン、卵
+Sausage egg and cheese biscuit	ソーセージエッグチーズビスケット
+Fried buffalo wings with blue cheese	バッファローウィングのブルーチーズ添え
+Chicken nachos supreme	チキンナチョス・スプリーム
+Mozzarella pesto grilled cheese	モッツァレラとジェノベーゼのグリルドチーズサンド
+French dip sandwiches	フレンチディップサンド
+plain nonfat Greek yogurt	無脂肪プレーンギリシャヨーグルト
+mixed berries	ミックスベリー
+granola	グラノーラ
+honey	はちみつ
+eggs	卵
+liquid egg whites	液状卵白
+baby spinach	ベビーほうれん草
+bell pepper	パプリカ
+olive oil	オリーブオイル
+whole-grain bread	全粒粉パン
+salt and pepper	塩、こしょう
+rolled oats	ロールドオーツ
+skim milk	スキムミルク
+plain Greek yogurt	プレーンギリシャヨーグルト
+chia seeds	チアシード
+banana	バナナ
+cinnamon	シナモン
+ripe banana	熟したバナナ
+low-fat cottage cheese	低脂肪カッテージチーズ
+baking powder	ベーキングパウダー
+cooking spray	クッキングスプレー
+whole-wheat tortillas	全粒粉トルティーヤ
+black beans	黒豆
+shredded cheddar	シュレッドチェダー
+salsa	サルサ
+unsweetened almond milk	無糖アーモンドミルク
+frozen banana	冷凍バナナ
+peanut butter	ピーナッツバター
+crumbled feta	フェタチーズ（くずし）
+milk	牛乳
+cherry tomatoes	ミニトマト
+cucumber	きゅうり
+everything bagel seasoning	エブリシングベーグルシーズニング
+avocado	アボカド
+red pepper flakes	唐辛子フレーク
+lemon juice	レモン汁
+unsweetened soy milk	無調整豆乳
+maple syrup	メープルシロップ
+vanilla extract	バニラエキストラクト
+extra-firm tofu	木綿豆腐（固め）
+turmeric	ターメリック
+ripe bananas	熟したバナナ
+blueberries	ブルーベリー
+93% lean ground turkey	ターキーひき肉（赤身93%）
+medium sweet potatoes	さつまいも（中）
+onion	玉ねぎ
+smoked paprika	スモークパプリカ
+crushed tomatoes	クラッシュトマト
+garlic	にんにく
+ground cumin	クミンパウダー
+paprika	パプリカパウダー
+whey or plant protein powder	ホエイまたは植物性プロテインパウダー
+frozen mixed berries	冷凍ミックスベリー
+corn tortillas	コーントルティーヤ
+cilantro	パクチー
+apple	りんご
+chopped walnuts	刻みくるみ
+whole-wheat bagel thin	全粒粉ベーグルシン
+light cream cheese	ライトクリームチーズ
+smoked salmon	スモークサーモン
+capers	ケッパー
+mushrooms	マッシュルーム
+whole-wheat tortilla	全粒粉トルティーヤ
+chicken breast	鶏むね肉
+quinoa	キヌア
+broccoli	ブロッコリー
+bell peppers	パプリカ
+red onion	紫玉ねぎ
+lemon	レモン
+garlic powder	ガーリックパウダー
+sliced turkey breast	ターキーブレスト（スライス）
+hummus	フムス
+tomato	トマト
+tuna in water	ツナ缶（水煮）
+light mayo	ライトマヨネーズ
+celery	セロリ
+lettuce	レタス
+dry lentils	乾燥レンズ豆
+carrots	にんじん
+diced tomatoes	カットトマト
+low-sodium vegetable broth	減塩野菜ブロス
+chickpeas	ひよこ豆
+dried oregano	乾燥オレガノ
+brown rice	玄米
+frozen corn	冷凍コーン
+romaine lettuce	ロメインレタス
+lime	ライム
+taco seasoning	タコスシーズニング
+ground chicken	鶏ひき肉
+water chestnuts	くわい
+green onions	青ねぎ
+grated ginger	おろし生姜
+low-sodium soy sauce	減塩醤油
+hoisin sauce	海鮮醤
+sesame oil	ごま油
+butter lettuce	バターレタス
+red bell pepper	赤パプリカ
+limes	ライム
+white beans	白いんげん豆
+kalamata olives	カラマタオリーブ
+parsley	パセリ
+chopped romaine	刻んだロメインレタス
+grated parmesan	粉チーズ（パルメザン）
+Dijon mustard	ディジョンマスタード
+hard-boiled eggs	ゆで卵
+zucchini	ズッキーニ
+cannellini beans	カネリーニ豆
+small whole-wheat pasta	全粒粉ショートパスタ
+kale	ケール
+Italian seasoning	イタリアンシーズニング
+diced tomatoes with chiles	青唐辛子入りカットトマト
+low-sodium chicken broth	減塩チキンブロス
+chili powder	チリパウダー
+large sweet potato	さつまいも（大）
+tahini	タヒニ
+mixed greens	ミックスリーフ
+balsamic vinegar	バルサミコ酢
+cooked shrimp	ボイルエビ
+whole-wheat rotini	全粒粉ロティーニ
+basil pesto	バジルペースト
+mini mozzarella balls	ミニモッツァレラ
+whole-wheat pita	全粒粉ピタ
+shredded carrot	せん切りにんじん
+hard-boiled egg	ゆで卵
+turkey bacon	ターキーベーコン
+crumbled blue cheese	ブルーチーズ（くずし）
+light vinaigrette	ライトビネグレット
+soba noodles	そば
+shelled edamame	むき枝豆
+carrot	にんじん
+rice vinegar	米酢
+sesame seeds	ごま
+cooked brown rice (cold)	冷めた玄米ご飯
+frozen peas and carrots	冷凍グリーンピースとにんじん
+salmon fillets (5 oz each)	サーモンの切り身（各5 oz）
+baby potatoes	ベビーポテト
+kidney beans	キドニービーンズ
+low-sodium broth	減塩ブロス
+frozen stir-fry vegetables	冷凍炒め用野菜ミックス
+cornstarch	コーンスターチ
+93% lean ground beef	牛ひき肉（赤身93%）
+shredded lettuce	せん切りレタス
+pico de gallo	ピコ・デ・ガヨ
+raw shrimp, peeled	生エビ（殻むき）
+whole-wheat spaghetti	全粒粉スパゲッティ
+boneless skinless chicken thighs	鶏もも肉（骨・皮なし）
+green beans	さやいんげん
+light coconut milk	ライトココナッツミルク
+curry paste	カレーペースト
+broccoli florets	ブロッコリー（小房）
+egg	卵
+whole-wheat breadcrumbs	全粒粉パン粉
+marinara sauce	マリナーラソース
+large spaghetti squash	そうめんかぼちゃ（大）
+lemons	レモン
+cod fillets (6 oz each)	タラの切り身（各6 oz）
+whole-wheat couscous	全粒粉クスクス
+cooked brown rice	玄米ご飯
+shredded mozzarella	シュレッドモッツァレラ
+small whole-wheat tortillas	全粒粉トルティーヤ（小）
+red enchilada sauce	レッドエンチラーダソース
+asparagus	アスパラガス
+dried thyme	乾燥タイム
+flank steak	フランクステーキ
+curry powder	カレー粉
+whole-wheat buns	全粒粉バンズ
+mustard	マスタード
+pork tenderloin	豚ヒレ肉
+apples	りんご
+teriyaki sauce	照り焼きソース
+whole-wheat lasagna noodles	全粒粉ラザニアシート
+part-skim ricotta	リコッタ（部分脱脂）
+dry brown lentils	乾燥ブラウンレンズ豆
+precooked chicken sausages	加熱済みチキンソーセージ
+riced cauliflower	カリフラワーライス
+Cajun seasoning	ケイジャンシーズニング
+rice noodles	ライスヌードル
+shredded cabbage	せん切りキャベツ
+sriracha	シラチャー
+diced green chiles	刻み青唐辛子
+tilapia fillets (6 oz each)	ティラピアの切り身（各6 oz）
+frozen peas	冷凍グリーンピース
+butter	バター
+lemon pepper seasoning	レモンペッパーシーズニング
+sirloin steak	サーロインステーキ
+small sweet potatoes	さつまいも（小）
+coleslaw mix	コールスローミックス
+baby carrots	ベビーキャロット
+ranch seasoning	ランチシーズニング
+cucumber and pepper sticks	きゅうりとパプリカのスティック
+frozen edamame in pods	冷凍さや付き枝豆
+flaky sea salt	フレーク状の海塩
+dill pickle spear	ディルピクルス（スティック）
+ground flaxseed	フラックスシードパウダー
+mini dark chocolate chips	ミニダークチョコチップ
+almond butter	アーモンドバター
+brown rice cakes	玄米ライスケーキ
+black pepper	黒こしょう
+mixed nuts	ミックスナッツ
+raisins	レーズン
+pumpkin seeds	かぼちゃの種
+chocolate protein powder	チョコ味プロテインパウダー
+pear	洋なし
+light string cheese	ライトストリングチーズ
+precooked chicken sausage	加熱済みチキンソーセージ
+lemon wedge	くし切りレモン
+hot sauce	ホットソース
+almond flour	アーモンド粉
+raspberries	ラズベリー
+coconut oil	ココナッツオイル
+red wine vinegar	赤ワインビネガー
+85% lean ground beef	牛ひき肉（赤身85%）
+dill pickles	ディルピクルス
+mayo	マヨネーズ
+cucumbers	きゅうり
+tomatoes	トマト
+shawarma spice	シャワルマスパイス
+fresh herbs (mint, cilantro)	フレッシュハーブ（ミント、パクチー）
+chopped peanuts	刻みピーナッツ
+fish sauce	ナンプラー
+chili	唐辛子
+salmon fillets (6 oz each)	サーモンの切り身（各6 oz）
+cauliflower	カリフラワー
+green olives	グリーンオリーブ
+bone-in pork chops (8 oz each)	骨付きポークチョップ（各8 oz）
+sliced almonds	スライスアーモンド
+coconut aminos or tamari	ココナッツアミノスまたはたまり醤油
+sesame or avocado oil	ごま油またはアボカドオイル
+coconut aminos	ココナッツアミノス
+ground coriander	コリアンダーパウダー
+full-fat coconut milk	ココナッツミルク（全脂肪）
+guacamole	ワカモレ
+fajita seasoning	ファヒータシーズニング
+no-sugar-added marinara	砂糖不使用マリナーラソース
+pine nuts	松の実
+mixed nuts (unsalted)	ミックスナッツ（無塩）
+boneless skinless chicken breast	鶏むね肉（骨・皮なし）
+cod or tilapia fillets	タラまたはティラピアの切り身
+panko breadcrumbs	パン粉（パンコ）
+small corn tortillas	コーントルティーヤ（小）
+mango or 1 cup pico de gallo	マンゴーまたはピコ・デ・ガヨ 1カップ
+cumin	クミン
+corn	とうもろこし
+orange	オレンジ
+oregano	オレガノ
+white onion	白玉ねぎ
+whole-wheat bread	全粒粉パン
+egg whites	卵白
+berries	ベリー
+whole-wheat English muffin	全粒粉イングリッシュマフィン
+cheddar	チェダー
+spinach	ほうれん草
+sweet potato	さつまいも
+cottage cheese	カッテージチーズ
+oat flour	オーツ粉
+vanilla	バニラ
+feta	フェタ
+soy milk	豆乳
+high-fiber tortilla	高食物繊維トルティーヤ
+vanilla protein powder	バニラ味プロテインパウダー
+frozen mango	冷凍マンゴー
+matcha powder	抹茶パウダー
+cream cheese	クリームチーズ
+chives	チャイブ
+cooked chicken breast	加熱済み鶏むね肉
+fresh mozzarella	フレッシュモッツァレラ
+basil	バジル
+balsamic glaze	バルサミコグレーズ
+edamame	枝豆
+sesame dressing	ごまドレッシング
+flour	小麦粉
+whole-wheat pitas	全粒粉ピタ
+tomato slice	トマトのスライス
+vegetable broth	野菜ブロス
+mozzarella	モッツァレラ
+cooked or sushi-grade salmon	加熱済みまたは刺身用サーモン
+cooked rice	炊いたご飯
+soy sauce	醤油
+egg noodles	エッグヌードル
+thyme	タイム
+buffalo sauce	バッファローソース
+high-fiber tortillas	高食物繊維トルティーヤ
+blue cheese crumbles	ブルーチーズ（くずし）
+celery stalk	セロリの茎
+romaine	ロメインレタス
+cooked day-old rice	前日に炊いたご飯
+oil	油
+green or brown lentils	グリーンまたはブラウンレンズ豆
+red pepper	赤パプリカ
+garam masala	ガラムマサラ
+ginger	生姜
+tomato sauce	トマトソース
+marinara	マリナーラ
+salmon fillets	サーモンの切り身
+jasmine rice	ジャスミンライス
+chicken thighs	鶏もも肉
+lo mein or spaghetti noodles	ローメン麺またはスパゲッティ
+mixed stir-fry vegetables	炒め用野菜ミックス
+oyster sauce	オイスターソース
+whole-wheat linguine	全粒粉リングイネ
+lean ground pork	赤身の豚ひき肉
+chili garlic sauce	チリガーリックソース
+enchilada sauce	エンチラーダソース
+pesto	ジェノベーゼソース
+ketchup	ケチャップ
+Worcestershire sauce	ウスターソース
+marsala wine	マルサラワイン
+chicken broth	チキンブロス
+pinto beans	ピントビーンズ
+brown sugar	ブラウンシュガー
+rice	米
+whole-wheat macaroni	全粒粉マカロニ
+cauliflower florets	カリフラワー（小房）
+shredded sharp cheddar	シュレッドシャープチェダー
+chicken wings	手羽先
+salt	塩
+celery and carrot sticks	セロリとにんじんのスティック
+boneless pork chops	ポークチョップ（骨なし）
+cod fillets	タラの切り身
+panko	パンコ
+russet potatoes	ラセットポテト
+pineapple chunks	パイナップル（角切り）
+ground turkey	ターキーひき肉
+spinach, chopped	ほうれん草（刻み）
+tzatziki	ザジキ
+eggplant	なす
+herbes de Provence	エルブ・ド・プロヴァンス
+bean sprouts	もやし
+lime juice	ライム汁
+peanuts	ピーナッツ
+baking soda	重曹
+dark chocolate chips	ダークチョコチップ
+pineapple	パイナップル
+tuna	ツナ
+cocoa powder	ココアパウダー
+air-popped popcorn	ノンオイルポップコーン
+snap peas and carrots	スナップえんどうとにんじん
+small whole-wheat pita	全粒粉ピタ（小）
+strawberries	いちご
+dark chocolate	ダークチョコレート
+frozen bananas	冷凍バナナ
+almond milk	アーモンドミルク
+vanilla Greek yogurt	バニラギリシャヨーグルト
+all-purpose flour	中力粉
+sugar	砂糖
+buttermilk	バターミルク
+melted butter	溶かしバター
+instant yeast	インスタントドライイースト
+warm milk	温かい牛乳
+powdered sugar	粉砂糖
+refrigerated biscuits	冷蔵ビスケット生地
+breakfast sausage	朝食用ソーセージ
+whole milk	牛乳
+plain bagel	プレーンベーグル
+bacon	ベーコン
+American cheese	アメリカンチーズ
+brioche	ブリオッシュ
+chocolate chips	チョコチップ
+whipped cream	ホイップクリーム
+thinly sliced ribeye	薄切りリブアイ
+green pepper	ピーマン
+provolone	プロヴォローネ
+hoagie rolls	ホギーロール
+white bread	食パン
+sourdough	サワードウ
+mayonnaise	マヨネーズ
+chicken tenderloins	鶏ささみ
+frozen french fries	冷凍フライドポテト
+vegetable oil	サラダ油
+honey mustard	ハニーマスタード
+ground beef	牛ひき肉
+tortilla chips	トルティーヤチップス
+refried beans	リフライドビーンズ
+sour cream	サワークリーム
+pickled jalapeños	ハラペーニョの酢漬け
+beef hot dogs	ビーフホットドッグ
+hot dog buns	ホットドッグバンズ
+chili with beans	豆入りチリ
+pizza dough	ピザ生地
+pizza sauce	ピザソース
+pepperoni	ペパロニ
+80/20 ground beef	牛ひき肉（80/20）
+brioche buns	ブリオッシュバンズ
+burger sauce or ketchup	バーガーソースまたはケチャップ
+bone-in chicken pieces	骨付き鶏肉
+elbow macaroni	マカロニ
+fettuccine	フェットチーネ
+heavy cream	生クリーム
+spaghetti	スパゲッティ
+pancetta or bacon	パンチェッタまたはベーコン
+grated pecorino or parmesan	粉チーズ（ペコリーノまたはパルメザン）
+lasagna noodles	ラザニアシート
+Italian sausage	イタリアンソーセージ
+whole-milk ricotta	リコッタ（全乳）
+parmesan	パルメザン
+orange juice	オレンジジュース
+white rice	白米
+chicken breasts	鶏むね肉
+breadcrumbs	パン粉
+baby back ribs	ベビーバックリブ
+large flour tortillas	小麦粉トルティーヤ（大）
+shredded cheese	シュレッドチーズ
+large shrimp	大きめのエビ
+cocktail or tartar sauce	カクテルソースまたはタルタルソース
+hot coffee	ホットコーヒー
+chocolate frosting	チョコレートフロスティング
+pie crusts	パイ生地
+vanilla ice cream	バニラアイスクリーム
+hot fudge	ホットファッジ
+maraschino cherry	マラスキーノチェリー
+chocolate ice cream	チョコレートアイスクリーム
+chocolate syrup	チョコレートシロップ
+mozzarella string cheese sticks	モッツァレラのストリングチーズ
+Italian breadcrumbs	イタリアンパン粉
+popcorn kernels	ポップコーン用のとうもろこし
+coconut or vegetable oil	ココナッツオイルまたはサラダ油
+fine salt	さらさらの塩
+zero-sugar beef jerky	砂糖ゼロのビーフジャーキー
+almonds	アーモンド
+tempeh	テンペ
+farro	ファッロ
+gochujang	コチュジャン
+kimchi	キムチ
+sweet potatoes	さつまいも
+chipotles in adobo	チポトレのアドボソース漬け
+green bell pepper	ピーマン
+snap peas	スナップえんどう
+harissa	ハリッサ
+salsa verde	サルサヴェルデ
+chipotle in adobo	チポトレのアドボソース漬け
+mango	マンゴー
+jalapeño	ハラペーニョ
+avocados	アボカド
+whole-wheat penne	全粒粉ペンネ
+whole-wheat rigatoni	全粒粉リガトーニ
+whole-wheat orzo	全粒粉オルゾ
+whole-wheat fusilli	全粒粉フジッリ
+whole-wheat farfalle	全粒粉ファルファッレ
+tomato paste	トマトペースト
+half-and-half	ハーフ＆ハーフ
+shallot	エシャロット
+roasted red peppers	焼きパプリカ
+cubed butternut squash	角切りバターナッツかぼちゃ
+onions	玉ねぎ
+snow peas	さやえんどう
+sweet chili sauce	スイートチリソース
+green bell peppers	ピーマン
+cracked black pepper	粗挽き黒こしょう
+dried red chilies	乾燥赤唐辛子
+cashews	カシューナッツ
+Szechuan peppercorns	花椒
+baby bok choy	ベビーチンゲン菜
+shiitake mushrooms	しいたけ
+fire-roasted tomatoes	直火焼きトマト
+rosemary	ローズマリー
+red curry paste	レッドカレーペースト
+white miso	白味噌
+bok choy	チンゲン菜
+red bell peppers	赤パプリカ
+orzo	オルゾ
+whole-grain croutons	全粒粉クルトン
+blue cheese	ブルーチーズ
+light ranch	ライトランチドレッシング
+light chipotle ranch	ライトチポトレランチ
+sesame ginger dressing	ごま生姜ドレッシング
+goat cheese	ゴートチーズ
+pecans	ピーカンナッツ
+balsamic vinaigrette	バルサミコビネグレット
+dried cranberries	ドライクランベリー
+sunflower seeds	ひまわりの種
+lemon tahini dressing	レモンタヒニドレッシング
+roasted butternut squash	ローストバターナッツかぼちゃ
+walnuts	くるみ
+apple cider vinaigrette	アップルサイダービネグレット
+arugula	ルッコラ
+apple, diced	りんご（角切り）
+diced peaches	角切り桃
+frozen cherries	冷凍さくらんぼ
+pumpkin puree	かぼちゃピューレ
+pumpkin pie spice	パンプキンパイスパイス
+pear, diced	洋なし（角切り）
+ground ginger	ジンジャーパウダー
+hemp seeds	ヘンプシード
+plain kefir	プレーンケフィア
+frozen pineapple	冷凍パイナップル
+green apple	青りんご
+frozen strawberries	冷凍いちご
+frozen peaches	冷凍桃
+cold coffee	冷たいコーヒー
+frozen blueberries	冷凍ブルーベリー
+diced ham	角切りハム
+chicken sausage link	チキンソーセージ 1本
+fresh dill	フレッシュディル
+chopped kale	刻みケール
+whole-grain sourdough	全粒粉サワードウ
+coconut flakes	ココナッツフレーク
+cherries	さくらんぼ
+cacao nibs	カカオニブ
+lemon zest	レモンの皮
+peaches	桃
+mini chocolate chips	ミニチョコチップ
+cashew butter	カシューナッツバター
+lemon, zested	レモン（皮をすりおろす）
+freeze-dried strawberries	フリーズドライいちご
+molasses	モラセス
+matcha	抹茶
+white chocolate chips	ホワイトチョコチップ
+carrot, cucumber and pepper sticks	にんじん、きゅうり、パプリカのスティック
+roasted garlic	ローストガーリック
+cooked beet	加熱済みビーツ
+sun-dried tomatoes	ドライトマト
+sliced ham	スライスハム
+gouda	ゴーダ
+edamame in pods	さや付き枝豆
+dill pickle spears	ディルピクルス（スティック）
+whole-grain crackers	全粒粉クラッカー
+roasted seaweed	焼きのり
+macadamia nuts	マカダミアナッツ
+vanilla frosting	バニラフロスティング
+sprinkles	スプリンクル
+M&M candies	M&M's
+lemons, zested	レモン（皮をすりおろす）
+poppy seeds	ポピーシード
+apples, diced	りんご（角切り）
+cooked chicken	加熱済み鶏肉
+ham	ハム
+ricotta	リコッタ
+olives	オリーブ
+onion rings	オニオンリング
+rye bread	ライ麦パン
+burger sauce	バーガーソース
+pickles	ピクルス
+jalapeños	ハラペーニョ
+pepper jack	ペッパージャック
+chocolate sandwich cookies	チョコサンドクッキー
+mint extract	ミントエキストラクト
+caramel sauce	キャラメルソース
+flaky salt	フレーク状の塩
+graham cracker crumbs	グラハムクラッカーのくず
+sliced peaches	スライス桃
+crispy rice cereal	ライスシリアル
+marshmallows	マシュマロ
+sweetened condensed milk	加糖練乳
+evaporated milk	エバミルク
+water	水
+cold butter	冷たいバター
+shredded carrots	せん切りにんじん
+mini marshmallows	ミニマシュマロ
+day-old white rice	前日に炊いたご飯
+char siu or cooked pork	チャーシューまたは加熱済み豚肉
+peas and carrots	グリーンピースとにんじん
+shredded Mexican cheese	メキシカンミックスチーズ
+Worcestershire	ウスターソース
+hamburger buns	ハンバーガーバンズ
+hot dogs	ホットドッグ
+cornmeal	コーンミール
+penne	ペンネ
+Alfredo sauce	アルフレドソース
+frozen mixed vegetables	冷凍ミックスベジタブル
+potatoes	じゃがいも
+ground lamb or beef	ラムまたは牛ひき肉
+beef broth	ビーフブロス
+pancake mix	パンケーキミックス
+buttermilk biscuit	バターミルクビスケット
+sausage patty	ソーセージパティ
+blue cheese dressing	ブルーチーズドレッシング
+deli roast beef	デリのローストビーフ
+Sausage, pepper and spinach breakfast bake	ソーセージとパプリカ、ほうれん草の朝食キャセロール
+Chicken sausage and cauliflower hash with eggs	チキンソーセージとカリフラワーのハッシュ、卵添え
+Cajun chicken thigh jambalaya with cauliflower rice	ケイジャン鶏もものジャンバラヤ（カリフラワーライス）
+Unstuffed cabbage roll skillet with turkey	ターキーの崩しロールキャベツのスキレット
+Salsa verde pork with cilantro-lime cauliflower rice	サルサヴェルデポークとパクチーライムのカリフラワーライス
+Crispy tuna cakes with garlic green beans	カリカリツナケーキとガーリックいんげん
+apple cider vinegar	アップルサイダービネガー
+boneless pork shoulder	豚肩肉（骨なし）
+frozen green beans	冷凍さやいんげん
+Philly cheesesteak	フィリーチーズステーキ
+Fettuccine Alfredo	フェットチーネ・アルフレド
+Patty melts	パティメルト
+Winter's Bounty Bowl	ウィンターズ・バウンティボウル
+Esther Choi's Gochujang Honey Chicken Salad	Esther Choiのコチュジャンハニーチキンサラダ
+Esther Choi's Seoul Bowl	Esther Choiのソウルボウル
+Esther Choi's Seoul-ba Noodle Bowl with Tuna	Esther Choiのソウル風ツナヌードルボウル
+Bobby Flay's Citrus & Blue Cheese Salad	Bobby Flayの柑橘とブルーチーズのサラダ
+Maydan’s Fattoush Salad	Maydanのファットゥーシュサラダ
+Blue Cheese & Pecan Salad	ブルーチーズとピーカンナッツのサラダ
+Beet & Goat Cheese Salad	ビーツとゴートチーズのサラダ
+Mandarin Crunch Salad	マンダリンクランチサラダ
+Thai Peanut Salad	タイ風ピーナッツサラダ
+Spicy Salmon Sashimi Salad	スパイシーサーモン刺身サラダ
+Cobb Salad	コブサラダ
+Greek Salad	ギリシャ風サラダ
+Royal Caesar Salad	ロイヤルシーザーサラダ
+Buffalo Salad	バッファローサラダ
+Crispy Rice Bowl	クリスピーライスボウル
+Harvest Bowl	ハーベストボウル
+Royal Roots Bowl	ロイヤルルーツボウル
+Pesto Parm Bowl	ジェノベーゼパルメザンボウル
+Miso Avocado Bowl	味噌アボカドボウル
+Build-Your-Own	自分で組み立てる
+Kids Chicken Tenders	キッズ チキンテンダー
+Kids Mac & Cheese	キッズ マカロニチーズ
+Chocolate Pecan Pie by Four & Twenty Blackbirds	チョコレートピーカンパイ（Four & Twenty Blackbirds）
+Pumpkin Spice Pudding by Magnolia Bakery	パンプキンスパイスプディング（Magnolia Bakery）
+Sea Salt Chocolate Chip Cookie by Hungry Gnome	海塩チョコチップクッキー（Hungry Gnome）
+Dark & White Chocolate Toffee Cookie by Hungry Gnome	ダーク＆ホワイトチョコのトフィークッキー（Hungry Gnome）
+Cookie Butter Chip Cookie by Hungry Gnome	クッキーバターチップクッキー（Hungry Gnome）
+Chocolatier Killer Brownie	ショコラティエ・キラーブラウニー
+Brookie Killer Brownie	ブルッキー・キラーブラウニー
+Banana Pudding Wafer Cookie Bits by Magnolia Bakery	バナナプディング ウエハースクッキー入り（Magnolia Bakery）
+Cookies & Cream Vanilla Pudding by Magnolia Bakery	クッキー＆クリームのバニラプディング（Magnolia Bakery）
+Baked by Melissa's Bite-Size Cupcakes	Baked by Melissaのひと口カップケーキ
+4 Piece Classic Fried Chicken Bucket	定番フライドチキン 4ピースバケツ
+4 Piece Nashville-Style Hot Fried Chicken Bucket	ナッシュビル風ホットフライドチキン 4ピースバケツ
+8 Piece Classic Fried Chicken Bucket	定番フライドチキン 8ピースバケツ
+8 Piece Nashville-Style Hot Fried Chicken Bucket	ナッシュビル風ホットフライドチキン 8ピースバケツ
+Mr. D’s Spicy Chicken Sandwich	Mr. D’sのスパイシーチキンサンド
+Mr. D’s Chicken Sandwich	Mr. D’sのチキンサンド
+Biscuits	ビスケット
+Sweet Potato Fries	さつまいもフライ
+Cornbread	コーンブレッド
+Potato Salad	ポテトサラダ
+Sweet & Savory Beans	甘じょっぱいビーンズ
+Mr. D's Coleslaw	Mr. D'sのコールスロー
+M's Chicken Tenders	M'sのチキンテンダー
+Buffalo Wings	バッファローウィング
+Chica Spice Wings	チカスパイスウィング
+Hot Maple Wings	ホットメープルウィング
+Fries	フライドポテト
+Chica Fries	チカフライ
+Onion Rings	オニオンリング
+Bacon Mac & Cheese	ベーコンマカロニチーズ
+Mac & Greens with Bacon	グリーンとベーコンのマカロニチーズ
+Classic Slaw	定番コールスロー
+Streetbird Slaw	Streetbirdスロー
+Streetbird Sauce	Streetbirdソース
+Buffalo Sauce	バッファローソース
+Soulfire Sauce	ソウルファイアソース
+Brown Sugar BBQ Sauce	ブラウンシュガーBBQソース
+Hot Maple Chile Sauce	ホットメープルチリソース
+Buttermilk Ranch	バターミルクランチ
+Avocado Ranch	アボカドランチ
+Honey Mustard	ハニーマスタード
+Garlic Aioli	ガーリックアイオリ
+Burger Stack (Hold the Cheese)	バーガースタック（チーズ抜き）
+Burger Stack on Gluten-Free Bun	バーガースタック（グルテンフリーバンズ）
+Shroomshire Cheesesteak	シュルームシャー・チーズステーキ
+Korean Cheesesteak	韓国風チーズステーキ
+Turkey Sandwich	ターキーサンドイッチ
+Fred's Fries	Fred'sのフライドポテト
+Old Bay Fries	Old Bayフライドポテト
+Garlic Fries	ガーリックフライドポテト
+Deep River Sea Salt Potato Chips	Deep River 海塩ポテトチップス
+Lil' Fred's Cheeseburger	Lil' Fred'sのチーズバーガー
+3-Piece Garlic Knots	ガーリックノット 3個
+6-Piece Garlic Knots	ガーリックノット 6個
+Mozzarella Sticks	モッツァレラスティック
+Burrata with Tomato Confit	ブッラータとトマトのコンフィ
+House Salad	ハウスサラダ
+Caesar Salad	シーザーサラダ
+Cheese Pizza	チーズピザ
+Pepperoni Pizza	ペパロニピザ
+Vodka Pizza	ウォッカソースピザ
+Tomato Pizza	トマトピザ
+Bianca Pizza	ビアンカピザ
+Primavera Pizza	プリマヴェーラピザ
+Arugula Pizza	ルッコラピザ
+Caprese Pizza	カプレーゼピザ
+Truffle Mushroom Pizza	トリュフマッシュルームピザ
+Hot Honey Sausage Pizza	ホットハニーソーセージピザ
+Calabrian Pizza	カラブリアピザ
+Margherita Pizza	マルゲリータピザ
+Beet Salad with Tahini Yogurt	ビーツサラダ タヒニヨーグルト添え
+JW Chicken with Chimichurri Sauce	JWチキン チミチュリソース
+Roasted Salmon & Chimichurri	ローストサーモンとチミチュリ
+Roasted Sea Bass	スズキのロースト
+Braised Short Rib	ショートリブの煮込み
+Fettuccine with Shrimp & Hazelnut Pesto	エビとヘーゼルナッツジェノベーゼのフェットチーネ
+Orecchiette with Sausage & Mushrooms	ソーセージとマッシュルームのオレキエッテ
+Shrimp & Hazelnut Pesto on Gluten-Free Fusilli	エビとヘーゼルナッツジェノベーゼ（グルテンフリーフジッリ）
+Crispy Parmesan Potatoes	カリカリパルメザンポテト
+Brussels Sprouts with Bacon	芽キャベツとベーコン
+Charred Broccolini	焼きブロッコリーニ
+Pork Egg Rolls	ポークエッグロール
+Scallion Pancake	ねぎ餅
+Pork Dumplings	豚肉餃子
+Chili Crisp Wings	ラー油ウィング
+Char Siu Spare Ribs	チャーシュースペアリブ
+Hot & Sour Soup	酸辣湯
+Egg Drop Soup	かき玉スープ
+Pork Fried Rice	ポークチャーハン
+Chicken Fried Rice	チキンチャーハン
+Shrimp Fried Rice	エビチャーハン
+Vegetable Fried Rice	野菜チャーハン
+Chicken Lo Mein	チキンローメン
+Pork Lo Mein	ポークローメン
+Shrimp Lo Mein	エビローメン
+Vegetable Lo Mein	野菜ローメン
+Sesame Chicken	ごまチキン
+General Tso's Chicken	左宗棠鶏（General Tso's chicken）
+Sweet & Sour Chicken	酢鶏
+Beef & Broccoli	牛肉とブロッコリーの炒め物
+Pepper Steak	ペッパーステーキ
+General Tso's Shrimp	左宗棠風エビ（General Tso's shrimp）
+Sweet & Sour Shrimp	エビの甘酢あん
+Chinese Green Beans	中華風いんげん炒め
+Jasmine Rice	ジャスミンライス
+Garlic Bread	ガーリックブレッド
+Sunday Meatballs	サンデーミートボール
+Arugula Salad	ルッコラサラダ
+Vodka Chicken Parmesan	ウォッカソースのチキンパルミジャーナ
+Chicken Parmesan	チキンパルミジャーナ
+Chicken Parmesan with Pasta Pomodoro	チキンパルミジャーナとポモドーロパスタ
+Eggplant Parmesan	なすのパルミジャーナ
+Half Chicken with Romesco	ハーフチキン ロメスコソース
+Chicken Milanese	チキンミラネーゼ
+Pork Chop with Romesco	ポークチョップ ロメスコソース
+Rigatoni alla Vodka	リガトーニ・アッラ・ウォッカ
+Rigatoni Bolognese	リガトーニ・ボロネーゼ
+Side of Rigatoni Pomodoro	サイドのリガトーニ・ポモドーロ
+Vodka Sauce on Gluten-Free Fusilli	ウォッカソース（グルテンフリーフジッリ）
+Bolognese Sauce on Gluten-Free Fusilli	ボロネーゼソース（グルテンフリーフジッリ）
+Pomodoro Sauce on Gluten-Free Fusilli	ポモドーロソース（グルテンフリーフジッリ）
+Double K-BBQ Burger	ダブル韓国BBQバーガー
+K-BBQ Burger	韓国BBQバーガー
+K-Town Loaded Fries	Kタウン風ローデッドフライ
+Classic Cheeseburger	定番チーズバーガー
+Classic Double Burger	定番ダブルバーガー
+Classic Burger	定番バーガー
+Bacon Double Cheeseburger	ベーコンダブルチーズバーガー
+Bacon Cheeseburger	ベーコンチーズバーガー
+Smash Burger Taco	スマッシュバーガータコ
+Cry Baby Taco	クライベイビータコ
+Classic Hot Dog	定番ホットドッグ
+Cry Baby Hot Dog	クライベイビーホットドッグ
+Cheese Dog	チーズドッグ
+Classic Fries	定番フライドポテト
+Barbecue Fries	バーベキューフライドポテト
+Truffle Fries	トリュフフライドポテト
+Cheese Fries	チーズフライドポテト
+Bulgogi Mayo	プルコギマヨ
+Babe Sauce	ベイブソース
+Chipotle Mayo	チポトレマヨ
+BBQ Sauce	BBQソース
+Queso Blanco	ケソ・ブランコ
+Classic Soy Garlic Wings (6 piece)	定番醤油ガーリックウィング（6ピース）
+Boneless Soy Garlic Wings (6 piece)	骨なし醤油ガーリックウィング（6ピース）
+K-BBQ Pizza	韓国BBQピザ
+Harissa Chicken Crunch Bowl	ハリッサチキンのクランチボウル
+Chicken Souvlaki & Avocado Bowl	チキンスブラキとアボカドのボウル
+Steak Souvlaki & Feta Bowl	ステーキスブラキとフェタのボウル
+Greek Salad with Chicken Souvlaki	ギリシャ風サラダ チキンスブラキのせ
+Falafel Bowl	ファラフェルボウル
+Za'atar Carrots & Broccoli Bowl	ザアタルにんじんとブロッコリーのボウル
+Harissa Chicken Crunch Wrap	ハリッサチキンのクランチラップ
+Chicken Souvlaki & Avocado Wrap	チキンスブラキとアボカドのラップ
+Steak Souvlaki & Feta Wrap	ステーキスブラキとフェタのラップ
+Falafel Wrap	ファラフェルラップ
+Za'atar Carrots & Broccoli Wrap	ザアタルにんじんとブロッコリーのラップ
+Build-Your-Own Bowl	自分で組み立てるボウル
+Build-Your-Own Wrap	自分で組み立てるラップ
+Mediterranean Fries	地中海風フライドポテト
+Falafel Side	サイドのファラフェル
+Red Pepper & Feta	赤パプリカとフェタ
+Eggplant Spread	なすのスプレッド
+Harissa Dip	ハリッサディップ
+Kids Grilled Cheese	キッズ グリルドチーズサンド
+Kids Burger	キッズ バーガー
+Kids Cheeseburger	キッズ チーズバーガー
+Kids Pasta with Red Sauce	キッズ トマトソースパスタ
+Kids Caesar Salad	キッズ シーザーサラダ
+Kids Chicken & Rice Bowl	キッズ チキンライスボウル
+Kids Fries	キッズ フライドポテト
+Veggie Sticks & Ranch	野菜スティックとランチ
+Steamed Broccoli	蒸しブロッコリー
+Annie's Organic Cheddar Bunnies	Annie's オーガニック チェダーバニー
+Buddy Fruits Applesauce Pouch	Buddy Fruits アップルソースパウチ
+Brisket	ブリスケット
+Pork Ribs	ポークリブ
+BBQ Pork	BBQポーク
+Classic Brisket Sandwich	定番ブリスケットサンド
+BBQ Pork Sandwich	BBQポークサンド
+Pastrami Sandwich	パストラミサンド
+Classic Brisket Sandwich on Gluten-Free Bun	定番ブリスケットサンド（グルテンフリーバンズ）
+BBQ Pork Sandwich on Gluten-Free Bun	BBQポークサンド（グルテンフリーバンズ）
+Tejas Turkey Sandwich	テハス・ターキーサンド
+Carrot Soufflé	キャロットスフレ
+Texas-Style Baked Beans	テキサス風ベイクドビーンズ
+Queso & Chips	ケソとチップス
+XL Queso & Chips	ケソとチップス XL
+Original BBQ Sauce	オリジナルBBQソース
+Sweet & Sticky BBQ Sauce	甘くて濃厚なBBQソース
+Carolina Gold BBQ Sauce	カロライナゴールドBBQソース
+Spreads Duo	スプレッド2種盛り
+Fattoush Salad	ファットゥーシュサラダ
+Chicken Kebab	チキンケバブ
+Beef Kebab	ビーフケバブ
+Lamb Shawarma	ラムシャワルマ
+Chicken Shawarma	チキンシャワルマ
+Vegetable Shawarma	野菜シャワルマ
+Flatbread	フラットブレッド
+Brussels Sprouts	芽キャベツ
+Build-Your-Own Burrito	自分で組み立てるブリトー
+Build-Your-Own Burrito Bowl	自分で組み立てるブリトーボウル
+Build-Your-Own Quesadilla	自分で組み立てるケサディーヤ
+Build-Your-Own Salad	自分で組み立てるサラダ
+Build-Your-Own Tacos	自分で組み立てるタコス
+Essentials Bowl	エッセンシャルボウル
+Sabroso Bowl	サブロッソボウル
+Ranchero Bowl	ランチェロボウル
+Basics Bowl	ベーシックボウル
+Picante Bowl	ピカンテボウル
+White Rice Fajita Bowl	白米のファヒータボウル
+Brown Rice Fajita Bowl	玄米のファヒータボウル
+Campesino Bowl	カンペシーノボウル
+Chips & Guacamole	チップスとワカモレ
+Chips & Queso	チップスとケソ
+Chips & Pico de Gallo	チップスとピコ・デ・ガヨ
+Chips & Red Chile Salsa	チップスとレッドチリサルサ
+Chips & Tomatillo Salsa	チップスとトマティーヨサルサ
+Chips & Corn Salsa	チップスとコーンサルサ
+Chips & XL Guacamole	チップスとワカモレ XL
+Chips & XL Queso	チップスとケソ XL
+Tortilla Chips	トルティーヤチップス
+Mexican Fries	メキシカンフライドポテト
+Black Beans	黒豆
+Pinto Beans	ピントビーンズ
+Green Chile Cobb Salad	グリーンチリのコブサラダ
+Kale & Romaine Caesar Salad	ケールとロメインのシーザーサラダ
+Burrata Caprese with Hazelnuts	ブッラータのカプレーゼ ヘーゼルナッツ添え
+Lemon Caper Chicken	レモンケッパーチキン
+Bourbon Glazed Pork Chop	バーボングレーズのポークチョップ
+Branzino with Orange Mojo Sauce	ブランジーノ オレンジモホソース
+Red Chimichurri Cauliflower	レッドチミチュリのカリフラワー
+Parmesan French Fries	パルメザンフライドポテト
+Truffle & Mushroom Mashed Potatoes	トリュフとマッシュルームのマッシュポテト
+Blistered Green Beans with Almonds	焼きいんげんとアーモンド
+Southwest Baked Potato	サウスウエスト風ベイクドポテト
+Bobby's Signature Steak Sauce	Bobby'sシグネチャーステーキソース
+Red Chimichurri	レッドチミチュリ
+Chipotle Aioli	チポトレアイオリ
+Salmon & Tuna Poke Bowl	サーモンとマグロのポケボウル
+Tuna Poke Bowl	マグロのポケボウル
+Salmon Poke Bowl	サーモンのポケボウル
+Spicy Salmon & Tuna Poke Bowl	スパイシーサーモンとマグロのポケボウル
+Spicy Tuna Poke Bowl	スパイシーマグロのポケボウル
+Spicy Salmon Poke Bowl	スパイシーサーモンのポケボウル
+Chilled Shrimp Bowl	冷製エビのボウル
+Tofu Poke Bowl	豆腐のポケボウル
+Build-Your-Own Poke Bowl - 2 Proteins	自分で組み立てるポケボウル（具材2種）
+Salted Edamame	塩ゆで枝豆
+Wakame Salad	わかめサラダ
+White Rice	ご飯
+Little Meatballs	小さなミートボール
+Tomato & Cucumber Salad	トマトときゅうりのサラダ
+Spreads Trio	スプレッド3種盛り
+Spicy Pepper & Feta	スパイシーペッパーとフェタ
+Eggplant	なす
+Falafel Souvlaki	ファラフェルスブラキ
+Chicken Souvlaki	チキンスブラキ
+Beef Souvlaki	ビーフスブラキ
+Simply Roasted Branzino	シンプルなブランジーノのロースト
+Lemony Chickpea Salad	レモン風味のひよこ豆サラダ
+Roasted Cauliflower with Zhug	ローストカリフラワーのズフーグ添え
+Lemon Potatoes	レモンポテト
+Wedge Salad	ウェッジサラダ
+Marc's Chopped Salad	Marc'sのチョップドサラダ
+Spinach Artichoke Dip	ほうれん草とアーティチョークのディップ
+Smoky BLT Flatbread	スモーキーBLTフラットブレッド
+Caramelized Onion Focaccia	キャラメリゼオニオンのフォカッチャ
+Chicken Piccata	チキンピカタ
+French Roast Chicken	フレンチローストチキン
+Truffle Mushroom Fettuccine	トリュフマッシュルームのフェットチーネ
+Lemon Oregano Salmon	レモンオレガノサーモン
+Grilled Sirloin	サーロインのグリル
+Side Caesar Salad	サイドのシーザーサラダ
+Side House Salad	サイドのハウスサラダ
+Cheesy Bacon Cavatappi	チーズとベーコンのカヴァタッピ
+Charred Chile Broccoli	焼きチリブロッコリー
+Buttery Mashed Potatoes	バターたっぷりマッシュポテト
+Loaded Baby Potatoes	具だくさんベビーポテト
+Garlicky Green Beans	ガーリックいんげん
+Lemon Parm Brussels Sprouts	レモンパルメザンの芽キャベツ
+Parmesan Herb Fries	パルメザンハーブフライドポテト
+Homestyle Herb Rice	家庭風ハーブライス
+Calabrian Ranch	カラブリアランチ
+Classic Steak Sauce	定番ステーキソース
+Chimichurri Sauce	チミチュリソース
+Dijon-Soy Steak Sauce	ディジョン醤油ステーキソース
+Red Pepper Romesco	赤パプリカのロメスコ
+Horseradish Remoulade	ホースラディッシュのレムラード
+6 Piece Soy Garlic Wings	醤油ガーリックウィング 6ピース
+12 Piece Soy Garlic Wings	醤油ガーリックウィング 12ピース
+6 Piece Wings	ウィング 6ピース
+12 Piece Wings	ウィング 12ピース
+24 Piece Wings	ウィング 24ピース
+36 Piece Wings	ウィング 36ピース
+French Fries	フライドポテト
+Togarashi Fries	七味フライドポテト
+Veggie Sticks	野菜スティック
+Small Ranch	ランチ（小）
+Small Blue Cheese	ブルーチーズ（小）
+Small Buffalo Sauce	バッファローソース（小）
+Cheesy Garlic Bread	チーズガーリックブレッド
+Brick Chicken Tenders	Brickのチキンテンダー
+Brick Buffalo Wings	Brickのバッファローウィング
+Meatballs in Sauce	ミートボールのソース煮
+Brick Caesar Salad	Brickのシーザーサラダ
+Brick Greek Salad	Brickのギリシャ風サラダ
+Brick House Salad	Brickのハウスサラダ
+Classic Red Top Pizza	定番レッドトップピザ
+Spicy Pepperoni Pizza	スパイシーペパロニピザ
+Veggie Pizza	ベジタブルピザ
+Meat Lovers Pizza	ミートラバーズピザ
+Buffalo Chicken Pizza	バッファローチキンピザ
+BBQ Chicken Pizza	BBQチキンピザ
+Cheeseburger Pizza	チーズバーガーピザ
+Motor City Supreme Pizza	Motor Cityスプリームピザ
+Brick French Fries	Brickのフライドポテト
+Brick Onion Rings	Brickのオニオンリング
+Mike's Hot Honey	Mike's Hot Honey
+Side of Ranch	サイドのランチ
+Side of Blue Cheese	サイドのブルーチーズ
+Side of Red Sauce	サイドのトマトソース
+Side of Bulgogi Sauce	サイドのプルコギソース
+Antipasto Salad	アンティパストサラダ
+Di Fara House Salad	Di Faraのハウスサラダ
+Original Square Pizza	オリジナルスクエアピザ
+Build-Your-Own Pizza	自分で組み立てるピザ
+Regular Pizza	レギュラーピザ
+Vodka Sauce Square Pizza	ウォッカソースのスクエアピザ
+Pepperoni Square Pizza	ペパロニのスクエアピザ
+Pepperoni, Sausage & Meatball Pizza	ペパロニ、ソーセージ、ミートボールのピザ
+Chicken Wings with Sweet Chile Sauce	手羽先 スイートチリソース
+Thai Spring Rolls	タイ風春巻き
+Tom Yum Soup	トムヤムスープ
+Thai Vegetable Salad	タイ風野菜サラダ
+Sweet Chili Pork Dumplings	スイートチリ豚肉餃子
+Thai Fried Rice with Chicken	タイ風チャーハン（チキン）
+Thai Fried Rice with Shrimp	タイ風チャーハン（エビ）
+Thai Fried Rice with Beef	タイ風チャーハン（ビーフ）
+Thai Fried Rice with Tofu	タイ風チャーハン（豆腐）
+Pineapple Fried Rice with Chicken	パイナップルチャーハン（チキン）
+Pineapple Fried Rice with Shrimp	パイナップルチャーハン（エビ）
+Pineapple Fried Rice with Tofu	パイナップルチャーハン（豆腐）
+Pad Thai with Chicken	パッタイ（チキン）
+Pad Thai with Shrimp	パッタイ（エビ）
+Pad Thai with Tofu	パッタイ（豆腐）
+Drunken Noodles with Chicken	パッキーマオ（チキン）
+Drunken Noodles with Shrimp	パッキーマオ（エビ）
+Drunken Noodles with Tofu	パッキーマオ（豆腐）
+Panang Curry with Chicken	パネンカレー（チキン）
+Panang Curry with Shrimp	パネンカレー（エビ）
+Panang Curry with Beef	パネンカレー（ビーフ）
+Panang Curry with Tofu	パネンカレー（豆腐）
+Green Curry with Chicken	グリーンカレー（チキン）
+Green Curry with Shrimp	グリーンカレー（エビ）
+Green Curry with Tofu	グリーンカレー（豆腐）
+Massaman Curry with Beef	マッサマンカレー（ビーフ）
+Coconut Rice	ココナッツライス
+Steamed Jasmine Rice	蒸しジャスミンライス
+Chicken Queso Rice Bowl	チキンケソライスボウル
+Chicken Fajita Rice Bowl	チキンファヒータライスボウル
+Steak Fajita Rice Bowl	ステーキファヒータライスボウル
+Red Chile Carnitas Rice Bowl	レッドチリカルニタスライスボウル
+Veggie Rice Bowl	野菜ライスボウル
+Build Your Own Rice Bowl	自分で組み立てるライスボウル
+Chips + Guac	チップス＋ワカモレ
+Chips + Queso	チップス＋ケソ
+Chips + Pico de Gallo	チップス＋ピコ・デ・ガヨ
+Chips + Red Chile Salsa	チップス＋レッドチリサルサ
+Chips + Tomatillo Salsa	チップス＋トマティーヨサルサ
+Chips + Corn Salsa	チップス＋コーンサルサ
+Samosas	サモサ
+Pakora	パコラ
+Masala Fries	マサラフライドポテト
+Tandoori Spiced Wings	タンドリースパイスウィング
+Chicken Tikka Roll	チキンティッカロール
+Paneer Tikka Roll	パニールティッカロール
+Roasted Cauliflower Tikka Roll	ローストカリフラワーのティッカロール
+Tandoori Chicken Naan Toastie	タンドリーチキンのナントースティー
+Tandoori Paneer Naan Toastie	タンドリーパニールのナントースティー
+Roasted Cauliflower Naan Toastie	ローストカリフラワーのナントースティー
+Chicken Tikka Masala	チキンティッカマサラ
+Butter Chicken	バターチキン
+Chicken Vindaloo	チキンビンダルー
+Chicken Korma	チキンコルマ
+Lamb Vindaloo	ラムビンダルー
+Lamb Korma	ラムコルマ
+Paneer Tikka Masala	パニールティッカマサラ
+Cauliflower Tikka Masala	カリフラワーのティッカマサラ
+Butter Paneer	バターパニール
+Cauliflower Vindaloo	カリフラワーのビンダルー
+Vegetable Korma	野菜コルマ
+Basmati Rice	バスマティライス
+Jeera Rice	ジーラライス
+Tandoori Mayo	タンドリーマヨ
+Tamarind Chutney	タマリンドチャツネ
+Cilantro Chutney	パクチーチャツネ
+Tender Supreme	テンダー・スプリーム
+Wing Supreme	ウィング・スプリーム
+2 Piece White	2ピース（ホワイト）
+2 Piece Dark	2ピース（ダーク）
+4 Piece Mix	4ピース（ミックス）
+Wing	ウィング
+Drumstick	ドラムスティック
+Breast	むね
+Tender	テンダー
+5 Piece Buffalo Wings	バッファローウィング 5ピース
+10 Piece Buffalo Wings	バッファローウィング 10ピース
+5 Piece Sriracha BBQ Wings	シラチャーBBQウィング 5ピース
+10 Piece Sriracha BBQ Wings	シラチャーBBQウィング 10ピース
+Classic Tender Dog	定番テンダードッグ
+Hot & Sweet Tender Dog	ホット＆スイートのテンダードッグ
+Classic Chicken Sandwich	定番チキンサンド
+Hot & Sweet Chicken Sandwich	ホット＆スイートのチキンサンド
+Smash Burger	スマッシュバーガー
+Double Smash Burger	ダブルスマッシュバーガー
+French Fries, Small	フライドポテト（S）
+French Fries, Large	フライドポテト（L）
+Sweet Potato Fries, Small	さつまいもフライ（S）
+Sweet Potato Fries, Large	さつまいもフライ（L）
+Mac & Cheese, Small	マカロニチーズ（S）
+Mac & Cheese, Large	マカロニチーズ（L）
+Coleslaw, Small	コールスロー（S）
+Coleslaw, Large	コールスロー（L）
+Street Corn, Small	ストリートコーン（S）
+Street Corn, Large	ストリートコーン（L）
+Brussel Sprouts, Small	芽キャベツ（S）
+Brussels Sprouts, Large	芽キャベツ（L）
+Green Granny Salad	グリーングラニーサラダ
+Italian Chickpea Salad	イタリア風ひよこ豆サラダ
+Build Your Own Pizza	自分で組み立てるピザ
+Jalapeño Popper Pizza	ハラペーニョポッパーピザ
+Sweet Sting Pizza	スイートスティングピザ
+Drunken Pig Pizza	ドランクンピッグピザ
+Barbecue Chicken Pizza	バーベキューチキンピザ
+Deluxe Pizza	デラックスピザ
+Ranch Hand Pizza	ランチハンドピザ
+Aloha Pizza	アロハピザ
+Veggie Pesto Pizza	野菜のジェノベーゼピザ
+Green Goddess	グリーンゴッデス
+Hot Honey	ホットハニー
+French Dip Sandwich	フレンチディップサンド
+Super Slaw	スーパースロー
+Matchstick Crisps	マッチスティッククリスプ
+Sweet Spicy Peppers	甘辛ペッパー
+Horseradish Aioli	ホースラディッシュアイオリ
+Crispy Rice with Avocado	クリスピーライス アボカドのせ
+Crispy Rice with Spicy Tuna	クリスピーライス スパイシーツナのせ
+Crispy Rice with Spicy Tuna & Avocado	クリスピーライス スパイシーツナとアボカドのせ
+Chicken Dumplings	鶏肉餃子
+Vegetable Dumplings	野菜餃子
+Karaage Donburi	唐揚げ丼
+Chicken Karaage	鶏の唐揚げ
+Miso Soup	味噌汁
+Seaweed Salad	海藻サラダ
+California Roll	カリフォルニアロール
+Yellowtail Jalapeno Roll	ハマチとハラペーニョのロール
+Spicy Salmon Roll	スパイシーサーモンロール
+Everything Roll	エブリシングロール
+Salmon Roll	サーモンロール
+Salmon Avocado Roll	サーモンアボカドロール
+Spicy Tuna Roll	スパイシーツナロール
+Yellowtail Scallion Roll	ねぎハマチロール
+Spicy Scallop Roll	スパイシーホタテロール
+Lobster Roll	ロブスターロール
+Shrimp Roll	エビロール
+Eel Cucumber Roll	うなきゅうロール
+Cucumber Roll	かっぱ巻き
+Cucumber Avocado Roll	きゅうりアボカドロール
+Avocado Roll	アボカドロール
+Salmon Nigiri	サーモンにぎり
+Tuna Nigiri	マグロにぎり
+Yellowtail Nigiri	ハマチにぎり
+Yellowtail Belly Nigiri	ハマチトロにぎり
+Scallop Nigiri	ホタテにぎり
+Shrimp Nigiri	エビにぎり
+Unagi Nigiri	うなぎにぎり
+Nigiri Sampler	にぎり盛り合わせ
+Spicy Scallop Gunkan	スパイシーホタテ軍艦
+Shrimp Gunkan	エビ軍艦
+Ikura Gunkan	いくら軍艦
+Salmon Donburi	サーモン丼
+Tuna Donburi	マグロ丼
+Unagi Donburi	うな丼
+Crispy Rice Lunch Box	クリスピーライスのランチボックス
+Happy Bite Lunch Box	ハッピーバイトのランチボックス
+Happy Life Lunch Box	ハッピーライフのランチボックス
+Garden Delight Lunch Box	ガーデンディライトのランチボックス
+Sushi Rice	酢飯
+Steamed Rice	白ご飯
+Sauce Sampler	ソースの盛り合わせ
+Signature Spicy Mayo Sauce	特製スパイシーマヨソース
+Eel Sauce	うなぎのたれ
+Pickled Ginger	ガリ
+Brisket Sandwich	ブリスケットサンド
+Pulled Pork Sandwich	プルドポークサンド
+Kick'n Chicken Sandwich	キッキンチキンサンド
+Spicy Crispy Chicken Sandwich	スパイシークリスピーチキンサンド
+BBQ Crispy Chicken Sandwich	BBQクリスピーチキンサンド
+Carolina Gold Crispy Chicken Sandwich	カロライナゴールドのクリスピーチキンサンド
+Spare Ribs	スペアリブ
+Pulled Pork	プルドポーク
+Sausage Link	ソーセージ
+Kick'n Chicken	キッキンチキン
+Spicy Wings	スパイシーウィング
+BBQ Wings	BBQウィング
+2 Meat Sampler	肉2種盛り合わせ
+3 Meat Sampler	肉3種盛り合わせ
+Mac & Cheese	マカロニチーズ
+Burnt End Baked Beans	バーントエンドのベイクドビーンズ
+Roasted Sweet Potatoes with Candied Pecans	ローストさつまいも キャンディピーカンのせ
+Slaw	コールスロー
+Pickled Red Onions	紫玉ねぎのピクルス
+Dill Pickle Chips	ディルピクルスチップス
+Roll	ロールパン
+Extra BBQ Sauce	BBQソース追加
+Extra Chipotle BBQ Sauce	チポトレBBQソース追加
+Extra Chipotle Mayo	チポトレマヨ追加
+Extra Chile-Lime Sauce	チリライムソース追加
+Extra Carolina Gold Sauce	カロライナゴールドソース追加
+Extra Ranch	ランチ追加
+Kids Meal	キッズミール
+Cinnamon Bun Bread Pudding	シナモンロールのブレッドプディング
+Build Your Own Bagel Sandwich	自分で組み立てるベーグルサンド
+Bagel & Spread	ベーグルとスプレッド
+Signature Favorite	シグネチャー・フェイバリット
+Turkey Club	ターキークラブ
+Pizza Bagel	ピザベーグル
+Chicken Salad Sandwich	チキンサラダサンド
+Egg Salad Sandwich	卵サラダサンド
+Tuna Salad Sandwich	ツナサラダサンド
+Whitefish Salad Sandwich	ホワイトフィッシュサラダサンド
+Croissant	クロワッサン
+Fresh Muffin	焼きたてマフィン
+Danish	デニッシュ
+Cinnamon Roll	シナモンロール
+Famous Black & White Cookie	名物ブラック＆ホワイトクッキー
+Rainbow Cookie	レインボークッキー
+Yogurt Parfait	ヨーグルトパフェ
+Fruit Cup	フルーツカップ
+Jarritos Lime Soda	Jarritos ライムソーダ
+Pure Leaf Unsweetened Iced Green Tea	Pure Leaf 無糖アイスグリーンティー
+Pure Leaf Black Iced Tea (Raspberry)	Pure Leaf ブラックアイスティー（ラズベリー）
+Celsius Tropical Vibe Energy Drink	Celsius Tropical Vibe エナジードリンク
+La Colombe Black Cold Brew	La Colombe ブラックコールドブリュー
+La Colombe Vanilla Draft Latte	La Colombe バニラドラフトラテ
+Open Water Still Water	Open Water 水
+Open Water Sparkling Water	Open Water 炭酸水
+Honest Kids Apple Juice Drink	Honest Kids アップルジュースドリンク
+Horizon Organic Lowfat Milk	Horizon Organic 低脂肪乳
+Nesquik Milk	Nesquik ミルク
+Natalie's Orange Juice	Natalie's オレンジジュース
+Tropicana Orange Juice	Tropicana オレンジジュース
+Tropicana Apple Juice	Tropicana アップルジュース
+Harney & Sons Lemonade	Harney & Sons レモネード
+Brewed Coffee	ドリップコーヒー
+Espresso	エスプレッソ
+Americano	アメリカーノ
+Cappuccino	カプチーノ
+Latte	ラテ
+Chai Latte	チャイラテ
+Matcha Latte	抹茶ラテ
+Mocha	モカ
+Hot Cocoa	ホットココア
+Tea Bag	ティーバッグ
+Coca-Cola	Coca-Cola
+Diet Coke	Diet Coke
+Sprite	Sprite
+Sprite Zero	Sprite Zero
+Diet Dr Pepper	Diet Dr Pepper
+Canada Dry Ginger Ale	Canada Dry ジンジャーエール
+Poppi Strawberry Lemon	Poppi ストロベリーレモン
+Sanpellegrino Aranciata	Sanpellegrino Aranciata
+Spindrift Lemon	Spindrift レモン
+Spindrift Grapefruit	Spindrift グレープフルーツ
+Vitamin Water	Vitamin Water
+Snapple	Snapple
+Gatorade	Gatorade
+Oreos	Oreo

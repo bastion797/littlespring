@@ -175,7 +175,8 @@ function rankFoods(ch,C){const W=spokenWords(ch);if(!W.length)return[];const R=[
   if(T.raw&&!said.has('raw')&&!said.has(T.raw))sc-=.12;
   return sc};
  C.forEach(c=>{const low=c.n.toLowerCase(),alt=typeof foodAlt==='function'?foodAlt(c.n):'';let sc=one(c,low);if(alt){const s2=one(c,alt);if(s2>sc)sc=s2}if(sc<0)return;
-  if(pref&&low===pref)sc+=.25;
+  // the usual food for a word said on its own; Chinese and Japanese match character by character, so it needs a bigger nudge there
+  if(pref&&low===pref)sc+=new RegExp('['+CJKR+']').test(ch)?.5:.25;
   R.push({...c,sc})});
  R.sort((x,y)=>y.sc-x.sc);const seen=new Set(),out=[];for(const r of R){const k=r.n.toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=7)break}return out}
 function itemFrom(said,unit,q0,best,alts){const ok=!!best&&best.sc>=.5;let q=q0;
