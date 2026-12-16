@@ -1,401 +1,396 @@
-1768	Every few hours during the day
-1769	Every finished workout counts, including yoga.
-1770	Every glass of water you log.
-1771	Every journey starts somewhere.
-1772	Every leaf here is from something you did!
-1773	Every leaf in this garden came from something you did.
-1774	Every lesson lists its sources at the end. Lessons are general information, not medical advice.
-1775	Every minute
-1776	Every minute counts.
-1777	Every month
-1778	Every move keeps the spine supported or neutral.
-1779	Every number on the label is for one serving. If you eat two servings, double everything.
-1780	Every other
-1782	Every rep done, but it felt very hard ({x}/{n}). Own it at
-1783	Every rep is a little growth
-1784	Every set you tick off in a workout.
-1785	Every three or four months, or sooner if the bristles fray.
-1786	Every time
-1787	Every tip comes from a health group like the ADA or AAD. You can read the sources here.
-1788	Every update, newest first.
-1789	Every week
-1790	Every weigh-in, typed or imported.
-1791	Every workout you’ve logged is here. Tap one to see or edit it.
-1792	Every workout, set and note
-1793	Every year
-1794	Every {n} days
-1795	Every {n} days (meal prep)
-1796	Every {n} min
-1797	Every {n} minutes, look at something about {n} feet away for {n} seconds, and remember to blink.
-1798	Every {n} months
-1799	Every {n} weeks
-1800	Every {x} day
-1801	Every {x} days
-1803	Everyday portions like bowls, handfuls and slices
-1804	Everyday steps
-1805	Everyday strength
-1806	Everyone has days when a move doesn’t feel right. That’s useful information.
-1807	Everyone starts somewhere. Change this any time.
-1808	Everything Littlespring saves on this phone is encrypted, with the key kept in the phone’s secure hardware.
-1809	Everything by day as a spreadsheet (CSV): steps, sleep, heart rate, weight, calories, protein, walking and mood. For a full backup of the app, use Me → Your data.
-1810	Everything deleted
-1811	Everything done for today. Your future self says thanks!
-1812	Everything is encrypted before it’s saved, even titles and dates.
-1813	Everything stays on
-1814	Everything you log is stored
-1815	Everything you’ve eaten, with nutrients, and meal notes from the widget
-1819	Exercise calories
-1820	Exercise mat
-1821	Exercise pictures show a soft placeholder while loading, and today’s pictures download in the background after updates.
-1822	Exercise science
-1823	Experiment stopped
-1824	Experiments (Dewey’s lab notebook)
-1825	Experiments you finished all {n} days of. Stopping early is fine, it just doesn’t count here.
-1826	Explain this
-1827	Explore on my own
-1828	Export encrypted copy
-1829	Export everything
-1830	Export {x}
-1831	Extra BBQ Sauce
-1832	Extra Carolina Gold Sauce
-1833	Extra Chipotle BBQ Sauce
-1834	Extra Chipotle Mayo
-1835	Extra Ranch
-1836	Extra calories on a treat day
-1837	Eye exam
-1838	Eye strain
-1839	Eyes, ears and mouth
-1843	Fairy lights
-1844	Falafel Bowl
-1845	Falafel Side
-1846	Famous Black & White Cookie
-1847	Fast ended at
-1848	Fast started
-1849	Faster loss · {x}
-1850	Faster start
-1851	Faster start and tidier text
-1852	Faster to fall asleep, but more broken sleep later in the night
-1853	Faster to fall asleep, but worse sleep overall.
-1854	Faster-loss target
-1855	Fasting and calorie target
-1856	Fasting glucose
-1857	Fasting goal
-1858	Fasting timer
-1859	Fat limit (g)
-1860	Fattoush Salad
-1861	Fear of a doctor’s visit
-1862	Feedback never posts to GitHub by itself any more: GitHub always opens first, so you see exactly what becomes public.
-1863	Feedback on GitHub
-1864	Feeling run down
-1865	Feeling tired after a workout
-1866	Feeling too full
-1867	Feeling weak
-1868	Feelings explorer
-1869	Feelings like this are easier shared. Message someone you trust, even just to say hi.
-1870	Feet hip-width in front of a sturdy chair. Sit back until you lightly touch it, then stand tall. Chest up, knees over toes.
-1871	Feet planted, arms bent in front of your chest. Turn your upper body gently side to side. Hips stay facing forward.
-1872	Ferritin (iron stores)
-1873	Fertile (estimate)
-1874	Fertile window
-1875	Fertile window (estimate)
-1876	Festival plaza
-1877	Fettuccine with Shrimp & Hazelnut Pesto
-1878	Fewer ingredients
-1879	Fewer servings
-1880	Fewer small tabs: Cook days, Photos, Pain, Mood, Gratitude, Challenges, Vitals, Timer, Monthly report and What’s new now open from a row of chips on the page they belong to. Show any of them as tabs again in Me → Arrange tabs.
-1881	Fewer symptoms
-1882	Fiber goal (g)
-1883	Fiber is part of this too, and most people don’t get enough.
-1884	Fill empty meals
-1885	Fill half your plate with vegetables or fruit. They add volume for few calories.
-1886	Fill in About you to plan around calories and protein, or add goals later in Me.
-1887	Fill in age, height and weight to see your numbers.
-1888	Fill in the three steps below. It takes about {n} minutes, and the app uses it everywhere.
-1889	Fill in your emergency card, just in case.
-1890	Fill meals up to
-1891	Fill these in.
-1892	Fill these meals
-1893	Filling per calorie
-1894	Fills empty meals with recipes that fit your preferences.
-1895	Fills every empty meal this week with recipes that fit your preferences.
-1896	Fills every {n} days at your water goal. You’re at {x} days.
-1897	Find a recipe
-1898	Find foods
-1899	Find foods high in
-1900	Find it nearby
-1901	Find the middle
-1902	Find your why
-1903	Finish a challenge with friends
-1904	Finish a meditation or breathing session
-1905	Finish a seasonal event
-1906	Finish a workout and the muscles you trained light up here.
-1907	Finish all four seasonal events
-1908	Finish an experiment in Dewey’s lab notebook
-1909	Finish an experiment in Dewey’s notebook
-1910	Finish and save
-1911	Finish day ({x} meal left open)
-1912	Finish day ({x} meals left open)
-1913	Finish eating {n} hours before bed
-1914	Finish eating {n} hours before bed on {n} days
-1915	Finish the autumn event
-1916	Finish the season’s goals to grow seasonal decorations.
-1917	Finish the spring event
-1918	Finish the summer event
-1919	Finish the winter event
-1920	Finish your day
-1921	Finish your first workout
-1922	Finish your first yoga flow
-1923	Finish {x} challenges with friends
-1924	Finish {x} experiments
-1925	Finish {x} meditation or breathing sessions in total
-1926	Finish {x} sets in total
-1927	Finish {x} week of the back-care program
-1928	Finish {x} weeks of the back-care program
-1929	Finish {x} workouts in total
-1930	Finish {x} workouts on a Saturday or Sunday
-1931	Finish {x} yoga flows in total
-1932	Finishing everything so it isn’t wasted
-1933	First breath
-1934	First calm session
-1935	First challenge
-1936	First checkup
-1937	First day finished
-1938	First friend
-1939	First glass of water today. Good start!
-1940	First gratitude note
-1941	First half
-1942	First journal entry
-1943	First lesson
-1944	First name or nickname
-1945	First own recipe
-1946	First up:
-1947	First vital sign
-1948	First waist measurement
-1949	First walk
-1950	First weigh-in
-1951	First workout
-1952	First yoga flow
-1953	First, let’s find your level. I suggested one from your profile, but you know your body best.
-1954	First, pick the meal you’re adding to. I guessed from the time of day.
-1955	Fish and seafood, eggs and dairy. No meat or chicken.
-1956	Fish tacos
-1957	Fish tank
-1958	Fish, seafood and eggs. No meat, chicken or dairy.
-1959	Fitbit import
-1961	Fitness level
-1962	Fits my calories left today ({x} kcal)
-1963	Five Guys little cheeseburger
-1964	Five gentle minutes to loosen up.
-1965	Five minutes outside in the morning helps you sleep better tonight.
-1966	Five minutes, standing, no mat needed.
-1967	Five strong
-1968	Fix things
-1969	Fixed: Dewey showed in the bottom left for a moment before jumping to the spot you put him. Now he appears right where you left him.
-1970	Fixed: Hub › Challenges could stop opening after you started a challenge.
-1971	Fixed: food you add from a barcode now shows in the food log right away.
-1972	Fixed: food you add with quick add or voice while looking at another day now goes on that day, and the sheet shows which day.
-1973	Fixed: in dark mode, the little tip after a mood check-in (like “Low on fuel… Log water”) had light text on a light card, so only the button showed. The same fix covers friend challenges and forecast questions.
-1974	Fixed: swiping a row of cards (like ready-made mixes) switched to another tab instead of scrolling the row.
-1975	Fixed: the I’m up button on the wake-up screen didn’t turn the alarm off. Now it does, and Snooze is right there too.
-1976	Fixes: data kept on restart
-1977	Fixes: garden and app lock
-1979	Flat on the bench, feet planted, press both dumbbells up.
-1980	Flavored yogurt
-1981	Floss, a small brush or a water flosser, once a day.
-1982	Flour tortilla ({n} in)
-1983	Flow complete. Nice work.
-1984	Flow deleted
-1985	Flow name, e.g. My evening stretch
-1986	Flower bed
-1987	Flu shot
-1988	Food and water
-1989	Food can stand in for company. Sending one message to someone you like is worth a try.
-1990	Food counts
-1991	Food cravings
-1992	Food data
-1993	Food day, grocery list, garden and Dewey fixes
-1994	Food deleted
-1995	Food grouped by breakfast, lunch, dinner, snacks, dessert and drinks
-1996	Food in Spanish
-1997	Food labels look busy, but you only need three things.
-1998	Food log
-1999	Food log by meal
-2000	Food log master
-2001	Food log pro
-2002	Food log quick add: copy yesterday’s breakfast, lunch or dinner in one tap, and your usual foods for this meal.
-2003	Food log regular
-2004	Food logged on {x} day
-2005	Food logged on {x} days
-2006	Food logged on {x} day{x}
-2007	Food logged {x} days in a row
-2008	Food logger
-2009	Food lookups
-2010	Food name
-2012	Food on
-2013	Food preferences
-2014	Food preferences and foods you don’t eat
-2015	Food search no longer shows the same food twice. {n} repeats are gone, like a second Big Mac or both “Feta cheese” and “Cheese, feta”. The most accurate entry stays: a chain’s own label over an estimate.
-2016	Food ·
-2017	Food, meals and recipes
-2018	Foods can’t be moved to a future day
-2019	Foods from around the world
-2020	Foods high in fiber or protein
-2021	Foods with fewer calories per gram fill your stomach for fewer calories. It says nothing about which food is better.
-2022	Foods you already eat
-2023	Foods you already eat, fewest calories per gram first
-2024	Foods you eat often come first when you search, and exercises in your plan come first in the library
-2025	Foods you logged before keep their exact numbers.
-2028	For bodyweight moves, this tracks your best set’s reps.
-2029	For cravings, stress, a rough day or a sleepless night. You can also write down your why.
-2030	For example: keep up with my nieces, feel strong on hikes
-2031	For most healthy people, thirst and normal drinking with meals are enough. Hot weather, exercise, illness and pregnancy raise needs.
-2032	For next week, how about this: {x}?
-2033	For non-binary, Littlespring uses the average of the male and female calorie formulas. Pick the one closer to your body if you prefer.
-2034	For sore days or rest days. Gentle and slow.
-2035	For stats, the meal plan and your week story
-2036	For the alarm to ring on time even if Android closes the app, allow “Alarms and reminders”.
-2037	For the gym after work, if machines are free.
-2038	For the work gym.
-2039	For your age
-2040	Forearms on each side of a doorway, elbows at shoulder height. Step one foot through until the chest opens.
-2041	Forearms on the bench, body straight, squeeze glutes.
-2042	Forest birds
-2043	Forest morning
-2044	Forgot it? Use recovery code
-2045	Form cue
-2046	Form first
-2047	Found in this record
-2048	Four moves, no equipment. Do it anywhere.
-2049	Four moves, two sets. Better than skipping.
-2050	Four short courses: nutrition, exercise, mind and sleep. Each lesson is a few cards with quick checks, and lists its sources at the end.
-2051	Four weeks ago
-2053	Fred's Fries
-2055	French Dip Sandwich
-2056	French Fries
-2057	French Fries, Large
-2058	French Fries, Small
-2059	French Roast Chicken
-2060	French fries
-2061	Fresh Muffin
-2062	Fresh ingredients
-2063	Fresh start
-2064	Fresh starts, longer days, lots of walks.
-2065	Fried chicken
-2066	Fried rice
-2067	Friends see it on your card and can join. Each phone tracks its own progress.
-2068	Friends who add this card see your updates automatically.
-2069	Friends you’ve added by QR code or link.
-2070	Friendship flowers
-2071	Friends’ Sprigs visit your garden, each friend gets a friendship plant that grows as you cheer each other on, and you can tap a friend to visit their garden.
-2072	Friends’ cards, cheers and shared challenges
-2073	Frogs and crickets
-2074	From Help right now: how hungry you were, what you felt, cravings before and after
-2075	From Wonder’s {x} menu. Wonder doesn’t list nutrition, so these numbers are estimates.
-2076	From hands and knees, slide one arm under your chest and rest that shoulder and cheek down. Breathe into the upper back.
-2077	From hands and knees, walk your hands forward and lower your chest toward the floor, hips over knees.
-2078	From noon you can also rate your afternoon energy. It helps spot what causes slumps.
-2080	From the calculator, about
-2081	From the 👍 😐 👎 check during workouts
-2083	From your blood work report. Add one result at a time.
-2084	From your food log and weight trend, about
-2085	From {x}
-2086	Frozen mixed vegetables
-2087	Frozen yogurt
-2088	Fruit tree
-2089	Fruit tree with fruit
-2090	Full Body A
-2091	Full Body A (your starting plan)
-2092	Full Body B
-2093	Full Body C
-2094	Full Body D
-2095	Full Body Stretch
-2096	Full body
-2097	Full list
-2098	Full nutrition facts for every food
-2099	Full routines on. The Simple plan is in Plan any time
-2100	Full volume
-2101	Full volume right away
-2102	Full week in review
-2103	Fullness and muscle
-2104	Fun badge names are back
-2105	GIF added
-2106	GIF prompt
-2107	GIF prompt copied
-2108	Gaining real body fat that fast would take a huge amount of extra food.
-2109	Garden Delight Lunch Box
-2110	Garden arch
-2111	Garden areas
-2113	Garden bench
-2114	Garden decorations you buy are kept after the app restarts (they were being lost on every restart)
-2115	Garden items, badge history, goals with dates
-2116	Garden look
-2117	Garden look and decorations
-2118	Garden party
-2119	Garden shop
-2120	Garden weather
-2121	Garden, badges and goals
-2122	Garlic Aioli
-2123	Garlic Bread
-2124	Garlic Fries
-2125	Gather good habits before winter.
-2126	Gender and calories
-2127	Gender, age, height and weight are needed
-2128	General Tso's Chicken
-2129	General Tso's Shrimp
-2130	General tips, not medical advice. Ask your doctor, dentist or eye doctor about anything that worries you.
-2131	Generally considered safe for healthy people
-2132	Generally safe, with promising but modest benefits.
-2133	Gentle build-up
-2134	Gentle movement tends to ease soreness for a while. Your body also adapts: the same workout makes you less sore the next time.
-2135	Gentle movement to ease stiffness.
-2136	Gentle movement usually helps, but stop anything that makes the pain sharper. See a doctor or physical therapist if the pain is sharp, comes with swelling, numbness or tingling, or lasts more than two weeks.
-2137	Gentle poses that avoid straining your
-2138	Gentle standing poses to wake up the body.
-2139	Gentle stretches with your breath. Go only as far as feels good.
-2140	Gentle yoga
-2141	Gentler mornings, safer backups
-2142	Get a decoration below and it appears here
-2143	Get it
-2144	Get it on a platter (no roll) with extra egg: about {n} kcal, {n} g carbs.
-2145	Get meds, bedtime, movement-break and workout reminders as real notifications, no calendar needed.
-2146	Get started · {n} minutes
-2147	Get stronger
-2148	Get the Android app
-2149	Get the {x} for 🍃 {x}?
-2150	Get the {x} for 🍃 {x}? It grows into the {x}.
-2151	Get up, do something calm in dim light, and return when sleepy
-2152	Get warm and loose first. Each move has a timer and moves on by itself.
-2153	Get well. Your streaks are paused, not lost, and workout reminders stay quiet.
-2154	Gets the heart rate up with low back stress.
-2155	Getting enough protein at each meal
-2156	Getting going
-2157	Getting in the way of daily life is the key sign.
-2158	Getting started
-2159	Getting started and Help
-2160	Getting started · {x} of {x}
-2161	Getting stronger
-2162	Getting support
-2163	Getting the newest version…
-2164	Getting-started guide
-2165	Getting-started guide on Home with “Show me”
-2166	Giant sunflower
-2167	Gists: Read and write
-2168	GitHub didn’t accept that token
-2169	GitHub didn’t accept the token. It may have expired: set up sync again with a new token.
-2170	Give in quickly to get it over with
-2171	Give the meal a name
-2172	Give this moment a name
-2173	Give up
-2174	Give up on that habit
-2175	Give up this challenge?
-2176	Giving up
-2177	Glass counter
-2178	Glass of wine ({n} oz)
-2179	Glasses of water and the times you drank them
-2180	Glute bridge
-2181	Glutes & Core for Back Support
-2182	Glutes & hips
-2183	Go
-2184	Go all out from day one
-2185	Go through each meal. Add anything you missed, or mark meals you didn’t have.
-2186	Go to bed and get up within {n} minutes of your usual times on {x} nights
+1767	Every exercise has a GIF.
+1768	Every exercise here is joint-friendly, works at home and is chosen to go easy on the lower back. Use a ready-made routine, or swap single exercises into your plan.
+1769	Every few hours during the day
+1770	Every finished workout counts, including yoga.
+1771	Every glass of water you log.
+1772	Every journey starts somewhere.
+1773	Every leaf here is from something you did!
+1774	Every leaf in this garden came from something you did.
+1775	Every lesson lists its sources at the end. Lessons are general information, not medical advice.
+1776	Every minute
+1777	Every minute counts.
+1778	Every month
+1779	Every move keeps the spine supported or neutral.
+1780	Every number on the label is for one serving. If you eat two servings, double everything.
+1781	Every other
+1783	Every rep done, but it felt very hard ({x}/{n}). Own it at
+1784	Every rep is a little growth
+1785	Every set you tick off in a workout.
+1786	Every three or four months, or sooner if the bristles fray.
+1787	Every time
+1788	Every tip comes from a health group like the ADA or AAD. You can read the sources here.
+1789	Every update, newest first.
+1790	Every week
+1791	Every weigh-in, typed or imported.
+1792	Every workout you’ve logged is here. Tap one to see or edit it.
+1793	Every workout, set and note
+1794	Every year
+1795	Every {n} days
+1796	Every {n} days (meal prep)
+1797	Every {n} min
+1798	Every {n} minutes, look at something about {n} feet away for {n} seconds, and remember to blink.
+1799	Every {n} months
+1800	Every {n} weeks
+1801	Every {x} day
+1802	Every {x} days
+1804	Everyday portions like bowls, handfuls and slices
+1805	Everyday steps
+1806	Everyday strength
+1807	Everyone has days when a move doesn’t feel right. That’s useful information.
+1808	Everyone starts somewhere. Change this any time.
+1809	Everything Littlespring saves on this phone is encrypted, with the key kept in the phone’s secure hardware.
+1810	Everything by day as a spreadsheet (CSV): steps, sleep, heart rate, weight, calories, protein, walking and mood. For a full backup of the app, use Me → Your data.
+1811	Everything deleted
+1812	Everything done for today. Your future self says thanks!
+1813	Everything is encrypted before it’s saved, even titles and dates.
+1814	Everything stays on
+1815	Everything you log is stored
+1816	Everything you’ve eaten, with nutrients, and meal notes from the widget
+1820	Exercise calories
+1821	Exercise mat
+1822	Exercise pictures show a soft placeholder while loading, and today’s pictures download in the background after updates.
+1823	Exercise science
+1824	Experiment stopped
+1825	Experiments (Dewey’s lab notebook)
+1826	Experiments you finished all {n} days of. Stopping early is fine, it just doesn’t count here.
+1827	Explain this
+1828	Explore on my own
+1829	Export encrypted copy
+1830	Export everything
+1831	Export {x}
+1832	Extra BBQ Sauce
+1833	Extra Carolina Gold Sauce
+1834	Extra Chipotle BBQ Sauce
+1835	Extra Chipotle Mayo
+1836	Extra Ranch
+1837	Extra calories on a treat day
+1838	Eye exam
+1839	Eye strain
+1840	Eyes, ears and mouth
+1844	Fairy lights
+1845	Falafel Bowl
+1846	Falafel Side
+1847	Famous Black & White Cookie
+1848	Fast ended at
+1849	Fast started
+1850	Faster loss · {x}
+1851	Faster start
+1852	Faster start and tidier text
+1853	Faster to fall asleep, but more broken sleep later in the night
+1854	Faster to fall asleep, but worse sleep overall.
+1855	Faster-loss target
+1856	Fasting and calorie target
+1857	Fasting glucose
+1858	Fasting goal
+1859	Fasting timer
+1860	Fat limit (g)
+1861	Fattoush Salad
+1862	Fear of a doctor’s visit
+1863	Feedback never posts to GitHub by itself any more: GitHub always opens first, so you see exactly what becomes public.
+1864	Feedback on GitHub
+1865	Feeling run down
+1866	Feeling tired after a workout
+1867	Feeling too full
+1868	Feeling weak
+1869	Feelings explorer
+1870	Feelings like this are easier shared. Message someone you trust, even just to say hi.
+1871	Feet hip-width in front of a sturdy chair. Sit back until you lightly touch it, then stand tall. Chest up, knees over toes.
+1872	Feet planted, arms bent in front of your chest. Turn your upper body gently side to side. Hips stay facing forward.
+1873	Ferritin (iron stores)
+1874	Fertile (estimate)
+1875	Fertile window
+1876	Fertile window (estimate)
+1877	Festival plaza
+1878	Fettuccine with Shrimp & Hazelnut Pesto
+1879	Fewer ingredients
+1880	Fewer servings
+1881	Fewer small tabs: Cook days, Photos, Pain, Mood, Gratitude, Challenges, Vitals, Timer, Monthly report and What’s new now open from a row of chips on the page they belong to. Show any of them as tabs again in Me → Arrange tabs.
+1882	Fewer symptoms
+1883	Fiber goal (g)
+1884	Fiber is part of this too, and most people don’t get enough.
+1885	Fill empty meals
+1886	Fill half your plate with vegetables or fruit. They add volume for few calories.
+1887	Fill in About you to plan around calories and protein, or add goals later in Me.
+1888	Fill in age, height and weight to see your numbers.
+1889	Fill in the three steps below. It takes about {n} minutes, and the app uses it everywhere.
+1890	Fill in your emergency card, just in case.
+1891	Fill meals up to
+1892	Fill these in.
+1893	Fill these meals
+1894	Filling per calorie
+1895	Fills empty meals with recipes that fit your preferences.
+1896	Fills every empty meal this week with recipes that fit your preferences.
+1897	Fills every {n} days at your water goal. You’re at {x} days.
+1898	Find a recipe
+1899	Find foods
+1900	Find foods high in
+1901	Find it nearby
+1902	Find the middle
+1903	Find your why
+1904	Finish a challenge with friends
+1905	Finish a meditation or breathing session
+1906	Finish a seasonal event
+1907	Finish a workout and the muscles you trained light up here.
+1908	Finish all four seasonal events
+1909	Finish an experiment in Dewey’s lab notebook
+1910	Finish an experiment in Dewey’s notebook
+1911	Finish and save
+1912	Finish day ({x} meal left open)
+1913	Finish day ({x} meals left open)
+1914	Finish eating {n} hours before bed
+1915	Finish eating {n} hours before bed on {n} days
+1916	Finish the autumn event
+1917	Finish the season’s goals to grow seasonal decorations.
+1918	Finish the spring event
+1919	Finish the summer event
+1920	Finish the winter event
+1921	Finish your day
+1922	Finish your first workout
+1923	Finish your first yoga flow
+1924	Finish {x} challenges with friends
+1925	Finish {x} experiments
+1926	Finish {x} meditation or breathing sessions in total
+1927	Finish {x} sets in total
+1928	Finish {x} week of the back-care program
+1929	Finish {x} weeks of the back-care program
+1930	Finish {x} workouts in total
+1931	Finish {x} workouts on a Saturday or Sunday
+1932	Finish {x} yoga flows in total
+1933	Finishing everything so it isn’t wasted
+1934	First breath
+1935	First calm session
+1936	First challenge
+1937	First checkup
+1938	First day finished
+1939	First friend
+1940	First glass of water today. Good start!
+1941	First gratitude note
+1942	First half
+1943	First journal entry
+1944	First lesson
+1945	First name or nickname
+1946	First own recipe
+1947	First up:
+1948	First vital sign
+1949	First waist measurement
+1950	First walk
+1951	First weigh-in
+1952	First workout
+1953	First yoga flow
+1954	First, let’s find your level. I suggested one from your profile, but you know your body best.
+1955	First, pick the meal you’re adding to. I guessed from the time of day.
+1956	Fish and seafood, eggs and dairy. No meat or chicken.
+1957	Fish tacos
+1958	Fish tank
+1959	Fish, seafood and eggs. No meat, chicken or dairy.
+1960	Fitbit import
+1962	Fitness level
+1963	Fits my calories left today ({x} kcal)
+1964	Five Guys little cheeseburger
+1965	Five gentle minutes to loosen up.
+1966	Five minutes outside in the morning helps you sleep better tonight.
+1967	Five minutes, standing, no mat needed.
+1968	Five strong
+1969	Fix things
+1970	Fixed: Dewey showed in the bottom left for a moment before jumping to the spot you put him. Now he appears right where you left him.
+1971	Fixed: Hub › Challenges could stop opening after you started a challenge.
+1972	Fixed: food you add from a barcode now shows in the food log right away.
+1973	Fixed: food you add with quick add or voice while looking at another day now goes on that day, and the sheet shows which day.
+1974	Fixed: in dark mode, the little tip after a mood check-in (like “Low on fuel… Log water”) had light text on a light card, so only the button showed. The same fix covers friend challenges and forecast questions.
+1975	Fixed: swiping a row of cards (like ready-made mixes) switched to another tab instead of scrolling the row.
+1976	Fixed: the I’m up button on the wake-up screen didn’t turn the alarm off. Now it does, and Snooze is right there too.
+1977	Fixes: data kept on restart
+1978	Fixes: garden and app lock
+1980	Flat on the bench, feet planted, press both dumbbells up.
+1981	Flavored yogurt
+1982	Floss, a small brush or a water flosser, once a day.
+1983	Flour tortilla ({n} in)
+1984	Flow complete. Nice work.
+1985	Flow deleted
+1986	Flow name, e.g. My evening stretch
+1987	Flower bed
+1988	Flu shot
+1989	Food and water
+1990	Food can stand in for company. Sending one message to someone you like is worth a try.
+1991	Food counts
+1992	Food cravings
+1993	Food data
+1994	Food day, grocery list, garden and Dewey fixes
+1995	Food deleted
+1996	Food grouped by breakfast, lunch, dinner, snacks, dessert and drinks
+1997	Food in Spanish
+1998	Food labels look busy, but you only need three things.
+1999	Food log
+2000	Food log by meal
+2001	Food log master
+2002	Food log pro
+2003	Food log quick add: copy yesterday’s breakfast, lunch or dinner in one tap, and your usual foods for this meal.
+2004	Food log regular
+2005	Food logged on {x} day
+2006	Food logged on {x} days
+2007	Food logged on {x} day{x}
+2008	Food logged {x} days in a row
+2009	Food logger
+2010	Food lookups
+2011	Food name
+2013	Food on
+2014	Food preferences
+2015	Food preferences and foods you don’t eat
+2016	Food search no longer shows the same food twice. {n} repeats are gone, like a second Big Mac or both “Feta cheese” and “Cheese, feta”. The most accurate entry stays: a chain’s own label over an estimate.
+2017	Food ·
+2018	Food, meals and recipes
+2019	Foods can’t be moved to a future day
+2020	Foods from around the world
+2021	Foods high in fiber or protein
+2022	Foods with fewer calories per gram fill your stomach for fewer calories. It says nothing about which food is better.
+2023	Foods you already eat
+2024	Foods you already eat, fewest calories per gram first
+2025	Foods you eat often come first when you search, and exercises in your plan come first in the library
+2026	Foods you logged before keep their exact numbers.
+2029	For bodyweight moves, this tracks your best set’s reps.
+2030	For cravings, stress, a rough day or a sleepless night. You can also write down your why.
+2031	For example: keep up with my nieces, feel strong on hikes
+2032	For most healthy people, thirst and normal drinking with meals are enough. Hot weather, exercise, illness and pregnancy raise needs.
+2033	For next week, how about this: {x}?
+2034	For non-binary, Littlespring uses the average of the male and female calorie formulas. Pick the one closer to your body if you prefer.
+2035	For sore days or rest days. Gentle and slow.
+2036	For stats, the meal plan and your week story
+2037	For the alarm to ring on time even if Android closes the app, allow “Alarms and reminders”.
+2038	For the gym after work, if machines are free.
+2039	For the work gym.
+2040	For your age
+2041	Forearms on each side of a doorway, elbows at shoulder height. Step one foot through until the chest opens.
+2042	Forearms on the bench, body straight, squeeze glutes.
+2043	Forest birds
+2044	Forest morning
+2045	Forgot it? Use recovery code
+2046	Form cue
+2047	Form first
+2048	Found in this record
+2049	Four moves, no equipment. Do it anywhere.
+2050	Four moves, two sets. Better than skipping.
+2051	Four short courses: nutrition, exercise, mind and sleep. Each lesson is a few cards with quick checks, and lists its sources at the end.
+2052	Four weeks ago
+2054	Fred's Fries
+2056	French Dip Sandwich
+2057	French Fries
+2058	French Fries, Large
+2059	French Fries, Small
+2060	French Roast Chicken
+2061	French fries
+2062	Fresh Muffin
+2063	Fresh ingredients
+2064	Fresh start
+2065	Fresh starts, longer days, lots of walks.
+2066	Fried chicken
+2067	Fried rice
+2068	Friends see it on your card and can join. Each phone tracks its own progress.
+2069	Friends who add this card see your updates automatically.
+2070	Friends you’ve added by QR code or link.
+2071	Friendship flowers
+2072	Friends’ Sprigs visit your garden, each friend gets a friendship plant that grows as you cheer each other on, and you can tap a friend to visit their garden.
+2073	Friends’ cards, cheers and shared challenges
+2074	Frogs and crickets
+2075	From Help right now: how hungry you were, what you felt, cravings before and after
+2076	From Wonder’s {x} menu. Wonder doesn’t list nutrition, so these numbers are estimates.
+2077	From hands and knees, slide one arm under your chest and rest that shoulder and cheek down. Breathe into the upper back.
+2078	From hands and knees, walk your hands forward and lower your chest toward the floor, hips over knees.
+2079	From noon you can also rate your afternoon energy. It helps spot what causes slumps.
+2081	From the calculator, about
+2082	From the 👍 😐 👎 check during workouts
+2084	From your blood work report. Add one result at a time.
+2085	From your food log and weight trend, about
+2086	From {x}
+2087	Frozen mixed vegetables
+2088	Frozen yogurt
+2089	Fruit tree
+2090	Fruit tree with fruit
+2091	Full Body A
+2092	Full Body A (your starting plan)
+2093	Full Body B
+2094	Full Body C
+2095	Full Body D
+2096	Full Body Stretch
+2097	Full body
+2098	Full list
+2099	Full nutrition facts for every food
+2100	Full routines on. The Simple plan is in Plan any time
+2101	Full volume
+2102	Full volume right away
+2103	Full week in review
+2104	Fullness and muscle
+2105	Fun badge names are back
+2106	GIF added
+2107	GIF prompt
+2108	GIF prompt copied
+2109	Gaining real body fat that fast would take a huge amount of extra food.
+2110	Garden Delight Lunch Box
+2111	Garden arch
+2112	Garden areas
+2114	Garden bench
+2115	Garden decorations you buy are kept after the app restarts (they were being lost on every restart)
+2116	Garden items, badge history, goals with dates
+2117	Garden look
+2118	Garden look and decorations
+2119	Garden party
+2120	Garden shop
+2121	Garden weather
+2122	Garden, badges and goals
+2123	Garlic Aioli
+2124	Garlic Bread
+2125	Garlic Fries
+2126	Gather good habits before winter.
+2127	Gender and calories
+2128	Gender, age, height and weight are needed
+2129	General Tso's Chicken
+2130	General Tso's Shrimp
+2131	General tips, not medical advice. Ask your doctor, dentist or eye doctor about anything that worries you.
+2132	Generally considered safe for healthy people
+2133	Generally safe, with promising but modest benefits.
+2134	Gentle build-up
+2135	Gentle movement tends to ease soreness for a while. Your body also adapts: the same workout makes you less sore the next time.
+2136	Gentle movement to ease stiffness.
+2137	Gentle movement usually helps, but stop anything that makes the pain sharper. See a doctor or physical therapist if the pain is sharp, comes with swelling, numbness or tingling, or lasts more than two weeks.
+2138	Gentle poses that avoid straining your
+2139	Gentle standing poses to wake up the body.
+2140	Gentle stretches with your breath. Go only as far as feels good.
+2141	Gentle yoga
+2142	Gentler mornings, safer backups
+2143	Get a decoration below and it appears here
+2144	Get it
+2145	Get it on a platter (no roll) with extra egg: about {n} kcal, {n} g carbs.
+2146	Get meds, bedtime, movement-break and workout reminders as real notifications, no calendar needed.
+2147	Get started · {n} minutes
+2148	Get stronger
+2149	Get the Android app
+2150	Get the {x} for 🍃 {x}?
+2151	Get the {x} for 🍃 {x}? It grows into the {x}.
+2152	Get up, do something calm in dim light, and return when sleepy
+2153	Get warm and loose first. Each move has a timer and moves on by itself.
+2154	Get well. Your streaks are paused, not lost, and workout reminders stay quiet.
+2155	Gets the heart rate up with low back stress.
+2156	Getting enough protein at each meal
+2157	Getting going
+2158	Getting in the way of daily life is the key sign.
+2159	Getting started
+2160	Getting started and Help
+2161	Getting started · {x} of {x}
+2162	Getting stronger
+2163	Getting support
+2164	Getting the newest version…
+2165	Getting-started guide
+2166	Getting-started guide on Home with “Show me”
+2167	Giant sunflower
+2168	Gists: Read and write
+2169	GitHub didn’t accept that token
+2170	GitHub didn’t accept the token. It may have expired: set up sync again with a new token.
+2171	Give in quickly to get it over with
+2172	Give the meal a name
+2173	Give this moment a name
+2174	Give up
+2175	Give up on that habit
+2176	Give up this challenge?
+2177	Giving up
+2178	Glass counter
+2179	Glass of wine ({n} oz)
+2180	Glasses of water and the times you drank them

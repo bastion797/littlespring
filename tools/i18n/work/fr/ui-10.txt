@@ -1,387 +1,387 @@
-4050	Previous move
-4051	Previous pose
-4052	Previous week
-4053	Previous year
-4054	Previous {x}
-4055	Prices are rough US supermarket averages for the amount needed. Tap a price to enter what you actually paid and the app adjusts that item from then on. Checked items drop out of the total.
-4057	Print or save as PDF
-4058	Privacy now lists water, experiments, night mode, friends, day notes, weather history and therapy notes, so you can see, export or delete them.
-4059	Private voice and better food matching
-4060	Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.
-4061	Private voice isn’t available on this phone yet. Android needs an on-device speech model: Settings → General management → Language → Speech recognition → download “English (US)”, or turn on the switch below.
-4062	Private voice isn’t available on this phone. Type it instead, or allow Google’s voice in Me → Settings → Appearance and layout.
-4063	Private: photos stay on this phone. They’re included in your backup files (you can turn that off in Me → Backup). Same spot, same light and same pose every {n} to {n} weeks works best.
-4064	Prize for finishing a goal in the {x} event
-4065	Program phase
-4066	Program started. Week {n}: calm and move
-4068	Progress by exercise
-4069	Progress chart
-4070	Progress is what you do most days, not any single day. Pick one small thing for right now:
-4071	Progress photos
-4072	Progress photos and exercise pictures, kept on this device
-4073	Progressive overload
-4074	Progressive overload means gradually raising the challenge: a little more weight, an extra rep or set, or a harder version of a move. The American College of Sports Medicine calls this progression necessary for continued gains.
-4075	Prone Y raise
-4076	Protein (g)
-4077	Protein / day (g)
-4078	Protein amount
-4079	Protein at breakfast
-4080	Protein at breakfast keeps you full longer.
-4081	Protein bar
-4082	Protein builds and repairs muscle, and it helps meals keep you full. Let’s look at how much people need.
-4083	Protein g
-4084	Protein goal hit on {x} days
-4085	Protein goal hit once
-4086	Protein grams
-4087	Protein powder (whey)
-4088	Protein power
-4089	Protein-rich meals tend to be more filling than meals high in carbs or fat. And a review of studies found that eating more than the minimum helped people keep more muscle while losing weight.
-4090	Protein: how much and why
-4091	Proud of you
-4092	Proud of you!
-4093	Proven to cure anxiety
-4095	Public, and needs a GitHub account. Drag your screenshots or videos into the GitHub form.
-4096	Pull Day
-4097	Pull-up bar
-4098	Pulled Pork
-4099	Pulled Pork Sandwich
-4100	Pulse check with your camera
-4101	Pumpkin Spice Pudding by Magnolia Bakery
-4102	Pumpkin patch
-4103	Pumpkin seeds
-4104	Puppy pose
-4105	Pure Leaf Black Iced Tea (Raspberry)
-4106	Pure Leaf Unsweetened Iced Green Tea
-4107	Push Day
-4108	Push-up (hands on bench)
-4109	Pushing, posture and core with no weights.
-4110	Put away
-4111	Put in bedtime and wake time, then save.
-4112	Put in garden
-4113	Put in when you went to bed and woke up, then save. On Android with Health Connect on, nights can fill in by themselves.
-4114	Put your phone on the bed near your pillow, plugged in. It wakes you in light sleep and notes how restless and how loud the night was.
-4115	Put your phone on the charger across the room.
-4116	Puts every reminder that’s on (with its time and days) into Google, Outlook, Samsung or Apple Calendar. Your calendar then alerts you on your phone and computer, even when Littlespring is closed. Do it again after you change reminders.
-4117	Putting a feeling into words is called affect labeling. In a brain imaging study, labeling the emotion in an upsetting picture reduced activity in the amygdala, a part of the brain that reacts strongly to emotion.
-4118	QR Code Generator
-4119	QR code for linking
-4120	Quarter century
-4121	Queso Blanco
-4122	Questions for your psychiatrist, and how your medicine is going.
-4123	Quick Workout and Meditation buttons in the + menu: pick what and how long, and it’s logged.
-4124	Quick add
-4125	Quick add and other pop-ups fit above the keyboard and scroll inside, not the page behind
-4126	Quick add with voice food logging, customizable Home
-4127	Quick add: log weight, food, water and more in a couple of taps.
-4128	Quick bar
-4129	Quick bar buttons
-4130	Quick check
-4131	Quick log
-4132	Quick picks
-4133	Quick set
-4134	Quick {n}
-4135	Quiet forest breeze
-4136	Quiet minutes
-4137	Quinoa (cooked)
-4138	REM periods get longer toward morning.
-4139	REM sleep
-4140	Racing heart
-4141	Rain and crystal bowl
-4142	Rain hasn’t lowered your energy so far.
-4143	Rain in a gutter
-4144	Rain is expected tomorrow. A little daylight in the morning can help on rainy days.
-4145	Rain on a car roof
-4146	Rain on a tent
-4147	Rain on a window
-4148	Rain on an umbrella
-4149	Rain on leaves
-4150	Rain, waves, fans and more, with a timer that fades out.
-4151	Rainbow Cookie
-4152	Rainy days come with a lower mood ({x} vs {x}). Daylight lamps or a walk between showers may help.
-4153	Rainy days haven’t lowered your mood so far.
-4154	Rainy tent
-4155	Raised to {x} kcal, a common minimum. Going lower is best done with a doctor.
-4157	Ranch dressing
-4159	Rang on time
-4160	Rate how hungry your body is and what you’re feeling. Littlespring suggests something that fits.
-4161	Rate this area after two workouts to see a trend
-4162	Rate your afternoon energy on {x} days
-4164	Reach a weight
-4165	Reach level {x}
-4166	Reach level {x} (earn XP from anything you log)
-4167	Reach one arm overhead and lean gently to the opposite side. Keep both feet grounded and hips level.
-4168	Reach one hand down your upper back and gently press that elbow with the other hand. Ribs stay down.
-4169	Reach your goal weight
-4170	Reach your water goal on {n} days
-4171	Read Dewey’s check-in and Sprig’s letter, and pick a goal for next week.
-4172	Read any lesson again in Mind › Lessons.
-4173	Read lab results from a record
-4174	Read one of Dewey’s lessons
-4175	Read this record
-4176	Read your records, say how you feel
-4177	Read {x} of Dewey’s lessons
-4178	Readable tips in dark mode
-4179	Reading PDFs, by Mozilla, Apache License {n}
-4180	Reading a food label
-4181	Reading files…
-4182	Reading on this phone…
-4183	Reading text from photos, Apache License {n}
-4184	Reading your receipt…
-4185	Ready for iPhone
-4186	Ready to move up?
-4187	Ready-made mixes
-4188	Real but modest benefits, built over weeks.
-4189	Real sounds
-4190	Rearrange or hide tabs
-4191	Receipt scanning, progress photos and reminders
-4192	Receipt total: <b>{x}</b>.
-4193	Receipt: {x} item found
-4194	Receipt: {x} items found
-4195	Receipt: {x} item{x} found
-4196	Recent entries
-4197	Recent errors: none
-4199	Recently earned
-4200	Recipe added
-4201	Recipe deleted
-4202	Recipe saved
-4203	Recipe ·
-4204	Recipes and grocery prices
-4205	Recipes you can make mostly from what you have: your pantry list plus anything you add here, like leftovers.
-4206	Reclined bound angle
-4207	Reclined figure-{n}
-4208	Record deleted
-4209	Record snoring clips
-4210	Recorded by the patient in a wellness app. Values are self-reported or from consumer devices, not clinical measurements.
-4211	Recorded nature sounds, singing bowls and bells for meditation and timers
-4212	Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.
-4213	Recovery code
-4214	Recovery code {x}
-4215	Red Chile Carnitas Rice Bowl
-4216	Red Chimichurri Cauliflower
-4217	Red lanterns
-4218	Refried beans
-4219	Regular Pizza
-4220	Regular check-in
-4221	Regular matters
-4222	Regular sleep and exercise
-4224	Relative intensity
-4225	Relax {n}-{n}-{n}
-4226	Remember this?
-4227	Remember this? <b>{x}</b> · {x}
-4228	Remind me to book a checkup
-4229	Reminder added:
-4230	Reminder name
-4231	Reminder on
-4232	Reminders need Littlespring on your Home Screen first, and then show only while it’s open.
-4234	Reminders show only while Littlespring is open. For reminders when it’s closed, use the “Add … reminder” calendar buttons.
-4235	Reminders that keep coming
-4236	Remove GIF
-4237	Remove friend
-4238	Remove from favorites
-4239	Remove this picture?
-4240	Remove {x}
-4241	Remove {x}? Their Sprig and friendship plant leave your garden.
-4242	Removed from favorites
-4243	Removed from your food diary
-4244	Rename this moment
-4245	Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.
-4246	Repeat any reminder your way
-4247	Repeat for {x}
-4248	Repeat: {x}. Change
-4249	Replace GIF
-4250	Replace everything here with this backup?
-4252	Replace meals you haven’t eaten yet, using your goals
-4253	Replace the records on this phone with this copy? The ones here now will be deleted.
-4254	Replace {x} on {x}?
-4256	Replaced on every day it was planned
-4257	Report a bug or send feedback
-4258	Report a problem or share an idea
-4259	Report copied
-4260	Repository access:
-4261	Reps / time
-4262	Reset plan to Full Body A
-4263	Reset to the original layout
-4264	Reset your plan to Full Body A?
-4265	Rest (sec)
-4266	Rest bench
-4267	Rest between sets (sec)
-4268	Rest day
-4269	Rest day marked. Enjoy it.
-4270	Rest days help your muscles get stronger. Easy walking still counts on them.
-4271	Rest is part of getting stronger. Your streak keeps going.
-4272	Rest since the last workout
-4273	Rest time, warm-up, workouts per week and other settings are in
-4274	Rest {x} sec between sets.
-4275	Rest, sick and injured days, and your answers to Dewey’s questions
-4276	Rest, sick or injured days
-4277	Restaurant and brand names
-4278	Restaurant dishes (Wonder and NYC orders)
-4279	Restaurant menus and dish names from Wonder. Calories and protein for these dishes are Littlespring’s estimates, not Wonder’s.
-4280	Restaurant numbers are estimates and portions vary.
-4281	Resting HR
-4282	Resting heart rate
-4283	Resting heart rate over time
-4284	Restore from an encrypted backup
-4285	Restore from file
-4286	Restore from pasted text
-4287	Result saved
-4289	Reward dates rebuilt: {x} badges, {x} areas, {x} garden pieces ({x} ms)
-4290	Reward dates:
-4291	Reward sounds and a startup song
-4292	Reward sounds: finishing workouts, goals, badges and level-ups
-4293	Rice cakes
-4294	Rice noodles (cooked)
-4295	Riced cauliflower
-4296	Ricotta (part-skim)
-4297	Ride the wave
-4298	Riding it out gives you time to choose.
-4299	Riding out a craving for {n} minutes made it weaker {x} of {x} times.
-4300	Rigatoni Bolognese
-4301	Rigatoni alla Vodka
-4302	Right away
-4303	Right in your range.
-4304	Right now
-4305	Right now a backup file can be read by anyone who gets it. Choose a passphrase and every backup is encrypted with it. Write it down: without it a backup can’t be opened.
-4306	Right side
-4307	Right where you left it
-4308	Ringing in ears
-4309	River weir
-4310	Roasted Cauliflower Tikka Roll
-4311	Roasted Cauliflower with Zhug
-4312	Roasted Salmon & Chimichurri
-4313	Roasted Sea Bass
-4314	Roasted Sweet Potatoes with Candied Pecans
-4316	Rocking chair
-4317	Rolled oats (dry)
-4318	Rolling sea waves
-4320	Romaine lettuce
-4321	Room temperature only
-4322	Rope swing
-4323	Rose bushes
-4324	Rotisserie chicken with sides
-4325	Rough numbers are fine: logging most days matters more than precision.
-4326	Routine deleted
-4327	Routine name
-4328	Routine updated
-4329	Royal Caesar Salad
-4333	Run the setup again
-4334	Running as
-4335	Runny nose
-4336	Runs the first-time setup again to update your goals.
-4340	Sad moments deserve kindness. Writing two lines about how you feel can help more than a snack.
-4341	Sailboat on calm water
-4342	Salads & bowls
-4343	Salmon Avocado Roll
-4344	Salmon Nigiri
-4345	Salmon Poke Bowl
-4346	Salmon Roll
-4348	Salted Edamame
-4349	Same bedtime and wake-up every night
-4350	Same bedtime every night, even weekends, makes sleep easier.
-4351	Same bedtime tonight
-4352	Same muscles, different moves. Alternate with A.
-4353	Same {x} as {x}
-4355	Samsung Health import
-4358	Sardines (canned)
-4359	Sashimi or a hand roll with no rice is the low-carb choice.
-4360	Saturday morning, only if you’re behind on workouts
-4361	Sauce Sampler
-4362	Sauce on the side and skip the rice: about {n} kcal.
-4363	Sausage Link
-4364	Save a backup file to Downloads automatically once a week
-4365	Save as resting heart rate
-4366	Save dates
-4367	Save flow
-4368	Save foods you often eat together as a meal
-4369	Save for today
-4370	Save goal
-4371	Save meal
-4372	Save money
-4373	Save new passcode
-4374	Save note
-4375	Save recipe
-4376	Save sleep
-4377	Save the form you’re in
-4378	Save this mix
-4379	Save this plan to My routines
-4380	Save to phone
-4381	Save today
-4382	Save your backup (Google Drive works well)
-4383	Save your encrypted copy
-4384	Save your own recipe
-4385	Save {x}
-4386	Save {x} of your own recipes
-4387	Saved and encrypted
-4388	Saved at
-4389	Saved on this phone:
-4390	Saved on this phone: <b>{x}</b>. Changing this asks for your fingerprint, face or PIN.
-4391	Saved only on this phone.
-4392	Saved to My routines
-4393	Saved ·
-4394	Saved · sleep quality {x}
-4395	Saved “
-4396	Saved. Your meal plan follows these now
-4397	Saved: avg {x} bpm, max {x} over {x} min
-4398	Saves a backup file once a day to <b>{x}</b> on this phone and keeps the last {n} Open it from the <b>Files</b> app. For a copy off your phone, use Share backup or the encrypted Google Drive backup below.
-4399	Saves a backup file to your Downloads once a week when you open Littlespring.
-4400	Saves a locked copy of everything once a day to a file you choose. Pick
-4401	Saves a locked copy of everything once a day to a file you choose. Pick <b>Google Drive</b> in the file picker so it’s off your phone. Only your passphrase can open it, so not even Google can read it. <b>Write the passphrase down</b>: without it the backup can’t be opened.
-4402	Saves as you type. Find it later in Body → Mind → Workout notes.
-4403	Say it
-4404	Say it all at once, like “two glasses of water, I walked {n} minutes, meditated {n} minutes and had eggs and toast for breakfast”.
-4405	Say several foods at once, even without “and”
-4406	Say something like “two glasses of water, I walked {n} minutes and had eggs for breakfast”. Check each one, then add them. If the food isn’t right, save it as a note to fix later.
-4407	Say what you ate
-4408	Say what you ate in Spanish: “dos huevos revueltos, un plátano y un café” finds the right foods, numbers and amounts.
-4409	Say what you had for {x}
-4410	Scallop Nigiri
-4411	Scan a barcode
-4412	Scan a barcode for packaged food.
-4413	Scan a barcode in Littlespring today and compare the serving size to what you actually eat.
-4414	Scan a barcode or enter your own
-4415	Scan barcode
-4416	Scan their QR code, or paste the link they sent you.
-4417	Scoop the bagel or get an egg sandwich on it instead.
-4418	Screen-free evenings
-4419	Screen-free for the last hour before bed (last night)
-4420	Screen-free nights {x}
-4421	Screens away
-4422	Screens down soon! Want to try bedtime yoga or a little {n}-{n}-{n} breathing with me?
-4423	Screens off an hour before bed
-4424	Screens off, lights low. Bedtime yoga or breathing in Littlespring:
-4425	Screenshots or a short video
-4426	Scroll your phone in bed
-4427	Scrolls sideways
-4428	Sea Salt Chocolate Chip Cookie by Hungry Gnome
-4429	Seafood keeps about {n} days in the fridge, so eat this one first.
-4430	Seafood keeps about {n} days in the fridge, so freeze the last portion and thaw it the night before.
-4431	Search (Ctrl+K)
-4432	Search a dish or product with its brand. {n} chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.
-4433	Search a restaurant or dish, like <b>Royal Greens</b> or <b>tikka</b>, and tap <b>Add</b>. Wonder numbers are estimates.
-4434	Search everything
-4435	Search everything: the 🔍 at the top, or Ctrl+K / on a computer
-4436	Search exercises
-4437	Search filters
-4438	Search foods and recipes in Spanish too, with or without accents, including other ways to say it like palta, porotos or frutilla.
-4439	Search foods, exercises, recipes, settings, help…
-4440	Search for the right food
-4441	Search has filters (Foods, Exercises, Recipes, Pages, Settings, Help) that fold away when you don’t need them
-4442	Search help
-4443	Search one store
-4444	Search recipes
-4445	Search recipes or ingredients
-4446	Search settings
-4447	Search settings, e.g. reminders, backup, units
-4448	Search settings: a search box at the top of Me finds any setting, including ones on other pages.
-4449	Search symptoms
-4450	Search takeout
-4451	Search the food list
-4452	Search your journal
-4453	Search your journal, and filter by notes, workouts, gratitude, pivotal moments or year.
-4455	Search {n} recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.
-4456	Search, e.g. chipotle, halal, pizza
-4457	Search, or tap
-4458	Search, or tap <b>Show me</b> and {x} points at it. You can also tap {x} in the corner any time.
-4459	Search, scan a barcode, or just say it
-4460	Search, the garden button, birthdays, Explain, the wind-down steps, phone-tracked walks and the amount pencil now use Littlespring’s own icons
-4461	Searching packaged foods online…
+4052	Previous move
+4053	Previous pose
+4054	Previous week
+4055	Previous year
+4056	Previous {x}
+4057	Prices are rough US supermarket averages for the amount needed. Tap a price to enter what you actually paid and the app adjusts that item from then on. Checked items drop out of the total.
+4059	Print or save as PDF
+4060	Privacy now lists water, experiments, night mode, friends, day notes, weather history and therapy notes, so you can see, export or delete them.
+4061	Private voice and better food matching
+4062	Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.
+4063	Private voice isn’t available on this phone yet. Android needs an on-device speech model: Settings → General management → Language → Speech recognition → download “English (US)”, or turn on the switch below.
+4064	Private voice isn’t available on this phone. Type it instead, or allow Google’s voice in Me → Settings → Appearance and layout.
+4065	Private: photos stay on this phone. They’re included in your backup files (you can turn that off in Me → Backup). Same spot, same light and same pose every {n} to {n} weeks works best.
+4066	Prize for finishing a goal in the {x} event
+4067	Program phase
+4068	Program started. Week {n}: calm and move
+4070	Progress by exercise
+4071	Progress chart
+4072	Progress is what you do most days, not any single day. Pick one small thing for right now:
+4073	Progress photos
+4074	Progress photos and exercise pictures, kept on this device
+4075	Progressive overload
+4076	Progressive overload means gradually raising the challenge: a little more weight, an extra rep or set, or a harder version of a move. The American College of Sports Medicine calls this progression necessary for continued gains.
+4077	Prone Y raise
+4078	Protein (g)
+4079	Protein / day (g)
+4080	Protein amount
+4081	Protein at breakfast
+4082	Protein at breakfast keeps you full longer.
+4083	Protein bar
+4084	Protein builds and repairs muscle, and it helps meals keep you full. Let’s look at how much people need.
+4085	Protein g
+4086	Protein goal hit on {x} days
+4087	Protein goal hit once
+4088	Protein grams
+4089	Protein powder (whey)
+4090	Protein power
+4091	Protein-rich meals tend to be more filling than meals high in carbs or fat. And a review of studies found that eating more than the minimum helped people keep more muscle while losing weight.
+4092	Protein: how much and why
+4093	Proud of you
+4094	Proud of you!
+4095	Proven to cure anxiety
+4097	Public, and needs a GitHub account. Drag your screenshots or videos into the GitHub form.
+4098	Pull Day
+4099	Pull-up bar
+4100	Pulled Pork
+4101	Pulled Pork Sandwich
+4102	Pulse check with your camera
+4103	Pumpkin Spice Pudding by Magnolia Bakery
+4104	Pumpkin patch
+4105	Pumpkin seeds
+4106	Puppy pose
+4107	Pure Leaf Black Iced Tea (Raspberry)
+4108	Pure Leaf Unsweetened Iced Green Tea
+4109	Push Day
+4110	Push-up (hands on bench)
+4111	Pushing, posture and core with no weights.
+4112	Put away
+4113	Put in bedtime and wake time, then save.
+4114	Put in garden
+4115	Put in when you went to bed and woke up, then save. On Android with Health Connect on, nights can fill in by themselves.
+4116	Put your phone on the bed near your pillow, plugged in. It wakes you in light sleep and notes how restless and how loud the night was.
+4117	Put your phone on the charger across the room.
+4118	Puts every reminder that’s on (with its time and days) into Google, Outlook, Samsung or Apple Calendar. Your calendar then alerts you on your phone and computer, even when Littlespring is closed. Do it again after you change reminders.
+4119	Putting a feeling into words is called affect labeling. In a brain imaging study, labeling the emotion in an upsetting picture reduced activity in the amygdala, a part of the brain that reacts strongly to emotion.
+4120	QR Code Generator
+4121	QR code for linking
+4122	Quarter century
+4123	Queso Blanco
+4124	Questions for your psychiatrist, and how your medicine is going.
+4125	Quick Workout and Meditation buttons in the + menu: pick what and how long, and it’s logged.
+4126	Quick add
+4127	Quick add and other pop-ups fit above the keyboard and scroll inside, not the page behind
+4128	Quick add with voice food logging, customizable Home
+4129	Quick add: log weight, food, water and more in a couple of taps.
+4130	Quick bar
+4131	Quick bar buttons
+4132	Quick check
+4133	Quick log
+4134	Quick picks
+4135	Quick set
+4136	Quick {n}
+4137	Quiet forest breeze
+4138	Quiet minutes
+4139	Quinoa (cooked)
+4140	REM periods get longer toward morning.
+4141	REM sleep
+4142	Racing heart
+4143	Rain and crystal bowl
+4144	Rain hasn’t lowered your energy so far.
+4145	Rain in a gutter
+4146	Rain is expected tomorrow. A little daylight in the morning can help on rainy days.
+4147	Rain on a car roof
+4148	Rain on a tent
+4149	Rain on a window
+4150	Rain on an umbrella
+4151	Rain on leaves
+4152	Rain, waves, fans and more, with a timer that fades out.
+4153	Rainbow Cookie
+4154	Rainy days come with a lower mood ({x} vs {x}). Daylight lamps or a walk between showers may help.
+4155	Rainy days haven’t lowered your mood so far.
+4156	Rainy tent
+4157	Raised to {x} kcal, a common minimum. Going lower is best done with a doctor.
+4159	Ranch dressing
+4161	Rang on time
+4162	Rate how hungry your body is and what you’re feeling. Littlespring suggests something that fits.
+4163	Rate this area after two workouts to see a trend
+4164	Rate your afternoon energy on {x} days
+4166	Reach a weight
+4167	Reach level {x}
+4168	Reach level {x} (earn XP from anything you log)
+4169	Reach one arm overhead and lean gently to the opposite side. Keep both feet grounded and hips level.
+4170	Reach one hand down your upper back and gently press that elbow with the other hand. Ribs stay down.
+4171	Reach your goal weight
+4172	Reach your water goal on {n} days
+4173	Read Dewey’s check-in and Sprig’s letter, and pick a goal for next week.
+4174	Read any lesson again in Mind › Lessons.
+4175	Read lab results from a record
+4176	Read one of Dewey’s lessons
+4177	Read this record
+4178	Read your records, say how you feel
+4179	Read {x} of Dewey’s lessons
+4180	Readable tips in dark mode
+4181	Reading PDFs, by Mozilla, Apache License {n}
+4182	Reading a food label
+4183	Reading files…
+4184	Reading on this phone…
+4185	Reading text from photos, Apache License {n}
+4186	Reading your receipt…
+4187	Ready for iPhone
+4188	Ready to move up?
+4189	Ready-made mixes
+4190	Real but modest benefits, built over weeks.
+4191	Real sounds
+4192	Rearrange or hide tabs
+4193	Receipt scanning, progress photos and reminders
+4194	Receipt total: <b>{x}</b>.
+4195	Receipt: {x} item found
+4196	Receipt: {x} items found
+4197	Receipt: {x} item{x} found
+4198	Recent entries
+4199	Recent errors: none
+4201	Recently earned
+4202	Recipe added
+4203	Recipe deleted
+4204	Recipe saved
+4205	Recipe ·
+4206	Recipes and grocery prices
+4207	Recipes you can make mostly from what you have: your pantry list plus anything you add here, like leftovers.
+4208	Reclined bound angle
+4209	Reclined figure-{n}
+4210	Record deleted
+4211	Record snoring clips
+4212	Recorded by the patient in a wellness app. Values are self-reported or from consumer devices, not clinical measurements.
+4213	Recorded nature sounds, singing bowls and bells for meditation and timers
+4214	Recordings are free to use (CC0, public domain, Pixabay or CC BY). Thank you to the people who shared them.
+4215	Recovery code
+4216	Recovery code {x}
+4217	Red Chile Carnitas Rice Bowl
+4218	Red Chimichurri Cauliflower
+4219	Red lanterns
+4220	Refried beans
+4221	Regular Pizza
+4222	Regular check-in
+4223	Regular matters
+4224	Regular sleep and exercise
+4226	Relative intensity
+4227	Relax {n}-{n}-{n}
+4228	Remember this?
+4229	Remember this? <b>{x}</b> · {x}
+4230	Remind me to book a checkup
+4231	Reminder added:
+4232	Reminder name
+4233	Reminder on
+4234	Reminders need Littlespring on your Home Screen first, and then show only while it’s open.
+4236	Reminders show only while Littlespring is open. For reminders when it’s closed, use the “Add … reminder” calendar buttons.
+4237	Reminders that keep coming
+4238	Remove GIF
+4239	Remove friend
+4240	Remove from favorites
+4241	Remove this picture?
+4242	Remove {x}
+4243	Remove {x}? Their Sprig and friendship plant leave your garden.
+4244	Removed from favorites
+4245	Removed from your food diary
+4246	Rename this moment
+4247	Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.
+4248	Repeat any reminder your way
+4249	Repeat for {x}
+4250	Repeat: {x}. Change
+4251	Replace GIF
+4252	Replace everything here with this backup?
+4254	Replace meals you haven’t eaten yet, using your goals
+4255	Replace the records on this phone with this copy? The ones here now will be deleted.
+4256	Replace {x} on {x}?
+4257	Replaced on every day it was planned
+4258	Report a bug or send feedback
+4259	Report a problem or share an idea
+4260	Report copied
+4261	Repository access:
+4262	Reps / time
+4263	Reset plan to Full Body A
+4264	Reset to the original layout
+4265	Reset your plan to Full Body A?
+4266	Rest (sec)
+4267	Rest bench
+4268	Rest between sets (sec)
+4269	Rest day
+4270	Rest day marked. Enjoy it.
+4271	Rest days help your muscles get stronger. Easy walking still counts on them.
+4272	Rest is part of getting stronger. Your streak keeps going.
+4273	Rest since the last workout
+4274	Rest time, warm-up, workouts per week and other settings are in
+4275	Rest {x} sec between sets.
+4276	Rest, sick and injured days, and your answers to Dewey’s questions
+4277	Rest, sick or injured days
+4278	Restaurant and brand names
+4279	Restaurant dishes (Wonder and NYC orders)
+4280	Restaurant menus and dish names from Wonder. Calories and protein for these dishes are Littlespring’s estimates, not Wonder’s.
+4281	Restaurant numbers are estimates and portions vary.
+4282	Resting HR
+4283	Resting heart rate
+4284	Resting heart rate over time
+4285	Restore from an encrypted backup
+4286	Restore from file
+4287	Restore from pasted text
+4288	Result saved
+4290	Reward dates rebuilt: {x} badges, {x} areas, {x} garden pieces ({x} ms)
+4291	Reward dates:
+4292	Reward sounds and a startup song
+4293	Reward sounds: finishing workouts, goals, badges and level-ups
+4294	Rice cakes
+4295	Rice noodles (cooked)
+4296	Riced cauliflower
+4297	Ricotta (part-skim)
+4298	Ride the wave
+4299	Riding it out gives you time to choose.
+4300	Riding out a craving for {n} minutes made it weaker {x} of {x} times.
+4301	Rigatoni Bolognese
+4302	Rigatoni alla Vodka
+4303	Right away
+4304	Right in your range.
+4305	Right now
+4306	Right now a backup file can be read by anyone who gets it. Choose a passphrase and every backup is encrypted with it. Write it down: without it a backup can’t be opened.
+4307	Right side
+4308	Right where you left it
+4309	Ringing in ears
+4310	River weir
+4311	Roasted Cauliflower Tikka Roll
+4312	Roasted Cauliflower with Zhug
+4313	Roasted Salmon & Chimichurri
+4314	Roasted Sea Bass
+4315	Roasted Sweet Potatoes with Candied Pecans
+4317	Rocking chair
+4318	Rolled oats (dry)
+4319	Rolling sea waves
+4321	Romaine lettuce
+4322	Room temperature only
+4323	Rope swing
+4324	Rose bushes
+4325	Rotisserie chicken with sides
+4326	Rough numbers are fine: logging most days matters more than precision.
+4327	Routine deleted
+4328	Routine name
+4329	Routine updated
+4330	Royal Caesar Salad
+4334	Run the setup again
+4335	Running as
+4336	Runny nose
+4337	Runs the first-time setup again to update your goals.
+4341	Sad moments deserve kindness. Writing two lines about how you feel can help more than a snack.
+4342	Sailboat on calm water
+4343	Salads & bowls
+4344	Salmon Avocado Roll
+4345	Salmon Nigiri
+4346	Salmon Poke Bowl
+4347	Salmon Roll
+4349	Salted Edamame
+4350	Same bedtime and wake-up every night
+4351	Same bedtime every night, even weekends, makes sleep easier.
+4352	Same bedtime tonight
+4353	Same muscles, different moves. Alternate with A.
+4354	Same {x} as {x}
+4356	Samsung Health import
+4359	Sardines (canned)
+4360	Sashimi or a hand roll with no rice is the low-carb choice.
+4361	Saturday morning, only if you’re behind on workouts
+4362	Sauce Sampler
+4363	Sauce on the side and skip the rice: about {n} kcal.
+4364	Sausage Link
+4365	Save a backup file to Downloads automatically once a week
+4366	Save as resting heart rate
+4367	Save dates
+4368	Save flow
+4369	Save foods you often eat together as a meal
+4370	Save for today
+4371	Save goal
+4372	Save meal
+4373	Save money
+4374	Save new passcode
+4375	Save note
+4376	Save recipe
+4377	Save sleep
+4378	Save the form you’re in
+4379	Save this mix
+4380	Save this plan to My routines
+4381	Save to phone
+4382	Save today
+4383	Save your backup (Google Drive works well)
+4384	Save your encrypted copy
+4385	Save your own recipe
+4386	Save {x}
+4387	Save {x} of your own recipes
+4388	Saved and encrypted
+4389	Saved at
+4390	Saved on this phone:
+4391	Saved on this phone: <b>{x}</b>. Changing this asks for your fingerprint, face or PIN.
+4392	Saved only on this phone.
+4393	Saved to My routines
+4394	Saved ·
+4395	Saved · sleep quality {x}
+4396	Saved “
+4397	Saved. Your meal plan follows these now
+4398	Saved: avg {x} bpm, max {x} over {x} min
+4399	Saves a backup file once a day to <b>{x}</b> on this phone and keeps the last {n} Open it from the <b>Files</b> app. For a copy off your phone, use Share backup or the encrypted Google Drive backup below.
+4400	Saves a backup file to your Downloads once a week when you open Littlespring.
+4401	Saves a locked copy of everything once a day to a file you choose. Pick
+4402	Saves a locked copy of everything once a day to a file you choose. Pick <b>Google Drive</b> in the file picker so it’s off your phone. Only your passphrase can open it, so not even Google can read it. <b>Write the passphrase down</b>: without it the backup can’t be opened.
+4403	Saves as you type. Find it later in Body → Mind → Workout notes.
+4404	Say it
+4405	Say it all at once, like “two glasses of water, I walked {n} minutes, meditated {n} minutes and had eggs and toast for breakfast”.
+4406	Say several foods at once, even without “and”
+4407	Say something like “two glasses of water, I walked {n} minutes and had eggs for breakfast”. Check each one, then add them. If the food isn’t right, save it as a note to fix later.
+4408	Say what you ate
+4409	Say what you ate in Spanish: “dos huevos revueltos, un plátano y un café” finds the right foods, numbers and amounts.
+4410	Say what you had for {x}
+4411	Scallop Nigiri
+4412	Scan a barcode
+4413	Scan a barcode for packaged food.
+4414	Scan a barcode in Littlespring today and compare the serving size to what you actually eat.
+4415	Scan a barcode or enter your own
+4416	Scan barcode
+4417	Scan their QR code, or paste the link they sent you.
+4418	Scoop the bagel or get an egg sandwich on it instead.
+4419	Screen-free evenings
+4420	Screen-free for the last hour before bed (last night)
+4421	Screen-free nights {x}
+4422	Screens away
+4423	Screens down soon! Want to try bedtime yoga or a little {n}-{n}-{n} breathing with me?
+4424	Screens off an hour before bed
+4425	Screens off, lights low. Bedtime yoga or breathing in Littlespring:
+4426	Screenshots or a short video
+4427	Scroll your phone in bed
+4428	Scrolls sideways
+4429	Sea Salt Chocolate Chip Cookie by Hungry Gnome
+4430	Seafood keeps about {n} days in the fridge, so eat this one first.
+4431	Seafood keeps about {n} days in the fridge, so freeze the last portion and thaw it the night before.
+4432	Search (Ctrl+K)
+4433	Search a dish or product with its brand. {n} chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.
+4434	Search a restaurant or dish, like <b>Royal Greens</b> or <b>tikka</b>, and tap <b>Add</b>. Wonder numbers are estimates.
+4435	Search everything
+4436	Search everything: the 🔍 at the top, or Ctrl+K / on a computer
+4437	Search exercises
+4438	Search filters
+4439	Search foods and recipes in Spanish too, with or without accents, including other ways to say it like palta, porotos or frutilla.
+4440	Search foods, exercises, recipes, settings, help…
+4441	Search for the right food
+4442	Search has filters (Foods, Exercises, Recipes, Pages, Settings, Help) that fold away when you don’t need them
+4443	Search help
+4444	Search one store
+4445	Search recipes
+4446	Search recipes or ingredients
+4447	Search settings
+4448	Search settings, e.g. reminders, backup, units
+4449	Search settings: a search box at the top of Me finds any setting, including ones on other pages.
+4450	Search symptoms
+4451	Search takeout
+4452	Search the food list
+4453	Search your journal
+4454	Search your journal, and filter by notes, workouts, gratitude, pivotal moments or year.
+4456	Search {n} recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.
+4457	Search, e.g. chipotle, halal, pizza
+4458	Search, or tap
+4459	Search, or tap <b>Show me</b> and {x} points at it. You can also tap {x} in the corner any time.
+4460	Search, scan a barcode, or just say it
+4461	Search, the garden button, birthdays, Explain, the wind-down steps, phone-tracked walks and the amount pencil now use Littlespring’s own icons
+4462	Searching packaged foods online…

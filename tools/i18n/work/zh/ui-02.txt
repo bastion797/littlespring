@@ -1,448 +1,454 @@
-884	Brick Onion Rings
-885	Bridge pose
-886	Bright light in the morning helps set your clock. Dimmer light in the evening helps your body get ready for sleep.
-887	Bring one straight arm across your chest and hold it above the elbow with the other hand. Shoulders down.
-888	Bring up next time
-889	Brings in daily steps, sleep, heart rate, weight and blood pressure.
-890	Brisk walk
-891	Brisket Sandwich
-892	Broad spectrum and water resistant. Reapply about every two hours when you’re outside.
-894	Brookie Killer Brownie
-895	Brown Rice Fajita Bowl
-896	Brown noise
-897	Brown rice (cooked)
-898	Browse exercise GIFs
-899	Browser engine
-900	Brush your teeth before bed
-901	Brush your teeth for {n} minutes
-902	Brussels Sprouts
-903	Brussels Sprouts with Bacon
-904	Brussels Sprouts, Large
-905	Brussels sprouts
-906	Budget removed
-907	Buffalo Chicken Pizza
-908	Buffalo Salad
-909	Buffalo Sauce
-910	Buffalo Wings
-912	Bugs and feedback
-913	Build Your Own Bagel Sandwich
-914	Build Your Own Pizza
-915	Build Your Own Rice Bowl
-916	Build a flow
-917	Build muscle
-918	Build my week
-919	Build strength
-920	Build up slowly
-921	Build {x} of the Littlespring app is available (you have {x}). Download it, then open the file to install. Your data stays.
-922	Build-Your-Own Bowl
-923	Build-Your-Own Burrito
-924	Build-Your-Own Burrito Bowl
-925	Build-Your-Own Pizza
-926	Build-Your-Own Poke Bowl - {n} Proteins
-927	Build-Your-Own Quesadilla
-928	Build-Your-Own Salad
-929	Build-Your-Own Tacos
-930	Build-Your-Own Wrap
-931	Bulgogi Mayo
-932	Bunny buddy
-934	Burger Stack (Hold the Cheese)
-935	Burger Stack on Gluten-Free Bun
-936	Burning when peeing
-937	Burnt End Baked Beans
-938	Burrata Caprese with Hazelnuts
-939	But sleep gets more broken in the second half of the night. At moderate and higher amounts, REM sleep drops too.
-940	Butter Chicken
-941	Butter Paneer
-942	Buttermilk Ranch
-943	Buttery Mashed Potatoes
-945	Buttons, tabs and titles keep whole words and no longer spill out or get cut off, especially with Large or Largest text.
-946	Buys this decoration with leaves. It grows right into the garden.
-947	By
-948	By Kazuhiko Arase, MIT license. “QR Code” is a registered trademark of DENSO WAVE.
-949	CBT for insomnia
-950	CBT-I has the strongest recommendation.
-954	CSV file
-955	Caesar Salad
-956	Caffeine limit (mg)
-957	Caffeine now uses the time you had it, and Connections compares late caffeine with how rested you wake, your next-day energy and how long before bed your last cup was.
-959	California Roll
-961	Calm and focus
-962	Calm and move
-963	Calm keeper
-964	Calm tones
-965	Calm, restful poses to get ready for sleep.
-966	Calmer Dewey
-967	Calmer and clearer
-968	Calorie calculator
-969	Calorie check
-970	Calorie limit is now
-971	Calorie target set to {x} kcal
-972	Calorie target updated to {x} from your last few weeks
-973	Calorie-targeted meal plans, leftovers and favorites
-974	Calories (limit)
-975	Calories burned
-976	Calories burned by activity
-977	Calories by macro
-978	Calories by meal
-979	Calories eaten
-980	Calories per gram
-981	Calories per gram on each food, and “Filling per calorie” in the nutrient finder: the foods you eat that give the most food for their calories. Just a number, with no good or bad labels.
-982	Calories ran over your limit. Use ✨ Fill empty meals so the plan does the math for you.
-983	Calories stop counting after a few weeks
-984	Camera access is off. Allow the camera for Littlespring (in Android settings or the browser’s address bar), or type the barcode number.
-985	Camera not available
-986	Camera permission is needed for the pulse check
-987	Camera pulse check
-989	Campfire under the stars
-990	Can just naming a feeling make it easier to handle? Brain scans suggest yes.
-991	Canada Dry Ginger Ale
-992	Cancel this workout
-993	Cancel this workout? Nothing from it will be saved.
-994	Cancel workout
-995	Can’t find that repository with this token. Check the name and that the token has access to it.
-996	Can’t find the repository. Check the name, and that the token can use it.
-997	Can’t make {x} {x} exactly. Closest:
-998	Can’t make {x} {x} exactly. Closest: <b>{x} {x}</b>.
-999	Caprese Pizza
-1000	Carbs & fat
-1001	Carbs and fats both get blamed a lot. Let’s see what the guidelines actually say.
-1002	Carbs are your body’s main fuel. Whole grains, beans, fruit and vegetables bring fiber and nutrients with them. The guidelines suggest choosing whole grains over refined ones.
-1003	Carbs, fats and sugar
-1004	Cardio Burst
-1005	Cardio and how hard to go
-1006	Care has an Appointment summary: one page of symptoms, notes, blood pressure, medicines, sleep and mood for the dates you pick, to share or print.
-1007	Care opens with How’s your body today?: tap symptoms and keep a private note for the day. Symptoms are compared with your sleep, late meals, drinks and your cycle.
-1008	Carolina Gold BBQ Sauce
-1009	Carolina Gold Crispy Chicken Sandwich
-1010	Carrot Soufflé
-1011	Carrot patch
-1012	Carrying groceries, climbing stairs and getting up from a chair all use strength. Bodyweight moves and bands at home count.
-1013	Cat purring
-1014	Cauliflower Tikka Masala
-1015	Cava greens bowl (chicken, hummus, veggies)
-1016	Cave droplets
-1017	Celebrating is a great reason to eat. If you do, sit down and really enjoy it.
-1018	Celsius Tropical Vibe Energy Drink
-1019	Cereal, ready-to-eat, NFS
-1021	Chai Latte
-1022	Chain restaurants and grocery brands
-1023	Chair squat
-1024	Chair squats with bodyweight
-1025	Challenge started. Share your card so friends can join.
-1026	Challenge started. You’ve got this!
-1027	Challenges earn special badges, like {n} steps for a week.
-1028	Challenges together
-1029	Challenges with friends
-1030	Challenges with friends that have ended.
-1031	Change amount
-1032	Change amounts after logging
-1033	Change dates
-1034	Change how each body part feels
-1035	Change level
-1036	Change my answers
-1037	Change my routine
-1038	Change passcode
-1039	Change passphrase
-1040	Change range
-1041	Change routine
-1042	Change the exercises themselves in
-1043	Change these any time in Me.
-1044	Change when you ate something
-1045	Change your calorie or protein targets
-1046	Change your plan or swap an exercise
-1047	Change your routine with Dewey
-1048	Change your toothbrush
-1049	Changes apply to your next workout. Past workouts stay as logged.
-1050	Changes how the garden looks: the season, a holiday, or the default look.
-1051	Char Siu Spare Ribs
-1052	Charred Broccolini
-1053	Charts for everything you track.
-1054	Check Connections to see if your sleep and food line up.
-1055	Check each meal and fill in anything you missed
-1056	Check each number against the report before adding it.
-1057	Check for update
-1058	Check for updates
-1059	Check in
-1060	Check in on your mood
-1061	Check in once a day above. After a couple of weeks you’ll see patterns here.
-1062	Check off habits {x} times in total
-1063	Check off sets as you go. Rest timers start by themselves.
-1064	Check off today’s habits
-1065	Check one packaged food you eat often. Find “Includes added sugars” on its label.
-1066	Check the bed and wake times
-1067	Check the trend over a few more weeks and look at other wins
-1068	Check with your doctor first if you have kidney disease, since protein needs are different then.
-1069	Check your strength trend
-1071	Checkbox rows line up with wrapped text
-1072	Checked in
-1073	Checked items cleared
-1074	Checked up
-1075	Checking again in {x}:{x}. Do something else for now.
-1076	Checking for updates…
-1077	Checking voice on this phone…
-1078	Checks for a new version of the app.
-1079	Checks off this habit for today. Each week you keep it, its plant grows in the greenhouse.
-1080	Checks that errors show up in the log
-1081	Checkup reminders
-1082	Checkup reminders and medical records
-1083	Checkup reminders are off
-1084	Checkup reminders are on
-1085	Checkups now remind you: a phone reminder to book your physical, dental cleaning, eye exam and more before they’re due (you choose how early), then the evening before and the morning of once you add the appointment date, and a quick “Did you go?” afterwards.
-1086	Cheer added to your card. Send {x} your card so they see it.
-1087	Cheer back
-1088	Cheer sent to {x}
-1089	Cheers you’ve sent to friends.
-1090	Cheese Dog
-1091	Cheese Fries
-1092	Cheese Pizza
-1093	Cheeseburger Pizza
-1094	Cheesy Bacon Cavatappi
-1095	Cheesy Garlic Bread
-1096	Cherry tomatoes
-1097	Chest on the incline bench, arms out wide like wings, squeeze shoulder blades.
-1098	Chest on the incline bench, raise light dumbbells in a Y shape.
-1099	Chest tightness
-1100	Chest, Shoulders, Biceps
-1101	Chest, back, shoulders and arms, all seated or supported.
-1102	Chest, shoulders and triceps, all with back support.
-1103	Chest-supported rear-delt fly
-1104	Chest-supported row
-1106	Chia seeds
-1109	Chick-fil-A chicken sandwich
-1110	Chick-fil-A grilled nuggets ({n} ct)
-1111	Chicken Fajita Rice Bowl
-1112	Chicken Fried Rice
-1113	Chicken Karaage
-1114	Chicken Kebab
-1115	Chicken Korma
-1116	Chicken Lo Mein
-1117	Chicken Milanese
-1118	Chicken Parmesan
-1119	Chicken Parmesan with Pasta Pomodoro
-1120	Chicken Piccata
-1121	Chicken Queso Rice Bowl
-1122	Chicken Shawarma
-1123	Chicken Souvlaki
-1124	Chicken Souvlaki & Avocado Bowl
-1125	Chicken Souvlaki & Avocado Wrap
-1126	Chicken Tikka Masala
-1127	Chicken Tikka Roll
-1128	Chicken Wings with Sweet Chile Sauce
-1129	Chicken breast
-1130	Chicken breast, roasted
-1131	Chicken burrito bowl
-1132	Chicken caesar salad
-1133	Chicken enchiladas
-1134	Chicken noodle soup
-1135	Chicken nuggets
-1136	Chicken satay with peanut sauce
-1137	Chicken sausage
-1138	Chicken shawarma plate
-1139	Chicken teriyaki bowl
-1140	Chicken tikka masala with rice
-1141	Chicken, turkey and fish, but no beef, pork or lamb.
-1142	Child’s pose
-1143	Chili Crisp Wings
-1144	Chilled Shrimp Bowl
-1145	Chinese Green Beans
-1146	Chinese takeout General Tso’s chicken (with rice)
-1147	Chinese takeout chicken & broccoli (with rice)
-1149	Chipotle Aioli
-1150	Chipotle Mayo
-1151	Chipotle burrito bowl (chicken, rice, beans, salsa, cheese)
-1152	Chipotle salad bowl (chicken, fajita veggies, salsa, guac)
-1153	Chips & Corn Salsa
-1154	Chips & Guacamole
-1155	Chips & Queso
-1156	Chips & Red Chile Salsa
-1157	Chips & Tomatillo Salsa
-1158	Chips & XL Guacamole
-1159	Chips & XL Queso
-1160	Chips + Corn Salsa
-1161	Chips + Guac
-1162	Chips + Queso
-1163	Chips + Red Chile Salsa
-1164	Chips + Tomatillo Salsa
-1165	Chocolate Pecan Pie by Four & Twenty Blackbirds
-1166	Chocolatier Killer Brownie
-1167	Cholesterol test every {n} to {n} years, more often if it was high.
-1168	Choose a passphrase ({n}+ characters)
-1169	Choose a passphrase of at least {n} characters
-1170	Choose at least one day to set up reminders.
-1171	Choose file and restore
-1172	Choose files
-1173	Choose files from another app to bring your history in.
-1174	Choose how often Sprig cheers
-1175	Choose what goes in each spot
-1176	Choose what shows
-1177	Choose what shows in the app
-1178	Choose what to share
-1179	Choose what you’re interested in, and the parts of the app you don’t need are tucked away. Turn them back on any time in Me › Arrange tabs.
-1180	Choose which cards show on Home and in what order.
-1181	Choose whole grains, like oats or brown rice, for one meal.
-1182	Choose your language
-1183	Choose your preferences up top, then tap <b>Fill empty meals</b>. <b>Make grocery list</b> turns the week into a shopping list.
-1184	Choose your routines
-1185	Cilantro Chutney
-1186	Cinnamon Bun Bread Pudding
-1187	Cinnamon Roll
-1188	Clasp your hands in front at chest height and push them away, rounding the upper back gently. Breathe into it.
-1189	Classic Brisket Sandwich
-1190	Classic Brisket Sandwich on Gluten-Free Bun
-1191	Classic Burger
-1192	Classic Double Burger
-1193	Classic Red Top Pizza
-1194	Classic Slaw
-1195	Classic Tender Dog
-1196	Clean between your teeth
-1197	Cleaner food search
-1198	Cleanup: removed old unused code and pictures, so the app is a bit smaller and faster to load.
-1199	Clear checked
-1200	Clear my list
-1201	Clear selection
-1202	Clear the mix
-1203	Clear week
-1204	Clearer badges and week story
-1205	Clears the offline copy and downloads it again. Your data stays.
-1207	Climbing rope
-1208	Climbing roses
-1209	Climbing wall
-1210	Close chart
-1211	Close what’s open
-1212	Clothes, bag, water bottle. Two minutes, then it’s off your mind.
-1213	Coast to coast
-1214	Cobb Salad
-1215	Coconut Rice
-1216	Coconut-rich, so watch portions.
-1217	Code {x}
-1218	Coffee (black)
-1219	Cold hands or feet
-1220	Cold sore
-1221	Coleslaw mix
-1222	Coleslaw, Small
-1223	Colon cancer screening starting at {n}
-1224	Come back to training after a {n}-week break
-1225	Comes with a {n}-week workout streak
-1226	Comfort food
-1227	Comfort-food recipes you can choose to include
-1228	Compact layout
-1229	Compact layout on big screens
-1230	Compact layout on big screens: Today as tiles, and forms and big buttons kept to a comfortable width. It’s on by default and can be turned off in the same place.
-1231	Compare a night with and a night without alcohol in your sleep log.
-1232	Compared with last month
-1233	Complete a challenge
-1234	Complete {x} challenges
-1235	Computer browser
-1236	Computer: right-click the app icon → Quick log. Android: the Sprig widget opens Say it.
-1237	Condition or care for your scalp
-1238	Conditions:
-1239	Connect Health Connect
-1240	Connect a chest strap or arm band that uses standard Bluetooth heart rate (Polar, Wahoo, Garmin HRM, Coospo and most others). Galaxy Watch needs a heart-rate broadcast app to show up here.
-1241	Connect a heart rate monitor
-1242	Connect to bring in steps, sleep, weight and more from your phone.
-1243	Connect your phone’s health data here.
-1244	Connected to
-1245	Connections look at timing: nights on or off your usual schedule, sleeping in, eating close to bedtime, your eating window and when you eat your first meal, and how they line up with mood, energy, sleep and next-morning weight.
-1246	Connections: what affects your mood, sleep and energy
-1247	Connects Health Connect so steps, sleep and weight come in by themselves.
-1248	Contact phone
-1249	Contents: Read and write
-1250	Control first. Strength will catch up.
-1251	Controlled motivation comes from pressure or guilt: “I should.” Autonomous motivation comes from what you value or enjoy: “I want to, because it matters to me.”
-1252	Cook days
-1253	Cook days and budget
-1254	Cook days and meal prep
-1255	Cook days, pantry, grocery prices and a budget
-1256	Cook every day
-1257	Cook every {n} days
-1258	Cook once, eat leftovers. Smart!
-1259	Cook one simple meal at home this week.
-1260	Cookie Butter Chip Cookie by Hungry Gnome
-1261	Cookies & Cream Vanilla Pudding by Magnolia Bakery
-1262	Cooking time
-1263	Cool-down stretches (~{x} min)
-1264	Copied {x} item
-1265	Copied {x} items
-1267	Copied! Paste it into a message
-1268	Copy GIF prompt
-1269	Copy all GIF prompts
-1270	Copy blocked: the backup is in the box below
-1271	Copy code
-1272	Copy it
-1273	Copy link
-1274	Core Strength
-1275	Core control
-1276	Corn tortilla
-1277	Correct the price of {x}
-1278	Cottage cheese (low-fat)
-1279	Cottage porch
-1280	Could not load the reader. Open the app online once, then try again.
-1281	Couldn’t check for updates
-1282	Couldn’t connect
-1283	Couldn’t connect:
-1284	Couldn’t copy
-1285	Couldn’t copy on this phone
-1286	Couldn’t export
-1287	Couldn’t export the records
-1288	Couldn’t get a steady reading. Rest your fingertip lightly over the back camera and flash, keep still, and try again.
-1289	Couldn’t load
-1290	Couldn’t make the calendar file
-1291	Couldn’t make the report:
-1292	Couldn’t open Health Connect
-1293	Couldn’t open the camera. Paste the code instead.
-1294	Couldn’t open the camera. Paste the link instead.
-1295	Couldn’t open the camera. Type the barcode number instead.
-1296	Couldn’t open this file.
-1297	Couldn’t play the alarm sound
-1298	Couldn’t reach the repository with that code
-1299	Couldn’t reach the update server. Try again in a moment.
-1300	Couldn’t read Health Connect right now
-1301	Couldn’t read that file
-1302	Couldn’t read that friend card
-1303	Couldn’t read that receipt. Try a flatter, brighter photo.
-1304	Couldn’t save that photo
-1305	Couldn’t save that record.
-1306	Couldn’t save the backup file on this phone
-1307	Couldn’t set it up on this phone.
-1308	Couldn’t start night mode
-1309	Couldn’t start sleep tracking
-1310	Couldn’t sync right now. It will try again.
-1311	Couldn’t turn on notifications
-1312	Couldn’t unlock the synced data: the passphrase or link code doesn’t match.
-1313	Couldn’t use the microphone.
-1314	Counted as
-1315	Counting steps and spotting walks and sleep
-1316	Counting voice and sounds in the background
-1317	Counting voice on
-1318	Counts steps with the phone’s motion sensor and, if you allow it, distance with GPS. Works while Littlespring is open.
-1319	Couscous (cooked)
-1320	Cover the camera and flash fully with your fingertip.
-1321	Cozy cat
-1322	Crackers (whole-grain)
-1323	Crashing Pacific waves
-1324	Cravings are waves
-1325	Cravings rise, peak and fade, usually within a few minutes. Stay with it for {n} minutes.
-1326	Cravings tend to build, peak and fade, whether or not you act on them. Picturing a craving as a wave you ride, instead of fight, is called urge surfing.
-1327	Cream cheese (light)
-1328	Create it on GitHub ›
-1329	Credits and data sources
-1330	Crispy Parmesan Potatoes
-1331	Crispy Rice Bowl
-1332	Crispy Rice Lunch Box
-1333	Cross-body shoulder stretch
-1336	Crystal bowl
-1337	Crystal bowl singing
-1338	Crystal calm
-1339	Ctrl + K or /
-1340	Cuban sandwich
-1341	Cucumber Avocado Roll
-1342	Cucumber Roll
-1343	Curious mind
-1344	Curious whether something really helps? Try it for {n} days and Dewey will tell you what changed.
-1345	Custom GIFs and AI prompts
-1346	Customize Home
-1347	Customize Home cards
-1348	Customize Home is at the very bottom.
-1349	Cut sleep by more than an hour
-1350	Cut your food in half
-1351	Cycle data stays on your phone like everything else, and you can export or delete it in Me › Your data and privacy.
+878	Brewed Coffee
+879	Brick Buffalo Wings
+880	Brick Caesar Salad
+881	Brick Chicken Tenders
+882	Brick French Fries
+883	Brick Greek Salad
+884	Brick House Salad
+885	Brick Onion Rings
+886	Bridge pose
+887	Bright light in the morning helps set your clock. Dimmer light in the evening helps your body get ready for sleep.
+888	Bring one straight arm across your chest and hold it above the elbow with the other hand. Shoulders down.
+889	Bring up next time
+890	Brings in daily steps, sleep, heart rate, weight and blood pressure.
+891	Brisk walk
+892	Brisket Sandwich
+893	Broad spectrum and water resistant. Reapply about every two hours when you’re outside.
+895	Brookie Killer Brownie
+896	Brown Rice Fajita Bowl
+897	Brown noise
+898	Brown rice (cooked)
+899	Browse exercise GIFs
+900	Browser engine
+901	Brush your teeth before bed
+902	Brush your teeth for {n} minutes
+903	Brussels Sprouts
+904	Brussels Sprouts with Bacon
+905	Brussels Sprouts, Large
+906	Brussels sprouts
+907	Budget removed
+908	Buffalo Chicken Pizza
+909	Buffalo Salad
+910	Buffalo Sauce
+911	Buffalo Wings
+913	Bugs and feedback
+914	Build Your Own Bagel Sandwich
+915	Build Your Own Pizza
+916	Build Your Own Rice Bowl
+917	Build a flow
+918	Build muscle
+919	Build my week
+920	Build strength
+921	Build up slowly
+922	Build {x} of the Littlespring app is available (you have {x}). Download it, then open the file to install. Your data stays.
+923	Build-Your-Own Bowl
+924	Build-Your-Own Burrito
+925	Build-Your-Own Burrito Bowl
+926	Build-Your-Own Pizza
+927	Build-Your-Own Poke Bowl - {n} Proteins
+928	Build-Your-Own Quesadilla
+929	Build-Your-Own Salad
+930	Build-Your-Own Tacos
+931	Build-Your-Own Wrap
+932	Bulgogi Mayo
+933	Bunny buddy
+935	Burger Stack (Hold the Cheese)
+936	Burger Stack on Gluten-Free Bun
+937	Burning when peeing
+938	Burnt End Baked Beans
+939	Burrata Caprese with Hazelnuts
+940	But sleep gets more broken in the second half of the night. At moderate and higher amounts, REM sleep drops too.
+941	Butter Chicken
+942	Butter Paneer
+943	Buttermilk Ranch
+944	Buttery Mashed Potatoes
+946	Buttons, tabs and titles keep whole words and no longer spill out or get cut off, especially with Large or Largest text.
+947	Buys this decoration with leaves. It grows right into the garden.
+948	By
+949	By Kazuhiko Arase, MIT license. “QR Code” is a registered trademark of DENSO WAVE.
+950	CBT for insomnia
+951	CBT-I has the strongest recommendation.
+955	CSV file
+956	Caesar Salad
+957	Caffeine limit (mg)
+958	Caffeine now uses the time you had it, and Connections compares late caffeine with how rested you wake, your next-day energy and how long before bed your last cup was.
+960	California Roll
+962	Calm and focus
+963	Calm and move
+964	Calm keeper
+965	Calm tones
+966	Calm, restful poses to get ready for sleep.
+967	Calmer Dewey
+968	Calmer and clearer
+969	Calorie calculator
+970	Calorie check
+971	Calorie limit is now
+972	Calorie target set to {x} kcal
+973	Calorie target updated to {x} from your last few weeks
+974	Calorie-targeted meal plans, leftovers and favorites
+975	Calories (limit)
+976	Calories burned
+977	Calories burned by activity
+978	Calories by macro
+979	Calories by meal
+980	Calories eaten
+981	Calories per gram
+982	Calories per gram on each food, and “Filling per calorie” in the nutrient finder: the foods you eat that give the most food for their calories. Just a number, with no good or bad labels.
+983	Calories ran over your limit. Use ✨ Fill empty meals so the plan does the math for you.
+984	Calories stop counting after a few weeks
+985	Camera access is off. Allow the camera for Littlespring (in Android settings or the browser’s address bar), or type the barcode number.
+986	Camera not available
+987	Camera permission is needed for the pulse check
+988	Camera pulse check
+990	Campfire under the stars
+991	Can just naming a feeling make it easier to handle? Brain scans suggest yes.
+992	Canada Dry Ginger Ale
+993	Cancel this workout
+994	Cancel this workout? Nothing from it will be saved.
+995	Cancel workout
+996	Can’t find that repository with this token. Check the name and that the token has access to it.
+997	Can’t find the repository. Check the name, and that the token can use it.
+998	Can’t make {x} {x} exactly. Closest:
+999	Can’t make {x} {x} exactly. Closest: <b>{x} {x}</b>.
+1000	Caprese Pizza
+1001	Carbs & fat
+1002	Carbs and fats both get blamed a lot. Let’s see what the guidelines actually say.
+1003	Carbs are your body’s main fuel. Whole grains, beans, fruit and vegetables bring fiber and nutrients with them. The guidelines suggest choosing whole grains over refined ones.
+1004	Carbs, fats and sugar
+1005	Cardio Burst
+1006	Cardio and how hard to go
+1007	Care has an Appointment summary: one page of symptoms, notes, blood pressure, medicines, sleep and mood for the dates you pick, to share or print.
+1008	Care opens with How’s your body today?: tap symptoms and keep a private note for the day. Symptoms are compared with your sleep, late meals, drinks and your cycle.
+1009	Carolina Gold BBQ Sauce
+1010	Carolina Gold Crispy Chicken Sandwich
+1011	Carrot Soufflé
+1012	Carrot patch
+1013	Carrying groceries, climbing stairs and getting up from a chair all use strength. Bodyweight moves and bands at home count.
+1014	Cat purring
+1015	Cauliflower Tikka Masala
+1016	Cava greens bowl (chicken, hummus, veggies)
+1017	Cave droplets
+1018	Celebrating is a great reason to eat. If you do, sit down and really enjoy it.
+1019	Celsius Tropical Vibe Energy Drink
+1020	Cereal, ready-to-eat, NFS
+1022	Chai Latte
+1023	Chain restaurants and grocery brands
+1024	Chair squat
+1025	Chair squats with bodyweight
+1026	Challenge started. Share your card so friends can join.
+1027	Challenge started. You’ve got this!
+1028	Challenges earn special badges, like {n} steps for a week.
+1029	Challenges together
+1030	Challenges with friends
+1031	Challenges with friends that have ended.
+1032	Change amount
+1033	Change amounts after logging
+1034	Change dates
+1035	Change how each body part feels
+1036	Change level
+1037	Change my answers
+1038	Change my routine
+1039	Change passcode
+1040	Change passphrase
+1041	Change range
+1042	Change routine
+1043	Change the exercises themselves in
+1044	Change these any time in Me.
+1045	Change when you ate something
+1046	Change your calorie or protein targets
+1047	Change your plan or swap an exercise
+1048	Change your routine with Dewey
+1049	Change your toothbrush
+1050	Changes apply to your next workout. Past workouts stay as logged.
+1051	Changes how the garden looks: the season, a holiday, or the default look.
+1052	Char Siu Spare Ribs
+1053	Charred Broccolini
+1054	Charts for everything you track.
+1055	Check Connections to see if your sleep and food line up.
+1056	Check each meal and fill in anything you missed
+1057	Check each number against the report before adding it.
+1058	Check for update
+1059	Check for updates
+1060	Check in
+1061	Check in on your mood
+1062	Check in once a day above. After a couple of weeks you’ll see patterns here.
+1063	Check off habits {x} times in total
+1064	Check off sets as you go. Rest timers start by themselves.
+1065	Check off today’s habits
+1066	Check one packaged food you eat often. Find “Includes added sugars” on its label.
+1067	Check the bed and wake times
+1068	Check the trend over a few more weeks and look at other wins
+1069	Check with your doctor first if you have kidney disease, since protein needs are different then.
+1070	Check your strength trend
+1072	Checkbox rows line up with wrapped text
+1073	Checked in
+1074	Checked items cleared
+1075	Checked up
+1076	Checking again in {x}:{x}. Do something else for now.
+1077	Checking for updates…
+1078	Checking voice on this phone…
+1079	Checks for a new version of the app.
+1080	Checks off this habit for today. Each week you keep it, its plant grows in the greenhouse.
+1081	Checks that errors show up in the log
+1082	Checkup reminders
+1083	Checkup reminders and medical records
+1084	Checkup reminders are off
+1085	Checkup reminders are on
+1086	Checkups now remind you: a phone reminder to book your physical, dental cleaning, eye exam and more before they’re due (you choose how early), then the evening before and the morning of once you add the appointment date, and a quick “Did you go?” afterwards.
+1087	Cheer added to your card. Send {x} your card so they see it.
+1088	Cheer back
+1089	Cheer sent to {x}
+1090	Cheers you’ve sent to friends.
+1091	Cheese Dog
+1092	Cheese Fries
+1093	Cheese Pizza
+1094	Cheeseburger Pizza
+1095	Cheesy Bacon Cavatappi
+1096	Cheesy Garlic Bread
+1097	Cherry tomatoes
+1098	Chest on the incline bench, arms out wide like wings, squeeze shoulder blades.
+1099	Chest on the incline bench, raise light dumbbells in a Y shape.
+1100	Chest tightness
+1101	Chest, Shoulders, Biceps
+1102	Chest, back, shoulders and arms, all seated or supported.
+1103	Chest, shoulders and triceps, all with back support.
+1104	Chest-supported rear-delt fly
+1105	Chest-supported row
+1107	Chia seeds
+1110	Chick-fil-A chicken sandwich
+1111	Chick-fil-A grilled nuggets ({n} ct)
+1112	Chicken Fajita Rice Bowl
+1113	Chicken Fried Rice
+1114	Chicken Karaage
+1115	Chicken Kebab
+1116	Chicken Korma
+1117	Chicken Lo Mein
+1118	Chicken Milanese
+1119	Chicken Parmesan
+1120	Chicken Parmesan with Pasta Pomodoro
+1121	Chicken Piccata
+1122	Chicken Queso Rice Bowl
+1123	Chicken Shawarma
+1124	Chicken Souvlaki
+1125	Chicken Souvlaki & Avocado Bowl
+1126	Chicken Souvlaki & Avocado Wrap
+1127	Chicken Tikka Masala
+1128	Chicken Tikka Roll
+1129	Chicken Wings with Sweet Chile Sauce
+1130	Chicken breast
+1131	Chicken breast, roasted
+1132	Chicken burrito bowl
+1133	Chicken caesar salad
+1134	Chicken enchiladas
+1135	Chicken noodle soup
+1136	Chicken nuggets
+1137	Chicken satay with peanut sauce
+1138	Chicken sausage
+1139	Chicken shawarma plate
+1140	Chicken teriyaki bowl
+1141	Chicken tikka masala with rice
+1142	Chicken, turkey and fish, but no beef, pork or lamb.
+1143	Child’s pose
+1144	Chili Crisp Wings
+1145	Chilled Shrimp Bowl
+1146	Chinese Green Beans
+1147	Chinese takeout General Tso’s chicken (with rice)
+1148	Chinese takeout chicken & broccoli (with rice)
+1150	Chipotle Aioli
+1151	Chipotle Mayo
+1152	Chipotle burrito bowl (chicken, rice, beans, salsa, cheese)
+1153	Chipotle salad bowl (chicken, fajita veggies, salsa, guac)
+1154	Chips & Corn Salsa
+1155	Chips & Guacamole
+1156	Chips & Queso
+1157	Chips & Red Chile Salsa
+1158	Chips & Tomatillo Salsa
+1159	Chips & XL Guacamole
+1160	Chips & XL Queso
+1161	Chips + Corn Salsa
+1162	Chips + Guac
+1163	Chips + Queso
+1164	Chips + Red Chile Salsa
+1165	Chips + Tomatillo Salsa
+1166	Chocolate Pecan Pie by Four & Twenty Blackbirds
+1167	Chocolatier Killer Brownie
+1168	Cholesterol test every {n} to {n} years, more often if it was high.
+1169	Choose a passphrase ({n}+ characters)
+1170	Choose a passphrase of at least {n} characters
+1171	Choose at least one day to set up reminders.
+1172	Choose file and restore
+1173	Choose files
+1174	Choose files from another app to bring your history in.
+1175	Choose how often Sprig cheers
+1176	Choose what goes in each spot
+1177	Choose what shows
+1178	Choose what shows in the app
+1179	Choose what to share
+1180	Choose what you’re interested in, and the parts of the app you don’t need are tucked away. Turn them back on any time in Me › Arrange tabs.
+1181	Choose which cards show on Home and in what order.
+1182	Choose whole grains, like oats or brown rice, for one meal.
+1183	Choose your language
+1184	Choose your preferences up top, then tap <b>Fill empty meals</b>. <b>Make grocery list</b> turns the week into a shopping list.
+1185	Choose your routines
+1186	Cilantro Chutney
+1187	Cinnamon Bun Bread Pudding
+1188	Cinnamon Roll
+1189	Clasp your hands in front at chest height and push them away, rounding the upper back gently. Breathe into it.
+1190	Classic Brisket Sandwich
+1191	Classic Brisket Sandwich on Gluten-Free Bun
+1192	Classic Burger
+1193	Classic Double Burger
+1194	Classic Red Top Pizza
+1195	Classic Slaw
+1196	Classic Tender Dog
+1197	Clean between your teeth
+1198	Cleaner food search
+1199	Cleanup: removed old unused code and pictures, so the app is a bit smaller and faster to load.
+1200	Clear checked
+1201	Clear my list
+1202	Clear selection
+1203	Clear the mix
+1204	Clear week
+1205	Clearer badges and week story
+1206	Clears the offline copy and downloads it again. Your data stays.
+1208	Climbing rope
+1209	Climbing roses
+1210	Climbing wall
+1211	Close chart
+1212	Close what’s open
+1213	Clothes, bag, water bottle. Two minutes, then it’s off your mind.
+1214	Coast to coast
+1215	Cobb Salad
+1216	Coconut Rice
+1217	Coconut-rich, so watch portions.
+1218	Code {x}
+1219	Coffee (black)
+1220	Cold hands or feet
+1221	Cold sore
+1222	Coleslaw mix
+1223	Coleslaw, Small
+1224	Colon cancer screening starting at {n}
+1225	Come back to training after a {n}-week break
+1226	Comes with a {n}-week workout streak
+1227	Comfort food
+1228	Comfort-food recipes you can choose to include
+1229	Compact layout
+1230	Compact layout on big screens
+1231	Compact layout on big screens: Today as tiles, and forms and big buttons kept to a comfortable width. It’s on by default and can be turned off in the same place.
+1232	Compare a night with and a night without alcohol in your sleep log.
+1233	Compared with last month
+1234	Complete a challenge
+1235	Complete {x} challenges
+1236	Computer browser
+1237	Computer: right-click the app icon → Quick log. Android: the Sprig widget opens Say it.
+1238	Condition or care for your scalp
+1239	Conditions:
+1240	Connect Health Connect
+1241	Connect a chest strap or arm band that uses standard Bluetooth heart rate (Polar, Wahoo, Garmin HRM, Coospo and most others). Galaxy Watch needs a heart-rate broadcast app to show up here.
+1242	Connect a heart rate monitor
+1243	Connect to bring in steps, sleep, weight and more from your phone.
+1244	Connect your phone’s health data here.
+1245	Connected to
+1246	Connections look at timing: nights on or off your usual schedule, sleeping in, eating close to bedtime, your eating window and when you eat your first meal, and how they line up with mood, energy, sleep and next-morning weight.
+1247	Connections: what affects your mood, sleep and energy
+1248	Connects Health Connect so steps, sleep and weight come in by themselves.
+1249	Contact phone
+1250	Contents: Read and write
+1251	Control first. Strength will catch up.
+1252	Controlled motivation comes from pressure or guilt: “I should.” Autonomous motivation comes from what you value or enjoy: “I want to, because it matters to me.”
+1253	Cook days
+1254	Cook days and budget
+1255	Cook days and meal prep
+1256	Cook days, pantry, grocery prices and a budget
+1257	Cook every day
+1258	Cook every {n} days
+1259	Cook once, eat leftovers. Smart!
+1260	Cook one simple meal at home this week.
+1261	Cookie Butter Chip Cookie by Hungry Gnome
+1262	Cookies & Cream Vanilla Pudding by Magnolia Bakery
+1263	Cooking time
+1264	Cool-down stretches (~{x} min)
+1265	Copied {x} item
+1266	Copied {x} items
+1268	Copied! Paste it into a message
+1269	Copy GIF prompt
+1270	Copy all GIF prompts
+1271	Copy blocked: the backup is in the box below
+1272	Copy code
+1273	Copy it
+1274	Copy link
+1275	Core Strength
+1276	Core control
+1277	Corn tortilla
+1278	Correct the price of {x}
+1279	Cottage cheese (low-fat)
+1280	Cottage porch
+1281	Could not load the reader. Open the app online once, then try again.
+1282	Couldn’t check for updates
+1283	Couldn’t connect
+1284	Couldn’t connect:
+1285	Couldn’t copy
+1286	Couldn’t copy on this phone
+1287	Couldn’t export
+1288	Couldn’t export the records
+1289	Couldn’t get a steady reading. Rest your fingertip lightly over the back camera and flash, keep still, and try again.
+1290	Couldn’t load
+1291	Couldn’t make the calendar file
+1292	Couldn’t make the report:
+1293	Couldn’t open Health Connect
+1294	Couldn’t open the camera. Paste the code instead.
+1295	Couldn’t open the camera. Paste the link instead.
+1296	Couldn’t open the camera. Type the barcode number instead.
+1297	Couldn’t open this file.
+1298	Couldn’t play the alarm sound
+1299	Couldn’t reach the repository with that code
+1300	Couldn’t reach the update server. Try again in a moment.
+1301	Couldn’t read Health Connect right now
+1302	Couldn’t read that file
+1303	Couldn’t read that friend card
+1304	Couldn’t read that receipt. Try a flatter, brighter photo.
+1305	Couldn’t save that photo
+1306	Couldn’t save that record.
+1307	Couldn’t save the backup file on this phone
+1308	Couldn’t set it up on this phone.
+1309	Couldn’t start night mode
+1310	Couldn’t start sleep tracking
+1311	Couldn’t sync right now. It will try again.
+1312	Couldn’t turn on notifications
+1313	Couldn’t unlock the synced data: the passphrase or link code doesn’t match.
+1314	Couldn’t use the microphone.
+1315	Counted as
+1316	Counting steps and spotting walks and sleep
+1317	Counting voice and sounds in the background
+1318	Counting voice on
+1319	Counts steps with the phone’s motion sensor and, if you allow it, distance with GPS. Works while Littlespring is open.
+1320	Couscous (cooked)
+1321	Cover the camera and flash fully with your fingertip.
+1322	Cozy cat
+1323	Crackers (whole-grain)
+1324	Crashing Pacific waves
+1325	Cravings are waves
+1326	Cravings rise, peak and fade, usually within a few minutes. Stay with it for {n} minutes.
+1327	Cravings tend to build, peak and fade, whether or not you act on them. Picturing a craving as a wave you ride, instead of fight, is called urge surfing.
+1328	Cream cheese (light)
+1329	Create it on GitHub ›
+1330	Credits and data sources
+1331	Crispy Parmesan Potatoes
+1332	Crispy Rice Bowl
+1333	Crispy Rice Lunch Box
+1334	Cross-body shoulder stretch
+1337	Crystal bowl
+1338	Crystal bowl singing
+1339	Crystal calm
+1340	Ctrl + K or /
+1341	Cuban sandwich
+1342	Cucumber Avocado Roll
+1343	Cucumber Roll
+1344	Curious mind
+1345	Curious whether something really helps? Try it for {n} days and Dewey will tell you what changed.
+1346	Custom GIFs and AI prompts
+1347	Customize Home
+1348	Customize Home cards
+1349	Customize Home is at the very bottom.
+1350	Cut sleep by more than an hour
+1351	Cut your food in half

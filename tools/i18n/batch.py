@@ -51,11 +51,12 @@ def todo(kind, lang):
         done = json.loads(f.read_text()).get(kind.lstrip('t'), {}) if f.exists() else {}
         want = list(range(len(K)))
     W = I / 'work' / lang
+    # text already in a batch (by its English, so a changed key list can't hide or repeat anything)
     have = set()
-    for t in W.glob(f'{kind}-*.tsv'):
+    for t in W.glob(f'{kind}-*.txt'):
         for l in t.read_text().splitlines():
-            if '\t' in l and l.split('\t', 1)[0].isdigit(): have.add(int(l.split('\t', 1)[0]))
-    return [i for i in want if K[i] not in done and i not in have]
+            if '\t' in l: have.add(l.split('\t', 1)[1])
+    return [i for i in want if K[i] not in done and K[i] not in have]
 
 
 def make(lang, words=2600):
@@ -63,7 +64,9 @@ def make(lang, words=2600):
     W.mkdir(parents=True, exist_ok=True)
     for kind in ('ui', 'xui', 'full', 'seg', 'steps', 'tfull', 'tsteps'):
         K, L = keyset(kind), todo(kind, lang)
-        n0 = len(list(W.glob(f'{kind}-*.txt')))
+        # number new batches after every batch already here (finished, merged or not), so none is overwritten
+        used = [int(re.match(r'\d+', f.name.split('-', 1)[1]).group()) for f in W.glob(f'{kind}-*') if re.match(rf'{kind}-\d+', f.name)]
+        n0 = max(used) + 1 if used else 0
         cur, w, B = [], 0, []
         cap = words * (3 if kind == 'seg' else 1)   # food pieces are one or two words each
         for i in L:
@@ -77,8 +80,9 @@ def make(lang, words=2600):
 
 def check_file(f):
     kind = f.name.split('-')[0]
-    K = keyset(kind)
     src = f.with_suffix('.txt')
+    # the batch's own list says which English each number means
+    K = {int(a): b for a, _, b in (l.partition('\t') for l in src.read_text().splitlines() if '\t' in l)} if src.exists() else dict(enumerate(keyset(kind)))
     want = [int(l.split('\t')[0]) for l in src.read_text().splitlines()] if src.exists() else []
     got, bad = {}, []
     for n, l in enumerate(f.read_text().splitlines(), 1):
@@ -108,14 +112,14 @@ def merge(lang):
     if not check(lang): sys.exit('Fix the batches above first.')
     # app text: hand the batches to build.py, which keeps a key->text done.json
     D = I / lang; D.mkdir(exist_ok=True)
-    n = 0
-    for f in sorted(W.glob('ui-*.tsv')):
-        shutil.copy(f, D / f'w{n:03d}.tsv'); n += 1
-    # extra app text: build.py reads miss-<k>.tsv against miss-keys-<k>.json
-    for f in sorted(W.glob('xui-*.tsv')):
-        k = 'x' + f.stem.split('-')[1]
-        (D / f'miss-keys-{k}.json').write_text(json.dumps(XK, ensure_ascii=False))
-        shutil.copy(f, D / f'miss-{k}.tsv')
+    # app text: each batch goes to build.py as miss-<tag>.tsv with its own English list (from the batch's .txt),
+    # so a key list that changed since the batch was made can't scramble it
+    for f in sorted(list(W.glob('ui-*.tsv')) + list(W.glob('xui-*.tsv'))):
+        src = {int(a): b for a, _, b in (l.partition('\t') for l in f.with_suffix('.txt').read_text().splitlines() if '\t' in l)}
+        rows = [(src[int(a)], t) for a, _, t in (l.partition('\t') for l in f.read_text().splitlines() if '\t' in l)]
+        tag = f.stem.replace('-', '')
+        (D / f'miss-keys-{tag}.json').write_text(json.dumps([e for e, _ in rows], ensure_ascii=False))
+        (D / f'miss-{tag}.tsv').write_text('\n'.join(f'{n}\t{t}' for n, (_, t) in enumerate(rows)) + '\n')
     # strings Spanish keeps as they are (names) stay as they are here too
     done = json.loads((D / 'done.json').read_text()) if (D / 'done.json').exists() else {}
     for k, v in ES.items():
@@ -123,24 +127,16 @@ def merge(lang):
     (D / 'done.json').write_text(json.dumps(done, ensure_ascii=False, indent=0, sort_keys=True))
     subprocess.run([sys.executable, str(I / 'build.py'), lang], check=True)
     for f in sorted(list(W.glob('ui-*.tsv')) + list(W.glob('xui-*.tsv'))): f.rename(f.with_suffix('.tsv.merged'))
-    # food: one file per kind in tools/i18n/food/<lang>/
+    # food: English<TAB>translation lines appended to tools/i18n/food/<lang>/text-<kind>.tsv (by text, like app text)
     FD = I / 'food' / lang; FD.mkdir(exist_ok=True)
-    for kind in ('full', 'seg', 'steps'):
+    for kind, out in (('full', 'full'), ('seg', 'seg'), ('steps', 'steps'), ('tfull', 'full'), ('tsteps', 'steps')):
         lines = []
         for f in sorted(W.glob(f'{kind}-*.tsv')):
-            lines += [l for l in f.read_text().splitlines() if l.strip()]
+            src = {int(a): b for a, _, b in (l.partition('\t') for l in f.with_suffix('.txt').read_text().splitlines() if '\t' in l)}
+            lines += [src[int(i)] + '\t' + t for i, _, t in (l.partition('\t') for l in f.read_text().splitlines() if l.strip())]
             f.rename(f.with_suffix('.tsv.merged'))
         if lines:
-            k = len(list(FD.glob(f'{kind}-*.tsv'))) + 1
-            (FD / f'{kind}-{k}.tsv').write_text('\n'.join(lines) + '\n')
-    # text-keyed food: English<TAB>translation, appended to text-<kind>.tsv
-    for kind, K in TX.items():
-        lines = []
-        for f in sorted(W.glob(f'{kind}-*.tsv')):
-            lines += [K[int(i)] + '\t' + t for i, _, t in (l.partition('\t') for l in f.read_text().splitlines() if l.strip())]
-            f.rename(f.with_suffix('.tsv.merged'))
-        if lines:
-            with open(FD / f'text-{kind[1:]}.tsv', 'a') as o: o.write('\n'.join(lines) + '\n')
+            with open(FD / f'text-{out}.tsv', 'a') as o: o.write('\n'.join(lines) + '\n')
     if (I / lang / 'done.json').exists():
         subprocess.run([sys.executable, str(I / 'food/food_build.py'), lang], check=True)
 

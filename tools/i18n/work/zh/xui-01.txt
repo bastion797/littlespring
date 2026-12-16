@@ -1,0 +1,481 @@
+287	Calories
+288	Calories burned by activity: {x}
+289	Calories by macro: {x}
+290	Calories by meal: {x}
+291	Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about $3 or less.
+292	Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about ${n} or less.
+293	Calories: {n}/{n}
+294	Calves
+295	Calves: {n} series
+296	Calves: {n} sets
+297	Campfire
+298	Cancel
+299	Cancel this record
+300	Carbs
+301	Card from less than an hour ago.
+302	Card from {n} days ago.
+303	Card from {n} hours ago.
+304	Cardinals
+305	Care
+306	Carry on with your usual dinner
+307	Cat-cow
+308	Center
+309	Century
+310	Challenger
+311	Challenges
+312	Challenges {n}/{n}
+313	Chana masala with rice
+314	Change my level
+315	Change targets
+316	Check Calories per gram on any food to see this for yourself.
+317	Check and add
+318	Check off habits {n} times in total
+319	Check off {x} habits
+320	Check your weekly active minutes in Body. What would it take to add 10 more minutes this week?
+321	Check-in
+322	Checking again in {n}:{n}. Do something else for now.
+323	Cheerleader
+324	Cheese
+325	Cheese quesadilla
+326	Cheeseburger and fries
+327	Chest
+328	Chest (cm)
+329	Chest (in)
+330	Chest: {n} series
+331	Chest: {n} sets
+332	Chicken
+333	Chicken tacos ({n})
+334	Chills
+335	Chinese
+336	Cholesterol, A1C, vitamin D and more, with charts over time.
+337	Choose a passcode
+338	Choose a passphrase (8+ characters)
+339	Choose a passphrase under <b>Lock your backups</b>. From then on every backup file is encrypted, and restoring one asks for the passphrase.
+340	Choose a passphrase under Lock your backups. From then on every backup file is encrypted, and restoring one asks for the passphrase.
+341	Choose which cards show on Home.
+342	Choose…
+343	Clamshell
+344	Clear
+345	Climbing
+346	Close
+347	Cobb salad
+348	Code
+349	Coincide con phone
+350	Collector
+351	Comeback
+352	Comfort
+353	Committed
+354	Compact layout on big screens: Today as tiles, and forms and big buttons kept to a comfortable width. It's on by default and can be turned off in the same place.
+355	Compact layout shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.
+356	Constipation
+357	Content
+358	Continue
+359	Cook
+360	Copied {n} item
+361	Copied {n} items
+362	Copy
+363	Copy it instead
+364	Copy my feedback
+365	Core
+366	Core: {n} series
+367	Core: {n} sets
+368	Corner
+369	Corner · Autumn event
+370	Corner · St. Patrick’s
+371	Corner · Winter event
+372	Corner · Winter holidays
+373	Cornucopia
+374	Cottage porch · Halloween
+375	Cottage porch · Summer event
+376	Cottage porch · Your birthday
+377	Cough
+378	Couldn’t save the notes
+379	Countdown
+380	Counting every calorie
+381	Cozy
+382	Crackers
+383	Cramps
+384	Cravings
+385	Cravings rise and fall like waves.
+386	Create
+387	Create your own recipe
+388	Create {x} recipes
+389	Curious
+390	Current plan · reload
+391	Cycle
+392	Cycle tracking is off. Your cycle data is kept; turn it back on in Me.
+393	Daily
+394	Daily mover
+395	Daily weather for the last {n} months, used in Connections · nothing yet
+396	Dairy-free
+397	Dark
+398	Dashed line: typical target, {x}.
+399	Date
+400	Day
+401	Day {n} of {n}
+402	Days in a row with a workout, yoga or a logged walk.
+403	Days with symptoms (%)
+404	Days with {n}+ minutes outside come with a better mood ({n} vs {n}).
+405	Days you hit your step goal come with a better mood ({n} vs {n}).
+406	Days you moved this week: {n} of {n}
+407	Dear {x},
+408	Debug mode for testing: tap the version number in Me → About 7 times. A 🐞 button shows phone and app details, a log of errors and page changes, and tools: copy or share a debug report, get the newest version, test sound, vibration and notifications, and pretend to be an iPhone.
+409	Deeper sleep all night
+410	Default
+411	Delayed onset muscle soreness (DOMS) usually builds over the first day and peaks 24 to 72 hours after exercise. It’s most common after new or unfamiliar moves, and after lowering weights slowly.
+412	Delete
+413	Dessert
+414	Dewey is back at the top right
+415	Dewey with care supplies
+416	Dewey's entrance
+417	Dewey's meal planning always starts from the first question, and Back is now on the left.
+418	Dewey's pop-in animation now uses his real colors, so he no longer changes color when he settles on his leaf.
+419	Dewey’s daily lessons
+420	Dewey’s lab notebook · nothing yet
+421	Dewey’s lesson · {n} min
+422	Dewey’s lesson · {x} · {n} of {n}
+423	Dewey’s walkthrough · {n} of {n}
+424	Diamond
+425	Diarrhea
+426	Did you go? {x}
+427	Diet
+428	Dinner
+429	Discovery
+430	Discovery flower
+431	Dismiss
+432	Distracted
+433	Dizziness
+434	Do 3 workouts
+435	Do them once or twice through, then add a few minutes of walking or marching to reach about {n} minutes. Any amount counts.
+436	Do {n} workout
+437	Do {x} different routines
+438	Does a 5-minute walk count toward your weekly minutes?
+439	Doing many habits at once
+440	Done
+441	Done for today. A new lesson tomorrow. ({n} of {n} read)
+442	Done today. Nice work!
+443	Done! Nice work.
+444	Done.
+445	Don’t track
+446	Doses taken
+447	Down
+448	Down {n} lb
+449	Down {x} since your first result ({x}).
+450	Download
+451	Downpour
+452	Drag sideways to look around, and tap things to see what they are. Look: Winter (follows the season and holidays).
+453	Drag your files into the GitHub form, then Submit 💚
+454	Drained
+455	Drink a glass of water
+456	Drink a glass of water and check again
+457	Drinks
+458	Drinks haven't cut your sleep so far.
+459	Ducklings
+460	Due today: {x}
+461	Dull muscle ache that fades in 2 days
+462	Dumbbells
+463	Earache
+464	Earlier notes ({n})
+465	Earn 3 badges
+466	Earn your first badge
+467	Earned
+468	Eat
+469	Eat as much as possible since the day is “off”
+470	Eat nothing so you don’t overdo it
+471	Eat the biggest snack you can find
+472	Eat → Food log, under Today’s food: search restaurants and chains.
+473	Eating
+474	Eating slowly gives those signals time to arrive, so you feel satisfied with less.
+475	Eating with others
+476	Edit
+477	Edit record
+478	Egg and cheese bagel
+479	Eggs
+480	Eggs, Greek yogurt, fish, chicken, tofu, beans and lentils. A cup of cooked lentils has about 18 grams.
+481	Either
+482	Elliptical
+483	Email it privately instead
+484	Emotional hunger shows up suddenly, wants one specific food, and often comes with a feeling: bored, stressed, tired.
+485	Empty
+486	Encouraging messages are on
+487	Encouraging messages from Sprig when you log something (weight, food, workouts and more)
+488	Encouraging messages now have three choices in Me › Settings › Appearance and layout: All, A few a day or Off. A few a day is the new default: at most 3 notes a day, one for each kind of entry, and the last one is saved for real progress like a streak or hitting your weekly target.
+489	Encrypted copy saved
+490	Encrypting…
+491	Ended
+492	Energy
+493	Energy: {n} out of {n} on average
+494	Enjoy favorites slowly and focus on the people
+495	Enjoy the foods you love most, slow down, and focus on the people.
+496	Enjoying it mindfully beats both extremes.
+497	Enter when you last went. The app works out when you’re due.
+498	Estimated {n}-rep max: the most you could likely lift once, worked out from your best set each session. You never have to test it.
+499	Evening
+500	Ever heard that a habit takes 21 days? Let’s see what the research actually found.
+501	Every
+502	Every 2 days
+503	Every 2 months
+504	Every 2 weeks
+505	Every 3 days (meal prep)
+506	Every 3 months
+507	Every 3 weeks
+508	Every 4 weeks
+509	Every 6 months
+510	Every Littlespring update, newest first. You’re on version {n}.
+511	Every day of {n}
+512	Every reminder now has a 🔁 Repeat setting: daily, weekly, monthly or yearly, every 1 to 30 days, 1 to 12 weeks, 1 to 24 months or 1 to 10 years.
+513	Every single day
+514	Every workout, set and note · nothing yet
+515	Every workout, set and note · {n} item
+516	Every workout, set and note · {n} items
+517	Every {n} day
+518	Every {n} weeks you hit your target, you earn a shield (you can hold {n}). If you miss a week because you’re sick, traveling or just busy, a shield is used automatically and your streak keeps going.
+519	Every {n} weeks you hit your target, you earn a shield (you can hold {n}). If you miss a week because you’re sick, traveling or just busy, a shield is used automatically and your streak keeps going. Next shield in {n} weeks on target.
+520	Every {x} months
+521	Every {x} weeks
+522	Everyday
+523	Everyone slips sometimes; what can I learn from this?
+524	Everything
+525	Everything else works the same. A few things are different because of Apple’s limits on web apps:
+526	Everything you’ve eaten, with nutrients
+527	Everything you’ve eaten, with nutrients · nothing yet
+528	Everything you’ve eaten, with nutrients · {n} item
+529	Everything you’ve eaten, with nutrients · {n} items
+530	Everything · Breakfast, Lunch, Dinner, Snack
+531	Exactly 10 hours
+532	Exactly 7
+533	Exactly 8 glasses, no matter what
+534	Excited
+535	Exercise
+536	Exercises
+537	Exhausted
+538	Expected
+539	Expected today
+540	Experiment started. Day {n} of {n}.
+541	Experiments
+542	Explorer
+543	Export
+544	Eye
+545	Eyes
+546	Falafel wrap
+547	Fasting glucose (mg/dL)
+548	Fat
+549	Fats
+550	Favorites
+551	Feel hungrier and crave snacks
+552	Feel less hungry
+553	Female
+554	Fence
+555	Fence · Independence Day
+556	Ferritin (iron stores) (ng/mL)
+557	Fever
+558	Fiber
+559	Fifty
+560	Files
+561	Filters
+562	Find
+563	Find {x} food nearby
+564	Find {x} nearby
+565	Finish
+566	Finish a goal in the autumn event
+567	Finish a goal in the spring event
+568	Finish a goal in the summer event
+569	Finish a goal in the winter event
+570	Finish your day in the food log
+571	Finish {n} meditation or breathing sessions in total
+572	Finish {n} sets in total
+573	Finish {n} week de the back-care program
+574	Finish {n} week of the back-care program
+575	Finish {n} weeks de the back-care program
+576	Finish {n} weeks of the back-care program
+577	Finish {n} workouts in total
+578	Finish {n} workouts on a Saturday or Sunday
+579	Finish {n} yoga flows in total
+580	Finish {x} days in the food log
+581	Finish {x} sets
+582	Fireplace
+583	First
+584	First personal best
+585	First up: {x}
+586	First up: {x}.
+587	Fish
+588	Fits my calories left today ({n} kcal)
+589	Fixes: the monthly report’s Calories line no longer sits on its label, the weight form shows the whole date, the week ring reads “3 of 1” when you beat your target, and the level and its title no longer split across lines.
+590	Floor, wall and chair exercises are always included.
+591	Floss
+592	Flourishing
+593	Flow
+594	Flower bed · Discovery
+595	Flower bed · Friendship
+596	Flower bed · Sleep schedule
+597	Flower bed · Summer event
+598	Focused
+599	Follicular
+600	Fonts
+601	Food
+602	Food data from Open Food Facts, a free shared database. Check the numbers against the package.
+603	Food has fewer calories when eaten slowly
+604	Food log streak
+605	Food logged on {n} day
+606	Food logged on {n} day, {n} g protein a day.
+607	Food logged on {n} day.
+608	Food logged on {n} days
+609	Food logged on {n} days, {n} g protein a day.
+610	Food logged on {n} days.
+611	Food logged {n} days in a row
+612	Food names show in Spanish: about 10,000 foods, every recipe name and the grocery ingredients.
+613	Food on {x}
+614	Food variety
+615	Food {n}/{n}
+616	Food: {x}
+617	Foods
+618	Foods with lots of water and fiber, like vegetables, fruit, soups and beans, take up room in your stomach without many calories.
+619	For adults 60 and older, where did the benefit of more steps level off?
+620	For beginners, ACSM suggests training each muscle group 2 to 3 days a week, with rest between. Muscles grow stronger during recovery, not during the workout itself.
+621	Forearms
+622	Forearms: {n} series
+623	Forearms: {n} sets
+624	Forgetful
+625	Fourth
+626	Fox
+627	Frequency
+628	Fresh
+629	Fresh spring rolls
+630	Fresh start ahead
+631	Fri
+632	Friday
+633	Friends
+634	Friendship
+635	Friends’ cards, cheers and shared challenges · nothing yet
+636	From
+637	From Help right now: how hungry you were, what you felt, cravings before and after · nothing yet
+638	From Open Food Facts at {x}
+639	From Open Food Facts · check the label if it looks off
+640	From noon, the mood check-in also asks how your energy is this afternoon, and Sprig reminds you between 2 and 6 pm. Connections looks at what comes before a slump: a big lunch, a short night, breakfast or a morning workout.
+641	From your bedtime until 6 AM, Dewey naps everywhere in the app and talks sleepily if he has something to say
+642	From your first weigh-in
+643	Front
+644	Fruit on the counter gets eaten. Chips in a high cupboard get eaten less. Workout clothes laid out the night before get worn.
+645	Frustrated
+646	Full volume right away, with vibration.
+647	Fullness signals lag behind your fork.
+648	Fullness signals take time to reach your brain
+649	Garden
+650	Garden areas now open after about a week of effort (for example 10 miles walked or 7 days of food logging) instead of right away.
+651	Garden items, badge history, goals with dates · nothing yet
+652	Garden items, badge history, goals with dates · {n} item
+653	Garden items, badge history, goals with dates · {n} items
+654	Gas
+655	Gender
+656	Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.
+657	Generate ({n} match)
+658	Generate ({n} matches)
+659	Gentle
+660	Gentle alarm or vibrate only (Android app)
+661	Getting back to normal at the next meal is what counts.
+662	Give up on today and start fresh Monday
+663	Glasses of water
+664	Glasses of water and the times you drank them · {n} items
+665	Globetrotter
+666	Gluten-free
+667	Glutes
+668	Glutes: {n} series
+669	Glutes: {n} sets
+670	Go for your first walk
+671	Go to bed a little early
+672	Go to bed and get up within {n} minutes of your usual times on {n} nights · {n} / {n}
+673	Go.
+674	Goal
+675	Goal {n}
+676	Goal {n} kg
+677	Goal {n} lb
+678	Goals with a date, like “reach 185 lb by March 1” or “20 workouts by February 28”: a progress bar, days left, whether you’re on track, and when you’ll get there at your pace. On Hub → Overview and Body → Weight.
+679	Goblet Squat
+680	Gold
+681	Gold badge
+682	Good
+683	Good afternoon!
+684	Good evening!
+685	Good morning!
+686	Grateful
+687	Gratitude
+688	Great
+689	Greek salad with chicken
+690	Greek yogurt
+691	Greek yogurt parfait
+692	Green curry with tofu
+693	Greenhouse
+694	Grilled chicken sandwich
+695	Growing
+696	HDL cholesterol (mg/dL)
+697	Habit check-offs
+698	Habits
+699	Habits & health {n}/{n}
+700	Habits for life
+701	Habits: {n} of {n} done
+702	Hair
+703	Hammock
+704	Hamstrings
+705	Hamstrings: {n} series
+706	Hamstrings: {n} sets
+707	Happy
+708	Harsh self-criticism
+709	Having other ways to calm down gives you choices: a few slow breaths, a short walk, talking to someone.
+710	Hawaiian
+711	Headache
+712	Health hub
+713	Health summary for {x}
+714	Heartburn
+715	Hedgehog
+716	Hello friend,
+717	Help
+718	Help page with 50 answers, in Me
+719	Hide
+720	High
+721	Highlights
+722	Hike
+723	Hilltop
+724	Hilltop · New Year
+725	Hips
+726	Hips (cm)
+727	Hips (in)
+728	History
+729	Hit your daily protein target on {n} days
+730	Hit your daily step goal on {n} days (they don’t need to be in a row)
+731	Hit your daily water goal on {n} days (not necessarily in a row)
+732	Hit your protein target on {n} day
+733	Hit your protein target on {n} days
+734	Hit your step goal on {n} day
+735	Hit your water goal on 5 days
+736	Hit your weekly workout target {n} weeks in a row
+737	Hit {n} g protein on {n} days
+738	Hives
+739	Hold
+740	Hold for {n} seconds
+741	Hold me or tap me if you need help! What would you like to do?
+742	Hold to stop night mode
+743	Holding a stretch before exercise used to be blamed for weaker performance. Reviews found the drop is small when each stretch is under 60 seconds, and larger with longer holds.
+744	Home
+745	Home has one Today checklist with only what is left: meals to log, water (+1 right there), rating last night, your workout, weigh-in, mood and habits.
+746	Home → Customize Home, at the bottom.
+747	Hopeful
+748	Hopeless
+749	Hot and sour soup
+750	Hot days lift your mood ({n} vs {n} out of {n}).
+751	How did it go? {x}
+752	How did you sleep last night?
+753	How did you sleep on {x}?
+754	How it wakes you
+755	How many strength sessions a week are recommended for adults?
+756	How often do you want to cook?
+757	How rested you woke
+758	How was today?
+759	How’s your body today?
+760	How’s your energy this afternoon? One tap helps Littlespring spot what causes slumps.
+761	Hub
+762	Hungry, or something else?
+763	Hurt
+764	I can’t sleep
+765	I missed today; I can do a short walk tonight or go tomorrow
+766	I tapped… and then…
+767	I want to eat, but I’m not sure I’m hungry

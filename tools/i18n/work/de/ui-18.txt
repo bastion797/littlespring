@@ -1,223 +1,347 @@
-7338	~{x} min · covers {x} meal{x}
-7343	· tap a dot to fix a day
-7344	· tap to mix as many as you like
-7345	· {x} day logged
-7346	· {x} days logged
-7348	· {x} item · {x} kcal
-7349	· {x} items · {x} kcal
-7351	“Bad” is vague. “Disappointed”, “lonely” or “overwhelmed” point to what you need. Littlespring’s mood log has emotion words for this.
-7352	“Explain something on this screen”
-7353	“Fill empty meals” plans the week for you.
-7354	“Find nearby” opens your maps app. Littlespring doesn’t send anything.
-7355	“I had one cookie, so the day is ruined.” Sound familiar? That thought has a name.
-7356	“Not this?” under each spoken food to pick a different match or search
-7357	“Pair with next” makes a superset.
-7358	“This is hard right now. Lots of people struggle with this. What would help me next?”
-7359	“Until” needs to be after “From”
-7360	“Week starts on” is now in Me › Settings › Appearance and layout, right under Text size.
-7361	“{x}” is over {n} MB.
-7362	“‹ Back” in a quick add form you opened directly closes it instead of showing the quick add menu
-7363	‹ Back
-7364	‹ Cancel
-7365	↑ ↓ to reorder. “Move to” puts a small tab under another bottom tab. 👁 hides it (you can show it again here).
-7366	→ littlespring-sync. Permissions → Repository →
-7367	↻ Re-plan
-7368	⇄ Superset with the one above: do one set of each, then rest
-7369	⇄ Superset with {x}
-7370	⇄ Swap
-7371	⇄ Swap for today
-7372	− Remove set
-7373	⏰ Daily reminder
-7374	⏰ Your own reminders
-7375	⏱ Start {x} s timer
-7376	⏱ {x}s timer
-7377	⏱️ Eating window
-7378	■ Stop and save
-7379	▶ Play
-7380	▶ Start
-7381	▶ Start my wind-down routine
-7382	▶ Start this flow
-7383	▶ Start today’s session
-7384	▶ Start with GPS
-7385	▶ Start {x}
-7386	▶ Test
-7387	▶ {n}-minute stretch break
-7388	◌ walk
-7389	● workout
-7390	☀️ Daylight and outdoor time
-7391	☑️ Select
-7392	☕ {x} mg caffeine after {x}. That can make it harder to fall asleep.
-7393	⚖️ Weigh-in
-7394	⚙️ Choose what shows
-7395	⚙️ Plan settings
-7396	⚠ About {x} g short on protein. Add {x}.
-7397	⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.
-7398	⚠️ {x}. Tap Save to phone now.
-7399	✅ Done today. Nice work!
-7400	✅ Your own habits
-7401	✓ All {x} sets done
-7402	✓ Check off
-7403	✓ Done with set {x}
-7404	✓ Finish day
-7405	✓ Guide step done · +{x} 🍃 leaves
-7406	✓ Imported
-7407	✓ In the garden
-7408	✓ In your garden
-7409	✓ Last automatic backup: {x}
-7410	✓ Logged
-7411	✓ Passphrase set{x}{x}
-7412	✓ Save
-7413	✓ Set up
-7414	✓ Under your limit
-7415	✓ {x} done
-7416	✨ Fill empty meals
-7418	❤️ Heart rate
-7420	⬇️ App update ready
-7421	⭐ Highlights
-7422	⭐ Highlights · {x} pivotal moment
-7423	⭐ Highlights · {x} pivotal moments
-7425	⭐ This is a pivotal moment
-7426	🆘 Emergency card
-7427	🌐 Language · Idioma
-7428	🌐 Search packaged foods online{x}
-7429	🌙 <b>Night mode is on</b>
-7430	🌙 Evening wind-down
-7431	🌙 Finish this day ›
-7432	🌙 Finish {x}
-7433	🌙 Wind-down routine
-7434	🌙 Your sleep schedule
-7435	🌛 Last night
-7436	🌛 Night mode is on
-7437	🌛 Smart alarm and snoring
-7438	🌦️ Match my weather
-7439	🌬️ Quick breathing
-7440	🌬️ {n}-{n}-{n} breathing
-7441	🌱 <b>Sprig and his garden</b> grow as you show up, with Dewey to show you around
-7442	🌱 Health score
-7443	🌱 Sprig’s whole tour
-7444	🌱 Tour with Sprig
-7445	🌱 Try this
-7446	🌸 Cycle tracking
-7447	🌸 Start with your last period
-7448	🌸 Track your cycle?
-7449	🍃 {x} leaves · tap to visit
-7450	🍕 Treat meal
-7451	🍕 Treat meals
-7452	🍩 Breakdowns
-7453	🍳 Cook day
-7454	🍳 What can I cook?
-7455	🍷 Drinks
-7456	🍽️ Food: {x}
-7457	🎉 Event complete!
-7458	🎉 Event complete! {x} {x} is in your garden.
-7459	🎉 You reached your goal
-7460	🎤 Or say it instead
-7461	🎧 Sleep sounds
-7462	🎯 Goal date
-7464	🎯 Weight goal with a date
-7465	🎲 Another one
-7466	🎲 Recipe generator
-7467	🎲 What should I eat?
-7468	🏆 Recent records
-7469	🏆 You finished every course!
-7470	🏆 {x} new best!
-7471	🏆 {x} new bests!
-7472	🏆 {x} new best{x}!
-7473	🏋️ <b>Short home workouts</b> that adapt when something hurts
-7474	🏋️ Plate calculator
-7475	🏋️ Plates
-7476	🏠 Bought: move checked to pantry
-7477	🏠 Pantry: things you keep at home ({x})
-7478	🏠 To pantry
-7479	🏡 Garden
-7480	🐞 Debug
-7481	🐞 Debug mode is on · Open
-7482	👆 Explain something on this screen
-7483	👆 Tour this page
-7484	👣 Background step counting
-7485	👣 Background step counting is on
-7486	💊 Meds and supplements
-7487	💚 Friends
-7488	💚 Help right now
-7489	💡 Insights and suggestions appear once this {x} has at least {x} day of data ({x} so far).
-7490	💡 Insights and suggestions appear once this {x} has at least {x} days of data ({x} so far).
-7492	💪 Muscle recovery
-7493	💪 Muscles this week
-7494	📅 Add reminders to your calendar
-7495	📅 Adding to
-7496	📅 Adding to <b>{x}</b>
-7497	📅 Make calendar file
-7498	📅 Timeline
-7499	📅 Year in pixels
-7500	📈 Adjust my calorie target each week
-7501	📈 Strength
-7502	📉 <b>Progress</b> with weekly check-ins and calorie tune-ups
-7503	📊 Monthly report
-7504	📊 Your {x} report is ready
-7505	📎 Add files
-7506	📏 Measurements
-7507	📏 More measurements
-7508	📓 Dewey’s lab notebook
-7509	📜 Credits and data sources
-7510	📝 Journal
-7511	📝 Read Sprig’s letter
-7512	📝 Save as a note to fix later
-7513	📝 Save what I said as a note to fix later
-7514	📝 Send feedback
-7515	📝 Send feedback or report a problem
-7516	📝 Workout notes
-7517	📤 Export
-7518	📥 Import from other apps
-7519	📱 Pretend to be an iPhone
-7520	📷 Add screenshots or videos
-7521	📷 Scan QR code
-7522	📷 Scan barcode
-7523	📷 Scan the QR code
-7524	📷 Take a photo
-7525	🔁 Different routine
-7526	🔄 Sync with your other devices
-7527	🔎 Symptoms
-7528	🔐 Automatic encrypted backup
-7529	🔒 Choose a passcode
-7530	🔒 Event prize
-7531	🔒 Lock
-7532	🔒 Lock the app
-7533	🔒 Medical records
-7534	🔒 Save your recovery code
-7535	🔒 Your data and privacy
-7536	🔓 Medical records
-7537	🔔 Notifications
-7538	🔔 Phone notifications
-7539	🔔 Remind me to book
-7540	🔗 Connections
-7541	🔥 Burned today:
-7542	🔥 Burned today: <b>~{x} kcal</b>
-7543	🗂️ Appointment summary
-7544	🗣️ Counting voice
-7546	🙏 Gratitude journal
-7547	🚴 Other cardio
-7548	🚶 Track a walk
-7549	🚶 Walk instead
-7550	🛒 Add this week’s meal plan
-7551	🛒 Add {x} serving to grocery list
-7552	🛒 Add {x} servings to grocery list
-7553	🛒 Add {x} serving{x} to grocery list
-7554	🛒 Grocery day
-7555	🛒 Make grocery list
-7556	🛡️ Streak shields
-7557	🥗 <b>Meal plans</b> that hit your calories, use leftovers and keep groceries cheap
-7558	🥡 Eating out
-7559	🦴 Back-care program
-7560	🧍 Movement breaks
-7561	🧘 <b>Yoga, breathing and a journal</b> for calmer days and better sleep
-7562	🧘 Bedtime yoga
-7563	🧘 Daily stretch
-7564	🧘 Meditate
-7566	🧾 Groceries this month:
-7567	🧾 Groceries this month: <b>{x}</b> from {x} receipt
-7568	🧾 Groceries this month: <b>{x}</b> from {x} receipts
-7570	🧾 Scan a receipt
-7571	🩸 Lab results
-7572	🩺 Checkups
-7573	🩺 Doctor visit report
-7574	🩺 How’s your body today?
+4853	Sprig and I love it here. Thanks for growing it!
+4854	Sprig and his garden
+4855	Sprig asleep under a blanket by the window
+4856	Sprig comes alive at every stage
+4857	Sprig cooking in a cozy kitchen
+4858	Sprig flexing on a hilltop at sunrise
+4859	Sprig grows, tighter pages
+4860	Sprig in tree pose by a waterfall
+4861	Sprig is bigger on Home.
+4862	Sprig keeps his stage at night
+4863	Sprig meditating by a pond at dusk
+4864	Sprig now falls asleep at your usual bedtime, and a week with {n} nights on your schedule grows night-blooming flowers in the garden.
+4865	Sprig now moves at every growth stage on Home and in the garden: the seed wiggles, the sprout sways, and Leafy, Budding and In bloom Sprig breathe, blink and wave.
+4866	Sprig now shows his growth stage for your level on Home and in the garden: Seed, Sprout, Sprig, Leafy, Budding or In bloom.
+4867	Sprig on Home with tips and reactions
+4868	Sprig on a hill between rain and a rainbow
+4869	Sprig or Dewey
+4870	Sprig remembers his stage
+4871	Sprig shows his current growth stage right away when the app opens, instead of starting in his default look.
+4872	Sprig sleeps at every stage
+4873	Sprig sleeps in his garden at night too, and Dewey curls up next to him instead of reading
+4874	Sprig stretching in a greenhouse
+4875	Sprig takes on the garden’s light
+4876	Sprig the little doctor on a cottage porch
+4877	Sprig the seedling waving beside a sunrise path
+4878	Sprig waits on the step in front of his door (he steps aside at Halloween so the jack-o’-lantern shows), and Dewey sits up on the big tree branch
+4879	Sprig watering a row of seedlings
+4880	Sprig waving from a treehouse
+4881	Sprig widget and quick log
+4882	Sprig will cheer a few times a day
+4883	Sprig will cheer every time you log
+4884	Sprig with a map, waving
+4885	Sprig, Dewey and every picture
+4886	Sprig, badges and the garden
+4888	Sprig’s and Dewey’s speech bubbles always stay on screen, wherever Dewey is.
+4889	Sprig’s asleep too. Shh…
+4890	Sprig’s bedtime
+4891	Sprig’s garden
+4892	Sprig’s garden can match your real weather: rain, snow, clouds and storms show in the garden. Turn on Match my weather in the garden (it uses your rough location).
+4893	Sprig’s garden, rebuilt
+4894	Sprig’s garden, {x} look
+4895	Sprig’s letter
+4896	Sprig’s suggestions
+4897	Sprig’s tour
+4898	Sprig’s tour of the app
+4899	Spring Bloom
+4900	Spring festival
+4901	Spring night rain
+4903	Squat, lunge, hinge and calves without a barbell on your back.
+4904	Squeeze glutes so the lower back does not sag.
+4905	St. Patrick’s
+4906	Stand next to a wall for balance. Rest one foot on the opposite ankle or calf, never on the knee. Hands at your chest.
+4907	Stand tall holding one dumbbell at your side. Do not lean.
+4908	Stand tall, arms relaxed. Roll your shoulders up, back and down in slow circles.
+4909	Stand tall, feet hip-width, arms relaxed by your sides. Lengthen the crown of your head up and breathe slowly.
+4910	Stand tall, lift one knee and hug it toward your chest for a breath. Alternate sides. Hold a wall if needed.
+4911	Stand up and stretch
+4912	Stand up and stretch with me for {n} minutes.
+4913	Stand up and stretch with me for {n} minutes. Your back will thank you.
+4914	Standing calf stretch (wall)
+4915	Standing knee hug
+4916	Standing quad stretch (wall)
+4917	Standing side bend
+4918	Standing torso rotation
+4919	Staples added to your pantry
+4920	Starbucks egg white & roasted red pepper bites
+4921	Starbucks grande latte ({n}% milk)
+4922	Starry meadow
+4923	Start ({x})
+4924	Start a challenge
+4925	Start a meditation now
+4926	Start a walk
+4927	Start a workout
+4928	Start a workout after {n} PM
+4929	Start a workout before {n} AM
+4930	Start a {n}-day challenge
+4931	Start a {n}-day challenge, like water goal on {n} days, and friends can join with the same code.
+4932	Start a {n}-day challenge. Friends see it on your card and can join.
+4933	Start an experiment
+4934	Start fast now
+4935	Start fresh on this phone
+4936	Start fresh? The data saved on this phone can’t be opened anymore, so it will be removed. Backups and Sync aren’t affected.
+4937	Start here: your week at a glance, compared with the week before.
+4938	Start low and increase gradually
+4939	Start maintenance
+4940	Start my day
+4941	Start night mode
+4942	Start over
+4943	Start pulse check
+4944	Start the count over from zero
+4945	Start the fasting timer after your last bite. You get a notification when you reach your goal.
+4946	Start the program
+4947	Start the timer after your last bite of the day. Checking off dinner in the meal plan starts it for you, and checking off breakfast ends it.
+4948	Start the {n}-week program over?
+4949	Start today
+4950	Start today’s workout
+4951	Start vacation
+4952	Start winding down
+4953	Start with GPS
+4954	Start with a few basics: brushing twice a day, cleaning between your teeth, sunscreen and screen breaks for your eyes. Tap the starter routine below.
+4955	Start with the longest one, then make the rest while it cooks.
+4956	Start workout
+4957	Start {x} workouts after {n} PM
+4958	Start {x} workouts before {n} AM
+4959	Start {x} {x}
+4960	Start-up time
+4961	Started ·
+4962	Started, stopped or changed doses
+4963	Starter routine added. Change it under Choose your routines
+4965	Starting small is fine. One or two {n}-minute workouts a week is a solid start.
+4966	Starting the camera…
+4967	Starting…
+4968	Starts quiet and reaches full volume in about a minute
+4969	Starts today’s workout. You’ll check off each set, and rest timers run by themselves.
+4970	Starts tracking a walk.
+4971	Startup song when the app opens
+4972	Stat cards
+4973	Static stretching
+4974	Stationary bike
+4975	Stats & reports
+4976	Stats and health data
+4977	Stats and the Hub
+4978	Stats show trends and what’s connected, like sleep and mood.
+4979	Stats, reports and challenges
+4980	Stay cozy and keep growing through the cold months.
+4981	Stay here for now
+4982	Stay in bed and try harder
+4983	Stay in your maintenance range {x} weeks in a row
+4984	Stay moving, stay hydrated.
+4985	Stay under the limit every day. On days you can, aim for the lower faster-loss target. The calculator fills these for you, or type your own.
+4986	Stay under your sugar limit
+4987	Stay unlocked after I leave the app for
+4988	Staying alone more
+4989	Staying in bed longer
+4990	Steadier choice lists
+4991	Steadier exercise pictures
+4992	Steady and simple
+4993	Steady bedtimes help energy and mood as much as the hours do.
+4994	Steady keeper
+4995	Steady sleeper
+4996	Steak Fajita Rice Bowl
+4997	Steak Souvlaki & Feta Bowl
+4998	Steak Souvlaki & Feta Wrap
+4999	Steamed Broccoli
+5000	Steamed Rice
+5001	Steamed dumplings
+5002	Step Circuit
+5003	Step goal
+5004	Step goal and health connections
+5005	Step goal hit on {x} days
+5006	Step goal hit once
+5007	Step on the scale before eating, then log it.
+5008	Step on up
+5009	Step-goal days haven't lifted your mood so far.
+5010	Step-up onto bench
+5011	Steps added up across every day in the app, including history imported from Health Connect or a file.
+5012	Steps and imported health data
+5013	Steps and walks after meals
+5014	Steps only
+5015	Steps per day
+5016	Steps, heart rate and data from your phone or other apps
+5017	Steps, one per line
+5018	Steps, sleep and weight from your phone
+5019	Still awake after {n} minutes? Get up, do something calm in dim light, and go back when you feel sleepy.
+5020	Still recovering:
+5021	Still there, and that’s OK
+5022	Still to do
+5023	Stimulus control
+5024	Stomach and digestion
+5025	Stomach pain
+5026	Stone lantern
+5027	Stone stack
+5029	Stop early
+5030	Stop maintenance and set a new goal
+5031	Stop maintenance? You can set a new goal weight after.
+5032	Stop night mode
+5033	Stop program
+5034	Stop reading
+5035	Stop the back-care program? Your progress will be cleared.
+5036	Stop the running timer?
+5037	Stop training that move
+5038	Stop, you failed
+5039	Stopped before it rang
+5040	Stopped reading Health Connect. To remove access fully, use Choose what to share.
+5041	Stops in
+5042	Stops the walk and saves it.
+5043	Storage used
+5044	Stores your card, encrypted, in a secret GitHub gist using your sync token. Friends who add you after this see your updates automatically.
+5045	Storm at sea
+5046	Storm on the roof
+5047	Stormy coast
+5048	Streak animals stay while your {x}-week workout streak lasts, and come back when you start again.
+5049	Streak shields
+5050	Streaks and wins
+5052	Strength at every age
+5053	Strength machine
+5054	Strength progress, records and the muscle map
+5055	Strength tools
+5056	Strength training is the most widely recognized way to slow this loss. Older adults gain muscle, strength and everyday function from it.
+5057	Strength training isn’t just for athletes. It might be the most useful habit for getting older well.
+5058	Stress and eating
+5059	Stress and what helps
+5060	Stress can also change how we eat.
+5061	Stress can push some people toward comfort foods and away from hunger cues. Noticing it is the first step. Help right now has a stress path for these moments.
+5062	Stress is part of life. Let’s learn what it is and what tends to help.
+5063	Stress is usually a response to something outside you, like a deadline or an argument, and it eases when that passes. Anxiety can stay even when there’s no clear threat.
+5064	Stress makes food look like relief. Two minutes of slow breathing takes the edge off first.
+5065	Stress or anxiety?
+5066	Stretch break
+5067	Stretch done. Save your workout when ready.
+5068	Stretch while you are warm. Easy holds, never into pain.
+5069	Stretch your hips and back after sitting a long time.
+5070	Stretching only
+5071	String cheese (light)
+5072	Strong glutes and core take load off the lower back.
+5073	Stronger glutes and trunk take load off your back.
+5075	Stuck at {x} for {n} workouts. Drop {n}% and build back up:
+5076	Studies show people act on their good intentions only about half the time.
+5077	Stuffy nose
+5078	Subway {n}" turkey on wheat
+5079	Sugar limit (g)
+5080	Suggestions turn those patterns into one small thing to try.
+5081	Suitcase hold
+5082	Summer Sun
+5083	Summer meadow
+5084	Summer thunderstorm
+5085	Sunday check-in
+5086	Sunday check-in with a goal for next week
+5087	Sunscreen, SPF {n} or higher
+5088	Super Slaw
+5089	Superset: back to
+5090	Superset: straight to
+5091	Supine twist
+5092	Sushi Rice
+5093	Sushi: salmon avocado roll ({n} pc)
+5094	Sushi: sashimi ({n} pc)
+5095	Swap any exercise you don’t like.
+5096	Swap for something else
+5097	Swap for {x}
+5098	Swap in
+5099	Swap one sugary drink for water or sparkling water.
+5100	Swap rice for greens or half-and-half.
+5101	Swap the rice for extra greens and ask for half the dressing.
+5102	Swap today for something else. It still counts toward your week.
+5103	Swap today’s workout
+5104	Swap today’s workout for a walk or other cardio
+5105	Swap {x} for something else
+5106	Swap {x} for today
+5107	Swapped for
+5108	Swapped meals
+5109	Swaps this exercise for a similar one that works the same muscles.
+5110	Sweet & Savory Beans
+5111	Sweet & Sour Chicken
+5112	Sweet & Sour Shrimp
+5113	Sweet & Sticky BBQ Sauce
+5114	Sweet Chili Pork Dumplings
+5115	Sweet Potato Fries
+5116	Sweet Potato Fries, Large
+5117	Sweet Potato Fries, Small
+5118	Sweet Spicy Peppers
+5120	Sweet potato
+5121	Sweetgreen Harvest bowl
+5122	Sweetgreen Kale Caesar with chicken
+5123	Swipe a planned meal left to remove it, or right to swap it.
+5124	Swiss cheese
+5125	Switch to the full routines
+5126	Switch to {x}? Your existing weights, waist and workout weights will be converted.
+5127	Switches between Sprig’s garden and the areas you’ve opened.
+5128	Switches between light and dark.
+5129	Switches to this part of the section.
+5130	Switching tabs by swiping no longer flashes the screen.
+5131	Switching tabs yourself during a tour now closes it.
+5132	Swollen ankles
+5133	Symptoms and notes for the day
+5135	Sync is off on this device. Your data here is unchanged.
+5136	Sync is on ✓
+5137	Sync keeps your phone and PC in step, encrypted so only you can read it.
+5138	Sync keeps your phone and computer in step, encrypted.
+5139	Sync now
+5140	Sync with your computer
+5141	Sync with your computer or another phone
+5142	Sync with your other devices
+5143	Synced ✓
+5144	Syncs with your other devices now.
+5145	TSH (thyroid)
+5146	Take Sprig’s tour
+5147	Take care. Streaks are paused.
+5148	Take {n} breathing breaks
+5149	Take {n} calm minutes on {n} days
+5150	Take {n}-{n}-{n} screen breaks
+5151	Taken as planned: {x}% of doses in the last {x} days
+5152	Takes you there and shows you what to tap.
+5153	Takes you there, and I point at the thing to tap.
+5154	Taking good care.
+5155	Talk but not sing is the classic sign of moderate effort.
+5156	Talked about
+5157	Tandoori Chicken Naan Toastie
+5158	Tandoori Spiced Wings
+5159	Tandoori chicken is leaner at about {n} kcal.
+5160	Tap + → Log anything, and say it all at once.
+5161	Tap <b>Connect</b> and allow the data you want. Littlespring only reads it, and it stays on your phone.
+5162	Tap <b>Download personal data</b>, choose CSV if asked, then Download.
+5163	Tap <b>Fill empty meals</b> and I’ll plan the rest of your week around your goals and allergies.
+5164	Tap <b>Fill empty meals</b>, or <b>+ Add</b> on any day to choose yourself.
+5165	Tap <b>Fill empty meals</b>, then make a grocery list from it.
+5166	Tap <b>Filling per calorie</b> to see the foods you eat that give the most food for their calories.
+5167	Tap <b>Recovery</b> to see which muscles are still recovering and which are good to train.
+5168	Tap <b>Say what you ate</b> and just talk. I’ll find the foods.
+5169	Tap <b>Scan barcode</b> and point the camera at the code.
+5170	Tap <b>Share my card</b> to show your QR code, or <b>Add a friend</b> to scan theirs.
+5171	Tap <b>Start workout</b>. Check off each set as you finish it.
+5172	Tap <b>Swap</b> to replace an exercise, or use the arrows to reorder. <b>Pair with next</b> makes a superset.
+5173	Tap <b>Take Sprig’s tour</b> here, or tap Dewey in the corner on any page for a tour of just that page.
+5174	Tap <b>Turn into food logs</b> to check the foods and add them to that meal.
+5175	Tap <b>Use my own sound</b> and pick a song or sound file from your phone. Tap <b>Test</b> to hear it.
+5176	Tap Breakfast, Lunch, Dinner or Snack on the widget and say what you had. It waits as a note in Eat, where one tap turns it into food logs.
+5177	Tap Dewey in the corner for a tour of just that page, Sprig’s whole tour again, or to choose what shows.
+5178	Tap Dewey in the corner → Dewey’s help on each page.
+5179	Tap Dewey in the corner → Sprig’s whole tour, or Tour this page.
+5180	Tap Dewey in the garden: he waves, cheers or chats (and mumbles sleepily at night)
+5181	Tap Edit on a night to fix it.
+5182	Tap Home cards, log weight on Home
+5183	Tap Save to log {x}
+5184	Tap Sprig
+5185	Tap Sprig on the Home screen
+5186	Tap Sprig outside Home and he says something too (sleepy at night)
+5187	Tap Sprig up top for the next tip
+5188	Tap Sprig {x} times
+5189	Tap a bar or point on any chart to see that day’s number. Charts now say what the bottom axis is.
+5190	Tap a box so the keyboard opens, close it, then come back here and send a screenshot of this.
+5191	Tap a card on Home to open its page: Body weight opens Body › Weight, Walking opens Hub, Pain opens Body › Pain, and Your program opens Plan. The small › button in the corner does the same.
+5192	Tap a day to see what you did.
+5193	Tap a food’s name, change <b>Time eaten</b> and save. Connections use it to look at meal timing.
+5194	Tap a move to see how it’s done, then check it off. That’s it for today.
+5195	Tap a quick breathing break. Just one minute!
+5196	Tap a ring
+5197	Tap a ring to log it.
+5198	Tap a routine to make it your plan.
+5199	Tap a routine’s <b>Use this routine</b> to make it your plan.
+5200	Tap a workout to see or edit it.
+5201	Tap an exercise to see its chart.
+5202	Tap any badge to see your progress, how it counts and what’s next. Badge descriptions are now short stats.
+5203	Tap any exercise to see how it’s done.
+5204	Tap any symptoms and write a private note about how you feel today. Tap <b>More symptoms</b> for about {n} more, grouped and searchable.
+5205	Tap anything on the screen and I’ll explain it.
+5206	Tap anything you notice today. Over time Littlespring looks for links to foods, sleep, caffeine, alcohol and more.
+5207	Tap anything you’ve earned and I’ll tell you about it.

@@ -1,375 +1,374 @@
-2567	In the garden, Sprig gets drowsy and yawns during your wind-down time, then sleeps in his nightcap and blanket from bedtime until morning
-2568	In the mood for
-2569	In the morning you get a report of your night: time in bed, the smart wake-up, how calm it was and any snoring.
-2570	In the research, holds of what length caused the biggest drop in performance?
-2571	In the research, what happened when people ate more slowly?
-2572	In the review, slow breathing meant fewer than how many breaths a minute?
-2574	In the study, what happened when people named the emotion they saw?
-2575	In the urge-surfing study, what changed?
-2576	In your current plan
-2577	In your plan
-2578	Incline Y-raise
-2579	Incline dumbbell press
-2580	Include app details (version, phone model, the page you were on and recent errors). No health data is included.
-2581	Include photos (progress photos and exercise pictures)
-2582	Include some protein at every meal. It helps you feel full longer.
-2583	Independence Day
-2584	Indian chicken tikka masala (no rice/naan)
-2585	Ingredient data from the USDA FoodData database. Packaged food data from
-2586	Ingredients and everyday dishes (SR Legacy and FNDDS). Public domain.
-2587	Ingredients, one per line (e.g. “{n} lb chicken breast”)
-2588	Install app
-2589	Instant oatmeal packet
-2590	Intensity depends on your fitness. A brisk walk can be moderate for one person and light for a trained runner. That’s why the talk test works for everyone.
-2591	Intention isn’t enough
-2592	Inter, Nunito and Barlow Condensed
-2593	Interval bell
-2594	Interval or rest timer
-2595	Is alcohol a good sleep aid?
-2596	Is my data encrypted?
-2598	It comes from your own experience and values.
-2599	It didn’t help
-2600	It doesn’t matter at all
-2601	It froze / showed the wrong number / …
-2602	It helped
-2603	It hurt last time. Fewer reps today:
-2604	It hurt last time. Go lighter:
-2605	It locks itself when you leave this page or the app.
-2606	It names the cue (finishing lunch) and the exact action.
-2607	It opens full screen like an app, and Safari won’t clear your data. {add}
-2609	It was due {x}. A quick call or message is all it takes.
-2610	It went down
-2611	It went from {x} to {x}
-2612	It went up
-2614	Italian Chickpea Salad
-2615	Itchy eyes
-2616	Itchy skin
-2617	Item removed
-2618	It’s about noticing, not fixing.
-2619	It’s been {x} weeks. Ease back in with
-2620	It’s due {x}. Book it, then add the date in Littlespring so it can remind you.
-2621	It’s free and works on any phone. Each person’s data stays on their own phone.
-2622	It’s high
-2623	It’s kind and still focused on learning.
-2624	It’s low
-2625	It’s only a starting point: pick what feels right.
-2626	I’ll eat anyway, and enjoy it
-2627	I’ll exercise more this year
-2628	I’ll never exercise again
-2629	I’m back early
-2630	I’m eating now (end fast)
-2631	I’m hopeless
-2632	I’m reading about rare flowers. Sprig really wants a sunflower.
-2633	I’m ready to rate it again
-2634	I’m so weak
-2635	I’m up
-2637	Jalapeño Popper Pizza
-2638	Jarritos Lime Soda
-2639	Jasmine Rice
-2640	Jaw pain
-2641	Jeera Rice
-2642	Joint pain
-2643	Journal entries
-2644	Journal highlights
-2645	Journal keeper
-2646	Jump to Home, Train, Eat, Body, Mind, Hub, Me
-2647	Jump to a month
-2648	Jumps to a part of the app.
-2649	Jungle rain
-2650	Just build the habit
-2651	Just eat better
-2652	Just hungry
-2653	Just save
-2654	Just starting
-2655	Just this day
-2656	Just track the night, no alarm
-2657	K-BBQ Burger
-2658	K-BBQ Pizza
-2659	K-Town Loaded Fries
-2660	Kale & Romaine Caesar Salad
-2661	Karaage Donburi
-2662	Keep a habit {n}+ days in a week
-2663	Keep a {n}-week workout streak
-2664	Keep doing what works: regular meals, and a quick weekly look at your trend.
-2665	Keep everything
-2666	Keep going
-2667	Keep going!
-2668	Keep it
-2669	Keep it <b>Private</b>.
-2670	Keep it simple
-2671	Keep logging mood, energy and sleep as usual. Days you skip it don’t count.
-2672	Keep logging sleep, mood, food and workouts. After a couple of weeks Littlespring will spot how they affect each other, like how sleep changes your appetite or back pain.
-2673	Keep my card up to date for friends
-2674	Keep my weight steady
-2675	Keep reminders off the lock screen (they show once you unlock)
-2676	Keep screen on
-2677	Keep swinging
-2678	Keep the app open while a timer runs: phones pause apps like this in the background. The screen stays on while timing.
-2679	Keep the app open with the screen on. Steps and distance stop counting if you switch apps or lock the phone.
-2680	Keep the same plan. It’s working.
-2681	Keep the same rhythm. This week worked.
-2682	Keep the screen on while sounds play (it can turn off again when the sleep timer ends)
-2683	Keep the text in this record’s notes
-2684	Keep this plan
-2685	Keep visit summaries, lab results, scans and more as you get them. Locked with your own passcode and fully encrypted on this phone.
-2686	Keep what you want. The rest is tucked away so the app feels simpler. Turn anything back on later in Me › Arrange tabs, or ask Dewey.
-2687	Keep your usual bedtime and wake-up on {n} nights
-2688	Keep your usual bedtime {n} nights in a week
-2689	Keeps tracking with the screen off. Stop it here or from the “Walk in progress” notification.
-2690	Keeps {n} to {n} days in airtight containers in the fridge.
-2691	Keeps {n} to {n} days in the fridge. Freeze anything past that.
-2692	Kept on this phone and in your encrypted sync. Patterns show up in Connections on the Hub.
-2693	Key insights are patterns I found, like what lines up with better sleep or mood. They’re clues, not proof.
-2694	Keyboard fix for Android
-2695	Keyboard shortcuts
-2696	Kick'n Chicken Sandwich
-2697	Kidney beans
-2698	Kids Burger
-2699	Kids Caesar Salad
-2700	Kids Cheeseburger
-2701	Kids Chicken & Rice Bowl
-2702	Kids Chicken Tenders
-2703	Kids Fries
-2704	Kids Grilled Cheese
-2705	Kids Mac & Cheese
-2706	Kids Pasta with Red Sauce
-2707	Kids or pets
-2709	Kind words when you log
-2710	Kindness isn’t letting yourself off the hook. It’s what makes trying again feel possible.
-2711	Kindness made people more willing to try again, not less.
-2712	Knee pain
-2713	Knee-to-chest stretch
-2714	Knees bent, hips lifted in a straight line.
-2715	Knees up, arms swinging. Good warm-up or rest-day movement.
-2716	Korean Cheesesteak
-2717	LDL cholesterol
-2718	LEVEL UP
-2720	La Colombe Black Cold Brew
-2721	La Colombe Vanilla Draft Latte
-2722	Lab result charts
-2723	Lab results
-2724	Lab results now have charts over time with the typical target, and a shortcut in Body › Care.
-2725	Labeling reduced amygdala activity.
-2726	Ladybug friend
-2728	Lamb Korma
-2729	Lamb Shawarma
-2730	Lamb Vindaloo
-2731	Lamps instead of ceiling lights. Turn on night mode on your phone.
-2732	Language (English or Español)
-2733	Language · Idioma
-2734	Lanterns rising into an evening sky
-2735	Lap {x}
-2736	Large low bowl
-2737	Last backup:
-2738	Last call for coffee: caffeine after {x} can make it harder to sleep.
-2739	Last day
-2740	Last emoji redrawn
-2741	Last lesson in this course. Let’s make meditation something you actually keep doing.
-2742	Last meal of the day
-2743	Last month compared with the one before.
-2744	Last night
-2745	Last night was short
-2746	Last night’s sleep was logged for you
-2747	Last one.{x}
-2748	Last pose. Nice work.
-2749	Last time
-2750	Last week
-2751	Last week · {x} to {x}
-2752	Last week’s goal: {x}/{x}. A new week, a new try!
-2753	Last {n} check-ins
-2754	Last {n} days
-2755	Last {n} days, tap a day to change it
-2756	Last {x}
-2757	Last {x} fast: average {x} · goal hit {x} of {x}
-2758	Last {x} fasts: average {x} · goal hit {x} of {x}
-2759	Last {x} fast{x}: average {x} · goal hit {x} of {x}
-2760	Lat pulldown
-2761	Late at night he talks sleepily from his nap instead of popping up
-2762	Late caffeine doesn't seem to hurt your sleep so far.
-2763	Late caffeine hasn’t left you less rested so far.
-2764	Late caffeine hasn’t lowered your next-day energy so far.
-2765	Late caffeine hasn’t woken you up more so far.
-2766	Late eating hasn’t lowered your next-day energy so far.
-2767	Late eating hasn’t made you feel less rested so far.
-2768	Late eating hasn’t moved your next-morning weight so far.
-2769	Late meals haven’t made you snore more so far.
-2770	Late workouts haven’t left you less rested so far.
-2771	Late workouts haven’t woken you up more so far.
-2772	Later than your average. Stress, travel, illness and sleep can all shift a cycle.
-2773	Layered: Luftrum (CC BY {n}) waves, Moodist wind and seagulls
-2774	Layered: SecureSubset (CC0) waves, Moodist wind and thunder
-2775	Leaf pile
-2776	Leave blank for no limit. Shown on the Food log under calories and protein.
-2777	Leave out
-2778	Leave “Until” empty to stay on vacation until you turn it off.
-2780	Left side
-2781	Leftover meals
-2782	Leg Day
-2783	Leg swings (wall support)
-2784	Legs and glutes without loading the spine.
-2785	Legs up the wall
-2786	Legs, glutes and core with just a chair and a wall.
-2787	Lemon Caper Chicken
-2788	Lemon Oregano Salmon
-2789	Lemon Parm Brussels Sprouts
-2790	Lemon Potatoes
-2791	Lemonade stand
-2792	Lemony Chickpea Salad
-2793	Lentil soup
-2794	Lentils (cooked)
-2796	Less dairy
-2797	Less motion (calmer animations)
-2798	Less: {x}
-2799	Lesson done!
-2800	Lesson progress
-2801	Lessons you’ve opened in Mind › Lessons or on Home.
-2802	Lessons, Help right now and maintenance
-2803	Let a friend scan this in their Littlespring (Garden › Friends › Add a friend), or send the link.
-2804	Let thirst guide you
-2805	Let your calorie target adjust itself
-2806	Lets you change this night’s sleep times.
-2807	Lets you say what you ate out loud. I turn it into foods with calories and protein.
-2808	Lettuce wrap it and skip the fries.
-2809	Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing
-2810	Let’s find your level
-2811	Let’s go!
-2812	Let’s grow a little today!
-2813	Let’s help you drift off
-2814	Let’s set your goals first. It takes {n} minutes and makes every suggestion fit you.
-2815	Let’s slow things down
-2816	Let’s start simple. What are your food goals right now? Pick as many as you like.
-2817	Let’s start with how much movement experts actually recommend. It’s less scary than it sounds.
-2818	Let’s start with the big idea behind every food log: energy balance.
-2819	Level set:
-2820	Level up! 🌱
-2821	Level up: level
-2822	Level {x}
-2823	Level {x} · badges
-2824	Level {x} → {x}. Keep showing up and Sprig keeps growing.
-2825	Lie down and move your attention slowly from your feet to your head, just noticing.
-2826	Lie down and move your attention slowly from your toes to your head. Notice each area without trying to change it. If you fall asleep, that’s fine too.
-2827	Lie face down, arms overhead in a Y with thumbs up. Squeeze your shoulder blades and lift your arms a few inches. Keep your neck long.
-2828	Lie flat on your back, arms by your sides, palms up. Let your whole body go heavy and simply rest.
-2829	Lie on the bench, arms up, bend elbows to lower dumbbells beside your head.
-2830	Lie on the bench, palms facing each other, press up. Often kinder to shoulders and wrists.
-2831	Lie on your side, top leg straight, lift it slightly behind you.
-2832	Lie on your stomach, elbows under shoulders, forearms down. Lift your chest gently. Skip it if your lower back pinches.
-2833	Lie with your hips near a wall and rest your legs up it. Arms relaxed, breathe slowly.
-2835	Lifelong learner
-2836	Lift more than your best on any exercise
-2837	Light and dark
-2838	Light and fresh
-2839	Light beer is about {n} kcal and {n} g carbs.
-2840	Light effort
-2841	Light flow
-2842	Light is the main signal your brain uses.
-2843	Light mayo
-2844	Light rain
-2845	Light vinaigrette
-2846	Light walking beat standing, and both beat sitting.
-2847	Light, caffeine and your body clock
-2848	Light: walks or {n}–{n} workouts a week
-2849	Lightheaded when standing
-2850	Lighthouse, lit up
-2851	Lights out
-2852	Lights out, at your bedtime
-2853	Lights out. Sleep well! I’ll see you in the morning.
-2854	Lil' Fred's Cheeseburger
-2855	Lily pads & frog
-2857	Link another device
-2858	Link code
-2859	Link code copied. Paste it on your other device, then clear your clipboard.
-2860	Link copied
-2861	Link this device
-2862	Lip balm
-2863	Listening to your body
-2864	Listening. Tap to stop
-2865	Listening… tap to stop
-2866	Lists like “Move to” on the phone wait for you to tap an option, instead of picking one as you lift your finger
-2867	Little bridge
-2868	Little visual fixes
-2869	Littlespring backup
-2870	Littlespring couldn’t read this file. Photos work best when they’re flat, sharp and well lit.
-2871	Littlespring debug report
-2872	Littlespring debug report ·
-2873	Littlespring estimates what you really burn from your food log and weight trend. Off by default.
-2874	Littlespring feedback: {x}{x}
-2875	Littlespring friend card (encrypted)
-2876	Littlespring has a new web address, ending in /littlespring. The old one forwards you there, and your data comes with you.
-2877	Littlespring is built on free and open work by many people. Thank you.
-2878	Littlespring keeps everything encrypted with a key stored in this phone’s secure hardware, and the phone couldn’t open that key. Nothing has been changed or deleted.
-2879	Littlespring never records or saves audio, only the foods you add. Online voice in a browser is processed by the browser maker (Google for Chrome).
-2880	Littlespring offers a weight range around your goal and a calorie target to stay there.
-2881	Littlespring reminders
-2882	Littlespring reminders. Kept off the lock screen.
-2883	Littlespring report
-2884	Littlespring report ·
-2886	Littlespring speaks Spanish (Latin American)! Me → Settings → Language. Every screen, Dewey and Sprig, reminders, dates and the spoken workout cues switch over
-2887	Littlespring suggests your next weight after a good session. Look for the suggestion on your next strength workout.
-2888	Littlespring sync from
-2889	Littlespring test
-2890	Littlespring works on iPhone and iPad: in Safari, tap Share, then Add to Home Screen.
-2893	Live from {x}. It stays connected during workouts and yoga, shown in the top corner.
-2894	Load-bearing moves with good form.
-2895	Loaded Baby Potatoes
-2896	Loading photos…
-2897	Loading {n} more foods…
-2898	Location is off, so distance won’t be tracked
-2899	Location isn’t available here
-2900	Lock Littlespring with your fingerprint, face or PIN
-2901	Lock my backups
-2902	Lock the app
-2903	Lock your backups
-2904	Lock your backups with a passphrase
-2905	Lock-screen controls
-2906	Locked after {n} minutes without a tap.
-2907	Locked backup copied. Paste it somewhere safe.
-2908	Locked up tight
-2909	Log a checkup
-2910	Log a few days of weight, sleep or food and I’ll start pointing out what I notice.
-2911	Log a few foods from the food list to see this.
-2912	Log a meal
-2913	Log a meal from Home
-2914	Log a vital sign (like heart rate or blood pressure)
-2915	Log a waist measurement
-2916	Log anything
-2917	Log anything by voice
-2918	Log anything, fast
-2919	Log anything: tap + and say it all at once, like “two glasses of water, I walked {n} minutes and had eggs for breakfast”. Littlespring splits it into water, walks, workouts, meditation, weight, sleep and food, and you check each one before it’s added.
-2920	Log bedtime and wake-up for {n} nights to see your usual times and how steady they are. A steady schedule matters as much as the hours.
-2921	Log bench
-2922	Log breakfast
-2923	Log dinner
-2924	Log food
-2925	Log food every day
-2926	Log food on at least {n} of the last {n} days for an estimate ({x} so far).
-2927	Log food on {n} days
-2928	Log food on {x} different days in total
-2929	Log food {x} days in a row
-2930	Log it on at least {n} days to look for patterns.
-2931	Log last night
-2932	Log last night here. Scroll down and tap the pencil on a night to fix it.
-2933	Log last night’s sleep
-2934	Log lunch
-2935	Log pain and I’ll go easier on it.
-2936	Log readings and lab results here.
-2937	Log since the app opened:
-2938	Log sleep
-2939	Log sleep to see it here.
-2940	Log sleep, or fix a night
-2941	Log something and get on with your day.
-2942	Log something you ate
-2943	Log this lift twice to see a trend.
-2944	Log this twice to see a trend
-2945	Log today’s weight right on the Body weight card on Home, the way the walking card works.
-2946	Log two nights to see a trend
-2947	Log two or more weights to see a trend
-2948	Log walks automatically
-2949	Log water
-2950	Log weight
-2951	Log what hurts and I’ll adjust your workouts.
-2952	Log what hurts and I’ll go easier on it in your workouts.
-2953	Log your first walk
-2954	Log your first weigh-in
-2955	Log your meals
-2956	Log your mood {x} times in total
+2568	In the garden, Sprig gets drowsy and yawns during your wind-down time, then sleeps in his nightcap and blanket from bedtime until morning
+2569	In the mood for
+2570	In the morning you get a report of your night: time in bed, the smart wake-up, how calm it was and any snoring.
+2571	In the research, holds of what length caused the biggest drop in performance?
+2572	In the research, what happened when people ate more slowly?
+2573	In the review, slow breathing meant fewer than how many breaths a minute?
+2575	In the study, what happened when people named the emotion they saw?
+2576	In the urge-surfing study, what changed?
+2577	In your current plan
+2578	In your plan
+2579	Incline Y-raise
+2580	Incline dumbbell press
+2581	Include app details (version, phone model, the page you were on and recent errors). No health data is included.
+2582	Include photos (progress photos and exercise pictures)
+2583	Include some protein at every meal. It helps you feel full longer.
+2584	Independence Day
+2585	Indian chicken tikka masala (no rice/naan)
+2586	Ingredient data from the USDA FoodData database. Packaged food data from
+2587	Ingredients and everyday dishes (SR Legacy and FNDDS). Public domain.
+2588	Ingredients, one per line (e.g. “{n} lb chicken breast”)
+2589	Install app
+2590	Instant oatmeal packet
+2591	Intensity depends on your fitness. A brisk walk can be moderate for one person and light for a trained runner. That’s why the talk test works for everyone.
+2592	Intention isn’t enough
+2593	Inter, Nunito and Barlow Condensed
+2594	Interval bell
+2595	Interval or rest timer
+2596	Is alcohol a good sleep aid?
+2597	Is my data encrypted?
+2599	It comes from your own experience and values.
+2600	It didn’t help
+2601	It doesn’t matter at all
+2602	It froze / showed the wrong number / …
+2603	It helped
+2604	It hurt last time. Fewer reps today:
+2605	It hurt last time. Go lighter:
+2606	It locks itself when you leave this page or the app.
+2607	It names the cue (finishing lunch) and the exact action.
+2608	It opens full screen like an app, and Safari won’t clear your data. {add}
+2610	It was due {x}. A quick call or message is all it takes.
+2611	It went down
+2612	It went from {x} to {x}
+2613	It went up
+2615	Italian Chickpea Salad
+2616	Itchy eyes
+2617	Itchy skin
+2618	Item removed
+2619	It’s about noticing, not fixing.
+2620	It’s been {x} weeks. Ease back in with
+2621	It’s due {x}. Book it, then add the date in Littlespring so it can remind you.
+2622	It’s free and works on any phone. Each person’s data stays on their own phone.
+2623	It’s high
+2624	It’s kind and still focused on learning.
+2625	It’s low
+2626	It’s only a starting point: pick what feels right.
+2627	I’ll eat anyway, and enjoy it
+2628	I’ll exercise more this year
+2629	I’ll never exercise again
+2630	I’m back early
+2631	I’m eating now (end fast)
+2632	I’m hopeless
+2633	I’m reading about rare flowers. Sprig really wants a sunflower.
+2634	I’m ready to rate it again
+2635	I’m so weak
+2636	I’m up
+2638	Jalapeño Popper Pizza
+2639	Jarritos Lime Soda
+2640	Jasmine Rice
+2641	Jaw pain
+2642	Jeera Rice
+2643	Joint pain
+2644	Journal entries
+2645	Journal highlights
+2646	Journal keeper
+2647	Jump to Home, Train, Eat, Body, Mind, Hub, Me
+2648	Jump to a month
+2649	Jumps to a part of the app.
+2650	Jungle rain
+2651	Just build the habit
+2652	Just eat better
+2653	Just hungry
+2654	Just save
+2655	Just starting
+2656	Just this day
+2657	Just track the night, no alarm
+2658	K-BBQ Burger
+2659	K-BBQ Pizza
+2660	K-Town Loaded Fries
+2661	Kale & Romaine Caesar Salad
+2662	Karaage Donburi
+2663	Keep a habit {n}+ days in a week
+2664	Keep a {n}-week workout streak
+2665	Keep doing what works: regular meals, and a quick weekly look at your trend.
+2666	Keep everything
+2667	Keep going
+2668	Keep going!
+2669	Keep it
+2670	Keep it <b>Private</b>.
+2671	Keep it simple
+2672	Keep logging mood, energy and sleep as usual. Days you skip it don’t count.
+2673	Keep logging sleep, mood, food and workouts. After a couple of weeks Littlespring will spot how they affect each other, like how sleep changes your appetite or back pain.
+2674	Keep my card up to date for friends
+2675	Keep my weight steady
+2676	Keep reminders off the lock screen (they show once you unlock)
+2677	Keep screen on
+2678	Keep swinging
+2679	Keep the app open while a timer runs: phones pause apps like this in the background. The screen stays on while timing.
+2680	Keep the app open with the screen on. Steps and distance stop counting if you switch apps or lock the phone.
+2681	Keep the same plan. It’s working.
+2682	Keep the same rhythm. This week worked.
+2683	Keep the screen on while sounds play (it can turn off again when the sleep timer ends)
+2684	Keep the text in this record’s notes
+2685	Keep this plan
+2686	Keep visit summaries, lab results, scans and more as you get them. Locked with your own passcode and fully encrypted on this phone.
+2687	Keep what you want. The rest is tucked away so the app feels simpler. Turn anything back on later in Me › Arrange tabs, or ask Dewey.
+2688	Keep your usual bedtime and wake-up on {n} nights
+2689	Keep your usual bedtime {n} nights in a week
+2690	Keeps tracking with the screen off. Stop it here or from the “Walk in progress” notification.
+2691	Keeps {n} to {n} days in airtight containers in the fridge.
+2692	Keeps {n} to {n} days in the fridge. Freeze anything past that.
+2693	Kept on this phone and in your encrypted sync. Patterns show up in Connections on the Hub.
+2694	Key insights are patterns I found, like what lines up with better sleep or mood. They’re clues, not proof.
+2695	Keyboard fix for Android
+2696	Keyboard shortcuts
+2697	Kick'n Chicken Sandwich
+2698	Kidney beans
+2699	Kids Burger
+2700	Kids Caesar Salad
+2701	Kids Cheeseburger
+2702	Kids Chicken & Rice Bowl
+2703	Kids Chicken Tenders
+2704	Kids Fries
+2705	Kids Grilled Cheese
+2706	Kids Mac & Cheese
+2707	Kids Pasta with Red Sauce
+2708	Kids or pets
+2710	Kind words when you log
+2711	Kindness isn’t letting yourself off the hook. It’s what makes trying again feel possible.
+2712	Kindness made people more willing to try again, not less.
+2713	Knee pain
+2714	Knee-to-chest stretch
+2715	Knees bent, hips lifted in a straight line.
+2716	Knees up, arms swinging. Good warm-up or rest-day movement.
+2717	Korean Cheesesteak
+2718	LDL cholesterol
+2719	LEVEL UP
+2721	La Colombe Black Cold Brew
+2722	La Colombe Vanilla Draft Latte
+2723	Lab result charts
+2724	Lab results
+2725	Lab results now have charts over time with the typical target, and a shortcut in Body › Care.
+2726	Labeling reduced amygdala activity.
+2727	Ladybug friend
+2729	Lamb Korma
+2730	Lamb Shawarma
+2731	Lamb Vindaloo
+2732	Lamps instead of ceiling lights. Turn on night mode on your phone.
+2734	Language · Idioma
+2735	Lanterns rising into an evening sky
+2736	Lap {x}
+2737	Large low bowl
+2738	Last backup:
+2739	Last call for coffee: caffeine after {x} can make it harder to sleep.
+2740	Last day
+2741	Last emoji redrawn
+2742	Last lesson in this course. Let’s make meditation something you actually keep doing.
+2743	Last meal of the day
+2744	Last month compared with the one before.
+2745	Last night
+2746	Last night was short
+2747	Last night’s sleep was logged for you
+2748	Last one.{x}
+2749	Last pose. Nice work.
+2750	Last time
+2751	Last week
+2752	Last week · {x} to {x}
+2753	Last week’s goal: {x}/{x}. A new week, a new try!
+2754	Last {n} check-ins
+2755	Last {n} days
+2756	Last {n} days, tap a day to change it
+2757	Last {x}
+2758	Last {x} fast: average {x} · goal hit {x} of {x}
+2759	Last {x} fasts: average {x} · goal hit {x} of {x}
+2760	Last {x} fast{x}: average {x} · goal hit {x} of {x}
+2761	Lat pulldown
+2762	Late at night he talks sleepily from his nap instead of popping up
+2763	Late caffeine doesn't seem to hurt your sleep so far.
+2764	Late caffeine hasn’t left you less rested so far.
+2765	Late caffeine hasn’t lowered your next-day energy so far.
+2766	Late caffeine hasn’t woken you up more so far.
+2767	Late eating hasn’t lowered your next-day energy so far.
+2768	Late eating hasn’t made you feel less rested so far.
+2769	Late eating hasn’t moved your next-morning weight so far.
+2770	Late meals haven’t made you snore more so far.
+2771	Late workouts haven’t left you less rested so far.
+2772	Late workouts haven’t woken you up more so far.
+2773	Later than your average. Stress, travel, illness and sleep can all shift a cycle.
+2774	Layered: Luftrum (CC BY {n}) waves, Moodist wind and seagulls
+2775	Layered: SecureSubset (CC0) waves, Moodist wind and thunder
+2776	Leaf pile
+2777	Leave blank for no limit. Shown on the Food log under calories and protein.
+2778	Leave out
+2779	Leave “Until” empty to stay on vacation until you turn it off.
+2781	Left side
+2782	Leftover meals
+2783	Leg Day
+2784	Leg swings (wall support)
+2785	Legs and glutes without loading the spine.
+2786	Legs up the wall
+2787	Legs, glutes and core with just a chair and a wall.
+2788	Lemon Caper Chicken
+2789	Lemon Oregano Salmon
+2790	Lemon Parm Brussels Sprouts
+2791	Lemon Potatoes
+2792	Lemonade stand
+2793	Lemony Chickpea Salad
+2794	Lentil soup
+2795	Lentils (cooked)
+2797	Less dairy
+2798	Less motion (calmer animations)
+2799	Less: {x}
+2800	Lesson done!
+2801	Lesson progress
+2802	Lessons you’ve opened in Mind › Lessons or on Home.
+2803	Lessons, Help right now and maintenance
+2804	Let a friend scan this in their Littlespring (Garden › Friends › Add a friend), or send the link.
+2805	Let thirst guide you
+2806	Let your calorie target adjust itself
+2807	Lets you change this night’s sleep times.
+2808	Lets you say what you ate out loud. I turn it into foods with calories and protein.
+2809	Lettuce wrap it and skip the fries.
+2810	Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing
+2811	Let’s find your level
+2812	Let’s go!
+2813	Let’s grow a little today!
+2814	Let’s help you drift off
+2815	Let’s set your goals first. It takes {n} minutes and makes every suggestion fit you.
+2816	Let’s slow things down
+2817	Let’s start simple. What are your food goals right now? Pick as many as you like.
+2818	Let’s start with how much movement experts actually recommend. It’s less scary than it sounds.
+2819	Let’s start with the big idea behind every food log: energy balance.
+2820	Level set:
+2821	Level up! 🌱
+2822	Level up: level
+2823	Level {x}
+2824	Level {x} · badges
+2825	Level {x} → {x}. Keep showing up and Sprig keeps growing.
+2826	Lie down and move your attention slowly from your feet to your head, just noticing.
+2827	Lie down and move your attention slowly from your toes to your head. Notice each area without trying to change it. If you fall asleep, that’s fine too.
+2828	Lie face down, arms overhead in a Y with thumbs up. Squeeze your shoulder blades and lift your arms a few inches. Keep your neck long.
+2829	Lie flat on your back, arms by your sides, palms up. Let your whole body go heavy and simply rest.
+2830	Lie on the bench, arms up, bend elbows to lower dumbbells beside your head.
+2831	Lie on the bench, palms facing each other, press up. Often kinder to shoulders and wrists.
+2832	Lie on your side, top leg straight, lift it slightly behind you.
+2833	Lie on your stomach, elbows under shoulders, forearms down. Lift your chest gently. Skip it if your lower back pinches.
+2834	Lie with your hips near a wall and rest your legs up it. Arms relaxed, breathe slowly.
+2836	Lifelong learner
+2837	Lift more than your best on any exercise
+2838	Light and dark
+2839	Light and fresh
+2840	Light beer is about {n} kcal and {n} g carbs.
+2841	Light effort
+2842	Light flow
+2843	Light is the main signal your brain uses.
+2844	Light mayo
+2845	Light rain
+2846	Light vinaigrette
+2847	Light walking beat standing, and both beat sitting.
+2848	Light, caffeine and your body clock
+2849	Light: walks or {n}–{n} workouts a week
+2850	Lightheaded when standing
+2851	Lighthouse, lit up
+2852	Lights out
+2853	Lights out, at your bedtime
+2854	Lights out. Sleep well! I’ll see you in the morning.
+2855	Lil' Fred's Cheeseburger
+2856	Lily pads & frog
+2858	Link another device
+2859	Link code
+2860	Link code copied. Paste it on your other device, then clear your clipboard.
+2861	Link copied
+2862	Link this device
+2863	Lip balm
+2864	Listening to your body
+2865	Listening. Tap to stop
+2866	Listening… tap to stop
+2867	Lists like “Move to” on the phone wait for you to tap an option, instead of picking one as you lift your finger
+2868	Little bridge
+2869	Little visual fixes
+2870	Littlespring backup
+2871	Littlespring couldn’t read this file. Photos work best when they’re flat, sharp and well lit.
+2872	Littlespring debug report
+2873	Littlespring debug report ·
+2874	Littlespring estimates what you really burn from your food log and weight trend. Off by default.
+2875	Littlespring feedback: {x}{x}
+2876	Littlespring friend card (encrypted)
+2877	Littlespring has a new web address, ending in /littlespring. The old one forwards you there, and your data comes with you.
+2878	Littlespring is built on free and open work by many people. Thank you.
+2879	Littlespring keeps everything encrypted with a key stored in this phone’s secure hardware, and the phone couldn’t open that key. Nothing has been changed or deleted.
+2880	Littlespring never records or saves audio, only the foods you add. Online voice in a browser is processed by the browser maker (Google for Chrome).
+2882	Littlespring offers a weight range around your goal and a calorie target to stay there.
+2883	Littlespring reminders
+2884	Littlespring reminders. Kept off the lock screen.
+2885	Littlespring report
+2886	Littlespring report ·
+2888	Littlespring speaks Spanish (Latin American)! Me → Settings → Language. Every screen, Dewey and Sprig, reminders, dates and the spoken workout cues switch over
+2889	Littlespring suggests your next weight after a good session. Look for the suggestion on your next strength workout.
+2890	Littlespring sync from
+2891	Littlespring test
+2892	Littlespring works on iPhone and iPad: in Safari, tap Share, then Add to Home Screen.
+2895	Live from {x}. It stays connected during workouts and yoga, shown in the top corner.
+2896	Load-bearing moves with good form.
+2897	Loaded Baby Potatoes
+2898	Loading photos…
+2899	Loading {n} more foods…
+2900	Location is off, so distance won’t be tracked
+2901	Location isn’t available here
+2902	Lock Littlespring with your fingerprint, face or PIN
+2903	Lock my backups
+2904	Lock the app
+2905	Lock your backups
+2906	Lock your backups with a passphrase
+2907	Lock-screen controls
+2908	Locked after {n} minutes without a tap.
+2909	Locked backup copied. Paste it somewhere safe.
+2910	Locked up tight
+2911	Log a checkup
+2912	Log a few days of weight, sleep or food and I’ll start pointing out what I notice.
+2913	Log a few foods from the food list to see this.
+2914	Log a meal
+2915	Log a meal from Home
+2916	Log a vital sign (like heart rate or blood pressure)
+2917	Log a waist measurement
+2918	Log anything
+2919	Log anything by voice
+2920	Log anything, fast
+2921	Log anything: tap + and say it all at once, like “two glasses of water, I walked {n} minutes and had eggs for breakfast”. Littlespring splits it into water, walks, workouts, meditation, weight, sleep and food, and you check each one before it’s added.
+2922	Log bedtime and wake-up for {n} nights to see your usual times and how steady they are. A steady schedule matters as much as the hours.
+2923	Log bench
+2924	Log breakfast
+2925	Log dinner
+2926	Log food
+2927	Log food every day
+2928	Log food on at least {n} of the last {n} days for an estimate ({x} so far).
+2929	Log food on {n} days
+2930	Log food on {x} different days in total
+2931	Log food {x} days in a row
+2932	Log it on at least {n} days to look for patterns.
+2933	Log last night
+2934	Log last night here. Scroll down and tap the pencil on a night to fix it.
+2935	Log last night’s sleep
+2936	Log lunch
+2937	Log pain and I’ll go easier on it.
+2938	Log readings and lab results here.
+2939	Log since the app opened:
+2940	Log sleep
+2941	Log sleep to see it here.
+2942	Log sleep, or fix a night
+2943	Log something and get on with your day.
+2944	Log something you ate
+2945	Log this lift twice to see a trend.
+2946	Log this twice to see a trend
+2947	Log today’s weight right on the Body weight card on Home, the way the walking card works.
+2948	Log two nights to see a trend
+2949	Log two or more weights to see a trend
+2950	Log walks automatically
+2951	Log water
+2952	Log weight
+2953	Log what hurts and I’ll adjust your workouts.
+2954	Log what hurts and I’ll go easier on it in your workouts.
+2955	Log your first walk
+2956	Log your first weigh-in
+2957	Log your meals
+2958	Log your mood {x} times in total

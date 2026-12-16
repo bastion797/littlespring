@@ -1,556 +1,555 @@
-6455	a date column plus steps, weight, sleep hours, heart rate or blood pressure.
-6456	a day
-6457	a day keeps you steady.
-6458	a device
-6459	a gratitude entry
-6461	a protein shake (+{n} g) plus a can of tuna or {n} oz chicken (+{n} g)
-6462	a week
-6463	a workout day
-6468	about the same
-6469	about the same as bread, cheese and meat
-6470	about the same as fruit, vegetables and broth soups
-6471	about the same as nuts, oils and chocolate
-6472	about the same as yogurt, rice, beans and fish
-6473	about {x} kcal a day
-6474	add a weekly budget below
-6475	added to
-6476	added to your pantry
-6477	after a night off your usual schedule
-6478	after a short night
-6479	after drinking
-6480	after eating close to bedtime
-6482	an hour
-6483	and adds to your walking minutes
-6484	and check off each set as you go. Not feeling it?
-6493	and {x} points at it. You can also tap {x} in the corner any time.
-6494	animal meadow
-6497	as before
-6498	asked the phone to vibrate
-6501	average heart rate (bpm)
-6502	avg of {n}
-6503	avg {x} / {n}
-6504	avg {x} glasses
-6505	avg {x} h
-6506	baby greens
-6507	back biceps
-6508	back on screen
-6509	back shoulders
-6510	badge walk
-6511	baking powder
-6512	bell pepper
-6513	best set
-6517	blood pressure reading
-6518	blood pressure readings
-6519	bring up next time
-6520	brings in steps, weight, sleep and heart rate from your watch or other apps
-6525	builds strength across your whole body
-6526	by {x}
-6564	check in on your mood
-6565	cheered: {x}
-6566	chest shoulders
-6567	chest triceps
-6568	chicken thigh
-6569	chicken thighs
-6571	chili powder
-6574	cooking spray
-6583	day streak 🙏
-6584	days of steps
-6587	drink some water
-6588	dumbbells or bodyweight
-6589	e.g. Blood work, yearly physical
-6590	e.g. Chicken and rice
-6591	e.g. First {n}K, New job, Moved to NYC
-6592	e.g. Herbal tea instead of coffee
-6593	e.g. Left elbow, jaw
-6594	e.g. Physical therapy
-6595	e.g. Potassium
-6596	e.g. Rowing, dancing, yard work
-6597	e.g. Take vitamins, Log lunch, Stretch
-6598	e.g. Vitamin D
-6599	e.g. chicken, rice, spinach
-6600	e.g. mmol/L
-6601	e.g. mushrooms, salmon, chicken
-6602	e.g. my knee hurts on stairs
-6603	e.g. olive oil, eggs, spices
-6604	e.g. weight, barcode, sync
-6605	e.g. {n} IU
-6611	energy density
-6613	event goal done
-6614	every day
-6615	every {n} days
-6616	everything saved is locked with a key in the phone’s secure hardware
-6618	exercise form
-6619	experiment done
-6621	festival plaza
-6622	field greens
-6623	file import
-6624	fit in a workout this week
-6625	fits in {n} minutes
-6626	fits my calories left today
-6629	food nearby
-6630	for calmer days and better sleep
-6631	for debug mode
-6632	for faster loss
-6633	for this amount
-6634	friend added
-6636	from exercise
-6637	from {x}
-6638	from {x} receipt
-6639	from {x} receipts
-6640	from {x} receipt{x}
-6641	g carbs
-6642	g protein
-6644	garlic powder
-6655	give everything a day
-6656	glasses today
-6659	greek yoghurt
-6660	greek yogurt
-6661	green bean
-6662	green onions
-6664	ground chicken
-6665	grow as you show up, with Dewey to show you around
-6666	h ago
-6667	half an hour
-6672	has four buttons you choose.
-6675	heart rate
-6676	heart rate monitor
-6678	hit your water goal
-6680	hot tea, plain
-6681	how it counts
-6684	hurt before
-6687	iPhone Home Screen app
-6689	idea matches
-6690	ideas match
-6691	in the background
-6692	in the background, without opening the app
-6693	in the file picker so it’s off your phone. Only your passphrase can open it, so not even Google can read it.
-6694	in the week before your period
-6696	is gentle on your back
-6697	is now your plan
-6698	is short enough to fit any day
-6699	is too big
-6704	italian seasoning
-6708	just now
-6709	kcal / serving
-6710	kcal a day
-6711	kcal per
-6712	kcal total
-6714	keeps your heart rate up without hard impact
-6715	keeps your spine supported in every move
-6724	large ({n} g)
-6725	large bowl
-6726	last night
-6727	last {n} days
-6728	last {n} weeks
-6729	less walking
-6730	list on Home walks you through everything. And if you ever get lost,
-6731	lock right away
-6732	log water, food and walks without opening the app
-6733	log what you eat
-6734	logged ·
-6735	logged 🌱
-6736	logs water, habits, mood, weight and meal notes right on your home screen. The
-6737	low back
-6738	lower back
-6739	lower mood after long nights
-6743	medium bowl
-6744	min ago
-6745	min heart rate (bpm)
-6746	min logged
-6747	min meditation logged 🧘
-6750	missed it
-6751	mixed greens
-6753	more tap
-6754	moved to your pantry
-6758	nights of sleep
-6759	nights of sleep logged
-6760	no audio
-6761	no entry
-6762	no workout
-6763	not allowed
-6764	not available
-6765	not checked yet
-6766	not running yet
-6767	not started yet
-6768	not supported
-6769	not supported here
-6770	not yet
-6771	of sleep
-6772	of steps
-6773	of {n}
-6774	of {x} · {x}
-6775	of {x} ✓
-6776	olive oil
-6777	on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.
-6779	on day {x}
-6780	on the last day
-6781	on this device
-6783	on weekdays
-6784	on weekends
-6785	on {x} {x}
-6786	once a day, without you doing anything
-6787	only if you're behind
-6788	open Littlespring → Me → Sync →
-6789	open the link, tap the Share button then
-6790	open the link, tap ⋮ then
-6792	orange juice
-6793	other way in. Write it down and keep it somewhere safe, away from your phone.
-6794	over budget, the cheapest fit
-6795	over your limit
-6796	over {x} days. This total is what the lifetime step badges count.
-6799	pantry item
-6801	peanut butter
-6802	per serving
-6803	per side
-6807	prompts copied
-6808	protein unknown
-6816	reach {n} lb by March {n}
-6817	recognizing text
-6819	removed from your areas
-6820	right now
-6855	salad mix
-6856	salt and pepper
-6860	scrambled egg
-6861	scrambled eggs
-6865	set a calorie goal
-6866	set a protein goal
-6867	set carb or fat goals
-6870	shoulders triceps
-6871	shoulders triceps core
-6875	since my last meal
-6876	skipped today
-6877	sleep sounds
-6878	slow breath, all the way out.
-6879	small bowl
-6882	so these reminders can reach you.
-6883	soy sauce
-6885	spring mix
-6886	starry meadow
-6887	started for today
-6888	started: {x}
-6889	step count
-6892	swapped for
-6893	swapped out
-6898	tap me in the corner
-6901	that adapt when something hurts
-6902	that hit your calories, use leftovers and keep groceries cheap
-6903	the day before
-6904	the phone schedules them even when the app is closed, kept off the lock screen
-6905	the phone's default
-6906	the records still lock and stay encrypted here
-6907	the same
-6908	things you can feel, like your feet on the floor.
-6909	things you can hear.
-6910	things you can see.
-6911	things you can smell.
-6912	time eaten
-6915	to replace an exercise, or use the arrows to reorder.
-6923	training yard
-6924	triceps shoulders
-6925	try this
-6928	under your calorie limit
-6929	under {n} h
-6930	under {n} hours
-6931	under {n} min
-6932	until {x}
-6933	upper back
-6938	wakes you in light sleep, with snore clips, your own alarm sound, gentle build-up or vibrate only
-6939	walking trail
-6940	water well
-6941	web browser
-6942	welcome back
-6943	when it
-6946	with data
-6947	with weekly check-ins and calorie tune-ups
-6948	with your goals
-6949	with {x} photo
-6950	with {x} photos
-6952	within {n} minutes of both
-6953	woke {x}×
-6955	works big muscles, which burns the most
-6956	works your
-6959	you don’t have to carry it alone. Talk to someone you trust, or in the US call or text {n} any time.
-6960	your day
-6961	your program
-6962	your workout
-6963	your-name/littlespring-sync
-6964	zen pond
-6973	{n} Meat Sampler
-6975	{n} PM to midnight
-6976	{n} Piece Buffalo Wings
-6977	{n} Piece Classic Fried Chicken Bucket
-6978	{n} Piece Dark
-6979	{n} Piece Mix
-6980	{n} Piece Nashville-Style Hot Fried Chicken Bucket
-6981	{n} Piece Soy Garlic Wings
-6982	{n} Piece Sriracha BBQ Wings
-6983	{n} Piece White
-6984	{n} Piece Wings
-6987	{n} added from your home screen
-6988	{n} all-round day
-6990	{n} back-care week
-6992	{n} club
-6993	{n} cup
-6994	{n} cups White rice (cooked)
-6995	{n} cups baby spinach
-6997	{n} days
-6998	{n} days at your water goal
-6999	{n} days of food logged
-7001	{n} days or more
-7004	{n} good nights
-7005	{n} good nights ({n}+ hours)
-7006	{n} good nights of sleep in a row
-7009	{n} h or more
-7010	{n} hour
-7011	{n} hours
-7012	{n} hr
-7013	{n} is barely there, {n} is all you can think about.
-7014	{n} large
-7015	{n} leaf for every {n} XP. Seasonal decorations grow in when you finish event goals, and holiday keepsakes when you visit on the day.
-7016	{n} meditation sessions
-7017	{n} miles walked
-7018	{n} miles walked!
-7019	{n} miles walked, a whole marathon
-7020	{n} miles walked, the length of Manhattan
-7022	{n} min or more
-7023	{n} min: march in place, arm circles, then {n} slow sit-to-stands from the bench.
-7024	{n} minute
-7025	{n} minutes
-7026	{n} minutes of daylight
-7027	{n} minutes of desk yoga once a day
-7028	{n} minutes of desk yoga? Let’s do it together.
-7029	{n} minutes outside every day
-7031	{n} month before
-7032	{n} months
-7033	{n} new badge pictures and {n} new custom emoji.
-7037	{n} nights of sleep logged
-7038	{n} nights on your schedule
-7039	{n} of {m} glasses
-7040	{n} of {m} steps
-7041	{n} or higher ({n}+ is best)
-7046	{n} oz bottle
-7047	{n} oz can
-7048	{n} oz pouch
-7049	{n} oz, black
-7050	{n} oz, whole milk
-7054	{n} portion
-7058	{n} seconds
-7060	{n} serving
-7063	{n} steps a day
-7065	{n} to {n}
-7066	{n} to {n} PM
-7067	{n} to {n} days
-7069	{n} to {n} h
-7073	{n} week before
-7074	{n} weeks before
-7075	{n} workout a week, {n} sets each, light weights.
-7076	{n} workouts
-7077	{n} workouts a week with a rest day between, {n} sets each.
-7078	{n} workouts a week, alternating Full Body A and B.
-7079	{n} workouts by February {n}
-7082	{n} × Banana ({n} medium)
-7084	{n}% milk
-7087	{n}+ hours of sleep
-7088	{n}+ hours puts a star in Sprig’s meadow.
-7090	{n}+ min walking
-7091	{n}-Piece Garlic Knots
-7092	{n}-day average
-7093	{n}-day average {x} {x}.
-7094	{n}-day average:
-7095	{n}-day average: <b>{x}</b>{x}
-7096	{n}-mile signpost
-7097	{n}-{n}-{n} breathing
-7112	{n}½ hr
-7113	{n}–{n} sets
-7116	{x} / {x} XP to level {x}
-7117	{x} / {x} glasses
-7118	{x} <b>{x} kcal</b> a day keeps you steady.
-7119	{x} Each goal grows a {x} decoration in Sprig’s garden. Finish all four for a badge, 🍃 {n} leaves and a decorated festival booth.
-7120	{x} Finish all four for the {x} decoration, a badge and 🍃 {n} leaves.
-7122	{x} Seasonal event · {x} day left
-7123	{x} Seasonal event · {x} days left
-7124	{x} Seasonal event · {x} day{x} left
-7125	{x} Tap to talk
-7126	{x} Try again
-7127	{x} added as a friend
-7128	{x} added to your food log
-7129	{x} again. Dewey wonders:
-7130	{x} all-round days
-7131	{x} and Sprig missed you. Ready to grow a little today?
-7132	{x} back-care weeks
-7133	{x} badge
-7134	{x} booth
-7135	{x} calm sessions
-7136	{x} challenges
-7137	{x} chart
-7138	{x} check-ins this week. You know yourself a little better each time.
-7139	{x} checkups
-7140	{x} comebacks
-7141	{x} day
-7142	{x} day where you moved, logged food, hit your water goal and took a mindful moment
-7143	{x} day ▾
-7144	{x} days
-7145	{x} days at your water goal. The basin fills every {n} days.
-7146	{x} days finished
-7147	{x} days in a row of logging food. Keep it going!
-7148	{x} days of food logged. Trees are planted at {n} {n} {n} and {n} days, and grow as you keep logging. Fruit shows on weeks you hit your protein goal.
-7149	{x} days of meals planned
-7150	{x} days where you moved, logged food, hit your water goal and took a mindful moment
-7151	{x} days ▾
-7152	{x} day{x}
-7153	{x} demonstration
-7154	{x} different foods
-7155	{x} different routines
-7156	{x} done
-7157	{x} doses taken
-7159	{x} from {x} receipt
-7160	{x} from {x} receipts
-7161	{x} from {x} receipt{x}
-7162	{x} g protein
-7163	{x} g/day
-7164	{x} glasses of water
-7165	{x} gratitude notes
-7167	{x} habit check-offs
-7168	{x} help is off
-7169	{x} hour
-7170	{x} hours
-7171	{x} is back at the top right
-7172	{x} is now your plan
-7173	{x} is visiting
-7174	{x} item · {x} kcal
-7175	{x} items · {x} kcal
-7176	{x} journal entries
-7178	{x} kcal left today. ✓ means it fits.
-7179	{x} kcal limit{x}{x}
-7181	{x} kcal · {x} g protein
-7182	{x} kcal · {x} g protein · {x} g carbs
-7183	{x} kcal · {x}p · {x}c · {x}f g
-7184	{x} kcal/day
-7186	{x} keepsake: you visited on the holiday
-7187	{x} left today.
-7188	{x} meditation minutes
-7190	{x} min before
-7191	{x} min walking
-7193	{x} min · {x} kcal · {x} g protein{x} · ~{x} per serving
-7197	{x} mood check-ins
-7198	{x} more workout to your next treat
-7199	{x} more workouts to your next treat
-7200	{x} more workout{x} to your next treat
-7201	{x} night of sleep logged
-7202	{x} nights of sleep logged
-7203	{x} nights of {n}+ hours
-7205	{x} not done
-7206	{x} notes
-7207	{x} of them came right after a short night, so you may have been catching up.
-7208	{x} of those {x} long nights started or ended an hour or more off your usual times, which can leave you groggy.
-7209	{x} of {n}
-7210	{x} of {n} days this week. The bigger dot is your bigger day.
-7211	{x} of {x}
-7212	{x} of {x} days
-7214	{x} of {x} nights
-7215	{x} of {x} nights on your usual times
-7216	{x} of {x} workouts this week
-7217	{x} over time
-7218	{x} over your limit
-7219	{x} own recipes
-7220	{x} per side
-7221	{x} personal bests
-7222	{x} recipes
-7223	{x} reminder saved. Open the file to add them to your calendar.
-7224	{x} reminders a week
-7225	{x} reminders saved. Open the file to add them to your calendar.
-7226	{x} reminders scheduled: meds, wind-down, movement breaks and workout days, from your settings in Care and Habits. They update when you change those settings.
-7227	{x} restaurant dishes
-7229	{x} sec
-7230	{x} selected
-7231	{x} sent you a cheer: {x}
-7232	{x} serving
-7233	{x} servings
-7234	{x} serving{x}
-7235	{x} sets
-7236	{x} shield
-7237	{x} shields
-7238	{x} shield{x}
-7239	{x} showed up on {x} of {x} days when the air pressure dropped, compared with {x} of {x} other days.
-7240	{x} showed up on {x} of {x} days {x}, compared with {x} of {x} other days.
-7241	{x} steps added up across every day in the app (including days imported from Health Connect)
-7242	{x} steps in one day
-7243	{x} steps so far today. A {n}-minute walk adds about {n}
-7244	{x} symptoms logged
-7245	{x} this week{x}
-7246	{x} times
-7247	{x} today
-7248	{x} total steps
-7249	{x} trophy
-7250	{x} vital signs
-7251	{x} volume
-7252	{x} waist measurements
-7253	{x} walking minutes
-7254	{x} walks
-7255	{x} walks this week. Every step adds up!
-7256	{x} week in a row on target
-7257	{x} week on target · {x} day in a row
-7258	{x} weekend workouts
-7259	{x} weeks in a row on target
-7260	{x} weeks on target · {x} days in a row
-7262	{x} weigh-ins
-7263	{x} weigh-ins this month. Your trend is getting clearer.
-7264	{x} weighs ({x})
-7265	{x} workout minutes
-7266	{x} workout this month
-7267	{x} workout this week
-7268	{x} workout to go
-7269	{x} workout to go. Even a short one counts!
-7270	{x} workout. You’ve done {x}.
-7271	{x} workouts
-7272	{x} workouts after {n} PM
-7273	{x} workouts before {n} AM
-7274	{x} workouts this month
-7275	{x} workouts this week
-7276	{x} workouts this week. You’re on a roll!
-7277	{x} workouts to go
-7278	{x} workouts to go. Even a short one counts!
-7279	{x} workouts · {x} food days · {x} notes
-7280	{x} workouts. You’ve done {x}.
-7281	{x} workout{x} this month
-7283	{x} workout{x}. You’ve done {x}.
-7284	{x} yoga flows
-7286	{x} {x} added to Sprig’s garden
-7287	{x} {x} on each page
-7288	{x} {x} within {x} days
-7290	{x} · Lesson {x} of {x}
-7291	{x} · make {x} serving · {x} min
-7292	{x} · make {x} servings · {x} min
-7293	{x} · make {x} serving{x} · {x} min
-7294	{x} · pose {x} of {x}
-7296	{x} · {x} XP total
-7297	{x} · {x} in all
-7299	{x} · {x} min · {x} steps · {x}{x} · ~{x} kcal
-7300	{x} · {x} of {x}
-7302	{x} × {x} · {x} kcal · {x} g protein
-7303	{x}% of the night was still
-7304	{x}% of the way there, now around {x} {x}.
-7305	{x}% of the way to your goal
-7306	{x}% taken, last {n} days
-7308	{x}, tap for quick add and help
-7309	{x}. A gentle day may suit you better: gentle yoga or an easy walk still counts.
-7310	{x}. Something good today
-7312	{x}: last time
-7313	{x}: next appointment
-7314	{x}: on {x}% of those days ({x} of {x}), {x}× your usual.
-7315	{x}: {x} day
-7316	{x}: {x} days
-7317	{x}: {x} sets
-7318	{x}: {x}% recovered
-7319	{x}:{x} goal
-7320	{x}Floor, wall and chair exercises are always included.
-7321	{x}Pick a challenge. Days count automatically from what you log, and you get a little slack for missed days.
-7323	{x}Warm-up
-7326	{x}{x} kcal · {x}{x} g protein
-7327	{x}{x} · {x} kcal · {x} g protein
-7330	{x}’s Sprig
-7331	{x}’s card updated
-7332	{x}’s tip of the day
-7333	{x}’s weekly check-in
-7336	~{x} min · covers {x} meal
-7337	~{x} min · covers {x} meals
+6448	You’ve done every getting-started step. Nice! Try a seasonal event or decorate Sprig’s garden.
+6449	You’ve got this
+6450	You’ve moved on {n} of the last {n} days. Ready for a little more?
+6451	Za'atar Carrots & Broccoli Bowl
+6452	Za'atar Carrots & Broccoli Wrap
+6454	Zen pond
+6455	Zzz… is it morning yet?
+6456	Zzz… oh! Hi… still up?
+6458	a date column plus steps, weight, sleep hours, heart rate or blood pressure.
+6459	a day
+6460	a day keeps you steady.
+6461	a device
+6462	a gratitude entry
+6464	a protein shake (+{n} g) plus a can of tuna or {n} oz chicken (+{n} g)
+6465	a week
+6466	a workout day
+6471	about the same
+6472	about the same as bread, cheese and meat
+6473	about the same as fruit, vegetables and broth soups
+6474	about the same as nuts, oils and chocolate
+6475	about the same as yogurt, rice, beans and fish
+6476	about {x} kcal a day
+6477	add a weekly budget below
+6478	added to
+6479	added to your pantry
+6480	after a night off your usual schedule
+6481	after a short night
+6482	after drinking
+6483	after eating close to bedtime
+6485	an hour
+6486	and adds to your walking minutes
+6487	and check off each set as you go. Not feeling it?
+6496	and {x} points at it. You can also tap {x} in the corner any time.
+6497	animal meadow
+6500	as before
+6501	asked the phone to vibrate
+6504	average heart rate (bpm)
+6505	avg of {n}
+6506	avg {x} / {n}
+6507	avg {x} glasses
+6508	avg {x} h
+6509	baby greens
+6510	back biceps
+6511	back on screen
+6512	back shoulders
+6513	badge walk
+6514	baking powder
+6517	bell pepper
+6518	best set
+6522	blood pressure reading
+6523	blood pressure readings
+6524	bring up next time
+6525	brings in steps, weight, sleep and heart rate from your watch or other apps
+6530	builds strength across your whole body
+6531	by {x}
+6569	check in on your mood
+6570	cheered: {x}
+6571	chest shoulders
+6572	chest triceps
+6573	chicken thigh
+6574	chicken thighs
+6576	chili powder
+6583	cooking spray
+6593	day streak 🙏
+6594	days of steps
+6597	drink some water
+6598	dumbbells or bodyweight
+6599	e.g. Blood work, yearly physical
+6600	e.g. Chicken and rice
+6601	e.g. First {n}K, New job, Moved to NYC
+6602	e.g. Herbal tea instead of coffee
+6603	e.g. Left elbow, jaw
+6604	e.g. Physical therapy
+6605	e.g. Potassium
+6606	e.g. Rowing, dancing, yard work
+6607	e.g. Take vitamins, Log lunch, Stretch
+6608	e.g. Vitamin D
+6609	e.g. chicken, rice, spinach
+6610	e.g. mmol/L
+6611	e.g. mushrooms, salmon, chicken
+6612	e.g. my knee hurts on stairs
+6613	e.g. olive oil, eggs, spices
+6614	e.g. weight, barcode, sync
+6615	e.g. {n} IU
+6622	energy density
+6624	event goal done
+6625	every day
+6626	every {n} days
+6627	everything saved is locked with a key in the phone’s secure hardware
+6629	exercise form
+6630	experiment done
+6632	festival plaza
+6633	field greens
+6634	file import
+6635	fit in a workout this week
+6636	fits in {n} minutes
+6637	fits my calories left today
+6640	food nearby
+6641	for calmer days and better sleep
+6642	for debug mode
+6643	for faster loss
+6644	for this amount
+6645	friend added
+6647	from exercise
+6648	from {x}
+6649	from {x} receipt
+6650	from {x} receipts
+6651	from {x} receipt{x}
+6652	g carbs
+6653	g protein
+6655	garlic powder
+6666	give everything a day
+6667	glasses today
+6670	greek yoghurt
+6671	greek yogurt
+6672	green bean
+6673	green onions
+6676	ground chicken
+6677	grow as you show up, with Dewey to show you around
+6678	h ago
+6679	half an hour
+6684	has four buttons you choose.
+6687	heart rate
+6688	heart rate monitor
+6690	hit your water goal
+6692	hot tea, plain
+6693	how it counts
+6696	hurt before
+6699	iPhone Home Screen app
+6701	idea matches
+6702	ideas match
+6703	in the background
+6704	in the background, without opening the app
+6705	in the file picker so it’s off your phone. Only your passphrase can open it, so not even Google can read it.
+6706	in the week before your period
+6708	is gentle on your back
+6709	is now your plan
+6710	is short enough to fit any day
+6711	is too big
+6716	italian seasoning
+6720	just now
+6721	kcal / serving
+6722	kcal a day
+6723	kcal per
+6724	kcal total
+6726	keeps your heart rate up without hard impact
+6727	keeps your spine supported in every move
+6736	large ({n} g)
+6737	large bowl
+6738	last night
+6739	last {n} days
+6740	last {n} weeks
+6741	less walking
+6742	list on Home walks you through everything. And if you ever get lost,
+6743	lock right away
+6744	log water, food and walks without opening the app
+6745	log what you eat
+6746	logged ·
+6747	logged 🌱
+6748	logs water, habits, mood, weight and meal notes right on your home screen. The
+6749	low back
+6750	lower back
+6751	lower mood after long nights
+6755	medium bowl
+6756	min ago
+6757	min heart rate (bpm)
+6758	min logged
+6759	min meditation logged 🧘
+6762	missed it
+6763	mixed greens
+6765	more tap
+6766	moved to your pantry
+6770	nights of sleep
+6771	nights of sleep logged
+6772	no audio
+6773	no entry
+6774	no workout
+6775	not allowed
+6776	not available
+6777	not checked yet
+6778	not running yet
+6779	not started yet
+6780	not supported
+6781	not supported here
+6782	not yet
+6783	of sleep
+6784	of steps
+6785	of {n}
+6786	of {x} · {x}
+6787	of {x} ✓
+6788	olive oil
+6789	on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.
+6791	on day {x}
+6792	on the last day
+6793	on this device
+6795	on weekdays
+6796	on weekends
+6797	on {x} {x}
+6798	once a day, without you doing anything
+6799	only if you're behind
+6800	open Littlespring → Me → Sync →
+6801	open the link, tap the Share button then
+6802	open the link, tap ⋮ then
+6804	orange juice
+6805	other way in. Write it down and keep it somewhere safe, away from your phone.
+6806	over budget, the cheapest fit
+6807	over your limit
+6808	over {x} days. This total is what the lifetime step badges count.
+6813	pantry item
+6816	peanut butter
+6817	per serving
+6818	per side
+6822	prompts copied
+6823	protein unknown
+6832	reach {n} lb by March {n}
+6833	recognizing text
+6835	removed from your areas
+6836	right now
+6871	salad mix
+6872	salt and pepper
+6876	scrambled egg
+6877	scrambled eggs
+6883	set a calorie goal
+6884	set a protein goal
+6885	set carb or fat goals
+6888	shoulders triceps
+6889	shoulders triceps core
+6893	since my last meal
+6894	skipped today
+6895	sleep sounds
+6896	slow breath, all the way out.
+6897	small bowl
+6900	so these reminders can reach you.
+6901	soy sauce
+6903	spring mix
+6904	starry meadow
+6905	started for today
+6906	started: {x}
+6907	step count
+6911	swapped for
+6912	swapped out
+6920	tap me in the corner
+6923	that adapt when something hurts
+6924	that hit your calories, use leftovers and keep groceries cheap
+6925	the day before
+6926	the phone schedules them even when the app is closed, kept off the lock screen
+6927	the phone's default
+6928	the records still lock and stay encrypted here
+6929	the same
+6930	things you can feel, like your feet on the floor.
+6931	things you can hear.
+6932	things you can see.
+6933	things you can smell.
+6934	time eaten
+6937	to replace an exercise, or use the arrows to reorder.
+6945	training yard
+6946	triceps shoulders
+6947	try this
+6950	under your calorie limit
+6951	under {n} h
+6952	under {n} hours
+6953	under {n} min
+6954	until {x}
+6955	upper back
+6960	wakes you in light sleep, with snore clips, your own alarm sound, gentle build-up or vibrate only
+6961	walking trail
+6962	water well
+6963	web browser
+6964	welcome back
+6965	when it
+6968	with data
+6969	with weekly check-ins and calorie tune-ups
+6970	with your goals
+6971	with {x} photo
+6972	with {x} photos
+6974	within {n} minutes of both
+6975	woke {x}×
+6977	works big muscles, which burns the most
+6978	works your
+6981	you don’t have to carry it alone. Talk to someone you trust, or in the US call or text {n} any time.
+6982	your day
+6983	your program
+6984	your workout
+6985	your-name/littlespring-sync
+6986	zen pond
+6995	{n} Meat Sampler
+6997	{n} PM to midnight
+6998	{n} Piece Buffalo Wings
+6999	{n} Piece Classic Fried Chicken Bucket
+7000	{n} Piece Dark
+7001	{n} Piece Mix
+7002	{n} Piece Nashville-Style Hot Fried Chicken Bucket
+7003	{n} Piece Soy Garlic Wings
+7004	{n} Piece Sriracha BBQ Wings
+7005	{n} Piece White
+7006	{n} Piece Wings
+7009	{n} added from your home screen
+7010	{n} all-round day
+7012	{n} back-care week
+7014	{n} club
+7015	{n} cup
+7016	{n} cups White rice (cooked)
+7017	{n} cups baby spinach
+7019	{n} days
+7020	{n} days at your water goal
+7021	{n} days of food logged
+7023	{n} days or more
+7026	{n} good nights
+7027	{n} good nights ({n}+ hours)
+7028	{n} good nights of sleep in a row
+7031	{n} h or more
+7032	{n} hour
+7033	{n} hours
+7034	{n} hr
+7035	{n} is barely there, {n} is all you can think about.
+7036	{n} large
+7037	{n} leaf for every {n} XP. Seasonal decorations grow in when you finish event goals, and holiday keepsakes when you visit on the day.
+7038	{n} meditation sessions
+7039	{n} miles walked
+7040	{n} miles walked!
+7041	{n} miles walked, a whole marathon
+7042	{n} miles walked, the length of Manhattan
+7044	{n} min or more
+7045	{n} min: march in place, arm circles, then {n} slow sit-to-stands from the bench.
+7046	{n} minute
+7047	{n} minutes
+7048	{n} minutes of daylight
+7049	{n} minutes of desk yoga once a day
+7050	{n} minutes of desk yoga? Let’s do it together.
+7051	{n} minutes outside every day
+7053	{n} month before
+7054	{n} months
+7055	{n} new badge pictures and {n} new custom emoji.
+7059	{n} nights of sleep logged
+7060	{n} nights on your schedule
+7061	{n} of {m} glasses
+7062	{n} of {m} steps
+7063	{n} or higher ({n}+ is best)
+7068	{n} oz bottle
+7069	{n} oz can
+7070	{n} oz pouch
+7071	{n} oz, black
+7072	{n} oz, whole milk
+7076	{n} portion
+7080	{n} seconds
+7082	{n} serving
+7085	{n} steps a day
+7087	{n} to {n}
+7088	{n} to {n} PM
+7089	{n} to {n} days
+7091	{n} to {n} h
+7095	{n} week before
+7096	{n} weeks before
+7097	{n} workout a week, {n} sets each, light weights.
+7098	{n} workouts
+7099	{n} workouts a week with a rest day between, {n} sets each.
+7100	{n} workouts a week, alternating Full Body A and B.
+7101	{n} workouts by February {n}
+7104	{n} × Banana ({n} medium)
+7106	{n}% milk
+7109	{n}+ hours of sleep
+7110	{n}+ hours puts a star in Sprig’s meadow.
+7112	{n}+ min walking
+7113	{n}-Piece Garlic Knots
+7114	{n}-day average
+7115	{n}-day average {x} {x}.
+7116	{n}-day average:
+7117	{n}-day average: <b>{x}</b>{x}
+7118	{n}-mile signpost
+7119	{n}-{n}-{n} breathing
+7134	{n}½ hr
+7135	{n}–{n} sets
+7138	{x} / {x} XP to level {x}
+7139	{x} / {x} glasses
+7140	{x} <b>{x} kcal</b> a day keeps you steady.
+7141	{x} Each goal grows a {x} decoration in Sprig’s garden. Finish all four for a badge, 🍃 {n} leaves and a decorated festival booth.
+7142	{x} Finish all four for the {x} decoration, a badge and 🍃 {n} leaves.
+7144	{x} Seasonal event · {x} day left
+7145	{x} Seasonal event · {x} days left
+7146	{x} Seasonal event · {x} day{x} left
+7147	{x} Tap to talk
+7148	{x} Try again
+7149	{x} added as a friend
+7150	{x} added to your food log
+7151	{x} again. Dewey wonders:
+7152	{x} all-round days
+7153	{x} and Sprig missed you. Ready to grow a little today?
+7154	{x} back-care weeks
+7155	{x} badge
+7156	{x} booth
+7157	{x} calm sessions
+7158	{x} challenges
+7159	{x} chart
+7160	{x} check-ins this week. You know yourself a little better each time.
+7161	{x} checkups
+7162	{x} comebacks
+7163	{x} day
+7164	{x} day where you moved, logged food, hit your water goal and took a mindful moment
+7165	{x} day ▾
+7166	{x} days
+7167	{x} days at your water goal. The basin fills every {n} days.
+7168	{x} days finished
+7169	{x} days in a row of logging food. Keep it going!
+7170	{x} days of food logged. Trees are planted at {n} {n} {n} and {n} days, and grow as you keep logging. Fruit shows on weeks you hit your protein goal.
+7171	{x} days of meals planned
+7172	{x} days where you moved, logged food, hit your water goal and took a mindful moment
+7173	{x} days ▾
+7174	{x} day{x}
+7175	{x} demonstration
+7176	{x} different foods
+7177	{x} different routines
+7178	{x} done
+7179	{x} doses taken
+7181	{x} from {x} receipt
+7182	{x} from {x} receipts
+7183	{x} from {x} receipt{x}
+7184	{x} g protein
+7185	{x} g/day
+7186	{x} glasses of water
+7187	{x} gratitude notes
+7189	{x} habit check-offs
+7190	{x} help is off
+7191	{x} hour
+7192	{x} hours
+7193	{x} is back at the top right
+7194	{x} is now your plan
+7195	{x} is visiting
+7196	{x} item · {x} kcal
+7197	{x} items · {x} kcal
+7198	{x} journal entries
+7200	{x} kcal left today. ✓ means it fits.
+7201	{x} kcal limit{x}{x}
+7203	{x} kcal · {x} g protein
+7204	{x} kcal · {x} g protein · {x} g carbs
+7205	{x} kcal · {x}p · {x}c · {x}f g
+7206	{x} kcal/day
+7208	{x} keepsake: you visited on the holiday
+7209	{x} left today.
+7210	{x} meditation minutes
+7212	{x} min before
+7213	{x} min walking
+7215	{x} min · {x} kcal · {x} g protein{x} · ~{x} per serving
+7219	{x} mood check-ins
+7220	{x} more workout to your next treat
+7221	{x} more workouts to your next treat
+7222	{x} more workout{x} to your next treat
+7223	{x} night of sleep logged
+7224	{x} nights of sleep logged
+7225	{x} nights of {n}+ hours
+7227	{x} not done
+7228	{x} notes
+7229	{x} of them came right after a short night, so you may have been catching up.
+7230	{x} of those {x} long nights started or ended an hour or more off your usual times, which can leave you groggy.
+7231	{x} of {n}
+7232	{x} of {n} days this week. The bigger dot is your bigger day.
+7233	{x} of {x}
+7234	{x} of {x} days
+7236	{x} of {x} nights
+7237	{x} of {x} nights on your usual times
+7238	{x} of {x} workouts this week
+7239	{x} over time
+7240	{x} over your limit
+7241	{x} own recipes
+7242	{x} per side
+7243	{x} personal bests
+7244	{x} recipes
+7245	{x} reminder saved. Open the file to add them to your calendar.
+7246	{x} reminders a week
+7247	{x} reminders saved. Open the file to add them to your calendar.
+7248	{x} reminders scheduled: meds, wind-down, movement breaks and workout days, from your settings in Care and Habits. They update when you change those settings.
+7249	{x} restaurant dishes
+7251	{x} sec
+7252	{x} selected
+7253	{x} sent you a cheer: {x}
+7254	{x} serving
+7255	{x} servings
+7256	{x} serving{x}
+7257	{x} sets
+7258	{x} shield
+7259	{x} shields
+7260	{x} shield{x}
+7261	{x} showed up on {x} of {x} days when the air pressure dropped, compared with {x} of {x} other days.
+7262	{x} showed up on {x} of {x} days {x}, compared with {x} of {x} other days.
+7263	{x} steps added up across every day in the app (including days imported from Health Connect)
+7264	{x} steps in one day
+7265	{x} steps so far today. A {n}-minute walk adds about {n}
+7266	{x} symptoms logged
+7267	{x} this week{x}
+7268	{x} times
+7269	{x} today
+7270	{x} total steps
+7271	{x} trophy
+7272	{x} vital signs
+7273	{x} volume
+7274	{x} waist measurements
+7275	{x} walking minutes
+7276	{x} walks
+7277	{x} walks this week. Every step adds up!
+7278	{x} week in a row on target
+7279	{x} week on target · {x} day in a row
+7280	{x} weekend workouts
+7281	{x} weeks in a row on target
+7282	{x} weeks on target · {x} days in a row
+7284	{x} weigh-ins
+7285	{x} weigh-ins this month. Your trend is getting clearer.
+7286	{x} weighs ({x})
+7287	{x} workout minutes
+7288	{x} workout this month
+7289	{x} workout this week
+7290	{x} workout to go
+7291	{x} workout to go. Even a short one counts!
+7292	{x} workout. You’ve done {x}.
+7293	{x} workouts
+7294	{x} workouts after {n} PM
+7295	{x} workouts before {n} AM
+7296	{x} workouts this month
+7297	{x} workouts this week
+7298	{x} workouts this week. You’re on a roll!
+7299	{x} workouts to go
+7300	{x} workouts to go. Even a short one counts!
+7301	{x} workouts · {x} food days · {x} notes
+7302	{x} workouts. You’ve done {x}.
+7303	{x} workout{x} this month
+7305	{x} workout{x}. You’ve done {x}.
+7306	{x} yoga flows
+7308	{x} {x} added to Sprig’s garden
+7309	{x} {x} on each page
+7310	{x} {x} within {x} days
+7312	{x} · Lesson {x} of {x}
+7313	{x} · make {x} serving · {x} min
+7314	{x} · make {x} servings · {x} min
+7315	{x} · make {x} serving{x} · {x} min
+7316	{x} · pose {x} of {x}
+7318	{x} · {x} XP total
+7319	{x} · {x} in all
+7321	{x} · {x} min · {x} steps · {x}{x} · ~{x} kcal
+7322	{x} · {x} of {x}
+7324	{x} × {x} · {x} kcal · {x} g protein
+7325	{x}% of the night was still
+7326	{x}% of the way there, now around {x} {x}.
+7327	{x}% of the way to your goal
+7328	{x}% taken, last {n} days
+7330	{x}, tap for quick add and help
+7331	{x}. A gentle day may suit you better: gentle yoga or an easy walk still counts.
+7332	{x}. Something good today
+7334	{x}: last time
+7335	{x}: next appointment
+7336	{x}: on {x}% of those days ({x} of {x}), {x}× your usual.
+7337	{x}: {x} day
+7338	{x}: {x} days
+7339	{x}: {x} sets
+7340	{x}: {x}% recovered
+7341	{x}:{x} goal
+7342	{x}Floor, wall and chair exercises are always included.
+7343	{x}Pick a challenge. Days count automatically from what you log, and you get a little slack for missed days.

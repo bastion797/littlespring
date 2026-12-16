@@ -1,0 +1,382 @@
+5465	This is your Simple plan: a few easy moves each day, and one bigger day a week.
+5466	This is “{x}”.
+5467	This keeps your bed linked with sleep, not frustration.
+5468	This kind of file can’t be shown here.
+5469	This list of changes, in Me → What’s new, and a card on Home after each update
+5470	This meal is also planned on other days this week. Replace it there too?
+5471	This month
+5472	This phone
+5473	This quick-log screen lets you log and get on with your day.
+5474	This sets your daily calories and protein. You can change it any time in Me.
+5475	This update needs the new Android app too (build {n}). Download and install it now? Your data stays.
+5476	This week
+5477	This week was a quiet one for workouts, and that’s okay. Rest is part of growing too.
+5479	This week’s goal
+5480	Those reps were a struggle last time. Drop a little:
+5481	Thoughts, worries or wins to talk about in your next session.
+5482	Thread the needle
+5483	Three bowls, one at a time
+5484	Three good things
+5485	Three good things from today, big or small. Streak:
+5486	Three good things from today, big or small. Streak: <b>{x} day</b> · {x} entr{x}
+5487	Three good things from today, big or small. Streak: <b>{x} days</b> · {x} entr{x}
+5489	Three lower-body moves in ten minutes.
+5490	Three slow minutes to settle in.
+5491	Three upper-body moves in ten minutes.
+5492	Tick at least one food first
+5493	Tick foods in your log, then move them all to another meal or delete them together
+5494	Tick the foods above, name the meal, then save.
+5495	Tick “I wrote it down” first
+5496	Tidier What’s new
+5497	Tidier amounts in quick add
+5498	Tidier app
+5499	Tight hips and hamstrings often feed lower back pain.
+5500	Time eaten
+5501	Time for a glass of water. Tap +Water on Home.
+5502	Time for your workout. Open Littlespring:
+5503	Time of the last meal each day
+5504	Time to check in again.
+5505	Time to eat
+5506	Time to wake up gently.
+5507	Time to wake up gently. Snooze is in the notification.
+5508	Time well spent
+5509	Time zone
+5510	Timed moves before every workout, and an optional stretch at the end.
+5511	Timeline length
+5512	Timer and meditation sounds always play. They follow your phone’s media volume.
+5513	Times stay as set on the reminder.
+5514	Times you cook
+5515	Timing in Connections
+5516	Timing, regularity and quality all count.
+5517	Tingling or numbness
+5518	Tip of the day
+5519	Tip:
+5520	Tip: swipe a meal left to remove it, or right to swap it
+5521	Tip: take a screenshot and set it as your lock screen, or set up Medical information in your phone’s Safety settings, so responders can see it without unlocking.
+5522	Tips like a dark, cool room and no late caffeine are good. But the guideline says sleep hygiene alone isn’t an effective treatment for chronic insomnia.
+5523	Tired bodies ask for quick energy. A glass of water, some daylight or an earlier night may help more.
+5524	To
+5525	To get reminders on {d}, add Littlespring to your Home Screen first. {add}
+5526	To lose muscle on purpose
+5527	To swap just one exercise, start the workout and tap ⇄ Swap on it.
+5528	To use these,
+5529	Today as tiles, and forms and big buttons kept to a comfortable width
+5530	Today at a glance
+5531	Today is
+5532	Today is a treat day
+5533	Today is a workout day
+5534	Today rings
+5535	Today you could {x}. Little steps add up!
+5536	Today: about {x} kcal burned, +{x} added to your limit.
+5537	Today: {x} · {x} day left to finish
+5538	Today: {x} · {x} days left to finish
+5539	Today: {x} · {x} day{x} left to finish
+5540	Today’s food
+5541	Today’s meals
+5542	Today’s notes
+5543	Today’s weight
+5544	Today’s weight in {x}
+5545	Today’s workout
+5546	Today’s workout is gentler
+5547	Today’s workout is gentler on that spot:
+5548	Tofu (extra-firm)
+5549	Tofu Poke Bowl
+5550	Tofu and soy
+5551	Tofu or tempeh
+5552	Togarashi Fries
+5553	Tom Yum Soup
+5554	Tomato & Cucumber Salad
+5555	Tomato Pizza
+5556	Tomorrow will be hot. Hot days have been harder on you, so keep water close.
+5557	Tomorrow’s forecast:
+5558	Too hot or cold
+5559	Too many tries. Wait {x} min and try again.
+5560	Took away {n} glass
+5561	Top (systolic)
+5562	Top number over time (aim under {n})
+5563	Total cholesterol
+5564	Total fat
+5565	Total reps or seconds each workout
+5566	Total steps
+5567	Total water
+5568	Total weight ({x})
+5569	Total {x}. Short beeps count down the last {n} seconds of each part.
+5570	Tour with Sprig
+5571	Tour with Sprig?
+5572	Tours and Dewey’s walkthroughs now highlight the right thing at every step and bring it to the middle of the screen, clear of Sprig’s bubble, including on big screens and in Spanish.
+5573	Tours that show you where to look
+5574	Track a night with night mode
+5575	Track a walk
+5576	Track a walk with GPS or steps
+5577	Track a walk with GPS.
+5578	Track my cycle
+5579	Track my periods
+5580	Track sleep automatically
+5581	Track {x} nights with night mode
+5582	Tracked by your phone
+5583	Tracking your night.
+5585	Train ride
+5586	Train → Dewey’s card → Change my routine.
+5587	Train → Dewey’s card → Something hurts today.
+5588	Train → Exercises lists routines and every exercise with GIFs.
+5589	Train → History.
+5590	Train → Plan
+5591	Train → Plan. Swap, reorder, remove, add from the library, or pair two as a superset.
+5592	Train → Progress → Plate calculator.
+5593	Train → Progress → Streak shields. Shields protect your streak on a missed week.
+5594	Train → Progress → muscle map → Recovery.
+5595	Train → Progress.
+5596	Train → Timer.
+5597	Train → Today → “Not feeling this one today?”
+5598	Train → Today → “Not training today?” (shows when you haven’t worked out yet).
+5599	Train → Today, at the top.
+5600	Training tire
+5601	Training yard
+5602	Training: today’s workout, your plan, exercises, history and progress.
+5603	Treat meal
+5604	Treat meals
+5605	Treat saved for another day
+5606	Treat your workout days like appointments. Even {n} minutes counts.
+5607	Tree nuts
+5608	Tree pose (wall support)
+5609	Trim your nails
+5610	Tropicana Apple Juice
+5611	Tropicana Orange Juice
+5612	Trouble focusing
+5613	Trouble sleeping
+5614	Troubleshooting: keyboard
+5615	Truffle & Mushroom Mashed Potatoes
+5616	Truffle Fries
+5617	Truffle Mushroom Fettuccine
+5618	Truffle Mushroom Pizza
+5619	Try Littlespring’s warm-up before your next workout.
+5620	Try a {n}-minute breather
+5621	Try a {n}-minute breathing break, or set up a longer session below.
+5623	Try again
+5624	Try box breathing: in {n} hold {n} out {n} hold {n} It takes the edge off.
+5625	Try closing the app fully and opening it again. If it keeps happening, you can start fresh and then restore a backup or turn on Sync to bring your data back.
+5626	Try finishing dinner {n} to {n} hours before bed on weeknights.
+5628	Try larb or a green curry without rice.
+5629	Try logging food on {n} days, even roughly. It makes every suggestion smarter.
+5630	Try one change for {n} days, like no caffeine after your cutoff, and Dewey compares your mood, energy, sleep and symptoms with the {n} days before. Find it on Hub › Overview. Each finished experiment grows a discovery flower in the garden.
+5631	Try one change for {n} days. Dewey compares mood, energy, sleep and symptoms with the {n} days before.
+5632	Try one minute of box breathing in Mind right now.
+5633	Try one {n}-minute breathing break in Mind on a busy day.
+5634	Try saying what you ate
+5635	Try swapping
+5636	Try the Simple plan
+5637	Try the box breathing in Help right now the next time you feel stressed.
+5638	Try the interval timer
+5639	Try the meal planner
+5640	Try this phrase
+5641	Try to force all thoughts out
+5642	Try to get {n} minutes of daylight today. It helps your sleep and mood.
+5643	Try waking at the same time every day this week, even on the weekend.
+5644	Try {n} minutes of {n}-{n}-{n} breathing. A long out-breath tells your body it’s safe.
+5646	Try {x} different routines
+5647	Try “Say what you ate”, it’s quick!
+5648	Try “What can I cook?” with what you have.
+5649	Try “protein”, “squat”, “sync”, “water” or “meal plan”.
+5650	Tuna (canned in water)
+5651	Tuna Donburi
+5652	Tuna Nigiri
+5653	Tuna Poke Bowl
+5654	Tuna Salad Sandwich
+5655	Turkey Club
+5656	Turkey Sandwich
+5657	Turkey bacon
+5658	Turkey sausage version adds protein for {n} more kcal.
+5659	Turn into food logs
+5660	Turn it on in Me → Settings → Goals and calories, then use Body → Cycle.
+5661	Turn off
+5662	Turn off Dewey’s {x} help
+5663	Turn off cycle tracking
+5664	Turn off here
+5665	Turn off sync on this device? Your data here stays as it is.
+5666	Turn off to go straight to the app. The startup song has its own switch below.
+5667	Turn on
+5668	Turn on Dewey’s personal trainer help (tap him in the corner), then tap <b>Change my routine</b>. Answer a few questions and he picks the routine that fits.
+5669	Turn on Match my weather in Sprig’s garden.
+5670	Turn on at least one reminder first
+5671	Turn on cycle tracking
+5672	Turn on notifications, then pick the reminders you want. They’re all optional.
+5673	Turn on sync (Me › Sync) to use this. Without it, send a new link when you want friends to see changes.
+5674	Turn them on
+5675	Turns on step counting from your phone.
+5676	Turns this week’s meal plan into a grocery list.
+5677	Two easy patterns to try.
+5678	Two kinds of hunger
+5679	Two kinds of motivation
+5680	Two kinds of sleep
+5681	Two minutes again, last thing at night.
+5682	Two months strong
+5683	Two or more days a week, covering the major muscle groups.
+5684	Type a habit and tap <b>Add</b>.
+5685	Type a habit, like “stretch” or “read {n} pages”, and tap <b>Add</b>. Check it off each day here or on Home.
+5686	Type a total weight.
+5687	Type it again
+5688	Type or tap where, and get exercises that go easier on it.
+5689	Type the backup passphrase first
+5690	Type the passphrase you chose when you made it.
+5691	Type the repository as your-name/repo-name
+5692	Type the weight you want and it shows which plates go on each side.
+5693	Type today’s weight here and tap <b>Save</b>. Weigh in once or twice a week, at the same time of day. The trend line smooths out daily ups and downs.
+5694	Type your birthday as month-day, like {n}-{n}
+5695	Type your weight and tap <b>Save</b>. Your goal weight goes here too.
+5696	Typed in
+5697	Typical target: {x} {x}
+5698	Typing fix
+5699	Typing fix, take two
+5700	Typing fixes
+5703	Unagi Donburi
+5704	Unagi Nigiri
+5705	Under the SIL Open Font License {n}
+5706	Under {n}
+5707	Under {n} h
+5708	Under {n} kcal
+5710	Underwater dream
+5711	Undo a day of sitting: wrists, upper back, hips and ankles.
+5712	Undo for every change
+5713	Undo habits and fix past days by tapping the dots
+5714	Undo one break
+5715	Units (lb/kg, °F/°C)
+5717	Until (last day away)
+5718	Up
+5719	Up to date
+5720	Up to {n} MB in all. Check they don’t show private health details.
+5722	Update helper
+5723	Update now
+5724	Update the Android app (Me › About › Check for updates) to use night mode.
+5725	Update the Android app to choose how the alarm wakes you
+5726	Update the Android app to use your own alarm sound
+5727	Update the app to change this (build {n}).
+5728	Update the app to use voice (Me → Settings → About → Check for updates). For now, use the mic on your keyboard.
+5729	Update today
+5730	Updated to
+5731	Updated to version
+5733	Updates are much smaller: pictures already on your phone are kept, and the new version waits for you to tap Update.
+5734	Updates keep the pictures already on your phone (Sprig’s stages, exercise animations), so they don’t have to load again after each update.
+5735	Upload all GIFs
+5736	Upper Body
+5737	Upper Body Express
+5738	Upper back
+5739	Upper back on the bench, dumbbell on hips, drive up, ribs down, chin tucked.
+5740	Upper back stretch
+5741	Ups and downs of a few {x} from water and salt are normal.
+5742	Urges rise and fall
+5743	Use Android’s speech
+5744	Use Help right now once
+5745	Use Help right now {x} times
+5746	Use Littlespring on your computer too?
+5747	Use Littlespring on your phone and your PC with the same data. Everything is encrypted on your device before it leaves, and kept in a private GitHub repository that only you own.
+5748	Use Sync to keep this and your phone together.
+5749	Use a fluoride toothpaste and a soft-bristled brush.
+5750	Use a low step first if the bench is tall.
+5751	Use a treat meal today
+5752	Use a weight you can control through the whole movement. If you have to swing, twist or rush, it’s too heavy for now.
+5753	Use at least {n} characters
+5754	Use at least {n} characters.
+5755	Use light on purpose
+5756	Use my own sound
+5757	Use my passcode
+5758	Use routine
+5759	Use the Simple plan
+5760	Use the app
+5761	Use the app anyway
+5763	Use the phone’s alarm
+5764	Use the talk test: during brisk moves you should be able to talk, but not sing.
+5765	Use the trend
+5766	Use these as my daily targets
+5767	Use this routine
+5768	Use {x} kcal as my target
+5769	Use “{x}” as your plan? Your current plan’s exercises will be replaced. Save it to My routines first if you want to keep it.
+5770	Used when the app plans your meals. All optional.
+5771	Uses Android’s built-in sleep detection. Needs the Physical activity permission. Works best if the phone sits near your bed.
+5772	Uses the Mifflin-St Jeor formula (resting burn {x} kcal) times your activity level, plus {n} g of protein per kg of body weight. It’s an estimate: if your weight trend doesn’t match your goal after {n}–{n} weeks, adjust by {n}–{n} kcal. Check with your doctor if you have a health condition.
+5773	Uses weights
+5774	Using a typical {n}-day cycle until you’ve logged two periods.
+5775	Usual bedtime
+5776	Usual wake-up
+5777	Vacation art
+5778	Vacation canceled
+5779	Vacation mode
+5780	Vacation mode now shows Sprig and Dewey on a beach holiday.
+5781	Vacation set for {x}{x}. Reminders pause then.
+5782	Veg patch
+5783	Vegetable Dumplings
+5784	Vegetable Fried Rice
+5785	Vegetable Korma
+5786	Vegetable Lo Mein
+5787	Vegetable Shawarma
+5788	Veggie Pesto Pizza
+5789	Veggie Pizza
+5790	Veggie Rice Bowl
+5791	Veggie Sticks
+5792	Veggie Sticks & Ranch
+5793	Veggie burger
+5794	Very active: hard exercise most days
+5795	Very fast in-breaths
+5796	Very high: get medical help now
+5797	Very hungry
+5798	Very low
+5799	Very thirsty
+5800	Vibrate is back on, so the alarm still wakes you
+5801	Vibration isn’t supported here
+5802	Vibrations aren’t available: Apple doesn’t let web apps vibrate.
+5803	Vigorous effort
+5805	Visit Sprig’s garden
+5806	Visit notes
+5807	Visit summary
+5808	Vital signs
+5809	Vitals, care, meds, checkups and an emergency card
+5810	Vitals, medicines, symptoms, daily health notes, check-ups and your emergency card
+5811	Vitamin B12
+5812	Vitamin D
+5814	Vivid dreams
+5815	Vodka Chicken Parmesan
+5816	Vodka Pizza
+5817	Vodka Sauce Square Pizza
+5818	Vodka Sauce on Gluten-Free Fusilli
+5819	Voice cues off
+5820	Voice cues on
+5821	Voice cues {x}
+5822	Voice food logging uses Apple’s online dictation, so it’s off unless you allow online voice in Me → Settings. You can always tap the 🎤 on your keyboard instead.
+5823	Voice input isn’t available on this phone. Type it instead.
+5824	Voice input isn’t supported in this browser. Use the mic on your keyboard instead.
+5825	Voice input stopped
+5826	Voice input stopped.
+5827	Voice is busy. Try again in a moment.
+5828	Voice isn’t available right now. Tap the 🎤 on your keyboard to dictate instead.
+5829	Voice logging fixed
+5831	Voice logging understands Portuguese too, like “dois ovos mexidos e um café”.
+5832	Voice needs a connection right now.
+5833	Voice timed out. Try again.
+5834	Voice turns into text right on your phone when it can, so nothing you say leaves it. Littlespring never records or saves audio, only the foods you add.
+5835	Voice typing
+5836	Volume of each sound
+5837	Waffle (frozen)
+5838	Waist ({x})
+5839	Waist entry deleted
+5840	Waist over time
+5841	Wakame Salad
+5842	Wake me by
+5843	Wake-ups and interruptions
+5844	Waking up at night
+5845	Walk & Core
+5846	Walk after a meal
+5847	Walk for a few minutes and notice five things you see, four you hear and three you feel.
+5848	Walk instead
+5849	Walk logged. Every step adds up.
+5850	Walk me through it
+5851	Walk me through my stats
+5852	Walk saved: {x} min, {x} steps, {x}, ~{x} kcal
+5853	Walk saved: {x} min{x}, ~{x} kcal
+5854	Walk started. You can lock your phone.
+5855	Walk tracker stopped:
+5856	Walk {n} miles (steps count)
+5857	Walk {n} minutes
+5858	Walk {x} minutes
+5859	Walk {x} minutes in total
+5860	Walk {x} steps in a single day
+5861	Walking (per minute, up to {n} a day)
+5862	Walking in the {n} days before

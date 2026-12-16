@@ -1,236 +1,242 @@
-6208	Yoga done. Your body will thank you tonight.
-6209	Yoga sessions
-6210	Yoga sounds and counting voice
-6211	Yoga time
-6212	Yoga with guided flows, warm-ups and cool-downs, custom icons
-6213	Yoga {n} times
-6215	Yoga, breathing and a journal
-6216	Yogurt Parfait
-6217	You already have that challenge going
-6218	You ate close to bedtime tonight. In the past that meant less sleep or a heavier morning, so plan an easy start tomorrow.
-6219	You averaged {x} hours of sleep over {x} nights this week. Experts suggest {n} or more for adults.
-6220	You beat every set by {n}+ reps. Go for
-6221	You beat every set by {n}+ reps. Jump to
-6222	You burn about
-6223	You can add screenshots or a short video to a report, sent privately from your phone or added on GitHub.
-6224	You can change any exercise, the sets or the weights here in <b>Plan</b> whenever you like.
-6225	You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes.
-6226	You can change this any time: tap me in the corner.
-6227	You can chat but couldn’t sing a song. What intensity is that?
-6228	You can log food just by saying it, like “two eggs and toast.”
-6230	You can only finish a set by swinging the weight. What’s best?
-6231	You can push back
-6233	You did it on {x} of {x} days.
-6234	You don’t have to act on it, or fight it. Just watch it.
-6235	You earn a shield every few weeks. It saves your streak if you miss a week.
-6236	You earn {n} leaf for every {n} XP: workouts, walks, logging food, sleep, badges and events all count. Put up to {x} decorations in Sprig’s garden. They show here and on Home.
-6238	You eat about {x} more calories a day in the week before your period. That’s common and nothing to fight.
-6239	You eat about {x} more calories after a full night of sleep.
-6240	You feel better on workout days ({x} vs {x} out of {n}).
-6241	You finished the {n}-week program! 🎉 Keep {n} sessions a week to hold onto the gains.
-6242	You finished the {x} event
-6244	You had a drink today. Extra water before bed should help tomorrow morning.
-6245	You had caffeine after your cutoff. Your notes say that tends to cost you rest, so try to wind down early.
-6246	You have
-6247	You have <b>{x} shield</b> {x}
-6248	You have <b>{x} shields</b> {x}
-6250	You have a workout in progress. Replace it with the back-care session?
-6251	You have a workout in progress. Start a gentler version instead? The sets you’ve done so far won’t be kept.
-6252	You have a workout in progress. Switch routines anyway? The current workout stays open.
-6253	You have more energy after nights on your usual schedule ({x} vs {x} out of {n}).
-6254	You have the latest app
-6255	You hit every rep last time. Add one:
-6256	You hit every rep last time. Try
-6257	You joined {x}’s challenge
-6258	You logged food on {n} day this week. More logged days make your calorie trend more reliable.
-6259	You logged food on {x} days this week. More logged days make your calorie trend more reliable.
-6260	You made it!
-6261	You missed your new habit yesterday. What does the research suggest?
-6263	You move most days and want a bit more challenge.
-6264	You moved on {n} day so far this week. Consistency matters more than any single workout.
-6265	You moved on {x} days so far this week. Consistency matters more than any single workout.
-6266	You reached your fasting goal. Eat when you’re ready.
-6267	You rode it out. That gets easier every time.
-6268	You said these on the widget. Turn each one into food logs when you’re ready.
-6269	You said: “{x}”
-6270	You showed up. That counts.
-6271	You sleep about {x} minutes less after workouts that end within {n} hours of bed.
-6272	You sleep about {x} minutes less in the week before your period.
-6273	You sleep about {x} minutes less on hot nights. A cooler bedroom may help.
-6274	You sleep about {x} minutes longer after {n}+ step days.
-6275	You sleep about {x} minutes more in the week before your period.
-6276	You slept {x} hours a night on average. A little more sleep would help everything else feel easier.
-6277	You slept {x} hours a night on average. Well rested looks good on you.
-6278	You snore about {x} minutes more after drinking.
-6279	You snore about {x} minutes more after eating close to bedtime.
-6280	You wake up less rested after caffeine past your cutoff ({x} vs {x} out of {n}).
-6281	You wake up less rested after eating close to bedtime ({x} vs {x} out of {n}).
-6282	You wake up less rested after late workouts ({x} vs {x} out of {n}). Earlier in the day may suit you better.
-6283	You wake up more at night when a lot of your water comes after {n} pm ({x} vs {x} times). Drinking more earlier may help.
-6284	You wake up more during the night after late workouts ({x} vs {x} times).
-6285	You wake up more often after late caffeine ({x} vs {x} times a night).
-6286	You wake up more rested when you keep your usual bedtime and wake-up ({x} vs {x} out of {n}).
-6287	You wake up with more energy after {n}+ hours ({x} vs {x} out of {n}).
-6288	You were grateful for: {x}
-6289	You woke up tired
-6290	You worked out late. Give yourself a slower wind-down tonight so you still fall asleep on time.
-6291	Your Saturday and Wednesday recipe updates now come with Spanish names and steps.
-6292	Your Sprig grew into a <b>{x}</b>!
-6293	Your Sprig: {x}
-6294	Your afternoon energy is better when you eat before {n} am ({x} vs {x}).
-6295	Your afternoon energy is lower after a big lunch ({x} vs {x}). A lighter lunch and a snack later may help.
-6296	Your appointment is today. You’ve got this!
-6297	Your appointment is tomorrow. Bring your questions, your medicines list and your insurance card.
-6298	Your average weight this week is {x} {x}, about the same as last week. Averages smooth out water and salt, so they tell the real story.
-6299	Your best run of weeks where you hit your weekly workout target.
-6300	Your bigger day each week
-6301	Your birthday
-6302	Your birthday (for a garden surprise)
-6303	Your body adjusts
-6304	Your body clock
-6305	Your body has a clock, and light is what sets it.
-6306	Your body is asking for a lighter day
-6307	Your body isn’t very hungry
-6308	Your body may be holding the day. A gentle stretch can help it let go.
-6309	Your body uses less energy as it gets smaller
-6310	Your breath is the one part of your nervous system you can steer on purpose.
-6311	Your calories stay about the same through your cycle.
-6312	Your calories, protein and weekly workouts
-6313	Your daily targets
-6314	Your data
-6315	Your data can’t be unlocked on this phone
-6316	Your data is encrypted the first time you open this version. Nothing to do.
-6317	Your data is saved on this device only. Uninstalling the app or clearing the browser’s data erases it, so keep backups. Backups include your photos, and also move your data to another phone.
-6318	Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.
-6319	Your data lives only on this phone.
-6320	Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.
-6321	Your data, your call
-6322	Your day at a glance: rings, today’s plan, tips and Sprig.
-6323	Your dumbbell weights ({x}), used by the + and − buttons
-6324	Your energy holds up in the week before your period.
-6325	Your energy is better on days you drink half your water by {n} pm ({x} vs {x}).
-6326	Your energy is higher on days after a {n}+ hour fast ({x} vs {x}).
-6327	Your energy is higher on days you eat by {n} am ({x} vs {x}) than when your first meal is after noon.
-6328	Your energy is low
-6329	Your energy is lower in the week before your period ({x} vs {x}).
-6330	Your energy is lower on days you end a {n}+ hour fast ({x} vs {x}). A shorter fast may suit you better.
-6331	Your energy is lower on rainy days ({x} vs {x}).
-6332	Your energy is lower the day after eating close to bedtime ({x} vs {x}).
-6333	Your energy is lower the day after late caffeine ({x} vs {x}).
-6334	Your energy usually drops in the afternoon ({x} in the morning, {x} after noon).
-6335	Your estimated burn: <b>about {x} kcal a day</b> (from {x} days of food and {x} weigh-ins).
-6336	Your experiment is done. Dewey has the results in his notebook.
-6337	Your fitness level
-6338	Your friendship plant grows when you cheer each other on and finish challenges together.
-6339	Your goals
-6340	Your goals, badges and settings
-6341	Your grocery list builds itself from the meal plan.
-6342	Your grocery list is ready
-6343	Your grocery list is ready in Littlespring.
-6344	Your habits
-6345	Your highlights as a story you can share
-6346	Your language, your units, your alarm
-6347	Your last workout logged
-6348	Your leaves
-6349	Your leaves can buy decorations for Sprig’s garden.
-6350	Your level goes up with XP, which you earn from everything you log.
-6351	Your lifts will show up here after your first workout.
-6352	Your limit is raised by {x} kcal today. Enjoy it, then right back to the plan tomorrow.
-6353	Your list comes from the meal plan. Check things off as you shop.
-6354	Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.
-6355	Your list is empty. Add items above, or build it from your meal plan.
-6356	Your list is ready to shop
-6357	Your meal note is waiting in Eat. Tap “Turn into food logs”
-6358	Your meals
-6359	Your metabolism breaks
-6360	Your mind will wander
-6361	Your mix
-6362	Your month, compared with the last one.
-6363	Your monthly report compares this month with the last.
-6364	Your mood dips a little on workout days ({x} vs {x}). Maybe go easier?
-6365	Your mood dips in the week before your period ({x} vs {x} out of {n}). Planning lighter days then may help.
-6366	Your mood is better after nights on your usual schedule ({x} vs {x} out of {n}) than after nights an hour or more off.
-6367	Your mood is better after {n}+ hours of sleep ({x} vs {x} out of {n}).
-6368	Your mood is better on days you eat by {n} am ({x} vs {x}).
-6369	Your mood is lower on hot days ({x} vs {x} out of {n}).
-6370	Your mood is steady in the week before your period.
-6371	Your night
-6372	Your notes will show here.
-6373	Your one bigger day this week. Do the workout below, or take a {x}-minute walk. Both count.
-6374	Your own
-6375	Your own alarm sound (Android app)
-6376	Your own habits: long names wrap instead of getting squeezed
-6377	Your own reminders can repeat the same ways, and the calendar file keeps each repeat.
-6378	Your own routine
-6379	Your period. Rest when you need to, and keep water handy.
-6380	Your phone can count steps all day, even when Littlespring is closed.
-6381	Your phone counts steps all day, even when the app is closed. Totals update every {n} minutes or so, and when you open Littlespring.
-6382	Your phone is downloading its private speech model. Try again in a minute.
-6383	Your phone logged
-6384	Your phone’s alarm sound
-6385	Your plan
-6386	Your plan is empty. Add exercises from the Library.
-6387	Your plan stays {x} for next time.
-6388	Your plans, own recipes, grocery list, pantry and receipts
-6389	Your poses, in order ({x})
-6390	Your program
-6391	Your range:
-6392	Your range: <b>{x}–{x} {x}</b>
-6393	Your regular doctor is a good first stop and can refer you.
-6394	Your rough location (to about {n} km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last {n} months used in Connections. Turn it off in the garden.
-6395	Your routines and the days you checked them off
-6396	Your scale is broken
-6397	Your single best day of steps.
-6398	Your sleep quality is a bit lower after workouts ({x} vs {x}). An earlier workout might help.
-6399	Your sleep quality is {x} points higher after workout days.
-6400	Your sleep schedule
-6401	Your starting plan: squat, press, row, bridge, core.
-6402	Your starting point for the trend line
-6403	Your sync token needs one more permission:
-6404	Your sync token needs one more permission: <b>Gists: Read and write</b>. Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.
-6405	Your thoughts after each workout. Add them when you finish, or from Train → History.
-6406	Your usual bedtime and wake-up, and how many nights you kept them.
-6407	Your usual:
-6408	Your week in review
-6409	Your week in review now opens any day from Hub → Overview, and it counts the badges you earned that week.
-6410	Your week in three lines and a goal
-6411	Your week story opens by itself once on Monday mornings (turn it off next to Smart reminders).
-6412	Your week story uses Littlespring’s own icons, its progress bars no longer run under the close button, and the buttons on the last page sit neatly in one row.
-6413	Your week was already planned
-6414	Your week, your way
-6415	Your weigh-ins happen at very different times of day. Weighing at the same time each morning makes your trend much clearer.
-6416	Your weight has been a little above your range lately. No stress: small steps like a walk after dinner or an extra veggie side can nudge it back.
-6417	Your weight has held steady for a few weeks and your limit is already near the safe minimum. Add walking (say {n} more minutes a day) instead of eating less.
-6418	Your weight has held steady, but logged days average {x} kcal, above your {x} limit. Staying under the limit should get things moving before you cut further.
-6420	Your why
-6421	Your why might be playing with your kids, feeling strong on hikes, or sleeping better. Littlespring keeps your why in Help right now.
-6422	Your why: what matters to you about your health
-6423	Your workout
-6424	Your workout days
-6425	Your worst area each workout, {n} to {n}
-6427	Your {x} is overdue. Want to book it this week?
-6428	Your {x} plant is coming along nicely!
-6429	You’re all caught up. One small win at a time.
-6430	You’re at your goal weight. 🎉
-6431	You’re at {x} of {x} g protein. Greek yogurt, eggs, tuna or chicken would close the gap.
-6432	You’re losing about {x}, faster than {n}% of your weight per week. Eating a bit more protects muscle and energy.
-6433	You’re not feeling great
-6434	You’re offline. Connect to the internet and try again.
-6435	You’re offline. Try again with a connection.
-6436	You’re on the full routines. If it ever feels like too much, the Simple plan is a few easy moves a day and one bigger day a week.
-6437	You’re on the latest version (
-6438	You’re on vacation. See you when you get back!
-6439	You’re over today’s sugar limit ({x} of {x} g). Berries, nuts or cheese make good swaps for the rest of the day.
-6440	You’re past your usual bedtime. Nights on your schedule come with better mood and energy for you.
-6441	You’re used to working out and want a solid daily habit.
-6442	You’ve already done sets of {x}. Swap it anyway? Those sets won’t be saved.
-6443	You’ve been so consistent! When you’re ready, try the next level up below.
-6444	You’ve covered the basics today. Maybe a short walk or a breathing break?
-6445	You’ve done every getting-started step. Nice! Try a seasonal event or decorate Sprig’s garden.
-6446	You’ve got this
-6447	You’ve moved on {n} of the last {n} days. Ready for a little more?
-6448	Za'atar Carrots & Broccoli Bowl
-6449	Za'atar Carrots & Broccoli Wrap
-6451	Zen pond
-6452	Zzz… is it morning yet?
-6453	Zzz… oh! Hi… still up?
+6195	Write {x} gratitude notes in total
+6196	Write {x} journal entries in total
+6197	Writing one good thing a day really does lift your mood.
+6198	Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.
+6199	Wrong passphrase or not a Littlespring backup
+6201	Year in Pixels
+6202	Yearly physical
+6203	Yellowtail Belly Nigiri
+6204	Yellowtail Jalapeno Roll
+6205	Yellowtail Nigiri
+6206	Yes, all movement counts
+6207	Yes, from your logs
+6208	Yes, help me
+6209	Yes, they count
+6210	Yoga and stretching
+6211	Yoga done. Your body will thank you tonight.
+6212	Yoga sessions
+6213	Yoga sounds and counting voice
+6214	Yoga time
+6215	Yoga with guided flows, warm-ups and cool-downs, custom icons
+6216	Yoga {n} times
+6218	Yoga, breathing and a journal
+6219	Yogurt Parfait
+6220	You already have that challenge going
+6221	You ate close to bedtime tonight. In the past that meant less sleep or a heavier morning, so plan an easy start tomorrow.
+6222	You averaged {x} hours of sleep over {x} nights this week. Experts suggest {n} or more for adults.
+6223	You beat every set by {n}+ reps. Go for
+6224	You beat every set by {n}+ reps. Jump to
+6225	You burn about
+6226	You can add screenshots or a short video to a report, sent privately from your phone or added on GitHub.
+6227	You can change any exercise, the sets or the weights here in <b>Plan</b> whenever you like.
+6229	You can change this any time: tap me in the corner.
+6230	You can chat but couldn’t sing a song. What intensity is that?
+6231	You can log food just by saying it, like “two eggs and toast.”
+6233	You can only finish a set by swinging the weight. What’s best?
+6234	You can push back
+6236	You did it on {x} of {x} days.
+6237	You don’t have to act on it, or fight it. Just watch it.
+6238	You earn a shield every few weeks. It saves your streak if you miss a week.
+6239	You earn {n} leaf for every {n} XP: workouts, walks, logging food, sleep, badges and events all count. Put up to {x} decorations in Sprig’s garden. They show here and on Home.
+6241	You eat about {x} more calories a day in the week before your period. That’s common and nothing to fight.
+6242	You eat about {x} more calories after a full night of sleep.
+6243	You feel better on workout days ({x} vs {x} out of {n}).
+6244	You finished the {n}-week program! 🎉 Keep {n} sessions a week to hold onto the gains.
+6245	You finished the {x} event
+6247	You had a drink today. Extra water before bed should help tomorrow morning.
+6248	You had caffeine after your cutoff. Your notes say that tends to cost you rest, so try to wind down early.
+6249	You have
+6250	You have <b>{x} shield</b> {x}
+6251	You have <b>{x} shields</b> {x}
+6253	You have a workout in progress. Replace it with the back-care session?
+6254	You have a workout in progress. Start a gentler version instead? The sets you’ve done so far won’t be kept.
+6255	You have a workout in progress. Switch routines anyway? The current workout stays open.
+6256	You have more energy after nights on your usual schedule ({x} vs {x} out of {n}).
+6257	You have the latest app
+6258	You hit every rep last time. Add one:
+6259	You hit every rep last time. Try
+6260	You joined {x}’s challenge
+6261	You logged food on {n} day this week. More logged days make your calorie trend more reliable.
+6262	You logged food on {x} days this week. More logged days make your calorie trend more reliable.
+6263	You made it!
+6264	You missed your new habit yesterday. What does the research suggest?
+6266	You move most days and want a bit more challenge.
+6267	You moved on {n} day so far this week. Consistency matters more than any single workout.
+6268	You moved on {x} days so far this week. Consistency matters more than any single workout.
+6269	You reached your fasting goal. Eat when you’re ready.
+6270	You rode it out. That gets easier every time.
+6271	You said these on the widget. Turn each one into food logs when you’re ready.
+6272	You said: “{x}”
+6273	You showed up. That counts.
+6274	You sleep about {x} minutes less after workouts that end within {n} hours of bed.
+6275	You sleep about {x} minutes less in the week before your period.
+6276	You sleep about {x} minutes less on hot nights. A cooler bedroom may help.
+6277	You sleep about {x} minutes longer after {n}+ step days.
+6278	You sleep about {x} minutes more in the week before your period.
+6279	You slept {x} hours a night on average. A little more sleep would help everything else feel easier.
+6280	You slept {x} hours a night on average. Well rested looks good on you.
+6281	You snore about {x} minutes more after drinking.
+6282	You snore about {x} minutes more after eating close to bedtime.
+6283	You wake up less rested after caffeine past your cutoff ({x} vs {x} out of {n}).
+6284	You wake up less rested after eating close to bedtime ({x} vs {x} out of {n}).
+6285	You wake up less rested after late workouts ({x} vs {x} out of {n}). Earlier in the day may suit you better.
+6286	You wake up more at night when a lot of your water comes after {n} pm ({x} vs {x} times). Drinking more earlier may help.
+6287	You wake up more during the night after late workouts ({x} vs {x} times).
+6288	You wake up more often after late caffeine ({x} vs {x} times a night).
+6289	You wake up more rested when you keep your usual bedtime and wake-up ({x} vs {x} out of {n}).
+6290	You wake up with more energy after {n}+ hours ({x} vs {x} out of {n}).
+6291	You were grateful for: {x}
+6292	You woke up tired
+6293	You worked out late. Give yourself a slower wind-down tonight so you still fall asleep on time.
+6294	Your Saturday and Wednesday recipe updates now come with Spanish names and steps.
+6295	Your Sprig grew into a <b>{x}</b>!
+6296	Your Sprig: {x}
+6297	Your afternoon energy is better when you eat before {n} am ({x} vs {x}).
+6298	Your afternoon energy is lower after a big lunch ({x} vs {x}). A lighter lunch and a snack later may help.
+6299	Your appointment is today. You’ve got this!
+6300	Your appointment is tomorrow. Bring your questions, your medicines list and your insurance card.
+6301	Your average weight this week is {x} {x}, about the same as last week. Averages smooth out water and salt, so they tell the real story.
+6302	Your best run of weeks where you hit your weekly workout target.
+6303	Your bigger day each week
+6304	Your birthday
+6305	Your birthday (for a garden surprise)
+6306	Your body adjusts
+6307	Your body clock
+6308	Your body has a clock, and light is what sets it.
+6309	Your body is asking for a lighter day
+6310	Your body isn’t very hungry
+6311	Your body may be holding the day. A gentle stretch can help it let go.
+6312	Your body uses less energy as it gets smaller
+6313	Your breath is the one part of your nervous system you can steer on purpose.
+6314	Your calories stay about the same through your cycle.
+6315	Your calories, protein and weekly workouts
+6316	Your daily targets
+6317	Your data
+6318	Your data can’t be unlocked on this phone
+6319	Your data is encrypted the first time you open this version. Nothing to do.
+6320	Your data is saved on this device only. Uninstalling the app or clearing the browser’s data erases it, so keep backups. Backups include your photos, and also move your data to another phone.
+6321	Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.
+6322	Your data lives only on this phone.
+6323	Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.
+6324	Your data, your call
+6325	Your day at a glance: rings, today’s plan, tips and Sprig.
+6326	Your dumbbell weights ({x}), used by the + and − buttons
+6327	Your energy holds up in the week before your period.
+6328	Your energy is better on days you drink half your water by {n} pm ({x} vs {x}).
+6329	Your energy is higher on days after a {n}+ hour fast ({x} vs {x}).
+6330	Your energy is higher on days you eat by {n} am ({x} vs {x}) than when your first meal is after noon.
+6331	Your energy is low
+6332	Your energy is lower in the week before your period ({x} vs {x}).
+6333	Your energy is lower on days you end a {n}+ hour fast ({x} vs {x}). A shorter fast may suit you better.
+6334	Your energy is lower on rainy days ({x} vs {x}).
+6335	Your energy is lower the day after eating close to bedtime ({x} vs {x}).
+6336	Your energy is lower the day after late caffeine ({x} vs {x}).
+6337	Your energy usually drops in the afternoon ({x} in the morning, {x} after noon).
+6338	Your estimated burn: <b>about {x} kcal a day</b> (from {x} days of food and {x} weigh-ins).
+6339	Your experiment is done. Dewey has the results in his notebook.
+6340	Your fitness level
+6341	Your friendship plant grows when you cheer each other on and finish challenges together.
+6342	Your goals
+6343	Your goals, badges and settings
+6344	Your grocery list builds itself from the meal plan.
+6345	Your grocery list is ready
+6346	Your grocery list is ready in Littlespring.
+6347	Your habits
+6348	Your highlights as a story you can share
+6349	Your language, your units, your alarm
+6350	Your last workout logged
+6351	Your leaves
+6352	Your leaves can buy decorations for Sprig’s garden.
+6353	Your level goes up with XP, which you earn from everything you log.
+6354	Your lifts will show up here after your first workout.
+6355	Your limit is raised by {x} kcal today. Enjoy it, then right back to the plan tomorrow.
+6356	Your list comes from the meal plan. Check things off as you shop.
+6357	Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.
+6358	Your list is empty. Add items above, or build it from your meal plan.
+6359	Your list is ready to shop
+6360	Your meal note is waiting in Eat. Tap “Turn into food logs”
+6361	Your meals
+6362	Your metabolism breaks
+6363	Your mind will wander
+6364	Your mix
+6365	Your month, compared with the last one.
+6366	Your monthly report compares this month with the last.
+6367	Your mood dips a little on workout days ({x} vs {x}). Maybe go easier?
+6368	Your mood dips in the week before your period ({x} vs {x} out of {n}). Planning lighter days then may help.
+6369	Your mood is better after nights on your usual schedule ({x} vs {x} out of {n}) than after nights an hour or more off.
+6370	Your mood is better after {n}+ hours of sleep ({x} vs {x} out of {n}).
+6371	Your mood is better on days you eat by {n} am ({x} vs {x}).
+6372	Your mood is lower on hot days ({x} vs {x} out of {n}).
+6373	Your mood is steady in the week before your period.
+6374	Your night
+6375	Your notes will show here.
+6376	Your one bigger day this week. Do the workout below, or take a {x}-minute walk. Both count.
+6377	Your own
+6378	Your own alarm sound (Android app)
+6379	Your own habits: long names wrap instead of getting squeezed
+6380	Your own reminders can repeat the same ways, and the calendar file keeps each repeat.
+6381	Your own routine
+6382	Your period. Rest when you need to, and keep water handy.
+6383	Your phone can count steps all day, even when Littlespring is closed.
+6384	Your phone counts steps all day, even when the app is closed. Totals update every {n} minutes or so, and when you open Littlespring.
+6385	Your phone is downloading its private speech model. Try again in a minute.
+6386	Your phone logged
+6387	Your phone’s alarm sound
+6388	Your plan
+6389	Your plan is empty. Add exercises from the Library.
+6390	Your plan stays {x} for next time.
+6391	Your plans, own recipes, grocery list, pantry and receipts
+6392	Your poses, in order ({x})
+6393	Your program
+6394	Your range:
+6395	Your range: <b>{x}–{x} {x}</b>
+6396	Your regular doctor is a good first stop and can refer you.
+6397	Your rough location (to about {n} km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last {n} months used in Connections. Turn it off in the garden.
+6398	Your routines and the days you checked them off
+6399	Your scale is broken
+6400	Your single best day of steps.
+6401	Your sleep quality is a bit lower after workouts ({x} vs {x}). An earlier workout might help.
+6402	Your sleep quality is {x} points higher after workout days.
+6403	Your sleep schedule
+6404	Your starting plan: squat, press, row, bridge, core.
+6405	Your starting point for the trend line
+6406	Your sync token needs one more permission:
+6407	Your sync token needs one more permission: <b>Gists: Read and write</b>. Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.
+6408	Your thoughts after each workout. Add them when you finish, or from Train → History.
+6409	Your usual bedtime and wake-up, and how many nights you kept them.
+6410	Your usual:
+6411	Your week in review
+6412	Your week in review now opens any day from Hub → Overview, and it counts the badges you earned that week.
+6413	Your week in three lines and a goal
+6414	Your week story opens by itself once on Monday mornings (turn it off next to Smart reminders).
+6415	Your week story uses Littlespring’s own icons, its progress bars no longer run under the close button, and the buttons on the last page sit neatly in one row.
+6416	Your week was already planned
+6417	Your week, your way
+6418	Your weigh-ins happen at very different times of day. Weighing at the same time each morning makes your trend much clearer.
+6419	Your weight has been a little above your range lately. No stress: small steps like a walk after dinner or an extra veggie side can nudge it back.
+6420	Your weight has held steady for a few weeks and your limit is already near the safe minimum. Add walking (say {n} more minutes a day) instead of eating less.
+6421	Your weight has held steady, but logged days average {x} kcal, above your {x} limit. Staying under the limit should get things moving before you cut further.
+6423	Your why
+6424	Your why might be playing with your kids, feeling strong on hikes, or sleeping better. Littlespring keeps your why in Help right now.
+6425	Your why: what matters to you about your health
+6426	Your workout
+6427	Your workout days
+6428	Your worst area each workout, {n} to {n}
+6430	Your {x} is overdue. Want to book it this week?
+6431	Your {x} plant is coming along nicely!
+6432	You’re all caught up. One small win at a time.
+6433	You’re at your goal weight. 🎉
+6434	You’re at {x} of {x} g protein. Greek yogurt, eggs, tuna or chicken would close the gap.
+6435	You’re losing about {x}, faster than {n}% of your weight per week. Eating a bit more protects muscle and energy.
+6436	You’re not feeling great
+6437	You’re offline. Connect to the internet and try again.
+6438	You’re offline. Try again with a connection.
+6439	You’re on the full routines. If it ever feels like too much, the Simple plan is a few easy moves a day and one bigger day a week.
+6440	You’re on the latest version (
+6441	You’re on vacation. See you when you get back!
+6442	You’re over today’s sugar limit ({x} of {x} g). Berries, nuts or cheese make good swaps for the rest of the day.
+6443	You’re past your usual bedtime. Nights on your schedule come with better mood and energy for you.
+6444	You’re used to working out and want a solid daily habit.
+6445	You’ve already done sets of {x}. Swap it anyway? Those sets won’t be saved.
+6446	You’ve been so consistent! When you’re ready, try the next level up below.
+6447	You’ve covered the basics today. Maybe a short walk or a breathing break?

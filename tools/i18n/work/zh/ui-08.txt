@@ -1,309 +1,308 @@
-3391	New in Me: Your data and privacy. It shows everything Littlespring stores on this device, exactly what ever leaves it (and why), and lets you export or delete each kind of data, with Undo.
-3392	New in Mind: Therapy. Keep a list of things to bring up next time, and notes from each therapy session or psychiatry visit. You can hide note text until you tap it.
-3393	New limit {x} kcal{x}
-3394	New look: Littlespring name, icon and Sprig the sprout
-3395	New mic look with a listening animation
-3396	New mixes: Bowl meditation and Bowls for sleep. The bowls are also in Meditate and yoga.
-3397	New on Body › Weight: More measurements. Log chest, hips, arm, thigh and body fat % next to weight and waist, and see how each one has changed, with a chart.
-3398	New on the Food log: What should I eat? Tap it for a random idea, either a recipe to cook or something to order in or pick up.
-3399	New passcode
-3400	New people start the Simple plan at Getting going instead of Gentle, unless their recent workouts say otherwise.
-3401	New pictures across the app: Dewey’s lessons, Help right now, What should I eat?, the lab notebook, rest days, therapy notes, Sprig’s letter, night mode, maintenance and lab results.
-3402	New pictures for the tour, the fitness levels, the Simple plan, Self-care, choosing your language, the app lock and reading a record.
-3403	New recipe
-3404	New spots in the garden
-3405	New title:
-3406	New ways of eating: meat-light, no red meat, pescatarian, ovo-pescatarian, lacto-vegetarian and ovo-vegetarian.
-3407	New: cycle tracking, off until you turn it on in Me › Goals and calories. It adds a Cycle tab in Body: log period days, flow and symptoms on a calendar, and see the day of your cycle, when your next period is likely, an estimated fertile window, and how your sleep and mood shift the week before.
-3408	Newer week
-3409	Newest entry:
-3410	Next appointment
-3412	Next day
-3413	Next lesson
-3414	Next month
-3415	Next move
-3416	Next one
-3417	Next one today
-3418	Next period
-3419	Next pose
-3420	Next session
-3421	Next shield in {x} week on target.
-3422	Next shield in {x} weeks on target.
-3423	Next shield in {x} week{x} on target.
-3424	Next time you log your mood, pick up to three emotion words.
-3425	Next time you notice “ruined” or “always”, write a more balanced version in your journal.
-3426	Next time you order in, use What should I eat? or the Eating out list to check the options first.
-3428	Next up
-3429	Next up: <b>{x}</b>. {x}.
-3430	Next visit
-3431	Next week
-3432	Next week is a clean page.
-3433	Next week:
-3434	Next workout
-3435	Next year
-3436	Next {x}
-3437	Next {x}:
-3438	Next ›
-3439	Next, you’ll check the foods before they’re added.
-3440	Next: check the food
-3441	Next: {x}
-3442	Next: {x}{x}
-3443	Nice and steady.
-3444	Nice and steady. Keeping these times on weekends helps too.
-3445	Nice work today.
-3446	Nice work today. This one’s here whenever you want it.
-3447	Nice work.
-3448	Nice work. Every session makes the next one easier.
-3449	Nice workout!
-3450	Nice!
-3451	Nice. Be kind to yourself.
-3452	Nice. Checking in regularly is what makes progress easy to see.
-3453	Nice. Every meal you log makes your week easier to read.
-3454	Nicely written. Getting it out of your head helps.
-3455	Night crickets
-3456	Night deleted
-3457	Night mode
-3458	Night mode and snore clips
-3459	Night mode has its own night sky screen and a sunrise picture on the morning report.
-3460	Night mode in the Android app: put your phone on the bed and a smart alarm wakes you gently in light sleep, within a window you choose. It can also notice snoring and save short clips, kept only on your phone.
-3461	Night mode is on
-3462	Night night… see you tomorrow…
-3463	Night owl
-3464	Night screen and the alarm
-3465	Night sweats
-3466	Night tracking needs the newest Android app
-3467	Night train
-3468	Night updated
-3469	Night watch
-3470	Night-blooming flowers
-3471	Nights off your usual schedule haven’t cost you energy so far.
-3472	Nights off your usual schedule haven’t lowered your mood so far.
-3473	Nights on your usual sleep schedule
-3474	Nights the Android app tracked with night mode on.
-3475	Nights tracked with the smart alarm, saved snore clips and your own alarm sound
-3476	Nights with sleep logged, by you or from Health Connect.
-3477	Nights with {n} hours or more.
-3478	Nights with {n}+ hours
-3479	Nights within {n} minutes of your usual bedtime and wake-up, once you have a couple of weeks of sleep logged.
-3480	Nights, ratings and interruptions
-3481	Nigiri Sampler
-3483	No access was given. You can try again any time.
-3484	No alcohol
-3485	No backup yet
-3486	No caffeine after
-3487	No caffeine after your cutoff
-3488	No camera found. Type the number under the barcode instead.
-3489	No change
-3490	No clear change
-3491	No clear pattern yet. Keep logging food and sleep.
-3492	No close matches.
-3493	No date yet
-3494	No effect
-3495	No effect at all
-3496	No empty meals to fill
-3497	No equipment
-3498	No equipment: you’ll get bodyweight exercises that need only a chair, a wall and some floor.
-3499	No exercises in your plan have been marked as hurting here yet.
-3500	No exercises match.
-3501	No guide
-3502	No health data found in those files. Pick the CSV or JSON files from the export (or the zip).
-3503	No lab values found that Littlespring tracks (cholesterol, A1C, glucose, vitamin D, thyroid, iron, B12). You can still keep the text in this record’s notes.
-3504	No matches. Add it with your own numbers below.
-3505	No meals planned this week yet. Plan them and each cook day shows what to make and how much.
-3506	No meals planned this week. Tap ✨ Fill empty meals and the app plans them for you.
-3507	No more blue flash when you tap in the garden
-3508	No more flashing
-3509	No motion sensor readings yet. Steps may not count on this phone.
-3510	No night logged yet
-3511	No nights logged this week.
-3512	No notes yet. After your next workout, jot down how it went.
-3513	No one
-3514	No other recipe fits there
-3515	No pain
-3516	No pain logged during workouts.
-3517	No pain? Skip this.
-3518	No period
-3519	No photos
-3520	No photos yet. Take your first one today: it’s the one you’ll be glad you have.
-3521	No prices found. Try a straight, well-lit photo of just the item lines.
-3522	No recipes match.
-3523	No recipes match. Try Any on something.
-3524	No records yet. Add the next visit summary or lab result you get, or snap a photo of a paper one.
-3525	No red meat
-3526	No reminders while you’re away, and your workout streak is paused, not lost.
-3527	No sets are ticked yet. Save this workout anyway?
-3528	No settings match. Try another word.
-3529	No share menu here. Try Copy it
-3530	No similar exercise avoids this area. Go lighter, do fewer reps, or remove it for now.
-3531	No similar exercise to swap in. Use Skip instead.
-3532	No small tabs
-3533	No snoring noticed.
-3534	No sound
-3535	No sound: the phone vibrates until you tap I’m up or Snooze.
-3536	No strong links yet. Keep logging and this gets sharper.
-3537	No thanks
-3538	No timer
-3539	No tour for this page yet
-3540	No vibration
-3541	No warm-up at all
-3542	No weights needed: a chair, a wall and some floor space.
-3543	No workouts yet. Finished workouts show up here.
-3544	No, bodyweight
-3546	No, they dehydrate you
-3547	Nobody, including the Littlespring developer, can open your records without your passcode or this code.
-3548	Noise, binaural tones and the Littlespring singing bowls: made by Littlespring.
-3549	None recorded
-3550	None, next ›
-3551	None: never planned. Less: planned less often. More: planned more often. Recipes sort to match.
-3552	Normal soreness is dull, in the muscle, and fades within a few days. Sharp pain, pain in a joint, swelling, or pain that keeps getting worse are signs to stop and get it checked.
-3553	Nose, throat and breathing
-3554	Not at all
-3555	Not available on {d}. Use <b>Share backup</b> above and save the file to Files or iCloud Drive.
-3556	Not available on {d}: Apple doesn’t let web apps vibrate.
-3557	Not changed
-3558	Not enough leaves yet
-3559	Not enough mood, energy or sleep logged to compare.
-3560	Not every urge to eat is hunger. Let’s learn to tell them apart.
-3561	Not feeling it? A walk counts too.
-3562	Not feeling this one today?
-3563	Not for me
-3564	Not found. Enter calories:
-3565	Not from your logs
-3566	Not heading toward your goal yet at the current pace.
-3567	Not in the list. Add it with “Something else” below.
-3568	Not in the list. Search online, or add it below with your own numbers.
-3569	Not medical advice. Talk to your doctor about what your numbers mean for you.
-3570	Not now
-3571	Not on my list / skip
-3572	Not quite.
-3573	Not saving: use Backup on the Me tab
-3574	Not set
-3575	Not sure
-3576	Not sure where to start? These six cover teeth, eyes and skin.
-3577	Not this
-3578	Not today after all
-3579	Not tracking
-3580	Not training today?
-3581	Not training today? Mark a rest, sick or injured day on Train › Today. Your streaks keep going and the workout nudge stays quiet.
-3582	Not yet
-3583	Not yet this week:
-3584	Note a meal
-3585	Note cleared
-3586	Note deleted
-3587	Note saved
-3588	Note saved for {x}
-3589	Notes (optional)
-3590	Notes for responders
-3591	Notes from a psychiatry visit
-3592	Notes from a therapy session
-3593	Notes on this workout
-3594	Notes you saved in Mind › Therapy. The notes stay private, only the count is used.
-3595	Nothing at all
-3596	Nothing changed
-3597	Nothing found at {x}. Try Any store.
-3598	Nothing found for “{x}”.
-3599	Nothing here yet.
-3600	Nothing here yet. Write a note above, or add one after your next workout.
-3601	Nothing in today’s workout loads that spot, so you’re good to go. Go easy anyway.
-3602	Nothing in your log has this yet.
-3603	Nothing in your plan works your {x} much.
-3604	Nothing left for now. Nice work!
-3605	Nothing logged in this year yet.
-3606	Nothing logged this day.
-3607	Nothing logged yet
-3608	Nothing logged yet. Add food above.
-3609	Nothing matched “{x}”. Try another word, or tap {x} and ask.
-3610	Nothing matches yet. Add a few more ingredients.
-3611	Nothing new to add
-3612	Nothing recorded yet. Log a workout, food, sleep or a mood check, and your stats appear here.
-3613	Nothing selected
-3614	Nothing yet.
-3615	Notice each area without trying to change it
-3616	Notice if it has changed even a little.
-3617	Notice it and gently come back
-3618	Notice the urge and let it pass before deciding
-3619	Notice where you feel it in your body. Breathe slowly. Watch it rise, peak and ease. Then decide what you want.
-3620	Notice where you feel the craving in your body.
-3621	Notice words like “always”, “never”, “perfect” and “ruined”. Then ask: what’s a more accurate, middle-ground way to see this? One meal is one meal.
-3622	Noticing and returning is the whole exercise.
-3623	Noticing which one it is gives you a choice. Help right now has a hunger check when you’re not sure.
-3624	Notification permission:
-3625	Notifications allowed on this device
-3626	Notifications and wind-down
-3627	Notifications are
-3628	Notifications are blocked in Android settings
-3629	Notifications are blocked in this browser
-3630	Notifications aren’t supported here
-3631	Notifications not supported
-3632	Notifications work 🌱
-3633	Now caffeine. It lasts longer than most people think.
-3634	Now fats. The type matters more than the amount.
-3635	Now using kg and cm
-3636	Now using lb and inches
-3637	Now, speed. How fast you eat changes how much you eat.
-3638	Numb or flat
-3639	Nutrient targets
-3640	Nutrition facts
-3641	Nutrition for chain restaurants and store brands, from FatSecret’s public brand pages.
-3642	Nutrition is an estimate. Brands and portions vary.
-3643	Oat milk
-3644	Oatmeal, regular or quick, made with milk, no added fat
-3645	Ocean night
-3646	Ocean storms and meadow breezes
-3647	Ocean waves
-3648	Oddly, your mood is a bit lower after long nights ({x} vs {x}).
-3649	Off by an hour or more
-3650	Off by {n} to {n} min
-3652	Offline copy
-3653	Oh look, it’s your {x}! It came to visit.
-3654	Oh, that’s your badge, “{x}”! You earned it.
-3655	Oh, that’s your {x}! It looks great here.
-3656	Oh, the {x}! You earned that in the {x}.
-3657	Okay! The + button is back. Turn {x} on again in Help.
-3658	Old Bay Fries
-3659	Older week
-3660	Olive oil
-3661	On
-3662	On Android (app build {n}) the alarm vibrates, turns the screen on and opens the wake-up screen over the lock screen. If Android blocks that, the night screen asks you to allow it.
-3663	On Home at the end of your week.
-3664	On Home, and at the bottom of Sprig’s garden.
-3665	On Home, and in Mind → Lessons.
-3666	On Samsung phones, set Littlespring’s battery to “Unrestricted” (Settings → Apps → Littlespring → Battery) so walks and steps are never missed.
-3667	On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.
-3668	On a computer these show while Littlespring is open in a tab. On your phone, the Android app sends them even when it’s closed.
-3669	On a computer, Esc does the same
-3670	On a computer: drag to reorder your plan or move meals between days, ? shows keyboard shortcuts, hover hints on icon buttons, and the workout demo sits beside your sets
-3671	On a roll
-3672	On a slow connection the app no longer waits for the internet before opening.
-3673	On a wide window (the web app or the PC app), Today at a glance sits on the right: what’s left today, quick buttons, your next workout and Dewey’s tip.
-3674	On average your bedtime lands {x} minutes from your usual, your wake-up {x} minutes.
-3675	On average, how long did it take a new habit to feel automatic?
-3676	On day
-3677	On days you eat within a {n}-hour window you take in about {x} fewer calories than on long eating days.
-3678	On for female and non-binary unless you turn it off. Change it any time in Me › Goals and calories.
-3679	On hands and knees, reach opposite arm and leg, keep hips level.
-3680	On hands and knees, slowly round then gently arch the back.
-3681	On iPhone, sounds can keep the screen on while they play, and play even with the silent switch on (newer iOS).
-3682	On in this {x}, through
-3683	On in this {x}, through <b>{x}</b> on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.
-3684	On schedule
-3685	On the
-3686	On the days you picked, at your workout time
-3687	On the device that already syncs, go to Me → Sync →
-3688	On the device that already syncs, go to Me → Sync → <b>Link another device</b>. Then scan its QR code or paste the code here.
-3689	On the record
-3690	On the web, a PC, Mac, Linux or iPhone, Help now starts with a short list of what only the Android app can do.
-3691	On this day
-3692	On this phone you can install the Android app and keep your data with Sync or a backup.
-3693	On track
-3694	On very wide windows, a painted scene for the area you’re in fills the left side. It follows the time of day and the season, with falling leaves, snow or fireflies.
-3695	On your back, cross one ankle over the opposite knee and gently pull the bottom thigh toward you.
-3696	On your back, heels on the bench, lift your hips. Works the backs of the legs without bending the knees much.
-3697	On your back, hold the outsides of your feet with knees wide toward your armpits. Rock gently side to side.
-3698	On your back, hug one knee in gently.
-3699	On your back, knees bent, feet flat. Press through your feet and lift your hips. Keep your ribs down, no arching.
-3700	On your back, knees bent, let both knees fall to one side. Arms out wide, shoulders stay down.
-3701	On your back, knees bent, squeeze your hips up. Pause at the top.
-3702	On your back, knees bent. Gently flatten your lower back into the floor, then relax. Small and slow.
-3703	On your back, one leg up, hold behind the thigh.
-3704	On your back, soles of the feet together and knees falling open. Support the knees with pillows if needed.
+3389	New garden art: discovery, moonflower and friendship flower beds (with snowy versions), friendship plants that grow in four stages, a visiting friend and a happy water drop.
+3390	New habit
+3391	New here? Sprig can show you around first.
+3392	New in Me › Goals: let Littlespring adjust your calorie target each week from your food log and weight trend. Off unless you turn it on.
+3393	New in Me: Your data and privacy. It shows everything Littlespring stores on this device, exactly what ever leaves it (and why), and lets you export or delete each kind of data, with Undo.
+3394	New in Mind: Therapy. Keep a list of things to bring up next time, and notes from each therapy session or psychiatry visit. You can hide note text until you tap it.
+3395	New limit {x} kcal{x}
+3396	New look: Littlespring name, icon and Sprig the sprout
+3397	New mic look with a listening animation
+3398	New mixes: Bowl meditation and Bowls for sleep. The bowls are also in Meditate and yoga.
+3399	New on Body › Weight: More measurements. Log chest, hips, arm, thigh and body fat % next to weight and waist, and see how each one has changed, with a chart.
+3400	New on the Food log: What should I eat? Tap it for a random idea, either a recipe to cook or something to order in or pick up.
+3401	New passcode
+3402	New people start the Simple plan at Getting going instead of Gentle, unless their recent workouts say otherwise.
+3403	New pictures across the app: Dewey’s lessons, Help right now, What should I eat?, the lab notebook, rest days, therapy notes, Sprig’s letter, night mode, maintenance and lab results.
+3404	New pictures for the tour, the fitness levels, the Simple plan, Self-care, choosing your language, the app lock and reading a record.
+3405	New recipe
+3406	New spots in the garden
+3407	New title:
+3408	New ways of eating: meat-light, no red meat, pescatarian, ovo-pescatarian, lacto-vegetarian and ovo-vegetarian.
+3409	New: cycle tracking, off until you turn it on in Me › Goals and calories. It adds a Cycle tab in Body: log period days, flow and symptoms on a calendar, and see the day of your cycle, when your next period is likely, an estimated fertile window, and how your sleep and mood shift the week before.
+3410	Newer week
+3411	Newest entry:
+3412	Next appointment
+3414	Next day
+3415	Next lesson
+3416	Next month
+3417	Next move
+3418	Next one
+3419	Next one today
+3420	Next period
+3421	Next pose
+3422	Next session
+3423	Next shield in {x} week on target.
+3424	Next shield in {x} weeks on target.
+3425	Next shield in {x} week{x} on target.
+3426	Next time you log your mood, pick up to three emotion words.
+3427	Next time you notice “ruined” or “always”, write a more balanced version in your journal.
+3428	Next time you order in, use What should I eat? or the Eating out list to check the options first.
+3430	Next up
+3431	Next up: <b>{x}</b>. {x}.
+3432	Next visit
+3433	Next week
+3434	Next week is a clean page.
+3435	Next week:
+3436	Next workout
+3437	Next year
+3438	Next {x}
+3439	Next {x}:
+3440	Next ›
+3441	Next, you’ll check the foods before they’re added.
+3442	Next: check the food
+3443	Next: {x}
+3444	Next: {x}{x}
+3445	Nice and steady.
+3446	Nice and steady. Keeping these times on weekends helps too.
+3447	Nice work today.
+3448	Nice work today. This one’s here whenever you want it.
+3449	Nice work.
+3450	Nice work. Every session makes the next one easier.
+3451	Nice workout!
+3452	Nice!
+3453	Nice. Be kind to yourself.
+3454	Nice. Checking in regularly is what makes progress easy to see.
+3455	Nice. Every meal you log makes your week easier to read.
+3456	Nicely written. Getting it out of your head helps.
+3457	Night crickets
+3458	Night deleted
+3459	Night mode
+3460	Night mode and snore clips
+3461	Night mode has its own night sky screen and a sunrise picture on the morning report.
+3462	Night mode in the Android app: put your phone on the bed and a smart alarm wakes you gently in light sleep, within a window you choose. It can also notice snoring and save short clips, kept only on your phone.
+3463	Night mode is on
+3464	Night night… see you tomorrow…
+3465	Night owl
+3466	Night screen and the alarm
+3467	Night sweats
+3468	Night tracking needs the newest Android app
+3469	Night train
+3470	Night updated
+3471	Night watch
+3472	Night-blooming flowers
+3473	Nights off your usual schedule haven’t cost you energy so far.
+3474	Nights off your usual schedule haven’t lowered your mood so far.
+3475	Nights on your usual sleep schedule
+3476	Nights the Android app tracked with night mode on.
+3477	Nights tracked with the smart alarm, saved snore clips and your own alarm sound
+3478	Nights with sleep logged, by you or from Health Connect.
+3479	Nights with {n} hours or more.
+3480	Nights with {n}+ hours
+3481	Nights within {n} minutes of your usual bedtime and wake-up, once you have a couple of weeks of sleep logged.
+3482	Nights, ratings and interruptions
+3483	Nigiri Sampler
+3485	No access was given. You can try again any time.
+3486	No alcohol
+3487	No backup yet
+3488	No caffeine after
+3489	No caffeine after your cutoff
+3490	No camera found. Type the number under the barcode instead.
+3491	No change
+3492	No clear change
+3493	No clear pattern yet. Keep logging food and sleep.
+3494	No close matches.
+3495	No date yet
+3496	No effect
+3497	No effect at all
+3498	No empty meals to fill
+3499	No equipment
+3500	No equipment: you’ll get bodyweight exercises that need only a chair, a wall and some floor.
+3501	No exercises in your plan have been marked as hurting here yet.
+3502	No exercises match.
+3503	No guide
+3504	No health data found in those files. Pick the CSV or JSON files from the export (or the zip).
+3505	No lab values found that Littlespring tracks (cholesterol, A1C, glucose, vitamin D, thyroid, iron, B12). You can still keep the text in this record’s notes.
+3506	No matches. Add it with your own numbers below.
+3507	No meals planned this week yet. Plan them and each cook day shows what to make and how much.
+3508	No meals planned this week. Tap ✨ Fill empty meals and the app plans them for you.
+3509	No more blue flash when you tap in the garden
+3510	No more flashing
+3511	No motion sensor readings yet. Steps may not count on this phone.
+3512	No night logged yet
+3513	No nights logged this week.
+3514	No notes yet. After your next workout, jot down how it went.
+3515	No one
+3516	No other recipe fits there
+3517	No pain
+3518	No pain logged during workouts.
+3519	No pain? Skip this.
+3520	No period
+3521	No photos
+3522	No photos yet. Take your first one today: it’s the one you’ll be glad you have.
+3523	No prices found. Try a straight, well-lit photo of just the item lines.
+3524	No recipes match.
+3525	No recipes match. Try Any on something.
+3526	No records yet. Add the next visit summary or lab result you get, or snap a photo of a paper one.
+3527	No red meat
+3528	No reminders while you’re away, and your workout streak is paused, not lost.
+3529	No sets are ticked yet. Save this workout anyway?
+3530	No settings match. Try another word.
+3531	No share menu here. Try Copy it
+3532	No similar exercise avoids this area. Go lighter, do fewer reps, or remove it for now.
+3533	No similar exercise to swap in. Use Skip instead.
+3534	No small tabs
+3535	No snoring noticed.
+3536	No sound
+3537	No sound: the phone vibrates until you tap I’m up or Snooze.
+3538	No strong links yet. Keep logging and this gets sharper.
+3539	No thanks
+3540	No timer
+3541	No tour for this page yet
+3542	No vibration
+3543	No warm-up at all
+3544	No weights needed: a chair, a wall and some floor space.
+3545	No workouts yet. Finished workouts show up here.
+3546	No, bodyweight
+3548	No, they dehydrate you
+3549	Nobody, including the Littlespring developer, can open your records without your passcode or this code.
+3550	Noise, binaural tones and the Littlespring singing bowls: made by Littlespring.
+3551	None recorded
+3552	None, next ›
+3553	None: never planned. Less: planned less often. More: planned more often. Recipes sort to match.
+3554	Normal soreness is dull, in the muscle, and fades within a few days. Sharp pain, pain in a joint, swelling, or pain that keeps getting worse are signs to stop and get it checked.
+3555	Nose, throat and breathing
+3556	Not at all
+3557	Not available on {d}. Use <b>Share backup</b> above and save the file to Files or iCloud Drive.
+3558	Not available on {d}: Apple doesn’t let web apps vibrate.
+3559	Not changed
+3560	Not enough leaves yet
+3561	Not enough mood, energy or sleep logged to compare.
+3562	Not every urge to eat is hunger. Let’s learn to tell them apart.
+3563	Not feeling it? A walk counts too.
+3564	Not feeling this one today?
+3565	Not for me
+3566	Not found. Enter calories:
+3567	Not from your logs
+3568	Not heading toward your goal yet at the current pace.
+3569	Not in the list. Add it with “Something else” below.
+3570	Not in the list. Search online, or add it below with your own numbers.
+3571	Not medical advice. Talk to your doctor about what your numbers mean for you.
+3572	Not now
+3573	Not on my list / skip
+3574	Not quite.
+3575	Not saving: use Backup on the Me tab
+3576	Not set
+3577	Not sure
+3578	Not sure where to start? These six cover teeth, eyes and skin.
+3579	Not this
+3580	Not today after all
+3581	Not tracking
+3582	Not training today?
+3583	Not training today? Mark a rest, sick or injured day on Train › Today. Your streaks keep going and the workout nudge stays quiet.
+3584	Not yet
+3585	Not yet this week:
+3586	Note a meal
+3587	Note cleared
+3588	Note deleted
+3589	Note saved
+3590	Note saved for {x}
+3591	Notes (optional)
+3592	Notes for responders
+3593	Notes from a psychiatry visit
+3594	Notes from a therapy session
+3595	Notes on this workout
+3596	Notes you saved in Mind › Therapy. The notes stay private, only the count is used.
+3597	Nothing at all
+3598	Nothing changed
+3599	Nothing found at {x}. Try Any store.
+3600	Nothing found for “{x}”.
+3601	Nothing here yet.
+3602	Nothing here yet. Write a note above, or add one after your next workout.
+3603	Nothing in today’s workout loads that spot, so you’re good to go. Go easy anyway.
+3604	Nothing in your log has this yet.
+3605	Nothing in your plan works your {x} much.
+3606	Nothing left for now. Nice work!
+3607	Nothing logged in this year yet.
+3608	Nothing logged this day.
+3609	Nothing logged yet
+3610	Nothing logged yet. Add food above.
+3611	Nothing matched “{x}”. Try another word, or tap {x} and ask.
+3612	Nothing matches yet. Add a few more ingredients.
+3613	Nothing new to add
+3614	Nothing recorded yet. Log a workout, food, sleep or a mood check, and your stats appear here.
+3615	Nothing selected
+3616	Nothing yet.
+3617	Notice each area without trying to change it
+3618	Notice if it has changed even a little.
+3619	Notice it and gently come back
+3620	Notice the urge and let it pass before deciding
+3621	Notice where you feel it in your body. Breathe slowly. Watch it rise, peak and ease. Then decide what you want.
+3622	Notice where you feel the craving in your body.
+3623	Notice words like “always”, “never”, “perfect” and “ruined”. Then ask: what’s a more accurate, middle-ground way to see this? One meal is one meal.
+3624	Noticing and returning is the whole exercise.
+3625	Noticing which one it is gives you a choice. Help right now has a hunger check when you’re not sure.
+3626	Notification permission:
+3627	Notifications allowed on this device
+3628	Notifications and wind-down
+3629	Notifications are
+3630	Notifications are blocked in Android settings
+3631	Notifications are blocked in this browser
+3632	Notifications aren’t supported here
+3633	Notifications not supported
+3634	Notifications work 🌱
+3635	Now caffeine. It lasts longer than most people think.
+3636	Now fats. The type matters more than the amount.
+3637	Now using kg and cm
+3638	Now using lb and inches
+3639	Now, speed. How fast you eat changes how much you eat.
+3640	Numb or flat
+3641	Nutrient targets
+3642	Nutrition facts
+3643	Nutrition for chain restaurants and store brands, from FatSecret’s public brand pages.
+3644	Nutrition is an estimate. Brands and portions vary.
+3645	Oat milk
+3646	Oatmeal, regular or quick, made with milk, no added fat
+3647	Ocean night
+3648	Ocean storms and meadow breezes
+3649	Ocean waves
+3650	Oddly, your mood is a bit lower after long nights ({x} vs {x}).
+3651	Off by an hour or more
+3652	Off by {n} to {n} min
+3654	Offline copy
+3655	Oh look, it’s your {x}! It came to visit.
+3656	Oh, that’s your badge, “{x}”! You earned it.
+3657	Oh, that’s your {x}! It looks great here.
+3658	Oh, the {x}! You earned that in the {x}.
+3659	Okay! The + button is back. Turn {x} on again in Help.
+3660	Old Bay Fries
+3661	Older week
+3662	Olive oil
+3663	On
+3664	On Android (app build {n}) the alarm vibrates, turns the screen on and opens the wake-up screen over the lock screen. If Android blocks that, the night screen asks you to allow it.
+3665	On Home at the end of your week.
+3666	On Home, and at the bottom of Sprig’s garden.
+3667	On Home, and in Mind → Lessons.
+3668	On Samsung phones, set Littlespring’s battery to “Unrestricted” (Settings → Apps → Littlespring → Battery) so walks and steps are never missed.
+3669	On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.
+3670	On a computer these show while Littlespring is open in a tab. On your phone, the Android app sends them even when it’s closed.
+3671	On a computer, Esc does the same
+3672	On a computer: drag to reorder your plan or move meals between days, ? shows keyboard shortcuts, hover hints on icon buttons, and the workout demo sits beside your sets
+3673	On a roll
+3674	On a slow connection the app no longer waits for the internet before opening.
+3675	On a wide window (the web app or the PC app), Today at a glance sits on the right: what’s left today, quick buttons, your next workout and Dewey’s tip.
+3676	On average your bedtime lands {x} minutes from your usual, your wake-up {x} minutes.
+3677	On average, how long did it take a new habit to feel automatic?
+3678	On day
+3679	On days you eat within a {n}-hour window you take in about {x} fewer calories than on long eating days.
+3680	On for female and non-binary unless you turn it off. Change it any time in Me › Goals and calories.
+3681	On hands and knees, reach opposite arm and leg, keep hips level.
+3682	On hands and knees, slowly round then gently arch the back.
+3683	On iPhone, sounds can keep the screen on while they play, and play even with the silent switch on (newer iOS).
+3684	On in this {x}, through
+3685	On in this {x}, through <b>{x}</b> on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.
+3686	On schedule
+3687	On the
+3688	On the days you picked, at your workout time
+3689	On the device that already syncs, go to Me → Sync →
+3690	On the device that already syncs, go to Me → Sync → <b>Link another device</b>. Then scan its QR code or paste the code here.
+3691	On the record
+3692	On the web, a PC, Mac, Linux or iPhone, Help now starts with a short list of what only the Android app can do.
+3693	On this day
+3694	On this phone you can install the Android app and keep your data with Sync or a backup.
+3695	On track
+3696	On very wide windows, a painted scene for the area you’re in fills the left side. It follows the time of day and the season, with falling leaves, snow or fireflies.
+3697	On your back, cross one ankle over the opposite knee and gently pull the bottom thigh toward you.
+3698	On your back, heels on the bench, lift your hips. Works the backs of the legs without bending the knees much.
+3699	On your back, hold the outsides of your feet with knees wide toward your armpits. Rock gently side to side.
+3700	On your back, hug one knee in gently.
+3701	On your back, knees bent, feet flat. Press through your feet and lift your hips. Keep your ribs down, no arching.

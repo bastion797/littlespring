@@ -1,0 +1,287 @@
+0	(+{n} vs last month)
+1	(-{n} vs last month)
+2	(about {n} KB). There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.
+3	(about {n} MB). There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.
+4	(from {n} days of food and {n} weigh-ins).
+5	({n} vs last month)
+6	+1 water
+7	+10 min walk added
+8	+{n} lb since {x}
+9	+{n} since {x}
+10	+{n} this week
+11	-{n} since {x}
+12	. A short meditation, mood check or gratitude note most days.
+13	1 hr
+14	1 month before
+15	1 week before
+16	1 year
+17	1,000 recipes
+18	1,000 recipes and an in-app recipe generator
+19	1. Serving size
+20	1.2 to 1.6 g × 70 kg is roughly 84 to 112 grams a day.
+21	10 areas that grow with your progress
+22	10 minutes
+23	10% of 2,000 calories is 200 calories, and fat has 9 calories per gram, so about 22 grams.
+24	100 grams
+25	12 ready-made mixes, save your own, and a sleep timer that slowly fades out.
+26	15 minutes
+27	1½ hr
+28	2 hr
+29	2 new ready-made mixes: Stormy coast and Summer meadow.
+30	2 or 3
+31	2 weeks before
+32	2. % Daily Value
+33	2.5 servings
+34	20 minutes
+35	20% DV or more is high. Look for lower-sodium choices when you can.
+36	200 badges with tiers, XP and levels
+37	21 days
+38	24 to 72 hours later
+39	28 g a day, based on a 2,000-calorie diet.
+40	28 grams
+41	3. More of, less of
+42	30 minutes
+43	4,000+ foods, packaged-food search and amounts in any unit
+44	45 minutes
+45	48 custom icons, new Sprig animations and challenge badges
+46	5 grams
+47	5 hours
+48	5 or 6
+49	50 decorations that grow into the scene
+50	60 seconds or more
+51	66 days
+52	66 days on average, with a lot of variation between people.
+53	7 new singing bowls: a bowl singing around the rim, a crystal bowl singing, a low bowl hum for sleep, three bowls one at a time, and crystal, large low and small bright bowls that ring now and then.
+54	7 or 8
+55	7 or more hours
+56	7 or more hours a night, on a regular basis.
+57	8 new sounds: crashing Pacific waves, rolling sea waves, storm at sea, a windy coast with seagulls, a breeze through bushes, soft wind in the grass, a summer meadow and a meadow at night.
+58	<b>Add it to your Home Screen</b> so it opens like an app and your data stays safe. {add}
+59	<b>Body</b> keeps your weight, with a trend line that smooths out daily ups and downs.
+60	<b>Care</b> holds meds, checkups, lab results and your emergency card.
+61	<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.
+62	<b>Eat</b> is your food log. Search, scan a barcode, or just say what you ate.
+63	<b>Hub</b> pulls everything together: walks, goals, your week in review.
+64	<b>Me</b> has your goals and settings, sync, backups and reminders.
+65	<b>Mind</b> has breathing breaks and meditations, from one minute up.
+66	<b>Plan</b> is your weekly routine. Pick a ready-made one or build your own.
+67	<b>Self-care</b> keeps small routines for your eyes, teeth, skin and hair, with a starter set if you’re not sure where to begin.
+68	<b>Today</b> logs water, habits, mood, weight and meal notes right on your home screen. The <b>Quick bar</b> has four buttons you choose. <b>Sprig</b> opens Say it.
+69	<b>Train</b> has today’s workout. Tap <b>Start workout</b> and check off each set. A walk counts too.
+70	<b>Weekly backup.</b> {x} Send a copy to Google Drive or yourself.
+71	A 750 ml bottle of 12% wine holds about how many standard drinks?
+72	A Notifications card with 18 optional reminders, all off unless you turn them on
+73	A craving rises, peaks and fades, usually within a few minutes, whether you act on it or not.
+74	A cup of broccoli
+75	A drink can help you fall asleep faster, but it makes the second half of the night lighter and more broken.
+76	A few easy moves a day and one bigger day a week. Tap Change level any time as you get stronger, or switch to the full routines.
+77	A full diet change starting Monday
+78	A good place to start
+79	A growing empty feeling, and an apple sounds fine
+80	A habit sticks when it’s easy enough to do on a bad day. Two minutes of stretching you do every day beats an hour you skip.
+81	A handful of nuts
+82	A jump after a salty dinner is water, not fat.
+83	A meta-analysis of 15 studies found more daily steps meant a lower risk of death, with benefits leveling off around 6,000 to 8,000 steps for adults 60 and older, and 8,000 to 10,000 for younger adults.
+84	A new Quick bar widget has four buttons you choose in Me › Settings › Home-screen widgets. The Sprig widget is now just Sprig: tap him to talk, and he winks when you're done.
+85	A normal plateau; water can hide progress
+86	A rest week. That counts too.
+87	A review of 22 studies found that eating more slowly led people to eat less at that meal. Interestingly, they weren’t hungrier afterward.
+88	A review of 42 studies found people eat more with friends and family than alone. With strangers, the effect wasn’t clear.
+89	A review of 66 studies found autonomous motivation was consistently linked to more exercise. Enjoying the activity itself was most linked to keeping it up long term.
+90	A review of 94 studies found if-then plans had a medium-to-large effect on reaching goals, on top of just intending to.
+91	A review of studies on slow breathing, under 10 breaths a minute, found it was linked with higher heart rate variability, a sign of a calmer nervous system, and with feeling more relaxed and less anxious.
+92	A short meditation, mood check or gratitude note most days.
+93	A slice of cheese
+94	A snack has 22% DV of sodium per serving. Is that low or high?
+95	A walk after meals
+96	A {n}-hour workout every day
+97	A {n}-minute lesson a day, with one question at the end. A new one unlocks each day.
+98	A {n}-minute walk after lunch
+99	A {n}-{n} minute walk after eating helps your body handle the sugar from your meal, and it’s good for digestion.
+100	About 100 grams
+101	About 2,000
+102	About 20 grams
+103	About 20% of the water you take in comes from food. Coffee, tea, milk and soup count too.
+104	About 20,000
+105	About 250 grams
+106	About 30 grams
+107	About 6,000 to 8,000
+108	About 60 grams
+109	About 84 to 112 grams
+110	About 90 minutes after falling asleep
+111	About five standard drinks per bottle.
+112	About how much protein do the 2025–2030 Guidelines suggest for a 70 kg adult?
+113	About how much saturated fat is under 10% of a 2,000-calorie day?
+114	About where does vigorous effort start on the 0 to 10 scale?
+115	About {n} min
+116	About {n} min · {n} clips saved
+117	About {n} minutes a day.
+118	Acai bowl
+119	Acne
+120	Active time by type: {x}
+121	Active {n} days in a row
+122	Activity
+123	Activity numbers
+124	Add
+125	Add a record
+126	Add an item, e.g. 2 lb chicken
+127	Add an item, e.g. {n} lb chicken breast
+128	Add files
+129	Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.
+130	Add notes from a session
+131	Add notes from a visit
+132	Add one protein-rich snack a day (Greek yogurt, eggs, a shake) to get closer to {n} g.
+133	Add screenshots or videos
+134	Add things to bring up next time, and save notes after each session or visit. They stay private.
+135	Add your first habit
+136	Add your therapist’s or doctor’s next appointment in Mind › Therapy, or save 988 in your phone.
+137	Added 1 glass
+138	Added 1 result to Lab results
+139	Added sugars are sugars put into food, not the sugar already in fruit or milk. The 2025–2030 Guidelines say no single meal should have more than 10 grams of added sugar, about 2 teaspoons.
+140	Adults also need muscle-strengthening activity, like weights, bands or push-ups, on at least 2 days a week, working all the major muscle groups.
+141	Adults should get 150 to 300 minutes a week of moderate activity, like brisk walking, or 75 to 150 minutes of vigorous activity, like running. A mix works too.
+142	After a short night your afternoon energy drops ({n} vs {n}).
+143	After a short night, people tend to:
+144	After a short night, the hormones that control hunger shift: you feel hungrier and crave sweet and salty foods more.
+145	After a slip, what helps people get back on track?
+146	After dinner is a great time, and it adds steps toward your daily goal.
+147	After drinking you sleep about {n} minutes less.
+148	After weeks of steady progress, your average stays flat for 2 weeks. What’s a good first step?
+149	After your biggest meal today, take a 5-minute walk, even just around your home.
+150	After your mood, pick a word like anxious or proud and try the short tool that appears.
+151	After {n}+ hours of sleep you eat about {n} fewer calories than after short nights.
+152	Afternoon energy {n} of {n}
+153	Age
+154	Aim to stay under your limits and hit protein.
+155	Alarm
+156	Alarm {x}
+157	Alarm {x} · between {x} and {x} if you’re in light sleep
+158	All
+159	All 84 workout, stretch and yoga moves have new, smoother animations.
+160	All done 🌱
+161	All of it at dinner
+162	All rounds done. Nice work.
+163	All-rounder
+164	Allow
+165	Allow notifications to get reminders while Littlespring is open in a tab. The Android app sends them even when it’s closed. {n} turned on.
+166	Almost
+167	Almost everyone hits weeks where the scale doesn’t move. Your body is adjusting, and water can hide real progress.
+168	American
+169	Amount
+170	Amounts read in Spanish: taza, rebanada, 2 grandes.
+171	An existing habit acts as the cue
+172	An if-then plan, called an implementation intention, spells out when and where you’ll act: “If it’s 7 am after coffee, then I’ll walk for 10 minutes.”
+173	And if you still want the food after, have it. Enjoyed slowly, it’s just food.
+174	Android (build 21): the home screen widget shows your real calories, protein, water and step goal
+175	Android (build 21): the “stay unlocked” time you pick is really saved (it was quietly kept at 30 seconds)
+176	Android (build 22): the phone tells the app exactly how much the keyboard covers, so Check and add and every other box you type in move above it
+177	Android (build 25): the app checks how much the keyboard covers after every change, not just when it opens
+178	Android (build 26): the app measures the keyboard a more reliable way
+179	Android app: Say it and Bedtime on the Today widget open the app every time, and wait until you've unlocked if app lock is on.
+180	Android app: everything Littlespring saves on your phone is now encrypted (AES-256), including your logs, settings, progress photos and snore clips. The key is kept in your phone's secure hardware, so the saved files can't be read outside the app, even if someone copies the phone's storage.
+181	Android app: everything Littlespring saves on your phone is now encrypted (AES-256), including your logs, settings, progress photos and snore clips. The key is kept in your phone’s secure hardware, so the saved files can’t be read outside the app, even if someone copies the phone’s storage.
+182	Android app: reminders are kept off the lock screen, so a medicine or habit name isn't shown to anyone who picks up your locked phone. They show as usual once you unlock. You can turn this off in Me › Settings › Notifications.
+183	Android app: tap the Sprig widget and he winks, then say what you ate. It's saved as a meal note; in Eat, pick the meal and turn it into foods.
+184	Android app: tap the Sprig widget and he winks, then say what you ate. It’s saved as a meal note; in Eat, pick the meal and turn it into foods.
+185	Android app: the Quick bar widget’s leaf no longer stretches when you resize it.
+186	Android app: the widgets get cozy cream cards, and Sprig's widget has his own resting, winking and sleepy poses.
+187	Android: choose how long the app stays unlocked after you leave it (lock right away up to 4 hours)
+188	Android: long-press your home screen → Widgets → Littlespring. Computer: right-click the app icon → Quick log.
+189	Android: new lock screen; the startup song waits until you unlock
+190	Angry
+191	Answer
+192	Anxious
+193	Any
+194	Any proteins you'd rather skip? I'll leave them out of your meal plan.
+195	Arepa with black beans and cheese
+196	Arm
+197	Arm (cm)
+198	Arm (in)
+199	Around age 30
+200	Art pack 2
+201	Ask of each habit: could I do this for the rest of my life? If not, make it gentler.
+202	At a party, a helpful approach is:
+203	At least 2
+204	At least 8 characters. A few words you’ll remember (like “blue kettle on Tuesdays”) are strong and easy.
+205	At one meal today, put your fork down between bites and aim for about 20 minutes.
+206	Ate close to bedtime
+207	Ate close to bedtime on {n} of {n} days.
+208	Auto
+209	Auto-fill will plan
+210	Average cycle {n} days · period {n} days, from your last {n} periods.
+211	Avg calories
+212	Avg sleep
+213	Avg water
+214	Avocado toast with egg
+215	BBQ pulled pork plate
+216	Back
+217	Back-friendly
+218	Backup
+219	Backups now really save: in the Android app they go to Documents › Littlespring every day (the last 8 are kept), and they include your photos. Before restoring, you see when the backup was made and what is in it.
+220	Bad
+221	Badge names now say what they are (like “100k lifetime steps” or “4-week streak”), and every description says whether it counts in total, in a row, or in one day.
+222	Badges · {n} of {n}
+223	Barcode number
+224	Barcode reading, Apache License 2.0.
+225	Bathroom
+226	Beat your best on an exercise {n} times
+227	Beat your best weight on an exercise
+228	Bed in {n} h {n} min
+229	Bed in {n} min
+230	Bedtime
+231	Bedtime comes from Mind → Habits → Evening wind-down (11 PM if you haven’t set one)
+232	Bedtimes
+233	Beef
+234	Before a snack, try a glass of water and wait a few minutes. If you’re still hungry, eat.
+235	Behind
+236	Being harsh with yourself after a slip usually makes the next one more likely, not less.
+237	Bench
+238	Bench nook · Spring event
+239	Bench nook · Valentine’s
+240	Bench nook · Winter event
+241	Best day: {x}
+242	Biceps
+243	Biceps: {n} series
+244	Biceps: {n} sets
+245	Big changes feel exciting, but they’re hard to keep up. Small ones last.
+246	Big tree · Lunar New Year
+247	Big tree · Spring event
+248	Big tree · Winter event
+249	Bike
+250	Birdhouse
+251	Bloating
+252	Blooming
+253	Body
+254	Body fat (%)
+255	Body {n}/{n}
+256	Body → Sleep → Smart alarm and snoring → How it wakes you.
+257	Body → Sleep. Tap Edit on any night to change it, even ones from your phone.
+258	Bodyweight moves at home count: squats, push-ups against a counter, lunges.
+259	Book: {x}
+260	Booked for {x}
+261	Booked: {x}
+262	Bored
+263	Bottom
+264	Box and 4-7-8
+265	Box breathing takes {n} minutes and works anywhere.
+266	Box breathing, {n} minutes
+267	Box breathing: in for 4, hold 4, out for 4, hold 4. 4-7-8: in for 4, hold for 7, out for 8. Longer out-breaths tend to feel calming. Stop if you feel dizzy.
+268	Brand-name products from Open Food Facts, a free public food database. Only your search words are sent.
+269	Breakfast
+270	Breathe for {n} minutes
+271	Breathing in for 4 seconds and out for 6 seconds is 6 breaths a minute, well inside that range.
+272	Broccoli is mostly water and fiber.
+273	Bronze
+274	Bruising
+275	Budding
+276	Budding · grows at level {n}
+277	Budget
+278	Bunny
+279	Bunting
+280	Butterflies
+281	Caffeine
+282	Calendar
+283	Call or text 988 any time.
+284	Calm
+285	Calorie target set to {n} kcal
+286	Calorie target updated to {n} from your last few weeks

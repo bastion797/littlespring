@@ -1,408 +1,415 @@
-2957	Log your period and symptoms, see when the next one is likely and how it affects your sleep and mood. Adds a Cycle tab in Body.
-2958	Log your sleep here, or let the phone notice it for you.
-2959	Log your sleep on {x} nights in total
-2960	Log your waist twice to see a trend
-2961	Log your walk here. Even a few minutes counts.
-2962	Log your weight
-2963	Log your weight and goal weight
-2964	Log your weight first
-2965	Log your weight to start tracking.
-2966	Log {n} nights of sleep
-2967	Log {n} serving eaten today
-2968	Log {x} checkups
-2969	Log {x} different foods
-2970	Log {x} glasses of water in total
-2971	Log {x} symptoms
-2972	Log {x} vital signs
-2973	Log {x} waist measurements
-2974	Log {x} walks in total
-2975	Log {x} weigh-ins in total
-2976	Logged by voice
-2977	Logged something on the wrong day? Tick it in the food log, then Move to → Another day (a day from the last week, or any date). Undo works too
-2978	Logged today: {x} {x}
-2979	Logged! Knowing what you eat is half the work.
-2980	Logged. Keeping track helps you and your doctor.
-2981	Logged. The trend matters more than any single day.
-2982	Logged. Your patterns get clearer every time.
-2983	Logging sleep shows how it affects your mood and workouts.
-2984	Logs how you feel today. Over time it shows what lines up with your better days.
-2985	Long nights on your usual schedule averaged a mood of {x}.
-2987	Long-press your home screen → Widgets → Littlespring. Choose habits and Quick bar buttons in Me → Settings → Home-screen widgets.
-2988	Longer static stretches fit well after a workout or as their own session to improve flexibility over time.
-2989	Look at that shine: your {x} for personal records!
-2990	Look at the menu before you go. Start with a salad or soup. Share a dessert. Restaurant portions are often big, so a to-go box is your friend.
-2991	Look at today’s food log. Did each meal have a protein? Try adding one to the meal that didn’t.
-2993	Look how much we’ve grown!
-2994	Look over your skin for new or changing spots
-2995	Look, it’s your “{x}” badge! That one took work.
-2996	Lose about {n} kg a week
-2997	Lose about {n} lb a week
-2998	Lose about {n}½ lb a week
-2999	Lose about ½ lb a week
-3000	Lose fat and tone up
-3001	Lose some weight
-3002	Losing fat while building muscle: keep protein high at every meal and do strength moves {n} or {n} times a week.
-3003	Losing weight and building muscle work well together: a smaller calorie cut, plenty of protein and strength moves.
-3004	Lotus flowers
-3005	Love,
-3006	Low appetite
-3007	Low bowl hum for sleep
-3008	Low carb
-3009	Low carb and decent protein.
-3010	Low energy
-3011	Low lunge
-3012	Low mood
-3013	Low on fuel. A glass of water and a few minutes of daylight help more than you’d think.
-3014	Low sugar
-3015	Low-impact moves that keep the heart rate up.
-3016	Lower Body & Core
-3017	Lower Body Express
-3018	Lower back
-3019	Lower carb
-3020	Lower opposite arm and leg slowly. Lower back stays gently pressed to the floor.
-3021	Lower the weight and use full control
-3022	Lucky clovers
-3024	Lunar New Year
-3025	Lying hamstring stretch
-3026	Lying triceps extension
-3027	M's Chicken Tenders
-3028	MB of
-3030	MY WEEK ·
-3031	Mac & Cheese
-3032	Mac & Cheese, Large
-3033	Mac & Cheese, Small
-3034	Mac and cheese
-3035	Machines and dumbbells for the upper body.
-3036	Made for Littlespring
-3037	Made for Littlespring.
-3038	Made for big screens
-3039	Made with Littlespring from my own logs. Not medical advice.
-3040	Maintenance mode (after you reach your goal)
-3041	Maintenance mode is on
-3042	Maintenance mode: once your average reaches your goal weight, Littlespring offers a comfortable range to stay in, shows where you are in it, and suggests a calorie target to keep you steady. Before that, the goal date card shows how far along you are.
-3043	Make a private repository.
-3044	Make a token just for it.
-3045	Make grocery list
-3046	Make it a salad or protein bowl: about {n} kcal.
-3047	Make it easy
-3048	Make it gentler
-3049	Make it my goal
-3050	Make today gentler
-3051	Makes a backup of all your data now.
-3052	Makes all text bigger or smaller.
-3053	Making meditation a habit
-3054	Manage meals
-3055	Manage my mixes
-3056	Mandarin Crunch Salad
-3057	Manhattan sign
-3058	Many people think being hard on themselves keeps them on track. Research suggests the opposite.
-3059	Maple syrup
-3060	Marathon sign
-3061	Marc's Chopped Salad
-3062	March in place
-3063	Margherita Pizza
-3064	Margherita pizza ({n} slices)
-3065	Marinara sauce
-3066	Mark a rest, sick or injured day. Your streaks keep going and the workout nudge stays quiet.
-3067	Mark eaten
-3068	Mark it done in Littlespring and save any records you got.
-3069	Mark it so your streaks keep going and Littlespring doesn’t nudge you.
-3070	Mark set {x} done
-3071	Mark {x} eaten
-3072	Mark {x} medicine or supplement doses as taken
-3073	Marked done: {x}. Next one is worked out for you.
-3074	Marks this set as done and starts the rest timer.
-3075	Masala Fries
-3076	Massaman Curry with Beef
-3077	Master planner
-3078	Match my weather
-3079	Match {x}
-3080	Matcha Latte
-3081	Matchstick Crisps
-3082	Maydan’s Fattoush Salad
-3083	McDonald’s Big Mac
-3084	McDonald’s Egg McMuffin
-3085	Me
-3086	Me → About
-3087	Me → About → Credits and data sources.
-3088	Me → Monthly report, and the Connections card on Home.
-3089	Me → Monthly report.
-3090	Me → Settings → About and sharing.
-3091	Me → Settings → Appearance and layout → Arrange tabs.
-3092	Me → Settings → Appearance and layout → Big screens and music, or the music button in the top bar on a computer.
-3093	Me → Settings → Appearance and layout → Big screens and music.
-3094	Me → Settings → Appearance and layout → What are you interested in?
-3095	Me → Settings → Appearance and layout.
-3096	Me → Settings → Goals and calories → Adjust my calorie target each week.
-3097	Me → Settings → Goals and calories.
-3098	Me → Settings → Language.
-3099	Me → Settings → Progress.
-3100	Me → Settings → Reminders.
-3101	Me → Settings → Sync with your other devices.
-3102	Me → Settings → Your data.
-3103	Me → Sprig’s garden
-3104	Me → Sprig’s garden → Friends → Challenges.
-3105	Me → Sprig’s garden → Friends.
-3106	Me → Sprig’s garden.
-3107	Me → What’s new lists every update.
-3108	Me → Your data → Backup → Lock your backups.
-3109	Me → “Using Littlespring on iPhone” explains what’s different there. Features Apple doesn’t allow, like vibrations and automatic backups, are greyed out with a note instead of removed.
-3110	Me: settings, Sprig’s garden, your monthly report and Help.
-3111	Meadow at night
-3112	Meal name, e.g. Usual breakfast
-3113	Meal note saved
-3114	Meal notes from the widget
-3115	Meal notes from your home screen
-3116	Meal plan
-3117	Meal plan rows give the meal name the full width, with its buttons on one line below.
-3118	Meal plan: Re-plan now gives you new meals each time, and ↻ swaps one meal.
-3119	Meal planner
-3120	Meal planning
-3121	Meal planning grows up
-3122	Meal plans
-3123	Meal plans, recipes and a grocery list
-3124	Meal plans, recipes and groceries
-3125	Meal prep
-3126	Meal prep ·
-3127	Meal removed
-3128	Meals with friends and family are good for you. They also change how much we eat.
-3129	Meals with people we like last longer, and eating more feels normal in company. It’s an old, very human habit.
-3130	Measure relaxed, at the widest point, on the same side each time. Every {n} to {n} weeks is plenty. Body fat % from a scale or a caliper works.
-3131	Measure up
-3132	Measure your waist at belly-button height, relaxed, about once a week.
-3133	Measurements and cycle tracking
-3134	Meat & fish
-3135	Meat Lovers Pizza
-3136	Meatballs in Sauce
-3137	Media button:
-3138	Media player needs the newest Android app:
-3139	Medical records (encrypted)
-3140	Medical records: open a record with a PDF or photo of your blood work and tap Read this record. Littlespring reads it right on your phone, finds cholesterol, A1C, glucose, vitamin D, thyroid, iron and B12, and lets you check the numbers before adding them to Lab results.
-3141	Medicine changes
-3142	Medicines and supplements
-3143	Medicines:
-3144	Meditate has its own sound mixer: mix bowls, calm tones and nature sounds, each with its own volume, plus ready-made meditation mixes.
-3145	Meditate or do a quick breathing break
-3146	Meditate {n} days
-3147	Meditate {n} times
-3148	Meditate {x} minutes in total
-3149	Meditation and breathing sessions you finish.
-3150	Meditation and mindfulness
-3151	Meditation and yoga can play your mix in the background. Body → Sleep has a shortcut to sleep sounds.
-3152	Meditation and yoga teacher
-3153	Meditation is a set of practices for training attention. Mindfulness means paying attention to the present moment without judging it.
-3154	Meditation isn’t about emptying your mind. Let’s clear up what it actually is.
-3155	Meditation sessions
-3156	Meditation sounds, breathing and counting voice
-3157	Meditation sounds, separate from sleep
-3158	Meditation ·
-3159	Mediterranean Fries
-3160	Medium flow
-3161	Meds and checkups
-3162	Meds taken
-3163	Meds, checkups and emergency card
-3164	Meet Dewey
-3165	Meet Sprig
-3166	Metric (kg, cm)
-3167	Metric: kg, cm, km
-3168	Mexican Fries
-3169	Mexican chicken tacos ({n} corn tortillas)
-3170	Microphone is off for Littlespring
-3171	Microphone is off, so only movement is tracked
-3172	Middle Eastern
-3174	Mighty oak
-3175	Mild thirst can feel like tiredness or a snack craving. A glass of water first is an easy check.
-3176	Mind and psychology
-3177	Mind and quick add
-3178	Mind on track.
-3179	Mind tab with meditation, mood and gratitude
-3180	Mind › Mood has a Year in Pixels: every day of the year colored by mood, energy, sleep or movement.
-3181	Mind → Gratitude.
-3182	Mind → Habits. Add your own at the bottom.
-3183	Mind → Journal.
-3184	Mind → Meditate
-3185	Mind → Meditate.
-3186	Mind → Mood
-3187	Mind → Mood → Help right now.
-3188	Mind → Mood → Year in pixels.
-3189	Mind → Mood, from noon.
-3190	Mind → Mood, or on Home.
-3191	Mind → Mood: tap your mood, then pick a word that fits.
-3192	Mind → Therapy.
-3193	Mind, mood and habits
-3194	Mind: meditation, mood, gratitude, habits and journal.
-3195	Mindful minutes done. Well done for making the time.
-3196	Minutes of meditation
-3197	Minutes walked
-3198	Miso Avocado Bowl
-3199	Miso Soup
-3200	Missed a day? Just do the next one. ·
-3201	Missed a day? Just pick up the next one. Streak shields have your back.
-3202	Missing a day is fine
-3203	Missing one opportunity didn’t really affect the habit forming. What mattered was coming back to it.
-3204	Mix deleted
-3205	Mix it up
-3206	Mix name
-3207	Mixed berries
-3208	Mixed greens
-3209	Mmm… five more minutes…
-3210	Mm… the stars are out…
-3211	Mm… your {x}… I love it… zzz…
-3212	Moderate effort
-3213	Moderate: {n}–{n} workouts a week
-3214	Moisturize your hands
-3215	Month strong
-3216	Monthly backup.
-3217	Monthly report
-3218	Mood and energy check-ins, weigh-ins and symptoms now record the time, and each food has a Time eaten you can change.
-3219	Mood check-in
-3220	Mood check-ins, journal notes, gratitude, meditation, habits
-3221	Mood set to {n} of {n}
-3222	Mood swings
-3223	Mood {x} of {n}
-3224	Mood, journal and gratitude
-3225	Moodist sound library · Pixabay Content License or CC0
-3226	More Spanish: the weekly check-in, the week in review, all Connections and a food’s details.
-3227	More broken sleep
-3228	More caffeine
-3229	More can be okay
-3230	More details
-3231	More effort to improve
-3232	More energy and fitness
-3233	More food, fewer calories
-3234	More help
-3235	More looks unlock as the seasons and holidays come around.
-3236	More measurements
-3237	More of the app is in Spanish (sleep, privacy, monthly report, settings search and more), and “Entrenar” fits in the bottom bar with the largest text.
-3238	More of the app is in Spanish, including all of What’s new.
-3239	More of the app is in Spanish, including the newest recipes with their steps and ingredients.
-3240	More on this page
-3241	More private, by default
-3242	More reminders
-3243	More servings
-3244	More sounds
-3246	More symptoms
-3248	More timing connections
-3249	More ways to eat
-3250	More: {x}
-3251	Morning Classic
-3252	Morning daylight
-3253	Morning of
-3254	Morning wake-up yoga
-3255	Morning workouts come with better afternoon energy ({x} vs {x}).
-3256	Morning workouts haven’t changed your afternoon energy so far.
-3257	Most recent night
-3258	Most restless around {x}.
-3259	Most times you wanted to eat without being very hungry, you felt {x} ({x} of {x}).
-3260	Mostly plants, fish and eggs. Meat or chicken a few times a week.
-3261	Mostly sitting, little exercise
-3262	Mostly water, which will pass
-3263	Motivation that lasts
-3265	Mountain pose
-3266	Mountain stream
-3267	Move Dewey anywhere
-3268	Move breaks
-3270	Move down
-3271	Move food to another day
-3272	Move in the morning
-3273	Move selected foods to
-3274	Move selected foods to this date
-3275	Move several foods at once
-3276	Move slowly and never into pain. Skip any pose that bothers your back, and check with a doctor if you have an injury.
-3277	Move slowly and with control. If you have to swing or rush, go a little easier.
-3278	Move to…
-3279	Move up
-3280	Move up to Phase {x}
-3281	Move {x} back to the top right
-3282	Move {x} days in a row (a workout, yoga or a walk each day)
-3283	Move {x} down
-3284	Move {x} tab left
-3285	Move {x} tab right
-3286	Move {x} to
-3287	Move {x} to another meal
-3288	Move {x} up
-3289	Moved meal
-3290	Moved to
-3291	Moved up to
-3292	Moved {x} food to {x}
-3293	Moved {x} foods to {x}
-3294	Moved {x} food{x} to {x}
-3295	Movement breaks
-3296	Movement through the night
-3297	Moves logged 💪
-3298	Moving your body weight against gravity builds strength.
-3299	Mozzarella Sticks
-3300	Mr. D's Coleslaw
-3301	Mr. D's Fried Chicken
-3302	Mr. D’s Chicken Sandwich
-3303	Mr. D’s Spicy Chicken Sandwich
-3305	Much more of the app is in Spanish now: the Home header, level names, tips with bold words, restaurant dishes and hundreds of smaller bits.
-3307	Muscle aches
-3308	Muscle changes with age
-3309	Muscle cramps
-3310	Muscle map, strength progress and records
-3311	Muscle recovery: what’s ready to train
-3312	Muscles adapt to what you ask of them. To keep improving, you slowly ask a bit more.
-3313	Muscles and joints
-3314	Muscles usually need {n} to {n} days after a hard session. Sleep and food help them bounce back.
-3315	Muscles worked this week
-3316	Mushroom ring
-3317	My Littlespring friend card
-3318	My friend card
-3319	My friend will judge me if I skip
-3320	My meditation mix
-3321	My period started today
-3322	My pick for you: {x}.
-3323	My routine
-3324	My routines
-3325	My sleep sounds mix
-3326	My sounds mix
-3327	N or +
-3330	NEW BADGE
-3339	NY Strip
-3341	Name <b>{n}</b> things you can see.
-3342	Name it
-3343	Name it to tame it
-3344	Name on my card
-3345	Name removed
-3346	Name this mix
-3347	Name this moment
-3348	Naming a feeling engages the thinking part of the brain, which seems to calm the alarm a little. That’s part of why talking or journaling helps.
-3349	Napping all afternoon
-3350	Natalie's Orange Juice
-3353	Nature and night
-3354	Neck & upper back
-3355	Neck pain
-3356	Neck side stretch
-3357	Need help?
-3358	Needs at least {n} check-ins on each side of a comparison. Keep logging and this fills in.
-3359	Needs two days of steps
-3360	Needs two or more
-3361	Neither is wrong
-3362	Nesquik Milk
-3363	Net carbs
-3364	Net carbs limit (g)
-3365	Neutral-grip dumbbell press
-3366	Neutral-grip pressing and hamstring work. Easy on shoulders and back.
-3367	Never feel a craving again
-3368	Never, if you walk
-3369	New Credits and data sources page in Me › About, listing where the food data, weather, sounds, fonts and code come from.
-3371	New Year
-3372	New areas open as you make progress.
-3373	New art
-3374	New art and credits
-3375	New art everywhere
-3376	New art for big screens: painted side scenes for every area in all four seasons, a wider Home scene, and a widescreen night screen.
-3377	New badge
-3378	New badge:
-3379	New badges for experiments, night mode, a steady sleep schedule, emotion words, afternoon energy, therapy notes and friends. There’s no badge for fasting: Littlespring doesn’t reward eating less.
-3380	New best
-3381	New connections: how steps and workouts affect that night’s sleep, late caffeine and waking up, and your energy after short nights.
-3383	New exercise
-3384	New exercise animations
-3385	New features and a new Android app
-3386	New fine-grained token ›
-3387	New garden art: discovery, moonflower and friendship flower beds (with snowy versions), friendship plants that grow in four stages, a visiting friend and a happy water drop.
-3388	New habit
-3389	New here? Sprig can show you around first.
-3390	New in Me › Goals: let Littlespring adjust your calorie target each week from your food log and weight trend. Off unless you turn it on.
+2948	Log two nights to see a trend
+2949	Log two or more weights to see a trend
+2950	Log walks automatically
+2951	Log water
+2952	Log weight
+2953	Log what hurts and I’ll adjust your workouts.
+2954	Log what hurts and I’ll go easier on it in your workouts.
+2955	Log your first walk
+2956	Log your first weigh-in
+2957	Log your meals
+2958	Log your mood {x} times in total
+2959	Log your period and symptoms, see when the next one is likely and how it affects your sleep and mood. Adds a Cycle tab in Body.
+2960	Log your sleep here, or let the phone notice it for you.
+2961	Log your sleep on {x} nights in total
+2962	Log your waist twice to see a trend
+2963	Log your walk here. Even a few minutes counts.
+2964	Log your weight
+2965	Log your weight and goal weight
+2966	Log your weight first
+2967	Log your weight to start tracking.
+2968	Log {n} nights of sleep
+2969	Log {n} serving eaten today
+2970	Log {x} checkups
+2971	Log {x} different foods
+2972	Log {x} glasses of water in total
+2973	Log {x} symptoms
+2974	Log {x} vital signs
+2975	Log {x} waist measurements
+2976	Log {x} walks in total
+2977	Log {x} weigh-ins in total
+2978	Logged by voice
+2979	Logged something on the wrong day? Tick it in the food log, then Move to → Another day (a day from the last week, or any date). Undo works too
+2980	Logged today: {x} {x}
+2981	Logged! Knowing what you eat is half the work.
+2982	Logged. Keeping track helps you and your doctor.
+2983	Logged. The trend matters more than any single day.
+2984	Logged. Your patterns get clearer every time.
+2985	Logging sleep shows how it affects your mood and workouts.
+2986	Logs how you feel today. Over time it shows what lines up with your better days.
+2987	Long nights on your usual schedule averaged a mood of {x}.
+2989	Long-press your home screen → Widgets → Littlespring. Choose habits and Quick bar buttons in Me → Settings → Home-screen widgets.
+2990	Longer static stretches fit well after a workout or as their own session to improve flexibility over time.
+2991	Look at that shine: your {x} for personal records!
+2992	Look at the menu before you go. Start with a salad or soup. Share a dessert. Restaurant portions are often big, so a to-go box is your friend.
+2993	Look at today’s food log. Did each meal have a protein? Try adding one to the meal that didn’t.
+2995	Look how much we’ve grown!
+2996	Look over your skin for new or changing spots
+2997	Look, it’s your “{x}” badge! That one took work.
+2998	Lose about {n} kg a week
+2999	Lose about {n} lb a week
+3000	Lose about {n}½ lb a week
+3001	Lose about ½ lb a week
+3002	Lose fat and tone up
+3003	Lose some weight
+3004	Losing fat while building muscle: keep protein high at every meal and do strength moves {n} or {n} times a week.
+3005	Losing weight and building muscle work well together: a smaller calorie cut, plenty of protein and strength moves.
+3006	Lotus flowers
+3007	Love,
+3008	Low appetite
+3009	Low bowl hum for sleep
+3010	Low carb
+3011	Low carb and decent protein.
+3012	Low energy
+3013	Low lunge
+3014	Low mood
+3015	Low on fuel. A glass of water and a few minutes of daylight help more than you’d think.
+3016	Low sugar
+3017	Low-impact moves that keep the heart rate up.
+3018	Lower Body & Core
+3019	Lower Body Express
+3020	Lower back
+3021	Lower carb
+3022	Lower opposite arm and leg slowly. Lower back stays gently pressed to the floor.
+3023	Lower the weight and use full control
+3024	Lucky clovers
+3026	Lunar New Year
+3027	Lying hamstring stretch
+3028	Lying triceps extension
+3029	M's Chicken Tenders
+3030	MB of
+3032	MY WEEK ·
+3033	Mac & Cheese
+3034	Mac & Cheese, Large
+3035	Mac & Cheese, Small
+3036	Mac and cheese
+3037	Machines and dumbbells for the upper body.
+3038	Made for Littlespring
+3039	Made for Littlespring.
+3040	Made for big screens
+3041	Made with Littlespring from my own logs. Not medical advice.
+3042	Maintenance mode (after you reach your goal)
+3043	Maintenance mode is on
+3044	Maintenance mode: once your average reaches your goal weight, Littlespring offers a comfortable range to stay in, shows where you are in it, and suggests a calorie target to keep you steady. Before that, the goal date card shows how far along you are.
+3045	Make a private repository.
+3046	Make a token just for it.
+3047	Make grocery list
+3048	Make it a salad or protein bowl: about {n} kcal.
+3049	Make it easy
+3050	Make it gentler
+3051	Make it my goal
+3052	Make today gentler
+3053	Makes a backup of all your data now.
+3054	Makes all text bigger or smaller.
+3055	Making meditation a habit
+3056	Manage meals
+3057	Manage my mixes
+3058	Mandarin Crunch Salad
+3059	Manhattan sign
+3060	Many people think being hard on themselves keeps them on track. Research suggests the opposite.
+3061	Maple syrup
+3062	Marathon sign
+3063	Marc's Chopped Salad
+3064	March in place
+3065	Margherita Pizza
+3066	Margherita pizza ({n} slices)
+3067	Marinara sauce
+3068	Mark a rest, sick or injured day. Your streaks keep going and the workout nudge stays quiet.
+3069	Mark eaten
+3070	Mark it done in Littlespring and save any records you got.
+3071	Mark it so your streaks keep going and Littlespring doesn’t nudge you.
+3072	Mark set {x} done
+3073	Mark {x} eaten
+3074	Mark {x} medicine or supplement doses as taken
+3075	Marked done: {x}. Next one is worked out for you.
+3076	Marks this set as done and starts the rest timer.
+3077	Masala Fries
+3078	Massaman Curry with Beef
+3079	Master planner
+3080	Match my weather
+3081	Match {x}
+3082	Matcha Latte
+3083	Matchstick Crisps
+3084	Maydan’s Fattoush Salad
+3085	McDonald’s Big Mac
+3086	McDonald’s Egg McMuffin
+3087	Me
+3088	Me → About
+3089	Me → About → Credits and data sources.
+3090	Me → Monthly report, and the Connections card on Home.
+3091	Me → Monthly report.
+3092	Me → Settings → About and sharing.
+3093	Me → Settings → Appearance and layout → Arrange tabs.
+3094	Me → Settings → Appearance and layout → Big screens and music, or the music button in the top bar on a computer.
+3095	Me → Settings → Appearance and layout → Big screens and music.
+3096	Me → Settings → Appearance and layout → What are you interested in?
+3097	Me → Settings → Appearance and layout.
+3098	Me → Settings → Goals and calories → Adjust my calorie target each week.
+3099	Me → Settings → Goals and calories.
+3100	Me → Settings → Language.
+3101	Me → Settings → Progress.
+3102	Me → Settings → Reminders.
+3103	Me → Settings → Sync with your other devices.
+3104	Me → Settings → Your data.
+3105	Me → Sprig’s garden
+3106	Me → Sprig’s garden → Friends → Challenges.
+3107	Me → Sprig’s garden → Friends.
+3108	Me → Sprig’s garden.
+3109	Me → What’s new lists every update.
+3110	Me → Your data → Backup → Lock your backups.
+3111	Me → “Using Littlespring on iPhone” explains what’s different there. Features Apple doesn’t allow, like vibrations and automatic backups, are greyed out with a note instead of removed.
+3112	Me: settings, Sprig’s garden, your monthly report and Help.
+3113	Meadow at night
+3114	Meal name, e.g. Usual breakfast
+3115	Meal note saved
+3116	Meal notes from the widget
+3117	Meal notes from your home screen
+3118	Meal plan
+3119	Meal plan rows give the meal name the full width, with its buttons on one line below.
+3120	Meal plan: Re-plan now gives you new meals each time, and ↻ swaps one meal.
+3121	Meal planner
+3122	Meal planning
+3123	Meal planning grows up
+3124	Meal plans
+3125	Meal plans, recipes and a grocery list
+3126	Meal plans, recipes and groceries
+3127	Meal prep
+3128	Meal prep ·
+3129	Meal removed
+3130	Meals with friends and family are good for you. They also change how much we eat.
+3131	Meals with people we like last longer, and eating more feels normal in company. It’s an old, very human habit.
+3132	Measure relaxed, at the widest point, on the same side each time. Every {n} to {n} weeks is plenty. Body fat % from a scale or a caliper works.
+3133	Measure up
+3134	Measure your waist at belly-button height, relaxed, about once a week.
+3135	Measurements and cycle tracking
+3136	Meat & fish
+3137	Meat Lovers Pizza
+3138	Meatballs in Sauce
+3139	Media button:
+3140	Media player needs the newest Android app:
+3141	Medical records (encrypted)
+3142	Medical records: open a record with a PDF or photo of your blood work and tap Read this record. Littlespring reads it right on your phone, finds cholesterol, A1C, glucose, vitamin D, thyroid, iron and B12, and lets you check the numbers before adding them to Lab results.
+3143	Medicine changes
+3144	Medicines and supplements
+3145	Medicines:
+3146	Meditate has its own sound mixer: mix bowls, calm tones and nature sounds, each with its own volume, plus ready-made meditation mixes.
+3147	Meditate or do a quick breathing break
+3148	Meditate {n} days
+3149	Meditate {n} times
+3150	Meditate {x} minutes in total
+3151	Meditation and breathing sessions you finish.
+3152	Meditation and mindfulness
+3153	Meditation and yoga can play your mix in the background. Body → Sleep has a shortcut to sleep sounds.
+3154	Meditation and yoga teacher
+3155	Meditation is a set of practices for training attention. Mindfulness means paying attention to the present moment without judging it.
+3156	Meditation isn’t about emptying your mind. Let’s clear up what it actually is.
+3157	Meditation sessions
+3158	Meditation sounds, breathing and counting voice
+3159	Meditation sounds, separate from sleep
+3160	Meditation ·
+3161	Mediterranean Fries
+3162	Medium flow
+3163	Meds and checkups
+3164	Meds taken
+3165	Meds, checkups and emergency card
+3166	Meet Dewey
+3167	Meet Sprig
+3168	Metric (kg, cm)
+3169	Metric: kg, cm, km
+3170	Mexican Fries
+3171	Mexican chicken tacos ({n} corn tortillas)
+3172	Microphone is off for Littlespring
+3173	Microphone is off, so only movement is tracked
+3174	Middle Eastern
+3176	Mighty oak
+3177	Mild thirst can feel like tiredness or a snack craving. A glass of water first is an easy check.
+3178	Mind and psychology
+3179	Mind and quick add
+3180	Mind on track.
+3181	Mind tab with meditation, mood and gratitude
+3182	Mind › Mood has a Year in Pixels: every day of the year colored by mood, energy, sleep or movement.
+3183	Mind → Gratitude.
+3184	Mind → Habits. Add your own at the bottom.
+3185	Mind → Journal.
+3186	Mind → Meditate
+3187	Mind → Meditate.
+3188	Mind → Mood
+3189	Mind → Mood → Help right now.
+3190	Mind → Mood → Year in pixels.
+3191	Mind → Mood, from noon.
+3192	Mind → Mood, or on Home.
+3193	Mind → Mood: tap your mood, then pick a word that fits.
+3194	Mind → Therapy.
+3195	Mind, mood and habits
+3196	Mind: meditation, mood, gratitude, habits and journal.
+3197	Mindful minutes done. Well done for making the time.
+3198	Minutes of meditation
+3199	Minutes walked
+3200	Miso Avocado Bowl
+3201	Miso Soup
+3202	Missed a day? Just do the next one. ·
+3203	Missed a day? Just pick up the next one. Streak shields have your back.
+3204	Missing a day is fine
+3205	Missing one opportunity didn’t really affect the habit forming. What mattered was coming back to it.
+3206	Mix deleted
+3207	Mix it up
+3208	Mix name
+3209	Mixed berries
+3210	Mixed greens
+3211	Mmm… five more minutes…
+3212	Mm… the stars are out…
+3213	Mm… your {x}… I love it… zzz…
+3214	Moderate effort
+3215	Moderate: {n}–{n} workouts a week
+3216	Moisturize your hands
+3217	Month strong
+3218	Monthly backup.
+3219	Monthly report
+3220	Mood and energy check-ins, weigh-ins and symptoms now record the time, and each food has a Time eaten you can change.
+3221	Mood check-in
+3222	Mood check-ins, journal notes, gratitude, meditation, habits
+3223	Mood set to {n} of {n}
+3224	Mood swings
+3225	Mood {x} of {n}
+3226	Mood, journal and gratitude
+3227	Moodist sound library · Pixabay Content License or CC0
+3228	More Spanish: the weekly check-in, the week in review, all Connections and a food’s details.
+3229	More broken sleep
+3230	More caffeine
+3231	More can be okay
+3232	More details
+3233	More effort to improve
+3234	More energy and fitness
+3235	More food, fewer calories
+3236	More help
+3237	More looks unlock as the seasons and holidays come around.
+3238	More measurements
+3239	More of the app is in Spanish (sleep, privacy, monthly report, settings search and more), and “Entrenar” fits in the bottom bar with the largest text.
+3240	More of the app is in Spanish, including all of What’s new.
+3241	More of the app is in Spanish, including the newest recipes with their steps and ingredients.
+3242	More on this page
+3243	More private, by default
+3244	More reminders
+3245	More servings
+3246	More sounds
+3248	More symptoms
+3250	More timing connections
+3251	More ways to eat
+3252	More: {x}
+3253	Morning Classic
+3254	Morning daylight
+3255	Morning of
+3256	Morning wake-up yoga
+3257	Morning workouts come with better afternoon energy ({x} vs {x}).
+3258	Morning workouts haven’t changed your afternoon energy so far.
+3259	Most recent night
+3260	Most restless around {x}.
+3261	Most times you wanted to eat without being very hungry, you felt {x} ({x} of {x}).
+3262	Mostly plants, fish and eggs. Meat or chicken a few times a week.
+3263	Mostly sitting, little exercise
+3264	Mostly water, which will pass
+3265	Motivation that lasts
+3267	Mountain pose
+3268	Mountain stream
+3269	Move Dewey anywhere
+3270	Move breaks
+3272	Move down
+3273	Move food to another day
+3274	Move in the morning
+3275	Move selected foods to
+3276	Move selected foods to this date
+3277	Move several foods at once
+3278	Move slowly and never into pain. Skip any pose that bothers your back, and check with a doctor if you have an injury.
+3279	Move slowly and with control. If you have to swing or rush, go a little easier.
+3280	Move to…
+3281	Move up
+3282	Move up to Phase {x}
+3283	Move {x} back to the top right
+3284	Move {x} days in a row (a workout, yoga or a walk each day)
+3285	Move {x} down
+3286	Move {x} tab left
+3287	Move {x} tab right
+3288	Move {x} to
+3289	Move {x} to another meal
+3290	Move {x} up
+3291	Moved meal
+3292	Moved to
+3293	Moved up to
+3294	Moved {x} food to {x}
+3295	Moved {x} foods to {x}
+3296	Moved {x} food{x} to {x}
+3297	Movement breaks
+3298	Movement through the night
+3299	Moves logged 💪
+3300	Moving your body weight against gravity builds strength.
+3301	Mozzarella Sticks
+3302	Mr. D's Coleslaw
+3303	Mr. D's Fried Chicken
+3304	Mr. D’s Chicken Sandwich
+3305	Mr. D’s Spicy Chicken Sandwich
+3307	Much more of the app is in Spanish now: the Home header, level names, tips with bold words, restaurant dishes and hundreds of smaller bits.
+3309	Muscle aches
+3310	Muscle changes with age
+3311	Muscle cramps
+3312	Muscle map, strength progress and records
+3313	Muscle recovery: what’s ready to train
+3314	Muscles adapt to what you ask of them. To keep improving, you slowly ask a bit more.
+3315	Muscles and joints
+3316	Muscles usually need {n} to {n} days after a hard session. Sleep and food help them bounce back.
+3317	Muscles worked this week
+3318	Mushroom ring
+3319	My Littlespring friend card
+3320	My friend card
+3321	My friend will judge me if I skip
+3322	My meditation mix
+3323	My period started today
+3324	My pick for you: {x}.
+3325	My routine
+3326	My routines
+3327	My sleep sounds mix
+3328	My sounds mix
+3329	N or +
+3332	NEW BADGE
+3341	NY Strip
+3343	Name <b>{n}</b> things you can see.
+3344	Name it
+3345	Name it to tame it
+3346	Name on my card
+3347	Name removed
+3348	Name this mix
+3349	Name this moment
+3350	Naming a feeling engages the thinking part of the brain, which seems to calm the alarm a little. That’s part of why talking or journaling helps.
+3351	Napping all afternoon
+3352	Natalie's Orange Juice
+3355	Nature and night
+3356	Neck & upper back
+3357	Neck pain
+3358	Neck side stretch
+3359	Need help?
+3360	Needs at least {n} check-ins on each side of a comparison. Keep logging and this fills in.
+3361	Needs two days of steps
+3362	Needs two or more
+3363	Neither is wrong
+3364	Nesquik Milk
+3365	Net carbs
+3366	Net carbs limit (g)
+3367	Neutral-grip dumbbell press
+3368	Neutral-grip pressing and hamstring work. Easy on shoulders and back.
+3369	Never feel a craving again
+3370	Never, if you walk
+3371	New Credits and data sources page in Me › About, listing where the food data, weather, sounds, fonts and code come from.
+3373	New Year
+3374	New areas open as you make progress.
+3375	New art
+3376	New art and credits
+3377	New art everywhere
+3378	New art for big screens: painted side scenes for every area in all four seasons, a wider Home scene, and a widescreen night screen.
+3379	New badge
+3380	New badge:
+3381	New badges for experiments, night mode, a steady sleep schedule, emotion words, afternoon energy, therapy notes and friends. There’s no badge for fasting: Littlespring doesn’t reward eating less.
+3382	New best
+3383	New connections: how steps and workouts affect that night’s sleep, late caffeine and waking up, and your energy after short nights.
+3385	New exercise
+3386	New exercise animations
+3387	New features and a new Android app
+3388	New fine-grained token ›
