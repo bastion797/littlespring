@@ -2,9 +2,9 @@
    Every outside source of data, sound, type and code the app uses, with its license. Keep CREDITS.md in step. */
 const CREDITS=[
  ['🍎','Food data',[
-  ['USDA FoodData Central','Ingredients and everyday dishes (SR Legacy and FNDDS). Public domain.','https://fdc.nal.usda.gov'],
+  ['USDA FoodData Central','Ingredients and everyday dishes (SR Legacy and FNDDS), and over 360,000 US grocery products (Branded Foods). Public domain.','https://fdc.nal.usda.gov'],
   ['Open Food Facts','Packaged foods, barcode scans and the online food search. Database under the Open Database License (ODbL), contents under the Database Contents License (DbCL).','https://world.openfoodfacts.org'],
-  ['FatSecret','Nutrition for chain restaurants and store brands, from FatSecret’s public brand pages.','https://www.fatsecret.com'],
+  ['FatSecret','Nutrition for chain restaurants, from FatSecret’s public brand pages.','https://www.fatsecret.com'],
   ['Wonder','Restaurant menus and dish names from Wonder. Calories and protein for these dishes are Littlespring’s estimates, not Wonder’s.','https://www.wonder.com'],
   ['Restaurant and brand names','Belong to their owners. Littlespring isn’t connected with or endorsed by them.',''],
   ['Recipes and grocery prices','Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.','']]],

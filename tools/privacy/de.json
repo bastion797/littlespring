@@ -34,7 +34,7 @@
  ["h2", "Was dein Gerät verlässt, und wann"],
  ["p", "Nur das Folgende, und nur, wenn du die Funktion nutzt:"],
  ["ul", [
-  "<b>Lebensmittelsuche und Barcodes</b>: Die Wörter, nach denen du suchst, die Barcode-Nummer und der Laden, falls du einen wählst, gehen an Open Food Facts, eine freie öffentliche Lebensmitteldatenbank. Nichts über dich wird gesendet.",
+  "<b>Lebensmittelsuche und Barcodes</b>: Die Wörter, nach denen du suchst, die Barcode-Nummer, der Laden, falls du einen wählst, und die Sprache der App gehen an Open Food Facts, eine freie öffentliche Lebensmitteldatenbank. Die USDA-Liste mit US-Supermarktprodukten kommt in kleinen Teilen von der eigenen Website von Littlespring; die Dateinamen zeigen nur die ersten Buchstaben deiner Wörter. Nichts über dich wird gesendet.",
   "<b>Wetter</b> (nur mit eingeschaltetem „An mein Wetter anpassen“): Dein Standort, auf etwa 10 km gerundet, geht für die Vorhersage an Open-Meteo, etwa einmal pro Stunde. Schalte es im Garten aus.",
   "<b>Sprache</b>: „Private Spracheingabe“ wandelt Sprache auf deinem Handy in Text um, also verlässt nichts, was du sagst, dein Handy. Wenn dein Handy das nicht kann, bleibt die Spracheingabe aus, außer du schaltest die Online-Spracheingabe in den Einstellungen ein. Dann übernimmt das der Sprachdienst deines Handys (Google auf Android) oder dein Browser.",
   "<b>Synchronisierung</b> (optional): Deine Daten werden auf deinem Gerät mit deiner Passphrase verschlüsselt (AES-256), bevor sie in einem privaten GitHub-Repository gespeichert werden, das dir gehört. GitHub und wir sehen immer nur unlesbare Daten.",

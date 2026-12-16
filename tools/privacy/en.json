@@ -34,7 +34,7 @@
  ["h2", "What leaves your device, and when"],
  ["p", "Only these, and only when you use the feature:"],
  ["ul", [
-  "<b>Food search and barcodes</b>: the words you search, the barcode number, and the store if you pick one, go to Open Food Facts, a free public food database. Nothing about you is sent.",
+  "<b>Food search and barcodes</b>: the words you search, the barcode number, the store if you pick one, and the app’s language go to Open Food Facts, a free public food database. The USDA list of US grocery products comes in small pieces from Littlespring’s own website; the file names show only the first letters of your words. Nothing about you is sent.",
   "<b>Weather</b> (only with “Match my weather” on): your location, rounded to about 10 km, goes to Open-Meteo for the forecast, about once an hour. Turn it off in the garden.",
   "<b>Voice</b>: “Private voice” turns speech into text on your phone, so nothing you say leaves it. If your phone can't do that, voice stays off unless you turn on online voice in Settings. Then your phone's speech service (Google on Android) or your browser handles it.",
   "<b>Sync</b> (optional): your data is encrypted on your device with your passphrase (AES-256) before it's saved to a private GitHub repository that you own. GitHub and we only ever see scrambled data.",

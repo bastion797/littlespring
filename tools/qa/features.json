@@ -681,6 +681,19 @@
             "privacy": "none: stores only the on/off and volume settings",
             "feeds": "none: sound only",
             "art": "none: no pictures"
+        },
+        {
+            "name": "US grocery products (USDA)",
+            "files": [
+                "js/usda.js"
+            ],
+            "help": [
+                "US grocery products"
+            ],
+            "badges": "none: logging food already earns badges",
+            "privacy": "none: stores nothing new; products you log go into the Food log row and your saved foods",
+            "feeds": "none: logged products feed Connections through the food log",
+            "art": "reuses: the food search list, no new pictures"
         }
     ],
     "base": [

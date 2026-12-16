@@ -6,8 +6,9 @@ The same list is in the app under **Me › About › Credits and data sources** 
 | Source | Used for | License |
 |---|---|---|
 | [USDA FoodData Central](https://fdc.nal.usda.gov) (SR Legacy, FNDDS) | Ingredients and everyday dishes (data/ingredients.js, data/dishes.js) | Public domain |
+| [USDA FoodData Central](https://fdc.nal.usda.gov) (Branded Foods, Oct 2026) | US grocery products and their barcodes (data/usda/, built by tools/food/usda_branded_*.py) | Public domain |
 | [Open Food Facts](https://world.openfoodfacts.org) | Packaged foods, barcode scans, online search (live API, one call per user search or scan) | ODbL (database), DbCL (contents) |
-| [FatSecret](https://www.fatsecret.com) brand pages | Chain restaurant and store-brand nutrition (data/brands.js) | FatSecret's terms; see note below |
+| [FatSecret](https://www.fatsecret.com) brand pages | Chain restaurant nutrition (data/brands.js) | FatSecret's terms; see note below |
 | [Wonder](https://www.wonder.com) | Restaurant menus and dish names (js/wonder2.js); nutrition is Littlespring's estimate | Wonder's terms |
 | Littlespring | Recipes (data/recipes*.js), grocery price estimates (data/prices.js) | Own work; nutrition estimated from USDA data |
 

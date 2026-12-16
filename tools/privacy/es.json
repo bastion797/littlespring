@@ -34,7 +34,7 @@
  ["h2", "Lo que sale de tu dispositivo, y cuándo"],
  ["p", "Solo esto, y solo cuando usas la función:"],
  ["ul", [
-  "<b>Búsqueda de alimentos y códigos de barras</b>: las palabras que buscas, el número del código de barras y la tienda, si eliges una, van a Open Food Facts, una base de datos de alimentos pública y gratuita. No se envía nada sobre ti.",
+  "<b>Búsqueda de alimentos y códigos de barras</b>: las palabras que buscas, el número del código de barras, la tienda si eliges una y el idioma de la app van a Open Food Facts, una base de datos de alimentos pública y gratuita. La lista del USDA de productos de supermercado de EE. UU. llega en pedazos pequeños desde el propio sitio web de Littlespring; los nombres de los archivos solo muestran las primeras letras de tus palabras. No se envía nada sobre ti.",
   "<b>Clima</b> (solo con “Igualar mi clima” activado): tu ubicación, redondeada a unos 10 km, va a Open-Meteo para el pronóstico, más o menos una vez por hora. Desactívalo en el jardín.",
   "<b>Voz</b>: la “Voz privada” convierte lo que dices en texto en tu teléfono, así que nada de lo que dices sale de él. Si tu teléfono no puede hacerlo, la voz queda apagada a menos que actives la voz en línea en Ajustes. En ese caso, se encarga el servicio de voz de tu teléfono (Google en Android) o tu navegador.",
   "<b>Sincronización</b> (opcional): tus datos se cifran en tu dispositivo con tu frase de acceso (AES-256) antes de guardarse en un repositorio privado de GitHub que es tuyo. GitHub y nosotros solo vemos datos revueltos.",

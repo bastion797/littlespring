@@ -709,7 +709,7 @@ function stopScan(){clearTimeout(scanTm);if(scanStream){scanStream.getTracks().f
 function closeScan(){stopScan();$('#scan').hidden=true}
 async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)return;$('#scanS').textContent='Looking up '+code+'…';$('#scanR').innerHTML='';
  try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,serving_size,serving_quantity');const j=await r.json();
-  if(!j||j.status!==1||!j.product){$('#scanS').textContent='That barcode isn’t in the food database. Add it by hand instead.';return}
+  if(!j||j.status!==1||!j.product){if(await scanUsda(code))return;$('#scanS').textContent='That barcode isn’t in the food database. Add it by hand instead.';return}
   const p=j.product,n=p.nutriments||{},sq=+p.serving_quantity||null;
   const k100=n['energy-kcal_100g']!=null?+n['energy-kcal_100g']:n['energy_100g']!=null?n['energy_100g']/4.184:null,p100=n['proteins_100g']!=null?+n['proteins_100g']:null;
   const nut100=['carbohydrates_100g','sugars_100g','fat_100g','fiber_100g','sodium_100g'].map(x=>n[x]!=null&&isFinite(+n[x])?+n[x]:null);if(nut100[0]!=null&&nut100[3]!=null)nut100[0]=Math.max(0,nut100[0]-nut100[3]);if(nut100[4]!=null)nut100[4]*=1000;
@@ -717,7 +717,9 @@ async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)ret
   const name=[p.product_name,p.brands&&String(p.brands).split(',')[0]].filter(Boolean).join(' · ')||'Scanned food';
   scanItem=ks!=null?{name,per:'serving',k:ks,p:ps,ss:p.serving_size||'',nm:sq?sq/100:null}:{name,per:'100g',k:k100,p:p100,ss:'',nm:1};scanItem.n100=nut100.concat([caffRule(name,100)]);
   if(scanItem.k==null){$('#scanS').textContent='Found '+name+', but it has no calorie info. Add it by hand.';return}
-  $('#scanS').textContent='';renderScan()}catch(e){$('#scanS').textContent='Couldn’t reach the food database. Check your connection and try again.'}}
+  $('#scanS').textContent='';renderScan()}catch(e){if(await scanUsda(code))return;$('#scanS').textContent='Couldn’t reach the food database. Check your connection and try again.'}}
+// 14.6: a barcode Open Food Facts doesn’t have (or can’t be reached for) may be in the USDA list of US grocery products
+async function scanUsda(code){try{const u=typeof usdaBarcode==='function'?await usdaBarcode(code):null;if(!u)return false;scanItem=u;$('#scanS').textContent='';renderScan();return true}catch(e){return false}}
 function renderScan(){const s=scanItem;$('#scanR').innerHTML=`<div class="card" style="box-shadow:none;background:var(--page)"><b>${esc(s.name)}</b>
  <p class="lab" style="margin:4px 0 8px">Per ${s.per==='serving'?'serving'+(s.ss?' ('+esc(s.ss)+')':''):'100 g'}: ${Math.round(s.k)} kcal · ${s.p!=null?Math.round(s.p*10)/10+' g protein':'protein unknown'}</p>
  <label class="f"><span>How much? (${s.per==='serving'?'servings':'× 100 g'})</span><input id="scanQ" inputmode="decimal" value="1"></label><button class="pri wide" id="scanAdd">Add to food log</button></div>`;
@@ -1611,11 +1613,11 @@ function foodScore1(n,i,q,ws){if(/[\u3040-\u30ff\u3400-\u9fff]/.test(q))return w
  if(!ws.every(w=>T.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.replace(/e?s$/,''))))))return ws.every(w=>n.includes(w))?6+n.length/100:99;
  return(i<NFOOD0?0:1.5)+(n.startsWith(q)?0:.8)+(FOODODD.test(n)?.6:0)+n.length/60}
 function foodResults(q){q=String(q||'').trim().toLowerCase();if(typeof fold==='function')q=fold(q);if(!q)return '';const ws=q.split(/[\s,]+/).filter(Boolean);
- const qa=aliasQ(q),wa=qa?qa.split(/[\s,]+/).filter(Boolean):null,OR=new Set(offRes||[]);
+ const qa=aliasQ(q),wa=qa?qa.split(/[\s,]+/).filter(Boolean):null,OR=new Set((offRes||[]).concat(usdaRes||[]));
  const L=FOODS.map((f,i)=>({f,i,sc:Math.min(foodScore(f,i,q,ws),qa?foodScore(f,i,qa,wa):99)})).filter(x=>x.sc<99&&!OR.has(x.i)&&!foodHidden(x.f[0])).sort((a,b)=>a.sc-b.sc).slice(0,12);
- const more=q.length>=3?offHTML()+offStoreHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words, the store you pick and the app’s language are sent.</p>`:'';
- return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
-V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null;$('#fdres').innerHTML=foodResults(ev.target.value);if(!window.THRIVE_FOODS2)loadBigFoods().then(()=>{const q=$('#fdq');if(q&&q.value)$('#fdres').innerHTML=foodResults(q.value)})}});
+ const more=q.length>=3?usdaHTML()+offHTML()+offStoreHTML()+`<button class="wide" data-act="offsearch" style="margin-top:10px">🌐 Search packaged foods online${offRes&&offRes.length?' again':''}</button><p class="lab" style="margin:4px 0 0">Brand-name products from Open Food Facts, a free public food database. Only your search words, the store you pick and the app’s language are sent.</p>`:'';
+ return L.length?L.map(({f,i})=>`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`).join('')+more:(offRes&&offRes.length||usdaRes&&usdaRes.length?'':'<p class="lab" style="margin:8px 0 0">Not in the list. Search online, or add it below with your own numbers.</p>')+more}
+V0.addEventListener('input',ev=>{if(ev.target.id==='fdq'){fdSel=null;offRes=null;if(typeof usdaRun==='function')usdaRun(ev.target.value);$('#fdres').innerHTML=foodResults(ev.target.value);if(!window.THRIVE_FOODS2)loadBigFoods().then(()=>{const q=$('#fdq');if(q&&q.value)$('#fdres').innerHTML=foodResults(q.value)})}});
 V0.addEventListener('change',ev=>{if(ev.target.id==='mdiet'){st.settings.diet=ev.target.value;save();render();toast(ev.target.value?'Auto-fill will plan meals that fit your way of eating':'Auto-fill will plan any meals')}});
 var fdSel=null,fdU=null,fdA=null;
 function fdEditor(f,i){const{U,def}=unitsFor(f);if(!fdU||!U.some(x=>x.u===fdU)){fdU=def.u;fdA=def.a}const c=unitCalc(f,fdU,fdA);
@@ -2228,6 +2230,43 @@ function rememberFood(f){if(!f||FOODS.indexOf(f)<NFOOD0)return;if(!(window.THRIV
 function loadMyFoods(){(st.myFoods||[]).forEach(f=>{if(!FOODS.some(y=>y[0]===f[0]))FOODS.push(f)})}
 V0.addEventListener('change',ev=>{if(ev.target.id!=='offstore')return;st.settings=st.settings||{};st.settings.offStore=ev.target.value;save();offRes=null;const r=$('#fdres');if(r){r.innerHTML=foodResults(($('#fdq')||{}).value);const o=$('#offstore');if(o)o.focus()}});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=offsearch]');if(!b)return;offSearch(($('#fdq')||{}).value)});
+
+;
+
+/* ---- js/usda.js ---- */
+/* Littlespring · US grocery products from the USDA (FoodData Central, Branded Foods, public domain).
+   About 366,000 products live on the app's own website in small files (data/usda/, built by tools/food/usda_branded_*.py).
+   Searching loads only the word files for your words and the few row files of the best matches, so nothing goes to
+   anyone else, and pieces you've already looked at work offline. Barcode scans use it when Open Food Facts has nothing. */
+var USDA_DIR='data/usda/',USDA_STOP=new Set(['and','with','the','of','in','a','an','or','for','to','on','by','w']);
+var usdaMetaP=null,usdaRes=null,usdaQ='',usdaTm=null,usdaSeq=0;const usdaFiles=new Map();
+var usdaFold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function usdaGet(f){if(!usdaFiles.has(f))usdaFiles.set(f,fetch(USDA_DIR+f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{usdaFiles.delete(f);throw e}));return usdaFiles.get(f)}
+function usdaMeta(){if(!usdaMetaP)usdaMetaP=usdaGet('meta.json').catch(e=>{usdaMetaP=null;throw e});return usdaMetaP}
+var usdaWords=q=>[...new Set(usdaFold(q).split(/[^a-z0-9]+/).filter(w=>w&&!USDA_STOP.has(w)&&(w.length>1||/^\d+$/.test(w))))];
+function usdaDec(s){const o=[];let p=-1;for(const x of s.split(',')){p+=parseInt(x,36)+1;o.push(p)}return o}
+// every row whose name has a word starting with w (exact: the word itself)
+async function usdaWord(M,w){const keys=M.keys.filter(k=>{const b=k.replace(/_$/,'');return k.endsWith('_')?b.startsWith(w):w.startsWith(b)||b.startsWith(w)});
+ if(!keys.length||keys.length>8)return null;const all=new Set(),exact=new Set();
+ for(const J of await Promise.all(keys.map(k=>usdaGet('i/'+k+'.json'))))for(const t in J)if(t.startsWith(w)){const ids=usdaDec(J[t]);ids.forEach(i=>all.add(i));if(t===w)ids.forEach(i=>exact.add(i))}
+ return{all,exact}}
+async function usdaRow(M,i){const R=await usdaGet('r/'+Math.floor(i/M.per)+'.json');const r=R[i%M.per];return r?[r[0],r[1],r[2],r[3],r[4],r[5],r[6]||[],r[7]]:null}
+// best matches: every word found; whole words before word starts; shorter names first (rows are stored shortest first)
+async function usdaSearch(q,n){const M=await usdaMeta(),W=usdaWords(q).filter(w=>w.length>=2||/^\d+$/.test(w));if(!W.length||!W.some(w=>w.length>=3))return[];
+ const L=(await Promise.all(W.map(w=>usdaWord(M,w)))).filter(Boolean);if(!L.length)return[];L.sort((a,b)=>a.all.size-b.all.size);
+ const C=[];for(const i of L[0].all)if(L.every(x=>x.all.has(i)))C.push([i,L.reduce((s,x)=>s+(x.exact.has(i)?1:0),0)]);
+ C.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);return(await Promise.all(C.slice(0,n||8).map(([i])=>usdaRow(M,i)))).filter(Boolean)}
+// put found products in the food list (once) and remember where, like the online search does
+function usdaAdd(rows){return rows.map(f=>{const k=f[0].toLowerCase();let i=FOODS.findIndex(y=>y[0].toLowerCase()===k);if(i<0){FOODS.push(f);i=FOODS.length-1}return i})}
+function usdaRun(q){clearTimeout(usdaTm);q=String(q||'').trim();if(q===usdaQ&&usdaRes)return;usdaRes=null;usdaQ=q;if(usdaWords(q).every(w=>w.length<3))return;
+ const my=++usdaSeq;usdaTm=setTimeout(async()=>{let rows=[];try{rows=await usdaSearch(q,8)}catch(e){}if(my!==usdaSeq)return;usdaRes=usdaAdd(rows);
+  const i=$('#fdq'),r=$('#fdres');if(i&&r&&i.value.trim()===q&&usdaRes.length)r.innerHTML=foodResults(i.value)},250)}
+function usdaHTML(){if(!usdaRes||!usdaRes.length)return'';return`<div class="lab" style="margin:10px 0 0">US grocery products (USDA) · check the label if it looks off</div>`+usdaRes.map(i=>{const f=FOODS[i];return`<div style="border-top:1px solid var(--line);padding:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f[0])}<br><span class="lab">${esc(typeof fU==='function'?fU(f[1]):f[1])}${f[5]&&!/^[\d.]+\s*g$/.test(f[1])?' ('+Math.round(f[5])+' g)':''} · ${esc(f[2])} kcal · ${esc(f[3])} g protein</span></span>${fdSel===i?'':`<button data-act="fdsel" data-i="${i}">Add</button>`}</div>${fdSel===i?fdEditor(f,i):''}</div>`}).join('')}
+// a barcode in the USDA list: the scan screen's item ({name, per, k, p, ss, nm, n100}), or null
+async function usdaBarcode(code){code=String(code||'').replace(/\D/g,'').replace(/^0+/,'');if(code.length<6)return null;
+ const M=await usdaMeta(),B=await usdaGet('b/'+code.slice(-3).padStart(3,'0')+'.json'),i=B[code];if(i==null)return null;const f=await usdaRow(M,i);if(!f)return null;
+ const g=f[5]||100,nut=(f[7]||[]).slice(0,5).map(v=>v==null?null:v*100/g);
+ return{name:f[0],per:'serving',k:f[2],p:f[3],ss:f[1]+(/^[\d.]+\s*g$/.test(f[1])?'':' ('+Math.round(g)+' g)'),nm:g/100,n100:nut.concat([caffRule(f[0],100)]),src:'usda'}}
 
 ;
 
@@ -4175,6 +4214,7 @@ var HELP=[
   ['Chain restaurants and grocery brands','Eat → Food log → Add food, then search, like “Big Mac” or “Trader Joe’s”.',{p:'food',say:'Search a dish or product with its brand. 70 chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.'}],
   ['Good-morning screen','Body → Sleep → Smart alarm and snoring → Start night mode.',{p:'body',say:'When the smart alarm rings and you open Littlespring, a good-morning screen shows. Tap I’m up to stop the alarm. Snooze is in the notification.'}],
   ['Credits and data sources','Me → About → Credits and data sources.',{p:'me',say:'Where Littlespring’s food data, weather, sounds, fonts and code come from, with their licenses.'}],
+  ['US grocery products','Eat → Food log → type a brand or product.',{p:'food',sel:'#fdq',say:'Type a brand or product, like <b>fairlife milk</b>. Matches from the USDA list of US grocery products show under your results, and barcode scans use it too.'}],
   ['Search one store','Eat → Food log → Add food → type a food → Store → Search packaged foods online.',{p:'food',say:'Pick a store like Trader Joe’s, Costco or Walmart to see only products sold there. Your choice is remembered.'}],
   ['Fasting timer','Eat → Food log, near the bottom. Start it now or from your last meal.',{p:'food',say:'Start the fasting timer after your last bite. You get a notification when you reach your goal.'}],
   ['Foods high in fiber or protein','Eat → Food log → “Find foods high in”.',{p:'food',sel:'.nfind',say:'Pick <b>Fiber</b> or <b>Protein</b> to see foods you already eat, and recipes, that are high in it.'}],
@@ -4720,6 +4760,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.6','2026-12-16','US grocery products',['Food search now finds over 360,000 US grocery products from the USDA’s public list, like fairlife milk or Great Value yogurt. They show under your results as you type, with the numbers from the label.','Barcode scans check the USDA list too when Open Food Facts doesn’t have the product.','The grocery-store brand products copied from another website are gone, since the USDA list covers them. Restaurant dishes are still here.']],
  ['14.5','2026-12-16','Food search in your language',['Searching packaged foods online now looks in your language first, so French, German, Spanish, Portuguese, Chinese and Japanese products are easier to find, and they show their name in your language when Open Food Facts has it','Picking a store like Lidl or Aldi no longer limits the online search to US products when the app isn’t in English']],
  ['14.4','2026-12-16','Clearer privacy',['A new, fuller privacy policy lists everything that ever leaves your phone, in all seven languages. Find it in Me › Your data and privacy.','A consumer health data notice for Washington, Nevada and Connecticut: your health data stays on your device and is never sold or shared.','Lab results and blood pressure use plainer words, like “Above the usual range”, instead of medical terms.','Getting ready for Google Play: the Play version will get its updates from the Play Store.']],
  ['14.3','2026-12-16','Height and typing fixes',['Setup: typing your height in feet and inches now saves the right height. Before, 5 ft 6 in could turn into 10 ft and give you far too many calories. If your calories looked high, check your height in Me › Goals and calories.','Me › Goals and calories: tapping the next box after typing keeps the keyboard up and your cursor in that box.','Portuguese: the Add button in Add food no longer gets squeezed next to Scan barcode.']],
@@ -5459,7 +5500,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.5',APP_NOTE='Food search in your language';
+var APP_VER='14.6',APP_NOTE='US grocery products';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7045,7 +7086,7 @@ var PRIV=[
  ['hub','👟','Steps and imported health data','Steps, heart rate and data from your phone or other apps',()=>Object.keys((st.hub||{}).steps||{}).length,o=>({hub:o.hub}),()=>{st.hub={steps:{},hr:{},src:{}}}],
  ['meals','🍳','Meal plans, recipes and groceries','Your plans, own recipes, grocery list, pantry and receipts',()=>(st.recipes||[]).length+Object.keys(st.mealPlan||{}).length+(st.grocery||[]).length,o=>({mealPlan:o.mealPlan,recipes:o.recipes,grocery:o.grocery,receipts:o.receipts,meals:o.meals}),()=>{st.mealPlan={};st.recipes=[];st.grocery=[];st.receipts=[];st.meals=[]}],
  ['garden','🌱','Garden, badges and goals','Garden items, badge history, goals with dates',()=>(st.settings.badgeLog||[]).length+goals2().length,o=>({garden:o.garden,goals2:o.goals2,badgeLog:o.settings&&o.settings.badgeLog}),()=>{st.garden={};st.goals2=[];st.settings.badgeLog=[];st.settings.badgesGot=[]}]];
-function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one, and the app’s language) is sent to Open Food Facts (a free public database). Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
+function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one, and the app’s language) is sent to Open Food Facts (a free public database). US grocery products come in small pieces from Littlespring’s own website. Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last 3 months used in Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
@@ -10044,9 +10085,9 @@ V0.addEventListener('submit',e=>{if(!e.target.classList.contains('hlw'))return;e
    Every outside source of data, sound, type and code the app uses, with its license. Keep CREDITS.md in step. */
 var CREDITS=[
  ['🍎','Food data',[
-  ['USDA FoodData Central','Ingredients and everyday dishes (SR Legacy and FNDDS). Public domain.','https://fdc.nal.usda.gov'],
+  ['USDA FoodData Central','Ingredients and everyday dishes (SR Legacy and FNDDS), and over 360,000 US grocery products (Branded Foods). Public domain.','https://fdc.nal.usda.gov'],
   ['Open Food Facts','Packaged foods, barcode scans and the online food search. Database under the Open Database License (ODbL), contents under the Database Contents License (DbCL).','https://world.openfoodfacts.org'],
-  ['FatSecret','Nutrition for chain restaurants and store brands, from FatSecret’s public brand pages.','https://www.fatsecret.com'],
+  ['FatSecret','Nutrition for chain restaurants, from FatSecret’s public brand pages.','https://www.fatsecret.com'],
   ['Wonder','Restaurant menus and dish names from Wonder. Calories and protein for these dishes are Littlespring’s estimates, not Wonder’s.','https://www.wonder.com'],
   ['Restaurant and brand names','Belong to their owners. Littlespring isn’t connected with or endorsed by them.',''],
   ['Recipes and grocery prices','Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.','']]],

@@ -1366,8 +1366,9 @@ def chain_foods(R, browser, base):
     R.sec('Chain restaurants and grocery brands (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
-    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS4&&FOODS.length>20000", timeout=30000)
-    R.check('chain and store-brand foods load with the big food lists', ev("FOODS.filter(f=>/ \\((McDonald's|Starbucks|Chipotle|Trader Joe's|Kirkland Signature|Goya)\\)$/.test(f[0])).length>500"))
+    ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS4&&FOODS.length>15000", timeout=30000)
+    R.check('chain foods load with the big food lists', ev("FOODS.filter(f=>/ \\((McDonald's|Starbucks|Chipotle)\\)$/.test(f[0])).length>300"))
+    R.check('14.6: the copied store-brand products are gone (US grocery products come from the USDA list now)', ev("window.THRIVE_FOODS4.every(r=>r[4]==='Other')&&!window.THRIVE_FOODS4.some(r=>/\\((Trader Joe's|Kirkland Signature|Goya|Safeway)\\)$/.test(r[0]))"))
     R.check('a Big Mac has McDonald’s numbers', ev("(()=>{const f=FOODS.find(x=>x[0]===\"Big Mac (McDonald's)\");return !!f&&f[2]>=540&&f[2]<=600&&f[3]>=24})()"))
     R.check('brand foods sort into grocery sections the list knows', ev("window.THRIVE_FOODS4.every(r=>SECS.includes(r[4]))"))
     ev("(()=>{const c=pkCfg();c.src='order';c.mood=['p'];c.diet=[];c.meal='d';c.mealAt=Date.now();c.fit=false})()")
@@ -1421,6 +1422,38 @@ def off_store(R, browser, base):
     R.check('no errors', not errs, errs); ctx.close()
 
 
+def usda_foods(R, browser, base):
+    """14.6: US grocery products from the USDA list: found while you type, loaded from the app's own site, logged like any food; barcode fallback."""
+    R.sec('US grocery products (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    hosts = []
+    pg.on('request', lambda r: hosts.append(r.url))
+    pg.route('**/world.openfoodfacts.org/**', lambda r: r.fulfill(status=200, content_type='application/json', body='{"status":0}'))
+    ev = pg.evaluate
+    ev("(()=>{const d=document.createElement('div');d.innerHTML='<input id=fdq><div id=fdres></div>';V0.appendChild(d)})()")
+    ev("(()=>{const q=document.getElementById('fdq');q.value='fairlife ultra filtered milk';q.dispatchEvent(new Event('input',{bubbles:true}))})()")
+    for _ in range(60):  # wait_for_function can't run here (the app's security policy blocks it)
+        if ev("/US grocery products/.test(document.getElementById('fdres').innerText)"):
+            break
+        pg.wait_for_timeout(250)
+    txt = ev("document.getElementById('fdres').innerText")
+    R.check('typing a brand shows matching US grocery products', 'US grocery products' in txt and 'fairlife' in txt.lower(), txt[:300])
+    R.check('only the app’s own files are fetched for it', all('/data/usda/' in u for u in hosts if 'usda' in u) and not any('nal.usda.gov' in u for u in hosts) and sum('/data/usda/' in u for u in hosts) < 20, len(hosts))
+    n0 = ev("st.food.length")
+    ev("(()=>{const b=[...document.querySelectorAll('#fdres [data-act=fdsel]')].find(x=>/fairlife/i.test(FOODS[+x.dataset.i][0]));b&&b.click()})()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('#fdres [data-act=fdadd]').click()"); pg.wait_for_timeout(300)
+    last = ev("st.food[st.food.length-1]||{}")
+    R.check('adding one logs it with its label numbers', ev("st.food.length") == n0 + 1 and 'fairlife' in last.get('n', '').lower() and last.get('k', 0) > 50, last)
+    R.check('a logged product is remembered for next time', ev("(st.myFoods||[]).some(f=>/fairlife/i.test(f[0]))"))
+    R.check('a search that matches nothing shows nothing from the list', ev("usdaSearch('zzqxv blorp').then(r=>r.length===0)"))
+    R.check('barcode lookup by number', ev("usdaBarcode('0078742351865').then(x=>!!x&&/Whole Milk \\(Great Value\\)/.test(x.name)&&x.k===149&&Math.abs(x.nm-2.4)<.01)"))
+    ev("(()=>{if(!document.getElementById('scanS')){const d=document.createElement('div');d.innerHTML='<div id=scanS></div><div id=scanR></div>';V0.appendChild(d)}})()")
+    ev("lookup('078742351865')"); pg.wait_for_timeout(1500)
+    R.check('a barcode Open Food Facts doesn’t have is found in the USDA list', ev("/Great Value/.test(document.getElementById('scanR').innerText)"), ev("document.getElementById('scanS').innerText"))
+    R.check('privacy says where grocery products come from', ev("/Littlespring’s own website/.test(privOut.toString())"))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
 def art_pack_13(R, browser, base):
     """12.79: art pack 13 pictures show up where they belong; credits page; wake-up screen."""
     R.sec('Art pack 13, credits and wake-up screen (phone)')
@@ -1466,8 +1499,8 @@ def food_dupes(R, browser, base):
     r = res('feta')
     R.check('“feta” shows Feta cheese, not also “Cheese, feta”', 'Feta cheese' in r and 'Cheese, feta<' not in r)
     R.check('an old log entry naming a removed duplicate still finds its numbers', ev("!!fdFood({fk:'Big Mac (McDonalds)'})&&!!FOODS.find(f=>f[0]==='Cheese, feta')"))
-    r = res('plain greek yogurt')
-    R.check('the same food from different brands is kept', sum(b in r for b in ['Kroger','Wegmans','Hannaford','H-E-B','Publix','Trader Joe'])>=3)
+    r = ev("async q=>(await usdaSearch(q,12)).map(f=>f[0]).join('|')", 'plain greek yogurt')
+    R.check('the same food from different brands is kept (USDA grocery list)', len({x.rsplit('(',1)[-1] for x in r.split('|') if '(' in x})>=3, r[:300])
     R.check('look-alikes with different numbers are kept (Chili’s quesadillas)', ev("""['Bacon Ranch Chicken Quesadilla (Chili\\'s)','Quesadilla Chicken Bacon Ranch (Chili\\'s)'].every(n=>!foodHidden(n))"""))
     R.check('the food-name suggestions skip duplicates too', ev("!foodCands().some(c=>c.n==='Big Mac (McDonalds)')"))
     R.check('no errors', not errs, errs); ctx.close()

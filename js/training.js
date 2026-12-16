@@ -237,7 +237,7 @@ function stopScan(){clearTimeout(scanTm);if(scanStream){scanStream.getTracks().f
 function closeScan(){stopScan();$('#scan').hidden=true}
 async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)return;$('#scanS').textContent='Looking up '+code+'…';$('#scanR').innerHTML='';
  try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,brands,nutriments,serving_size,serving_quantity');const j=await r.json();
-  if(!j||j.status!==1||!j.product){$('#scanS').textContent='That barcode isn’t in the food database. Add it by hand instead.';return}
+  if(!j||j.status!==1||!j.product){if(await scanUsda(code))return;$('#scanS').textContent='That barcode isn’t in the food database. Add it by hand instead.';return}
   const p=j.product,n=p.nutriments||{},sq=+p.serving_quantity||null;
   const k100=n['energy-kcal_100g']!=null?+n['energy-kcal_100g']:n['energy_100g']!=null?n['energy_100g']/4.184:null,p100=n['proteins_100g']!=null?+n['proteins_100g']:null;
   const nut100=['carbohydrates_100g','sugars_100g','fat_100g','fiber_100g','sodium_100g'].map(x=>n[x]!=null&&isFinite(+n[x])?+n[x]:null);if(nut100[0]!=null&&nut100[3]!=null)nut100[0]=Math.max(0,nut100[0]-nut100[3]);if(nut100[4]!=null)nut100[4]*=1000;
@@ -245,7 +245,9 @@ async function lookup(code){code=String(code||'').replace(/\D/g,'');if(!code)ret
   const name=[p.product_name,p.brands&&String(p.brands).split(',')[0]].filter(Boolean).join(' · ')||'Scanned food';
   scanItem=ks!=null?{name,per:'serving',k:ks,p:ps,ss:p.serving_size||'',nm:sq?sq/100:null}:{name,per:'100g',k:k100,p:p100,ss:'',nm:1};scanItem.n100=nut100.concat([caffRule(name,100)]);
   if(scanItem.k==null){$('#scanS').textContent='Found '+name+', but it has no calorie info. Add it by hand.';return}
-  $('#scanS').textContent='';renderScan()}catch(e){$('#scanS').textContent='Couldn’t reach the food database. Check your connection and try again.'}}
+  $('#scanS').textContent='';renderScan()}catch(e){if(await scanUsda(code))return;$('#scanS').textContent='Couldn’t reach the food database. Check your connection and try again.'}}
+// 14.6: a barcode Open Food Facts doesn’t have (or can’t be reached for) may be in the USDA list of US grocery products
+async function scanUsda(code){try{const u=typeof usdaBarcode==='function'?await usdaBarcode(code):null;if(!u)return false;scanItem=u;$('#scanS').textContent='';renderScan();return true}catch(e){return false}}
 function renderScan(){const s=scanItem;$('#scanR').innerHTML=`<div class="card" style="box-shadow:none;background:var(--page)"><b>${esc(s.name)}</b>
  <p class="lab" style="margin:4px 0 8px">Per ${s.per==='serving'?'serving'+(s.ss?' ('+esc(s.ss)+')':''):'100 g'}: ${Math.round(s.k)} kcal · ${s.p!=null?Math.round(s.p*10)/10+' g protein':'protein unknown'}</p>
  <label class="f"><span>How much? (${s.per==='serving'?'servings':'× 100 g'})</span><input id="scanQ" inputmode="decimal" value="1"></label><button class="pri wide" id="scanAdd">Add to food log</button></div>`;
