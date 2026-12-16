@@ -86,6 +86,7 @@ STEPS = [
     ('Chinese', 'check_features', 'chinese', ()),
     ('Japanese', 'check_features', 'japanese', ()),
     ('Ready for Google Play', 'check_features', 'play_ready', ()),
+    ('Beta download page', 'check_features', 'beta_download', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

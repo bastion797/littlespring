@@ -2469,6 +2469,34 @@ def play_ready(R, browser, base):
     ctx.close()
 
 
+def beta_download(R, browser, base):
+    """14.13: the beta download page (download.html, download-es.html, built by tools/download/build.py) and, in
+    Fixed bugs stay fixed, opening another page on the site (privacy, download) no longer replaces the app's offline copy."""
+    R.sec('Beta download page (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    b = base.rstrip('/') + '/'
+    for f, more in (('download.html', 'Not a medical device'), ('download-es.html', 'No es un dispositivo médico')):
+        r = pg.request.get(b + f)
+        t = r.text() if r.ok else ''
+        need = ['releases/latest/download/Littlespring.apk', 'Add to Home Screen' if f == 'download.html' else 'Agregar a pantalla de inicio',
+                'known-issues', more, 'download-es.html' if f == 'download.html' else 'download.html']
+        R.check(f'{f} exists with the APK link, iPhone steps, known issues, the not-a-medical-device line and the other language',
+                all(n in t for n in need), [n for n in need if n not in t])
+    R.sec('Fixed bugs stay fixed: other pages on the site')
+    try:
+        pg.evaluate("navigator.serviceWorker.ready")
+        pg.reload(); pg.wait_for_timeout(800)
+        ctl = pg.evaluate("!!navigator.serviceWorker.controller")
+        pg.goto(b + 'privacy.html'); pg.wait_for_timeout(1500)
+        pg.goto(b + 'download.html'); pg.wait_for_timeout(1500)
+        kept = pg.evaluate("caches.match('./index.html').then(r=>r?r.text():'').then(t=>t.includes('app-scripts'))")
+        R.check('opening the privacy or download page keeps the offline copy of the app (it used to be replaced by that page)', ctl and kept, {'controlled': ctl, 'app_kept': kept})
+    except Exception as e:
+        R.check('opening the privacy or download page keeps the offline copy of the app', False, str(e)[:200])
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()
+
+
 def tip_jar(R, browser, base):
     """14.7: the tip jar in Me › About. Hidden until tip-config.json has a tip page (web) or Play products (Play build);
     the Play build shows only Play prices and never the outside link; a tip unlocks nothing and saves nothing."""
