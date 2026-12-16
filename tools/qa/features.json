@@ -434,6 +434,19 @@
             "art": "reuses: existing Dewey art and emoji"
         },
         {
+            "name": "Calmer first run",
+            "files": [
+                "js/firstrun.js"
+            ],
+            "help": [
+                "Add more help after a calm start"
+            ],
+            "badges": "none: a setup choice, not a habit",
+            "privacy": "none: only remembers which parts you picked first and when you said Not now, on this device",
+            "feeds": "none",
+            "art": "reuses: still-interests and the interest emoji"
+        },
+        {
             "name": "Sprig's tour and interests",
             "files": [
                 "js/tour.js"

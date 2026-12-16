@@ -265,10 +265,14 @@ V0.addEventListener('click',async ev=>{
  if(a==='shareapp'){const url=location.href.split('#')[0].split('?')[0],t='Littlespring: a free all-in-one health app for workouts, meal plans and progress. Open it and add it to your home screen:';if(navigator.share)navigator.share({title:'Littlespring',text:t,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+url);toast('Link copied')}return}
  if(a==='rewz'){st.settings.welcomed=false;st.settings.wzAgain=1;wzStep=1;save();render();return}
  if(a==='wz'){const g=b.dataset.g;if(g==='restore'){st.settings.welcomed=true;save();location.hash='#me';tab='me';render();setTimeout(()=>toast('Use Restore from file under Your data'),400);return}
-  if(g==='skip')return finishWelcome();if(g==='back'){wzStep=Math.max(0,wzStep-1);render();scrollTo(0,0);return}
+  if(g==='skip')return finishWelcome();
+  // 14.11: right after the welcome screen, pick what you want help with first (js/firstrun.js); steps that don't apply are skipped
+  if(typeof frAsk==='function'&&wzPick&&frAsk()){if(g==='back'){wzPick=false;wzStep=0;render();scrollTo(0,0);return}if(g==='next')return frContinue()}
+  if(g==='back'){wzStep=typeof frPrev==='function'?frPrev(wzStep):Math.max(0,wzStep-1);if(wzStep===0&&typeof frAsk==='function'&&frAsk())wzPick=true;render();scrollTo(0,0);return}
+  if(wzStep===0&&g==='next'&&typeof frAsk==='function'&&frAsk()){wzPick=true;render();scrollTo(0,0);return}
   if(wzStep===1&&g==='next'){const P=prof(),miss=[!P.sex&&'gender',!(+P.age>0)&&'age',!(+P.hcm>0)&&'height',!(+P.w>0)&&'weight'].filter(Boolean);if(miss.length){const T=typeof t==='function'?t:(x=>x);toast(T('Please add your {x}. They’re needed for your calories.').replace('{x}',miss.map(x=>T(x)).join(', ')));const f=document.querySelector(`[data-c="${{gender:'sex',age:'age',height:st.settings.unit==='kg'?'hcm':'hft',weight:'w'}[miss[0]]}"]`);if(f){f.focus();f.scrollIntoView({block:'center'})}return}}
   if(wzStep===1){const R=calcRes();if(R){st.settings.kcalT=R.target;st.settings.kcalLo=R.fast<R.target?R.fast:null;st.settings.protT=R.prot}}
-  if(wzStep>=3)return finishWelcome();wzStep++;save();render();scrollTo(0,0);return}
+  {const nx=typeof frNext==='function'?frNext(wzStep):wzStep+1;if(wzStep>=3||nx==null)return finishWelcome();wzStep=nx}save();render();scrollTo(0,0);return}
  if(a==='wztgt'){st.settings.target=+b.dataset.n;save();render();return}
  if(a==='eqtog'){const E=[...myEq()],k=b.dataset.k,i=E.indexOf(k);i>=0?E.splice(i,1):E.push(k);st.settings.equip=E;save();render();return}
  if(a==='apapply'){const U=snap(),d=+b.dataset.d,S=st.settings;S.kcalT=(+S.kcalT||0)+d;if(kLo())S.kcalLo=+S.kcalLo+d;S.apSnooze=Date.now()+14*864e5;save();render();U('Calorie limit is now '+S.kcalT);return}

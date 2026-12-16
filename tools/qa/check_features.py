@@ -1591,6 +1591,43 @@ def tour_interests(R, browser, base):
     ctx.close()
 
 
+def calm_first_run(R, browser, base):
+    """14.11: a calmer first run. New people pick what they want help with first; only that shows at the start."""
+    R.sec('Calmer first run (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base, seed=False)
+    ev = pg.evaluate
+    ev("const S=st.settings;S.welcomed=false;S.langSet=1;delete S.intDone;delete S.frFirst;delete S.layout;delete S.tourAsked;delete S.prof;wzStep=0;save();render()"); pg.wait_for_timeout(500)
+    ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(400)
+    R.check('after the welcome screen it asks what you want help with first', ev("!!document.getElementById('frpick')&&document.querySelectorAll('[data-frp]').length>=5"))
+    ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(300)
+    R.check('it won’t go on with nothing picked', ev("!!document.getElementById('frpick')"))
+    ev("document.querySelector('[data-frp=mind]').click();document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(1200)
+    R.check('picking only Mind skips the calorie, training and eating steps', ev("st.settings.welcomed===true"))
+    R.check('the rest is tucked away: no Train, Eat or Hub tab', ev("['train','eat','hub'].every(g=>document.querySelector(`nav.tabs a[data-t=${g}]`).hidden)&&!document.querySelector('nav.tabs a[data-t=mind]').hidden"))
+    ev("document.querySelectorAll('#tourask,#gscoach,.coachpop').forEach(e=>e.remove());st.settings.gsHide=0;go('home')"); pg.wait_for_timeout(500)
+    R.check('Home leaves out the workout, meals and food cards', ev("!document.querySelector('#view .hsec[data-hk=next]')&&!document.querySelector('#view .hsec[data-hk=meals]')&&!document.querySelector('#view [data-act=ringgo][data-to=food]')&&!document.querySelector('#view .hero svg.ring')"))
+    R.check('Getting started only lists steps for what you picked', ev("(()=>{const ids=gsSteps().map(s=>s.id);return ids.includes('mood')&&!ids.includes('workout')&&!ids.includes('food')})()"))
+    R.check('“Want help with more?” offers what’s tucked away', ev("!!document.querySelector('#frmore [data-act=fradd][data-k=food]')"))
+    ev("document.querySelector('#frmore [data-act=fradd][data-k=food]').click()"); pg.wait_for_timeout(400)
+    R.check('one tap adds Food back to the tabs', ev("!document.querySelector('nav.tabs a[data-t=eat]').hidden"))
+    ev("document.querySelector('#frmore [data-act=frlater]').click()"); pg.wait_for_timeout(300)
+    R.check('Not now hides the card', ev("!document.getElementById('frmore')"))
+    # picking Workouts and Food goes through all the steps; Back from About you returns to the picker
+    ev("const S=st.settings;S.welcomed=false;delete S.intDone;delete S.frFirst;delete S.layout;wzStep=0;wzPick=false;frSel.clear();save();render()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('[data-frp=move]').click();document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(400)
+    R.check('picking Workouts goes on to About you', ev("wzStep") == 1)
+    ev("document.querySelector('[data-act=wz][data-g=back]').click()"); pg.wait_for_timeout(300)
+    R.check('Back from About you returns to the picker', ev("!!document.getElementById('frpick')"))
+    ev("document.querySelector('[data-act=frall]').click()"); pg.wait_for_timeout(300)
+    R.check('Show me everything keeps every tab', ev("wzStep===1&&!(lay().off||[]).length"), ev("[wzStep,lay().off]"))
+    # people who set up before 14.11 never see it
+    ev("const S=st.settings;S.welcomed=true;S.layout={};delete S.frFirst;save();go('home')"); pg.wait_for_timeout(400)
+    R.check('existing users keep everything, with no picker or extra card', ev("!document.getElementById('frpick')&&!document.getElementById('frmore')&&[...document.querySelectorAll('nav.tabs a')].every(a=>!a.hidden)"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
 def coaches(R, browser, base):
     """12.84: Dewey's coaches on each tab, the Simple plan with fitness levels, and Self-care."""
     R.sec('Dewey’s coaches, Simple plan and Self-care (phone)')
@@ -1799,6 +1836,8 @@ def first_run(R, browser, base):
     ev("document.querySelector('#langpick [data-lang=es]').click()"); pg.wait_for_timeout(1500)
     R.check('picking Español switches the app and suggests metric', ev("st.settings.lang") == 'es' and ev("st.settings.unit") == 'kg' and 'Bienvenido' in ev("document.querySelector('#view h1').textContent"), ev("document.querySelector('#view h1').textContent"))
     ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(700)
+    ev("document.querySelector('[data-frp=move]').click();document.querySelector('[data-frp=food]').click()"); pg.wait_for_timeout(100)
+    ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(500)
     ev("document.querySelector('[data-act=wz][data-g=next]').click()"); pg.wait_for_timeout(500)
     R.check('setup won’t go on without gender, age, height and weight', ev("wzStep") == 1 and 'género' in ev("document.getElementById('toast').textContent"), ev("document.getElementById('toast').textContent"))
     def setv(k, v):
