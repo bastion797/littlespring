@@ -9,8 +9,7 @@ The same list is in the app under **Me › About › Credits and data sources** 
 | [USDA FoodData Central](https://fdc.nal.usda.gov) (Branded Foods, Oct 2026) | US grocery products and their barcodes (data/usda/, built by tools/food/usda_branded_*.py) | Public domain |
 | [Open Food Facts](https://world.openfoodfacts.org) | Packaged foods, barcode scans, online search (live API, one call per user search or scan) | ODbL (database), DbCL (contents) |
 | [FatSecret](https://www.fatsecret.com) brand pages | Chain restaurant nutrition (data/brands.js) | FatSecret's terms; see note below |
-| [Wonder](https://www.wonder.com) | Restaurant menus and dish names (js/wonder2.js); nutrition is Littlespring's estimate | Wonder's terms |
-| Littlespring | Recipes (data/recipes*.js), grocery price estimates (data/prices.js) | Own work; nutrition estimated from USDA data |
+| Littlespring | Recipes (data/recipes*.js), takeout dishes (js/takeout2.js, generic dish names with our own estimates; replaced the Wonder menus in 14.9), grocery price estimates (data/prices.js) | Own work; nutrition estimated from USDA data |
 
 Restaurant and brand names belong to their owners. Littlespring isn't connected with or endorsed by them.
 

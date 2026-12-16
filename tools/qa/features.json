@@ -360,12 +360,12 @@
             "art": "brand/littlespring-art-pack-13.md#Daily lessons"
         },
         {
-            "name": "Wonder restaurant dishes",
+            "name": "Takeout dishes",
             "files": [
-                "js/wonder2.js"
+                "js/takeout2.js"
             ],
             "help": [
-                "Restaurant dishes (Wonder and NYC orders)"
+                "Takeout dishes"
             ],
             "badges": "none: logging food already earns badges",
             "privacy": "none: stores nothing; logged dishes are in the Food log row",

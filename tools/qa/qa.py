@@ -50,7 +50,7 @@ STEPS = [
     ('Maintenance, filling, labs, Help right now, lessons', 'check_features', 'noom_ideas', ()),
     ('Hub challenges open', 'check_features', 'challenges_open', ()),
     ('Feedback on GitHub', 'check_features', 'feedback_github', ()),
-    ('Wonder dishes', 'check_features', 'wonder_dishes', ()),
+    ('Takeout dishes', 'check_features', 'wonder_dishes', ()),
     ('Chain restaurants and grocery brands', 'check_features', 'chain_foods', ()),
     ('Online search by store', 'check_features', 'off_store', ()),
     ('US grocery products', 'check_features', 'usda_foods', ()),

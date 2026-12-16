@@ -1268,7 +1268,7 @@ def food_picker(R, browser, base):
     R.check('every pick fits the filters (100 tries)', ev("(()=>{for(let i=0;i<100;i++){pkRoll();if(!pkRes||!pkRes.T.has('c')||!(pkRes.T.has('vg')||pkRes.T.has('vn')))return false}return true})()"))
     R.check('no food is labeled healthy or a treat', ev("!/healthy|treat/i.test(document.getElementById('pksheet').textContent)"))
     ev("pkCfg().src='order';pkCfg().mood=['p'];pkCfg().diet=[];pkRoll();pkShow()")
-    R.check('an order-in pick shows calories, protein and a “find nearby” link (or Open on Wonder for Wonder dishes)', ev("(()=>{for(let i=0;i<40;i++){pkRoll();pkShow();if(!pkRes||pkRes.kind!=='order'||!pkRes.T.has('p')||!(pkRes.p>0&&pkRes.k>0))return false;const L=[...document.querySelectorAll('#pksheet a')].map(a=>a.href);if(!(pkRes.url?L.includes(pkRes.url):L.some(h=>h.includes('maps'))))return false}return true})()"))
+    R.check('an order-in pick shows calories, protein and a “find nearby” link', ev("(()=>{for(let i=0;i<40;i++){pkRoll();pkShow();if(!pkRes||pkRes.kind!=='order'||!pkRes.T.has('p')||!(pkRes.p>0&&pkRes.k>0))return false;const L=[...document.querySelectorAll('#pksheet a')].map(a=>a.href);if(!L.some(h=>h.includes('maps')))return false}return true})()"))
     n0 = ev("st.food.length"); ev("document.querySelector('[data-act=pklog]').click()"); pg.wait_for_timeout(300)
     R.check('“Add to food log” logs it and closes the sheet', ev("st.food.length") == n0 + 1 and not ev("!!document.getElementById('pksheet')"))
     ev("document.getElementById('pkbtn').click()"); pg.wait_for_timeout(300)
@@ -1356,21 +1356,22 @@ def feedback_github(R, browser, base):
 
 
 def wonder_dishes(R, browser, base):
-    """12.76: Wonder's restaurant dishes and drinks in the Eating out list, food search and What should I eat?"""
-    R.sec('Wonder dishes (phone)')
+    """14.9: takeout dishes (replaced the Wonder menus from 12.76) in the Eating out list, food search and What should I eat?"""
+    R.sec('Takeout dishes (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
-    R.check('600+ Wonder dishes and drinks are in the Eating out list', ev("TAKEOUT.filter(t=>/, Wonder\\)$/.test(t[0])).length>=600"))
-    R.check('every Wonder dish has sensible numbers', ev("TAKEOUT.filter(t=>/, Wonder\\)$/.test(t[0])).every(t=>t[1]>=0&&t[1]<3000&&t[2]>=0&&t[2]<=t[1]/3+1&&t[3]>=0)"))
-    R.check('food search finds a Wonder dish', ev("foodCands().some(c=>c.n==='Harvest Bowl (Royal Greens, Wonder)')"))
+    R.check('500+ takeout dishes and drinks are in the Eating out list', ev("TAKEOUT.filter(t=>/ \\(takeout\\)$/.test(t[0])).length>=500"))
+    R.check('every takeout dish has sensible numbers', ev("TAKEOUT.filter(t=>/ \\(takeout\\)$/.test(t[0])).every(t=>t[1]>=0&&t[1]<3000&&t[2]>=0&&t[2]<=t[1]/3+1&&t[3]>=0)"))
+    R.check('nothing from Wonder is left: no Wonder names, restaurant names or links', ev("!TAKEOUT.some(t=>/Wonder|Royal Greens|Streetbird|Ess-a-Bagel|Bobby Flay|Esther Choi/.test(t[0]+t[4])||/wonder\\.com/.test(t[5]||''))&&!document.documentElement.innerHTML.includes('wonder.com')"))
+    R.check('food search finds a takeout dish', ev("foodCands().some(c=>c.n==='Pad Thai with Chicken (takeout)')"))
     ev("(()=>{const c=pkCfg();c.src='order';c.mood=['p'];c.diet=[];c.meal='d';c.mealAt=Date.now();c.fit=false})()")
-    R.check('What should I eat? offers Wonder mains with a link to the menu', ev("pkPool().filter(x=>x.url&&/wonder\\.com\\/order\\/menu\\//.test(x.url)).length>100"))
-    R.check('sides, sauces, drinks and kids meals aren’t picked as dinner ideas', ev("!pkPool().some(x=>x.url&&/^(Side of|Extra|Small) |^Kids |Coca-Cola|Sprite/.test(x.name))"))
+    R.check('What should I eat? offers takeout mains as order-in ideas', ev("pkPool().filter(x=>x.kind==='order'&&/ \\(takeout\\)$/.test(x.name)).length>100"))
+    R.check('sides, sauces, drinks and kids meals aren’t picked as dinner ideas', ev("(()=>{const side=new Set(TAKEOUT.filter(t=>t[8]&&(!t[7]||(t[6]||[]).includes('k'))).map(t=>t[0]));return side.size>50&&!pkPool().some(x=>side.has(x.name)||/^Kids |Coca-Cola|Sprite/.test(x.name))})()"))
     show(pg, "foodDay=null;go('food')", 500)
     R.check('the Eating out card shows 40 until you search', ev("document.querySelectorAll('#outres [data-act=outadd]').length===40"))
-    ev("document.getElementById('outdet').open=true"); pg.fill('#outq', 'royal greens'); pg.wait_for_timeout(300)
+    ev("document.getElementById('outdet').open=true"); pg.fill('#outq', 'pad thai with tofu'); pg.wait_for_timeout(300)
     n0 = ev("st.food.length"); ev("document.querySelector('#outres [data-act=outadd]').click()"); pg.wait_for_timeout(300)
-    R.check('adding a Wonder dish logs it', ev("st.food.length") == n0 + 1 and ev("/Royal Greens, Wonder/.test(st.food[st.food.length-1].n)"))
+    R.check('adding a takeout dish logs it', ev("st.food.length") == n0 + 1 and ev("st.food[st.food.length-1].n==='Pad Thai with Tofu (takeout)'"))
     R.check('no errors', not errs, errs); ctx.close()
 
 
@@ -1489,7 +1490,7 @@ def art_pack_13(R, browser, base):
     R.check('the craving timer shows the wave', ev("!document.querySelector('#sossheet .soswave')||!!document.querySelector('#sossheet img.still13[data-n=\"craving-wave\"]')"))
     R.check('only one picture per sheet', ev("document.querySelectorAll('#sossheet img.still13').length<=1"))
     ev("sosOpen=false;sosShow();credOpen=true;credShow()"); pg.wait_for_timeout(200)
-    R.check('Credits lists food, weather, fonts and code sources', ev("(()=>{const t=document.getElementById('credsheet').innerText;return ['USDA','Open Food Facts','FatSecret','Wonder','MET Norway','SIL Open Font','ZXing','PDF.js'].every(w=>t.includes(w))})()"))
+    R.check('Credits lists food, weather, fonts and code sources', ev("(()=>{const t=document.getElementById('credsheet').innerText;return ['USDA','Open Food Facts','FatSecret','MET Norway','SIL Open Font','ZXing','PDF.js'].every(w=>t.includes(w))})()"))
     ev("credOpen=false;credShow();location.hash='#me'"); pg.wait_for_timeout(400)
     R.check('About has a Credits button', ev("!!document.querySelector('[data-act=credopen]')"))
     ev("nightSt={ringing:true,on:true};wakeShow()"); pg.wait_for_timeout(200)
