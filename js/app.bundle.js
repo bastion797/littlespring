@@ -4712,6 +4712,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.2','2026-12-16','Honest about translations',['Settings now says when a language was translated by AI and hasn’t been checked by a native speaker yet.','A new Report a translation button (and a Translation choice in feedback) lets you tell us what reads oddly and what it should say.','The first language screen mentions it too.']],
  ['14.1','2026-12-16','Routine names in your language',['Built-in workout routine names now show in your language everywhere: the Home workout card, the routine name on your plan, and the Different routine list with its exercises. Routines you made and named yourself keep your own name.']],
  ['14.0','2026-12-16','Seven languages',['Littlespring now speaks French, German, Chinese (Simplified) and Japanese, along with English, Spanish and Portuguese. Pick yours in Me › Settings: every page, food name, recipe and grocery item switches.','Voice logging understands every language, like “deux œufs brouillés et un café”, “zwei Rühreier und einen Kaffee”, “两个炒鸡蛋和一杯咖啡” or “スクランブルエッグ2個とコーヒー”.','The first-time language screen lists every language, each in its own words.','Numbers written the French way (1 900) and a few lists that stayed in English are now translated.']],
  ['13.4','2026-12-16','Português',['Littlespring now speaks Portuguese (Brazil). Pick Português in Settings and every page, food name, recipe and grocery item switches.','Voice logging understands Portuguese too, like “dois ovos mexidos e um café”.','A few words that stayed in English in Spanish are fixed: the sleep list headings, the Match phone theme, days left in seasonal events and challenge lengths.','The month picker in the sleep list stays on the month you picked.']],
@@ -5447,7 +5448,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.1',APP_NOTE='Routine names in your language';
+var APP_VER='14.2',APP_NOTE='Honest about translations';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -5696,7 +5697,7 @@ V0.addEventListener('input',e=>{if(e.target.id!=='fdq'||window.THRIVE_FOODS2)ret
 
 var FB_TO='',FB_GH='bastion797/littlespring';
 fetch('feedback-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{if(c&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email||''))FB_TO=c.email;if(c&&c.github!==undefined)FB_GH=/^[\w.-]+\/[\w.-]+$/.test(c.github)?c.github:''}).catch(()=>{});
-var FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love']];
+var FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love'],['words','A translation']];
 
 // keep the last few errors (message and where), so a bug report can say what went wrong
 var fbErr=m=>{try{const L=JSON.parse(localStorage.getItem('ls_errs')||'[]');L.push(new Date().toISOString().slice(0,16)+' '+String(m).slice(0,180));localStorage.setItem('ls_errs',JSON.stringify(L.slice(-5)))}catch(e){}};
@@ -5707,7 +5708,7 @@ function fbDetails(){const ua=navigator.userAgent,android=(ua.match(/Android [\d
  const errs=(()=>{try{return JSON.parse(localStorage.getItem('ls_errs')||'[]')}catch(e){return[]}})();
  return[`App: Littlespring ${APP_VER}${typeof NATIVE!=='undefined'&&NATIVE?' (Android app'+(typeof NS!=='undefined'&&NS.build?', build '+NS.build:'')+')':' (web)'}`,
   `Phone: ${[dev,android].filter(Boolean).join(', ')||(navigator.platform||'unknown')} · screen ${screen.width}×${screen.height}`,
-  `Page: ${location.hash||'#home'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
+  `Page: ${location.hash||'#home'}`,`Language: ${typeof I18L!=='undefined'?I18L:'en'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
 
 var fbKind='bug',fbFiles=[];
 var FB_WHERE=['Home','Train','Eat','Body','Mind','Hub','Me','Garden','Sprig or Dewey','Somewhere else'];
@@ -5715,7 +5716,8 @@ var FB_WHERE=['Home','Train','Eat','Body','Mind','Hub','Me','Garden','Sprig or D
 var FB_Q={bug:[['where','Where in the app?','sel'],['doing','What were you doing?','I opened… then tapped…'],['happened','What happened?','It froze / showed the wrong number / …'],['expected','What did you expect to happen?',''],['often','How often does it happen?','often']],
  idea:[['idea','What’s your idea?',''],['why','What would it help you with?','So I could…']],
  confusing:[['where','Where in the app?','sel'],['what','What was confusing?',''],['better','What would make it clearer?','']],
- love:[['what','What do you love?',''],['more','Anything you’d like more of?','']]};
+ love:[['what','What do you love?',''],['more','Anything you’d like more of?','']],
+ words:[['where','Where in the app?','sel'],['shown','What does it say now?','Copy the words, or add a screenshot'],['better','What should it say instead?','']]};
 var FB_OFTEN=['Every time','Sometimes','Only once'];
 var FB_MAX=50*1024*1024;
 function fbVals(){const V={};(FB_Q[fbKind]||[]).forEach(([id])=>{const el=document.getElementById('fbq-'+id);if(el)V[id]=el.value.trim()});return V}
@@ -5738,7 +5740,7 @@ function fbOpen(kind,keep){if(kind)fbKind=kind;const V=keep?fbVals():{};let o=do
 function fbFilled(){const V=fbVals();return(FB_Q[fbKind]||[]).some(([id,,ph])=>ph!=='sel'&&ph!=='often'&&V[id])}
 function fbText(){const V=fbVals(),det=(document.getElementById('fbdet')||{}).checked,kind=(FB_KINDS.find(k=>k[0]===fbKind)||FB_KINDS[0])[1];
  const lines=(FB_Q[fbKind]||[]).filter(([id])=>V[id]).map(([id,l])=>`${l}\n${V[id]}`);
- const head=V.happened||V.idea||V.what||'';
+ const head=V.happened||V.idea||V.what||V.shown||'';
  return{subject:`Littlespring feedback: ${kind}${head?' · '+head.split(/\s+/).slice(0,6).join(' '):''}`,body:`${lines.join('\n\n')||'(no message)'}${fbFiles.length?`\n\nAttached: ${fbFiles.map(f=>f.name).join(', ')}`:''}\n\n— — —\nType: ${kind}${det?'\n'+fbDetails():''}`,V,kind}}
 // private: the share menu with the report and the files (email, Messages, Drive…)
 async function fbShare(T){const text=(FB_TO?`To: ${FB_TO}\n\n`:'')+T.body;
@@ -5789,6 +5791,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#qa [data-sp=feedback
 var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
 var I18N_READY=['en','es','pt','fr','de','zh','ja'];
+// translated by AI and not yet checked by a native speaker: Me › Settings says so and offers "Report a translation" (take a language out once it's reviewed)
+var LANG_AI=['es','pt','fr','de','zh','ja'];
 var langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 var I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
@@ -5849,7 +5853,8 @@ async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=
 {const _np=natPlan;natPlan=function(){const L=_np();return I18N?L.map(n=>({...n,title:t(n.title),body:t(n.body)})):L}}
 
 /* ---------- the setting (Me → Settings, at the top) ---------- */
-function langHTML(){if(typeof LANGS==='undefined'||!LANGS||typeof st==='undefined')return'';if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label></div>`}
+function langHTML(){if(typeof LANGS==='undefined'||!LANGS||typeof st==='undefined')return'';if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label>${LANG_AI.includes(I18L)?`<p class="lab" id="langai" style="margin:8px 0 6px">This language was translated by AI and hasn’t been checked by a native speaker yet, so a few words may be off.</p><button class="ghost wide" data-act="trfix">📝 Report a translation</button>`:''}</div>`}
+V0.addEventListener('click',e=>{if(e.target.closest('[data-act=trfix]')&&typeof fbOpen==='function')fbOpen('words')});
 V0.addEventListener('change',async e=>{if(e.target.id!=='langsel')return;st.settings.lang=e.target.value;save();if(st.settings.lang==='en'){location.reload();return}await i18nLoad(st.settings.lang);render();try{natReminders(true)}catch(x){}});
 window.__i18nP=i18nLoad(appLang());
 
@@ -9079,6 +9084,8 @@ var LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!',fr:'Bonjour !',de:'Hallo!',zh:
 var LANGPICK={es:['Elige tu idioma','Puedes cambiarlo cuando quieras en Yo › Ajustes.'],pt:['Escolha seu idioma','Você pode mudar quando quiser em Eu › Ajustes.'],
  fr:['Choisis ta langue','Tu peux la changer quand tu veux dans Moi › Réglages.'],de:['Wähle deine Sprache','Du kannst sie jederzeit unter Ich › Einstellungen ändern.'],
  zh:['选择你的语言','你可以随时在 我 › 设置 中更改。'],ja:['言語を選んでください','「マイページ › 設定」でいつでも変更できます。']};
+// every language but English was translated by AI and isn't checked by a native speaker yet (LANG_AI in i18n.js)
+var LANGAINOTE={en:'Languages other than English were translated by AI and are still being checked.',es:'Traducido con IA; aún no lo revisa un hablante nativo.',pt:'Traduzido com IA; ainda não revisado por um falante nativo.',fr:'Traduit par IA ; pas encore relu par une personne de langue maternelle.',de:'Mit KI übersetzt; noch nicht von Muttersprachlern geprüft.',zh:'由 AI 翻译，尚未经母语人士检查。',ja:'AIで翻訳しました。まだネイティブスピーカーの確認を受けていません。'};
 function langPickShow(){const S=st.settings;let o=document.getElementById('langpick');
  if(S.welcomed||S.langSet){if(o)o.remove();return}
  const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
@@ -9086,6 +9093,7 @@ function langPickShow(){const S=st.settings;let o=document.getElementById('langp
  const cur=appLang();
  o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px" data-notr>${L.filter(c=>LANGPICK[c]).map(c=>`<span lang="${LANGS[c][1]}">${LANGPICK[c][0]}</span>`).join(' · ')}</p>
   <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
+  ${L.some(c=>typeof LANG_AI!=='undefined'&&LANG_AI.includes(c))?`<p class="lab" id="langainote" style="margin:10px 0 0" data-notr>${LANGAINOTE.en}${L.filter(c=>typeof LANG_AI!=='undefined'&&LANG_AI.includes(c)&&LANGAINOTE[c]).map(c=>` · <span lang="${LANGS[c][1]}">${LANGAINOTE[c]}</span>`).join('')}</p>`:''}
   <p class="lab" style="margin:12px 0 0" data-notr>You can change this any time in Me › Settings.${L.filter(c=>LANGPICK[c]).map(c=>` · <span lang="${LANGS[c][1]}">${LANGPICK[c][1]}</span>`).join('')}</p></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
  S.lang=c;S.langSet=1;// metric is the usual choice outside the US: suggest it, still changeable on the next screens

@@ -6,6 +6,8 @@
 const LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
 const I18N_READY=['en','es','pt','fr','de','zh','ja'];
+// translated by AI and not yet checked by a native speaker: Me › Settings says so and offers "Report a translation" (take a language out once it's reviewed)
+const LANG_AI=['es','pt','fr','de','zh','ja'];
 const langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
 let I18N=null,I18P={byFirst:{},any:[]},I18L='en';
 function appLang(){const s=st&&st.settings&&st.settings.lang;if(s&&langOK(s))return s;const n=(navigator.language||'en').slice(0,2).toLowerCase();return langOK(n)?n:'en'}
@@ -66,6 +68,7 @@ async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=
 {const _np=natPlan;natPlan=function(){const L=_np();return I18N?L.map(n=>({...n,title:t(n.title),body:t(n.body)})):L}}
 
 /* ---------- the setting (Me → Settings, at the top) ---------- */
-function langHTML(){if(typeof LANGS==='undefined'||!LANGS||typeof st==='undefined')return'';if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label></div>`}
+function langHTML(){if(typeof LANGS==='undefined'||!LANGS||typeof st==='undefined')return'';if(Object.keys(LANGS).filter(langOK).length<2)return'';return`<div class="card" id="langcard"><label class="f" style="margin:0"><span>🌐 Language · Idioma</span><select id="langsel">${Object.entries(LANGS).filter(([c])=>langOK(c)).map(([c,[n]])=>`<option value="${c}" ${c===I18L?'selected':''}>${n}</option>`).join('')}</select></label>${LANG_AI.includes(I18L)?`<p class="lab" id="langai" style="margin:8px 0 6px">This language was translated by AI and hasn’t been checked by a native speaker yet, so a few words may be off.</p><button class="ghost wide" data-act="trfix">📝 Report a translation</button>`:''}</div>`}
+V0.addEventListener('click',e=>{if(e.target.closest('[data-act=trfix]')&&typeof fbOpen==='function')fbOpen('words')});
 V0.addEventListener('change',async e=>{if(e.target.id!=='langsel')return;st.settings.lang=e.target.value;save();if(st.settings.lang==='en'){location.reload();return}await i18nLoad(st.settings.lang);render();try{natReminders(true)}catch(x){}});
 window.__i18nP=i18nLoad(appLang());

@@ -10,7 +10,7 @@
 
 let FB_TO='',FB_GH='bastion797/littlespring';
 fetch('feedback-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{if(c&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email||''))FB_TO=c.email;if(c&&c.github!==undefined)FB_GH=/^[\w.-]+\/[\w.-]+$/.test(c.github)?c.github:''}).catch(()=>{});
-const FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love']];
+const FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love'],['words','A translation']];
 
 // keep the last few errors (message and where), so a bug report can say what went wrong
 const fbErr=m=>{try{const L=JSON.parse(localStorage.getItem('ls_errs')||'[]');L.push(new Date().toISOString().slice(0,16)+' '+String(m).slice(0,180));localStorage.setItem('ls_errs',JSON.stringify(L.slice(-5)))}catch(e){}};
@@ -21,7 +21,7 @@ function fbDetails(){const ua=navigator.userAgent,android=(ua.match(/Android [\d
  const errs=(()=>{try{return JSON.parse(localStorage.getItem('ls_errs')||'[]')}catch(e){return[]}})();
  return[`App: Littlespring ${APP_VER}${typeof NATIVE!=='undefined'&&NATIVE?' (Android app'+(typeof NS!=='undefined'&&NS.build?', build '+NS.build:'')+')':' (web)'}`,
   `Phone: ${[dev,android].filter(Boolean).join(', ')||(navigator.platform||'unknown')} · screen ${screen.width}×${screen.height}`,
-  `Page: ${location.hash||'#home'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
+  `Page: ${location.hash||'#home'}`,`Language: ${typeof I18L!=='undefined'?I18L:'en'}`,errs.length?'Recent errors:\n'+errs.join('\n'):'Recent errors: none',...(typeof DBG!=='undefined'&&DBG.on?['Debug log (last 25):',...DBG.log.slice(-25).map(x=>new Date(x.t).toTimeString().slice(0,8)+' ['+x.lv+'] '+x.m.split('\n')[0].slice(0,200))]:[])].join('\n')}
 
 let fbKind='bug',fbFiles=[];
 const FB_WHERE=['Home','Train','Eat','Body','Mind','Hub','Me','Garden','Sprig or Dewey','Somewhere else'];
@@ -29,7 +29,8 @@ const FB_WHERE=['Home','Train','Eat','Body','Mind','Hub','Me','Garden','Sprig or
 const FB_Q={bug:[['where','Where in the app?','sel'],['doing','What were you doing?','I opened… then tapped…'],['happened','What happened?','It froze / showed the wrong number / …'],['expected','What did you expect to happen?',''],['often','How often does it happen?','often']],
  idea:[['idea','What’s your idea?',''],['why','What would it help you with?','So I could…']],
  confusing:[['where','Where in the app?','sel'],['what','What was confusing?',''],['better','What would make it clearer?','']],
- love:[['what','What do you love?',''],['more','Anything you’d like more of?','']]};
+ love:[['what','What do you love?',''],['more','Anything you’d like more of?','']],
+ words:[['where','Where in the app?','sel'],['shown','What does it say now?','Copy the words, or add a screenshot'],['better','What should it say instead?','']]};
 const FB_OFTEN=['Every time','Sometimes','Only once'];
 const FB_MAX=50*1024*1024;
 function fbVals(){const V={};(FB_Q[fbKind]||[]).forEach(([id])=>{const el=document.getElementById('fbq-'+id);if(el)V[id]=el.value.trim()});return V}
@@ -52,7 +53,7 @@ function fbOpen(kind,keep){if(kind)fbKind=kind;const V=keep?fbVals():{};let o=do
 function fbFilled(){const V=fbVals();return(FB_Q[fbKind]||[]).some(([id,,ph])=>ph!=='sel'&&ph!=='often'&&V[id])}
 function fbText(){const V=fbVals(),det=(document.getElementById('fbdet')||{}).checked,kind=(FB_KINDS.find(k=>k[0]===fbKind)||FB_KINDS[0])[1];
  const lines=(FB_Q[fbKind]||[]).filter(([id])=>V[id]).map(([id,l])=>`${l}\n${V[id]}`);
- const head=V.happened||V.idea||V.what||'';
+ const head=V.happened||V.idea||V.what||V.shown||'';
  return{subject:`Littlespring feedback: ${kind}${head?' · '+head.split(/\s+/).slice(0,6).join(' '):''}`,body:`${lines.join('\n\n')||'(no message)'}${fbFiles.length?`\n\nAttached: ${fbFiles.map(f=>f.name).join(', ')}`:''}\n\n— — —\nType: ${kind}${det?'\n'+fbDetails():''}`,V,kind}}
 // private: the share menu with the report and the files (email, Messages, Drive…)
 async function fbShare(T){const text=(FB_TO?`To: ${FB_TO}\n\n`:'')+T.body;
