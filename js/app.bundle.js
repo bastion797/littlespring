@@ -4279,7 +4279,7 @@ var HELP=[
   ['Challenges with friends','Me → Sprig’s garden → Friends → Challenges.',{p:'garden',sel:'[data-act=fchopen]',say:'Start a 7-day challenge. Friends see it on your card and can join.'}],
   ['Seasonal events','On Home, and at the bottom of Sprig’s garden.',{p:'garden',sel:'.evcard',say:'Finish the season’s goals to grow seasonal decorations.'}]]],
  ['Settings and your data',[
-  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Set up sync</b>. Your data is encrypted before it leaves this device.'}],
+  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Sign in with Google</b> (or <b>Set up sync</b>), then choose a passphrase. Your data is encrypted before it leaves this device.'}],
   ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],
   ['Sounds, loading animation and app lock','Me → Settings → Appearance and layout.',{p:'me',sel:'text:Opening the app',say:'Turn the loading animation, song, and app lock on or off here.'}],
@@ -4933,14 +4933,74 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=wnok],[data-
 
 ;
 
+/* ---- js/gdrive.js ---- */
+/* Littlespring · Google Drive for sync (14.11).
+   Sync keeps one encrypted file in your Google Drive's hidden app folder (appDataFolder): only Littlespring can see it,
+   and it holds only scrambled bytes (sync.js encrypts with your passphrase before anything leaves the device).
+   Scope: drive.appdata only (Littlespring can't see any of your other Drive files).
+   Web and PC: Google's sign-in window (Google Identity Services, token model). A token lasts about an hour; a new one needs a tap.
+   Android app: the LSDrive plugin (Google Play services AuthorizationClient) gets tokens without asking again once you've said yes.
+   The Google Cloud project's web client id goes in GDC.id; until it is filled in, sync offers GitHub only. */
+
+var GDC={id:'',scope:'https://www.googleapis.com/auth/drive.appdata'};
+var GDK={tok:null,exp:0,gis:null};
+var GDAPI='https://www.googleapis.com/drive/v3',GDUP='https://www.googleapis.com/upload/drive/v3';
+// Drive is offered once the client id is set, and in the Android app only when the build has the sign-in plugin
+function gdReady(){return !!GDC.id&&(!(typeof NATIVE!=='undefined'&&NATIVE)||(typeof hasPl==='function'&&hasPl('LSDrive')))}
+var gdNative=()=>typeof NATIVE!=='undefined'&&NATIVE;
+function gdPrep(){if(gdNative()||!GDC.id)return Promise.resolve();if(GDK.gis)return GDK.gis;
+ GDK.gis=new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>{GDK.gis=null;rej(new Error('gdnet'))};document.head.appendChild(s)});
+ GDK.gis.catch(()=>{});return GDK.gis}
+function gdTokSet(t,sec){GDK.tok=t;GDK.exp=Date.now()+Math.max(60,(+sec||3600)-120)*1e3}
+function gdForget(){const t=GDK.tok;GDK.tok=null;GDK.exp=0;if(t&&gdNative())Capacitor.nativePromise('LSDrive','clear',{token:t}).catch(()=>{})}
+// a token without asking (Android: silent once allowed; web: only while the last one is still fresh)
+async function gdToken(interactive){if(GDK.tok&&GDK.exp>Date.now())return GDK.tok;
+ if(gdNative()){try{const r=await Capacitor.nativePromise('LSDrive','token',{interactive:!!interactive});gdTokSet(r.token,3300);return GDK.tok}catch(e){throw new Error(e&&/^gd/.test(e.code||'')?e.code:'gdfail')}}
+ if(!interactive)throw new Error('gdneed');return gdAuthClick()}
+// web: call this straight from a tap, so the browser lets Google's window open
+function gdAuthClick(){if(gdNative())return gdToken(true);
+ const go=()=>new Promise((res,rej)=>{const c=(typeof syCfg==='function'&&syCfg())||{};
+  const cl=google.accounts.oauth2.initTokenClient({client_id:GDC.id,scope:GDC.scope,prompt:'',login_hint:c.email||(SY.gdSetup&&SY.gdSetup.email)||undefined,
+   callback:r=>{if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,GDC.scope)){gdTokSet(r.access_token,r.expires_in);res(r.access_token)}else rej(new Error(r&&r.access_token?'gdscope':r&&r.error==='access_denied'?'gdcancel':'gdfail'))},
+   error_callback:e=>rej(new Error(e&&e.type==='popup_closed'?'gdcancel':e&&e.type==='popup_failed_to_open'?'gdpopup':'gdfail'))});
+  cl.requestAccessToken()});
+ if(window.google&&google.accounts&&google.accounts.oauth2)return go();
+ return gdPrep().then(go)}
+function gdMsg(code){return({gdneed:'Sync is paused. Tap “Sync now” to carry on.',gdcancel:'Google sign-in was closed before it finished.',gdpopup:'Your browser blocked Google’s sign-in window. Allow pop-ups for Littlespring, then tap again.',
+ gdscope:'Littlespring needs the “its own app data” box ticked on Google’s screen to sync. Try again and leave it ticked.',gdsetup:'Google sign-in isn’t ready in this version of the app yet. Use GitHub sync for now.',
+ gdnet:'Couldn’t reach Google. Check your connection and try again.',gd403:'Google Drive said no. Sign in again from Me › Sync.',gd507:'Your Google Drive is full. Free up some space, then sync again.',gdfull:'Your Google Drive is full. Free up some space, then sync again.'})[code]||'Couldn’t reach Google Drive right now. It will try again.'}
+
+async function gdApi(url,opt={}){const t=await gdToken(false);let r;try{r=await fetch(url,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+t,...(opt.headers||{})}})}catch(e){throw new Error('gdnet')}
+ if(r.status===401){gdForget();throw new Error('gdneed')}
+ if(r.status===403){let j={};try{j=await r.clone().json()}catch(e){}const why=JSON.stringify(j);if(/storageQuotaExceeded/.test(why))throw new Error('gdfull');if(/rateLimit|userRateLimit/i.test(why))throw new Error('gdbusy');throw new Error('gd403')}
+ if(!r.ok)throw new Error('gd'+r.status);return r}
+async function gdWho(){try{const j=await (await gdApi(GDAPI+'/about?fields=user(emailAddress,displayName)')).json();return(j.user&&j.user.emailAddress)||''}catch(e){if(e.message==='gdneed')throw e;return''}}
+async function gdList(){const q=encodeURIComponent(`name='${SYF}' and trashed=false`);const j=await (await gdApi(`${GDAPI}/files?spaces=appDataFolder&q=${q}&orderBy=createdTime&pageSize=10&fields=files(id,version)`)).json();return j.files||[]}
+var gdRead=async id=>(await gdApi(`${GDAPI}/files/${id}?alt=media`)).json();
+// the synced file, like ghGet: {sha, id, doc}. Two devices setting up at the same moment can make two files: the extras come along to be merged.
+async function gdGet(){const F=await gdList();if(!F.length)return null;const f=F[0],doc=await gdRead(f.id),extra=[];
+ for(const g of F.slice(1)){try{extra.push({id:g.id,doc:await gdRead(g.id)})}catch(e){}}
+ return{sha:f.version,id:f.id,doc,extra}}
+async function gdPut(doc,ver,id){
+ if(id){const m=await (await gdApi(`${GDAPI}/files/${id}?fields=version`)).json();if(ver&&String(m.version)!==String(ver))return{conflict:true};
+  const r=await gdApi(`${GDUP}/files/${id}?uploadType=media&fields=version`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:J(doc)});return{sha:(await r.json()).version,id}}
+ const bd='ls'+Math.random().toString(36).slice(2),body=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J({name:SYF,parents:['appDataFolder'],mimeType:'application/json'})}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${J(doc)}\r\n--${bd}--`;
+ const r=await gdApi(`${GDUP}/files?uploadType=multipart&fields=id,version`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body});const j=await r.json();return{sha:j.version,id:j.id}}
+var gdDel=id=>gdApi(`${GDAPI}/files/${id}`,{method:'DELETE'}).catch(()=>{});
+async function gdDelAll(){for(const f of await gdList())await gdDel(f.id)}
+
+;
+
 /* ---- js/sync.js ---- */
 /* Littlespring · Sync between your devices (phone app, PC browser, ...).
    Your data is encrypted on the device (AES-GCM 256, key from your passphrase via PBKDF2-SHA256, 600k rounds since 12.93; older syncs keep 310k)
-   and stored as one file in a PRIVATE GitHub repository that you own. GitHub only ever sees scrambled bytes.
+   and stored as one file in your Google Drive's hidden app folder (14.11, js/gdrive.js) or, the older way, a PRIVATE GitHub repository
+   that you own. Google and GitHub only ever see scrambled bytes. Config mode: 'gd' = Google Drive, otherwise GitHub.
    Changes from both devices are merged item by item (three-way merge against the last synced copy). */
 
 var SYF='littlespring-data.json',SYK='ls_sync';
-var SY={busy:false,t:null,last:null,err:null,iv:null};
+var SY={busy:false,t:null,last:null,err:null,iv:null,need:false,moved:false,gdSetup:null};
+var syGD=c=>!!(c&&c.mode==='gd');
 var syCfg=()=>lsGet(SYK);
 var b64u=s=>s.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub64u=s=>s.replace(/-/g,'+').replace(/_/g,'/');
 function bytesB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
@@ -4986,24 +5046,30 @@ async function seal(obj){const c=syCfg(),key=await syKey(),iv=crypto.getRandomVa
 async function open_(doc,key){key=key||await syKey();let pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(doc.iv)},key,b64Bytes(doc.ct)));if(doc.z)pt=await gz(pt,false);return JSON.parse(new TextDecoder().decode(pt))}
 
 /* ---------- one sync round ---------- */
-async function syncNow(manual){const c=syCfg();if(!c||SY.busy||!navigator.onLine)return;SY.busy=true;SY.err=null;syPaint();
+async function remGet(c){if(!syGD(c))return ghGet();const r=await gdGet();if(r&&r.extra&&r.extra.length){let d=await open_(r.doc);for(const x of r.extra){try{d=merge3(undefined,d,await open_(x.doc),true)}catch(e){}}r.mergedExtra=d}return r}
+async function syncNow(manual){const c=syCfg();if(!c||SY.busy||!navigator.onLine)return;if(syGD(c)&&!gdReady())return;if(!syGD(c)&&SY.moved&&!manual)return;SY.busy=true;SY.err=null;syPaint();
  try{for(let tries=0;tries<4;tries++){
-   const rem=await ghGet();const base=await baseGet();const local=clone(st);let merged=local;
-   if(rem){const R=await open_(rem.doc);const localNewer=(+lsGet('ls_sync_edit')||0)>(+rem.doc.at||0);merged=base?merge3(base,local,R,localNewer):merge3(undefined,local,R,localNewer);
+   const rem=await remGet(c);const base=await baseGet();const local=clone(st);let merged=local;
+   if(rem&&!syGD(c)&&rem.doc.moved==='gd'){SY.moved=true;break}   // another device moved sync to Google Drive: stop writing here
+   if(rem){const R=rem.mergedExtra||await open_(rem.doc);const localNewer=(+lsGet('ls_sync_edit')||0)>(+rem.doc.at||0);merged=base?merge3(base,local,R,localNewer):merge3(undefined,local,R,localNewer);
     if(!base){/* first sync of this device: keep everything from both sides */}}
-   const remoteSame=rem&&base&&eq(merged,await open_(rem.doc));
-   if(!eq(merged,local)){const keepDraft=null;st=normalize(merged);SY.applying=true;try{save()}finally{SY.applying=false}if(typeof render==='function'&&!document.querySelector('input:focus,textarea:focus'))render()}
+   const remoteSame=rem&&base&&!rem.mergedExtra&&eq(merged,await open_(rem.doc));
+   if(!eq(merged,local)){st=normalize(merged);SY.applying=true;try{save()}finally{SY.applying=false}if(typeof render==='function'&&!document.querySelector('input:focus,textarea:focus'))render()}
    if(remoteSame){await baseSet(merged);break}
-   const put=await ghPut(await seal(merged),rem&&rem.sha);if(put.conflict)continue;await baseSet(merged);break}
-  c.last=Date.now();lsSet(SYK,c);if(manual)toast('Synced ✓')}
- catch(e){SY.err=/gh401|gh403/.test(e.message)?'GitHub didn’t accept the token. It may have expired: set up sync again with a new token.':/gh404/.test(e.message)?'Can’t find the repository. Check the name, and that the token can use it.':e.name==='OperationError'?'Couldn’t unlock the synced data: the passphrase or link code doesn’t match.':'Couldn’t sync right now. It will try again.';if(manual)toast(SY.err)}
+   const put=syGD(c)?await gdPut(await seal(merged),rem&&rem.sha,rem&&rem.id):await ghPut(await seal(merged),rem&&rem.sha);if(put.conflict)continue;
+   if(rem&&rem.extra)for(const x of rem.extra)await gdDel(x.id);
+   await baseSet(merged);break}
+  SY.need=false;const c2=syCfg();if(c2){c2.last=Date.now();lsSet(SYK,c2)}if(manual&&!SY.moved)toast('Synced ✓')}
+ catch(e){const m=e.message||'';
+  if(m==='gdneed'){SY.need=true;if(manual)toast(gdMsg(m))}
+  else{SY.err=/^gd/.test(m)?gdMsg(m):/gh401|gh403/.test(m)?'GitHub didn’t accept the token. It may have expired: set up sync again with a new token.':/gh404/.test(m)?'Can’t find the repository. Check the name, and that the token can use it.':e.name==='OperationError'?'Couldn’t unlock the synced data: the passphrase or link code doesn’t match.':'Couldn’t sync right now. It will try again.';if(manual)toast(SY.err)}}
  finally{SY.busy=false;syPaint()}}
 function syncSoon(ms){if(!syCfg())return;clearTimeout(SY.t);SY.t=setTimeout(()=>syncNow(false),ms||15000)}
 // note local edits (for tie-breaks) and sync a little after changes
 {const _sv=save;save=function(){const r=_sv.apply(this,arguments);if(!SY.applying&&syCfg()){lsSet('ls_sync_edit',Date.now());syncSoon()}return r}}
 document.addEventListener('visibilitychange',()=>{if(!syCfg())return;if(document.visibilityState==='hidden'){clearTimeout(SY.t);syncNow(false)}else syncSoon(800)});
 addEventListener('online',()=>syncSoon(1500));
-setTimeout(()=>{if(syCfg()){syncNow(false);SY.iv=setInterval(()=>{if(document.visibilityState==='visible')syncNow(false)},5*60e3)}},2500);
+setTimeout(()=>{if(syCfg()){if(syGD(syCfg()))gdPrep();syncNow(false);SY.iv=setInterval(()=>{if(document.visibilityState==='visible')syncNow(false)},5*60e3)}},2500);
 
 /* ---------- setup ---------- */
 async function syConnect(repo,token,pass,name){repo=repo.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');
@@ -5016,24 +5082,39 @@ async function syConnect(repo,token,pass,name){repo=repo.trim().replace(/^https?
   else{if(!pass||pass.length<8)throw new Error('Choose a passphrase of at least 8 characters');const s=crypto.getRandomValues(new Uint8Array(16));salt=b64(s);it=KDF_IT;const k=await bkDerive(pass,s,it);raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
   lsSet(SYK,{...tmp,salt,it,k:b64(raw)});await baseSet(null);await syncNow(true);syPaint();return true}
  catch(e){localStorage.removeItem(SYK);throw e}}
-function syLinkCode(){const c=syCfg();return'LS1.'+b64u(btoa(J({r:c.repo,t:c.token,k:c.k,s:c.salt})))}
-async function syUseCode(code,name){const m=String(code||'').trim().match(/LS1\.([\w-]+)/);if(!m)throw new Error('That isn’t a Littlespring link code');let o;try{o=JSON.parse(atob(ub64u(m[1])))}catch(e){throw new Error('That link code is damaged. Copy it again.')}
- lsSet(SYK,{repo:o.r,token:o.t,k:o.k,salt:o.s,name});try{const rem=await ghGet();if(rem)await open_(rem.doc)}catch(e){localStorage.removeItem(SYK);throw new Error(e.name==='OperationError'?'That code doesn’t unlock the synced data':'Couldn’t reach the repository with that code')}
+function syLinkCode(){const c=syCfg();return syGD(c)?'LS2.'+b64u(btoa(J({m:'gd',k:c.k,s:c.salt,i:c.it||310000,e:c.email||''}))):'LS1.'+b64u(btoa(J({r:c.repo,t:c.token,k:c.k,s:c.salt})))}
+function syParseCode(code){const m=String(code||'').trim().match(/LS([12])\.([\w-]+)/);if(!m)throw new Error('That isn’t a Littlespring link code');try{return{v:+m[1],o:JSON.parse(atob(ub64u(m[2])))}}catch(e){throw new Error('That link code is damaged. Copy it again.')}}
+async function syUseCode(code,name){const{v,o}=syParseCode(code);
+ if(v===2){if(!gdReady())throw new Error('This code is for Google Drive sync, which needs the newest version of the app.');
+  lsSet(SYK,{mode:'gd',k:o.k,salt:o.s,it:o.i||310000,email:o.e||'',name});try{await gdToken(true);const who=await gdWho();if(who){const c=syCfg();c.email=who;lsSet(SYK,c)}const rem=await gdGet();if(rem)await open_(rem.doc)}
+  catch(e){localStorage.removeItem(SYK);throw new Error(e.name==='OperationError'?'That code doesn’t unlock the data in this Google account. Sign in with the same Google account as your other device.':/^gd/.test(e.message)?gdMsg(e.message):'Couldn’t reach Google Drive')}}
+ else{lsSet(SYK,{repo:o.r,token:o.t,k:o.k,salt:o.s,name});try{const rem=await ghGet();if(rem)await open_(rem.doc)}catch(e){localStorage.removeItem(SYK);throw new Error(e.name==='OperationError'?'That code doesn’t unlock the synced data':'Couldn’t reach the repository with that code')}}
  await baseSet(null);await syncNow(true);syPaint()}
-function syOff(){localStorage.removeItem(SYK);localStorage.removeItem('ls_sync_edit');baseSet(null);clearInterval(SY.iv);toast('Sync is off on this device. Your data here is unchanged.');syPaint()}
+/* Google Drive setup: sign in first (from a tap), then a passphrase: the one from your other device, or a new one */
+async function syGDStart(){await gdToken(true);const email=await gdWho();const rem=await gdGet();SY.gdSetup={email,has:!!rem};syOpen='gdpass';syPaint()}
+async function syConnectGD(pass,name){const S=SY.gdSetup||{};const rem=await gdGet();let salt,it,raw;
+ if(rem){if(!pass)throw new Error('Enter the passphrase you chose on your other device');salt=rem.doc.salt;it=rem.doc.it||310000;const k=await bkDerive(pass,ub64(salt),it);try{await open_(rem.doc,k)}catch(e){throw new Error('That passphrase doesn’t match the one used on your other device')}raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
+ else{if(!pass||pass.length<8)throw new Error('Choose a passphrase of at least 8 characters');const sb=crypto.getRandomValues(new Uint8Array(16));salt=b64(sb);it=KDF_IT;const k=await bkDerive(pass,sb,it);raw=new Uint8Array(await crypto.subtle.exportKey('raw',k))}
+ lsSet(SYK,{mode:'gd',email:S.email||'',salt,it,k:b64(raw),name});SY.gdSetup=null;await baseSet(null);await syncNow(true);syPaint()}
+/* moving from GitHub to Google Drive: same passphrase and key, one last GitHub round, then a note in the GitHub copy so other devices follow */
+async function syMove(){const c=syCfg();if(!c||syGD(c))return;await gdToken(true);
+ if(!SY.moved)await syncNow(false);
+ const rem=await gdGet();if(rem){try{await open_(rem.doc)}catch(e){throw new Error('Your Google Drive already has Littlespring data locked with a different passphrase. Turn off sync here, then set it up again with Google and that passphrase.')}}
+ const email=await gdWho();lsSet(SYK,{...c,mode:'gd',email,ghWas:c.repo});SY.moved=false;await syncNow(true);
+ if(SY.err)return;
+ try{const g=await ghGet();if(g&&g.doc.moved!=='gd')await ghPut({...g.doc,moved:'gd'},g.sha)}catch(e){}
+ toast('Sync now uses your Google Drive ✓')}
+function syOff(keepTok){localStorage.removeItem(SYK);localStorage.removeItem('ls_sync_edit');baseSet(null);clearInterval(SY.iv);SY.need=false;SY.moved=false;SY.err=null;if(!keepTok)gdForget();toast('Sync is off on this device. Your data here is unchanged.');syPaint()}
 var devName=()=>NATIVE?'Phone app':/Android|iPhone|iPad/i.test(navigator.userAgent)?'Phone browser':'PC browser';
 function ago(t){if(!t)return'never';const s=(Date.now()-t)/1e3;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':new Date(t).toLocaleDateString()}
 
-var syOpen=null;   // null | 'setup' | 'link' | 'code'
-function syncCardHTML(){const c=syCfg();
- if(c)return`<div class="card wide sycard" id="sycard"><div class="ex-top"><h3>🔄 Sync with your other devices</h3><span class="lab">${SY.busy?'Syncing…':'Synced '+ago(c.last)}</span></div>
-  <p class="lab" style="margin:4px 0 8px">On in this ${esc(c.name||'device')}, through <b>${esc(c.repo)}</b> on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.</p>
-  ${SY.err?`<p style="color:var(--bad,#B3261E);margin:0 0 8px">${esc(SY.err)}</p>`:''}
-  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" data-act="synow" ${SY.busy?'disabled':''}>Sync now</button><button data-act="sylink">${syOpen==='link'?'Hide link code':'Link another device'}</button><button class="ghost" data-act="syoff">Turn off here</button></div>
-  ${syOpen==='link'?`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Sync → <i>I have a link code</i>, then scan this code or paste it.<textarea readonly class="sycode" aria-label="Link code">${esc(syLinkCode())}</textarea><button data-act="sycopy">Copy code</button><p class="lab" style="margin:8px 0 0">⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.</p></div></div>`:''}</div>`;
- return`<div class="card wide sycard" id="sycard"><h3>🔄 Sync with your other devices</h3>
-  <p class="lab" style="margin:4px 0 10px">Use Littlespring on your phone and your PC with the same data. Everything is encrypted on your device before it leaves, and kept in a private GitHub repository that only you own.</p>
-  ${syOpen==='setup'?`<form id="syform" class="syform"><ol class="systeps">
+var syOpen=null;   // null | 'setup' (GitHub) | 'link' | 'code' | 'gdpass'
+var syMsgP=()=>'<p id="symsg" class="lab" role="status"></p>';
+function syCodeForm(){return`<form id="sycform" class="syform"><p style="margin:0 0 8px">On the device that already syncs, go to Me → Sync → <b>Link another device</b>. Then scan its QR code or paste the code here.</p>
+   <button type="button" data-act="syscan">📷 Scan the QR code</button><video id="syv" playsinline muted hidden style="width:100%;border-radius:12px;margin-top:8px"></video>
+   <label class="f"><span>Or paste the link code</span><textarea id="sycode" rows="3" autocomplete="off" spellcheck="false" placeholder="LS2.…"></textarea></label>
+   <div class="row" style="gap:8px"><button class="pri" id="sycgo">Link this device</button><button type="button" class="ghost" data-act="syclose">Cancel</button></div>${syMsgP()}</form>`}
+function syGHForm(){return`<form id="syform" class="syform"><ol class="systeps">
    <li><b>Make a private repository.</b> <a href="https://github.com/new?name=littlespring-sync&visibility=private&description=Encrypted%20Littlespring%20sync%20data" target="_blank" rel="noopener">Create it on GitHub ›</a> Keep it <b>Private</b>.</li>
    <li><b>Make a token just for it.</b> <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token ›</a> Repository access: <i>Only select repositories</i> → littlespring-sync. Permissions → Repository → <i>Contents: Read and write</i>. Then copy the token.</li>
    <li><b>Fill these in.</b></li></ol>
@@ -5041,13 +5122,38 @@ function syncCardHTML(){const c=syCfg();
    <label class="f"><span>Token</span><input id="sytok" type="password" placeholder="github_pat_…" autocomplete="off"></label>
    <label class="f"><span>Passphrase (at least 8 characters; use the same one on every device)</span><input id="sypass" type="password" autocomplete="new-password"></label>
    <p class="lab" style="margin:4px 0 8px">The token and passphrase stay on this device. If you forget the passphrase, the synced copy can’t be opened (your data on each device is still fine).</p>
-   <div class="row" style="gap:8px"><button class="pri" id="sygo">Connect</button><button type="button" class="ghost" data-act="syclose">Cancel</button></div><p id="symsg" class="lab" role="status"></p></form>`
-  :syOpen==='code'?`<form id="sycform" class="syform"><p style="margin:0 0 8px">On the device that already syncs, go to Me → Sync → <b>Link another device</b>. Then scan its QR code or paste the code here.</p>
-   <button type="button" data-act="syscan">📷 Scan the QR code</button><video id="syv" playsinline muted hidden style="width:100%;border-radius:12px;margin-top:8px"></video>
-   <label class="f"><span>Or paste the link code</span><textarea id="sycode" rows="3" autocomplete="off" spellcheck="false" placeholder="LS1.…"></textarea></label>
-   <div class="row" style="gap:8px"><button class="pri" id="sycgo">Link this device</button><button type="button" class="ghost" data-act="syclose">Cancel</button></div><p id="symsg" class="lab" role="status"></p></form>`
+   <div class="row" style="gap:8px"><button class="pri" id="sygo">Connect</button><button type="button" class="ghost" data-act="syclose">Cancel</button></div>${syMsgP()}</form>`}
+function syGDPassForm(){const S=SY.gdSetup||{};return`<form id="sygform" class="syform">
+   ${S.email?`<p class="lab" style="margin:0 0 6px">Google account: <b>${esc(S.email)}</b></p>`:''}
+   ${S.has?`<p style="margin:0 0 8px"><b>Your other device already syncs with this Google account.</b> Enter the passphrase you chose there.</p>`
+    :`<p style="margin:0 0 8px"><b>Choose a passphrase.</b> It locks your data before it leaves this device. You’ll type it once on each of your devices (or scan a code instead).</p>`}
+   <label class="f"><span>${S.has?'Passphrase':'Passphrase (at least 8 characters)'}</span><input id="sygpass" type="password" autocomplete="${S.has?'current-password':'new-password'}"></label>
+   ${S.has?'':'<p class="lab" style="margin:4px 0 8px">Write it down somewhere safe. If you forget it, the synced copy can’t be opened (your data on each device is still fine).</p>'}
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" id="syggo">${S.has?'Unlock and sync':'Turn on sync'}</button>${S.has?'<button type="button" data-act="sycodeopen">Use a link code instead</button>':''}<button type="button" class="ghost" data-act="syclose">Cancel</button></div>${syMsgP()}</form>`}
+function syncCardHTML(){const c=syCfg(),G=gdReady();
+ if(c){const gd=syGD(c);return`<div class="card wide sycard" id="sycard"><div class="ex-top"><h3>🔄 Sync with your other devices</h3><span class="lab">${SY.busy?'Syncing…':SY.need?'Paused':'Synced '+ago(c.last)}</span></div>
+  ${gd?`<p class="lab" style="margin:4px 0 8px">On in this ${esc(c.name||'device')}, through a hidden folder in your Google Drive that only Littlespring can use. It’s encrypted, so Google can’t read it. Changes sync a few seconds after you make them, and when you open or leave the app.</p>${c.email?`<p class="lab" style="margin:0 0 8px">Google account: <b>${esc(c.email)}</b></p>`:''}`
+   :`<p class="lab" style="margin:4px 0 8px">On in this ${esc(c.name||'device')}, through <b>${esc(c.repo)}</b> on GitHub (private, encrypted). Changes sync a few seconds after you make them, and when you open or leave the app.</p>`}
+  ${gd&&SY.need?`<p style="margin:0 0 8px">${gdNative()?'Sync is paused. Tap <b>Sync now</b> to carry on.':'Sync is paused. Tap <b>Sync now</b> to carry on. In a browser, Google asks again about once an hour.'}</p>`:''}
+  ${SY.err?`<p style="color:var(--bad,#B3261E);margin:0 0 8px">${esc(SY.err)}</p>`:''}
+  ${!gd&&SY.moved&&!G?`<p style="margin:0 0 8px"><b>Your other device moved sync to Google Drive.</b> Update Littlespring on this device to follow it.</p>`:''}
+  ${!gd&&G?`<div class="symove" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px">${SY.moved?'<b>Your other device moved sync to Google Drive</b><p class="lab" style="margin:4px 0 8px">Move this one too to keep them in step. Sign in with the same Google account. Your passphrase stays the same.</p>'
+   :'<b>Easier sync with Google Drive</b><p class="lab" style="margin:4px 0 8px">No tokens that expire. Sign in with Google once and your data moves over, still encrypted with the same passphrase. Do it on each device.</p>'}<button class="pri" data-act="symove">Move to Google Drive</button></div>`:''}
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="${!gd&&G?'':'pri'}" data-act="synow" ${SY.busy?'disabled':''}>Sync now</button><button data-act="sylink">${syOpen==='link'?'Hide link code':'Link another device'}</button><button class="ghost" data-act="syoff">Turn off here</button></div>
+  ${syOpen==='link'?`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Sync → <i>I have a link code</i>, then scan this code or paste it.${gd?'<p class="lab" style="margin:6px 0 0">It will ask you to sign in with the same Google account.</p>':''}<textarea readonly class="sycode" aria-label="Link code">${esc(syLinkCode())}</textarea><button data-act="sycopy">Copy code</button><p class="lab" style="margin:8px 0 0">⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.</p></div></div>`:''}</div>`}
+ return`<div class="card wide sycard" id="sycard"><h3>🔄 Sync with your other devices</h3>
+  <p class="lab" style="margin:4px 0 10px">${G?'Use Littlespring on your phone and your computer with the same data. Everything is locked with your passphrase before it leaves this device, then kept in a hidden folder in your own Google Drive. Google can’t read it.'
+   :'Use Littlespring on your phone and your PC with the same data. Everything is encrypted on your device before it leaves, and kept in a private GitHub repository that only you own.'}</p>
+  ${syOpen==='setup'?syGHForm():syOpen==='code'?syCodeForm():syOpen==='gdpass'?syGDPassForm()
+  :G?`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" data-act="sygd">Sign in with Google</button><button data-act="sycodeopen">I have a link code</button></div>
+   <p class="lab" style="margin:10px 0 0">Littlespring only gets its own hidden folder, not your other files. <button class="linklike" data-act="sysetup" style="background:none;border:0;padding:0;min-height:0;color:inherit;text-decoration:underline;font:inherit">Use a GitHub repository instead</button></p>`
   :`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" data-act="sysetup">Set up sync</button><button data-act="sycodeopen">I have a link code</button></div>`}</div>`}
-function syPaint(){const el=document.getElementById('sycard');if(!el)return;const f=document.activeElement&&el.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(f)return;el.outerHTML=syncCardHTML();syQR()}
+// web: when Google's hour is up, a small button (not a pop-up) lets you carry on syncing with one tap
+function syPill(){let p=document.getElementById('sypill');const c=syCfg(),on=!!(c&&syGD(c)&&SY.need&&!gdNative()&&!document.getElementById('sycard'));
+ if(!on){if(p)p.remove();return}if(p)return;p=document.createElement('button');p.id='sypill';p.className='sypill';p.type='button';p.textContent='🔄 Sync paused · Tap to sync';
+ p.addEventListener('click',async()=>{p.disabled=true;try{await gdToken(true);SY.need=false;p.remove();syncNow(true)}catch(x){p.disabled=false;toast(gdMsg(x.message))}});document.body.appendChild(p)}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{syPill()}catch(e){}return r}}
+function syPaint(){syPill();const el=document.getElementById('sycard');if(!el)return;const f=document.activeElement&&el.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(f)return;el.outerHTML=syncCardHTML();syQR()}
 function loadQR(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/qrcode.js';sc.onload=()=>res(window.qrcode);sc.onerror=rej;document.head.appendChild(sc)})}
 async function syQR(){const el=document.getElementById('syqr');if(!el)return;const q=await loadQR(),g=q(0,'M');g.addData(syLinkCode());g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true})}
 var syStream=null;
@@ -5060,13 +5166,17 @@ async function syScan(){const v=document.getElementById('syv');if(!v||!navigator
 function syStop(){if(syStream){syStream.getTracks().forEach(t=>t.stop());syStream=null}const v=document.getElementById('syv');if(v){v.srcObject=null;v.hidden=true}}
 
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||!/^sy/.test(b.dataset.act))return;const a=b.dataset.act;e.preventDefault();
+ // Google's window must open right from the tap: these start before anything else is awaited
+ if(a==='sygd'||a==='symove'){b.disabled=true;try{await(a==='sygd'?syGDStart():syMove())}catch(x){toast(/^gd/.test(x.message)?gdMsg(x.message):x.message||'Couldn’t connect')}finally{b.disabled=false;syPaint()}return}
+ if(a==='synow'){const c=syCfg();if(c&&syGD(c)&&!(GDK.tok&&GDK.exp>Date.now())){try{await gdToken(true)}catch(x){toast(gdMsg(x.message));return}}SY.need=false;syncNow(true);return}
  if(a==='sysetup'){syOpen='setup';syPaint();return}if(a==='sycodeopen'){syOpen='code';syPaint();return}if(a==='syclose'){syStop();syOpen=null;syPaint();return}
- if(a==='synow'){syncNow(true);return}if(a==='sylink'){syOpen=syOpen==='link'?null:'link';syPaint();return}
+ if(a==='sylink'){syOpen=syOpen==='link'?null:'link';syPaint();return}
  if(a==='sycopy'){try{await navigator.clipboard.writeText(syLinkCode());toast('Link code copied. Paste it on your other device, then clear your clipboard.')}catch(x){toast('Select the code and copy it')}return}
- if(a==='syoff'){if(!await ask('Turn off sync on this device? Your data here stays as it is.','Turn off'))return;syOff();return}
+ if(a==='syoff'){if(!await ask('Turn off sync on this device? Your data here stays as it is.','Turn off'))return;const c=syCfg(),gd=syGD(c),tok=gd&&(gdNative()||GDK.tok&&GDK.exp>Date.now());syOff(true);
+  if(gd&&tok&&await ask('Also delete the encrypted copy from your Google Drive? Only do this if none of your other devices sync with it any more.','Delete it')){try{await gdDelAll();toast('The synced copy is deleted from your Google Drive.')}catch(x){toast('Couldn’t delete it right now. You can also remove it in Google Drive › Settings › Manage apps.')}}gdForget();return}
  if(a==='syscan'){syScan();return}});
-V0.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='syform'&&f.id!=='sycform')return;e.preventDefault();const msg=document.getElementById('symsg'),btn=f.querySelector('.pri');btn.disabled=true;msg.textContent='Connecting…';
- try{if(f.id==='syform')await syConnect($('#syrepo').value,$('#sytok').value,$('#sypass').value,devName());else{syStop();await syUseCode($('#sycode').value,devName())}syOpen=null;syPaint();toast('Sync is on ✓')}
+V0.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='syform'&&f.id!=='sycform'&&f.id!=='sygform')return;e.preventDefault();const msg=document.getElementById('symsg'),btn=f.querySelector('.pri');btn.disabled=true;msg.textContent='Connecting…';
+ try{if(f.id==='syform')await syConnect($('#syrepo').value,$('#sytok').value,$('#sypass').value,devName());else if(f.id==='sygform')await syConnectGD($('#sygpass').value,devName());else{syStop();await syUseCode($('#sycode').value,devName())}syOpen=null;syPaint();toast('Sync is on ✓')}
  catch(x){msg.textContent=x.message||'Couldn’t connect';btn.disabled=false}});
 
 ;
@@ -7104,7 +7214,7 @@ var PRIV=[
  ['garden','🌱','Garden, badges and goals','Garden items, badge history, goals with dates',()=>(st.settings.badgeLog||[]).length+goals2().length,o=>({garden:o.garden,goals2:o.goals2,badgeLog:o.settings&&o.settings.badgeLog}),()=>{st.garden={};st.goals2=[];st.settings.badgeLog=[];st.settings.badgesGot=[]}]];
 function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one, and the app’s language) is sent to Open Food Facts (a free public database). US grocery products come in small pieces from Littlespring’s own website. Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to MET Norway for the weather forecast, about once an hour. Each day’s forecast is kept for Connections. Turn it off in the garden.`]);
- if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
+ if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync',syCfg().mode==='gd'?'Your data, encrypted on this device first, goes to a hidden Littlespring folder in your own Google Drive. No one else can read it.':'Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
  if(typeof tipPrivRow==='function'){const r=tipPrivRow();if(r)L.push(r)}
  return L}
@@ -8421,7 +8531,7 @@ async function fDec(b64,k64){const u=b64Bytes(b64),k=await crypto.subtle.importK
 async function fLink(){const S=fMe();let p=await fPack(fCard());if(S.fauto&&S.fgist)p+='.'+(await fKey())+'.'+S.fgist;return APPURL+'#f='+p}
 /* auto-update: one secret gist holding the encrypted card */
 var fPubT=null,fPubErr=null;
-async function fPublish(now){const S=fMe();if(!S.fauto||typeof syCfg!=='function'||!syCfg())return;clearTimeout(fPubT);
+async function fPublish(now){const S=fMe();if(!S.fauto||typeof syCfg!=='function'||!syCfg()||!syCfg().token)return;clearTimeout(fPubT);
  if(!now){fPubT=setTimeout(()=>fPublish(true),20000);return}
  try{const content=await fEnc(fCard(),await fKey()),files={'littlespring-friend.txt':{content}};
   const r=S.fgist?await gh('/gists/'+S.fgist,{method:'PATCH',body:JSON.stringify({files})}):await gh('/gists',{method:'POST',body:JSON.stringify({public:false,description:'Littlespring friend card (encrypted)',files})});
@@ -8470,7 +8580,7 @@ function fMyCardHTML(){const S=fMe(),sh=S.fshare,o=[['g','Sprig and garden'],['s
  return`<details style="margin-top:12px;border-top:1px solid var(--line);padding-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b style="flex:1">What my card shares</b></summary>
  <label class="f" style="margin:4px 0"><span>Name on my card</span><input id="fname" maxlength="24" value="${esc(S.fname||'')}" placeholder="First name or nickname"></label>
  ${o.map(([k,l])=>`<label class="row" style="gap:10px;flex-wrap:nowrap;padding:4px 0"><input type="checkbox" data-fsh="${k}" ${sh[k]?'checked':''} style="width:22px;min-height:22px"><span>${l}</span></label>`).join('')}
- <label class="row" style="gap:10px;flex-wrap:nowrap;padding:8px 0 0;border-top:1px solid var(--line);margin-top:6px"><input type="checkbox" id="fauto" ${S.fauto?'checked':''} ${typeof syCfg==='function'&&syCfg()?'':'disabled'} style="width:22px;min-height:22px"><span><b>Keep my card up to date for friends</b><br><span class="lab">${typeof syCfg==='function'&&syCfg()?'Stores your card, encrypted, in a secret GitHub gist using your sync token. Friends who add you after this see your updates automatically.':'Turn on sync (Me › Sync) to use this. Without it, send a new link when you want friends to see changes.'}</span></span></label>
+ <label class="row" style="gap:10px;flex-wrap:nowrap;padding:8px 0 0;border-top:1px solid var(--line);margin-top:6px"><input type="checkbox" id="fauto" ${S.fauto?'checked':''} ${typeof syCfg==='function'&&syCfg()&&syCfg().token?'':'disabled'} style="width:22px;min-height:22px"><span><b>Keep my card up to date for friends</b><br><span class="lab">${typeof syCfg==='function'&&syCfg()&&syCfg().token?'Stores your card, encrypted, in a secret GitHub gist using your sync token. Friends who add you after this see your updates automatically.':(typeof syCfg==='function'&&syCfg()?'This needs sync through GitHub (Me › Sync). Without it, send a new link when you want friends to see changes.':'Turn on sync (Me › Sync) to use this. Without it, send a new link when you want friends to see changes.')}</span></span></label>
  ${S.fauto&&fPubErr==='perm'?`<p style="margin:6px 0 0;color:var(--warn)">Your sync token needs one more permission: <b>Gists: Read and write</b>. Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.</p>`:''}
  <p class="lab" style="margin:6px 0 0">Only what’s ticked is shared, and only with people you send it to.</p></details>`}
 function fChalHTML(){const mine=fchal().filter(c=>c.end>=addD(today(),-7)),offers=[];friends().forEach(f=>((f.card&&f.card.ch)||[]).forEach(c=>{if(c.end>=today()&&!fchal().some(x=>x.code===c.code)&&!offers.some(o=>o.c.code===c.code))offers.push({f,c})}));
@@ -10452,7 +10562,7 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act=bklo
  const salt=crypto.getRandomValues(new Uint8Array(16)),k=await bkDerive(p,salt,KDF_IT);lsSet('ls_bk_key',{salt:b64(salt),it:KDF_IT,k:b64(await crypto.subtle.exportKey('raw',k))});toast('Backups are locked now');render()});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='me'){const c=document.getElementById('backup');if(c&&!document.getElementById('bklock')){const n=c.querySelector('#atnote')||c.querySelector('p');if(n)n.insertAdjacentHTML('afterend',bkLockHTML())}}}catch(e){}return r}}
 // the monthly reminder (replaces the weekly one): skipped when Sync or automatic backups keep a copy
-function bkCovered(){const S=st.settings,c=typeof syCfg==='function'?syCfg():null;return !!(c&&c.k&&c.token)||(typeof autoBkOn==='function'&&autoBkOn())||(!!S.autoBk&&Date.now()-(+S.lastAutoBk||0)<9*864e5)}
+function bkCovered(){const S=st.settings,c=typeof syCfg==='function'?syCfg():null;return !!(c&&c.k&&(c.token||c.mode==='gd'))||(typeof autoBkOn==='function'&&autoBkOn())||(!!S.autoBk&&Date.now()-(+S.lastAutoBk||0)<9*864e5)}
 function bkDue(){const lb=+st.settings.lastBackup;return !bkCovered()&&(sessions().length||st.weights.length||st.food.length)&&(!lb||Date.now()-lb>30*864e5)}
 
 ;

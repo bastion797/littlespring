@@ -55,6 +55,7 @@ STEPS = [
     ('Online search by store', 'check_features', 'off_store', ()),
     ('US grocery products', 'check_features', 'usda_foods', ()),
     ('Tip jar', 'check_features', 'tip_jar', ()),
+    ('Sync through Google Drive', 'check_features', 'drive_sync', ()),
     ('Art pack 13', 'check_features', 'art_pack_13', ()),
     ('Duplicate foods', 'check_features', 'food_dupes', ()),
     ('Dewey’s courses', 'check_features', 'courses', ()),

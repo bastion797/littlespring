@@ -707,6 +707,19 @@
             "privacy": "none: saves nothing; the What leaves this device list says the payment goes to Google Play or the tip page",
             "feeds": "none: tips are not tracked",
             "art": "reuses: the heart and coffee emoji"
+        },
+        {
+            "name": "Sync through Google Drive",
+            "files": [
+                "js/gdrive.js"
+            ],
+            "help": [
+                "Sync with your computer or another phone"
+            ],
+            "badges": "none: sync is plumbing, not a habit to reward",
+            "privacy": "none: the sync settings stay on this device like GitHub sync (Turn off here forgets them); the What leaves this device list names Google Drive",
+            "feeds": "none: moves your data between your own devices",
+            "art": "reuses: the sync art and 🔄"
         }
     ],
     "base": [

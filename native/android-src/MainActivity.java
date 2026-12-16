@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
         self = this;
         registerPlugin(StepsPlugin.class);
         registerPlugin(ExtrasPlugin.class);
+        registerPlugin(DrivePlugin.class);   // 14.11: Google sign-in for Drive sync
         // Google Play build only: the tip jar (TipPlugin is copied in by apply-native.js when LS_PLAY=1)
         try { registerPlugin(Class.forName("app.littlespring.TipPlugin").asSubclass(com.getcapacitor.Plugin.class)); } catch (Throwable ignored) {}
         super.onCreate(savedInstanceState);
