@@ -1,0 +1,696 @@
+0	Maçã
+1	Banana
+2	Laranja
+3	Pera
+4	Uvas
+5	Morangos
+6	Mirtilos
+7	Framboesas
+8	Frutas vermelhas
+9	Abacaxi
+10	Manga
+11	Melancia
+12	Melão cantalupo
+13	Pêssego
+14	Kiwi
+15	Clementina
+16	Cerejas
+17	Abacate
+18	Uvas-passas
+19	Tâmaras
+20	Brócolis
+21	Espinafre (cru)
+22	Couve kale
+23	Mix de folhas
+24	Alface-romana
+25	Cenouras
+26	Minicenouras
+27	Pimentão
+28	Pepino
+29	Tomate
+30	Tomate-cereja
+31	Abobrinha
+32	Couve-flor
+33	Vagem
+34	Aspargos
+35	Couve-de-bruxelas
+36	Cogumelos
+37	Cebola
+38	Salsão
+39	Repolho
+40	Batata-doce
+41	Batata
+42	Milho
+43	Ervilhas
+44	Edamame (sem casca)
+45	Legumes congelados variados
+46	Couve-flor em grãos
+47	Salsa mexicana
+48	Pico de gallo
+49	Mix de repolho para salada
+50	Peito de frango
+51	Sobrecoxa de frango (sem pele)
+52	Frango assado de padaria (sem pele)
+53	Peru moído 93%
+54	Peito de peru (fatiado)
+55	Carne moída 93%
+56	Carne moída 80%
+57	Bife de alcatra
+58	Bife de fraldinha
+59	Lombo de porco (filé mignon suíno)
+60	Bisteca de porco
+61	Bacon
+62	Bacon de peru
+63	Linguiça de frango
+64	Presunto (fatiado)
+65	Salmão
+66	Atum (enlatado em água)
+67	Bacalhau fresco
+68	Tilápia
+69	Camarão
+70	Salmão defumado
+71	Sardinhas (enlatadas)
+72	Carne-seca tipo jerky
+73	Tofu (extrafirme)
+74	Tempeh
+75	Feijão preto
+76	Grão-de-bico
+77	Feijão vermelho
+78	Lentilha (cozida)
+79	Feijão carioca
+80	Homus
+81	Hambúrguer vegetal
+82	Seitan
+83	Ovo
+84	Claras de ovo
+85	Iogurte grego (desnatado, natural)
+86	Iogurte grego (2%, natural)
+87	Iogurte com sabor
+88	Queijo cottage (light)
+89	Leite desnatado
+90	Leite 2%
+91	Leite integral
+92	Leite de amêndoa (sem açúcar)
+93	Leite de soja (sem açúcar)
+94	Leite de aveia
+95	Queijo cheddar
+96	Muçarela (semidesnatada)
+97	Queijo palito (light)
+98	Queijo feta
+99	Parmesão (ralado)
+100	Cream cheese (light)
+101	Manteiga
+102	Creme azedo
+103	Ricota (semidesnatada)
+104	Queijo suíço
+105	Kefir
+106	Pão integral
+107	Pão branco
+108	Bagel
+109	Bagel fino
+110	Muffin inglês
+111	Tortilha integral (8 pol)
+112	Tortilha de trigo (10 pol)
+113	Tortilha de milho
+114	Pão sírio (integral)
+115	Pão de hambúrguer
+116	Arroz integral (cozido)
+117	Arroz branco (cozido)
+118	Quinoa (cozida)
+119	Macarrão (cozido)
+120	Macarrão integral (cozido)
+121	Aveia em flocos (crua)
+122	Sachê de aveia instantânea
+123	Granola
+124	Cheerios
+125	Flocos de farelo
+126	Cuscuz marroquino (cozido)
+127	Bolachas de arroz
+128	Biscoitos salgados (integrais)
+129	Pipoca (sem óleo)
+130	Pretzels
+131	Macarrão soba (cozido)
+132	Macarrão de arroz (cozido)
+133	Waffle (congelado)
+134	Panquecas
+135	Pasta de amendoim
+136	Pasta de amêndoa
+137	Amêndoas
+138	Nozes
+139	Castanhas de caju
+140	Amendoins
+141	Mix de castanhas
+142	Sementes de abóbora
+143	Sementes de chia
+144	Linhaça moída
+145	Azeite de oliva
+146	Maionese
+147	Maionese light
+148	Tahine
+149	Pesto
+150	Ketchup
+151	Mostarda
+152	Molho ranch
+153	Vinagrete light
+154	Vinagre balsâmico
+155	Molho de soja (com pouco sódio)
+156	Mel
+157	Xarope de bordo
+158	Açúcar
+159	Geleia
+160	Molho marinara
+161	Molho barbecue
+162	Molho teriyaki
+163	Guacamole
+164	Barrinha de proteína
+165	Barrinha de granola
+166	Chocolate amargo
+167	Batata chips
+168	Tortilla chips
+169	Cookie
+170	Sorvete
+171	Frozen yogurt
+172	Proteína em pó (whey)
+173	Shake de proteína (pronto para beber)
+174	Café (preto)
+175	Latte (leite 2%)
+176	Suco de laranja
+177	Refrigerante
+178	Refrigerante diet
+179	Bebida esportiva
+180	Cerveja
+181	Cerveja light
+182	Vinho
+183	Água com gás
+184	Sanduíche de peru
+185	Cheeseburger
+186	Pizza (queijo)
+187	Burrito de frango
+188	Bowl de burrito (frango)
+189	Salada Caesar com frango
+190	Nuggets de frango
+191	Batata frita
+192	Sushi (rolinho Califórnia)
+193	Pad thai
+194	Canja com macarrão
+195	Refeição congelada (leve)
+196	Macarrão com queijo
+197	Arroz frito
+198	Espaguete com molho de carne
+199	Bowl de iogurte grego com frutas vermelhas
+200	Ovos mexidos com legumes e torrada
+201	Overnight oats com proteína
+202	Panquecas de banana com cottage
+203	Burritos de café da manhã para congelar
+204	Smoothie de pasta de amendoim com banana
+205	Muffins de ovo com espinafre e feta
+206	Bowl salgado de cottage
+207	Torrada com abacate e ovo
+208	Pudim de chia com frutas vermelhas
+209	Tofu mexido com legumes
+210	Copinhos de aveia assada
+211	Picadinho de peru com batata-doce
+212	Shakshuka com torrada
+213	Smoothie de proteína com frutas vermelhas
+214	Bowl de huevos rancheros
+215	Mingau de aveia com maçã e canela
+216	Bagel fino com salmão defumado
+217	Omelete de claras com legumes
+218	Quesadilla de café da manhã
+219	Bowls de frango com quinoa para marmita
+220	Wrap de peru com homus
+221	Sanduíche de salada de atum mais leve
+222	Sopa de lentilha caprichada
+223	Salada grega com grão-de-bico
+224	Bowls de burrito de frango
+225	Wraps de alface com frango à moda asiática
+226	Salada de quinoa com feijão preto
+227	Salada mediterrânea de atum com feijão-branco
+228	Wrap Caesar de frango mais leve
+229	Sanduíche de salada de ovo com iogurte grego
+230	Sopa minestrone de legumes
+231	Sopa de tortilha com frango
+232	Buddha bowl de batata-doce com grão-de-bico
+233	Salada de peru com abacate
+234	Salada de camarão com abacate
+235	Salada de macarrão com frango e pesto
+236	Pão sírio com homus e legumes
+237	Salada Cobb mais leve
+238	Bowl de soba com gergelim e edamame
+239	Arroz frito com frango e legumes
+240	Salmão com legumes na assadeira
+241	Chili de peru com feijão
+242	Frango salteado com legumes
+243	Tacos de carne magra
+244	Macarrão de abobrinha com camarão ao alho
+245	Frango com páprica, batata-doce e vagem
+246	Curry de tofu com legumes
+247	Almôndegas de peru com abóbora-espaguete
+248	Bowls de souvlaki de frango à grega
+249	Bacalhau fresco assado com tomate e azeitonas
+250	Pimentões recheados com peru
+251	Enchiladas de feijão preto com batata-doce
+252	Frango com aspargos ao limão e alho numa panela só
+253	Carne com brócolis
+254	Curry de grão-de-bico com espinafre
+255	Hambúrgueres de peru com batata-doce frita
+256	Lombo de porco com maçãs e vagem
+257	Bowls de arroz com salmão teriyaki
+258	Lasanha de abobrinha com peru
+259	Fajitas de frango na assadeira
+260	Bolonhesa de lentilha
+261	Frigideira cajun de camarão e linguiça
+262	Frango à parmegiana assado mais leve
+263	Macarrão tailandês com frango e amendoim
+264	Tofu crocante salteado
+265	Jantar de linguiça de frango na assadeira
+266	Chili branco de frango
+267	Sopa de frango com legumes
+268	Tilápia com limão e pimenta, arroz e ervilhas
+269	Bife com batata-doce e brócolis
+270	Quesadillas de legumes com feijão preto
+271	Rolinho primavera no bowl
+272	Maçã com pasta de amendoim
+273	Cottage com frutas vermelhas
+274	Homus com legumes crocantes
+275	Ovos cozidos e cenouras
+276	Patê ranch de iogurte grego com legumes
+277	Grão-de-bico crocante assado
+278	Edamame com sal marinho
+279	Rolinhos de peru com queijo
+280	Bolinhas de energia sem forno
+281	Banana com pasta de amêndoa
+282	Bolachas de arroz com cottage e tomate
+283	Mix de castanhas e frutas secas pequeno
+284	Shake de proteína de chocolate
+285	Pera com queijo palito
+286	Placa de frozen yogurt com frutas vermelhas
+287	Bife com ovos e espinafre com alho
+288	Omelete grande de legumes com linguiça de frango e abacate
+289	Prato de café da manhã com salmão defumado e abacate
+290	Frigideira de café da manhã com peru apimentado e ovo
+291	Panquecas de farinha de amêndoa
+292	Bowl grande de salada de frango com abacate
+293	Salada niçoise de salmão
+294	Bowl de hambúrguer sem pão
+295	Salada de atum com abacate
+296	Bowl de shawarma de frango com arroz de couve-flor
+297	Salada tailandesa de carne
+298	Bife com chimichurri e legumes assados
+299	Salmão crocante com salsa de abacate
+300	Sobrecoxas de frango ao limão com azeitonas e couve-flor
+301	Bistecas de porco com vagem e amêndoas
+302	Arroz frito de couve-flor com camarão
+303	Carne com brócolis low carb
+304	Kafta de peru com molho de tahine e salada
+305	Curry de frango com coco sobre arroz de couve-flor
+306	Linguiça de frango com pimentões e cebolas
+307	Bowl de fajita de frango, sem arroz
+308	Bolonhesa de peru com macarrão de abobrinha
+309	Guacamole com palitos de legumes
+310	Punhado de castanhas variadas
+311	Ovos cozidos com abacate
+312	Rolinhos de peru com abacate
+313	Tacos de frango com salada de repolho e limão
+314	Tacos de frango com salsa na panela elétrica
+315	Tacos de peixe assado crocante
+316	Tacos de camarão com pimenta e limão
+317	Tacos de feijão preto com batata-doce
+318	Bowls de taco de frango
+319	Wraps de alface com taco de peru
+320	Tacos fáceis de carnitas de porco
+321	Tacos de café da manhã com ovo e feijão preto
+322	Rabanada com proteína
+323	Sanduíche de ovo com bacon de peru
+324	Picadinho de batata-doce com ovo
+325	Panquecas fofinhas de cottage
+326	Parfait de iogurte com granola
+327	Fritada de espinafre e cogumelos
+328	Mingau de aveia com pasta de amendoim e banana
+329	Wrap de café da manhã com ovo e legumes
+330	Smoothie de proteína com manga e matcha
+331	Ovos mexidos com salmão defumado
+332	Sanduíche caprese de frango
+333	Salada asiática crocante de frango
+334	Pão sírio com falafel assado
+335	Wrap club de peru
+336	Sopa cremosa de tomate com manjericão
+337	Misto quente de queijo com tomate
+338	Bowl de salmão estilo poke
+339	Canja de frango clássica com macarrão
+340	Salada mediterrânea de quinoa
+341	Wrap de frango Buffalo
+342	Arroz frito com ovo e legumes
+343	Salada morna de lentilha com feta
+344	Frango tikka masala mais leve
+345	Espaguete com molho de carne magra
+346	Salmão com mel e alho e arroz
+347	Wraps de shawarma de frango na assadeira
+348	Lo mein de carne com legumes
+349	Batatas-doces recheadas com frango barbecue
+350	Camarão ao alho e óleo (scampi)
+351	Porco com vagem salteados no gengibre
+352	Frigideira de enchilada de frango
+353	Salmão ao pesto com tomates assados
+354	Sloppy joes de peru
+355	Frango à marsala mais leve
+356	Chili de legumes com três feijões
+357	Bowls coreanos de carne moída
+358	Couve-flor gratinada com queijo
+359	Asinhas de frango crocantes assadas
+360	Bistecas de porco com ervas e limão e batatas
+361	Peixe com fritas no forno
+362	Frango teriyaki com abacaxi
+363	Butter chicken mais leve
+364	Lasanha de legumes com espinafre e ricota
+365	Carne mongol com brócolis
+366	Hambúrgueres de peru à grega
+367	Ratatouille com frango
+368	Pad thai de frango mais leve
+369	Muffins de banana com proteína
+370	Cottage com abacaxi
+371	Ovos recheados com iogurte grego
+372	Petiscos de pepino com atum
+373	Pudim de chocolate com proteína
+374	Nachos de maçã
+375	Pipoca com parmesão
+376	Lanchinho com homus e peru
+377	Morangos com chocolate amargo
+378	Maçãs assadas com canela e iogurte
+379	Sorvete de banana com chocolate
+380	Bolo de caneca de chocolate com proteína
+381	Petiscos de frozen yogurt com frutas vermelhas
+382	Panquecas clássicas de leitelho
+383	Rolinhos de canela caseiros
+384	Biscoitos com molho de linguiça
+385	Bagel de bacon, ovo e queijo
+386	Rabanada clássica
+387	Waffles com gotas de chocolate
+388	Philly cheesesteak
+389	Misto quente clássico
+390	BLT clássico
+391	Tiras de frango frito com batata frita
+392	Nachos de carne completos
+393	Cachorros-quentes com chili e queijo
+394	Pizza de pepperoni caseira
+395	Cheeseburger clássico com batata frita
+396	Frango frito sulista
+397	Macarrão com queijo gratinado
+398	Fettuccine Alfredo
+399	Espaguete à carbonara
+400	Lasanha de carne clássica
+401	Frango com laranja estilo delivery
+402	Frango à parmegiana clássico
+403	Costelinha de porco barbecue no forno
+404	Burritos grandes de carne e queijo
+405	Cesta de camarão frito
+406	Cookies com gotas de chocolate
+407	Brownies molhadinhos
+408	Bolo de chocolate em camadas
+409	Torta de maçã clássica
+410	Pão de banana
+411	Sundae com calda quente de chocolate
+412	Milkshake de chocolate
+413	Palitos de muçarela
+414	Cascas de batata recheadas
+415	Pipoca com manteiga de cinema
+416	Carne-seca jerky com amêndoas
+417	Bowls de frango teriyaki com arroz integral
+418	Bowls de sobrecoxa de frango teriyaki com arroz jasmim
+419	Bowls de peru teriyaki com arroz de couve-flor
+420	Bowls de carne teriyaki com quinoa
+421	Bowls de porco teriyaki com arroz jasmim
+422	Bowls de salmão teriyaki com arroz de couve-flor
+423	Bowls de camarão teriyaki com quinoa
+424	Bowls de tofu teriyaki com arroz integral
+425	Bowls de bacalhau fresco teriyaki com arroz de couve-flor
+426	Bowls de frango estilo burrito com quinoa
+427	Bowls de sobrecoxa de frango estilo burrito com arroz integral
+428	Bowls de salada de carne estilo burrito
+429	Bowls de bife estilo burrito com quinoa
+430	Bowls de porco estilo burrito com arroz integral
+431	Bowls de salmão estilo burrito com arroz de couve-flor
+432	Bowls de tofu estilo burrito com quinoa
+433	Bowls de grão-de-bico estilo burrito com arroz integral
+434	Bowls de tempeh estilo burrito com arroz de couve-flor
+435	Bowls de frango à grega com arroz integral
+436	Bowls de sobrecoxa de frango à grega com quinoa
+437	Bowls de peru à grega com farro
+438	Bowls de salada de carne à grega
+439	Bowls de salmão à grega com quinoa
+440	Bowls de camarão à grega com farro
+441	Bowls de salada de tofu à grega
+442	Bowls de ovo à grega com quinoa
+443	Bowls de lentilha à grega com farro
+444	Bowls de salada de bacalhau fresco à grega
+445	Bowls de frango com amendoim à tailandesa, com arroz de couve-flor
+446	Bowls de peru com amendoim à tailandesa, com arroz integral
+447	Bowls de carne com amendoim à tailandesa, com quinoa
+448	Bowls de bife com amendoim à tailandesa, com arroz de couve-flor
+449	Bowls de macarrão e porco com amendoim à tailandesa
+450	Bowls de camarão com amendoim à tailandesa, com quinoa
+451	Bowls de tofu com amendoim à tailandesa, com arroz de couve-flor
+452	Bowls de macarrão e grão-de-bico com amendoim à tailandesa
+453	Bowls de ovo com amendoim à tailandesa, com quinoa
+454	Bowls de lentilha com amendoim à tailandesa, com arroz de couve-flor
+455	Bowls de frango à coreana com arroz jasmim
+456	Bowls de sobrecoxa de frango à coreana com arroz integral
+457	Bowls de carne à coreana com arroz jasmim
+458	Bowls de bife à coreana com arroz integral
+459	Bowls de porco à coreana com arroz de couve-flor
+460	Bowls de camarão à coreana com arroz integral
+461	Bowls de tofu à coreana com arroz de couve-flor
+462	Bowls de tempeh à coreana com arroz jasmim
+463	Bowls de ovo à coreana com arroz integral
+464	Bowls de sobrecoxa de frango e batata-doce barbecue
+465	Bowls de peru barbecue com arroz integral
+466	Bowls de carne barbecue com quinoa
+467	Bowls de porco e batata-doce barbecue
+468	Bowls de camarão barbecue com arroz integral
+469	Bowls de tofu barbecue com quinoa
+470	Bowls de salada de grão-de-bico barbecue
+471	Bowls de feijão preto barbecue com arroz integral
+472	Bowls de frango ao pesto com farro
+473	Bowls de salada de sobrecoxa de frango ao pesto
+474	Bowls de bife ao pesto com quinoa
+475	Bowls de salada de salmão ao pesto
+476	Bowls de camarão ao pesto com quinoa
+477	Bowls de tofu ao pesto com farro
+478	Bowls de ovo ao pesto com quinoa
+479	Bowls de bacalhau fresco ao pesto com farro
+480	Bowls de frango ao curry de coco com arroz jasmim
+481	Bowls de sobrecoxa de frango ao curry de coco com arroz integral
+482	Bowls de carne ao curry de coco com quinoa
+483	Bowls de porco ao curry de coco com arroz jasmim
+484	Bowls de salmão ao curry de coco com arroz integral
+485	Bowls de tofu ao curry de coco com quinoa
+486	Bowls de grão-de-bico ao curry de coco com arroz jasmim
+487	Bowls de tempeh ao curry de coco com arroz integral
+488	Bowls de ovo ao curry de coco com arroz de couve-flor
+489	Bowls de lentilha ao curry de coco com arroz jasmim
+490	Bowls de bacalhau fresco ao curry de coco com arroz integral
+491	Bowls de salada de frango à mediterrânea
+492	Bowls de peru à mediterrânea com quinoa
+493	Bowls de carne à mediterrânea com farro
+494	Bowls de salada de bife à mediterrânea
+495	Bowls de porco à mediterrânea com arroz integral
+496	Bowls de camarão à mediterrânea com farro
+497	Bowls de salada de tofu à mediterrânea
+498	Bowls de grão-de-bico à mediterrânea com arroz integral
+499	Bowls de tempeh à mediterrânea com quinoa
+500	Bowls de salada de feijão preto à mediterrânea
+501	Bowls de lentilha à mediterrânea com arroz integral
+502	Bowls de bacalhau fresco à mediterrânea com quinoa
+503	Bowls de sobrecoxa de frango com mel e alho, com arroz de couve-flor
+504	Bowls de peru com mel e alho, com arroz jasmim
+505	Bowls de carne com mel e alho, com arroz integral
+506	Bowls de bife com mel e alho, com arroz de couve-flor
+507	Bowls de salmão com mel e alho, com arroz integral
+508	Bowls de camarão com mel e alho, com arroz de couve-flor
+509	Bowls de tofu com mel e alho, com arroz jasmim
+510	Bowls de bacalhau fresco com mel e alho, com arroz de couve-flor
+511	Bowls de frango com limão e ervas, com quinoa
+512	Bowls de sobrecoxa de frango com limão e ervas, com farro
+513	Bowls de salada de peru com limão e ervas
+514	Bowls de porco com limão e ervas, com quinoa
+515	Bowls de salmão com limão e ervas, com farro
+516	Bowls de salada de camarão com limão e ervas
+517	Bowls de grão-de-bico com limão e ervas, com quinoa
+518	Bowls de tempeh com limão e ervas, com farro
+519	Bowls de salada de ovo com limão e ervas
+520	Bowls de feijão preto e batata-doce com limão e ervas
+521	Bowls de bacalhau fresco com limão e ervas, com farro
+522	Bowls de frango e batata-doce com chipotle
+523	Bowls de salada de sobrecoxa de frango com chipotle
+524	Bowls de peru com chipotle, com arroz integral
+525	Bowls de bife e batata-doce com chipotle
+526	Bowls de salada de porco com chipotle
+527	Bowls de salmão com chipotle, com arroz integral
+528	Bowls de tofu e batata-doce com chipotle
+529	Bowls de salada de grão-de-bico com chipotle
+530	Bowls de tempeh com chipotle, com arroz integral
+531	Bowls de ovo com chipotle, com arroz de couve-flor
+532	Bowls de salada de lentilha com chipotle
+533	Bowls de bacalhau fresco com chipotle, com arroz integral
+534	Bowls de frango e batata-doce cajun
+535	Bowls de peru cajun com arroz de couve-flor
+536	Bowls de carne e batata-doce cajun
+537	Bowls de bife cajun com arroz integral
+538	Bowls de porco cajun com arroz de couve-flor
+539	Bowls de camarão cajun com arroz integral
+540	Bowls de tofu cajun com arroz de couve-flor
+541	Bowls de grão-de-bico e batata-doce cajun
+542	Bowls de ovo cajun com arroz de couve-flor
+543	Bowls de feijão preto e batata-doce cajun
+544	Bowls de lentilha cajun com arroz integral
+545	Bowls de bacalhau fresco cajun com arroz de couve-flor
+546	Bowls de sobrecoxa de frango com gergelim e gengibre, com arroz integral
+547	Bowls de peru com gergelim e gengibre, com quinoa
+548	Bowls de carne com gergelim e gengibre, com arroz de couve-flor
+549	Bowls de macarrão e bife com gergelim e gengibre
+550	Bowls de salmão com gergelim e gengibre, com quinoa
+551	Bowls de camarão com gergelim e gengibre, com arroz de couve-flor
+552	Bowls de macarrão e tofu com gergelim e gengibre
+553	Bowls de ovo com gergelim e gengibre, com quinoa
+554	Bowls de lentilha com gergelim e gengibre, com arroz de couve-flor
+555	Bowls de macarrão e bacalhau fresco com gergelim e gengibre
+556	Bowls de frango com harissa, com farro
+557	Bowls de salada de peru com harissa
+558	Bowls de carne com harissa, com quinoa
+559	Bowls de bife com harissa, com farro
+560	Bowls de salada de salmão com harissa
+561	Bowls de camarão com harissa, com quinoa
+562	Bowls de tofu com harissa, com farro
+563	Bowls de grão-de-bico e batata-doce com harissa
+564	Bowls de ovo com harissa, com quinoa
+565	Bowls de feijão preto com harissa, com farro
+566	Bowls de lentilha e batata-doce com harissa
+567	Tacos de frango estilo de rua
+568	Tacos de sobrecoxa de frango estilo de rua
+569	Tacos de peru estilo de rua
+570	Tacos de carne estilo de rua
+571	Tacos de bife estilo de rua
+572	Tacos de salmão estilo de rua
+573	Tacos de bacalhau fresco estilo de rua
+574	Tacos de tofu estilo de rua
+575	Tacos de feijão preto estilo de rua
+576	Tacos de tempeh estilo de rua
+577	Tacos de lentilha estilo de rua
+578	Tacos de sobrecoxa de frango com salada de repolho e chipotle
+579	Tacos de peru com salada de repolho e chipotle
+580	Tacos de carne com salada de repolho e chipotle
+581	Tacos de porco com salada de repolho e chipotle
+582	Tacos de salmão com salada de repolho e chipotle
+583	Tacos de camarão com salada de repolho e chipotle
+584	Tacos de bacalhau fresco com salada de repolho e chipotle
+585	Tacos de feijão preto com salada de repolho e chipotle
+586	Tacos de grão-de-bico com salada de repolho e chipotle
+587	Tacos de tempeh com salada de repolho e chipotle
+588	Tacos de lentilha com salada de repolho e chipotle
+589	Tacos de sobrecoxa de frango com salsa de manga
+590	Tacos de peru com salsa de manga
+591	Tacos de carne com salsa de manga
+592	Tacos de bife com salsa de manga
+593	Tacos de porco com salsa de manga
+594	Tacos de camarão com salsa de manga
+595	Tacos de bacalhau fresco com salsa de manga
+596	Tacos de tofu com salsa de manga
+597	Tacos de grão-de-bico com salsa de manga
+598	Tacos de lentilha com salsa de manga
+599	Tacos de frango estilo Baja
+600	Tacos de sobrecoxa de frango estilo Baja
+601	Tacos de peru estilo Baja
+602	Tacos de bife estilo Baja
+603	Tacos de porco estilo Baja
+604	Tacos de salmão estilo Baja
+605	Tacos de camarão estilo Baja
+606	Tacos de tofu estilo Baja
+607	Tacos de grão-de-bico estilo Baja
+608	Tacos de frango estilo al pastor
+609	Tacos de sobrecoxa de frango estilo al pastor
+610	Tacos de peru estilo al pastor
+611	Tacos de bife estilo al pastor
+612	Tacos de porco estilo al pastor
+613	Tacos de salmão estilo al pastor
+614	Tacos de camarão estilo al pastor
+615	Tacos de bacalhau fresco estilo al pastor
+616	Tacos de feijão preto estilo al pastor
+617	Tacos de tempeh estilo al pastor
+618	Tacos de frango à coreana
+619	Tacos de sobrecoxa de frango à coreana
+620	Tacos de carne à coreana
+621	Tacos de bife à coreana
+622	Tacos de porco à coreana
+623	Tacos de salmão à coreana
+624	Tacos de tofu à coreana
+625	Tacos de tempeh à coreana
+626	Tacos de frango com creme de abacate
+627	Tacos de sobrecoxa de frango com creme de abacate
+628	Tacos de peru com creme de abacate
+629	Tacos de bife com creme de abacate
+630	Tacos de porco com creme de abacate
+631	Tacos de salmão com creme de abacate
+632	Tacos de camarão com creme de abacate
+633	Tacos de tofu com creme de abacate
+634	Tacos de feijão preto com creme de abacate
+635	Tacos de grão-de-bico com creme de abacate
+636	Tacos de tempeh com creme de abacate
+637	Penne com frango ao molho marinara
+638	Espaguete com peru ao molho marinara
+639	Rotini com camarão ao molho marinara
+640	Linguine com grão-de-bico ao molho marinara
+641	Rigatoni com carne ao molho marinara
+642	Orzo com tofu ao molho marinara
+643	Fusilli com sobrecoxa de frango ao molho marinara
+644	Farfalle com frango ao pesto
+645	Espaguete com camarão ao pesto
+646	Rotini com salmão ao pesto
+647	Linguine com grão-de-bico ao pesto
+648	Rigatoni com tofu ao pesto
+649	Orzo com sobrecoxa de frango ao pesto
+650	Fusilli com frango ao limão e alho
+651	Farfalle com peru ao limão e alho
+652	Espaguete com salmão ao limão e alho
+653	Rotini com grão-de-bico ao limão e alho
+654	Linguine com tofu ao limão e alho
+655	Rigatoni com sobrecoxa de frango ao limão e alho
+656	Orzo com frango ao molho cremoso de tomate
+657	Fusilli com peru ao molho cremoso de tomate
+658	Farfalle com camarão ao molho cremoso de tomate
+659	Penne com salmão ao molho cremoso de tomate
+660	Rotini com carne ao molho cremoso de tomate
+661	Linguine com tofu ao molho cremoso de tomate
+662	Rigatoni com sobrecoxa de frango ao molho cremoso de tomate
+663	Orzo com frango ao molho arrabbiata picante
+664	Fusilli com peru ao molho arrabbiata picante
+665	Farfalle com camarão ao molho arrabbiata picante
+666	Penne com grão-de-bico ao molho arrabbiata picante
+667	Rotini com tofu ao molho arrabbiata picante
+668	Linguine com sobrecoxa de frango ao molho arrabbiata picante
+669	Rigatoni com frango ao molho Alfredo mais leve
+670	Orzo com camarão ao molho Alfredo mais leve
+671	Fusilli com salmão ao molho Alfredo mais leve
+672	Farfalle com grão-de-bico ao molho Alfredo mais leve
+673	Penne com sobrecoxa de frango ao molho Alfredo mais leve
+674	Espaguete com frango à puttanesca
+675	Linguine com camarão à puttanesca
+676	Rigatoni com grão-de-bico à puttanesca
+677	Orzo com carne à puttanesca
+678	Fusilli com tofu à puttanesca
+679	Farfalle com frango ao molho de vodca mais leve
+680	Penne com peru ao molho de vodca mais leve
+681	Espaguete com camarão ao molho de vodca mais leve
+682	Linguine com carne ao molho de vodca mais leve
+683	Rigatoni com sobrecoxa de frango ao molho de vodca mais leve
+684	Orzo com frango ao molho de pimentão vermelho assado
+685	Fusilli com peru ao molho de pimentão vermelho assado
+686	Farfalle com camarão ao molho de pimentão vermelho assado
+687	Penne com salmão ao molho de pimentão vermelho assado
+688	Espaguete com grão-de-bico ao molho de pimentão vermelho assado
+689	Rotini com carne ao molho de pimentão vermelho assado
+690	Rigatoni com sobrecoxa de frango ao molho de pimentão vermelho assado
+691	Orzo com frango, espinafre, alho e feijão-branco
+692	Fusilli com peru, espinafre, alho e feijão-branco
+693	Farfalle com camarão, espinafre, alho e feijão-branco
+694	Penne com salmão, espinafre, alho e feijão-branco
+695	Espaguete com grão-de-bico, espinafre, alho e feijão-branco
