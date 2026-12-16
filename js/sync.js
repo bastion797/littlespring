@@ -1,6 +1,6 @@
 /* Littlespring · Sync between your devices (phone app, PC browser, ...).
    Your data is encrypted on the device (AES-GCM 256, key from your passphrase via PBKDF2-SHA256, 600k rounds since 12.93; older syncs keep 310k)
-   and stored as one file in your Google Drive's hidden app folder (14.11, js/gdrive.js) or, the older way, a PRIVATE GitHub repository
+   and stored as one file in your Google Drive's hidden app folder (14.12, js/gdrive.js) or, the older way, a PRIVATE GitHub repository
    that you own. Google and GitHub only ever see scrambled bytes. Config mode: 'gd' = Google Drive, otherwise GitHub.
    Changes from both devices are merged item by item (three-way merge against the last synced copy). */
 

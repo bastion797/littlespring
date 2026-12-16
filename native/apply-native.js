@@ -38,7 +38,7 @@ if (!m.includes('LsQuickWidget')) m = m.replace('</application>', '    <receiver
 if (!m.includes('NightService')) m = m.replace('</application>', '    <service android:name=".NightService" android:exported="false" android:foregroundServiceType="microphone|health" />\n    </application>');
 if (!m.includes('SoundService')) m = m.replace('</application>', '    <service android:name=".SoundService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>');
 if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
-// 14.11: Google's Drive sign-in screen for sync (DriveAuthActivity passes the answer to DrivePlugin)
+// 14.12: Google's Drive sign-in screen for sync (DriveAuthActivity passes the answer to DrivePlugin)
 if (!m.includes('DriveAuthActivity')) m = m.replace('</application>', '    <activity android:name=".DriveAuthActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
 // 14.7: picking a language in the app changes Littlespring's language in Android (13+); the page keeps running

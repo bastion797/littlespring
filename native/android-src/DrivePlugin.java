@@ -17,7 +17,7 @@ import com.google.android.gms.common.api.Scope;
 import java.util.Collections;
 
 /**
- * 14.11: Google sign-in for sync through Google Drive. Google blocks its sign-in page inside app web views,
+ * 14.12: Google sign-in for sync through Google Drive. Google blocks its sign-in page inside app web views,
  * so the Android app asks Google Play services instead (AuthorizationClient) and hands the page a short-lived
  * access token for the drive.appdata scope only (Littlespring's own hidden folder, none of your other files).
  * Once you've said yes, later calls get a fresh token without showing anything.

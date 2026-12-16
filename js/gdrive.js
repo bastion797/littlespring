@@ -1,4 +1,4 @@
-/* Littlespring · Google Drive for sync (14.11).
+/* Littlespring · Google Drive for sync (14.12).
    Sync keeps one encrypted file in your Google Drive's hidden app folder (appDataFolder): only Littlespring can see it,
    and it holds only scrambled bytes (sync.js encrypts with your passphrase before anything leaves the device).
    Scope: drive.appdata only (Littlespring can't see any of your other Drive files).

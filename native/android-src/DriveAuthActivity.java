@@ -9,7 +9,7 @@ import com.google.android.gms.auth.api.identity.AuthorizationResult;
 import com.google.android.gms.auth.api.identity.Identity;
 import com.google.android.gms.common.api.ApiException;
 
-/** 14.11: shows Google's "allow Littlespring to use its own Drive folder" screen and passes the answer back to DrivePlugin. Invisible itself. */
+/** 14.12: shows Google's "allow Littlespring to use its own Drive folder" screen and passes the answer back to DrivePlugin. Invisible itself. */
 public class DriveAuthActivity extends Activity {
     private static final int REQ = 7311;
 

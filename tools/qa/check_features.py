@@ -2539,7 +2539,7 @@ def _gh_mock(store):
 
 
 def drive_sync(R, browser, base):
-    """14.11: sync through Google Drive's hidden app folder (encrypted with your passphrase), linking a second device, and moving from GitHub sync."""
+    """14.12: sync through Google Drive's hidden app folder (encrypted with your passphrase), linking a second device, and moving from GitHub sync."""
     R.sec('Sync through Google Drive')
     drive, ghs = {}, {}
     TOK = "GDC.id='qa-client.apps.googleusercontent.com';GDK.tok='qa-token';GDK.exp=Date.now()+36e5;"
