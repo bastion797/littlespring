@@ -68,4 +68,13 @@ Pick a language other than English in Me › Settings first (Spanish is easiest 
 - [ ] **Opens as usual.** The app starts normally (this build gets ready for Google Play tips; nothing new shows yet).
 - [ ] **Tip jar (once tips are set up).** Me › About and sharing shows a Tip jar card. In this GitHub app, *Leave a tip* opens the tip page in the browser. In the Google Play app, the buttons show Play prices, Play's payment sheet opens, and after paying the card says thank you. Nothing else in the app changes.
 
+## New in 14.12 (build 46 or later): sync with Google Drive
+
+Only once the Google setup is done (the Sync card shows *Sign in with Google*):
+
+- [ ] **Sign in.** Me › Settings › Sync → Sign in with Google. Google's own screen opens over the app (not a web page), you pick your account and allow it, and you're back in Littlespring asking for a passphrase.
+- [ ] **No second ask.** Close the app fully, open it again an hour later and change something: it syncs without asking you to sign in again.
+- [ ] **Two devices.** On the PC, sign in with the same Google account and type the same passphrase: the phone's data shows up, and a change on either side reaches the other within a minute.
+- [ ] **Moving from GitHub.** If the phone used GitHub sync before: Move to Google Drive. It asks for Google once, keeps your passphrase, and says Sync now uses your Google Drive.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

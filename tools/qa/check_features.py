@@ -275,6 +275,16 @@ def phone(R, browser, base, quick=False):
     R.check('start-up: the full recipe library arrives right after the app opens', (nrx or 0) >= 1000, nrx)
     hm = ev("""(()=>{const d=today(),old=st.mealPlan[d];st.mealPlan[d]={d:{r:'g-bowl-teriyaki-chicken',s:1}};const ok=mealsTodayHTML().includes('Teriyaki chicken bowls');if(old)st.mealPlan[d]=old;else delete st.mealPlan[d];render();return ok})()""")
     R.check('start-up: Home shows planned meals from the full recipe library', hm)
+    # 14.11 review: vegan recipes had honey, and vegan soups only said "low-sodium broth" (could mean chicken broth)
+    vb = ev("allRecipes().filter(r=>r.tags.includes('vegan')&&r.ing.some(i=>/\\bhoney\\b|^(low-sodium )?broth$/i.test(i.n||i.name||''))).map(r=>r.id)")
+    R.check('vegan recipes use no honey and always say vegetable broth', vb == [] and ev("allRecipes().some(r=>r.id==='g-bowl-korean-tempeh'&&r.ing.some(i=>(i.n||i.name)==='maple syrup'))"), vb)
+    # 14.11 review: built-in form cues on Train › Plan stayed English because they sit in an editable box
+    ev("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    show(pg, "go('plan')", 500)
+    cu = ev("[st.plan.ex[0].cue,(document.querySelector('textarea[data-p=cue]')||{}).value]")
+    R.check('Train › Plan shows the built-in form cue in your language, and the saved cue stays as it was until you edit it', cu[1] and cu[1] != cu[0] and cu[1] == ev("sayT(st.plan.ex[0].cue)"), cu)
+    ev("delete st.settings.lang;save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
+    show(pg, "go('home')", 400)
     # 12.56 review fixes
     gw = ev("""(()=>{const S=st.settings,keep=[S.badgeLog,S.badgesGot];const ids=progress().badges.filter(b=>b.ok).slice(0,3).map(b=>b.id);S.badgeLog=ids.map((id,i)=>({id,d:'2026-11-0'+(i+3)}));
       try{const box=document.createElement('div');box.innerHTML=GAREAS.find(a=>a.id==='badgewalk').extra(gstats());const s=box.querySelector('.gstone');go('garden');gCard({title:s.dataset.gt,how:s.dataset.gh,when:s.dataset.gw,kind:'badge'});const c=document.getElementById('gcard');return c&&c.querySelector('.gc-when')?c.querySelector('.gc-when').textContent:'no date line'}finally{S.badgeLog=keep[0];S.badgesGot=keep[1]}})()""")
@@ -2469,6 +2479,34 @@ def play_ready(R, browser, base):
     ctx.close()
 
 
+def beta_download(R, browser, base):
+    """14.13: the beta download page (download.html, download-es.html, built by tools/download/build.py) and, in
+    Fixed bugs stay fixed, opening another page on the site (privacy, download) no longer replaces the app's offline copy."""
+    R.sec('Beta download page (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    b = base.rstrip('/') + '/'
+    for f, more in (('download.html', 'Not a medical device'), ('download-es.html', 'No es un dispositivo médico')):
+        r = pg.request.get(b + f)
+        t = r.text() if r.ok else ''
+        need = ['releases/latest/download/Littlespring.apk', 'Add to Home Screen' if f == 'download.html' else 'Agregar a pantalla de inicio',
+                'known-issues', more, 'download-es.html' if f == 'download.html' else 'download.html']
+        R.check(f'{f} exists with the APK link, iPhone steps, known issues, the not-a-medical-device line and the other language',
+                all(n in t for n in need), [n for n in need if n not in t])
+    R.sec('Fixed bugs stay fixed: other pages on the site')
+    try:
+        pg.evaluate("navigator.serviceWorker.ready")
+        pg.reload(); pg.wait_for_timeout(800)
+        ctl = pg.evaluate("!!navigator.serviceWorker.controller")
+        pg.goto(b + 'privacy.html'); pg.wait_for_timeout(1500)
+        pg.goto(b + 'download.html'); pg.wait_for_timeout(1500)
+        kept = pg.evaluate("caches.match('./index.html').then(r=>r?r.text():'').then(t=>t.includes('app-scripts'))")
+        R.check('opening the privacy or download page keeps the offline copy of the app (it used to be replaced by that page)', ctl and kept, {'controlled': ctl, 'app_kept': kept})
+    except Exception as e:
+        R.check('opening the privacy or download page keeps the offline copy of the app', False, str(e)[:200])
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()
+
+
 def tip_jar(R, browser, base):
     """14.7: the tip jar in Me › About. Hidden until tip-config.json has a tip page (web) or Play products (Play build);
     the Play build shows only Play prices and never the outside link; a tip unlocks nothing and saves nothing."""
@@ -2494,3 +2532,123 @@ def tip_jar(R, browser, base):
     R.check('a tip saves nothing (no reward, nothing stored)', not [k for k in set(ev(keys).split(',')) - set(before.split(',')) if 'tip' in k.lower()], ev(keys))
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+def _drive_mock(store):
+    """A tiny Google Drive (appDataFolder only) for the sync checks: files live in `store`."""
+    import re as _re
+    H = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'content-type': 'application/json'}
+    def h(route):
+        rq = route.request; u = rq.url; m = rq.method
+        if m == 'OPTIONS': return route.fulfill(status=204, headers=H)
+        store.setdefault('calls', []).append(m + ' ' + u.split('?')[0])
+        if rq.headers.get('authorization', '') != 'Bearer qa-token': return route.fulfill(status=401, headers=H, body='{}')
+        F = store.setdefault('files', {})
+        if '/about' in u: return route.fulfill(headers=H, body=json.dumps({'user': {'emailAddress': 'me@example.com'}}))
+        mid = _re.search(r'/files/([\w-]+)', u); fid = mid.group(1) if mid else None
+        if m == 'GET' and not fid: return route.fulfill(headers=H, body=json.dumps({'files': [{'id': k, 'version': str(v['v'])} for k, v in F.items()]}))
+        if m == 'GET' and 'alt=media' in u: return route.fulfill(headers=H, body=F[fid]['b'])
+        if m == 'GET': return route.fulfill(headers=H, body=json.dumps({'version': str(F[fid]['v'])}))
+        if m == 'PATCH': F[fid] = {'v': F[fid]['v'] + 1, 'b': rq.post_data}; return route.fulfill(headers=H, body=json.dumps({'version': str(F[fid]['v'])}))
+        if m == 'POST':
+            parts = [p for p in rq.post_data.split('\r\n\r\n')[1:]]; body = parts[-1].rsplit('\r\n--', 1)[0]
+            nid = 'f%d' % (len(F) + 1); F[nid] = {'v': 1, 'b': body}; return route.fulfill(headers=H, body=json.dumps({'id': nid, 'version': '1'}))
+        if m == 'DELETE': F.pop(fid, None); return route.fulfill(status=204, headers=H)
+        return route.fulfill(status=400, headers=H, body='{}')
+    return h
+
+
+def _gh_mock(store):
+    import base64 as _b
+    H = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'content-type': 'application/json'}
+    def h(route):
+        rq = route.request; u = rq.url.split('?')[0]; m = rq.method
+        if m == 'OPTIONS': return route.fulfill(status=204, headers=H)
+        if u.endswith('/repos/someone/sync'): return route.fulfill(headers=H, body=json.dumps({'private': True}))
+        if '/contents/' in u:
+            if m == 'GET':
+                if 'doc' not in store: return route.fulfill(status=404, headers=H, body='{}')
+                return route.fulfill(headers=H, body=json.dumps({'sha': 's%d' % store['n'], 'encoding': 'base64', 'content': _b.b64encode(store['doc'].encode()).decode()}))
+            if m == 'PUT':
+                j = json.loads(rq.post_data); store['n'] = store.get('n', 0) + 1; store['doc'] = _b.b64decode(j['content']).decode()
+                return route.fulfill(headers=H, body=json.dumps({'content': {'sha': 's%d' % store['n']}}))
+        return route.fulfill(status=404, headers=H, body='{}')
+    return h
+
+
+def drive_sync(R, browser, base):
+    """14.12: sync through Google Drive's hidden app folder (encrypted with your passphrase), linking a second device, and moving from GitHub sync."""
+    R.sec('Sync through Google Drive')
+    drive, ghs = {}, {}
+    TOK = "GDC.id='qa-client.apps.googleusercontent.com';GDK.tok='qa-token';GDK.exp=Date.now()+36e5;"
+    def dev(kind):
+        ctx, pg, errs = open_app(browser, kind, base)
+        pg.route('https://www.googleapis.com/**', _drive_mock(drive)); pg.route('https://api.github.com/**', _gh_mock(ghs))
+        return ctx, pg, errs
+    ctx, pg, errs = dev('phone'); ev = pg.evaluate
+    R.check('the page allows Google Drive and Google’s sign-in (Content-Security-Policy)', ev("(()=>{const c=document.querySelector('meta[http-equiv=Content-Security-Policy]').content;return c.includes('https://www.googleapis.com')&&c.includes('https://accounts.google.com/gsi/client')})()"))
+    show(pg, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 400)
+    R.check('until Google is set up, sync offers GitHub as before', ev("!gdReady()&&!!document.querySelector('#sycard [data-act=sysetup]')&&!document.querySelector('#sycard [data-act=sygd]')"))
+    ev(TOK + "syPaint()")
+    R.check('with Google set up, the first button is “Sign in with Google” (GitHub stays as another way)', ev("!!document.querySelector('#sycard .pri[data-act=sygd]')&&!!document.querySelector('#sycard [data-act=sysetup]')"))
+    ev("document.querySelector('#sycard [data-act=sygd]').click()"); pg.wait_for_timeout(800)
+    R.check('after signing in, a new account asks you to choose a passphrase', ev("!!document.getElementById('sygpass')&&/Choose a passphrase/.test(document.getElementById('sycard').textContent)&&/me@example.com/.test(document.getElementById('sycard').textContent)"))
+    ev("st.food.push({id:nid(),d:today(),n:'QA Drive Kiwi',k:42});save()")
+    pg.fill('#sygpass', 'short'); pg.click('#syggo'); pg.wait_for_timeout(400)
+    R.check('a too-short passphrase is turned down', 'at least 8' in (ev("document.getElementById('symsg').textContent") or ''))
+    pg.fill('#sygpass', 'qa drive passphrase'); pg.click('#syggo'); pg.wait_for_timeout(2500)
+    c = ev("syCfg()")
+    R.check('sync turns on through Google Drive', bool(c) and c.get('mode') == 'gd' and c.get('email') == 'me@example.com', c and {k: c.get(k) for k in ('mode', 'email')})
+    body = next(iter(drive.get('files', {}).values()), {}).get('b', '')
+    R.check('one file lands in Drive’s hidden app folder, and it’s scrambled (no food names, no passphrase)', len(drive.get('files', {})) == 1 and '"enc":"AES-GCM' in body and 'QA Drive Kiwi' not in body and 'qa drive passphrase' not in body, body[:80])
+    R.check('the card says it syncs through your Google Drive', ev("/hidden folder in your Google Drive/.test(document.getElementById('sycard').textContent)"))
+    code = ev("syLinkCode()")
+    R.check('the link code for Google sync carries the key, not a Google token', code.startswith('LS2.') and 'qa-token' not in ev("atob(ub64u(syLinkCode().slice(4)))"))
+    # a second device: same Google account, the passphrase from the first
+    ctx2, pg2, errs2 = dev('pc'); e2 = pg2.evaluate
+    show(pg2, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 300); e2(TOK + "syPaint()")
+    e2("document.querySelector('#sycard [data-act=sygd]').click()"); pg2.wait_for_timeout(800)
+    R.check('a second device signing in is asked for the passphrase from the first', e2("/already syncs with this Google account/.test(document.getElementById('sycard').textContent)"))
+    pg2.fill('#sygpass', 'wrong passphrase'); pg2.click('#syggo'); pg2.wait_for_timeout(1500)
+    R.check('a wrong passphrase is turned down', "doesn’t match" in (e2("document.getElementById('symsg').textContent") or ''))
+    e2("st.food.push({id:nid(),d:today(),n:'QA PC Pear',k:50});save()")
+    pg2.fill('#sygpass', 'qa drive passphrase'); pg2.click('#syggo'); pg2.wait_for_timeout(2500)
+    R.check('the right passphrase brings the first device’s food over', e2("st.food.some(f=>f.n==='QA Drive Kiwi')&&st.food.some(f=>f.n==='QA PC Pear')"))
+    ev("syncNow(true)"); pg.wait_for_timeout(2000)
+    R.check('and the second device’s food reaches the first', ev("st.food.some(f=>f.n==='QA PC Pear')"))
+    # web: when Google's hour is up, sync waits for a tap instead of opening a window by itself
+    ev("GDK.tok=null;GDK.exp=0;go('home')"); pg.wait_for_timeout(300); ev("syncNow(false)"); pg.wait_for_timeout(600)
+    R.check('when the Google sign-in runs out, sync pauses and shows a small “Tap to sync” button', ev("SY.need&&!!document.getElementById('sypill')&&!SY.err"))
+    ev("GDK.tok='qa-token';GDK.exp=Date.now()+36e5;document.getElementById('sypill').click()"); pg.wait_for_timeout(1500)
+    R.check('tapping it syncs again', ev("!SY.need&&!document.getElementById('sypill')"))
+    # a link code on a third device
+    ctx3, pg3, errs3 = dev('phone'); e3 = pg3.evaluate
+    e3(TOK); e3("(async c=>{await syUseCode(c,'Phone browser')})(%s)" % json.dumps(code)); pg3.wait_for_timeout(2500)
+    R.check('a link code links a third device without typing the passphrase', e3("syCfg()&&syCfg().mode==='gd'&&st.food.some(f=>f.n==='QA PC Pear')"))
+    # turning off can delete the copy in Drive
+    show(pg3, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 300)
+    e3("ask=async()=>true;document.querySelector('#sycard [data-act=syoff]').click()"); pg3.wait_for_timeout(1500)
+    R.check('turning off can also delete the synced copy from Google Drive', not e3("syCfg()") and len(drive.get('files', {})) == 0)
+    for c_ in (ctx3,): c_.close()
+    R.check('no errors (Google sync)', not errs and not errs2 and not errs3, errs + errs2 + errs3)
+    ctx.close(); ctx2.close()
+    # moving from GitHub
+    drive.clear()
+    ctx, pg, errs = dev('pc'); ev = pg.evaluate
+    ev("st.food.push({id:nid(),d:today(),n:'QA GitHub Plum',k:30});save()")
+    ev("(async()=>{await syConnect('someone/sync','gh-token','old passphrase','PC browser')})()"); pg.wait_for_timeout(2500)
+    gcode = ev("syLinkCode()")
+    R.check('GitHub sync still works', ev("syCfg()&&!syCfg().mode") and 'doc' in ghs)
+    show(pg, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 300); ev(TOK + "syPaint()")
+    R.check('GitHub users are offered “Move to Google Drive”', ev("!!document.querySelector('#sycard [data-act=symove]')"))
+    ev("document.querySelector('#sycard [data-act=symove]').click()"); pg.wait_for_timeout(3000)
+    R.check('moving switches this device to Google Drive and keeps the same key', ev("syCfg().mode==='gd'&&syCfg().ghWas==='someone/sync'") and len(drive.get('files', {})) == 1)
+    R.check('the GitHub copy is marked as moved, for the other devices', '"moved":"gd"' in ghs.get('doc', ''))
+    ctx2, pg2, errs2 = dev('phone'); e2 = pg2.evaluate
+    e2("(async c=>{await syUseCode(c,'Phone browser')})(%s)" % json.dumps(gcode)); pg2.wait_for_timeout(2000)
+    show(pg2, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 300); e2(TOK + "syPaint()")
+    R.check('a device still on GitHub learns that sync moved, and stops writing there', e2("SY.moved&&/moved sync to Google Drive/.test(document.getElementById('sycard').textContent)") and '"moved":"gd"' in ghs.get('doc', ''))
+    e2("document.querySelector('#sycard [data-act=symove]').click()"); pg2.wait_for_timeout(3000)
+    R.check('it can move too, with no new passphrase, and gets the data', e2("syCfg().mode==='gd'&&st.food.some(f=>f.n==='QA GitHub Plum')"))
+    R.check('no errors (moving from GitHub)', not errs and not errs2, errs + errs2)
+    ctx.close(); ctx2.close()

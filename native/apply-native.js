@@ -38,6 +38,8 @@ if (!m.includes('LsQuickWidget')) m = m.replace('</application>', '    <receiver
 if (!m.includes('NightService')) m = m.replace('</application>', '    <service android:name=".NightService" android:exported="false" android:foregroundServiceType="microphone|health" />\n    </application>');
 if (!m.includes('SoundService')) m = m.replace('</application>', '    <service android:name=".SoundService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>');
 if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
+// 14.12: Google's Drive sign-in screen for sync (DriveAuthActivity passes the answer to DrivePlugin)
+if (!m.includes('DriveAuthActivity')) m = m.replace('</application>', '    <activity android:name=".DriveAuthActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
 // 14.7: picking a language in the app changes Littlespring's language in Android (13+); the page keeps running
 m = m.replace(/android:configChanges="([^"]*)"/, (all, v) => v.includes('layoutDirection') ? all : `android:configChanges="${v}|layoutDirection"`);
@@ -54,7 +56,7 @@ const bg = path.join(A, 'build.gradle');
 let g = fs.readFileSync(bg, 'utf8');
 must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
-if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "androidx.biometric:biometric:1.1.0"');
+if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "androidx.biometric:biometric:1.1.0"\n    implementation "com.google.android.gms:play-services-auth:21.4.0"');
 if (PLAY && !g.includes('com.android.billingclient:billing')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "com.android.billingclient:billing:9.2.1"');
 g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);

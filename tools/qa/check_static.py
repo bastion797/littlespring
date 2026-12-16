@@ -18,6 +18,9 @@ def run(R, ci=False):
     R.check('every script in index.html exists', all((ROOT / s).exists() for s in scripts), [s for s in scripts if not (ROOT / s).exists()])
     missing = [s for s in [x for x in scripts if x not in inbundle] + ['js/app.bundle.js', 'js/load2.js'] + css if f"'./{s}'" not in sw and f'"./{s}"' not in sw]
     R.check('every script and stylesheet is cached for offline use (sw.js)', not missing, missing)
+    # 14.13: one missing file in sw.js FILES makes the whole offline install fail (js/wonder2.js was removed in 14.9 but stayed listed)
+    swf = re.findall(r"'\./([^']+)'", re.search(r'const FILES = \[(.*?)\];', sw, re.S).group(1))
+    R.check('every file sw.js caches for offline use exists', all((ROOT / f).exists() for f in swf), [f for f in swf if not (ROOT / f).exists()])
     if shutil.which('node'):
         bad = []
         for s in scripts + ['sw.js', 'native/apply-native.js']:

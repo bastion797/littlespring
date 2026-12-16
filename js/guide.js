@@ -178,7 +178,7 @@ const HELP=[
   ['Challenges with friends','Me → Sprig’s garden → Friends → Challenges.',{p:'garden',sel:'[data-act=fchopen]',say:'Start a 7-day challenge. Friends see it on your card and can join.'}],
   ['Seasonal events','On Home, and at the bottom of Sprig’s garden.',{p:'garden',sel:'.evcard',say:'Finish the season’s goals to grow seasonal decorations.'}]]],
  ['Settings and your data',[
-  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Set up sync</b>. Your data is encrypted before it leaves this device.'}],
+  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Sign in with Google</b> (or <b>Set up sync</b>), then choose a passphrase. Your data is encrypted before it leaves this device.'}],
   ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],
   ['Sounds, loading animation and app lock','Me → Settings → Appearance and layout.',{p:'me',sel:'text:Opening the app',say:'Turn the loading animation, song, and app lock on or off here.'}],
