@@ -19,7 +19,8 @@
       const bad = [...g.getClientRects()].find(r => r.width > 1 && (r.right > br.right + 2 || r.left < br.left - 2 || (B !== V && (r.bottom > br.bottom + 3 || r.top < br.top - 3))));
       if (bad) { out.push(`“${txt}” spills out of ${name(B)}`); break }
       if (getComputedStyle(e).hyphens === 'auto') continue;
-      const t = n.textContent, re = /[^\s\-\/·–—(),.]{3,}/g; let m;
+      // Chinese and Japanese wrap between any two characters, so their runs are not words to keep whole
+      const t = n.textContent, re = /[^\s\-\/·–—(),.\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]{3,}/g; let m;
       while ((m = re.exec(t))) { const w = document.createRange(); w.setStart(n, m.index); w.setEnd(n, m.index + m[0].length); const rs = [...w.getClientRects()].filter(r => r.width > 0); if (rs.length > 1 && Math.abs(rs[0].top - rs[rs.length - 1].top) > 4) { out.push(`the word “${m[0]}” is split across lines`); break } }
     }
   });
