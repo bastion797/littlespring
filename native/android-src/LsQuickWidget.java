@@ -23,7 +23,7 @@ public class LsQuickWidget extends AppWidgetProvider {
         JSONArray q = WgCore.queue(ctx), Q = b.optJSONArray("quick");
         if (Q == null || Q.length() < 4) {
             Q = new JSONArray();
-            String[][] def = {{"water", "+ Water"}, {"walk", "+10 min walk"}, {"meal", "Note a meal"}, {"say", "Say it ↗"}};
+            String[][] def = {{"water", WgCore.T(ctx, "+ Water")}, {"walk", WgCore.T(ctx, "+10 min walk")}, {"meal", WgCore.T(ctx, "Note a meal")}, {"say", WgCore.T(ctx, "Say it") + " ↗"}};
             for (String[] d : def) try { Q.put(new JSONObject().put("k", d[0]).put("l", d[1])); } catch (Exception ignored) {}
         }
         for (int i = 0; i < 4; i++) {

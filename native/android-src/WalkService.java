@@ -133,8 +133,8 @@ public class WalkService extends Service {
 
     private void channel() {
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel c = new NotificationChannel(CH, "Walk tracking", NotificationManager.IMPORTANCE_LOW);
-            c.setDescription("Shows while Littlespring is tracking a walk");
+            NotificationChannel c = new NotificationChannel(CH, WgCore.T(this, "Walk tracking"), NotificationManager.IMPORTANCE_LOW);
+            c.setDescription(WgCore.T(this, "Shows while Littlespring is tracking a walk"));
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(c);
         }
     }
@@ -142,7 +142,7 @@ public class WalkService extends Service {
     private Notification build() {
         long mins = (System.currentTimeMillis() - t0) / 60000L;
         String d = gps ? (metric ? String.format(Locale.US, " · %.2f km", dist / 1000.0) : String.format(Locale.US, " · %.2f mi", dist / 1609.34)) : "";
-        String text = mins + " min · " + steps() + " steps" + d;
+        String text = WgCore.T(this, "{n} min · {n} steps", mins, steps()) + d;
         Intent open = new Intent(this, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         PendingIntent po = PendingIntent.getActivity(this, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -150,7 +150,7 @@ public class WalkService extends Service {
         PendingIntent ps = PendingIntent.getService(this, 2, stop, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CH) : new Notification.Builder(this);
         int ni = getResources().getIdentifier("ls_notif", "drawable", getPackageName());
-        b.setSmallIcon(ni != 0 ? ni : getApplicationInfo().icon).setColor(0xFFC2401C).setContentTitle("👟 Walk in progress").setContentText(text).setOngoing(true).setOnlyAlertOnce(true).setContentIntent(po).addAction(new Notification.Action.Builder(null, "Stop and save", ps).build());
+        b.setSmallIcon(ni != 0 ? ni : getApplicationInfo().icon).setColor(0xFFC2401C).setContentTitle("👟 " + WgCore.T(this, "Walk in progress")).setContentText(text).setOngoing(true).setOnlyAlertOnce(true).setContentIntent(po).addAction(new Notification.Action.Builder(null, WgCore.T(this, "Stop and save"), ps).build());
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }

@@ -102,8 +102,24 @@ public class ExtrasPlugin extends Plugin {
             sp.edit().remove("day").remove("line").remove("goal").remove("k").remove("kt").remove("p").remove("pt").remove("w").remove("wt").remove("tip")
               .putString("data", LsSec.encStr(o.toString())).apply();
         } catch (Exception ignored) {}
+        appLang(call.getString("json", null));
         WgCore.refreshAll(getContext());
         call.resolve();
+    }
+
+    /**
+     * 14.7: on Android 13 and newer, the language picked in the app's settings becomes Littlespring's own language in
+     * Android too, so the widget list and the app's shortcuts match it. "Follow the phone" in the app clears it again.
+     */
+    private void appLang(String js) {
+        if (Build.VERSION.SDK_INT < 33 || js == null) return;
+        try {
+            String tag = new org.json.JSONObject(js).optString("applang", "");
+            android.app.LocaleManager lm = getContext().getSystemService(android.app.LocaleManager.class);
+            if (lm == null) return;
+            android.os.LocaleList want = tag.isEmpty() ? android.os.LocaleList.getEmptyLocaleList() : android.os.LocaleList.forLanguageTags(tag);
+            if (!want.toLanguageTags().equals(lm.getApplicationLocales().toLanguageTags())) lm.setApplicationLocales(want);
+        } catch (Exception ignored) {}
     }
 
     /** 12.97: everything tapped on the widgets since the app last opened (then cleared). */
@@ -335,7 +351,7 @@ public class ExtrasPlugin extends Plugin {
             return;
         }
         // changing how long the app stays unlocked needs your fingerprint, face or PIN too
-        ((MainActivity) a).confirm("Change app lock timing", ok -> {
+        ((MainActivity) a).confirm(WgCore.T(getContext(), "Change app lock timing"), ok -> {
             if (!ok) {
                 call.reject("Not confirmed");
                 return;
@@ -355,7 +371,7 @@ public class ExtrasPlugin extends Plugin {
             call.reject("Not available");
             return;
         }
-        ((MainActivity) a).confirm(on ? "Turn on app lock" : "Turn off app lock", ok -> {
+        ((MainActivity) a).confirm(WgCore.T(getContext(), on ? "Turn on app lock" : "Turn off app lock"), ok -> {
             if (!ok) {
                 call.reject("Not confirmed");
                 return;

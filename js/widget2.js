@@ -14,15 +14,21 @@ function wgQuick(){const S=st.settings,L=H.hlist(),ok=k=>WGQOPT().some(o=>o[0]==
 function wgLastW(){const W=st.weights.slice().sort((a,b)=>a.d<b.d?-1:1);return W.length?+W[W.length-1].w:0}
 function wgSleepLine(){const L=st.sleep.filter(x=>x.d>=addD(today(),-1)).sort((a,b)=>a.d<b.d?-1:1),x=L[L.length-1];
  if(!x)return wgT('No night logged yet');const h=Math.floor(x.h),m=Math.round((x.h-h)*60);return wgT('Last night')+': '+h+' h'+(m?' '+m+' m':'')}
+// 14.7: everything else the Android app shows by itself (lock screen, notifications, night mode, alarm, crash screen), sent along in the app's language
+const WG_NATIVE=['Unlock Littlespring','Littlespring is locked','Sprig is keeping your data safe.','Unlock with your fingerprint, face or screen lock.','Unlock','Sprig, asleep','Use your fingerprint, face or screen lock','Change app lock timing','Turn on app lock','Turn off app lock',
+ 'Night mode','Smart alarm','Smart alarm between {x} and {x}','Alarm at {x}','Tracking your night','Good night','Stop night mode','Good morning','Time to wake up gently.','I’m up','Snooze {n} min',
+ 'Sounds playing','Play and stop sleep sounds, meditation and yoga from the notification and lock screen','Playing','Paused','Pause','Play','Stop',
+ 'Walk tracking','Shows while Littlespring is tracking a walk','{n} min · {n} steps','Walk in progress','Stop and save',
+ 'Littlespring hit a problem','Tap Copy and paste this into the chat with Claude so it can be fixed.','No crash details were saved.','Copy','Copied','Share','Share crash report','Try again'];
 function wgBundle(){const d=today(),hd=H.habits()[d]||{},S=st.settings,mo=(moods().find(x=>x.d===d)||{}).m||0;
  const notes={};(st.mealNotes||[]).filter(n=>n.d===d).forEach(n=>{notes[n.ml]=(notes[n.ml]||0)+1});
  const QL=Object.fromEntries(WGQOPT());
  return{day:d,goal:stepGoal(),w:waterOn(d),wt:waterGoal(),hide:!!S.wgHide,buzz:!S.wgNoBuzz,unit:S.unit==='kg'?'kg':'lb',wlast:wgLastW(),mood:mo,
-  habs:wgHabs().map(x=>({id:x.id,n:x.name,on:!!hd['u_'+x.id]})),notes,sleep:wgSleepLine(),meal:mealByTime(),voiceDlg:S.voiceCloud===true,lang:typeof speechLang==='function'?speechLang():'',
+  habs:wgHabs().map(x=>({id:x.id,n:x.name,on:!!hd['u_'+x.id]})),notes,sleep:wgSleepLine(),meal:mealByTime(),voiceDlg:S.voiceCloud===true,lang:typeof speechLang==='function'?speechLang():'',applang:S.lang&&typeof langOK==='function'&&langOK(S.lang)&&typeof speechLang==='function'?speechLang():'',
   quick:wgQuick().map(k=>({k,l:wgT(QL[k]||k)})),
   L:Object.fromEntries([['Today'],['Water'],['Habits'],['Mood'],['Weight'],['Food'],['Sleep'],['Undo'],['Say it'],['Bedtime'],['✓ Save'],['Breakfast'],['Lunch'],['Dinner'],['Snack'],['Pick habits in the app'],
    ['{n} of {m} glasses'],['{n} of {m} steps'],['Added 1 glass'],['Took away 1 glass'],['{x} done'],['{x} not done'],['Mood set to {n} of 5'],['Weight saved: {x}'],['Tap Save to log {x}'],['+10 min walk added'],['Note saved for {x}'],
-   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood'],['What did you eat?'],['Meal note saved'],['Any meal']].map(([k])=>[k,wgT(k)]))}}
+   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood'],['What did you eat?'],['Meal note saved'],['Any meal'],['+ Water'],['+10 min walk'],...WG_NATIVE.map(k=>[k])].map(([k])=>[k,wgT(k)]))}}
 // what goes to the widgets: the old fields (older Android app) and the full bundle
 {const _w=natWidget;natWidget=function(){_w.apply(this,arguments);if(!XOK())return;clearTimeout(natWidget._t);natWidget._t=setTimeout(()=>{try{const B=wgBundle(),d=B.day,k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0);
  nat('LSExtras','setWidget',{day:d,line:'',goal:B.goal,k,kt:+st.settings.kcalT||0,p,pt:+st.settings.protT||0,w:B.w,wt:B.wt,tip:'',json:JSON.stringify(B)}).catch(()=>{})}catch(e){}},900)}}

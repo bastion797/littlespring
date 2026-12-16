@@ -278,8 +278,8 @@ public class NightService extends Service implements SensorEventListener {
     private void channel() {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            NotificationChannel c = new NotificationChannel(CH, "Night mode", NotificationManager.IMPORTANCE_LOW); c.setShowBadge(false); nm.createNotificationChannel(c);
-            NotificationChannel a = new NotificationChannel(CHA, "Smart alarm", NotificationManager.IMPORTANCE_HIGH); a.setSound(null, null); nm.createNotificationChannel(a);
+            NotificationChannel c = new NotificationChannel(CH, WgCore.T(this, "Night mode"), NotificationManager.IMPORTANCE_LOW); c.setShowBadge(false); nm.createNotificationChannel(c);
+            NotificationChannel a = new NotificationChannel(CHA, WgCore.T(this, "Smart alarm"), NotificationManager.IMPORTANCE_HIGH); a.setSound(null, null); nm.createNotificationChannel(a);
         }
     }
 
@@ -291,9 +291,9 @@ public class NightService extends Service implements SensorEventListener {
 
     private Notification build() {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CH) : new Notification.Builder(this);
-        String txt = alarmAt > 0 ? (windowMs > 0 ? "Smart alarm between " + hm(alarmAt - windowMs) + " and " + hm(alarmAt) : "Alarm at " + hm(alarmAt)) : "Tracking your night";
-        b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle("Good night 🌙").setContentText(txt).setOngoing(true).setShowWhen(false).setContentIntent(openApp(33))
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "Stop night mode", act("stop", 34)).build());
+        String txt = alarmAt > 0 ? (windowMs > 0 ? WgCore.T(this, "Smart alarm between {x} and {x}", hm(alarmAt - windowMs), hm(alarmAt)) : WgCore.T(this, "Alarm at {x}", hm(alarmAt))) : WgCore.T(this, "Tracking your night");
+        b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle(WgCore.T(this, "Good night") + " 🌙").setContentText(txt).setOngoing(true).setShowWhen(false).setContentIntent(openApp(33))
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), WgCore.T(this, "Stop night mode"), act("stop", 34)).build());
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
@@ -302,10 +302,10 @@ public class NightService extends Service implements SensorEventListener {
 
     private Notification alarmNote() {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHA) : new Notification.Builder(this);
-        b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle("Good morning ☀️").setContentText("Time to wake up gently.").setCategory(Notification.CATEGORY_ALARM)
+        b.setSmallIcon(icon()).setColor(0xFFC2401C).setContentTitle(WgCore.T(this, "Good morning") + " ☀️").setContentText(WgCore.T(this, "Time to wake up gently.")).setCategory(Notification.CATEGORY_ALARM)
             .setFullScreenIntent(wakeApp(35), true).setContentIntent(wakeApp(36)).setOngoing(true)
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), "I’m up", act("stop", 37)).build())
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_lock_idle_alarm), "Snooze 9 min", act("snooze", 38)).build());
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), WgCore.T(this, "I’m up"), act("stop", 37)).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_lock_idle_alarm), WgCore.T(this, "Snooze {n} min", 9), act("snooze", 38)).build());
         return b.build();
     }
 }

@@ -81,6 +81,36 @@ final class WgCore {
         return v.isEmpty() ? k : v;
     }
 
+    /**
+     * 14.7: any text the phone shows by itself (notifications, the lock screen, the alarm), in the app's language.
+     * The app sends its translations with the widget data; until it has, the English text is used.
+     * {x} and {n} are filled in order, {1} and {2} by number (a translation may swap them).
+     */
+    private static String tRaw = null;
+    private static JSONObject tMap = null;
+    static synchronized String T(Context c, String k, Object... a) {
+        String raw = prefs(c).getString("data", null);
+        if (raw == null) { tRaw = null; tMap = null; }
+        else if (!raw.equals(tRaw)) { tRaw = raw; tMap = bundle(c).optJSONObject("L"); }
+        String v = tMap == null ? "" : tMap.optString(k, "");
+        return fill(v.isEmpty() ? k : v, a);
+    }
+
+    static String fill(String s, Object... a) {
+        if (a == null || a.length == 0) return s;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\{(\\d+|x|n|m)\\}").matcher(s);
+        StringBuffer out = new StringBuffer();
+        int k = 0;
+        while (m.find()) {
+            String g = m.group(1);
+            int i = Character.isDigit(g.charAt(0)) ? Integer.parseInt(g) - 1 : k++;
+            String r = i >= 0 && i < a.length ? String.valueOf(a[i]) : m.group(0);
+            m.appendReplacement(out, java.util.regex.Matcher.quoteReplacement(r));
+        }
+        m.appendTail(out);
+        return out.toString();
+    }
+
     static boolean fresh(JSONObject b) { return today().equals(b.optString("day", "")); }
 
     static long water(JSONObject b, JSONArray q) {

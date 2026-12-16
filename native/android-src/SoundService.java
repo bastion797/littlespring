@@ -106,8 +106,8 @@ public class SoundService extends Service {
 
     private void channel() {
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel c = new NotificationChannel(CH, "Sounds playing", NotificationManager.IMPORTANCE_LOW);
-            c.setDescription("Play and stop sleep sounds, meditation and yoga from the notification and lock screen");
+            NotificationChannel c = new NotificationChannel(CH, WgCore.T(this, "Sounds playing"), NotificationManager.IMPORTANCE_LOW);
+            c.setDescription(WgCore.T(this, "Play and stop sleep sounds, meditation and yoga from the notification and lock screen"));
             c.setShowBadge(false);
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(c);
         }
@@ -126,11 +126,11 @@ public class SoundService extends Service {
         int ni = getResources().getIdentifier("ls_notif", "drawable", getPackageName());
         int ip = android.R.drawable.ic_media_pause, iy = android.R.drawable.ic_media_play, is = android.R.drawable.ic_menu_close_clear_cancel;
         b.setSmallIcon(ni != 0 ? ni : getApplicationInfo().icon).setColor(0xFFC2401C).setContentTitle(title)
-            .setContentText(text == null || text.isEmpty() ? (playing ? "Playing" : "Paused") : text)
+            .setContentText(text == null || text.isEmpty() ? WgCore.T(this, playing ? "Playing" : "Paused") : text)
             .setOngoing(playing).setOnlyAlertOnce(true).setShowWhen(false).setContentIntent(po).setVisibility(Notification.VISIBILITY_PUBLIC)
             .setDeleteIntent(act("stop", 23))
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, playing ? ip : iy), playing ? "Pause" : "Play", act("toggle", 21)).build())
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, is), "Stop", act("stop", 22)).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, playing ? ip : iy), WgCore.T(this, playing ? "Pause" : "Play"), act("toggle", 21)).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, is), WgCore.T(this, "Stop"), act("stop", 22)).build())
             .setStyle(new Notification.MediaStyle().setMediaSession(ms.getSessionToken()).setShowActionsInCompactView(0, 1));
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();

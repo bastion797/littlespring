@@ -2391,6 +2391,9 @@ def lang_check(R, browser, base, code):
     show(pg, "go('plan')", 400); pg.fill('input[data-s=name]', pv); pg.dispatch_event('input[data-s=name]', 'change'); pg.wait_for_timeout(200)
     r = [('Push Day' in hm), pv, alt, ev("st.plan.name")]
     R.check(f'built-in routine names show in {sec} (Home, plan name, Different routine list) and stay saved in English', not r[0] and pv not in ('Push Day', '') and not r[2] and r[3] == 'Push Day', r)
+    # 14.7: phone reminders, the lock screen, night mode, walk and sound notifications and the crash screen are in the language too
+    r = ev("(()=>{st.settings.windOn=true;const P=natPlan(),B=wgBundle();return {txt:P.map(n=>n.title+' '+n.body).join(' | '),miss:WG_NATIVE.filter(k=>I18N[k]==null),same:B.L['Good morning']===t('Good morning')&&B.L['Smart alarm between {x} and {x}']!=='Smart alarm between {x} and {x}',app:B.applang}})()")
+    R.check(f'phone notifications and the Android app’s own screens are in {sec}', r['txt'] and not any(w in r['txt'] for w in ('time to wind down', 'workout day', 'Warm-up included', 'Push Day')) and not r['miss'] and r['same'] and r['app'] == tag, r)
     R.check('no errors', not errs, errs)
     ctx.close()
 def portuguese(R, browser, base): lang_check(R, browser, base, 'pt')

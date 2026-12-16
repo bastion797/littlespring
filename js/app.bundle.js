@@ -2953,13 +2953,15 @@ function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
 /* ---------- phone notifications for reminders ---------- */
 var natOn=()=>NATIVE&&st.settings.natNotif!==false;
 var NB=()=>typeof BUDDY!=='undefined'?BUDDY:'Sprig';
+// 14.7: reminders in the app's language ({x} and {n} filled in order)
+var natTr=(k,...v)=>{const s=typeof t==='function'?t(k):k;return v.length&&typeof i18nFill==='function'?i18nFill(s,v.map(String)):s};
 function natPlan(){const L=[],hm=t=>t.split(':').map(Number),add=(id,title,body,t,wd)=>{const[h,m]=hm(t);L.push({id,title,body,schedule:{on:wd?{weekday:wd,hour:h,minute:m}:{hour:h,minute:m},allowWhileIdle:true}})};
- if(typeof SLOTS!=='undefined')SLOTS.forEach(([s,l,t],i)=>{const M=medsActive().filter(m=>(m.when||['am']).includes(s));if(M.length)add(100+i,'💊 '+l+' meds',M.map(m=>m.name+(m.dose?' '+m.dose:'')).join(', '),t)});
- if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,`🌙 ${NB()}: time to wind down`,'Screens down soon! Want to try bedtime yoga or a little 4-7-8 breathing with me?',String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
- if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(1000+i*10+wd,`🧍 ${NB()}: move break!`,'Stand up and stretch with me for 2 minutes. Your back will thank you.',t,wd)});
- const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],`🏋️ ${NB()}: workout day!`,'Today is '+(st.plan.name||'your workout')+'. Warm-up included, and I’ll cheer you on.',st.settings.rtime||'16:00',DW[d])});
- if(st.settings.remSt&&st.settings.natStretch)add(600,`🧘 ${NB()}: stretch break`,'5 minutes of desk yoga? Let’s do it together.',st.settings.remSt);
- if(st.settings.remCheckin!==false)add(700,`📖 ${NB()}: your week is ready`,'I wrote up your week in three lines, plus one small goal for next week.','10:00',1);
+ if(typeof SLOTS!=='undefined')SLOTS.forEach(([s,l,t],i)=>{const M=medsActive().filter(m=>(m.when||['am']).includes(s));if(M.length)add(100+i,'💊 '+natTr('{x} meds',natTr(l)),M.map(m=>m.name+(m.dose?' '+m.dose:'')).join(', '),t)});
+ if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,'🌙 '+natTr('{x}: time to wind down',NB()),natTr('Screens down soon! Want to try bedtime yoga or a little 4-7-8 breathing with me?'),String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
+ if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(1000+i*10+wd,'🧍 '+natTr('{x}: move break!',NB()),natTr('Stand up and stretch with me for 2 minutes. Your back will thank you.'),t,wd)});
+ const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],'🏋️ '+natTr('{x}: workout day!',NB()),natTr('Today is {x}. Warm-up included, and I’ll cheer you on.',st.plan.name?(typeof rtShow==='function'?rtShow(st.plan.name):st.plan.name):natTr('your workout')),st.settings.rtime||'16:00',DW[d])});
+ if(st.settings.remSt&&st.settings.natStretch)add(600,'🧘 '+natTr('{x}: stretch break',NB()),natTr('5 minutes of desk yoga? Let’s do it together.'),st.settings.remSt);
+ if(st.settings.remCheckin!==false)add(700,'📖 '+natTr('{x}: your week is ready',NB()),natTr('I wrote up your week in three lines, plus one small goal for next week.'),'10:00',1);
  L.forEach(n=>{if(n.id>=200)n.largeIcon='ls_buddy'});return L.filter(n=>n.body)}
 var natSig=null,natT=0;
 async function natReminders(force){if(!NATIVE)return;try{const P=await nat('LocalNotifications','checkPermissions');NS.notif=P&&P.display;
@@ -4760,6 +4762,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.8','2026-12-16','Phone texts in your language',['The Android app’s own texts now follow the language you picked: reminders, the lock screen, night mode and the alarm, walk and sound notifications, and the widgets (needs the new Android app, build 44)']],
  ['14.7','2026-12-16','Weather from MET Norway',['The garden’s weather and the weather in Connections now come from MET Norway, the Norwegian weather service, which lets apps like this one use its forecasts.','Connections now keeps each day’s weather from the forecast, starting the day you turn on Match my weather. Weather you already have stays.']],
  ['14.6','2026-12-16','US grocery products',['Food search now finds over 360,000 US grocery products from the USDA’s public list, like fairlife milk or Great Value yogurt. They show under your results as you type, with the numbers from the label.','Barcode scans check the USDA list too when Open Food Facts doesn’t have the product.','The grocery-store brand products copied from another website are gone, since the USDA list covers them. Restaurant dishes are still here.']],
  ['14.5','2026-12-16','Food search in your language',['Searching packaged foods online now looks in your language first, so French, German, Spanish, Portuguese, Chinese and Japanese products are easier to find, and they show their name in your language when Open Food Facts has it','Picking a store like Lidl or Aldi no longer limits the online search to US products when the app isn’t in English']],
@@ -5501,7 +5504,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.7',APP_NOTE='Weather from MET Norway';
+var APP_VER='14.8',APP_NOTE='Phone texts in your language';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7175,9 +7178,11 @@ document.addEventListener('change',e=>{if(e.target.id==='cvon'){st.settings.coun
    or yoga play, and sounds that keep going when you leave the app or turn the screen off (app build 28+).
    On a computer, Chrome's media button (and the keyboard's media keys) control sleep sounds the same way. */
 var MP={on:false,sig:''};
-function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:'Sleep sounds',text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run}}
- if(typeof YG!=='undefined'&&YG){const s=YG.steps[YG.i];return{title:'Yoga · '+((YG.f&&YG.f.name)||'Flow'),text:s?s.n+(s.side?' · '+s.side:''):'',playing:!YG.paused}}
- if(typeof MD!=='undefined'&&MD.run)return{title:'Meditation · '+MD.len+' min',text:MD.paused?'Paused':'Breathe and relax',playing:!MD.paused};return null}
+// 14.7: the player in the notification shade speaks the app's language
+var mpT=x=>typeof t==='function'?t(x):x;
+function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:mpT('Sleep sounds'),text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run}}
+ if(typeof YG!=='undefined'&&YG){const s=YG.steps[YG.i];return{title:mpT('Yoga')+' · '+mpT((YG.f&&YG.f.name)||'Flow'),text:s?mpT(s.n)+(s.side?' · '+mpT(s.side):''):'',playing:!YG.paused}}
+ if(typeof MD!=='undefined'&&MD.run)return{title:mpT('Meditation · {n} min').replace('{n}',MD.len),text:mpT(MD.paused?'Paused':'Breathe and relax'),playing:!MD.paused};return null}
 function mpSync(){if(!(typeof NATIVE!=='undefined'&&NATIVE))return;const w=mpWhat(),sig=JSON.stringify(w);if(sig===MP.sig)return;MP.sig=sig;
  if(w){MP.on=true;nat('LSExtras','mediaShow',w).catch(e=>{if(typeof dbgAdd==='function')dbgAdd('warn','Media player needs the newest Android app: '+(e&&e.message||e))})}
  else if(MP.on){MP.on=false;nat('LSExtras','mediaHide').catch(()=>{})}}
@@ -10312,15 +10317,21 @@ function wgQuick(){const S=st.settings,L=H.hlist(),ok=k=>WGQOPT().some(o=>o[0]==
 function wgLastW(){const W=st.weights.slice().sort((a,b)=>a.d<b.d?-1:1);return W.length?+W[W.length-1].w:0}
 function wgSleepLine(){const L=st.sleep.filter(x=>x.d>=addD(today(),-1)).sort((a,b)=>a.d<b.d?-1:1),x=L[L.length-1];
  if(!x)return wgT('No night logged yet');const h=Math.floor(x.h),m=Math.round((x.h-h)*60);return wgT('Last night')+': '+h+' h'+(m?' '+m+' m':'')}
+// 14.7: everything else the Android app shows by itself (lock screen, notifications, night mode, alarm, crash screen), sent along in the app's language
+var WG_NATIVE=['Unlock Littlespring','Littlespring is locked','Sprig is keeping your data safe.','Unlock with your fingerprint, face or screen lock.','Unlock','Sprig, asleep','Use your fingerprint, face or screen lock','Change app lock timing','Turn on app lock','Turn off app lock',
+ 'Night mode','Smart alarm','Smart alarm between {x} and {x}','Alarm at {x}','Tracking your night','Good night','Stop night mode','Good morning','Time to wake up gently.','I’m up','Snooze {n} min',
+ 'Sounds playing','Play and stop sleep sounds, meditation and yoga from the notification and lock screen','Playing','Paused','Pause','Play','Stop',
+ 'Walk tracking','Shows while Littlespring is tracking a walk','{n} min · {n} steps','Walk in progress','Stop and save',
+ 'Littlespring hit a problem','Tap Copy and paste this into the chat with Claude so it can be fixed.','No crash details were saved.','Copy','Copied','Share','Share crash report','Try again'];
 function wgBundle(){const d=today(),hd=H.habits()[d]||{},S=st.settings,mo=(moods().find(x=>x.d===d)||{}).m||0;
  const notes={};(st.mealNotes||[]).filter(n=>n.d===d).forEach(n=>{notes[n.ml]=(notes[n.ml]||0)+1});
  const QL=Object.fromEntries(WGQOPT());
  return{day:d,goal:stepGoal(),w:waterOn(d),wt:waterGoal(),hide:!!S.wgHide,buzz:!S.wgNoBuzz,unit:S.unit==='kg'?'kg':'lb',wlast:wgLastW(),mood:mo,
-  habs:wgHabs().map(x=>({id:x.id,n:x.name,on:!!hd['u_'+x.id]})),notes,sleep:wgSleepLine(),meal:mealByTime(),voiceDlg:S.voiceCloud===true,lang:typeof speechLang==='function'?speechLang():'',
+  habs:wgHabs().map(x=>({id:x.id,n:x.name,on:!!hd['u_'+x.id]})),notes,sleep:wgSleepLine(),meal:mealByTime(),voiceDlg:S.voiceCloud===true,lang:typeof speechLang==='function'?speechLang():'',applang:S.lang&&typeof langOK==='function'&&langOK(S.lang)&&typeof speechLang==='function'?speechLang():'',
   quick:wgQuick().map(k=>({k,l:wgT(QL[k]||k)})),
   L:Object.fromEntries([['Today'],['Water'],['Habits'],['Mood'],['Weight'],['Food'],['Sleep'],['Undo'],['Say it'],['Bedtime'],['✓ Save'],['Breakfast'],['Lunch'],['Dinner'],['Snack'],['Pick habits in the app'],
    ['{n} of {m} glasses'],['{n} of {m} steps'],['Added 1 glass'],['Took away 1 glass'],['{x} done'],['{x} not done'],['Mood set to {n} of 5'],['Weight saved: {x}'],['Tap Save to log {x}'],['+10 min walk added'],['Note saved for {x}'],
-   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood'],['What did you eat?'],['Meal note saved'],['Any meal']].map(([k])=>[k,wgT(k)]))}}
+   ['Taps here are added when you open Littlespring'],['Say what you had for {x}'],['Or type it'],['Save note'],['Cancel'],['Listening…'],['Tap to talk'],['Done'],['Microphone is off for Littlespring'],['Use Android’s speech'],['Note a meal'],['Mood'],['What did you eat?'],['Meal note saved'],['Any meal'],['+ Water'],['+10 min walk'],...WG_NATIVE.map(k=>[k])].map(([k])=>[k,wgT(k)]))}}
 // what goes to the widgets: the old fields (older Android app) and the full bundle
 {const _w=natWidget;natWidget=function(){_w.apply(this,arguments);if(!XOK())return;clearTimeout(natWidget._t);natWidget._t=setTimeout(()=>{try{const B=wgBundle(),d=B.day,k=Math.round(foodSum(d,'k')||0),p=Math.round(foodSum(d,'p')||0);
  nat('LSExtras','setWidget',{day:d,line:'',goal:B.goal,k,kt:+st.settings.kcalT||0,p,pt:+st.settings.protT||0,w:B.w,wt:B.wt,tip:'',json:JSON.stringify(B)}).catch(()=>{})}catch(e){}},900)}}

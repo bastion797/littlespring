@@ -2,9 +2,11 @@
    or yoga play, and sounds that keep going when you leave the app or turn the screen off (app build 28+).
    On a computer, Chrome's media button (and the keyboard's media keys) control sleep sounds the same way. */
 const MP={on:false,sig:''};
-function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:'Sleep sounds',text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run}}
- if(typeof YG!=='undefined'&&YG){const s=YG.steps[YG.i];return{title:'Yoga · '+((YG.f&&YG.f.name)||'Flow'),text:s?s.n+(s.side?' · '+s.side:''):'',playing:!YG.paused}}
- if(typeof MD!=='undefined'&&MD.run)return{title:'Meditation · '+MD.len+' min',text:MD.paused?'Paused':'Breathe and relax',playing:!MD.paused};return null}
+// 14.7: the player in the notification shade speaks the app's language
+const mpT=x=>typeof t==='function'?t(x):x;
+function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:mpT('Sleep sounds'),text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run}}
+ if(typeof YG!=='undefined'&&YG){const s=YG.steps[YG.i];return{title:mpT('Yoga')+' · '+mpT((YG.f&&YG.f.name)||'Flow'),text:s?mpT(s.n)+(s.side?' · '+mpT(s.side):''):'',playing:!YG.paused}}
+ if(typeof MD!=='undefined'&&MD.run)return{title:mpT('Meditation · {n} min').replace('{n}',MD.len),text:mpT(MD.paused?'Paused':'Breathe and relax'),playing:!MD.paused};return null}
 function mpSync(){if(!(typeof NATIVE!=='undefined'&&NATIVE))return;const w=mpWhat(),sig=JSON.stringify(w);if(sig===MP.sig)return;MP.sig=sig;
  if(w){MP.on=true;nat('LSExtras','mediaShow',w).catch(e=>{if(typeof dbgAdd==='function')dbgAdd('warn','Media player needs the newest Android app: '+(e&&e.message||e))})}
  else if(MP.on){MP.on=false;nat('LSExtras','mediaHide').catch(()=>{})}}

@@ -31,13 +31,15 @@ function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
 /* ---------- phone notifications for reminders ---------- */
 const natOn=()=>NATIVE&&st.settings.natNotif!==false;
 const NB=()=>typeof BUDDY!=='undefined'?BUDDY:'Sprig';
+// 14.7: reminders in the app's language ({x} and {n} filled in order)
+const natTr=(k,...v)=>{const s=typeof t==='function'?t(k):k;return v.length&&typeof i18nFill==='function'?i18nFill(s,v.map(String)):s};
 function natPlan(){const L=[],hm=t=>t.split(':').map(Number),add=(id,title,body,t,wd)=>{const[h,m]=hm(t);L.push({id,title,body,schedule:{on:wd?{weekday:wd,hour:h,minute:m}:{hour:h,minute:m},allowWhileIdle:true}})};
- if(typeof SLOTS!=='undefined')SLOTS.forEach(([s,l,t],i)=>{const M=medsActive().filter(m=>(m.when||['am']).includes(s));if(M.length)add(100+i,'💊 '+l+' meds',M.map(m=>m.name+(m.dose?' '+m.dose:'')).join(', '),t)});
- if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,`🌙 ${NB()}: time to wind down`,'Screens down soon! Want to try bedtime yoga or a little 4-7-8 breathing with me?',String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
- if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(1000+i*10+wd,`🧍 ${NB()}: move break!`,'Stand up and stretch with me for 2 minutes. Your back will thank you.',t,wd)});
- const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],`🏋️ ${NB()}: workout day!`,'Today is '+(st.plan.name||'your workout')+'. Warm-up included, and I’ll cheer you on.',st.settings.rtime||'16:00',DW[d])});
- if(st.settings.remSt&&st.settings.natStretch)add(600,`🧘 ${NB()}: stretch break`,'5 minutes of desk yoga? Let’s do it together.',st.settings.remSt);
- if(st.settings.remCheckin!==false)add(700,`📖 ${NB()}: your week is ready`,'I wrote up your week in three lines, plus one small goal for next week.','10:00',1);
+ if(typeof SLOTS!=='undefined')SLOTS.forEach(([s,l,t],i)=>{const M=medsActive().filter(m=>(m.when||['am']).includes(s));if(M.length)add(100+i,'💊 '+natTr('{x} meds',natTr(l)),M.map(m=>m.name+(m.dose?' '+m.dose:'')).join(', '),t)});
+ if(st.settings.windOn!==false&&typeof bedT==='function'){const[h,m]=hm(bedT());let x=h*60+m-(+st.settings.windMin||45);if(x<0)x+=1440;add(200,'🌙 '+natTr('{x}: time to wind down',NB()),natTr('Screens down soon! Want to try bedtime yoga or a little 4-7-8 breathing with me?'),String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'))}
+ if(typeof deskOn==='function'&&deskOn())breakTimes().forEach((t,i)=>{for(let wd=2;wd<=6;wd++)add(1000+i*10+wd,'🧍 '+natTr('{x}: move break!',NB()),natTr('Stand up and stretch with me for 2 minutes. Your back will thank you.'),t,wd)});
+ const DW={SU:1,MO:2,TU:3,WE:4,TH:5,FR:6,SA:7};(st.settings.days||[]).forEach(d=>{if(DW[d])add(500+DW[d],'🏋️ '+natTr('{x}: workout day!',NB()),natTr('Today is {x}. Warm-up included, and I’ll cheer you on.',st.plan.name?(typeof rtShow==='function'?rtShow(st.plan.name):st.plan.name):natTr('your workout')),st.settings.rtime||'16:00',DW[d])});
+ if(st.settings.remSt&&st.settings.natStretch)add(600,'🧘 '+natTr('{x}: stretch break',NB()),natTr('5 minutes of desk yoga? Let’s do it together.'),st.settings.remSt);
+ if(st.settings.remCheckin!==false)add(700,'📖 '+natTr('{x}: your week is ready',NB()),natTr('I wrote up your week in three lines, plus one small goal for next week.'),'10:00',1);
  L.forEach(n=>{if(n.id>=200)n.largeIcon='ls_buddy'});return L.filter(n=>n.body)}
 let natSig=null,natT=0;
 async function natReminders(force){if(!NATIVE)return;try{const P=await nat('LocalNotifications','checkPermissions');NS.notif=P&&P.display;

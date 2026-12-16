@@ -29,12 +29,14 @@ if (!m.includes('android.app.shortcuts')) m = m.replace(/(<activity[^>]*\.MainAc
 if (!m.includes('WalkService')) m = m.replace('</application>', '    <service android:name=".WalkService" android:exported="false" android:foregroundServiceType="location|health" />\n    </application>');
 if (!m.includes('LsSprigWidget')) m = m.replace('</application>', '    <receiver android:name=".LsSprigWidget" android:exported="false" android:label="Sprig"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/ls_sprig_info" /></receiver>\n    </application>');
 if (!m.includes('WidgetVoice')) m = m.replace('</application>', '    <activity android:name=".WidgetVoice" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:taskAffinity="app.littlespring.voice" android:excludeFromRecents="true" android:noHistory="true" android:windowSoftInputMode="adjustResize|stateHidden" />\n    </application>');
-if (!m.includes('LsQuickWidget')) m = m.replace('</application>', '    <receiver android:name=".LsQuickWidget" android:exported="false" android:label="Littlespring quick bar"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/ls_quick_info" /></receiver>\n    </application>');
+if (!m.includes('LsQuickWidget')) m = m.replace('</application>', '    <receiver android:name=".LsQuickWidget" android:exported="false" android:label="@string/ls_quick_label"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/ls_quick_info" /></receiver>\n    </application>');
 // night mode (smart alarm and snore clips): microphone when allowed, motion as a health sensor otherwise
 if (!m.includes('NightService')) m = m.replace('</application>', '    <service android:name=".NightService" android:exported="false" android:foregroundServiceType="microphone|health" />\n    </application>');
 if (!m.includes('SoundService')) m = m.replace('</application>', '    <service android:name=".SoundService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>');
 if (!m.includes('WalkDetect')) m = m.replace('</application>', '    <receiver android:name=".WalkDetect" android:exported="false" />\n        <receiver android:name=".BootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>\n    </application>');
 if (!m.includes('CrashActivity')) m = m.replace('</application>', '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" />\n    </application>');
+// 14.7: picking a language in the app changes Littlespring's language in Android (13+); the page keeps running
+m = m.replace(/android:configChanges="([^"]*)"/, (all, v) => v.includes('layoutDirection') ? all : `android:configChanges="${v}|layoutDirection"`);
 // Health Connect: read-only. Drop every write permission and the read permissions we don't use (the plugin declares them all).
 if (!m.includes('xmlns:tools')) m = m.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
 const HC_KEEP = ['READ_STEPS', 'READ_WEIGHT', 'READ_SLEEP', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_BLOOD_PRESSURE', 'READ_EXERCISE', 'READ_DISTANCE', 'READ_ACTIVE_CALORIES_BURNED'];
@@ -79,7 +81,21 @@ const sc = [['logfood', 'Log food', 'sc_food'], ['startwalk', 'Start walk', 'sc_
 W('xml/shortcuts.xml', '<?xml version="1.0" encoding="utf-8"?>\n<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">' + sc.map(([go, l, id]) => `<shortcut android:shortcutId="${go}" android:enabled="true" android:icon="@drawable/${id}" android:shortcutShortLabel="@string/${id}"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.littlespring" android:targetClass="app.littlespring.MainActivity"><extra android:name="go" android:value="${go}"/></intent></shortcut>`).join('') + '</shortcuts>');
 const strf = path.join(res, 'values', 'strings.xml');
 let sx = fs.readFileSync(strf, 'utf8');
-const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_quick_desc">Four buttons you choose. Logs right on the home screen</string>', '    <string name="ls_sprig_desc">Just Sprig. Tap him to talk and log anything</string>', '    <string name="ls_widget_desc">Log water, habits, mood, weight and meals without opening the app</string>', '    <string name="health_connect_privacy_policy_url">https://bastion797.github.io/littlespring/privacy.html</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
+const add2 = sc.map(([g, l, id]) => `    <string name="${id}">${l}</string>`).concat(['    <string name="ls_quick_label">Littlespring quick bar</string>', '    <string name="ls_quick_desc">Four buttons you choose. Logs right on the home screen</string>', '    <string name="ls_sprig_desc">Just Sprig. Tap him to talk and log anything</string>', '    <string name="ls_widget_desc">Log water, habits, mood, weight and meals without opening the app</string>', '    <string name="health_connect_privacy_policy_url">https://bastion797.github.io/littlespring/privacy.html</string>']).filter(x => !sx.includes(x.match(/name="([^"]+)"/)[0]));
 sx = sx.replace('</resources>', add2.join('\n') + '\n</resources>');
 fs.writeFileSync(strf, sx);
+// 14.7: the same texts in the app's other languages, taken from its own translations (i18n/<lang>.json).
+// Android picks them by the phone's language, or by the language chosen in the app (Android 13+, see ExtrasPlugin.appLang).
+const RFOLD = { es: 'es', pt: 'pt', fr: 'fr', de: 'de', zh: 'zh', ja: 'ja' };
+const xmlEsc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '\\"').replace(/'/g, "\\'");
+const EN = {};
+for (const line of add2.concat(sx.match(/<string name="(sc_\w+|ls_\w+_desc|ls_quick_label)">[^<]*<\/string>/g) || [])) { const m = line.match(/name="(sc_\w+|ls_\w+_desc|ls_quick_label)">([^<]*)</); if (m) EN[m[1]] = m[2]; }
+for (const [code, dir] of Object.entries(RFOLD)) {
+  const f = path.join(__dirname, '..', 'i18n', code + '.json');
+  if (!fs.existsSync(f)) continue;
+  const D = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const rows = Object.entries(EN).filter(([, en]) => D[en]).map(([n, en]) => `    <string name="${n}">${xmlEsc(D[en])}</string>`);
+  must(rows.length === Object.keys(EN).length, `strings for ${code}: ${rows.length} of ${Object.keys(EN).length} translated`);
+  W(`values-${dir}/strings.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + rows.join('\n') + '\n</resources>\n');
+}
 console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);

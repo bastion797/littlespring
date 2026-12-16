@@ -198,7 +198,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void unlockNow() {
-        confirm("Unlock Littlespring", ok -> {
+        confirm(WgCore.T(this, "Unlock Littlespring"), ok -> {
             if (ok) {
                 unlocked = true;
                 hideLock();
@@ -222,20 +222,18 @@ public class MainActivity extends BridgeActivity {
             android.widget.ImageView img = new android.widget.ImageView(this);
             img.setImageResource(getResources().getIdentifier("ls_lock_sprig", "drawable", getPackageName()));
             img.setAdjustViewBounds(true);
-            img.setContentDescription("Sprig, asleep");
+            img.setTag("i");
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(170));
             ip.bottomMargin = dp(18);
             l.addView(img, ip);
             TextView t = new TextView(this);
             t.setTag("t");
-            t.setText("Littlespring is locked");
             t.setTextSize(26);
             t.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
             t.setGravity(Gravity.CENTER);
             l.addView(t);
             TextView s2 = new TextView(this);
             s2.setTag("s");
-            s2.setText("Sprig is keeping your data safe.\nUnlock with your fingerprint, face or screen lock.");
             s2.setTextSize(16);
             s2.setLineSpacing(0, 1.25f);
             s2.setGravity(Gravity.CENTER);
@@ -244,7 +242,7 @@ public class MainActivity extends BridgeActivity {
             sp.bottomMargin = dp(28);
             l.addView(s2, sp);
             Button b = new Button(this);
-            b.setText("Unlock");
+            b.setTag("b");
             b.setAllCaps(false);
             b.setTextSize(18);
             b.setTextColor(Color.WHITE);
@@ -262,6 +260,11 @@ public class MainActivity extends BridgeActivity {
             addContentView(l, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         }
         lockView.setBackgroundColor(bg);
+        // 14.7: in the app's language (set each time, in case it changed)
+        ((android.widget.ImageView) lockView.findViewWithTag("i")).setContentDescription(WgCore.T(this, "Sprig, asleep"));
+        ((TextView) lockView.findViewWithTag("t")).setText(WgCore.T(this, "Littlespring is locked"));
+        ((TextView) lockView.findViewWithTag("s")).setText(WgCore.T(this, "Sprig is keeping your data safe.") + "\n" + WgCore.T(this, "Unlock with your fingerprint, face or screen lock."));
+        ((Button) lockView.findViewWithTag("b")).setText(WgCore.T(this, "Unlock"));
         ((TextView) lockView.findViewWithTag("t")).setTextColor(ink);
         ((TextView) lockView.findViewWithTag("s")).setTextColor(sub);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(!night);
@@ -309,7 +312,7 @@ public class MainActivity extends BridgeActivity {
             }
         });
         try {
-            p.authenticate(new BiometricPrompt.PromptInfo.Builder().setTitle(title).setSubtitle("Use your fingerprint, face or screen lock").setAllowedAuthenticators(AUTH).build());
+            p.authenticate(new BiometricPrompt.PromptInfo.Builder().setTitle(title).setSubtitle(WgCore.T(this, "Use your fingerprint, face or screen lock")).setAllowedAuthenticators(AUTH).build());
         } catch (Exception e) {
             authShowing = false;
             done.run(false);

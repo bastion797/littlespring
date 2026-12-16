@@ -52,4 +52,15 @@ The automatic checks run the app in a phone-sized and a PC-sized browser. A few 
 - [ ] **Fast start.** Close the app fully, then open it: Home appears in about a second, not after a long pause. Turn on airplane mode and open it again: it still opens fast.
 - [ ] **Weight widget.** Log a new weight in the app (Body › Weight). Go to the home screen: the Today widget's weight shows that number. Step it with − / + and Save: the app shows the saved weight.
 
+## New in 14.8 (build 44)
+
+Pick a language other than English in Me › Settings first (Spanish is easiest to read), then:
+
+- [ ] **Lock screen.** With App lock on, leave the app and come back: “Littlespring is locked”, the line under it, the Unlock button and the fingerprint prompt are in that language.
+- [ ] **Reminders.** Settings → Phone notifications on. The next wind-down, workout-day or meds reminder is in that language (Sprig keeps his name).
+- [ ] **Night mode and alarm.** Start night mode: the “Good night” notification and its Stop button are translated. When the alarm rings, “Good morning”, “I’m up” and “Snooze 9 min” are too.
+- [ ] **Walk and sounds.** Start a walk: the notification (minutes, steps, Stop and save) is translated. Play sleep sounds: the player in the notification shade is too.
+- [ ] **Widgets and shortcuts (Android 13+).** Long-press the home screen → Widgets → Littlespring: the widget descriptions are in the app's language. Long-press the app icon: the shortcuts (Log food, Start walk…) are too. On older Android they follow the phone's language.
+- [ ] **Back to English.** Switch the app back to English (or “phone language”): after opening the app once, all of the above is English again and the app didn't restart or lose its place.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.
