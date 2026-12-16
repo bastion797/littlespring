@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Builds the beta download page: download.html (English) and download-es.html (Spanish).
 All text is in this file (TEXT below). Change it here, then run: python3 tools/download/build.py
-APK_URL and SUPPORT_EMAIL are set once at the top; an empty SUPPORT_EMAIL shows a "coming soon" line."""
+APK_URL and SUPPORT_EMAIL are set once at the top; an empty SUPPORT_EMAIL points people to Send feedback › Send privately."""
 import os, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP_URL = 'https://bastion797.github.io/littlespring/'
 APK_URL = 'https://github.com/bastion797/littlespring/releases/latest/download/Littlespring.apk'
-SUPPORT_EMAIL = ''  # not created yet; fill in before the beta starts
+SUPPORT_EMAIL = ''  # none: Sebastian chose Send feedback › Send privately (2026-12-16)
 
 CSS = ('*{box-sizing:border-box}body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px 18px 40px;color:#2a1e17;background:#fff8f2}'
        'h1{color:#C2401C;line-height:1.2;margin:8px 0}h2{margin:30px 0 8px;font-size:1.25em}a{color:#A3360F}li{margin:6px 0}'
@@ -86,7 +86,7 @@ TEXT = {
   'help_h': 'Something wrong or confusing?',
   'help': 'Tell us! In the app, open <b>Help › Send feedback</b>, or tap Dewey the bookworm. Even small things help. We’ll also send two short surveys, five questions each.',
   'email': 'Or email <a href="mailto:{email}">{email}</a>.',
-  'email_soon': 'A support email address is coming soon.',
+  'email_soon': 'Want to reach us privately? In <b>Send feedback</b>, choose <b>Send privately</b>. It isn’t public, and you can add your email if you’d like a reply.',
   'footer': [
     'Littlespring is for adults 18 and over.',
     '<b>Not a medical device.</b> Littlespring is for general wellness. It does not diagnose, treat, cure or prevent any medical condition. Talk to a doctor about medical questions.',
@@ -145,7 +145,7 @@ TEXT = {
   'help_h': '¿Algo falla o no se entiende?',
   'help': '¡Cuéntanos! En la app, abre <b>Ayuda › Enviar comentarios</b> o toca a Dewey, el gusanito. Hasta las cosas pequeñas ayudan. También te enviaremos dos encuestas cortas, de cinco preguntas cada una.',
   'email': 'O escribe a <a href="mailto:{email}">{email}</a>.',
-  'email_soon': 'Pronto habrá un correo de ayuda.',
+  'email_soon': '¿Quieres escribirnos en privado? En <b>Enviar comentarios</b>, elige <b>Enviar en privado</b>. No es público, y puedes agregar tu correo si quieres una respuesta.',
   'footer': [
     'Littlespring es para adultos de 18 años o más.',
     '<b>No es un dispositivo médico.</b> Littlespring es para el bienestar general. No diagnostica, trata, cura ni previene ninguna enfermedad. Consulta a un médico si tienes preguntas médicas.',
