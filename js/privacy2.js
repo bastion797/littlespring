@@ -14,6 +14,7 @@ function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you searc
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to MET Norway for the weather forecast, about once an hour. Each day’s forecast is kept for Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
+ if(typeof tipPrivRow==='function'){const r=tipPrivRow();if(r)L.push(r)}
  return L}
 function privHTML(){const S=st.settings,kb=(()=>{try{let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(localStorage.getItem(k)||'').length}return Math.round(n*2/1024)}catch(e){return null}})();
  return`<div class="privc"><p class="lab" style="margin:0 0 8px">Everything you log is stored <b>on this device</b>${kb?` (about ${kb.toLocaleString()} KB)`:''}. There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.</p>

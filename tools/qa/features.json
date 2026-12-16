@@ -694,6 +694,19 @@
             "privacy": "none: stores nothing new; products you log go into the Food log row and your saved foods",
             "feeds": "none: logged products feed Connections through the food log",
             "art": "reuses: the food search list, no new pictures"
+        },
+        {
+            "name": "Tip jar",
+            "files": [
+                "js/tipjar.js"
+            ],
+            "help": [
+                "Tip jar"
+            ],
+            "badges": "none: tipping must never earn a reward",
+            "privacy": "none: saves nothing; the What leaves this device list says the payment goes to Google Play or the tip page",
+            "feeds": "none: tips are not tracked",
+            "art": "reuses: the heart and coffee emoji"
         }
     ],
     "base": [

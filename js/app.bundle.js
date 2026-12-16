@@ -4216,6 +4216,7 @@ var HELP=[
   ['Chain restaurants and grocery brands','Eat → Food log → Add food, then search, like “Big Mac” or “Trader Joe’s”.',{p:'food',say:'Search a dish or product with its brand. 70 chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.'}],
   ['Good-morning screen','Body → Sleep → Smart alarm and snoring → Start night mode.',{p:'body',say:'When the smart alarm rings and you open Littlespring, a good-morning screen shows. Tap I’m up to stop the alarm. Snooze is in the notification.'}],
   ['Credits and data sources','Me → About → Credits and data sources.',{p:'me',say:'Where Littlespring’s food data, weather, sounds, fonts and code come from, with their licenses.'}],
+  ['Tip jar','Me → About and sharing → Tip jar.',{p:'me',say:'Littlespring is free. If you’d like to support it, you can leave an optional tip. It unlocks nothing and changes nothing in the app. If you don’t see the tip jar yet, tips aren’t open yet.'}],
   ['US grocery products','Eat → Food log → type a brand or product.',{p:'food',sel:'#fdq',say:'Type a brand or product, like <b>fairlife milk</b>. Matches from the USDA list of US grocery products show under your results, and barcode scans use it too.'}],
   ['Search one store','Eat → Food log → Add food → type a food → Store → Search packaged foods online.',{p:'food',say:'Pick a store like Trader Joe’s, Costco or Walmart to see only products sold there. Your choice is remembered.'}],
   ['Fasting timer','Eat → Food log, near the bottom. Start it now or from your last meal.',{p:'food',say:'Start the fasting timer after your last bite. You get a notification when you reach your goal.'}],
@@ -4762,6 +4763,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.10','2026-12-16','Tip jar',['Getting ready for an optional tip jar in Me › About and sharing. Littlespring stays free, with no ads and nothing locked. The tip jar shows up once tips open.','A tip is never needed and changes nothing in the app: no extra features, no badges, nothing saved.','The privacy policy now explains how tips are paid.']],
  ['14.9','2026-12-16','Takeout dishes',['The restaurant dishes from Wonder are now plain takeout dishes, like Pad Thai with Chicken or Butter Chicken, with the same estimated numbers. Wonder’s restaurant names and menu links are gone.','What should I eat? still suggests takeout dishes to order, with a button to find that kind of food nearby.']],
  ['14.8','2026-12-16','Phone texts in your language',['The Android app’s own texts now follow the language you picked: reminders, the lock screen, night mode and the alarm, walk and sound notifications, and the widgets (needs the new Android app, build 44)']],
  ['14.7','2026-12-16','Weather from MET Norway',['The garden’s weather and the weather in Connections now come from MET Norway, the Norwegian weather service, which lets apps like this one use its forecasts.','Connections now keeps each day’s weather from the forecast, starting the day you turn on Match my weather. Weather you already have stays.']],
@@ -5386,7 +5388,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  ${natBkHTML()}${natLockHTML()}<div class="card"><a href="#report" data-act="sub" data-p="report">📊 Monthly report</a></div>
  ${meSec('about','ℹ️ About and sharing')}<div class="card" style="text-align:center"><b data-act="dbgtap" style="cursor:default;-webkit-user-select:none;user-select:none">Littlespring ${esc(APP_VER)}</b><p class="lab" style="margin:4px 0 10px">${esc(APP_NOTE)}</p><button class="pri" data-act="chkupd">Check for updates</button> <a class="btn" href="#changes">What’s new</a>${natAboutHTML()}<p class="lab" style="margin:10px 0 0">Ingredient data from the USDA FoodData database. Packaged food data from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (Open Database License).</p><button class="ghost" data-act="credopen" style="margin-top:8px">📜 Credits and data sources</button>
  <p class="lab" style="margin:8px 0 0">The app also checks by itself each time you open it.</p>${typeof DBG!=='undefined'&&DBG.on?'<button class="ghost" data-act="dbgopen" style="margin-top:8px">🐞 Debug mode is on · Open</button>':''}</div>
- <div class="card"><h3>Share Littlespring</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
+ ${typeof tipHTML==='function'?tipHTML():''}<div class="card"><h3>Share Littlespring</h3><p class="lab" style="margin:2px 0 8px">It’s free and works on any phone. Each person’s data stays on their own phone.</p><button class="pri" data-act="shareapp">Send the link to a friend</button>
  <details style="margin-top:8px"><summary class="lab" style="cursor:pointer;min-height:36px;display:flex;align-items:center">How to install it on a phone</summary><p style="margin:6px 0"><b>Android (Chrome):</b> open the link, tap ⋮ then <i>Add to Home screen</i> or <i>Install app</i>.</p><p style="margin:6px 0"><b>iPhone (Safari):</b> open the link, tap the Share button then <i>Add to Home Screen</i>.</p></details>
  <button class="ghost" data-act="rewz" style="margin-top:6px">Run the setup again</button></div></div></details></div>`;
  if(meOpen==='badges'){meOpen=null;setTimeout(()=>document.querySelector('details[open]')?.scrollIntoView({block:'start'}),0)}}
@@ -5505,7 +5507,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.9',APP_NOTE='Takeout dishes';
+var APP_VER='14.10',APP_NOTE='Tip jar';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7104,6 +7106,7 @@ function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you searc
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to MET Norway for the weather forecast, about once an hour. Each day’s forecast is kept for Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
+ if(typeof tipPrivRow==='function'){const r=tipPrivRow();if(r)L.push(r)}
  return L}
 function privHTML(){const S=st.settings,kb=(()=>{try{let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(localStorage.getItem(k)||'').length}return Math.round(n*2/1024)}catch(e){return null}})();
  return`<div class="privc"><p class="lab" style="margin:0 0 8px">Everything you log is stored <b>on this device</b>${kb?` (about ${kb.toLocaleString()} KB)`:''}. There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.</p>
@@ -10675,6 +10678,41 @@ function credShow(){let o=document.getElementById('credsheet');if(!credOpen){if(
  if(!o){o=document.createElement('div');o.id='credsheet';o.setAttribute('role','dialog');o.setAttribute('aria-label','Credits and data sources');document.body.appendChild(o)}o.innerHTML=credHTML()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=credopen],[data-act=credx]');if(!b)return;credOpen=b.dataset.act==='credopen';credShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&credOpen){credOpen=false;credShow()}});
+
+;
+
+/* ---- js/tipjar.js ---- */
+/* Littlespring · Tip jar (14.7). Me › About and sharing. Littlespring is free; a tip is optional, unlocks nothing and
+   earns no badge or reward. Nothing about a tip is saved in the app.
+   Set up in tip-config.json at the top of the project. The card stays hidden until it's filled in:
+   - "web": the tip page (for example https://ko-fi.com/yourname). Shown on the web, iPhone, PC and the GitHub APK.
+   - "play": product ids of one-time "consumable" products made in Play Console. Shown only in the Google Play build,
+     and only the ones Play really has. Play doesn't allow links to other ways to pay there, so the web link is never
+     shown in that build (PLAYB, js/native.js). The Play code is native/android-play-src/TipPlugin.java. */
+var TIP={web:'',play:[],items:null,state:''};
+fetch('tip-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{
+ if(c&&typeof c.web==='string'&&/^https:\/\/[\w.-]+\.[a-z]{2,}(\/[\w\-./~%?=&#]*)?$/i.test(c.web.trim()))TIP.web=c.web.trim();
+ if(c&&Array.isArray(c.play))TIP.play=c.play.filter(x=>typeof x==='string'&&/^[a-z0-9][a-z0-9._]{0,138}$/.test(x)).slice(0,6);
+ tipLoad()}).catch(()=>{});
+var tipPlay=()=>typeof PLAYB!=='undefined'&&PLAYB;
+async function tipLoad(){if(!tipPlay()||!TIP.play.length||TIP.items)return;
+ try{const r=await Capacitor.nativePromise('LSTips','products',{ids:TIP.play});TIP.items=(r&&r.items||[]).filter(i=>i&&i.id&&i.price).sort((a,b)=>(+a.micros||0)-(+b.micros||0))}catch(e){TIP.items=[]}
+ if(TIP.items.length&&typeof tab!=='undefined'&&tab==='me'&&typeof render==='function')render()}
+function tipOn(){return tipPlay()?!!(TIP.items&&TIP.items.length):!!TIP.web}
+function tipHTML(){if(!tipOn())return'';
+ const sizes=['Small tip','Medium tip','Big tip'],n=tipPlay()?TIP.items.length:0;
+ const label=i=>n===1?'Leave a tip':n<=3?sizes[n===2?(i?2:0):i]:'Tip';
+ const thanks=TIP.state==='done'?'<p class="lab" id="tipthanks" style="margin:8px 0 0"><b>Thank you so much!</b> Your tip helps keep Littlespring free for everyone.</p>':TIP.state==='pending'?'<p class="lab" id="tipthanks" style="margin:8px 0 0">Your tip is waiting on Google Play. Thank you!</p>':'';
+ return`<div class="card" id="tipjar"><h3>💛 Tip jar</h3><p class="lab" style="margin:2px 0 8px">Littlespring is free, with no ads and nothing locked. If it helps you and you’d like to chip in toward running it, you can leave a tip. It’s completely optional and doesn’t change anything in the app.</p>
+ ${tipPlay()?`<div class="row" style="gap:8px;flex-wrap:wrap">${TIP.items.map((it,i)=>`<button class="${i?'':'pri'}" data-act="tipbuy" data-id="${esc(it.id)}"><span>${label(i)}</span> <span data-notr>· ${esc(it.price)}</span></button>`).join('')}</div><p class="lab" style="margin:8px 0 0">Paid through Google Play. Littlespring never sees your payment details.</p>`
+ :`<button class="pri" data-act="tipweb">☕ Leave a tip</button><p class="lab" style="margin:8px 0 0">Opens the tip page in your browser. Littlespring never sees your payment details.</p>`}${thanks}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act=tipweb],[data-act=tipbuy]');if(!b)return;
+ if(b.dataset.act==='tipweb'){if(TIP.web&&!tipPlay())window.open(TIP.web,'_blank','noopener');return}
+ if(!tipPlay())return;b.disabled=true;let r=null;try{r=await Capacitor.nativePromise('LSTips','buy',{id:b.dataset.id})}catch(err){r={state:'error'}}b.disabled=false;
+ const s=r&&r.state;if(s==='done'){TIP.state='done';toast('💛 Thank you so much!')}else if(s==='pending'){TIP.state='pending';toast('Your tip is waiting on Google Play')}else if(s==='error')toast('The tip didn’t go through. You can try again later.');
+ if(typeof tab!=='undefined'&&tab==='me'&&typeof render==='function')render()});
+// Me › Your data and privacy › What leaves this device (privOut in js/privacy2.js adds this row)
+function tipPrivRow(){return tipOn()?['💛','Tips',tipPlay()?'If you leave a tip, Google Play handles the payment. Littlespring only learns that a tip went through, and saves nothing about it.':'If you leave a tip, the tip page opens in your browser and that service handles the payment. Littlespring never learns who tipped.']:null}
 
 ;
 

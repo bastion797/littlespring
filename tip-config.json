@@ -1,0 +1,5 @@
+{
+  "_how": "Tip jar (js/tipjar.js). It stays hidden until this is filled in. web: your tip page, like https://ko-fi.com/yourname (web, iPhone, PC and the GitHub Android app). play: product ids of one-time consumable products you make in Google Play Console (only the Google Play app shows these; ids Play doesn't have are skipped).",
+  "web": "",
+  "play": ["tip_small", "tip_medium", "tip_large"]
+}

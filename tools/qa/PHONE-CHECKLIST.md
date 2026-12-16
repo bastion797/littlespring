@@ -63,4 +63,9 @@ Pick a language other than English in Me › Settings first (Spanish is easiest 
 - [ ] **Widgets and shortcuts (Android 13+).** Long-press the home screen → Widgets → Littlespring: the widget descriptions are in the app's language. Long-press the app icon: the shortcuts (Log food, Start walk…) are too. On older Android they follow the phone's language.
 - [ ] **Back to English.** Switch the app back to English (or “phone language”): after opening the app once, all of the above is English again and the app didn't restart or lose its place.
 
+## New in 14.10 (build 45 or later)
+
+- [ ] **Opens as usual.** The app starts normally (this build gets ready for Google Play tips; nothing new shows yet).
+- [ ] **Tip jar (once tips are set up).** Me › About and sharing shows a Tip jar card. In this GitHub app, *Leave a tip* opens the tip page in the browser. In the Google Play app, the buttons show Play prices, Play's payment sheet opens, and after paying the card says thank you. Nothing else in the app changes.
+
 Found something? Send a screenshot and one sentence about what you expected. It gets fixed, and an automatic check is added so it can't come back.

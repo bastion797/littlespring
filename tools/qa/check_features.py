@@ -2428,3 +2428,30 @@ def play_ready(R, browser, base):
     R.check('the Google Play build never checks for, offers or downloads app files', 'if(PLAYB){NS.upd=false' in src and "if(!NATIVE||PLAYB||!NS.upd)return''" in src)
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+def tip_jar(R, browser, base):
+    """14.7: the tip jar in Me › About. Hidden until tip-config.json has a tip page (web) or Play products (Play build);
+    the Play build shows only Play prices and never the outside link; a tip unlocks nothing and saves nothing."""
+    R.sec('Tip jar (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    show(pg, "go('me');document.querySelectorAll('#view details.mesec').forEach(d=>d.open=true)", 700)
+    R.check('the tip jar stays hidden until a tip page or Play products are set up', ev("!document.querySelector('#tipjar')&&!tipOn()"))
+    keys = "Object.keys(st).concat(Object.keys(st.settings).map(k=>'settings.'+k)).sort().join(',')"
+    before = ev(keys)
+    show(pg, "TIP.web='https://ko-fi.com/example';window.__open=[];window.open=(u)=>{__open.push(u)};render();document.querySelectorAll('#view details.mesec').forEach(d=>d.open=true)", 700)
+    R.check('with a tip page set, Me › About shows the tip jar with one Leave a tip button', ev("!!document.querySelector('#tipjar [data-act=tipweb]')"))
+    ev("document.querySelector('#tipjar [data-act=tipweb]').click()")
+    R.check('Leave a tip opens the tip page', ev("__open[0]==='https://ko-fi.com/example'"), ev("__open"))
+    R.check('What leaves this device mentions tips once the tip jar is on', ev("privOut().some(r=>r[1]==='Tips')"))
+    # pretend Google Play build with two products from Play
+    show(pg, "PLAYB=true;TIP.items=[{id:'tip_small',price:'$1.99',micros:1990000},{id:'tip_large',price:'$9.99',micros:9990000}];window.Capacitor=window.Capacitor||{};Capacitor.nativePromise=async(p,m,o)=>m==='buy'?{state:'done'}:{items:TIP.items};render();document.querySelectorAll('#view details.mesec').forEach(d=>d.open=true)", 700)
+    btns = ev("[...document.querySelectorAll('#tipjar [data-act=tipbuy]')].map(b=>b.textContent.trim())")
+    R.check('the Play build shows Play prices and no outside tip link', len(btns) == 2 and '$1.99' in btns[0] and not ev("!!document.querySelector('#tipjar [data-act=tipweb]')"), btns)
+    ev("document.querySelector('#tipjar [data-act=tipbuy]').click()")
+    pg.wait_for_timeout(500)
+    R.check('after a tip, the card says thank you', ev("!!document.querySelector('#tipthanks')"))
+    R.check('a tip saves nothing (no reward, nothing stored)', not [k for k in set(ev(keys).split(',')) - set(before.split(',')) if 'tip' in k.lower()], ev(keys))
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()

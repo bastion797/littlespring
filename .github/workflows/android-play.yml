@@ -4,7 +4,8 @@ name: Android app for Google Play
 # Run it by hand (Actions > Android app for Google Play > Run workflow). It publishes no GitHub release, so the
 # sideloaded app's own updater never sees it.
 # The only difference from the GitHub APK: the app adds "LittlespringPlay" to its user agent, and js/native.js then
-# turns off the built-in "App update ready" download (Play only allows updates through Play).
+# turns off the built-in "App update ready" download (Play only allows updates through Play). It also adds the tip jar's
+# Google Play Billing code (LS_PLAY=1 → native/android-play-src/TipPlugin.java), since Play allows tips only through Play.
 
 on:
   workflow_dispatch:
@@ -45,6 +46,8 @@ jobs:
 
       - name: Create and customize the Android project
         working-directory: native
+        env:
+          LS_PLAY: '1'
         run: |
           npm install --no-audit --no-fund
           npx cap add android
@@ -54,6 +57,7 @@ jobs:
           node apply-native.js "$VC" "$VN"
           npx cap sync android
           grep -q LittlespringPlay android/app/src/main/assets/capacitor.config.json
+          test -f android/app/src/main/java/app/littlespring/TipPlugin.java
 
       - name: Build the app bundle
         working-directory: native/android

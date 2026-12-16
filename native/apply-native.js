@@ -12,6 +12,10 @@ must(fs.existsSync(pkgDir), 'package folder not found: ' + pkgDir);
 for (const f of fs.readdirSync(path.join(__dirname, 'android-src'))) {
   fs.copyFileSync(path.join(__dirname, 'android-src', f), path.join(pkgDir, f));
 }
+// 1b. Google Play build only (LS_PLAY=1, set by .github/workflows/android-play.yml): the tip jar through Google Play
+// Billing. The GitHub APK gets no billing code; it links to the web tip page instead.
+const PLAY = process.env.LS_PLAY === '1';
+if (PLAY) for (const f of fs.readdirSync(path.join(__dirname, 'android-play-src'))) fs.copyFileSync(path.join(__dirname, 'android-play-src', f), path.join(pkgDir, f));
 
 // 2. Permissions
 const mf = path.join(SRC, 'AndroidManifest.xml');
@@ -51,6 +55,7 @@ let g = fs.readFileSync(bg, 'utf8');
 must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
 if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "androidx.biometric:biometric:1.1.0"');
+if (PLAY && !g.includes('com.android.billingclient:billing')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "com.android.billingclient:billing:9.2.1"');
 g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);
 
@@ -98,4 +103,4 @@ for (const [code, dir] of Object.entries(RFOLD)) {
   must(rows.length === Object.keys(EN).length, `strings for ${code}: ${rows.length} of ${Object.keys(EN).length} translated`);
   W(`values-${dir}/strings.xml`, '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + rows.join('\n') + '\n</resources>\n');
 }
-console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn);
+console.log('apply-native: done, versionCode ' + vc + ', versionName ' + vn + (PLAY ? ', Google Play build (tip jar billing)' : ''));

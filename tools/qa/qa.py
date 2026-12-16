@@ -54,6 +54,7 @@ STEPS = [
     ('Chain restaurants and grocery brands', 'check_features', 'chain_foods', ()),
     ('Online search by store', 'check_features', 'off_store', ()),
     ('US grocery products', 'check_features', 'usda_foods', ()),
+    ('Tip jar', 'check_features', 'tip_jar', ()),
     ('Art pack 13', 'check_features', 'art_pack_13', ()),
     ('Duplicate foods', 'check_features', 'food_dupes', ()),
     ('Dewey’s courses', 'check_features', 'courses', ()),

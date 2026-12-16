@@ -41,6 +41,8 @@ public class MainActivity extends BridgeActivity {
         self = this;
         registerPlugin(StepsPlugin.class);
         registerPlugin(ExtrasPlugin.class);
+        // Google Play build only: the tip jar (TipPlugin is copied in by apply-native.js when LS_PLAY=1)
+        try { registerPlugin(Class.forName("app.littlespring.TipPlugin").asSubclass(com.getcapacitor.Plugin.class)); } catch (Throwable ignored) {}
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Make room for the keyboard exactly once. On Android 11+ we do it ourselves from the keyboard
