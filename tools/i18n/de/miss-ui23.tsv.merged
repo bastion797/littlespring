@@ -1,0 +1,232 @@
+0	{x}Aufwärmen
+1	{x}{x} kcal · {x}{x} g Protein
+2	{x}{x} · {x} kcal · {x} g Protein
+3	Sprig von {x}
+4	Karte von {x} aktualisiert
+5	Tipp des Tages von {x}
+6	Wöchentlicher Check-in von {x}
+7	~{x} Min. · reicht für {x} Mahlzeit
+8	~{x} Min. · reicht für {x} Mahlzeiten
+9	~{1} Min. · reicht für {2} Mahlzeit(en)
+10	· tipp auf einen Punkt, um einen Tag zu korrigieren
+11	· tippen, um beliebig viele zu mischen
+12	· {x} Tag erfasst
+13	· {x} Tage erfasst
+14	· {x} Artikel · {x} kcal
+15	· {x} Artikel · {x} kcal
+16	„Schlecht“ ist vage. „Enttäuscht“, „einsam“ oder „überfordert“ zeigen, was du brauchst. Das Stimmungstagebuch von Littlespring hat dafür Gefühlswörter.
+17	„Erklär mir etwas auf diesem Bildschirm“
+18	„Leere Mahlzeiten füllen“ plant die Woche für dich.
+19	„In der Nähe suchen“ öffnet deine Karten-App. Littlespring sendet nichts.
+20	„Ich hatte einen Keks, jetzt ist der Tag ruiniert.“ Kommt dir bekannt vor? Dieser Gedanke hat einen Namen.
+21	„Nicht das?“ unter jedem gesprochenen Lebensmittel, um einen anderen Treffer zu wählen oder zu suchen
+22	„Mit nächster kombinieren“ macht einen Supersatz.
+23	„Das ist gerade schwer. Viele Menschen tun sich damit schwer. Was würde mir als Nächstes helfen?“
+24	„Bis“ muss nach „Von“ liegen
+25	„Woche beginnt am“ ist jetzt unter Ich › Einstellungen › Aussehen und Layout, direkt unter Textgröße.
+26	„{x}“ ist größer als {n} MB.
+27	„‹ Zurück“ in einem direkt geöffneten Schnell-hinzufügen-Fenster schließt es, statt das Schnell-hinzufügen-Menü zu zeigen
+28	‹ Zurück
+29	‹ Abbrechen
+30	↑ ↓ zum Umsortieren. „Verschieben nach“ legt einen kleinen Tab unter einen anderen unteren Tab. 👁 blendet ihn aus (du kannst ihn hier wieder einblenden).
+31	→ littlespring-sync. Permissions → Repository →
+32	↻ Neu planen
+33	⇄ Supersatz mit der Übung darüber: je einen Satz von beiden, dann Pause
+34	⇄ Supersatz mit {x}
+35	⇄ Tauschen
+36	⇄ Für heute tauschen
+37	− Satz entfernen
+38	⏰ Tägliche Erinnerung
+39	⏰ Deine eigenen Erinnerungen
+40	⏱ {x}-s-Timer starten
+41	⏱ {x}-s-Timer
+42	⏱️ Essensfenster
+43	■ Stoppen und speichern
+44	▶ Abspielen
+45	▶ Starten
+46	▶ Meine Abendroutine starten
+47	▶ Diesen Ablauf starten
+48	▶ Heutige Einheit starten
+49	▶ Mit GPS starten
+50	▶ {x} starten
+51	▶ Testen
+52	▶ {n}-minütige Dehnpause
+53	◌ Spaziergang
+54	● Training
+55	☀️ Tageslicht und Zeit draußen
+56	☑️ Auswählen
+57	☕ {x} mg Koffein nach {x}. Das kann das Einschlafen erschweren.
+58	⚖️ Wiegen
+59	⚙️ Auswählen, was angezeigt wird
+60	⚙️ Plan-Einstellungen
+61	⚠ Etwa {x} g Protein zu wenig. Füge {x} hinzu.
+62	⚠️ Dieser Code entsperrt deine Daten. Zeig ihn nur deinen eigenen Geräten und schick ihn nicht in einer Nachricht.
+63	⚠️ {x}. Tippe jetzt auf Aufs Handy speichern.
+64	✅ Für heute erledigt. Gut gemacht!
+65	✅ Deine eigenen Gewohnheiten
+66	✓ Alle {x} Sätze geschafft
+67	✓ Abhaken
+68	✓ Satz {x} erledigt
+69	✓ Tag abschließen
+70	✓ Schritt der Anleitung erledigt · +{x} 🍃 Blätter
+71	✓ Importiert
+72	✓ Im Garten
+73	✓ In deinem Garten
+74	✓ Letztes automatisches Backup: {x}
+75	✓ Erfasst
+76	✓ Passphrase festgelegt{x}{x}
+77	✓ Speichern
+78	✓ Eingerichtet
+79	✓ Unter deinem Limit
+80	✓ {x} erledigt
+81	✨ Leere Mahlzeiten füllen
+82	❤️ Puls
+83	⬇️ App-Update bereit
+84	⭐ Highlights
+85	⭐ Highlights · {x} entscheidender Moment
+86	⭐ Highlights · {x} entscheidende Momente
+87	⭐ Das ist ein entscheidender Moment
+88	🆘 Notfallausweis
+89	🌐 Sprache · Idioma
+90	🌐 Verpackte Lebensmittel online suchen{x}
+91	🌙 <b>Nachtmodus ist an</b>
+92	🌙 Abendroutine
+93	🌙 Diesen Tag abschließen ›
+94	🌙 {x} abschließen
+95	🌙 Abendroutine
+96	🌙 Dein Schlafrhythmus
+97	🌛 Letzte Nacht
+98	🌛 Nachtmodus ist an
+99	🌛 Smarter Wecker und Schnarchen
+100	🌦️ Mein Wetter übernehmen
+101	🌬️ Kurze Atemübung
+102	🌬️ {n}-{n}-{n}-Atmung
+103	🌱 <b>Sprig und sein Garten</b> wachsen, wenn du dranbleibst, und Dewey zeigt dir alles
+104	🌱 Gesundheitswert
+105	🌱 Sprigs ganze Tour
+106	🌱 Tour mit Sprig
+107	🌱 Probier das
+108	🌸 Zyklus-Tracking
+109	🌸 Mit deiner letzten Periode starten
+110	🌸 Deinen Zyklus erfassen?
+111	🍃 {x} Blätter · tippen zum Besuchen
+112	🍕 Genussmahlzeit
+113	🍕 Genussmahlzeiten
+114	🍩 Aufschlüsselungen
+115	🍳 Kochtag
+116	🍳 Was kann ich kochen?
+117	🍷 Getränke
+118	🍽️ Essen: {x}
+119	🎉 Event geschafft!
+120	🎉 Event geschafft! {x} {x} ist in deinem Garten.
+121	🎉 Du hast dein Ziel erreicht
+122	🎤 Oder sag es stattdessen
+123	🎧 Schlafklänge
+124	🎯 Zieldatum
+125	🎯 Gewichtsziel mit Datum
+126	🎲 Noch eins
+127	🎲 Rezeptgenerator
+128	🎲 Was soll ich essen?
+129	🏆 Neueste Rekorde
+130	🏆 Du hast jeden Kurs abgeschlossen!
+131	🏆 {x} neue Bestleistung!
+132	🏆 {x} neue Bestleistungen!
+133	🏆 {1} neue Bestleistung(en)!
+134	🏋️ <b>Kurze Trainings für zu Hause</b>, die sich anpassen, wenn etwas wehtut
+135	🏋️ Scheibenrechner
+136	🏋️ Scheiben
+137	🏠 Gekauft: Abgehaktes in den Vorrat verschieben
+138	🏠 Vorrat: Dinge, die du zu Hause hast ({x})
+139	🏠 In den Vorrat
+140	🏡 Garten
+141	🐞 Debug
+142	🐞 Debug-Modus ist an · Öffnen
+143	👆 Erklär mir etwas auf diesem Bildschirm
+144	👆 Tour durch diese Seite
+145	👣 Schrittzählung im Hintergrund
+146	👣 Schrittzählung im Hintergrund ist an
+147	💊 Medikamente und Nahrungsergänzung
+148	💚 Freunde
+149	💚 Hilfe sofort
+150	💡 Erkenntnisse und Vorschläge erscheinen, sobald {x} Daten von mindestens {x} Tag hat (bisher {x}).
+151	💡 Erkenntnisse und Vorschläge erscheinen, sobald {x} Daten von mindestens {x} Tagen hat (bisher {x}).
+152	💪 Muskelerholung
+153	💪 Muskeln diese Woche
+154	📅 Erinnerungen zu deinem Kalender hinzufügen
+155	📅 Wird hinzugefügt zu
+156	📅 Wird hinzugefügt zu <b>{x}</b>
+157	📅 Kalenderdatei erstellen
+158	📅 Zeitleiste
+159	📅 Jahr in Pixeln
+160	📈 Mein Kalorienziel jede Woche anpassen
+161	📈 Kraft
+162	📉 <b>Fortschritt</b> mit wöchentlichen Check-ins und Kalorienanpassungen
+163	📊 Monatsbericht
+164	📊 Dein {x}-Bericht ist fertig
+165	📎 Dateien hinzufügen
+166	📏 Körpermaße
+167	📏 Weitere Körpermaße
+168	📓 Deweys Laborbuch
+169	📜 Danksagungen und Datenquellen
+170	📝 Tagebuch
+171	📝 Sprigs Brief lesen
+172	📝 Als Notiz speichern und später korrigieren
+173	📝 Was ich gesagt habe als Notiz speichern und später korrigieren
+174	📝 Feedback senden
+175	📝 Feedback senden oder ein Problem melden
+176	📝 Trainingsnotizen
+177	📤 Exportieren
+178	📥 Aus anderen Apps importieren
+179	📱 Als iPhone ausgeben
+180	📷 Screenshots oder Videos hinzufügen
+181	📷 QR-Code scannen
+182	📷 Barcode scannen
+183	📷 Den QR-Code scannen
+184	📷 Foto aufnehmen
+185	🔁 Andere Routine
+186	🔄 Mit deinen anderen Geräten synchronisieren
+187	🔎 Symptome
+188	🔐 Automatisches verschlüsseltes Backup
+189	🔒 Code wählen
+190	🔒 Event-Preis
+191	🔒 Sperren
+192	🔒 App sperren
+193	🔒 Krankenakte
+194	🔒 Speichere deinen Wiederherstellungscode
+195	🔒 Deine Daten und Privatsphäre
+196	🔓 Krankenakte
+197	🔔 Benachrichtigungen
+198	🔔 Handy-Benachrichtigungen
+199	🔔 Erinnere mich ans Buchen
+200	🔗 Zusammenhänge
+201	🔥 Heute verbrannt:
+202	🔥 Heute verbrannt: <b>~{x} kcal</b>
+203	🗂️ Terminübersicht
+204	🗣️ Zählstimme
+205	🙏 Dankbarkeitstagebuch
+206	🚴 Anderes Cardio
+207	🚶 Spaziergang erfassen
+208	🚶 Lieber spazieren gehen
+209	🛒 Essensplan dieser Woche hinzufügen
+210	🛒 {x} Portion zur Einkaufsliste hinzufügen
+211	🛒 {x} Portionen zur Einkaufsliste hinzufügen
+212	🛒 {1} Portion(en) zur Einkaufsliste hinzufügen
+213	🛒 Einkaufstag
+214	🛒 Einkaufsliste erstellen
+215	🛡️ Serienschilde
+216	🥗 <b>Essenspläne</b>, die deine Kalorien treffen, Reste verwerten und den Einkauf günstig halten
+217	🥡 Auswärts essen
+218	🦴 Rückenpflege-Programm
+219	🧍 Bewegungspausen
+220	🧘 <b>Yoga, Atmung und ein Tagebuch</b> für ruhigere Tage und besseren Schlaf
+221	🧘 Yoga vor dem Schlafen
+222	🧘 Tägliches Dehnen
+223	🧘 Meditieren
+224	🧾 Einkäufe diesen Monat:
+225	🧾 Einkäufe diesen Monat: <b>{x}</b> aus {x} Kassenbon
+226	🧾 Einkäufe diesen Monat: <b>{x}</b> aus {x} Kassenbons
+227	🧾 Kassenbon scannen
+228	🩸 Laborwerte
+229	🩺 Vorsorge
+230	🩺 Bericht zum Arztbesuch
+231	🩺 Wie geht’s deinem Körper heute?

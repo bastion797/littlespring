@@ -1,0 +1,329 @@
+0	Lieber einfacher?
+1	Soll ich deine Meditations- und Yogalehrer sein? Ich schlage dir jeden Tag eine kurze, ruhige Übung vor.
+2	Soll ich dein Personal Trainer sein? Ich fange mit ein paar einfachen Übungen am Tag an und steigere sie, wenn du stärker wirst.
+3	Soll ich dir deine Zahlen erklären? Ich zeige dir jeden Tag eine Sache oder gehe deine Statistiken mit dir durch.
+4	Zum Halten wechseln? Littlespring hilft dir, in einem angenehmen Bereich um {x} {x} zu bleiben, statt herunterzuzählen.
+5	Lust auf Kuchen, weil er im Pausenraum steht
+6	Etwas tun wollen und es wirklich tun ist nicht dasselbe. Wenn-dann-Pläne helfen, diese Lücke zu schließen.
+7	Warmer Klangteppich
+8	Durch Bewegung aufwärmen
+9	Wärm dich ein paar Minuten mit lockerer Bewegung auf, bevor es anstrengender wird.
+10	Aufwärmen geschafft.
+11	Aufwärmen geschafft. Als Erstes: Goblet Squat.
+12	Aufwärmübungen (~{x} Min.)
+13	Aufwärmen und Dehnen
+14	Krieger II
+15	War das eine Vorsorgeuntersuchung? (optional)
+16	Gesicht waschen
+17	Haare waschen
+18	Achte auf deinen {n}-Tage-Durchschnitt beim Gewicht, nicht auf einzelne Tage.
+19	Ein Trainingsvideo anschauen
+20	Wasser und Durst
+21	Wasser vor den Mahlzeiten
+22	Erst Wasser, wenn du Lust auf Snacks hast. Durst und Hunger fühlen sich ähnlich an.
+23	Wasserziel an {x} Tagen erreicht
+24	Wasser wird pro Tag erfasst: Geh im Ernährungstagebuch einen Tag zurück, um die Summe dieses Tages zu sehen oder zu korrigieren. Das Schnell-hinzufügen-Fenster für Wasser folgt dem Tag, auf dem du bist.
+25	Wasser plätschert an ein Ruderboot
+26	Mich gießen? Spaß. Gieß dich selbst! 💧
+27	Gut gegossen
+28	Tränende Augen
+29	Wellen am Ufer
+30	Wettervorhersagen für den Garten und die Hitzetipps. Daten unter CC BY {n}
+31	Wettergarten und ein schnelles Widget
+32	Wetterverlauf
+33	Wetter in Zusammenhänge
+34	Wedge-Salat
+35	Woche geleert (gegessene Mahlzeiten bleiben)
+36	Woche vom
+37	Wochenbeginn leicht zu finden
+38	Woche beginnt am
+39	Woche {x} mit wenig Schmerzen geschafft. Weiter mit Woche {x}!
+40	Wochenend-Schubs
+41	Wochenendkrieger
+42	Am Wochenende geht es etwa {x} Minuten später los als unter der Woche. Eine Verschiebung dieser Größe kann sich am Montag wie Jetlag anfühlen.
+43	Auch am Wochenende
+44	Wöchentliches Backup in deinen Downloads gespeichert
+45	Wöchentlicher Check-in und Sprigs Brief
+46	Wöchentliches Einkaufsbudget ($)
+47	Wochenlimit
+48	Wochen in Folge, in denen dein Wochendurchschnitt beim Gewicht in deinem Haltebereich lag.
+49	Wochen beginnen jetzt am
+50	Wiege dich ein paar Mal über {n} Wochen, um zu sehen, wann du dein Ziel erreichst.
+51	Wiege dich mindestens {n}-mal in den letzten {n} Wochen für eine Schätzung (bisher {x}).
+52	An {n} Tagen wiegen
+53	Wiege dich ein- oder zweimal pro Woche.
+54	Wiege dich, um zu sehen, wo du stehst.
+55	Wiegetag
+56	Wiege-Meister
+57	Wiege-Profi
+58	Zeit zum Wiegen
+59	Wiegen und Taillenmaße
+60	Wiegen aus Health Connect oder Importen zeigen jetzt, woher sie stammen
+61	Gelöschte Wiegeeinträge bleiben gelöscht, auch wenn sie aus Health Connect oder einem Import stammen
+62	Wiegen, Taille und Körpermaße
+63	Gewicht ({x})
+64	Gewicht und Körpermaße
+65	Gewicht und Maße
+66	Gewicht und Taille
+67	Gewichtsveränderung
+68	Gewichtseintrag gelöscht
+69	Das Gewicht schwankt von Tag zu Tag durch Wasser, Salz, Kohlenhydrate und Essen, das noch verdaut wird. In einer Studie mit täglichem Wiegen war das Gewicht nach Wochenenden am höchsten und sank im Lauf der Woche.
+70	Gewicht in {x}
+71	Gewicht im Zeitverlauf
+72	Gewicht gespeichert
+73	Gewicht gespeichert: {x}
+74	Gewicht, Kalorien, Training, Schlaf, Stimmung und Ausgaben auf einer Seite.
+75	Gewicht, Schlaf und Aktivität
+76	Willkommen zurück! Erinnerungen sind wieder an 🌱
+77	Willkommen zurück! 🌱
+78	Willkommen bei Littlespring
+79	Willkommen in meinem Garten!
+80	Willkommen! Die Liste <b>Erste Schritte</b> auf Start führt dich durch alles. Und wenn du dich mal verirrst, <b>tippe auf mich in der Ecke</b>, dann helfe ich dir.
+81	Gut ausgeruht
+82	Brunnenwasser
+83	Gut gegossen
+84	Offline gegangen
+85	Ins Bett gegangen
+86	Walgesang
+87	Was eine Kalorie ist
+88	Was ein Getränk ist
+89	Was eine Gewohnheit ist
+90	Was eine Übungsgewohnheit bewirkt
+91	Was fühlst du gerade?
+92	Was interessiert dich?
+93	Was kann ich kochen?
+94	Was kannst du heute Abend kochen?
+95	Was sich im letzten Update geändert hat
+96	Was dir klar wurde, was du gelernt hast
+97	Was hat die große Übersichtsarbeit über Achtsamkeitsprogramme herausgefunden?
+98	Was hast du gemacht?
+99	Was hast du gegessen?
+100	Was hast du erwartet?
+101	Was hattest du? Sag es einfach.
+102	Was sagen die Bewegungsrichtlinien zum Einstieg?
+103	Womit kannst du arbeiten?
+104	Was liebst du?
+105	Wobei hilft es laut Forschung?
+106	Was empfiehlt die Schlafakademie am stärksten bei chronischer Schlaflosigkeit?
+107	Was ist passiert?
+108	Was half laut der Übersichtsarbeit am meisten beim Blutzucker nach dem Essen?
+109	Was hilft
+110	Was wäre, wenn du einen größeren Teller essen und trotzdem weniger Kalorien zu dir nehmen könntest? Das ist Energiedichte.
+111	Welche Art von Feedback
+112	Was dieses Gerät verlässt
+113	Was mit besserer Stimmung zusammenhängt
+114	Was mit deinen Schmerzen zusammenhängt
+115	Was hat dich heute zum Lächeln gebracht?
+116	Was macht einen Wenn-dann-Plan wirksam?
+117	Was Meditation ist
+118	Was meine Karte teilt
+119	Unter welcher Nummer erreicht man die US Suicide & Crisis Lifeline?
+120	Was nur die Android-App kann
+121	Was stellt deine innere Uhr am stärksten?
+122	Was soll ich als Nächstes tun?
+123	Was soll ich heute tun?
+124	Was soll ich essen?
+125	Was soll ich essen? (zufällige Ideen)
+126	Was soll ich essen? kann jetzt Hauptgerichte von Wonder zum Bestellen vorschlagen, mit einem Button, der die Speisekarte dieses Restaurants bei Wonder öffnet.
+127	Was soll ich essen? kann auch Hauptgerichte von Restaurantketten vorschlagen, mit einem Button, der das nächste in deiner Karten-App findet.
+128	Was solltest du tun, wenn deine Gedanken bei der Meditation abschweifen?
+129	Was Studien zeigen
+130	Was die Richtlinien sagen
+131	Was die Forschung herausfand
+132	Was gesagt wurde, Ergebnisse, nächste Schritte
+133	Was das für dich bedeutet
+134	Was war verwirrend?
+135	Was hast du gerade gemacht?
+136	Was probierst du aus?
+137	Welches Wort passt am besten?
+138	Wobei würde es dir helfen?
+139	Was würde es klarer machen?
+140	Was wünschst du dir am meisten von deinem Training?
+141	Was möchtest du tun?
+142	Was du zu Mittag gegessen hast
+143	Was du heute vor einem Jahr gemacht hast, oder vor sechs Monaten oder vier Wochen.
+144	Was du für {x} bezahlt hast
+145	Was du bezahlt hast, $
+146	Worüber ihr gesprochen habt
+147	Was ist ein hilfreicher Plan nach einer kurzen Nacht?
+148	Was ist los?
+149	Was in Lebensmitteln steckt, wie viel du brauchst und Essen im echten Leben.
+150	Neuigkeiten
+151	Neuigkeiten und Zeit für die App-Sperre
+152	Was gespeichert ist
+153	Wie hoch ist der Tageswert für Ballaststoffe auf einem US-Lebensmitteletikett?
+154	Was ist für die meisten gesunden Erwachsenen der beste Maßstab, um genug zu trinken?
+155	Wie kannst du am besten beurteilen, ob dein Kalorienziel passt?
+156	Was ist das Ziel von Urge Surfing?
+157	Was ist deine Idee?
+158	Weizen oder Gluten
+159	Wenn Dewey etwas vorschlägt (eine Mahlzeit eintragen, deine Woche planen, die heutige Übung), bringt er dich dorthin und führt dich durch jeden Schritt. Er hebt alles hervor und hält Textfelder frei von der Tastatur.
+160	Wenn ein Symptom immer wieder auftaucht, stellt Dewey in Pflege eine kurze Frage, um eine Lücke in deinen Einträgen zu füllen.
+161	Beim Prüfen von Lebensmitteln vor dem Hinzufügen sind die Buttons − Menge + kompakt und das Einheitenmenü (Tassen, oz, Stück) hat eigenen Platz
+162	Wann empfiehlt das NIMH, mit Fachleuten zu sprechen?
+163	Wann fühlt sich Muskelkater meist am schlimmsten an?
+164	Wann beginnt der natürliche Muskelabbau meist?
+165	Wenn Stress oder Sorgen den Alltag beeinträchtigen
+166	Wenn der smarte Wecker klingelt und du Littlespring öffnest, erscheint ein Guten-Morgen-Bildschirm. Tippe auf Ich bin wach, um den Wecker zu stoppen. Schlummern findest du in der Benachrichtigung.
+167	Wenn der smarte Wecker klingelt und du die App öffnest, erscheint ein gemütlicher Guten-Morgen-Bildschirm mit einem Button Ich bin wach.
+168	Wann du kürzertreten solltest
+169	Wann du Hilfe holen solltest
+170	Wenn du innerhalb von {n} Stunden vor dem Schlafen isst, schläfst du etwa {x} Minuten weniger.
+171	Wenn du ein Training beendest, tippe auf jede Stelle, die wehtut, und bewerte sie. Deine Trends erscheinen hier.
+172	Wenn du Littlespring zum ersten Mal öffnest, fragt es, welche Sprache du möchtest (English oder Español), dann deine Einheiten: Pfund oder Kilogramm und °F oder °C.
+173	Wenn du Wiegen, Essen, ein Training, Schlaf, deine Stimmung und mehr einträgst, feuert Sprig dich mit einer kurzen Notiz oben auf dem Bildschirm an. Ausschalten kannst du das unter Ich › Einstellungen › Aussehen und Layout.
+174	Wenn du eine Mahlzeit ersetzt oder tauschst, die auch an anderen Tagen geplant ist, wählst du: jeden Tag oder nur diesen einen.
+175	Wenn du Lebensmittel suchst oder einen Barcode scannst, wird der Name oder Barcode (und der Laden, falls du einen wählst) an Open Food Facts (eine freie öffentliche Datenbank) gesendet. Nichts über dich.
+176	Wenn du online nach verpackten Lebensmitteln suchst, kannst du jetzt einen Laden wie Trader Joe’s, Costco, Walmart, Whole Foods oder Wegmans wählen, um nur Produkte zu sehen, die es dort gibt. Deine Wahl wird gespeichert.
+177	Wenn du {n}+ Minuten gehst, trägt Littlespring den Spaziergang mit Zeit und Schritten ein. Kein GPS, kaum Akkuverbrauch.
+178	Wenn dein letztes Koffein {n}+ Stunden vor dem Schlafen ist, schläfst du etwa {x} Minuten mehr als bei unter {n} Stunden.
+179	Wenn sich deine Übungen ein, zwei Wochen lang leicht anfühlen, probier die nächste Stufe.
+180	Wenn du mit der Woche zufrieden bist, macht <b>Einkaufsliste erstellen</b> daraus eine Einkaufsliste.
+181	Wo finde ich …?
+182	Wohin möchtest du?
+183	Wo tut es weh?
+184	Wo in der App?
+185	Woher diese Tipps stammen
+186	Woher die Fakten dieser Lektion stammen.
+187	Wo du anfangen kannst
+188	Woher deine Kalorien kamen
+189	Wo du bei gleichmäßigem Tempo wärst
+190	Wo?
+191	Was zählt als zugesetzter Zucker?
+192	Was zählt als Krafttraining?
+193	Was hat die niedrigste Energiedichte?
+194	Was hilft am meisten, wenn du weniger isst, um abzunehmen?
+195	Was ist eine hilfreiche Taktik beim Essengehen?
+196	Was ist eine selbstmitfühlende Reaktion auf einen Ausrutscher?
+197	Was ist ein Zeichen, aufzuhören und dich untersuchen zu lassen?
+198	Was ist Alles-oder-nichts-Denken?
+199	Was ist ein selbstbestimmter Grund für Bewegung?
+200	Was ist ein Wenn-dann-Plan?
+201	Was steht auf der Liste des NIMH mit Wegen, mit Stress umzugehen?
+202	Welches ist das genaueste Gefühlswort?
+203	Welche Art von Motivation hing am stärksten mit langfristigem Training zusammen?
+204	Welche Art von Schlaf bekommst du spät in der Nacht mehr?
+205	Welche Mahlzeit war es?
+206	Welche Lektionen von Dewey du gelesen hast und deine Antworten
+207	Welcher Teil des Atems wirkt meist am beruhigendsten?
+208	Welche Scheiben du für ein Gewicht auflegst, an einer Langhantel oder verstellbaren Kurzhanteln.
+209	Was klingt eher nach körperlichem Hunger?
+210	Während der Nachtmodus an ist, zeigt die App einen dunklen Nachtbildschirm mit der Uhrzeit, deinem Wecker und Schlafklängen, die du abspielen oder wechseln kannst. Halte unten Nachtmodus beenden gedrückt, um früher aufzuhören.
+211	Während der Nachtmodus an ist, zeigt die App einen dunklen Nachtbildschirm. Halte unten <b>Nachtmodus beenden</b> gedrückt, um ihn früher zu beenden. Schlafklänge kannst du direkt dort abspielen und wechseln. Wenn der Wecker klingelt, tippe auf <b>Ich bin wach</b> oder <b>Schlummern</b> und sieh dir dann deinen Morgenbericht an.
+212	Solange die App während der Schreibtischzeiten offen ist, gibt dir auch Sprig auf Start einen Schubs.
+213	Während du werktags am Schreibtisch sitzt
+214	Während du weg bist, siehst du als Erstes einen Bildschirm „Genieß deine Pause“. Tippe weiter, um die App zu nutzen, die Daten zu ändern oder früher zurückzukommen
+215	Weißer Reis
+216	Fajita-Bowl mit weißem Reis
+217	Weißbrot
+218	Weißfisch
+219	Weißes Rauschen
+220	Weißer Reis (gekocht)
+221	Sandwich mit Renkensalat
+222	Ganzen Fuß auf die Bank, über die Ferse hochdrücken, langsam heruntersteigen.
+223	Ganzheitliche Gesundheit
+224	Vollmilch
+225	Vollkornbrot
+226	Vollkornnudeln (gekocht)
+227	Vollkorn-Tortilla ({n} Zoll)
+228	Warum brauchen Muskeln Ruhetage?
+229	Warum trainieren manche Menschen jahrelang, während andere nach einem Monat aufhören? Die Art der Motivation zählt.
+230	Warum ist Protein so wichtig, wenn du weniger isst?
+231	Warum verlangsamt sich das Abnehmen mit der Zeit meist?
+232	Warum es hilft
+233	Warum es wehtut
+234	Warum es wichtig ist
+235	Warum es funktioniert
+236	Breiter Stand, vorderes Knie über dem Knöchel gebeugt, hinteres Bein gestreckt. Arme auf Schulterhöhe ausstrecken, Blick über die vordere Hand.
+237	Widget-Buttons werden beim Drücken dunkler, vibrieren kurz (kannst du ausschalten) und zeigen, was hinzugefügt wurde, mit Rückgängig. Du kannst Zahlen auf Widgets auch ausblenden.
+238	Widget-Korrekturen
+239	Widgets, mit denen du eintragen kannst
+240	Wikimedia Commons · gemeinfrei
+241	Wind und Wetter
+242	Windspiel
+243	Windspiele
+244	Abendroutine, vor dem Schlafen
+245	Wind in den Bäumen
+246	Erinnerung an die Abendroutine
+247	Windows-PC
+248	Windige Küste mit Möwen
+249	Wintersprössling
+250	Winterferien
+251	Mit <b>Mein Wetter abgleichen</b> vergleicht Zusammenhänge auch heiße Tage, Regen und Luftdruck.
+252	Wenn Mein Wetter abgleichen im Garten an ist, vergleicht Zusammenhänge auch heiße Tage, Regentage und sinkenden Luftdruck mit deiner Stimmung, deinem Schlaf und deinen Symptomen.
+253	Wenn Zyklus-Tracking an ist, vergleicht Zusammenhänge die Woche vor deiner Periode mit dem Rest deines Zyklus.
+254	Mit Synchronisierung bleibt deine Karte für Freunde automatisch aktuell, verschlüsselt in einem geheimen GitHub-Gist.
+255	Bei der größten Schrift überlappen sich Zentrale › Statistik und die Termine der Vorsorge nicht mehr.
+256	Wenn der Ernährungsberater an ist, tippe auf <b>Plan meine Woche mit mir</b>. Beantworte ein paar Fragen, dann füllt Dewey deine Woche und zeigt dir den Plan.
+257	Wenn der Personal Trainer an ist, tippe auf <b>Heute tut etwas weh</b> und wähle die Stelle. Dewey tauscht nur die heutigen Übungen, die diese Stelle belasten, gegen sanftere.
+258	Innerhalb von {n} Min. deiner üblichen Zeit
+259	Aufgewacht
+260	Nachts aufgewacht
+261	Hat dich {x} Min. früher geweckt, im leichten Schlaf
+262	Gerichte von Wonder
+263	Belastung (Sek.)
+264	Firmen-Gym Ganzkörper
+265	Firmen-Gym Unterkörper
+266	Firmen-Gym Oberkörper
+267	Firmen-Gym
+268	Am {n}. Dezember trainieren
+269	An Neujahr trainieren
+270	Am meisten trainiert:
+271	Trainings-Backup
+272	Training abgebrochen
+273	Trainingsdatum
+274	Trainingstage
+275	Training gelöscht
+276	Training geschafft! Du warst da, und das zählt.
+277	Trainingsdauer von Anfang bis Ende.
+278	Trainingsprotokoll, Übungsbibliothek mit Demos, Kalorienrechner, Schmerz-Tracking und Alternativen
+279	Trainingsnotizen
+280	Notizen nach jedem Training erscheinen auch hier.
+281	Training gespeichert
+282	Training gespeichert. Gut gemacht.
+283	Trainingszeit
+284	Sprachcoach fürs Training, Pausentimer und Gewichtseinheiten
+285	Training und mehr Bewegung
+286	Trainings absolviert
+287	Trainings pro Woche
+288	Trainings mit {x} Schmerzen, nach Übung
+289	Trainings {x}{x}
+290	Training, Yoga und Spaziergänge verbrennen zusätzliche Kalorien. Wähle, wie viel davon zum Tageslimit dazukommt. Die Schätzungen sind eher hoch, daher ist es zum Abnehmen sicherer, die Hälfte oder weniger dazuzurechnen.
+291	Training: Zusammenhänge prüft, ob ein Trainingsende kurz vor dem Schlafen deinen Schlaf verändert, wie ausgeruht du aufwachst und wie oft du aufwachst.
+292	Training: ein dezenterer Abbrechen-Button oben, und das Datum ist nach unten neben deine Notizen gewandert. Schlaf zeigt Wörter unter den Energie-Gesichtern, der Hintergrundklang beim Yoga hat eine Auswahl, und Kochtage hat einen Button Leere Mahlzeiten füllen.
+293	Funktioniert in der Littlespring-Android-App: Leg dein Handy aufs Bett, dann weckt es dich sanft im leichten Schlaf und kann Schnarchen aufnehmen.
+294	Möchtest du eine Tour starten oder selbst stöbern?
+295	Wrap oder Sandwich
+296	Abschließen
+297	Handgelenk- und Unterarmdehnung
+298	Schreib zuerst ein paar Wörter
+299	Schreib eine Sache auf, für die du heute dankbar bist.
+300	Schreib drei Dinge auf, die heute gut gelaufen sind, groß oder klein.
+301	Schreib auf, was dir aufgefallen ist, wann es angefangen hat, und deine Fragen. Bring eine Liste deiner Medikamente und Nahrungsergänzungen mit. Die Therapienotizen und die Terminzusammenfassung in Littlespring können helfen.
+302	Notizen von einem Therapie- oder Psychiatrietermin schreiben
+303	Notizen von {x} Therapie- oder Psychiatrieterminen schreiben
+304	Eine gute Sache aufschreiben
+305	Schreib unter Geist › Tagebuch einen Wenn-dann-Plan für den schwierigsten Moment deines Tages.
+306	Schreib eine Sache auf, für die du dankbar bist.
+307	Schreib zuerst etwas
+308	Schreib die Passphrase auf
+309	Schreib hier deine erste gute Sache auf. Kleine Dinge zählen, wie ein warmer Kaffee oder eine liebe Nachricht.
+310	Schreib deine erste Dankbarkeitsnotiz
+311	Schreib deinen ersten Tagebucheintrag
+312	Schreib jetzt dein Warum in Hilfe. Kurz und persönlich.
+313	Schreib dir in dein Tagebuch eine kurze, freundliche Notiz über etwas, das diese Woche schwer war.
+314	Schreib insgesamt {x} Dankbarkeitsnotizen
+315	Schreib insgesamt {x} Tagebucheinträge
+316	Jeden Tag eine gute Sache aufzuschreiben hebt wirklich die Stimmung.
+317	Für Littlespring geschrieben. Die Nährwerte der Rezepte sind aus USDA-Daten geschätzt, die Preise sind grobe Durchschnittswerte.
+318	Falsche Passphrase oder kein Littlespring-Backup
+319	Jahr in Pixeln
+320	Jährlicher Check-up
+321	Gelbschwanzbauch-Nigiri
+322	Gelbschwanz-Jalapeño-Rolle
+323	Gelbschwanz-Nigiri
+324	Ja, jede Bewegung zählt
+325	Ja, aus deinen Einträgen
+326	Ja, hilf mir
+327	Ja, die zählen
+328	Yoga und Dehnen

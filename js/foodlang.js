@@ -85,7 +85,7 @@ function flApply(code){flUndo();const X=FLX[code];if(!X)return;
  (X.stop||'').split(' ').filter(Boolean).forEach(w=>{if(!STOPW.has(w)){STOPW.add(w);FLADD.stop.push(w)}});(X.neu||'').split(' ').filter(Boolean).forEach(w=>{if(!NEUW.has(w)){NEUW.add(w);FLADD.neu.push(w)}});
  Object.entries(X.vdef||{}).forEach(([k0,v])=>{const k=k0.split(' ').filter(w=>!STOPW.has(w)).join(' ');if(!(k in VDEF)){VDEF[k]=v;FLADD.vdef.push(k)}});FLSTEM=X.stem||null;FLPREP=s=>X.prep?X.prep(s,X):flPrep(s,X);FLSOLO=new Set((X.solo||'').split(' ').filter(Boolean).map(stem));FLMIN=X.minPre||4}
 // turn what was said into the shape the food finder reads: numbers as digits, units in its words, "and" as commas
-function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
+function flPrep(s,X){const W=fold(s).replace(/[.?!¡¿;:]/g,' ').replace(/,/g,' , ').split(/\s+/).filter(Boolean).map(w=>X.syn[w]||w),out=[];
  for(let i=0;i<W.length;i++){let w=W[i];const nx=W[i+1];
   if((w==='un'||w==='um')&&nx==='par'&&W[i+2]==='de'){out.push('2');i+=2;continue}
   if((w==='una'||w==='un')&&nx==='docena'){out.push('12');i+=W[i+2]==='de'?2:1;continue}

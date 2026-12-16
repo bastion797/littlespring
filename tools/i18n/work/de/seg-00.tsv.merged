@@ -2998,3 +2998,382 @@
 2997	nur mageres Fleisch gegessen
 2998	Strip
 2999	T-Bone
+3000	paniert und gebraten
+3001	Ochsenschwanz
+3002	Halsknochen
+3003	Short Ribs
+3004	Rinderkopf
+3005	Schmorbraten
+3006	Gulaschfleisch
+3007	gepökelt
+3008	Sandwich-Steak
+3009	in dünnen Scheiben
+3010	in Fett gegart
+3011	Beef Jerky
+3012	Carnitas
+3013	Schweinefleisch-Jerky
+3014	paniert
+3015	gefüllt
+3016	Prosciutto
+3017	Schweinespeck
+3018	nicht angegeben, ob frisch
+3019	geräuchert oder gepökelt
+3020	Speck oder Schweinebauch
+3021	Rückenspeck
+3022	Rippchen
+3023	Grieben
+3024	Ohren
+3025	Knochen
+3026	Schweinsfüße
+3027	Eisbein
+3028	Schweinekrusten
+3029	Teilstück nicht angegeben
+3030	falsche Hähnchenkeulen
+3031	Kaninchen
+3032	Wild
+3033	Hirsch-Jerky
+3034	Wildwurst
+3035	Elch
+3036	Bär
+3037	Karibu
+3038	Bison
+3039	Waldmurmeltier
+3040	Opossum
+3041	Eichhörnchen
+3042	Biber
+3043	Waschbär
+3044	Gürteltier
+3045	Wildschwein
+3046	Strauß
+3047	Teil und Garmethode nicht angegeben
+3048	nicht angegeben, ob Haut mitgegessen
+3049	Haut mitgegessen
+3050	Haut nicht mitgegessen
+3051	Teil nicht angegeben
+3052	oder gebraten
+3053	gegrillt ohne Soße
+3054	gegrillt mit Soße
+3055	Haut/Panade mitgegessen
+3056	Haut/Panade nicht mitgegessen
+3057	Garmethode nicht angegeben
+3058	aus roh
+3059	aus vorgegart
+3060	aus Fast Food/Restaurant
+3061	oder mariniert gebraten
+3062	ohne Haut zubereitet
+3063	Panade mitgegessen
+3064	Hähnchenkeule
+3065	Unter- und Oberschenkel
+3066	Hähnchenunterschenkel
+3067	Hähnchenoberschenkel
+3068	aus dem Restaurant
+3069	Hähnchenflügel
+3070	Chicken Wings mit scharfer Soße
+3071	Chicken Wings mit anderen Soßen oder Gewürzen
+3072	Chicken Wings
+3073	aus vorgegart
+3074	aus anderen Quellen
+3075	mit scharfer Soße
+3076	Hals oder Rippen
+3077	Schwanz
+3078	Hähnchenhaut
+3079	Hühnerfüße
+3080	Hähnchenrolle
+3081	Hähnchenfilet
+3082	Chicken Nuggets
+3083	aus dem Schulessen
+3084	aus tiefgekühlt
+3085	Hähnchenstreifen
+3086	gebacken oder frittiert
+3087	helles oder dunkles Putenfleisch
+3088	Peking
+3089	Stubenküken
+3090	Paste oder Pastete
+3091	Bries
+3092	Zunge
+3093	geschmorte Zunge
+3094	nach puerto-ricanischer Art
+3095	Kutteln
+3096	Kaldaunen
+3097	Schweinemagen
+3098	Rindswurst mit Käse
+3099	mit Käse
+3100	Presskopf
+3101	aus beliebigem Fleisch
+3102	italienische Wurst
+3103	aus beliebigem Fleisch
+3104	Puten- oder Hähnchenwurst
+3105	Wurst aus Pute oder Hähnchen und Schwein
+3106	Wiener Würstchen
+3107	eingelegte Wurst
+3108	Schinken-Frühstücksfleisch
+3109	Laib-Art
+3110	Spam
+3111	Fleischaufstrich
+3112	Hähnchensalat-Aufstrich
+3113	Art nicht angegeben
+3114	Flunder
+3115	Sardinen
+3116	Froschschenkel
+3117	Calamari
+3118	Schildkröte
+3119	Schalentiere
+3120	Venusmuscheln
+3121	gedämpft oder gekocht
+3122	Butterkrebs
+3123	Miesmuscheln
+3124	Austern
+3125	Jakobsmuscheln
+3126	Weinbergschnecken
+3127	Barbecue-Fleisch
+3128	Rind mit Soße auf Tomatenbasis
+3129	Bœuf bourguignon
+3130	Guisada
+3131	Chili mit Fleisch
+3132	Chili mit Fleisch und Bohnen
+3133	Sloppy Joe
+3134	ohne Brötchen
+3135	Rind mit Bratensoße
+3136	Rind mit Sahne- oder weißer Soße
+3137	Trockenfleisch in Rahmsoße
+3138	Köttbullar mit Sahne- oder weißer Soße
+3139	Rind mit Pilzsoße
+3140	Rind mit Soße auf Sojabasis
+3141	Steak Teriyaki
+3142	Rindercurry
+3143	Rindercurry mit Reis
+3144	Barbecue-Rind
+3145	mit Soße
+3146	ohne Soße
+3147	Rind mit süßsaurer Soße
+3148	geschmortes gewürztes Rinderhack
+3149	nach mexikanischer Art
+3150	Tatar
+3151	geschmortes Trockenfleisch
+3152	Schinken oder Schwein mit Bratensoße
+3153	Barbecue-Schwein
+3154	süßsaures Schweinefleisch
+3155	Schinken-Stroganoff
+3156	Schinken oder Schwein mit Pilzsoße
+3157	Schinken oder Schwein mit Soße auf Tomatenbasis
+3158	Wurst mit Soße auf Tomatenbasis
+3159	Wurstsoße
+3160	Schwein oder Schinken mit Soße auf Sojabasis
+3161	Chili-Hotdog
+3162	Würstchen oder Hotdogs mit Soße auf Tomatenbasis
+3163	Schwein mit Chili und Tomaten
+3164	geschmortes Schweinefleisch
+3165	Lamm oder Hammel mit Bratensoße
+3166	geschmorte Ziege
+3167	Kalbsschnitzel Scaloppine
+3168	Kalb Marsala
+3169	Kalb Parmigiana
+3170	Kalbs-Cordon-bleu
+3171	Wild oder Hirsch mit Soße auf Tomatenbasis
+3172	Wild oder Hirsch mit Bratensoße
+3173	Hähnchen oder Pute Cacciatore
+3174	Spaghettisoße mit Geflügel
+3175	Spaghettisoße mit Geflügel und Gemüse
+3176	geschmortes Hähnchen mit Soße auf Tomatenbasis
+3177	Chili mit Hähnchen und Bohnen
+3178	Chili mit Hähnchen
+3179	Hähnchen mit Bratensoße
+3180	Hähnchen- oder Putenfrikassee
+3181	Pute mit Bratensoße
+3182	Hähnchen oder Pute mit Sahnesoße
+3183	Hähnchen oder Pute mit Pilzsoße
+3184	Hähnchen oder Pute Teriyaki
+3185	Barbecue-Hähnchen
+3186	süßsaures Hähnchen oder süßsaure Pute
+3187	ohne Gemüse
+3188	Hähnchencurry
+3189	Hähnchencurry mit Reis
+3190	Hähnchen mit Mole-Soße
+3191	Hähnchen oder Pute mit Käsesoße
+3192	Hähnchen- oder Puten-Cordon-bleu
+3193	Hähnchen oder Pute Parmigiana
+3194	Orangen-Hähnchen
+3195	Sesam-Hähnchen
+3196	Hähnchen Kiew
+3197	gefülltes Hähnchen
+3198	Unterschenkel oder Brust
+3199	Fisch mit Sahne- oder weißer Soße
+3200	kein Thunfisch oder Hummer
+3201	Fischtimbale oder -mousse
+3202	Krabbencocktail
+3203	Thunfisch mit Sahne- oder weißer Soße
+3204	Meeresfrüchte Thermidor
+3205	Meeresfrüchtesoße
+3206	Spaghettisoße mit Meeresfrüchten
+3207	Spaghettisoße mit Meeresfrüchten und Gemüse
+3208	Garnelen mit Hummersoße
+3209	süßsaure Garnelen
+3210	Fischsoße
+3211	Garnelen Scampi
+3212	Fisch mit Soße auf Tomatenbasis
+3213	Fischcurry
+3214	Fischcurry mit Reis
+3215	Garnelen Teriyaki
+3216	Ceviche
+3217	Krabben in Soße auf Tomatenbasis
+3218	Garnelen in Knoblauchsoße
+3219	Eintopf
+3220	Hackbraten
+3221	Fleisch mit Soße auf Tomatenbasis
+3222	Spaghettisoße mit Fleisch
+3223	Spaghettisoße mit Fleisch und Gemüse
+3224	Hackfleisch aus Rind und Schwein
+3225	Fleisch mit Bratensoße
+3226	Rind und Kartoffeln
+3227	Rind und Kartoffeln mit Sahnesoße
+3228	weiße Soße oder Pilzsoße
+3229	Hash
+3230	Corned-Beef-Hash
+3231	Rind und Kartoffeln mit Käsesoße
+3232	Rinderhack mit Kartoffeln
+3233	Rind und Nudeln
+3234	Rind und Makkaroni mit Käsesoße
+3235	Rind und Nudeln mit Soße auf Tomatenbasis
+3236	Chili mit Makkaroni
+3237	Rind und Nudeln mit Bratensoße
+3238	Rind und Nudeln mit Sahne- oder weißer Soße
+3239	Boeuf Stroganoff mit Nudeln
+3240	Rind und Nudeln mit Pilzsoße
+3241	Rind und Nudeln mit Soße auf Sojabasis
+3242	Rind und Reis
+3243	Biryani mit Fleisch
+3244	Rind und Reis mit Soße auf Tomatenbasis
+3245	Reis-Hackbällchen mit Soße auf Tomatenbasis
+3246	Rind und Reis mit Bratensoße
+3247	Rind und Reis mit Sahnesoße
+3248	Rind und Reis mit Pilzsoße
+3249	Reis-Hackbällchen mit Pilzsoße
+3250	Rind und Reis mit Soße auf Sojabasis
+3251	Rind und Reis mit Käsesoße
+3252	Hackbraten aus Rind
+3253	mit Soße auf Tomatenbasis
+3254	Filet Wellington
+3255	Corned-Beef-Patty
+3256	Rindereintopf mit Kartoffeln
+3257	Hackbraten mit Schinken
+3258	Schinken und Nudeln mit Sahne- oder weißer Soße
+3259	Schinken und Reis mit Pilzsoße
+3260	Schinken oder Schwein mit Füllung
+3261	Schinkenkrokette
+3262	Schwein und Reis mit Soße auf Tomatenbasis
+3263	Wurst und Reis mit Soße auf Tomatenbasis
+3264	Wurst und Reis mit Pilzsoße
+3265	Wurst und Reis mit Käsesoße
+3266	Wurst und Nudeln mit Sahne- oder weißer Soße
+3267	Schinken und Nudeln
+3268	Schinken oder Schwein und Reis
+3269	Schinken oder Schwein und Kartoffeln mit Bratensoße
+3270	Schinken oder Schwein und Kartoffeln mit Käsesoße
+3271	geschmorte Schweinsfüße
+3272	mit Nudeln
+3273	Lamm- oder Hammelhackbraten
+3274	Lamm oder Hammel und Kartoffeln mit Bratensoße
+3275	Lamm oder Hammel und Kartoffeln mit Soße auf Tomatenbasis
+3276	Lamm oder Hammel und Nudeln mit Bratensoße
+3277	Hackbraten aus Wild/Hirsch
+3278	Wild oder Hirsch und Nudeln mit Sahne- oder weißer Soße
+3279	Hähnchen- oder Puten-Hash
+3280	Hähnchen oder Pute und Kartoffeln mit Bratensoße
+3281	Hähnchen oder Pute und Nudeln
+3282	Hähnchen oder Pute und Nudeln mit Bratensoße
+3283	Hähnchen oder Pute und Nudeln mit Pilzsoße
+3284	Hähnchen oder Pute und Nudeln mit Sahne- oder weißer Soße
+3285	Hähnchen oder Pute und Nudeln mit Käsesoße
+3286	Hähnchen oder Pute Tetrazzini
+3287	Hähnchen oder Pute und Nudeln mit Soße auf Tomatenbasis
+3288	Hähnchen oder Pute und Nudeln mit Soße auf Sojabasis
+3289	Hähnchen oder Pute und Reis
+3290	Biryani mit Hähnchen
+3291	Hähnchen oder Pute und Reis mit Sahnesoße
+3292	Hähnchen oder Pute und Reis mit Pilzsoße
+3293	Hähnchen oder Pute und Reis mit Soße auf Tomatenbasis
+3294	Hähnchen oder Pute und Reis mit Soße auf Sojabasis
+3295	Hähnchen oder Pute mit Klößen
+3296	Hähnchen oder Pute mit Füllung
+3297	Hähnchen- oder Putenfrikadelle
+3298	oder Krokette
+3299	Hähnchen- oder Putensoufflé
+3300	Hackbraten aus Hähnchen oder Pute
+3301	Frikadelle oder Patty
+3302	Gefilte Fisch
+3303	Lachsfrikadelle oder -patty
+3304	Garnelen und Nudeln
+3305	Garnelen und Nudeln mit Bratensoße
+3306	Garnelen und Nudeln mit Pilzsoße
+3307	Garnelen und Nudeln mit Sahne- oder weißer Soße
+3308	Garnelen und Nudeln mit Soße auf Sojabasis
+3309	Garnelen und Nudeln mit Käsesoße
+3310	Garnelen und Nudeln mit Tomatensoße
+3311	Thunfischfrikadelle oder -patty
+3312	Muschelfrikadelle oder -patty
+3313	Flunder mit Krabbenfüllung
+3314	Hummer mit Brotfüllung
+3315	Clams Casino
+3316	Garnelen mit Krabbenfüllung
+3317	Garnelentoast
+3318	Krebsfleischimitat
+3319	Meeresfrüchte-Soufflé
+3320	Thunfisch-Nudelauflauf mit Sahne- oder weißer Soße
+3321	Thunfisch-Nudelauflauf mit Pilzsoße
+3322	Thunfisch und Reis mit Pilzsoße
+3323	Fisch und Reis mit Soße auf Tomatenbasis
+3324	Fisch und Reis mit Sahnesoße
+3325	Fisch und Reis mit Pilzsoße
+3326	Fisch und Nudeln mit Pilzsoße
+3327	Schalentiere und Nudeln mit Soße auf Tomatenbasis
+3328	geschmorter Lachs
+3329	mit Panade
+3330	mit Bratensoße
+3331	Hackbraten aus Rind und Schwein
+3332	Kalb und Schwein
+3333	Wiener Würstchen mit Kartoffeln geschmort
+3334	Hackfleisch aus Rind und Schwein mit Kartoffeln
+3335	und Gemüse mit Karotten
+3336	und/oder dunkelgrünem Blattgemüse; ohne Soße
+3337	und Gemüse
+3338	ohne Karotten
+3339	und dunkelgrünes Blattgemüse; ohne Soße
+3340	und Gemüse ohne Karotten
+3341	Shepherd's Pie
+3342	und/oder dunkelgrünem Blattgemüse; Bratensoße
+3343	und dunkelgrünes Blattgemüse; Bratensoße
+3344	und/oder dunkelgrünem Blattgemüse; Sahnesoße
+3345	weiße Soße
+3346	oder Pilzsoße
+3347	und dunkelgrünes Blattgemüse; Sahnesoße
+3348	und/oder dunkelgrünem Blattgemüse; Soße auf Tomatenbasis
+3349	und dunkelgrünes Blattgemüse; Soße auf Tomatenbasis
+3350	und/oder dunkelgrünem Blattgemüse; Käsesoße
+3351	und dunkelgrünes Blattgemüse; Käsesoße
+3352	und/oder dunkelgrünem Blattgemüse; Soße auf Sojabasis
+3353	und dunkelgrünes Blattgemüse; Soße auf Sojabasis
+3354	Rind Chow Mein oder Chop Suey mit Nudeln
+3355	und/oder dunkelgrünem Blattgemüse; Pilzsoße
+3356	und dunkelgrünes Blattgemüse; Pilzsoße
+3357	Kohlrouladen mit Rind und Reis
+3358	gefüllte Weinblätter mit Rind und Reis
+3359	Pastete
+3360	Klöße
+3361	gefüllte grüne Paprika
+3362	Schinken oder Schwein
+3363	Nudeln und Gemüse ohne Karotten
+3364	Schwein Chow Mein oder Chop Suey mit Nudeln
+3365	süßsaures Schweinefleisch mit Reis
+3366	Lamm oder Hammel
+3367	und Gemüse mit Karotten
+3368	gefüllte Weinblätter mit Lamm und Reis
+3369	geschmortes Kaninchen
+3370	Wild oder Hirsch
+3371	und Käse
+3372	Hähnchen oder Pute Chow Mein oder Chop Suey mit Nudeln
+3373	Füllung
+3374	und dunkelgrünes Blattgemüse; ohne Soße
+3375	und/oder dunkelgrünem Blattgemüse; Bratensoße
+3376	und dunkelgrünes Blattgemüse; Bratensoße
+3377	Hühnerfrikassee
+3378	Paella mit Meeresfrüchten

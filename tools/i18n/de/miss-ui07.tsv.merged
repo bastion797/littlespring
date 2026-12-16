@@ -1,0 +1,408 @@
+0	Trag deine Periode und Symptome ein, sieh, wann die nächste wahrscheinlich kommt und wie sie deinen Schlaf und deine Stimmung beeinflusst. Fügt unter Körper einen Zyklus-Tab hinzu.
+1	Trag deinen Schlaf hier ein, oder lass ihn vom Handy für dich erkennen.
+2	Trag insgesamt in {x} Nächten deinen Schlaf ein
+3	Trag deinen Taillenumfang zweimal ein, um einen Trend zu sehen
+4	Trag hier deinen Spaziergang ein. Auch ein paar Minuten zählen.
+5	Trag dein Gewicht ein
+6	Trag dein Gewicht und dein Zielgewicht ein
+7	Trag zuerst dein Gewicht ein
+8	Trag dein Gewicht ein, um mit dem Verfolgen zu beginnen.
+9	{n} Nächte Schlaf eintragen
+10	{n} heute gegessene Portion eintragen
+11	{x} Untersuchungen eintragen
+12	{x} verschiedene Lebensmittel eintragen
+13	Insgesamt {x} Gläser Wasser eintragen
+14	{x} Symptome eintragen
+15	{x} Vitalwerte eintragen
+16	{x} Taillenmessungen eintragen
+17	Insgesamt {x} Spaziergänge eintragen
+18	Insgesamt {x}-mal Wiegen eintragen
+19	Per Sprache eingetragen
+20	Etwas am falschen Tag eingetragen? Hak es im Ernährungstagebuch an, dann Verschieben nach → Anderer Tag (ein Tag der letzten Woche oder ein beliebiges Datum). Rückgängig funktioniert auch
+21	Heute eingetragen: {x} {x}
+22	Eingetragen! Zu wissen, was du isst, ist schon die halbe Arbeit.
+23	Eingetragen. Den Überblick zu behalten hilft dir und deinem Arzt.
+24	Eingetragen. Der Trend zählt mehr als ein einzelner Tag.
+25	Eingetragen. Deine Muster werden jedes Mal klarer.
+26	Schlaf einzutragen zeigt, wie er deine Stimmung und deine Trainings beeinflusst.
+27	Hält fest, wie du dich heute fühlst. Mit der Zeit zeigt es, was mit deinen besseren Tagen zusammenfällt.
+28	Lange Nächte in deinem üblichen Rhythmus brachten im Schnitt eine Stimmung von {x}.
+29	Halte den Startbildschirm gedrückt → Widgets → Littlespring. Wähle Gewohnheiten und Schnellleisten-Buttons unter Ich → Einstellungen → Startbildschirm-Widgets.
+30	Längere statische Dehnungen passen gut nach einem Training oder als eigene Einheit, um die Beweglichkeit mit der Zeit zu verbessern.
+31	Schau, wie das glänzt: dein {x} für persönliche Rekorde!
+32	Schau dir die Speisekarte vorher an. Fang mit einem Salat oder einer Suppe an. Teil dir ein Dessert. Restaurantportionen sind oft groß, also ist eine Box zum Mitnehmen dein Freund.
+33	Schau dir das heutige Ernährungstagebuch an. Hatte jede Mahlzeit Eiweiß? Versuch, der Mahlzeit ohne welches etwas hinzuzufügen.
+34	Schau, wie sehr wir gewachsen sind!
+35	Untersuch deine Haut auf neue oder sich verändernde Flecken
+36	Schau, dein Abzeichen „{x}“! Dafür hast du hart gearbeitet.
+37	Etwa {n} kg pro Woche abnehmen
+38	Etwa {n} lb pro Woche abnehmen
+39	Etwa {n}½ lb pro Woche abnehmen
+40	Etwa ½ lb pro Woche abnehmen
+41	Fett verlieren und straffen
+42	Etwas abnehmen
+43	Fett verlieren und dabei Muskeln aufbauen: Halte das Eiweiß zu jeder Mahlzeit hoch und mach {n}- oder {n}-mal pro Woche Kraftübungen.
+44	Abnehmen und Muskelaufbau passen gut zusammen: ein kleineres Kaloriendefizit, reichlich Eiweiß und Kraftübungen.
+45	Lotusblüten
+46	Alles Liebe,
+47	Wenig Appetit
+48	Tiefes Klangschalen-Summen zum Schlafen
+49	Low Carb
+50	Low Carb und ordentlich Eiweiß.
+51	Wenig Energie
+52	Tiefer Ausfallschritt
+53	Gedrückte Stimmung
+54	Wenig Treibstoff. Ein Glas Wasser und ein paar Minuten Tageslicht helfen mehr, als du denkst.
+55	Wenig Zucker
+56	Gelenkschonende Übungen, die den Puls oben halten.
+57	Unterkörper & Rumpf
+58	Unterkörper Express
+59	Unterer Rücken
+60	Weniger Kohlenhydrate
+61	Senk den gegenüberliegenden Arm und das Bein langsam ab. Der untere Rücken bleibt sanft am Boden.
+62	Nimm weniger Gewicht und bleib voll kontrolliert
+63	Glücksklee
+64	Mondneujahr
+65	Beinbeuger-Dehnung im Liegen
+66	Trizepsstrecken im Liegen
+67	M's Chicken Tenders
+68	MB von
+69	MEINE WOCHE ·
+70	Mac & Cheese
+71	Mac & Cheese, groß
+72	Mac & Cheese, klein
+73	Makkaroni mit Käse
+74	Geräte und Kurzhanteln für den Oberkörper.
+75	Gemacht für Littlespring
+76	Gemacht für Littlespring.
+77	Gemacht für große Bildschirme
+78	Mit Littlespring aus meinen eigenen Einträgen erstellt. Keine medizinische Beratung.
+79	Haltemodus (nachdem du dein Ziel erreicht hast)
+80	Haltemodus ist an
+81	Haltemodus: Sobald dein Durchschnitt dein Zielgewicht erreicht, bietet Littlespring dir einen angenehmen Bereich zum Halten an, zeigt, wo du darin liegst, und schlägt ein Kalorienziel vor, damit du stabil bleibst. Bis dahin zeigt die Zieldatum-Karte, wie weit du schon bist.
+82	Erstell ein privates Repository.
+83	Erstell nur dafür ein Token.
+84	Einkaufsliste erstellen
+85	Mach einen Salat oder eine Eiweiß-Bowl daraus: etwa {n} kcal.
+86	Mach es leicht
+87	Sanfter machen
+88	Zu meinem Ziel machen
+89	Heute sanfter gestalten
+90	Erstellt jetzt ein Backup all deiner Daten.
+91	Macht den gesamten Text größer oder kleiner.
+92	Meditation zur Gewohnheit machen
+93	Mahlzeiten verwalten
+94	Meine Mixe verwalten
+95	Mandarinen-Crunch-Salat
+96	Manhattan-Schild
+97	Viele glauben, dass Strenge mit sich selbst sie auf Kurs hält. Die Forschung deutet auf das Gegenteil hin.
+98	Ahornsirup
+99	Marathon-Schild
+100	Marc's Chopped Salad
+101	Auf der Stelle marschieren
+102	Pizza Margherita
+103	Pizza Margherita ({n} Stücke)
+104	Marinara-Soße
+105	Markier einen Ruhe-, Krankheits- oder Verletzungstag. Deine Serien laufen weiter, und die Trainingserinnerung bleibt still.
+106	Als gegessen markieren
+107	Markier es in Littlespring als erledigt und speichere alle Unterlagen, die du bekommen hast.
+108	Markier ihn, damit deine Serien weiterlaufen und Littlespring dich nicht anstupst.
+109	Satz {x} als erledigt markieren
+110	{x} als gegessen markieren
+111	{x} Medikamenten- oder Nahrungsergänzungsdosen als eingenommen markieren
+112	Als erledigt markiert: {x}. Der nächste Termin ist für dich berechnet.
+113	Markiert diesen Satz als erledigt und startet den Pausentimer.
+114	Masala-Pommes
+115	Massaman-Curry mit Rind
+116	Meisterplaner
+117	An mein Wetter anpassen
+118	Passt zu {x}
+119	Matcha Latte
+120	Streichholz-Chips
+121	Maydan’s Fattoush-Salat
+122	McDonald’s Big Mac
+123	McDonald’s Egg McMuffin
+124	Ich
+125	Ich → Über
+126	Ich → Über → Danksagungen und Datenquellen.
+127	Ich → Monatsbericht, und die Zusammenhänge-Karte auf Start.
+128	Ich → Monatsbericht.
+129	Ich → Einstellungen → Über und Teilen.
+130	Ich → Einstellungen → Aussehen und Layout → Tabs anordnen.
+131	Ich → Einstellungen → Aussehen und Layout → Große Bildschirme und Musik, oder der Musik-Button in der oberen Leiste am Computer.
+132	Ich → Einstellungen → Aussehen und Layout → Große Bildschirme und Musik.
+133	Ich → Einstellungen → Aussehen und Layout → Was interessiert dich?
+134	Ich → Einstellungen → Aussehen und Layout.
+135	Ich → Einstellungen → Ziele und Kalorien → Mein Kalorienziel jede Woche anpassen.
+136	Ich → Einstellungen → Ziele und Kalorien.
+137	Ich → Einstellungen → Sprache.
+138	Ich → Einstellungen → Fortschritt.
+139	Ich → Einstellungen → Erinnerungen.
+140	Ich → Einstellungen → Mit deinen anderen Geräten synchronisieren.
+141	Ich → Einstellungen → Deine Daten.
+142	Ich → Sprigs Garten
+143	Ich → Sprigs Garten → Freunde → Challenges.
+144	Ich → Sprigs Garten → Freunde.
+145	Ich → Sprigs Garten.
+146	Ich → Neuigkeiten listet jedes Update auf.
+147	Ich → Deine Daten → Backup → Sperr deine Backups.
+148	Ich → „Littlespring auf dem iPhone nutzen“ erklärt, was dort anders ist. Funktionen, die Apple nicht erlaubt, wie Vibrationen und automatische Backups, sind ausgegraut und mit einem Hinweis versehen, statt entfernt zu werden.
+149	Ich: Einstellungen, Sprigs Garten, dein Monatsbericht und Hilfe.
+150	Wiese bei Nacht
+151	Name der Mahlzeit, z. B. Übliches Frühstück
+152	Mahlzeitnotiz gespeichert
+153	Mahlzeitnotizen aus dem Widget
+154	Mahlzeitnotizen von deinem Startbildschirm
+155	Essensplan
+156	Zeilen im Essensplan geben dem Namen der Mahlzeit die volle Breite, mit den Buttons in einer Zeile darunter.
+157	Essensplan: „Jetzt neu planen“ gibt dir jedes Mal neue Mahlzeiten, und ↻ tauscht eine Mahlzeit.
+158	Essensplaner
+159	Essensplanung
+160	Die Essensplanung wird erwachsen
+161	Essenspläne
+162	Essenspläne, Rezepte und eine Einkaufsliste
+163	Essenspläne, Rezepte und Einkäufe
+164	Meal Prep
+165	Meal Prep ·
+166	Mahlzeit entfernt
+167	Mahlzeiten mit Freunden und Familie tun dir gut. Sie verändern auch, wie viel wir essen.
+168	Mahlzeiten mit Menschen, die wir mögen, dauern länger, und in Gesellschaft fühlt es sich normal an, mehr zu essen. Das ist eine alte, sehr menschliche Gewohnheit.
+169	Miss entspannt, an der breitesten Stelle, jedes Mal auf derselben Seite. Alle {n} bis {n} Wochen reicht völlig. Körperfett in % von einer Waage oder einem Messschieber funktioniert.
+170	Maß nehmen
+171	Miss deine Taille etwa einmal pro Woche auf Bauchnabelhöhe, entspannt.
+172	Körpermaße und Zyklus-Tracking
+173	Fleisch & Fisch
+174	Pizza für Fleischliebhaber
+175	Fleischbällchen in Soße
+176	Medientaste:
+177	Der Mediaplayer braucht die neueste Android-App:
+178	Gesundheitsakten (verschlüsselt)
+179	Gesundheitsakten: Öffne einen Eintrag mit einem PDF oder Foto deines Blutbilds und tippe auf „Diesen Eintrag lesen“. Littlespring liest ihn direkt auf deinem Handy, findet Cholesterin, HbA1c, Glukose, Vitamin D, Schilddrüse, Eisen und B12, und lässt dich die Werte prüfen, bevor sie zu den Laborwerten hinzugefügt werden.
+180	Medikamentenänderungen
+181	Medikamente und Nahrungsergänzungsmittel
+182	Medikamente:
+183	Meditieren hat einen eigenen Klangmixer: Mische Klangschalen, ruhige Töne und Naturgeräusche, jeweils mit eigener Lautstärke, plus fertige Meditationsmixe.
+184	Meditiere oder mach eine kurze Atempause
+185	An {n} Tagen meditieren
+186	{n}-mal meditieren
+187	Insgesamt {x} Minuten meditieren
+188	Meditations- und Atemübungen, die du abschließt.
+189	Meditation und Achtsamkeit
+190	Meditation und Yoga können deinen Mix im Hintergrund abspielen. Unter Körper → Schlaf gibt es eine Abkürzung zu den Schlafklängen.
+191	Meditations- und Yogalehrer
+192	Meditation ist eine Reihe von Übungen, um die Aufmerksamkeit zu trainieren. Achtsamkeit bedeutet, dem gegenwärtigen Moment Aufmerksamkeit zu schenken, ohne ihn zu bewerten.
+193	Bei Meditation geht es nicht darum, den Kopf leer zu machen. Klären wir, was sie wirklich ist.
+194	Meditationseinheiten
+195	Meditationsklänge, Atmung und Zählstimme
+196	Meditationsklänge, getrennt vom Schlaf
+197	Meditation ·
+198	Mediterrane Pommes
+199	Mittlere Blutung
+200	Medikamente und Untersuchungen
+201	Medikamente genommen
+202	Medikamente, Untersuchungen und Notfallkarte
+203	Lerne Dewey kennen
+204	Lerne Sprig kennen
+205	Metrisch (kg, cm)
+206	Metrisch: kg, cm, km
+207	Mexikanische Pommes
+208	Mexikanische Hähnchen-Tacos ({n} Maistortillas)
+209	Das Mikrofon ist für Littlespring aus
+210	Das Mikrofon ist aus, daher wird nur Bewegung aufgezeichnet
+211	Nahöstlich
+212	Mächtige Eiche
+213	Leichter Durst kann sich wie Müdigkeit oder Lust auf einen Snack anfühlen. Erst ein Glas Wasser ist ein einfacher Test.
+214	Geist und Psychologie
+215	Geist und Schnell hinzufügen
+216	Geist auf Kurs.
+217	Geist-Tab mit Meditation, Stimmung und Dankbarkeit
+218	Geist › Stimmung hat ein „Jahr in Pixeln“: jeder Tag des Jahres eingefärbt nach Stimmung, Energie, Schlaf oder Bewegung.
+219	Geist → Dankbarkeit.
+220	Geist → Gewohnheiten. Füg unten deine eigenen hinzu.
+221	Geist → Tagebuch.
+222	Geist → Meditieren
+223	Geist → Meditieren.
+224	Geist → Stimmung
+225	Geist → Stimmung → Hilfe sofort.
+226	Geist → Stimmung → Jahr in Pixeln.
+227	Geist → Stimmung, ab Mittag.
+228	Geist → Stimmung, oder auf Start.
+229	Geist → Stimmung: Tippe auf deine Stimmung und wähl dann ein passendes Wort.
+230	Geist → Therapie.
+231	Geist, Stimmung und Gewohnheiten
+232	Geist: Meditation, Stimmung, Dankbarkeit, Gewohnheiten und Tagebuch.
+233	Achtsame Minuten geschafft. Schön, dass du dir die Zeit genommen hast.
+234	Meditationsminuten
+235	Gegangene Minuten
+236	Miso-Avocado-Bowl
+237	Misosuppe
+238	Einen Tag verpasst? Mach einfach den nächsten. ·
+239	Einen Tag verpasst? Mach einfach beim nächsten weiter. Serienschilde halten dir den Rücken frei.
+240	Einen Tag zu verpassen ist okay
+241	Eine verpasste Gelegenheit hat die Gewohnheitsbildung kaum beeinflusst. Wichtig war, wieder dazu zurückzukehren.
+242	Mix gelöscht
+243	Abwechslung reinbringen
+244	Name des Mixes
+245	Gemischte Beeren
+246	Gemischter Blattsalat
+247	Mmm… noch fünf Minuten…
+248	Mm… die Sterne sind da…
+249	Mm… dein {x}… ich liebe es… zzz…
+250	Moderate Anstrengung
+251	Moderat: {n}–{n} Trainings pro Woche
+252	Creme deine Hände ein
+253	Ein starker Monat
+254	Monatliches Backup.
+255	Monatsbericht
+256	Stimmungs- und Energie-Check-ins, Wiegen und Symptome speichern jetzt die Uhrzeit, und jedes Lebensmittel hat eine änderbare Essenszeit.
+257	Stimmungs-Check-in
+258	Stimmungs-Check-ins, Tagebuchnotizen, Dankbarkeit, Meditation, Gewohnheiten
+259	Stimmung auf {n} von {n} gesetzt
+260	Stimmungsschwankungen
+261	Stimmung {x} von {n}
+262	Stimmung, Tagebuch und Dankbarkeit
+263	Moodist-Klangbibliothek · Pixabay-Inhaltslizenz oder CC0
+264	Mehr auf Spanisch: der wöchentliche Check-in, der Wochenrückblick, alle Zusammenhänge und die Details zu einem Lebensmittel.
+265	Mehr unterbrochener Schlaf
+266	Mehr Koffein
+267	Mehr kann okay sein
+268	Mehr Details
+269	Mehr Einsatz, um besser zu werden
+270	Mehr Energie und Fitness
+271	Mehr Essen, weniger Kalorien
+272	Mehr Hilfe
+273	Weitere Looks werden mit den Jahreszeiten und Feiertagen freigeschaltet.
+274	Weitere Körpermaße
+275	Mehr von der App ist auf Spanisch (Schlaf, Datenschutz, Monatsbericht, Suche in den Einstellungen und mehr), und „Entrenar“ passt auch bei größtem Text in die untere Leiste.
+276	Mehr von der App ist auf Spanisch, darunter alle Neuigkeiten.
+277	Mehr von der App ist auf Spanisch, darunter die neuesten Rezepte mit ihren Schritten und Zutaten.
+278	Mehr auf dieser Seite
+279	Privater, von Anfang an
+280	Weitere Erinnerungen
+281	Mehr Portionen
+282	Weitere Klänge
+283	Weitere Symptome
+284	Weitere Zusammenhänge mit dem Timing
+285	Mehr Ernährungsweisen
+286	Mehr: {x}
+287	Morgen-Klassiker
+288	Morgendliches Tageslicht
+289	Am Morgen von
+290	Yoga zum Wachwerden am Morgen
+291	Morgentrainings gehen mit mehr Energie am Nachmittag einher ({x} gegenüber {x}).
+292	Morgentrainings haben deine Energie am Nachmittag bisher nicht verändert.
+293	Letzte Nacht
+294	Am unruhigsten gegen {x}.
+295	Meistens, wenn du essen wolltest, ohne sehr hungrig zu sein, hast du dich {x} gefühlt ({x} von {x}).
+296	Vor allem Pflanzen, Fisch und Eier. Fleisch oder Hähnchen ein paar Mal pro Woche.
+297	Meist sitzend, wenig Bewegung
+298	Vor allem Wasser, das wieder verschwindet
+299	Motivation, die bleibt
+300	Berghaltung
+301	Gebirgsbach
+302	Dewey überallhin verschieben
+303	Bewegungspausen
+304	Nach unten
+305	Essen auf einen anderen Tag verschieben
+306	Beweg dich am Morgen
+307	Ausgewählte Lebensmittel verschieben nach
+308	Ausgewählte Lebensmittel auf dieses Datum verschieben
+309	Mehrere Lebensmittel auf einmal verschieben
+310	Beweg dich langsam und nie in den Schmerz hinein. Lass jede Haltung weg, die deinem Rücken nicht guttut, und sprich mit einem Arzt, wenn du verletzt bist.
+311	Beweg dich langsam und kontrolliert. Wenn du schwingen oder hetzen musst, mach es etwas leichter.
+312	Verschieben nach…
+313	Nach oben
+314	Weiter zu Phase {x}
+315	{x} wieder nach oben rechts setzen
+316	Beweg dich {x} Tage in Folge (jeden Tag ein Training, Yoga oder ein Spaziergang)
+317	{x} nach unten
+318	Tab {x} nach links
+319	Tab {x} nach rechts
+320	{x} verschieben nach
+321	{x} zu einer anderen Mahlzeit verschieben
+322	{x} nach oben
+323	Mahlzeit verschoben
+324	Verschoben nach
+325	Aufgestiegen zu
+326	{x} Lebensmittel nach {x} verschoben
+327	{x} Lebensmittel nach {x} verschoben
+328	{x} Lebensmittel{x} nach {x} verschoben
+329	Bewegungspausen
+330	Bewegung in der Nacht
+331	Übungen eingetragen 💪
+332	Dein Körpergewicht gegen die Schwerkraft zu bewegen baut Kraft auf.
+333	Mozzarella-Sticks
+334	Mr. D's Krautsalat
+335	Mr. D's Frittiertes Hähnchen
+336	Mr. D’s Hähnchen-Sandwich
+337	Mr. D’s scharfes Hähnchen-Sandwich
+338	Jetzt ist viel mehr von der App auf Spanisch: die Kopfzeile auf Start, Levelnamen, Tipps mit fetten Wörtern, Restaurantgerichte und Hunderte kleinerer Teile.
+339	Muskelschmerzen
+340	Wie sich Muskeln mit dem Alter verändern
+341	Muskelkrämpfe
+342	Muskelkarte, Kraftfortschritt und Rekorde
+343	Muskelerholung: was bereit fürs Training ist
+344	Muskeln passen sich an das an, was du von ihnen verlangst. Um weiter besser zu werden, verlangst du langsam ein bisschen mehr.
+345	Muskeln und Gelenke
+346	Muskeln brauchen nach einer harten Einheit meist {n} bis {n} Tage. Schlaf und Essen helfen ihnen, sich zu erholen.
+347	Diese Woche trainierte Muskeln
+348	Pilzring
+349	Meine Littlespring-Freundeskarte
+350	Meine Freundeskarte
+351	Mein Freund verurteilt mich, wenn ich es auslasse
+352	Mein Meditationsmix
+353	Meine Periode hat heute angefangen
+354	Mein Tipp für dich: {x}.
+355	Meine Routine
+356	Meine Routinen
+357	Mein Schlafklang-Mix
+358	Mein Klangmix
+359	N oder +
+360	NEUES ABZEICHEN
+361	NY Strip
+362	Nenne <b>{n}</b> Dinge, die du sehen kannst.
+363	Benenne es
+364	Benennen, um zu bändigen
+365	Name auf meiner Karte
+366	Name entfernt
+367	Diesen Mix benennen
+368	Benenne diesen Moment
+369	Ein Gefühl zu benennen aktiviert den denkenden Teil des Gehirns, was den Alarm offenbar ein wenig beruhigt. Das ist ein Grund, warum Reden oder Tagebuchschreiben hilft.
+370	Den ganzen Nachmittag schlafen
+371	Natalie's Orangensaft
+372	Natur und Nacht
+373	Nacken & oberer Rücken
+374	Nackenschmerzen
+375	Seitliche Nackendehnung
+376	Brauchst du Hilfe?
+377	Braucht mindestens {n} Check-ins auf jeder Seite eines Vergleichs. Trag weiter ein, dann füllt sich das.
+378	Braucht zwei Tage mit Schritten
+379	Braucht zwei oder mehr
+380	Keins von beiden ist falsch
+381	Nesquik Milch
+382	Netto-Kohlenhydrate
+383	Limit Netto-Kohlenhydrate (g)
+384	Kurzhanteldrücken mit neutralem Griff
+385	Drücken mit neutralem Griff und Übungen für den Beinbeuger. Schonend für Schultern und Rücken.
+386	Nie wieder Heißhunger spüren
+387	Nie, wenn du gehst
+388	Neue Seite „Danksagungen und Datenquellen“ unter Ich › Über, die zeigt, woher Lebensmitteldaten, Wetter, Klänge, Schriften und Code stammen.
+389	Neujahr
+390	Neue Bereiche öffnen sich, während du Fortschritte machst.
+391	Neue Bilder
+392	Neue Bilder und Danksagungen
+393	Überall neue Bilder
+394	Neue Bilder für große Bildschirme: gemalte Seitenszenen für jeden Bereich in allen vier Jahreszeiten, eine breitere Start-Szene und ein Breitbild-Nachtbildschirm.
+395	Neues Abzeichen
+396	Neues Abzeichen:
+397	Neue Abzeichen für Experimente, Nachtmodus, einen gleichmäßigen Schlafrhythmus, Gefühlswörter, Energie am Nachmittag, Therapienotizen und Freunde. Für Fasten gibt es kein Abzeichen: Littlespring belohnt nicht, weniger zu essen.
+398	Neue Bestleistung
+399	Neue Zusammenhänge: wie Schritte und Trainings den Schlaf in derselben Nacht beeinflussen, spätes Koffein und Aufwachen, und deine Energie nach kurzen Nächten.
+400	Neue Übung
+401	Neue Übungsanimationen
+402	Neue Funktionen und eine neue Android-App
+403	Neues fein abgestuftes Token ›
+404	Neue Gartenbilder: Beete für Entdeckungen, Mondblumen und Freundschaftsblumen (mit verschneiten Versionen), Freundschaftspflanzen, die in vier Stufen wachsen, ein Freund zu Besuch und ein fröhlicher Wassertropfen.
+405	Neue Gewohnheit
+406	Neu hier? Sprig kann dir zuerst alles zeigen.
+407	Neu unter Ich › Ziele: Lass Littlespring dein Kalorienziel jede Woche anhand deines Ernährungstagebuchs und Gewichtstrends anpassen. Aus, solange du es nicht einschaltest.
