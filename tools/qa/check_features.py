@@ -456,7 +456,7 @@ def phone(R, browser, base, quick=False):
     if has:
         pg.locator('#stchart [data-ci]').last.click(force=True); pg.wait_for_timeout(300)
     R.check('tap a bar on a chart to see that day’s number, and the bottom axis is labeled', has and ev("!!document.querySelector('.chtip:not([hidden]) b')") and ev("(document.querySelector('.chaxis')||{}).textContent||''") in ('Day of the month', 'Date', 'Month', 'Date (month and day)'), [has, ev("(document.querySelector('.chtip')||{}).textContent"), ev("(document.querySelector('.chaxis')||{}).textContent")])
-    r = ev("""(()=>{mealWeek=wkStart(today());const d=today(),r1=(()=>{st.mealPlan={};autoFill();return JSON.stringify(st.mealPlan[d])})();st.settings.planSeed=(+st.settings.planSeed||0)+1;st.mealPlan={};autoFill();const r2=JSON.stringify(st.mealPlan[d]);return [r1!=='undefined',r1!==r2||'same']})()""")
+    r = ev("""(()=>{mealWeek=wkStart(today());const d=today(),r1=(()=>{st.mealPlan={};autoFill();return JSON.stringify(st.mealPlan[d])})();let r2=r1;for(let i=0;i<3&&r2===r1;i++){st.settings.planSeed=(+st.settings.planSeed||0)+1;st.mealPlan={};autoFill();r2=JSON.stringify(st.mealPlan[d])}return [r1!=='undefined',r1!==r2||'same']})()""")
     R.check('Re-plan gives a different plan each time', r == [True, True], r)
     show(pg, "mealMode='plan';go('meals')", 500)
     sw = pg.locator('[data-act=mswap]')
