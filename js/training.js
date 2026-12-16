@@ -21,6 +21,10 @@ async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(
 function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlespring-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Me tab')}}
 const NOBUMP=['Cardio','Mobility'];
 function prepEx(ex){return clone(ex).map(e=>({...e,id:nid(),sets:(st.settings.phase||1)>=2&&!NOBUMP.includes(e.cat)?Math.max(+e.sets||1,3):e.sets}))}
+// built-in routine names are stored in English and shown in the app's language; a typed name that matches one maps back
+function rtShow(n){return n&&ROUTINES.some(r=>r.name===n)?t(n):n}
+function rtKey(v){const r=ROUTINES.find(r=>r.name===v||t(r.name)===v);return r?r.name:v}
+function exList(L){return L.map(n=>t(n)).join(I18L==='zh'||I18L==='ja'?'、':', ')}
 function routineEx(name){const r=ROUTINES.find(x=>x.name===name);if(r)return r.ex.map(n=>LBY[n]);const m=st.routines.find(x=>x.name===name);return m?m.ex:null}
 function setPlanByName(n){const ex=routineEx(n);if(!ex)return false;st.plan.name=n;st.plan.ex=prepEx(ex);return true}
 function rotate(){const R=st.settings.rot;if(!R||!R.length)return;const i=R.indexOf(st.plan.name);setPlanByName(R[(i+1)%R.length])}
@@ -485,7 +489,7 @@ function altHTMLw(){const P=st.plan.name;
  if(altMode==='routine'){const mine=st.routines.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex.map(e=>e.name),k:'mine',i})),lib=ROUTINES.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex,k:'lib',i,g:r.g})).filter(r=>r.n!==P);
   return `<div class="card" style="margin-top:20px"><div class="ex-top" id="alt"><h3>Different routine, just today</h3><button class="ghost" data-act="altx" aria-label="Close">✕</button></div>
   <p class="lab" style="margin:2px 0 6px">Your plan stays ${esc(P||'the same')} for next time.</p>
-  ${[...mine,...lib].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:10px 0"><span><b>${esc(r.n)}</b> <span class="lab">~${esc(r.mins||30)} min</span><br><span class="lab">${esc(r.ex.join(', '))}</span></span><button data-act="aroute" data-k="${r.k}" data-i="${r.i}">Start</button></div>`).join('')}</div>`}
+  ${[...mine,...lib].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:10px 0"><span><b>${esc(r.n)}</b> <span class="lab">~${esc(r.mins||30)} min</span><br><span class="lab">${esc(exList(r.ex))}</span></span><button data-act="aroute" data-k="${r.k}" data-i="${r.i}">Start</button></div>`).join('')}</div>`}
  return `<div class="card" style="margin-top:20px" id="alt"><h3>Not feeling this one today?</h3><p class="lab" style="margin:2px 0 10px">Swap today for something else. It still counts toward your week.</p>
  <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
  <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}

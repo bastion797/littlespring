@@ -425,7 +425,7 @@ function drawChart(){let d=wts();const days={'1m':31,'3m':92,'1y':366}[range];
 function vPlan(){
  const P=st.plan,u=esc(st.settings.unit);
  $('#view').innerHTML=`<div class="wrap"><h1>Your plan</h1>
- <label class="f"><span>Routine name</span><input data-s="name" value="${esc(P.name||'')}"></label>
+ <label class="f"><span>Routine name</span><input data-s="name" value="${esc(rtShow(P.name||''))}"></label>
  <p class="mut" style="font-size:14px">Changes apply to your next workout. Past workouts stay as logged.</p>
  ${P.ex.map((e,i)=>`<div class="pe${e.ss?' ssa':''}${i>0&&P.ex[i-1].ss?' ssb2':''}" data-i="${i}">${i>0&&P.ex[i-1].ss?'<div class="sstag">⇄ Superset with the one above: do one set of each, then rest</div>':''}<label class="f" style="margin-top:0"><span>Exercise</span><input data-p="name" value="${esc(e.name)}"></label>
  <div class="g3"><label class="f"><span>Sets</span><input data-p="sets" inputmode="numeric" value="${esc(e.sets)}"></label><label class="f"><span>Reps / time</span><input data-p="reps" inputmode="numeric" value="${esc(e.reps)}"></label>
@@ -493,6 +493,10 @@ async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(
 function doDownload(){try{const blob=new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download='littlespring-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();toast('Backup downloaded')}catch(e){toast('Download blocked: use Copy backup on the Me tab')}}
 var NOBUMP=['Cardio','Mobility'];
 function prepEx(ex){return clone(ex).map(e=>({...e,id:nid(),sets:(st.settings.phase||1)>=2&&!NOBUMP.includes(e.cat)?Math.max(+e.sets||1,3):e.sets}))}
+// built-in routine names are stored in English and shown in the app's language; a typed name that matches one maps back
+function rtShow(n){return n&&ROUTINES.some(r=>r.name===n)?t(n):n}
+function rtKey(v){const r=ROUTINES.find(r=>r.name===v||t(r.name)===v);return r?r.name:v}
+function exList(L){return L.map(n=>t(n)).join(I18L==='zh'||I18L==='ja'?'、':', ')}
 function routineEx(name){const r=ROUTINES.find(x=>x.name===name);if(r)return r.ex.map(n=>LBY[n]);const m=st.routines.find(x=>x.name===name);return m?m.ex:null}
 function setPlanByName(n){const ex=routineEx(n);if(!ex)return false;st.plan.name=n;st.plan.ex=prepEx(ex);return true}
 function rotate(){const R=st.settings.rot;if(!R||!R.length)return;const i=R.indexOf(st.plan.name);setPlanByName(R[(i+1)%R.length])}
@@ -957,7 +961,7 @@ function altHTMLw(){const P=st.plan.name;
  if(altMode==='routine'){const mine=st.routines.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex.map(e=>e.name),k:'mine',i})),lib=ROUTINES.map((r,i)=>({n:r.name,mins:r.mins,ex:r.ex,k:'lib',i,g:r.g})).filter(r=>r.n!==P);
   return `<div class="card" style="margin-top:20px"><div class="ex-top" id="alt"><h3>Different routine, just today</h3><button class="ghost" data-act="altx" aria-label="Close">✕</button></div>
   <p class="lab" style="margin:2px 0 6px">Your plan stays ${esc(P||'the same')} for next time.</p>
-  ${[...mine,...lib].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:10px 0"><span><b>${esc(r.n)}</b> <span class="lab">~${esc(r.mins||30)} min</span><br><span class="lab">${esc(r.ex.join(', '))}</span></span><button data-act="aroute" data-k="${r.k}" data-i="${r.i}">Start</button></div>`).join('')}</div>`}
+  ${[...mine,...lib].map(r=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:10px 0"><span><b>${esc(r.n)}</b> <span class="lab">~${esc(r.mins||30)} min</span><br><span class="lab">${esc(exList(r.ex))}</span></span><button data-act="aroute" data-k="${r.k}" data-i="${r.i}">Start</button></div>`).join('')}</div>`}
  return `<div class="card" style="margin-top:20px" id="alt"><h3>Not feeling this one today?</h3><p class="lab" style="margin:2px 0 10px">Swap today for something else. It still counts toward your week.</p>
  <div class="row" style="gap:8px"><button data-act="altc" data-k="Walk">🚶 Walk instead</button><button data-act="altc" data-k="Bike">🚴 Other cardio</button><button data-act="altr">🔁 Different routine</button></div>
  <p class="lab" style="margin:10px 0 0">To swap just one exercise, start the workout and tap ⇄ Swap on it.</p></div>`}
@@ -4708,6 +4712,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.1','2026-12-16','Routine names in your language',['Built-in workout routine names now show in your language everywhere: the Home workout card, the routine name on your plan, and the Different routine list with its exercises. Routines you made and named yourself keep your own name.']],
  ['14.0','2026-12-16','Seven languages',['Littlespring now speaks French, German, Chinese (Simplified) and Japanese, along with English, Spanish and Portuguese. Pick yours in Me › Settings: every page, food name, recipe and grocery item switches.','Voice logging understands every language, like “deux œufs brouillés et un café”, “zwei Rühreier und einen Kaffee”, “两个炒鸡蛋和一杯咖啡” or “スクランブルエッグ2個とコーヒー”.','The first-time language screen lists every language, each in its own words.','Numbers written the French way (1 900) and a few lists that stayed in English are now translated.']],
  ['13.4','2026-12-16','Português',['Littlespring now speaks Portuguese (Brazil). Pick Português in Settings and every page, food name, recipe and grocery item switches.','Voice logging understands Portuguese too, like “dois ovos mexidos e um café”.','A few words that stayed in English in Spanish are fixed: the sleep list headings, the Match phone theme, days left in seasonal events and challenge lengths.','The month picker in the sleep list stays on the month you picked.']],
  ['13.3','2026-12-14','More ways to eat',['Dewey’s meal planning always starts from the first question, and Back is now on the left.','New ways of eating: meat-light, no red meat, pescatarian, ovo-pescatarian, lacto-vegetarian and ovo-vegetarian.','Skip proteins you don’t want, like pork or shellfish, from Dewey’s questions or Plan settings.','When you replace or swap a meal that’s planned on other days too, you choose: every day, or just that one.','Tests run side by side, so checking a new version is about twice as fast.']],
@@ -5436,13 +5441,13 @@ V.addEventListener('change',ev=>{
   if(k==='sets'||k==='reps')e[k]=Math.max(1,Math.round(num(t.value)||1));else if(k==='w')e.w=num(t.value)??0;else if(k==='weighted')e.weighted=t.value==='1';else e[k]=t.value.trim()||(k==='cue'?'':e[k]);
   save();return}
  if(t.dataset.s){const k=t.dataset.s;
-  if(k==='warmup')st.plan.warmup=t.value.trim();else if(k==='name')st.plan.name=t.value.trim();else if(k==='rest')st.plan.rest=Math.max(10,Math.round(num(t.value)||60));
+  if(k==='warmup')st.plan.warmup=t.value.trim();else if(k==='name')st.plan.name=rtKey(t.value.trim());else if(k==='rest')st.plan.rest=Math.max(10,Math.round(num(t.value)||60));
   else if(k==='target')st.settings.target=Math.max(1,Math.min(7,Math.round(num(t.value)||1)));else if(k==='unit')st.settings.unit=t.value;
   save();return}
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.0',APP_NOTE='Seven languages';
+var APP_VER='14.1',APP_NOTE='Routine names in your language';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

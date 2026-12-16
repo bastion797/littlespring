@@ -2278,6 +2278,14 @@ def lang_check(R, browser, base, code):
     R.check(f'food names, amounts and search work in {sec}', r['name'] != 'Bananas, raw' and r['ing'] != '2 banana' and 'Black beans' in r['s'], r)
     r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0])]})()")
     R.check(f'recipe ingredients and steps read in {sec}', r2[0].startswith(cupp) and r2[1] != ev("recipeById('veggie-egg-scramble').steps[0]"), r2)
+    # 14.1: built-in routine names show in the language everywhere, but are still saved in English
+    ev("setPlanByName('Push Day');st.settings.days=['SU','MO','TU','WE','TH','FR','SA'];Object.keys(st.logs).forEach(k=>{if(k===today())delete st.logs[k]});save()")
+    show(pg, "go('home')", 600); hm = ev("document.getElementById('view').textContent")
+    show(pg, "go('plan')", 500); pv = ev("document.querySelector('input[data-s=name]').value")
+    show(pg, "go('workout');setTimeout(()=>{altMode='routine';render()},50)", 600); alt = ev("(()=>{const x=document.getElementById('alt').closest('.card').textContent;return [...new Set(ROUTINES.flatMap(r=>r.ex))].filter(n=>t(n)!==n&&x.includes(n+','))})()")
+    show(pg, "go('plan')", 400); pg.fill('input[data-s=name]', pv); pg.dispatch_event('input[data-s=name]', 'change'); pg.wait_for_timeout(200)
+    r = [('Push Day' in hm), pv, alt, ev("st.plan.name")]
+    R.check(f'built-in routine names show in {sec} (Home, plan name, Different routine list) and stay saved in English', not r[0] and pv not in ('Push Day', '') and not r[2] and r[3] == 'Push Day', r)
     R.check('no errors', not errs, errs)
     ctx.close()
 def portuguese(R, browser, base): lang_check(R, browser, base, 'pt')

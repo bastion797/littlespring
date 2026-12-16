@@ -251,7 +251,7 @@ function drawChart(){let d=wts();const days={'1m':31,'3m':92,'1y':366}[range];
 function vPlan(){
  const P=st.plan,u=esc(st.settings.unit);
  $('#view').innerHTML=`<div class="wrap"><h1>Your plan</h1>
- <label class="f"><span>Routine name</span><input data-s="name" value="${esc(P.name||'')}"></label>
+ <label class="f"><span>Routine name</span><input data-s="name" value="${esc(rtShow(P.name||''))}"></label>
  <p class="mut" style="font-size:14px">Changes apply to your next workout. Past workouts stay as logged.</p>
  ${P.ex.map((e,i)=>`<div class="pe${e.ss?' ssa':''}${i>0&&P.ex[i-1].ss?' ssb2':''}" data-i="${i}">${i>0&&P.ex[i-1].ss?'<div class="sstag">⇄ Superset with the one above: do one set of each, then rest</div>':''}<label class="f" style="margin-top:0"><span>Exercise</span><input data-p="name" value="${esc(e.name)}"></label>
  <div class="g3"><label class="f"><span>Sets</span><input data-p="sets" inputmode="numeric" value="${esc(e.sets)}"></label><label class="f"><span>Reps / time</span><input data-p="reps" inputmode="numeric" value="${esc(e.reps)}"></label>

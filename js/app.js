@@ -168,13 +168,13 @@ V.addEventListener('change',ev=>{
   if(k==='sets'||k==='reps')e[k]=Math.max(1,Math.round(num(t.value)||1));else if(k==='w')e.w=num(t.value)??0;else if(k==='weighted')e.weighted=t.value==='1';else e[k]=t.value.trim()||(k==='cue'?'':e[k]);
   save();return}
  if(t.dataset.s){const k=t.dataset.s;
-  if(k==='warmup')st.plan.warmup=t.value.trim();else if(k==='name')st.plan.name=t.value.trim();else if(k==='rest')st.plan.rest=Math.max(10,Math.round(num(t.value)||60));
+  if(k==='warmup')st.plan.warmup=t.value.trim();else if(k==='name')st.plan.name=rtKey(t.value.trim());else if(k==='rest')st.plan.rest=Math.max(10,Math.round(num(t.value)||60));
   else if(k==='target')st.settings.target=Math.max(1,Math.min(7,Math.round(num(t.value)||1)));else if(k==='unit')st.settings.unit=t.value;
   save();return}
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='14.0',APP_NOTE='Seven languages';
+const APP_VER='14.1',APP_NOTE='Routine names in your language';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
