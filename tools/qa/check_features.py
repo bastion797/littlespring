@@ -2323,3 +2323,29 @@ def french(R, browser, base): lang_check(R, browser, base, 'fr')
 def german(R, browser, base): lang_check(R, browser, base, 'de')
 def chinese(R, browser, base): lang_check(R, browser, base, 'zh')
 def japanese(R, browser, base): lang_check(R, browser, base, 'ja')
+
+
+def play_ready(R, browser, base):
+    """14.4: getting ready for Google Play. Wellness words instead of disease names and clinical stages on lab results
+    and blood pressure; the full privacy policy and consumer health data notice exist in all 7 languages and are linked
+    from Me › Your data and privacy; the Play build never offers app downloads."""
+    R.sec('Ready for Google Play (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    labels = ev("[LABN.a1c[3](6),LABN.a1c[3](7.2),LABN.glu[3](110),LABN.glu[3](140),bpCat(125,70),bpCat(132,82),bpCat(150,95),bpCat(190,100)].map(x=>x[0])")
+    bad = [l for l in labels if any(w in l.lower() for w in ('diabet', 'stage', 'hypertens', 'medical help'))]
+    R.check('lab and blood pressure labels use plain wellness words, not disease names or stages', not bad and 'Above the usual range' in labels, labels)
+    show(pg, "go('me');document.querySelectorAll('#view details.mesec').forEach(d=>d.open=true)", 900)
+    links = ev("[...document.querySelectorAll('#view details[data-sec=priv] a')].map(a=>a.getAttribute('href'))")
+    R.check('Me › Your data and privacy links the full privacy policy and the health data notice', 'privacy.html' in links and 'health-data.html' in links, links)
+    miss = []
+    for c in ['', '-es', '-pt', '-fr', '-de', '-zh', '-ja']:
+        for n in ('privacy', 'health-data'):
+            r = pg.request.get(base.rstrip('/') + '/' + n + c + '.html')
+            if not r.ok or ('health-data' + c + '.html' not in r.text() and n == 'privacy'):
+                miss.append(n + c)
+    R.check('the privacy policy and health data notice exist in all 7 languages and link each other', not miss, miss)
+    src = (_P(ROOT) / 'js' / 'native.js').read_text(encoding='utf-8')
+    R.check('the Google Play build never checks for, offers or downloads app files', 'if(PLAYB){NS.upd=false' in src and "if(!NATIVE||PLAYB||!NS.upd)return''" in src)
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()

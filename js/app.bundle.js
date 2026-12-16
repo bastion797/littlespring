@@ -2393,14 +2393,14 @@ var LABS=[['chol','Total cholesterol','mg/dL',v=>v<200?['Desirable','ok']:v<240?
  ['ldl','LDL cholesterol','mg/dL',v=>v<100?['Optimal','ok']:v<130?['Near optimal','ok']:v<160?['Borderline high','mid']:['High','bad'],'Under 100'],
  ['hdl','HDL cholesterol','mg/dL',v=>v>=60?['Protective','ok']:v>=40?['OK','ok']:['Low','mid'],'40 or higher (60+ is best)'],
  ['trig','Triglycerides','mg/dL',v=>v<150?['Normal','ok']:v<200?['Borderline high','mid']:['High','bad'],'Under 150'],
- ['a1c','A1C','%',v=>v<5.7?['Normal','ok']:v<6.5?['Prediabetes range','mid']:['Diabetes range','bad'],'Under 5.7'],
- ['glu','Fasting glucose','mg/dL',v=>v<70?['Low','mid']:v<100?['Normal','ok']:v<126?['Prediabetes range','mid']:['High','bad'],'70 to 99'],
+ ['a1c','A1C','%',v=>v<5.7?['Normal','ok']:v<6.5?['Above the usual range','mid']:['Well above the usual range','bad'],'Under 5.7'],
+ ['glu','Fasting glucose','mg/dL',v=>v<70?['Low','mid']:v<100?['Normal','ok']:v<126?['Above the usual range','mid']:['Well above the usual range','bad'],'70 to 99'],
  ['vitd','Vitamin D','ng/mL',v=>v<20?['Low','bad']:v<30?['Insufficient','mid']:v<=100?['Sufficient','ok']:['High','mid'],'30 to 100'],
  ['tsh','TSH (thyroid)','mIU/L',v=>v<0.4?['Low','mid']:v<=4?['Normal','ok']:['High','mid'],'About 0.4 to 4'],
  ['ferr','Ferritin (iron stores)','ng/mL',v=>v<20?['Low','mid']:v<=300?['Normal','ok']:['High','mid'],'About 20 to 300'],
  ['b12','Vitamin B12','pg/mL',v=>v<200?['Low','bad']:v<300?['Borderline','mid']:['Normal','ok'],'Over 300']];
 var LABN=Object.fromEntries(LABS.map(l=>[l[0],l]));
-function bpCat(s,d){if(s>180||d>120)return['Very high: get medical help now','bad'];if(s>=140||d>=90)return['High (stage 2)','bad'];if(s>=130||d>=80)return['High (stage 1)','mid'];if(s>=120)return['Elevated','mid'];if(s<90||d<60)return['Low','mid'];return['Normal','ok']}
+function bpCat(s,d){if(s>180||d>120)return['Much higher than usual. If you feel unwell, get care now','bad'];if(s>=140||d>=90)return['Well above the usual range','bad'];if(s>=130||d>=80)return['Above the usual range','mid'];if(s>=120)return['A little above the usual range','mid'];if(s<90||d<60)return['Low','mid'];return['Normal','ok']}
 var tone=t=>t==='ok'?'var(--ok)':t==='mid'?'light-dark(#B45309,#F59E0B)':'var(--warn)';
 var pill=([l,t])=>`<span class="pill" style="background:transparent;border:1px solid ${tone(t)};color:${tone(t)}">${esc(l)}</span>`;
 var labPick='chol';
@@ -2452,7 +2452,7 @@ function chkStatus(c){if(c.skip)return{t:'Not tracking',tone:'mut',due:null};
 function ageScreens(){const a=+prof().age||0,sex=prof().sex;if(!a)return['Add your age in Me → Goals and calories to see screenings for your age.'];const L=['Blood pressure check at least once a year.'];
  if(a>=20)L.push('Cholesterol test every 4 to 6 years, more often if it was high.');if(a>=35)L.push('Diabetes screening (A1C or fasting glucose) every 3 years, especially if you are overweight.');
  if(a>=45)L.push('Colon cancer screening starting at 45.');if(sex==='f'&&a>=21)L.push('Cervical cancer screening every 3 to 5 years.');if(sex==='f'&&a>=40)L.push('Mammogram every 1 to 2 years from 40.');
- if(sex!=='f'&&a>=55)L.push('Ask about prostate cancer screening from 55.');if(a>=50)L.push('Shingles vaccine from 50.');L.push('Tetanus booster every 10 years.');return L}
+ if(sex!=='f'&&a>=55)L.push('Ask about prostate cancer screening from 55.');if(a>=50)L.push('Shingles vaccine from 50.');L.push('Tetanus booster every 10 years.');L.push('These are general US guidelines (USPSTF and CDC). Ask your doctor what fits you.');return L}
 function gcalOnce(title,details,date,time){const[h,m]=(time||'09:00').split(':').map(Number),d=new Date(date+'T12:00');d.setHours(h,m,0,0);const p=n=>String(n).padStart(2,'0'),f=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00',e=new Date(d.getTime()+30*6e4);
  let tz='America/New_York';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(_){}return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(details)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)}
 var medForm=null,ecEdit=false;
@@ -2884,6 +2884,10 @@ addEventListener('pagehide',()=>{if(BLE.samples.length>20)bleSave()});
 var NATIVE=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
 var nat=(p,m,o)=>Capacitor.nativePromise(p,m,o||{});
 var NS={steps:null,info:null,upd:null,notif:null,nCount:0};
+// 14.4: the Google Play build adds "LittlespringPlay" to its user agent (.github/workflows/android-play.yml). Play only allows
+// updates through Play, so that build never looks for, offers or downloads app files; the GitHub APK keeps its own updater.
+var PLAYB=NATIVE&&/LittlespringPlay/.test(navigator.userAgent||'');if(PLAYB)NS.upd=false;
+var PLAYURL='https://play.google.com/store/apps/details?id=app.littlespring';
 
 /* ---------- steps from the phone's step sensor ---------- */
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
@@ -2932,13 +2936,13 @@ function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='grante
  ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="notifHide" ${st.settings.notifHide!==false?'checked':''} style="width:22px;min-height:22px"> Keep reminders off the lock screen (they show once you unlock)</label>`:''}</div>`}
 
 /* ---------- app updates from GitHub releases ---------- */
-async function natCheckUpdate(manual,quiet){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
+async function natCheckUpdate(manual,quiet){if(!NATIVE)return;if(PLAYB){NS.upd=false;if(manual&&!quiet)toast('Updates come through Google Play');return}try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
   const r=await fetch('https://api.github.com/repos/bastion797/littlespring/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
   NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();
   // a new app build on its own also brings up the Update bar (12.93), not just the card on Home
   if(NS.upd&&!manual){const u=$('#upd');if(u&&u.hidden){const T=x=>typeof t==='function'?t(x):x,sm=u.querySelector('small');if(sm)sm.textContent=T('A new Android app is ready');u.hidden=false;$('#updB').onclick=()=>{u.hidden=true;updWithApp(null)}}}if(manual&&!quiet)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual&&!quiet)toast('Couldn’t check for updates')}}
-function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
+function natUpdHTML(){if(!NATIVE||PLAYB||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
 function natAboutHTML(){if(!NATIVE)return'';const v=NS.info?String(NS.info.version||''):'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(v)}${NS.info&&NS.info.build&&!v.includes('build')?' (build '+esc(NS.info.build)+')':''}</p>`}
 
 V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
@@ -2946,7 +2950,7 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='natnon'){natAskNotif();return}
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
  if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
- if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/littlespring/releases/latest','_blank');return}
+ if(a==='natupd'){if(PLAYB){window.open(PLAYURL,'_blank');return}if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/littlespring/releases/latest','_blank');return}
  });
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='lockgrace'){const ms=+t.value,old=(NS.lock&&NS.lock.grace)??30000;nat('LSExtras','setLockGrace',{ms}).then(r=>{const g=Number(r&&r.grace!=null?r.grace:ms);NS.lock={...(NS.lock||{}),grace:g};st.settings.lockGrace=g;save();toast(g===ms?'🔒 Saved: '+(LOCKN[g]||t.options[t.selectedIndex].text):'This Android app version couldn’t save that. Install the latest update (build 21), then try again.');render();nat('LSExtras','getLock').then(x=>{if(x){NS.lock={...NS.lock,...x,grace:Number(x.grace??g)};render()}}).catch(()=>{})}).catch(e=>{t.value=old;toast(/not implemented/i.test(String(e&&e.message||e))?'Update the app to change this (build 19).':'Not changed')});return}if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
@@ -2956,7 +2960,7 @@ if(NATIVE){document.documentElement.classList.add('native');
 
 var hasPl=n=>{try{return !!(window.Capacitor&&(Capacitor.isPluginAvailable?Capacitor.isPluginAvailable(n):Capacitor.PluginHeaders&&Capacitor.PluginHeaders.some(h=>h.name===n)))}catch(e){return false}};
 var XOK=()=>NATIVE&&hasPl('LSExtras');
-function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs a newer Android app${NS.info&&NS.info.build?` (you have build ${esc(NS.info.build)})`:''}. Tap below, install the update, then open the app again.</p><button class="pri" data-act="natupd">Check for update</button></div>`:''}
+function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs a newer Android app${NS.info&&NS.info.build?` (you have build ${esc(NS.info.build)})`:''}. ${PLAYB?'Update Littlespring in Google Play, then open the app again.':'Tap below, install the update, then open the app again.'}</p><button class="pri" data-act="natupd">${PLAYB?'Open Google Play':'Check for update'}</button></div>`:''}
 /* ---- v8.9: automatic sleep, widget, app lock, encrypted Drive backup ---- */
 var hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
@@ -4714,6 +4718,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.4','2026-12-16','Clearer privacy',['A new, fuller privacy policy lists everything that ever leaves your phone, in all seven languages. Find it in Me › Your data and privacy.','A consumer health data notice for Washington, Nevada and Connecticut: your health data stays on your device and is never sold or shared.','Lab results and blood pressure use plainer words, like “Above the usual range”, instead of medical terms.','Getting ready for Google Play: the Play version will get its updates from the Play Store.']],
  ['14.3','2026-12-16','Height and typing fixes',['Setup: typing your height in feet and inches now saves the right height. Before, 5 ft 6 in could turn into 10 ft and give you far too many calories. If your calories looked high, check your height in Me › Goals and calories.','Me › Goals and calories: tapping the next box after typing keeps the keyboard up and your cursor in that box.','Portuguese: the Add button in Add food no longer gets squeezed next to Scan barcode.']],
  ['14.2','2026-12-16','Honest about translations',['Settings now says when a language was translated by AI and hasn’t been checked by a native speaker yet.','A new Report a translation button (and a Translation choice in feedback) lets you tell us what reads oddly and what it should say.','The first language screen mentions it too.']],
  ['14.1','2026-12-16','Routine names in your language',['Built-in workout routine names now show in your language everywhere: the Home workout card, the routine name on your plan, and the Different routine list with its exercises. Routines you made and named yourself keep your own name.']],
@@ -5451,7 +5456,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.3',APP_NOTE='Height and typing fixes';
+var APP_VER='14.4',APP_NOTE='Clearer privacy';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7037,7 +7042,7 @@ var PRIV=[
  ['hub','👟','Steps and imported health data','Steps, heart rate and data from your phone or other apps',()=>Object.keys((st.hub||{}).steps||{}).length,o=>({hub:o.hub}),()=>{st.hub={steps:{},hr:{},src:{}}}],
  ['meals','🍳','Meal plans, recipes and groceries','Your plans, own recipes, grocery list, pantry and receipts',()=>(st.recipes||[]).length+Object.keys(st.mealPlan||{}).length+(st.grocery||[]).length,o=>({mealPlan:o.mealPlan,recipes:o.recipes,grocery:o.grocery,receipts:o.receipts,meals:o.meals}),()=>{st.mealPlan={};st.recipes=[];st.grocery=[];st.receipts=[];st.meals=[]}],
  ['garden','🌱','Garden, badges and goals','Garden items, badge history, goals with dates',()=>(st.settings.badgeLog||[]).length+goals2().length,o=>({garden:o.garden,goals2:o.goals2,badgeLog:o.settings&&o.settings.badgeLog}),()=>{st.garden={};st.goals2=[];st.settings.badgeLog=[];st.settings.badgesGot=[]}]];
-function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one) is sent to Open Food Facts (a free public database). Nothing about you.'],['🔄','App updates','The app checks GitHub for a newer version. Only the app version.']];
+function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one) is sent to Open Food Facts (a free public database). Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
  if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last 3 months used in Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
@@ -7048,7 +7053,10 @@ function privHTML(){const S=st.settings,kb=(()=>{try{let n=0;for(let i=0;i<local
  <div class="privrow"><span class="pe" aria-hidden="true">📷</span><span class="pt"><b>Photos</b><span class="lab">Progress photos and exercise pictures, kept on this device</span></span><span class="pb"><button class="ghost del" data-act="privphoto">Delete</button></span></div>
  <div class="lab priv-h">What leaves this device</div>${privOut().map(([e,t,d])=>`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${esc(d)}</span></span></div>`).join('')}
  <div class="row" style="gap:8px;margin-top:10px"><button data-act="privall">Export everything</button><button class="ghost del" data-act="privwipe">Delete everything</button></div>
- <p class="lab" style="margin:8px 0 0">Deleting can be undone right away with the Undo button that appears. Back up first if you’re unsure.</p></div>`}
+ <p class="lab" style="margin:8px 0 0">Deleting can be undone right away with the Undo button that appears. Back up first if you’re unsure.</p>
+ <p class="lab" style="margin:8px 0 0"><a href="${privPage('privacy')}" target="_blank" rel="noopener">Full privacy policy</a> · <a href="${privPage('health-data')}" target="_blank" rel="noopener">Consumer health data notice</a></p></div>`}
+// 14.4: the public privacy pages (built by tools/privacy/build.py), in the app's language
+function privPage(n){const c=typeof I18L!=='undefined'&&I18L&&I18L!=='en'&&'es pt fr de zh ja'.split(' ').includes(I18L)?'-'+I18L:'';return n+c+'.html'}
 function privSave(name,obj){const data=JSON.stringify(obj,null,1);if(typeof NATIVE!=='undefined'&&NATIVE){nat('Filesystem','writeFile',{path:name,data,directory:'CACHE',encoding:'utf8'}).then(w=>nat('Share','share',{title:name,url:w.uri})).catch(()=>toast('Couldn’t export'));return}
  const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Saved '+name)}
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=priv]');if(!b)return;const a=b.dataset.act,P=PRIV.find(x=>x[0]===b.dataset.k);

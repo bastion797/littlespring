@@ -3,6 +3,10 @@
 const NATIVE=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
 const nat=(p,m,o)=>Capacitor.nativePromise(p,m,o||{});
 const NS={steps:null,info:null,upd:null,notif:null,nCount:0};
+// 14.4: the Google Play build adds "LittlespringPlay" to its user agent (.github/workflows/android-play.yml). Play only allows
+// updates through Play, so that build never looks for, offers or downloads app files; the GitHub APK keeps its own updater.
+const PLAYB=NATIVE&&/LittlespringPlay/.test(navigator.userAgent||'');if(PLAYB)NS.upd=false;
+const PLAYURL='https://play.google.com/store/apps/details?id=app.littlespring';
 
 /* ---------- steps from the phone's step sensor ---------- */
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
@@ -51,13 +55,13 @@ function natNotifHTML(){if(!NATIVE)return'';const on=natOn()&&NS.notif==='grante
  ${on?`<label class="row lab" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="natStretch" ${st.settings.natStretch?'checked':''} style="width:22px;min-height:22px"> Daily stretch reminder at ${esc(fmtHM(st.settings.remSt||'15:00'))}</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="windOn" ${st.settings.windOn!==false?'checked':''} style="width:22px;min-height:22px"> Wind-down reminder</label><label class="row lab" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-natset="notifHide" ${st.settings.notifHide!==false?'checked':''} style="width:22px;min-height:22px"> Keep reminders off the lock screen (they show once you unlock)</label>`:''}</div>`}
 
 /* ---------- app updates from GitHub releases ---------- */
-async function natCheckUpdate(manual,quiet){if(!NATIVE)return;try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
+async function natCheckUpdate(manual,quiet){if(!NATIVE)return;if(PLAYB){NS.upd=false;if(manual&&!quiet)toast('Updates come through Google Play');return}try{NS.info=NS.info||await nat('App','getInfo');const last=+st.settings.updChk||0;if(!manual&&Date.now()-last<6*36e5&&NS.upd==null)return;
   const r=await fetch('https://api.github.com/repos/bastion797/littlespring/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;const j=await r.json();
   const b=+(String(j.tag_name||'').match(/android-(\d+)/)||[])[1]||0,a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));st.settings.updChk=Date.now();save();
   NS.upd=b>(+NS.info.build||0)&&a?{b,url:a.browser_download_url}:false;if(NS.upd&&tab==='home')render();
   // a new app build on its own also brings up the Update bar (12.93), not just the card on Home
   if(NS.upd&&!manual){const u=$('#upd');if(u&&u.hidden){const T=x=>typeof t==='function'?t(x):x,sm=u.querySelector('small');if(sm)sm.textContent=T('A new Android app is ready');u.hidden=false;$('#updB').onclick=()=>{u.hidden=true;updWithApp(null)}}}if(manual&&!quiet)toast(NS.upd?'App update available':'You have the latest app')}catch(e){if(manual&&!quiet)toast('Couldn’t check for updates')}}
-function natUpdHTML(){if(!NATIVE||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
+function natUpdHTML(){if(!NATIVE||PLAYB||!NS.upd)return'';return`<div class="card" style="border:2px solid var(--acc)"><b>⬇️ App update ready</b><p class="lab" style="margin:4px 0 8px">Build ${NS.upd.b} of the Littlespring app is available (you have ${esc(NS.info&&NS.info.build||'?')}). Download it, then open the file to install. Your data stays.</p><button class="pri" data-act="natupd">Download update</button></div>`}
 function natAboutHTML(){if(!NATIVE)return'';const v=NS.info?String(NS.info.version||''):'';return`<p class="lab" style="margin:8px 0 0">Android app ${esc(v)}${NS.info&&NS.info.build&&!v.includes('build')?' (build '+esc(NS.info.build)+')':''}</p>`}
 
 V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
@@ -65,7 +69,7 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='natnon'){natAskNotif();return}
  if(a==='natnoff'){st.settings.natNotif=false;save();natReminders(true).then(()=>render());return}
  if(a==='natautowalk'){const on=b.checked;st.settings.autoWalk=on;save();nat('LSSteps','setAutoWalk',{on}).then(w=>{NS.walkOn=!!(w&&w.on);toast(on?'Walks will be logged automatically':'Automatic walks off')}).catch(e=>toast(String(e&&e.message||e)));return}
- if(a==='natupd'){if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/littlespring/releases/latest','_blank');return}
+ if(a==='natupd'){if(PLAYB){window.open(PLAYURL,'_blank');return}if(!NS.upd){b.disabled=true;await natCheckUpdate(true);b.disabled=false}if(NS.upd){toast('Downloading build '+NS.upd.b+'. Open the download to install it.');location.href=NS.upd.url}else window.open('https://github.com/bastion797/littlespring/releases/latest','_blank');return}
  });
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='lockgrace'){const ms=+t.value,old=(NS.lock&&NS.lock.grace)??30000;nat('LSExtras','setLockGrace',{ms}).then(r=>{const g=Number(r&&r.grace!=null?r.grace:ms);NS.lock={...(NS.lock||{}),grace:g};st.settings.lockGrace=g;save();toast(g===ms?'🔒 Saved: '+(LOCKN[g]||t.options[t.selectedIndex].text):'This Android app version couldn’t save that. Install the latest update (build 21), then try again.');render();nat('LSExtras','getLock').then(x=>{if(x){NS.lock={...NS.lock,...x,grace:Number(x.grace??g)};render()}}).catch(()=>{})}).catch(e=>{t.value=old;toast(/not implemented/i.test(String(e&&e.message||e))?'Update the app to change this (build 19).':'Not changed')});return}if(t.dataset&&t.dataset.natset){st.settings[t.dataset.natset]=t.checked;save();natReminders()}});
 if(NATIVE){document.documentElement.classList.add('native');
@@ -75,7 +79,7 @@ if(NATIVE){document.documentElement.classList.add('native');
 
 const hasPl=n=>{try{return !!(window.Capacitor&&(Capacitor.isPluginAvailable?Capacitor.isPluginAvailable(n):Capacitor.PluginHeaders&&Capacitor.PluginHeaders.some(h=>h.name===n)))}catch(e){return false}};
 const XOK=()=>NATIVE&&hasPl('LSExtras');
-function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs a newer Android app${NS.info&&NS.info.build?` (you have build ${esc(NS.info.build)})`:''}. Tap below, install the update, then open the app again.</p><button class="pri" data-act="natupd">Check for update</button></div>`:''}
+function natOldHTML(t){return NATIVE&&!XOK()?`<div class="card"><b>${t}</b><p class="lab" style="margin:4px 0 8px">This needs a newer Android app${NS.info&&NS.info.build?` (you have build ${esc(NS.info.build)})`:''}. ${PLAYB?'Update Littlespring in Google Play, then open the app again.':'Tap below, install the update, then open the app again.'}</p><button class="pri" data-act="natupd">${PLAYB?'Open Google Play':'Check for update'}</button></div>`:''}
 /* ---- v8.9: automatic sleep, widget, app lock, encrypted Drive backup ---- */
 const hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;

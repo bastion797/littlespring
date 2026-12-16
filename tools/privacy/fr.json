@@ -1,0 +1,95 @@
+{
+"ui": {
+ "langs": "Lire en",
+ "ai_note": "Cette page a été traduite de l’anglais par une IA et n’a pas encore été relue par une personne de langue maternelle française. Si quelque chose ici diffère de la version anglaise, c’est la version anglaise qui s’applique.",
+ "privacy_title": "Politique de confidentialité de Littlespring",
+ "health_title": "Avis de Littlespring sur les données de santé des consommateurs",
+ "updated": "En vigueur le 16 décembre 2026",
+ "contact_soon": "Une adresse e-mail de contact sera ajoutée ici avant le lancement de Littlespring sur Google Play. D’ici là, utilise « Envoyer un avis » sur la page Aide de l’app, ou touche Dewey.",
+ "to_privacy": "Retour à la politique de confidentialité",
+ "to_health": "Avis sur les données de santé des consommateurs"
+},
+"privacy": [
+ ["p", "Littlespring est une app de bien-être personnel pour le sport, l’alimentation, le sommeil, l’humeur et les habitudes. Elle est conçue pour que tes données de santé restent sur tes propres appareils. Il n’y a pas de compte Littlespring et aucun serveur Littlespring ne reçoit tes données. Il n’y a ni publicité, ni outil d’analyse, ni traceur, et tes données ne sont jamais vendues ni partagées."],
+ ["h2", "Qui fait Littlespring"],
+ ["p", "Littlespring est créée par un développeur indépendant. Sur Google Play, elle sera publiée par une petite entreprise (une LLC) ; son nom sera ajouté ici avant le lancement. Dans cette politique, « nous » désigne ce développeur et cette entreprise."],
+ ["p", "{contact}"],
+ ["h2", "Ce qui reste sur ton appareil"],
+ ["p", "Tout ce que tu notes reste dans le stockage propre de l’app sur ton appareil : séances, alimentation, poids et mensurations, sommeil, humeur, notes de journal et de gratitude, suivi du cycle, médicaments, constantes et résultats d’analyses, symptômes, habitudes, menus et recettes, photos, ainsi que ton jardin et tes badges. Nous ne les recevons jamais."],
+ ["ul", [
+  "Dans l’app Android, tout ce que l’app enregistre est chiffré (AES-256) avec une clé conservée dans le Keystore sécurisé d’Android.",
+  "La sauvegarde automatique dans le cloud d’Android est désactivée pour Littlespring, donc tes données ne sont pas copiées chez Google de cette façon.",
+  "Les dossiers médicaux (comptes rendus de consultation, examens d’imagerie, ordonnances) ont un deuxième verrou : ils sont chiffrés avec ton propre code. « Lire ce dossier » extrait les valeurs d’analyses d’un fichier directement sur ton appareil ; rien n’est envoyé."
+ ]],
+ ["h2", "Health Connect (Android)"],
+ ["p", "Si tu l’actives, Littlespring <b>lit</b> ces données depuis Health Connect : pas, distance, calories actives brûlées, séances d’exercice, fréquence cardiaque, fréquence cardiaque au repos, poids, sommeil et tension artérielle. La distance et les calories actives viennent avec tes séances. Littlespring les utilise uniquement pour les afficher dans l’app et pour tes propres objectifs et suggestions."],
+ ["p", "Littlespring n’écrit jamais dans Health Connect, n’envoie jamais ces données ni à nous ni à personne d’autre, et ne les utilise jamais pour de la publicité. La seule façon dont elles quittent ton appareil, c’est à l’intérieur de ta propre synchronisation chiffrée, si tu la configures. Tu peux couper l’accès à tout moment dans les réglages de Health Connect ou dans l’app (Centre › Health Connect)."],
+ ["h2", "Capteurs du téléphone"],
+ ["ul", [
+  "<b>Mouvement</b> : compte les pas et repère les marches. Reste sur ton appareil.",
+  "<b>Position (GPS)</b> : uniquement pendant que tu suis une marche, pour mesurer la distance. Reste sur ton appareil. Littlespring ne demande jamais ta position en arrière-plan.",
+  "<b>Micro</b> : pour noter tes repas à la voix et pour le mode nuit. Les extraits de ronflement sont enregistrés uniquement sur ton appareil.",
+  "<b>Appareil photo</b> : pour scanner des codes-barres et pour les photos que tu prends. Les photos restent sur ton appareil."
+ ]],
+ ["h2", "Ce qui quitte ton appareil, et quand"],
+ ["p", "Seulement ceci, et seulement quand tu utilises la fonction :"],
+ ["ul", [
+  "<b>Recherche d’aliments et codes-barres</b> : les mots que tu cherches, le numéro du code-barres et le magasin si tu en choisis un sont envoyés à Open Food Facts, une base de données alimentaire publique et gratuite. Rien sur toi n’est envoyé.",
+  "<b>Météo</b> (uniquement avec « Suivre ma météo » activé) : ta position, arrondie à environ 10 km, est envoyée à Open-Meteo pour les prévisions, environ une fois par heure. Désactive-la dans le jardin.",
+  "<b>Voix</b> : « Voix privée » transforme la parole en texte sur ton téléphone, donc rien de ce que tu dis ne le quitte. Si ton téléphone ne peut pas le faire, la voix reste désactivée, sauf si tu actives la voix en ligne dans Réglages. Dans ce cas, c’est le service vocal de ton téléphone (Google sur Android) ou ton navigateur qui s’en charge.",
+  "<b>Synchronisation</b> (facultative) : tes données sont chiffrées sur ton appareil avec ta phrase secrète (AES-256) avant d’être enregistrées dans un dépôt GitHub privé qui t’appartient. GitHub et nous ne voyons jamais que des données brouillées.",
+  "<b>Sauvegardes</b> : les fichiers de sauvegarde que tu enregistres t’appartiennent. Sur Android, tu peux choisir un dossier (par exemple Google Drive) pour une sauvegarde automatique, chiffrée pour que seule ta phrase secrète puisse l’ouvrir.",
+  "<b>Cartes d’ami</b> (facultatives) : une petite carte que tu choisis de partager, par exemple avec ton jardin, tes séries, tes chiffres d’activité, ton sommeil et ton humeur. Tu la partages sous forme de lien ou de code QR. Avec la mise à jour automatique activée (nécessite la synchronisation), la carte est conservée chiffrée dans un gist GitHub secret créé avec ton jeton de synchronisation ; les amis qui ont ton lien ou ton code QR peuvent la lire.",
+  "<b>Avis</b> : rien n’est envoyé si tu ne l’envoies pas. « Envoyer en privé » ouvre le menu de partage de ton téléphone, en général pour nous écrire un e-mail. « Publier sur GitHub » crée un signalement public. La version de l’app et les détails de l’appareil ne sont ajoutés que si tu l’autorises. Merci de ne pas montrer de détails de santé sur les captures d’écran. Nous ne gardons les e-mails d’avis que le temps nécessaire pour traiter le signalement.",
+  "<b>Chargement de l’app et mises à jour</b> : les pages de Littlespring sont servies par GitHub Pages, qui conserve des journaux de serveur standard (adresse IP, type de navigateur), comme n’importe quel site web. L’app Android téléchargée depuis GitHub demande aussi à GitHub s’il existe une version plus récente. La version Google Play reçoit ses mises à jour uniquement via Google Play.",
+  "<b>Liens que tu ouvres</b> : les vidéos d’exercices (YouTube), les rappels d’agenda (Google Calendar), les cartes et les pages de restaurants ouvrent ces sites, qui ont leurs propres politiques de confidentialité."
+ ]],
+ ["h2", "Ce que nous ne faisons pas"],
+ ["p", "Pas de compte, pas de publicité, pas d’outil d’analyse, pas de suivi, pas de profilage, et aucune vente ni aucun partage de tes données. Aucun ciblage selon l’âge ou la position. Nous ne recevons pas tes données de santé, donc nous ne pouvons ni les perdre, ni les vendre, ni les transmettre."],
+ ["h2", "Tes choix et tes droits"],
+ ["ul", [
+  "Consulte, exporte ou supprime chaque type de données dans l’app : Moi › Tes données et ta vie privée. Tu peux aussi tout supprimer d’un coup.",
+  "Désinstaller l’app ou effacer ses données efface ce qui se trouve sur cet appareil. Fais d’abord une sauvegarde si tu veux les garder.",
+  "Nous n’avons aucune copie de tes données, donc il n’y a rien de notre côté à consulter ou à supprimer, sauf les avis que tu nous as envoyés. Contacte-nous pour cela.",
+  "Ces droits s’appliquent où que tu vives, y compris en vertu du RGPD, du RGPD britannique (UK GDPR) et des lois sur la vie privée des États américains. Pour les avis que tu nous envoies, l’entreprise nommée plus haut en est responsable (le « responsable du traitement »)."
+ ]],
+ ["h2", "Réservé aux adultes"],
+ ["p", "Littlespring est destinée aux adultes de 18 ans et plus. Elle n’est pas faite pour les enfants, et nous ne recevons pas sciemment d’informations de personnes de moins de 18 ans."],
+ ["h2", "Pas un avis médical"],
+ ["p", "Littlespring sert au bien-être général. Ce n’est pas un dispositif médical et elle ne diagnostique, ne traite, ne guérit ni ne prévient aucune maladie ou affection. Parle à un médecin pour toute question médicale."],
+ ["h2", "Données de santé des consommateurs"],
+ ["p", "Les habitants de Washington, du Nevada et du Connecticut ont des droits supplémentaires sur les données de santé. Notre avis explique ce que Littlespring traite et comment : {health_link}."],
+ ["h2", "Modifications de cette politique"],
+ ["p", "Si cette politique change, les Nouveautés de l’app l’indiqueront, et la date en haut de cette page changera."]
+],
+"health": [
+ ["p", "Cet avis s’adresse aux habitants de Washington (My Health My Data Act), du Nevada et du Connecticut, et à toute autre personne qui veut les détails. Il porte sur les « données de santé des consommateurs » : les informations sur ta santé physique ou mentale."],
+ ["h2", "En bref"],
+ ["p", "Les informations de santé que tu saisis dans Littlespring restent sur ton appareil. Nous ne les recevons pas, ne les vendons pas, ne les partageons pas et ne les utilisons pas pour de la publicité."],
+ ["h2", "Données de santé que Littlespring traite"],
+ ["ul", [
+  "Séances, pas, marches, fréquence cardiaque et données d’exercice",
+  "Aliments, boissons et nutriments",
+  "Poids, mensurations et photos de progression",
+  "Sommeil, mode nuit et extraits de ronflement",
+  "Humeur, journal, gratitude et méditation",
+  "Suivi du cycle",
+  "Médicaments, constantes (comme la tension artérielle), résultats d’analyses, symptômes, bilans de santé et dossiers médicaux",
+  "Données Health Connect, si tu l’actives (en lecture seule)"
+ ]],
+ ["h2", "D’où elles viennent"],
+ ["p", "De toi, des capteurs de ton téléphone (mouvement, position pendant une marche suivie, micro, appareil photo), et de Health Connect si tu l’autorises."],
+ ["h2", "Pourquoi elles sont utilisées"],
+ ["p", "Uniquement pour te les montrer, suivre tes objectifs, et te donner des suggestions et des rappels dans l’app. Tout cela se passe sur ton appareil."],
+ ["h2", "Avec qui elles sont partagées"],
+ ["p", "Personne. Littlespring ne vend ni ne partage de données de santé des consommateurs, et nous n’utilisons pas de géorepérage. Voici les seuls cas où quelque chose quitte ton appareil, tous selon ton choix :"],
+ ["ul", [
+  "Les mots de recherche d’aliments et les codes-barres sont envoyés à Open Food Facts. Ils ne sont pas liés à toi.",
+  "La synchronisation chiffrée, les sauvegardes et les cartes d’ami que tu configures. Elles sont chiffrées sur ton appareil, donc ni GitHub, ni Google Drive, ni nous ne pouvons les lire. Tes amis peuvent lire la carte que tu partages avec eux.",
+  "Les avis que tu choisis de nous envoyer."
+ ]],
+ ["h2", "Tes droits"],
+ ["p", "Tu peux consulter, exporter et supprimer tes données de santé à tout moment dans l’app (Moi › Tes données et ta vie privée), et couper l’accès de Health Connect dans ses réglages. Comme nous n’avons aucune copie, nous n’avons rien à supprimer, sauf les avis que tu nous as envoyés ; demande-le-nous et nous le ferons. Tu peux retirer ton consentement en désactivant une fonction ou en supprimant ses données. Si nous refusons un jour une demande, tu peux faire appel en nous répondant, et si tu es dans l’État de Washington, tu peux aussi contacter le procureur général de l’État de Washington (Washington State Attorney General)."],
+ ["p", "{contact}"]
+]
+}

@@ -1,0 +1,95 @@
+{
+"ui": {
+ "langs": "Read this in",
+ "ai_note": "",
+ "privacy_title": "Littlespring privacy policy",
+ "health_title": "Littlespring consumer health data notice",
+ "updated": "Effective December 16, 2026",
+ "contact_soon": "A contact email will be added here before Littlespring launches on Google Play. Until then, use “Send feedback” on the app’s Help page, or tap Dewey.",
+ "to_privacy": "Back to the privacy policy",
+ "to_health": "Consumer health data notice"
+},
+"privacy": [
+ ["p", "Littlespring is a personal wellness app for workouts, food, sleep, mood and habits. It's built so your health data stays on your own devices. There's no Littlespring account and no Littlespring server that receives your data. There are no ads, no analytics and no trackers, and your data is never sold or shared."],
+ ["h2", "Who makes Littlespring"],
+ ["p", "Littlespring is made by an independent developer. On Google Play it will be published by a small company (an LLC); its name will be added here before launch. In this policy, “we” means that developer and company."],
+ ["p", "{contact}"],
+ ["h2", "What stays on your device"],
+ ["p", "Everything you log stays in the app's own storage on your device: workouts, food, weight and body measurements, sleep, mood, journal and gratitude notes, cycle tracking, medicines, vitals and lab results, symptoms, habits, meal plans and recipes, photos, and your garden and badges. We never receive it."],
+ ["ul", [
+  "In the Android app, everything the app saves is encrypted (AES-256) with a key kept in Android's secure Keystore.",
+  "Android's automatic cloud backup is turned off for Littlespring, so your data isn't copied to Google that way.",
+  "Medical records (visit summaries, scans, prescriptions) get a second lock: they're encrypted with your own passcode. “Read this record” pulls lab values out of a file right on your device; nothing is uploaded."
+ ]],
+ ["h2", "Health Connect (Android)"],
+ ["p", "If you turn it on, Littlespring <b>reads</b> these from Health Connect: steps, distance, active calories burned, exercise sessions, heart rate, resting heart rate, weight, sleep and blood pressure. Distance and active calories come with your workouts. Littlespring uses them only to show them in the app and for your own goals and suggestions."],
+ ["p", "Littlespring never writes to Health Connect, never sends this data to us or anyone else, and never uses it for advertising. The only way it leaves your device is inside your own encrypted sync, if you set that up. You can stop access at any time in Health Connect's settings or in the app (Hub › Health Connect)."],
+ ["h2", "Phone sensors"],
+ ["ul", [
+  "<b>Motion</b>: counts steps and notices walks. Stays on your device.",
+  "<b>Location (GPS)</b>: only while you track a walk, to measure the distance. Stays on your device. Littlespring never asks for location in the background.",
+  "<b>Microphone</b>: for voice food logging and night mode. Snore clips are saved on your device only.",
+  "<b>Camera</b>: for barcode scans and photos you take. Photos stay on your device."
+ ]],
+ ["h2", "What leaves your device, and when"],
+ ["p", "Only these, and only when you use the feature:"],
+ ["ul", [
+  "<b>Food search and barcodes</b>: the words you search, the barcode number, and the store if you pick one, go to Open Food Facts, a free public food database. Nothing about you is sent.",
+  "<b>Weather</b> (only with “Match my weather” on): your location, rounded to about 10 km, goes to Open-Meteo for the forecast, about once an hour. Turn it off in the garden.",
+  "<b>Voice</b>: “Private voice” turns speech into text on your phone, so nothing you say leaves it. If your phone can't do that, voice stays off unless you turn on online voice in Settings. Then your phone's speech service (Google on Android) or your browser handles it.",
+  "<b>Sync</b> (optional): your data is encrypted on your device with your passphrase (AES-256) before it's saved to a private GitHub repository that you own. GitHub and we only ever see scrambled data.",
+  "<b>Backups</b>: backup files you save are yours. On Android you can pick a folder (for example Google Drive) for an automatic backup, encrypted so only your passphrase opens it.",
+  "<b>Friend cards</b> (optional): a small card you choose to share, such as your garden, streaks, activity numbers, sleep and mood. You share it as a link or QR code. With auto-update on (needs sync), the card is kept encrypted in a secret GitHub gist made with your sync token; friends who have your link or QR code can read it.",
+  "<b>Feedback</b>: nothing is sent unless you send it. “Send privately” opens your phone's share menu, usually to email us. “Post on GitHub” makes a public report. App version and device details are added only if you allow it. Please leave health details out of screenshots. We keep feedback emails only as long as we need them to deal with the report.",
+  "<b>Loading the app and updates</b>: Littlespring's pages are served by GitHub Pages, which keeps standard server logs (IP address, browser type), like any website. The Android app downloaded from GitHub also asks GitHub whether there's a newer version. The Google Play version gets its updates through Google Play only.",
+  "<b>Links you open</b>: exercise videos (YouTube), calendar reminders (Google Calendar), maps and restaurant pages open those sites, which have their own privacy policies."
+ ]],
+ ["h2", "What we don't do"],
+ ["p", "No accounts, ads, analytics, tracking, profiling, or selling or sharing of your data. No targeting by age or location. We don't receive your health data, so we can't lose it, sell it or hand it over."],
+ ["h2", "Your choices and rights"],
+ ["ul", [
+  "See, export or delete each kind of data in the app: Me › Your data and privacy. You can also delete everything at once.",
+  "Uninstalling the app or clearing its data erases what's on that device. Make a backup first if you want to keep it.",
+  "We hold no copy of your data, so there's nothing on our side to look up or delete, except feedback you sent us. Contact us for that.",
+  "These rights apply wherever you live, including under the GDPR, the UK GDPR and US state privacy laws. For feedback you send us, the company named above is responsible for it (the “controller”)."
+ ]],
+ ["h2", "Adults only"],
+ ["p", "Littlespring is for adults 18 and over. It isn't made for children, and we don't knowingly receive information from anyone under 18."],
+ ["h2", "Not medical advice"],
+ ["p", "Littlespring is for general wellness. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Talk to a doctor about medical questions."],
+ ["h2", "Consumer health data"],
+ ["p", "People in Washington, Nevada and Connecticut have extra rights over health data. Our notice explains what Littlespring handles and how: {health_link}."],
+ ["h2", "Changes to this policy"],
+ ["p", "If this policy changes, the app's What's new will say so, and the date at the top of this page will change."]
+],
+"health": [
+ ["p", "This notice is for people in Washington (My Health My Data Act), Nevada and Connecticut, and anyone else who wants the details. It covers “consumer health data”: information about your physical or mental health."],
+ ["h2", "The short version"],
+ ["p", "The health information you put into Littlespring stays on your device. We don't receive it, sell it, share it or use it for ads."],
+ ["h2", "Health data Littlespring handles"],
+ ["ul", [
+  "Workouts, steps, walks, heart rate and exercise data",
+  "Food, drinks and nutrients",
+  "Weight, body measurements and progress photos",
+  "Sleep, night mode and snore clips",
+  "Mood, journal, gratitude and meditation",
+  "Cycle tracking",
+  "Medicines, vitals (such as blood pressure), lab results, symptoms, check-ups and medical records",
+  "Health Connect data, if you turn it on (read only)"
+ ]],
+ ["h2", "Where it comes from"],
+ ["p", "From you, from your phone's sensors (motion, location during a tracked walk, microphone, camera), and from Health Connect if you allow it."],
+ ["h2", "Why it's used"],
+ ["p", "Only to show it to you, track your goals, and give you suggestions and reminders inside the app. All of this happens on your device."],
+ ["h2", "Who it's shared with"],
+ ["p", "No one. Littlespring doesn't sell or share consumer health data, and we don't use geofencing. These are the only times anything leaves your device, all of them your choice:"],
+ ["ul", [
+  "Food search words and barcodes go to Open Food Facts. They aren't linked to you.",
+  "Encrypted sync, backups and friend cards that you set up. They're encrypted on your device, so GitHub, Google Drive and we can't read them. Friends can read the card you share with them.",
+  "Feedback you choose to send us."
+ ]],
+ ["h2", "Your rights"],
+ ["p", "You can see, export and delete your health data at any time in the app (Me › Your data and privacy), and stop Health Connect access in its settings. Since we hold no copy, there's nothing for us to delete except feedback you've sent; ask us and we will. You can withdraw consent by turning a feature off or deleting its data. If we ever turn down a request, you can appeal by replying to us, and if you're in Washington you can also contact the Washington State Attorney General."],
+ ["p", "{contact}"]
+]
+}

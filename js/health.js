@@ -10,14 +10,14 @@ const LABS=[['chol','Total cholesterol','mg/dL',v=>v<200?['Desirable','ok']:v<24
  ['ldl','LDL cholesterol','mg/dL',v=>v<100?['Optimal','ok']:v<130?['Near optimal','ok']:v<160?['Borderline high','mid']:['High','bad'],'Under 100'],
  ['hdl','HDL cholesterol','mg/dL',v=>v>=60?['Protective','ok']:v>=40?['OK','ok']:['Low','mid'],'40 or higher (60+ is best)'],
  ['trig','Triglycerides','mg/dL',v=>v<150?['Normal','ok']:v<200?['Borderline high','mid']:['High','bad'],'Under 150'],
- ['a1c','A1C','%',v=>v<5.7?['Normal','ok']:v<6.5?['Prediabetes range','mid']:['Diabetes range','bad'],'Under 5.7'],
- ['glu','Fasting glucose','mg/dL',v=>v<70?['Low','mid']:v<100?['Normal','ok']:v<126?['Prediabetes range','mid']:['High','bad'],'70 to 99'],
+ ['a1c','A1C','%',v=>v<5.7?['Normal','ok']:v<6.5?['Above the usual range','mid']:['Well above the usual range','bad'],'Under 5.7'],
+ ['glu','Fasting glucose','mg/dL',v=>v<70?['Low','mid']:v<100?['Normal','ok']:v<126?['Above the usual range','mid']:['Well above the usual range','bad'],'70 to 99'],
  ['vitd','Vitamin D','ng/mL',v=>v<20?['Low','bad']:v<30?['Insufficient','mid']:v<=100?['Sufficient','ok']:['High','mid'],'30 to 100'],
  ['tsh','TSH (thyroid)','mIU/L',v=>v<0.4?['Low','mid']:v<=4?['Normal','ok']:['High','mid'],'About 0.4 to 4'],
  ['ferr','Ferritin (iron stores)','ng/mL',v=>v<20?['Low','mid']:v<=300?['Normal','ok']:['High','mid'],'About 20 to 300'],
  ['b12','Vitamin B12','pg/mL',v=>v<200?['Low','bad']:v<300?['Borderline','mid']:['Normal','ok'],'Over 300']];
 const LABN=Object.fromEntries(LABS.map(l=>[l[0],l]));
-function bpCat(s,d){if(s>180||d>120)return['Very high: get medical help now','bad'];if(s>=140||d>=90)return['High (stage 2)','bad'];if(s>=130||d>=80)return['High (stage 1)','mid'];if(s>=120)return['Elevated','mid'];if(s<90||d<60)return['Low','mid'];return['Normal','ok']}
+function bpCat(s,d){if(s>180||d>120)return['Much higher than usual. If you feel unwell, get care now','bad'];if(s>=140||d>=90)return['Well above the usual range','bad'];if(s>=130||d>=80)return['Above the usual range','mid'];if(s>=120)return['A little above the usual range','mid'];if(s<90||d<60)return['Low','mid'];return['Normal','ok']}
 const tone=t=>t==='ok'?'var(--ok)':t==='mid'?'light-dark(#B45309,#F59E0B)':'var(--warn)';
 const pill=([l,t])=>`<span class="pill" style="background:transparent;border:1px solid ${tone(t)};color:${tone(t)}">${esc(l)}</span>`;
 let labPick='chol';
@@ -69,7 +69,7 @@ function chkStatus(c){if(c.skip)return{t:'Not tracking',tone:'mut',due:null};
 function ageScreens(){const a=+prof().age||0,sex=prof().sex;if(!a)return['Add your age in Me → Goals and calories to see screenings for your age.'];const L=['Blood pressure check at least once a year.'];
  if(a>=20)L.push('Cholesterol test every 4 to 6 years, more often if it was high.');if(a>=35)L.push('Diabetes screening (A1C or fasting glucose) every 3 years, especially if you are overweight.');
  if(a>=45)L.push('Colon cancer screening starting at 45.');if(sex==='f'&&a>=21)L.push('Cervical cancer screening every 3 to 5 years.');if(sex==='f'&&a>=40)L.push('Mammogram every 1 to 2 years from 40.');
- if(sex!=='f'&&a>=55)L.push('Ask about prostate cancer screening from 55.');if(a>=50)L.push('Shingles vaccine from 50.');L.push('Tetanus booster every 10 years.');return L}
+ if(sex!=='f'&&a>=55)L.push('Ask about prostate cancer screening from 55.');if(a>=50)L.push('Shingles vaccine from 50.');L.push('Tetanus booster every 10 years.');L.push('These are general US guidelines (USPSTF and CDC). Ask your doctor what fits you.');return L}
 function gcalOnce(title,details,date,time){const[h,m]=(time||'09:00').split(':').map(Number),d=new Date(date+'T12:00');d.setHours(h,m,0,0);const p=n=>String(n).padStart(2,'0'),f=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00',e=new Date(d.getTime()+30*6e4);
  let tz='America/New_York';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(_){}return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(details)+'&dates='+f(d)+'/'+f(e)+'&ctz='+encodeURIComponent(tz)}
 let medForm=null,ecEdit=false;
