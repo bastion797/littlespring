@@ -4240,6 +4240,7 @@ var HELP=[
   ['Chain restaurants and grocery brands','Eat → Food log → Add food, then search, like “Big Mac” or “Trader Joe’s”.',{p:'food',say:'Search a dish or product with its brand. 70 chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.'}],
   ['Good-morning screen','Body → Sleep → Smart alarm and snoring → Start night mode.',{p:'body',say:'When the smart alarm rings and you open Littlespring, a good-morning screen shows. Tap I’m up to stop the alarm. Snooze is in the notification.'}],
   ['Credits and data sources','Me → About → Credits and data sources.',{p:'me',say:'Where Littlespring’s food data, weather, sounds, fonts and code come from, with their licenses.'}],
+  ['Anonymous usage counts','Me → Your data and privacy → Help improve Littlespring.',{p:'me',say:'Off unless you turn it on. When on, the app adds 1 to a few public tallies once a day: that it was opened, the kind of device, its language and which areas you opened. Never any health data or anything that identifies you.'}],
   ['Tip jar','Me → About and sharing → Tip jar.',{p:'me',say:'Littlespring is free. If you’d like to support it, you can leave an optional tip. It unlocks nothing and changes nothing in the app. If you don’t see the tip jar yet, tips aren’t open yet.'}],
   ['US grocery products','Eat → Food log → type a brand or product.',{p:'food',sel:'#fdq',say:'Type a brand or product, like <b>fairlife milk</b>. Matches from the USDA list of US grocery products show under your results, and barcode scans use it too.'}],
   ['Search one store','Eat → Food log → Add food → type a food → Store → Search packaged foods online.',{p:'food',say:'Pick a store like Trader Joe’s, Costco or Walmart to see only products sold there. Your choice is remembered.'}],
@@ -4788,6 +4789,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.1','2026-12-16','Private feedback and usage counts',['Send privately now sends your report straight to the person who makes Littlespring, without opening your email app. It isn’t public. Add your email if you’d like a reply.','New, and off unless you turn it on: share anonymous usage counts, like how many people opened the app today. Never any health data or anything about you. Find it in Me › Your data and privacy.','The privacy policy explains both, in all seven languages.']],
  ['15.0','2026-12-16','The Android app works offline',['On Android, the whole app now lives inside the app itself, so it opens without internet and a bad update on the website can’t break it. Install the newest Android app once to get this.','Updates still come on their own: the Android app downloads only what changed, and only versions that passed our checks. If a new version ever fails to start, it goes back to the last one that worked.','The big grocery list, long soundscapes and photo reading still load from the internet the first time you use them, then work offline too.']],
  ['14.14','2026-12-16','Small fixes from the app review',['Vegan meal plans no longer include honey: the Korean tofu and tempeh bowls use maple syrup instead.','Vegan soups now say vegetable broth, so the grocery list won’t lead you to chicken broth.','Exercise form tips on Train › Plan now show in your language until you change them.','A few labels in Chinese and Japanese are now translated, and Sprig’s picture description follows your language.']],
  ['14.13','2026-12-16','Updates arrive again',['Installed copies update and work offline again: since 14.9, one removed file stopped new versions from being saved on your device.','Opening the privacy policy or another page on the website no longer replaces the app’s offline copy.','New beta download page with install steps for Android, iPhone, iPad and computers, in English and Spanish.']],
@@ -5648,7 +5650,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.0',APP_NOTE='The Android app works offline';
+var APP_VER='15.1',APP_NOTE='Private feedback and usage counts';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -5894,10 +5896,13 @@ V0.addEventListener('input',e=>{if(e.target.id!=='fdq'||window.THRIVE_FOODS2)ret
    - "github": "owner/repo" → GitHub opens with the issue filled in, labeled "feedback" (since 12.93 it never posts
      by itself with your sync token, so you see exactly what becomes public). A workflow (.github/workflows/feedback.yml) keeps a list of
      every feedback issue in FEEDBACK.md. Issues on a public repo are public, and the form says so.
-   - "email": also offered, opens your email app. */
+   - "email": also offered, opens your email app.
+   - "form" (14.11): an https address of a form-to-email service (FormSubmit's /ajax/ address with its random key, so no
+     email address is ever in the app). Then "Send privately" sends the report and screenshots (up to 10 MB) straight
+     there, not public, with an optional email to reply to. Without it, "Send privately" opens the share menu. */
 
-var FB_TO='',FB_GH='bastion797/littlespring';
-fetch('feedback-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{if(c&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email||''))FB_TO=c.email;if(c&&c.github!==undefined)FB_GH=/^[\w.-]+\/[\w.-]+$/.test(c.github)?c.github:''}).catch(()=>{});
+var FB_TO='',FB_GH='bastion797/littlespring',FB_FORM='';
+fetch('feedback-config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(c=>{if(c&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email||''))FB_TO=c.email;if(c&&/^https:\/\/formsubmit\.co\/ajax\/[\w-]+$/.test(c.form||''))FB_FORM=c.form;if(c&&c.github!==undefined)FB_GH=/^[\w.-]+\/[\w.-]+$/.test(c.github)?c.github:''}).catch(()=>{});
 var FB_KINDS=[['bug','Something’s broken'],['idea','An idea'],['confusing','Something’s confusing'],['love','Something I love'],['words','A translation']];
 
 // keep the last few errors (message and where), so a bug report can say what went wrong
@@ -5921,7 +5926,7 @@ var FB_Q={bug:[['where','Where in the app?','sel'],['doing','What were you doing
  words:[['where','Where in the app?','sel'],['shown','What does it say now?','Copy the words, or add a screenshot'],['better','What should it say instead?','']]};
 var FB_OFTEN=['Every time','Sometimes','Only once'];
 var FB_MAX=50*1024*1024;
-function fbVals(){const V={};(FB_Q[fbKind]||[]).forEach(([id])=>{const el=document.getElementById('fbq-'+id);if(el)V[id]=el.value.trim()});return V}
+function fbVals(){const V={};{const r=document.getElementById('fbreply');if(r)V.reply=r.value.trim()}(FB_Q[fbKind]||[]).forEach(([id])=>{const el=document.getElementById('fbq-'+id);if(el)V[id]=el.value.trim()});return V}
 function fbFilesHTML(){return fbFiles.length?`<div class="fb-files">${fbFiles.map((f,i)=>`<div class="fb-file">${/^image\//.test(f.type)?`<img src="${URL.createObjectURL(f)}" alt="">`:'<span aria-hidden="true">📷</span>'}<span>${esc(f.name.slice(0,28))} · ${Math.max(1,Math.round(f.size/1024/1024*10)/10)} MB</span><button type="button" class="ghost" data-fbrm="${i}" aria-label="Remove ${esc(f.name)}">✕</button></div>`).join('')}</div>`:''}
 function fbOpen(kind,keep){if(kind)fbKind=kind;const V=keep?fbVals():{};let o=document.getElementById('fbsheet');if(!o){o=document.createElement('div');o.id='fbsheet';document.body.appendChild(o)}
  const Q=FB_Q[fbKind]||FB_Q.bug,where=(location.hash||'#home').slice(1);
@@ -5932,9 +5937,10 @@ function fbOpen(kind,keep){if(kind)fbKind=kind;const V=keep?fbVals():{};let o=do
   <div class="fb-top"><img src="${typeof buddyArt==='function'?buddyArt('talk'):'img/art/anim-idle.webp'}" alt="" class="fb-dew"><p class="lab" style="margin:0">A few short questions, so the person who makes Littlespring can fix it or build it.</p></div>
   <div class="row" style="gap:6px;margin:10px 0" role="radiogroup" aria-label="What kind of feedback">${FB_KINDS.map(([k,l])=>`<button type="button" class="chip" role="radio" aria-checked="${fbKind===k}" aria-pressed="${fbKind===k}" data-fbk="${k}">${esc(l)}</button>`).join('')}</div>
   ${Q.map(field).join('')}
-  <div class="f"><span>Screenshots or a short video</span><label class="btn ghost wide" style="text-align:center"><input type="file" id="fbfiles" accept="image/*,video/*" multiple hidden>📷 Add screenshots or videos</label><div id="fbfl">${fbFilesHTML()}</div><p class="lab" style="margin:4px 0 0">Up to 50 MB in all. Check they don’t show private health details.</p></div>
+  <div class="f"><span>Screenshots or a short video</span><label class="btn ghost wide" style="text-align:center"><input type="file" id="fbfiles" accept="image/*,video/*" multiple hidden>📷 Add screenshots or videos</label><div id="fbfl">${fbFilesHTML()}</div><p class="lab" style="margin:4px 0 0">${FB_FORM?'Up to 10 MB in all. Check they don’t show private health details.':'Up to 50 MB in all. Check they don’t show private health details.'}</p></div>
   <label class="row" style="gap:8px;margin:10px 0;flex-wrap:nowrap"><input type="checkbox" id="fbdet" checked style="width:22px;min-height:22px"><span>Include app details (version, phone model, the page you were on and recent errors). No health data is included.</span></label>
-  <button class="pri wide" data-fb="share">Send privately</button><p class="lab" style="margin:6px 0 10px;text-align:center">Opens your phone’s share menu with your report and files${FB_TO?`, ready to email to ${esc(FB_TO)}`:''}.</p>
+  ${FB_FORM?`<label class="f"><span>Your email, only if you’d like a reply (optional)</span><input type="email" id="fbreply" autocomplete="email" value="${esc(V.reply||'')}"></label><button class="pri wide" data-fb="form">Send privately</button><p class="lab" style="margin:6px 0 10px;text-align:center">Goes straight to the person who makes Littlespring, by email through FormSubmit. Not public.</p>`
+  :`<button class="pri wide" data-fb="share">Send privately</button><p class="lab" style="margin:6px 0 10px;text-align:center">Opens your phone’s share menu with your report and files${FB_TO?`, ready to email to ${esc(FB_TO)}`:''}.</p>`}
   ${FB_GH?`<button class="ghost wide" data-fb="gh">Post on GitHub instead</button><p class="lab" style="margin:6px 0 10px;text-align:center">Public, and needs a GitHub account. Drag your screenshots or videos into the GitHub form.</p>`:''}
   <button class="ghost wide" data-fb="copy">Copy it</button></div>`;
  o.hidden=false;setTimeout(()=>{const t=o.querySelector('textarea');t&&t.focus()},150)}
@@ -5953,10 +5959,17 @@ async function fbShare(T){const text=(FB_TO?`To: ${FB_TO}\n\n`:'')+T.body;
   if(!fbFiles.length&&navigator.share){await navigator.share({title:T.subject,text});return true}}catch(e){if(e&&e.name==='AbortError')return'cancel'}
  if(FB_TO){location.href=`mailto:${FB_TO}?subject=${encodeURIComponent(T.subject)}&body=${encodeURIComponent(T.body)}`;if(fbFiles.length)toast('Attach your screenshots in the email');return true}
  return false}
+// 14.11 private, no email app needed: the report goes to the form-to-email service (FormSubmit), which emails it on
+async function fbSendForm(T){const size=fbFiles.reduce((a,f)=>a+f.size,0);if(size>10*1024*1024)return'big';
+ const reply=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(T.V.reply||'')?T.V.reply:'';
+ const fd=new FormData();fd.append('_subject',T.subject);fd.append('_template','box');fd.append('_captcha','false');fd.append('kind',T.kind);fd.append('message',T.body);if(reply)fd.append('email',reply);
+ fbFiles.forEach((f,i)=>fd.append('attachment'+(i?i+1:''),f,f.name));
+ try{const r=await fetch(FB_FORM,{method:'POST',body:fd,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer'});const j=await r.json().catch(()=>({}));
+  return r.ok&&String(j.success)==='true'}catch(e){return false}}
 // public: GitHub's matching issue form, filled in (files are dropped in on GitHub)
 async function fbPostGH(T){const title=T.subject.replace(/^Littlespring feedback: /,'Feedback: '),det=(document.getElementById('fbdet')||{}).checked;
  // 12.93: never posts by itself with your sync token: GitHub always opens so you see exactly what goes public
- const q=new URLSearchParams({template:fbKind+'.yml',title});Object.entries(T.V).forEach(([k,v])=>{if(v)q.set(k,v.slice(0,1500))});if(det)q.set('details',fbDetails().slice(0,1500));
+ const q=new URLSearchParams({template:fbKind+'.yml',title});Object.entries(T.V).forEach(([k,v])=>{if(v&&k!=='reply')q.set(k,v.slice(0,1500))});if(det)q.set('details',fbDetails().slice(0,1500));
  window.open(`https://github.com/${FB_GH}/issues/new?${q}`,'_blank','noopener');return'opened'}
 function fbClose(){const o=document.getElementById('fbsheet');if(o)o.hidden=true}
 document.addEventListener('change',e=>{if(e.target.id!=='fbfiles')return;const add=[...e.target.files];e.target.value='';
@@ -5969,6 +5982,8 @@ document.addEventListener('click',async e=>{const o=document.getElementById('fbs
  const b=e.target.closest('[data-fb]');if(!b)return;
  if(!fbFilled()){toast('Write a few words first');const t=o.querySelector('textarea');t&&t.focus();return}
  const T=fbText();
+ if(b.dataset.fb==='form'&&FB_FORM){b.disabled=true;b.textContent='Sending…';const r=await fbSendForm(T);b.disabled=false;b.textContent='Send privately';
+  if(r===true){fbClose();fbFiles=[];toast('Sent. Thank you 💚')}else if(r==='big')toast('That’s over 10 MB. Remove a video, or use Copy it');else toast('Couldn’t send. Check your connection, or use Copy it');return}
  if(b.dataset.fb==='share'){b.disabled=true;const r=await fbShare(T);b.disabled=false;if(r===true){fbClose();fbFiles=[];toast('Thanks for the report 💚')}else if(r===false)toast('No share menu here. Try Copy it');return}
  if(b.dataset.fb==='gh'&&FB_GH){b.disabled=true;const r=await fbPostGH(T);b.disabled=false;if(r==='posted'){fbClose();toast('Thanks! Your feedback was posted 💚')}else if(r==='opened'){fbClose();toast(fbFiles.length?'Drag your files into the GitHub form, then Submit 💚':'Press Submit on GitHub to send it 💚')}return}
  if(b.dataset.fb==='copy'){try{await navigator.clipboard.writeText(`${FB_TO?'To: '+FB_TO+'\n':''}Subject: ${T.subject}\n\n${T.body}`);toast('Copied! Paste it into a message')}catch(x){toast('Couldn’t copy on this phone')}}});
@@ -7249,12 +7264,13 @@ function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you searc
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync',syCfg().mode==='gd'?'Your data, encrypted on this device first, goes to a hidden Littlespring folder in your own Google Drive. No one else can read it.':'Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
  if(typeof tipPrivRow==='function'){const r=tipPrivRow();if(r)L.push(r)}
+ if(typeof cntPrivRow==='function'){const r=cntPrivRow();if(r)L.push(r)}
  return L}
 function privHTML(){const S=st.settings,kb=(()=>{try{let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(localStorage.getItem(k)||'').length}return Math.round(n*2/1024)}catch(e){return null}})();
  return`<div class="privc"><p class="lab" style="margin:0 0 8px">Everything you log is stored <b>on this device</b>${kb?` (about ${kb.toLocaleString()} KB)`:''}. There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.</p>
  <div class="lab priv-h">What’s stored</div>${PRIV.map(([k,e,t,d,n])=>{const c=n();return`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${d} · ${c?c.toLocaleString()+' item'+(c===1?'':'s'):'nothing yet'}</span></span><span class="pb"><button class="ghost" data-act="privexp" data-k="${k}" ${c?'':'disabled'} aria-label="Export ${t}">Export</button><button class="ghost del" data-act="privdel" data-k="${k}" ${c?'':'disabled'} aria-label="Delete ${t}">Delete</button></span></div>`}).join('')}
  <div class="privrow"><span class="pe" aria-hidden="true">📷</span><span class="pt"><b>Photos</b><span class="lab">Progress photos and exercise pictures, kept on this device</span></span><span class="pb"><button class="ghost del" data-act="privphoto">Delete</button></span></div>
- <div class="lab priv-h">What leaves this device</div>${privOut().map(([e,t,d])=>`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${esc(d)}</span></span></div>`).join('')}
+ ${typeof cntHTML==='function'?cntHTML():''}<div class="lab priv-h">What leaves this device</div>${privOut().map(([e,t,d])=>`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${esc(d)}</span></span></div>`).join('')}
  <div class="row" style="gap:8px;margin-top:10px"><button data-act="privall">Export everything</button><button class="ghost del" data-act="privwipe">Delete everything</button></div>
  <p class="lab" style="margin:8px 0 0">Deleting can be undone right away with the Undo button that appears. Back up first if you’re unsure.</p>
  <p class="lab" style="margin:8px 0 0"><a href="${privPage('privacy')}" target="_blank" rel="noopener">Full privacy policy</a> · <a href="${privPage('health-data')}" target="_blank" rel="noopener">Consumer health data notice</a></p></div>`}
@@ -10941,6 +10957,47 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act=
  if(typeof tab!=='undefined'&&tab==='me'&&typeof render==='function')render()});
 // Me › Your data and privacy › What leaves this device (privOut in js/privacy2.js adds this row)
 function tipPrivRow(){return tipOn()?['💛','Tips',tipPlay()?'If you leave a tip, Google Play handles the payment. Littlespring only learns that a tip went through, and saves nothing about it.':'If you leave a tip, the tip page opens in your browser and that service handles the payment. Littlespring never learns who tipped.']:null}
+
+;
+
+/* ---- js/counts.js ---- */
+/* Littlespring · Anonymous usage counts (14.11). Off unless you turn it on (Me › Your data and privacy, or the one-time
+   card on Home). When on, the app adds 1 to a few public tally counters, at most once a day per counter:
+   that a device opened the app today or this month, which kind of device (Android app, iPhone, PC app, web), the app's
+   language and which main areas were opened (Train, Eat, Body, Mind, Hub, Garden). Nothing else: no health data, no
+   numbers you logged, no ID, no cookie, no ads or tracking companies. The counters live on Abacus
+   (abacus.jasoncameron.dev), a free open-source counting service that only stores the totals. counts.html shows them.
+   Only the real web address counts (bastion797.github.io), so tests and copies of the app never send anything. */
+
+var CNT_API='https://abacus.jasoncameron.dev/hit/littlespring-app/';
+var CNT_LIVE=location.hostname==='bastion797.github.io';
+var CNT_AREAS={workout:'train',library:'train',history:'train',timer:'train',plan:'train',progress:'train',meals:'eat',food:'eat',body:'body',mind:'mind',hub:'hub',garden:'garden'};
+var cntOn=()=>!!(st&&st.settings&&st.settings.counts===1);
+function cntPlat(){if(typeof NATIVE!=='undefined'&&NATIVE)return'android';if(typeof IOS!=='undefined'&&IOS)return'iphone';
+ const inst=window.matchMedia&&matchMedia('(display-mode: standalone)').matches,phone=/Android|Mobi/i.test(navigator.userAgent||'');
+ return inst&&!phone?'pc':phone?'webphone':'webcomputer'}
+// what was already counted on this device (kept outside your data: only dates and area names)
+function cntSeen(){try{return JSON.parse(localStorage.getItem('ls_cnt')||'{}')}catch(e){return{}}}
+function cntHit(k){const url=CNT_API+k;if(window.__cntSent)__cntSent.push(k);if(!CNT_LIVE)return;
+ try{fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{})}catch(e){}}
+function cntTick(){if(!cntOn()||!navigator.onLine)return;const d=today(),m=d.slice(0,7),S=cntSeen(),out=[];
+ if(S.d!==d){out.push('day.'+d);S.d=d;S.a=[]}
+ if(S.m!==m){const lang=typeof I18L!=='undefined'&&/^[a-z]{2}$/.test(I18L)?I18L:'en';out.push('month.'+m,'plat.'+m+'.'+cntPlat(),'lang.'+m+'.'+lang);S.m=m}
+ const a=typeof tab!=='undefined'&&CNT_AREAS[tab];if(a&&!(S.a||[]).includes(a)){(S.a=S.a||[]).push(a);out.push('area.'+m+'.'+a)}
+ if(!out.length)return;try{localStorage.setItem('ls_cnt',JSON.stringify(S))}catch(e){return}
+ out.forEach(cntHit)}
+function cntSet(on,quiet){st.settings.counts=on?1:0;save();try{localStorage.removeItem('ls_cnt')}catch(e){}if(on){cntTick();toast('Thank you! Counts are on 💚')}else if(!quiet)toast('Counts are off');render()}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{cntTick()}catch(e){}return r}}
+
+// Me › Your data and privacy: the switch
+function cntHTML(){const on=cntOn();return`<div class="lab priv-h">Help improve Littlespring</div><label class="row cntrow" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="cnton" ${on?'checked':''} style="width:22px;min-height:22px;margin-top:2px"><span><b>Share anonymous usage counts</b><span class="lab" style="display:block">Adds 1 to a few public tallies, at most once a day: that the app was opened, the kind of device, its language and which areas you opened (like Eat or Mind). Never any health data, numbers you logged or anything that identifies you. Off unless you turn it on.</span></span></label>`}
+function cntPrivRow(){return cntOn()?['📊','Usage counts','Once a day: +1 on a few public tallies (app opened, kind of device, language, areas you opened) at Abacus, a free counting service. It sees your IP address like any website, but keeps only the totals. No health data, nothing that identifies you.']:null}
+document.addEventListener('change',e=>{if(e.target.id==='cnton')cntSet(e.target.checked)});
+
+// Home: asks once, after you've used the app for a while, never at the same time as the sync tip
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{const S=st.settings;if(tab==='home'&&S.counts===undefined&&!S.cntAsked&&(sessions().length+st.food.length)>=10&&!document.querySelector('#view .syhint,#view .cntask')){
+ const t=document.querySelector('#view .todaycard');if(t)t.insertAdjacentHTML('afterend',`<div class="card cntask"><div class="row" style="gap:10px;flex-wrap:nowrap"><span style="font-size:26px" aria-hidden="true">📊</span><span style="flex:1"><b>Help improve Littlespring?</b><span class="lab" style="display:block">Share anonymous counts, like how many people opened the app today and which areas they use. Never any health data or anything about you. You can change this in Me › Your data and privacy.</span></span></div><div class="row" style="gap:8px;margin-top:8px"><button class="pri" data-act="cntyes">Yes, share counts</button><button class="ghost" data-act="cntno">No thanks</button></div></div>`)}}catch(e){}return r}}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=cntyes],[data-act=cntno]');if(!b)return;st.settings.cntAsked=1;cntSet(b.dataset.act==='cntyes',true)});
 
 ;
 

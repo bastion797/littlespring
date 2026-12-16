@@ -733,6 +733,19 @@
             "privacy": "none: the sync settings stay on this device like GitHub sync (Turn off here forgets them); the What leaves this device list names Google Drive",
             "feeds": "none: moves your data between your own devices",
             "art": "reuses: the sync art and 🔄"
+        },
+        {
+            "name": "Anonymous usage counts",
+            "files": [
+                "js/counts.js"
+            ],
+            "help": [
+                "Anonymous usage counts"
+            ],
+            "badges": "none: sharing counts must never earn a reward",
+            "privacy": "none: only the on/off setting is saved; the What leaves this device list shows the counts row when on",
+            "feeds": "none: counts are for the developer, not shown in the app",
+            "art": "reuses: the chart emoji"
         }
     ],
     "base": [

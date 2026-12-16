@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Littlespring usage counts</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#3b2a20;background:#fffaf3}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 8px;border-bottom:1px solid #eadfcf;text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:inline-block;height:10px;background:#7aa55c;border-radius:5px;vertical-align:middle}
+.lab{color:#7a6656;font-size:14px}select{font-size:15px;padding:4px}
+</style>
+</head>
+<body>
+<h1>Littlespring usage counts</h1>
+<p class="lab">Only from people who turned on “Share anonymous usage counts”. Each number counts devices, not people, and anyone could add to these tallies, so treat them as rough. Loading takes a few seconds (the counting service allows about 3 lookups a second).</p>
+<label>Month: <select id="mon"></select></label>
+<div id="out"></div>
+<script>
+const API='https://abacus.jasoncameron.dev/get/littlespring-app/';
+const PLAT={android:'Android app',iphone:'iPhone or iPad',pc:'PC app (installed)',webphone:'Web on a phone',webcomputer:'Web on a computer'};
+const LANG={en:'English',es:'Spanish',pt:'Portuguese',fr:'French',de:'German',zh:'Chinese',ja:'Japanese'};
+const AREA={train:'Train',eat:'Eat',body:'Body',mind:'Mind',hub:'Hub',garden:'Garden'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function get(k){for(let i=0;i<3;i++){try{const r=await fetch(API+k,{credentials:'omit'});if(r.status===404)return 0;if(r.status===429){await wait(4000);continue}const j=await r.json();return Math.max(0,j.value|0)}catch(e){await wait(1000)}}return null}
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const out=document.getElementById('out'),mon=document.getElementById('mon');
+for(let i=0;i<6;i++){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const m=iso(d).slice(0,7);mon.insertAdjacentHTML('beforeend',`<option>${m}</option>`)}
+let run=0;
+function table(title,rows,note){const max=Math.max(1,...rows.map(r=>r[1]||0));
+ return`<h2>${title}</h2>${note?`<p class="lab">${note}</p>`:''}<table>${rows.map(([l,n])=>`<tr><td>${l}</td><td class="n">${n==null?'…':n}</td><td style="width:45%"><span class="bar" style="width:${(n||0)/max*100}%"></span></td></tr>`).join('')}</table>`}
+async function load(){const me=++run,m=mon.value,S={};const now=new Date(),cur=iso(now).slice(0,7)===m;
+ const days=[];const last=cur?now.getDate():new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();for(let d=last;d>=1;d--)days.push(m+'-'+pad(d));
+ const groups=[['Devices this month',[['Opened the app at least once','month.'+m]]],
+  ['Kind of device',Object.entries(PLAT).map(([k,l])=>[l,'plat.'+m+'.'+k])],
+  ['Language',Object.entries(LANG).map(([k,l])=>[l,'lang.'+m+'.'+k])],
+  ['Areas opened (device-days)',Object.entries(AREA).map(([k,l])=>[l,'area.'+m+'.'+k])],
+  ['Devices each day',days.map(d=>[d,'day.'+d])]];
+ const draw=()=>{if(me!==run)return;out.innerHTML=groups.map(([t,R])=>table(t,R.map(([l,k])=>[l,S[k]]),t.startsWith('Areas')?'How many device-days each area was opened at least once.':'')).join('')};
+ draw();for(const[,R]of groups)for(const[,k]of R){if(me!==run)return;S[k]=await get(k);draw();await wait(350)}}
+mon.onchange=load;load();
+</script>
+</body>
+</html>

@@ -5,14 +5,14 @@
  "privacy_title": "Política de privacidad de Littlespring",
  "health_title": "Aviso sobre datos de salud del consumidor de Littlespring",
  "updated": "Vigente desde el 16 de diciembre de 2026",
- "contact_soon": "Aquí se agregará un correo de contacto antes de que Littlespring salga en Google Play. Mientras tanto, usa “Enviar comentarios” en la página de Ayuda de la app, o toca a Dewey.",
+ "contact_soon": "Para contactarnos, usa “Enviar comentarios” en la página de Ayuda de la app (o toca a Dewey) y elige “Enviar en privado”. Agrega tu correo ahí si quieres una respuesta.",
  "to_privacy": "Volver a la política de privacidad",
  "to_health": "Aviso sobre datos de salud del consumidor"
 },
 "privacy": [
- ["p", "Littlespring es una app personal de bienestar para entrenamientos, comida, sueño, estado de ánimo y hábitos. Está hecha para que tus datos de salud se queden en tus propios dispositivos. No hay cuenta de Littlespring ni ningún servidor de Littlespring que reciba tus datos. No hay anuncios, ni analíticas, ni rastreadores, y tus datos nunca se venden ni se comparten."],
+ ["p", "Littlespring es una app personal de bienestar para entrenamientos, comida, sueño, estado de ánimo y hábitos. Está hecha para que tus datos de salud se queden en tus propios dispositivos. No hay cuenta de Littlespring ni ningún servidor de Littlespring que reciba tus datos. No hay anuncios ni rastreadores, y tus datos nunca se venden ni se comparten. Los conteos anónimos de uso están apagados a menos que los actives."],
  ["h2", "Quién hace Littlespring"],
- ["p", "Littlespring lo hace un desarrollador independiente. En Google Play lo publicará una pequeña empresa (una LLC); su nombre se agregará aquí antes del lanzamiento. En esta política, “nosotros” se refiere a ese desarrollador y a esa empresa."],
+ ["p", "Littlespring lo hace un desarrollador independiente. En esta política, “nosotros” se refiere a ese desarrollador."],
  ["p", "{contact}"],
  ["h2", "Lo que se queda en tu dispositivo"],
  ["p", "Todo lo que registras se queda en el almacenamiento propio de la app en tu dispositivo: entrenamientos, comida, peso y medidas corporales, sueño, estado de ánimo, notas del diario y de gratitud, seguimiento del ciclo, medicamentos, signos vitales y resultados de laboratorio, síntomas, hábitos, planes de comidas y recetas, fotos, y tu jardín e insignias. Nosotros nunca lo recibimos."],
@@ -40,19 +40,20 @@
   "<b>Sincronización</b> (opcional): tus datos se cifran en tu dispositivo con tu frase de acceso (AES-256) antes de salir. Luego se guardan en una carpeta oculta de la app en tu propio Google Drive (solo Littlespring puede usar esa carpeta, y no ve tus otros archivos) o, si lo prefieres, en un repositorio privado de GitHub que es tuyo. Google, GitHub y nosotros solo vemos datos revueltos. Al iniciar sesión con Google, Littlespring recibe una clave de corta duración solo para esa carpeta, que se queda en tu dispositivo. Para quitar la copia sincronizada, apaga la sincronización y elige borrarla, o ve a Google Drive › Configuración › Administrar aplicaciones.",
   "<b>Copias de seguridad</b>: los archivos de copia que guardas son tuyos. En Android puedes elegir una carpeta (por ejemplo, Google Drive) para una copia automática, cifrada para que solo tu frase de acceso la abra.",
   "<b>Tarjetas de amigo</b> (opcional): una pequeña tarjeta que tú decides compartir, por ejemplo con tu jardín, rachas, números de actividad, sueño y estado de ánimo. La compartes como enlace o código QR. Con la actualización automática activada (necesita sincronización con GitHub), la tarjeta se guarda cifrada en un gist secreto de GitHub creado con tu token de sincronización; los amigos que tienen tu enlace o código QR pueden leerla.",
-  "<b>Comentarios</b>: no se envía nada a menos que tú lo envíes. “Enviar en privado” abre el menú para compartir de tu teléfono, normalmente para mandarnos un correo. “Publicar en GitHub” crea un reporte público. La versión de la app y los datos del dispositivo se agregan solo si lo permites. Por favor, no incluyas datos de salud en las capturas de pantalla. Guardamos los correos con comentarios solo el tiempo que necesitamos para atender el reporte.",
+  "<b>Comentarios</b>: no se envía nada a menos que tú lo envíes. “Enviar en privado” manda tu reporte y tus capturas a nuestro correo a través de FormSubmit, un servicio que convierte formularios en correos. No es público. Tu correo se incluye solo si lo escribes para recibir respuesta. “Publicar en GitHub” crea un reporte público. La versión de la app y los datos del dispositivo se agregan solo si lo permites. Por favor, no incluyas datos de salud en las capturas de pantalla. Guardamos los correos con comentarios solo el tiempo que necesitamos para atender el reporte.",
+  "<b>Conteos de uso</b> (apagados a menos que los actives): como máximo una vez al día, la app suma 1 a unos pocos contadores públicos en Abacus, un servicio gratuito de conteo: que la app se abrió ese día y ese mes, el tipo de dispositivo (por ejemplo, la app de Android o la web en una computadora), el idioma de la app y qué secciones principales abriste (como Comer o Mente). No se envía nada más: ni datos de salud, ni números que registraste, ni identificadores, ni cookies. Abacus ve tu dirección IP, como cualquier sitio web, pero solo guarda los totales. Actívalos o apágalos cuando quieras en Yo › Tus datos y privacidad.",
   "<b>Propinas</b> (opcional): si dejas una propina en la app de Google Play, Google Play se encarga del pago y solo le dice a Littlespring que se completó. En la web y en la app de Android de GitHub, el botón de propina abre una página de propinas (como Ko-fi) en tu navegador, que tiene su propia política de privacidad. Nunca vemos los datos de tu tarjeta ni de tu banco, y la app no guarda nada sobre las propinas.",
   "<b>Carga de la app y actualizaciones</b>: las páginas de Littlespring las sirve GitHub Pages, que guarda registros normales del servidor (dirección IP, tipo de navegador), como cualquier sitio web. La app de Android descargada de GitHub también le pregunta a GitHub si hay una versión más nueva. La versión de Google Play recibe sus actualizaciones solo a través de Google Play.",
   "<b>Enlaces que abres</b>: los videos de ejercicios (YouTube), los recordatorios de calendario (Google Calendar), los mapas y las páginas de restaurantes abren esos sitios, que tienen sus propias políticas de privacidad."
  ]],
  ["h2", "Lo que no hacemos"],
- ["p", "Sin cuentas, anuncios, analíticas, rastreo, perfiles, ni venta ni intercambio de tus datos. Sin segmentación por edad ni por ubicación. No recibimos tus datos de salud, así que no podemos perderlos, venderlos ni entregarlos."],
+ ["p", "Sin cuentas, anuncios, rastreo, perfiles, ni venta ni intercambio de tus datos. Las únicas analíticas son los conteos anónimos de uso de arriba, y solo si los activas. Sin segmentación por edad ni por ubicación. No recibimos tus datos de salud, así que no podemos perderlos, venderlos ni entregarlos."],
  ["h2", "Tus opciones y derechos"],
  ["ul", [
   "Ve, exporta o borra cada tipo de dato en la app: Yo › Tus datos y privacidad. También puedes borrar todo de una vez.",
   "Desinstalar la app o borrar sus datos elimina lo que hay en ese dispositivo. Haz una copia de seguridad antes si quieres conservarlo.",
   "No tenemos ninguna copia de tus datos, así que de nuestro lado no hay nada que consultar ni borrar, salvo los comentarios que nos enviaste. Para eso, contáctanos.",
-  "Estos derechos aplican sin importar dónde vivas, incluso bajo el RGPD, el RGPD del Reino Unido y las leyes de privacidad de los estados de EE. UU. Para los comentarios que nos envías, la empresa mencionada arriba es responsable de ellos (el “responsable del tratamiento”)."
+  "Estos derechos aplican sin importar dónde vivas, incluso bajo el RGPD, el RGPD del Reino Unido y las leyes de privacidad de los estados de EE. UU. Para los comentarios que nos envías, el desarrollador es responsable de ellos (el “responsable del tratamiento”)."
  ]],
  ["h2", "Solo para adultos"],
  ["p", "Littlespring es para adultos de 18 años o más. No está hecho para niños, y no recibimos a sabiendas información de nadie menor de 18 años."],

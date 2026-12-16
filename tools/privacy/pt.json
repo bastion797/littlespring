@@ -5,14 +5,14 @@
  "privacy_title": "Política de privacidade do Littlespring",
  "health_title": "Aviso sobre dados de saúde do consumidor do Littlespring",
  "updated": "Em vigor desde 16 de dezembro de 2026",
- "contact_soon": "Um e-mail de contato será adicionado aqui antes do lançamento do Littlespring no Google Play. Até lá, use “Enviar feedback” na página de Ajuda do app, ou toque no Dewey.",
+ "contact_soon": "Para falar com a gente, use “Enviar feedback” na página de Ajuda do app (ou toque no Dewey) e escolha “Enviar em particular”. Coloque seu e-mail ali se quiser uma resposta.",
  "to_privacy": "Voltar para a política de privacidade",
  "to_health": "Aviso sobre dados de saúde do consumidor"
 },
 "privacy": [
- ["p", "O Littlespring é um app pessoal de bem-estar para treinos, alimentação, sono, humor e hábitos. Ele foi feito para que seus dados de saúde fiquem nos seus próprios aparelhos. Não existe conta do Littlespring nem servidor do Littlespring que receba seus dados. Não há anúncios, nem análises de uso, nem rastreadores, e seus dados nunca são vendidos nem compartilhados."],
+ ["p", "O Littlespring é um app pessoal de bem-estar para treinos, alimentação, sono, humor e hábitos. Ele foi feito para que seus dados de saúde fiquem nos seus próprios aparelhos. Não existe conta do Littlespring nem servidor do Littlespring que receba seus dados. Não há anúncios nem rastreadores, e seus dados nunca são vendidos nem compartilhados. As contagens anônimas de uso ficam desligadas, a menos que você as ligue."],
  ["h2", "Quem faz o Littlespring"],
- ["p", "O Littlespring é feito por um desenvolvedor independente. No Google Play, ele será publicado por uma pequena empresa (uma LLC); o nome dela será adicionado aqui antes do lançamento. Nesta política, “nós” significa esse desenvolvedor e essa empresa."],
+ ["p", "O Littlespring é feito por um desenvolvedor independente. Nesta política, “nós” significa esse desenvolvedor."],
  ["p", "{contact}"],
  ["h2", "O que fica no seu aparelho"],
  ["p", "Tudo o que você registra fica no armazenamento do próprio app no seu aparelho: treinos, alimentação, peso e medidas corporais, sono, humor, notas do diário e de gratidão, acompanhamento do ciclo, remédios, sinais vitais e resultados de exames, sintomas, hábitos, planos de refeições e receitas, fotos, e seu jardim e medalhas. Nós nunca recebemos nada disso."],
@@ -40,19 +40,20 @@
   "<b>Sincronização</b> (opcional): seus dados são criptografados no seu aparelho com a sua frase-senha (AES-256) antes de sair. Depois são salvos numa pasta oculta do app no seu próprio Google Drive (só o Littlespring pode usar essa pasta, e ele não vê seus outros arquivos) ou, se você preferir, num repositório privado do GitHub que é seu. O Google, o GitHub e nós só vemos dados embaralhados. Ao entrar com o Google, o Littlespring recebe uma chave de curta duração só para essa pasta, que fica no seu aparelho. Para remover a cópia sincronizada, desligue a sincronização e escolha apagá-la, ou use Google Drive › Configurações › Gerenciar apps.",
   "<b>Backups</b>: os arquivos de backup que você salva são seus. No Android, você pode escolher uma pasta (por exemplo, no Google Drive) para um backup automático, criptografado para que só a sua senha consiga abrir.",
   "<b>Cartões de amigo</b> (opcional): um cartãozinho que você escolhe compartilhar, com coisas como seu jardim, sequências, números de atividade, sono e humor. Você compartilha como link ou QR code. Com a atualização automática ligada (precisa da sincronização pelo GitHub), o cartão fica criptografado em um gist secreto do GitHub criado com o seu token de sincronização; amigos que têm seu link ou QR code podem ler.",
-  "<b>Feedback</b>: nada é enviado a menos que você envie. “Enviar em particular” abre o menu de compartilhar do seu celular, normalmente para mandar um e-mail para nós. “Publicar no GitHub” cria um relato público. A versão do app e os detalhes do aparelho só são incluídos se você permitir. Por favor, não deixe dados de saúde aparecerem nas capturas de tela. Guardamos os e-mails de feedback só pelo tempo necessário para resolver o relato.",
+  "<b>Feedback</b>: nada é enviado a menos que você envie. “Enviar em particular” manda seu relato e suas capturas de tela para o nosso e-mail pelo FormSubmit, um serviço que transforma formulários em e-mails. Não é público. Seu e-mail só é incluído se você digitar para receber uma resposta. “Publicar no GitHub” cria um relato público. A versão do app e os detalhes do aparelho só são incluídos se você permitir. Por favor, não deixe dados de saúde aparecerem nas capturas de tela. Guardamos os e-mails de feedback só pelo tempo necessário para resolver o relato.",
+  "<b>Contagens de uso</b> (desligadas a menos que você as ligue): no máximo uma vez por dia, o app soma 1 a alguns contadores públicos no Abacus, um serviço gratuito de contagem: que o app foi aberto naquele dia e mês, o tipo de aparelho (por exemplo, o app Android ou a web num computador), o idioma do app e quais áreas principais você abriu (como Comer ou Mente). Nada mais é enviado: nenhum dado de saúde, nenhum número que você registrou, nenhum identificador e nenhum cookie. O Abacus vê seu endereço IP, como qualquer site, mas guarda só os totais. Ligue ou desligue quando quiser em Eu › Seus dados e privacidade.",
   "<b>Gorjetas</b> (opcional): se você deixar uma gorjeta no app do Google Play, o Google Play cuida do pagamento e só informa ao Littlespring que ele foi concluído. Na web e no app Android do GitHub, o botão de gorjeta abre uma página de gorjetas (como o Ko-fi) no seu navegador, que tem sua própria política de privacidade. Nunca vemos os dados do seu cartão ou banco, e o app não guarda nada sobre gorjetas.",
   "<b>Carregamento do app e atualizações</b>: as páginas do Littlespring são servidas pelo GitHub Pages, que mantém registros padrão de servidor (endereço IP, tipo de navegador), como qualquer site. O app Android baixado do GitHub também pergunta ao GitHub se existe uma versão mais nova. A versão do Google Play recebe as atualizações só pelo Google Play.",
   "<b>Links que você abre</b>: vídeos de exercícios (YouTube), lembretes na agenda (Google Calendar), mapas e páginas de restaurantes abrem esses sites, que têm suas próprias políticas de privacidade."
  ]],
  ["h2", "O que nós não fazemos"],
- ["p", "Nada de contas, anúncios, análises de uso, rastreamento, criação de perfis, nem venda ou compartilhamento dos seus dados. Nada de segmentação por idade ou localização. Nós não recebemos seus dados de saúde, então não temos como perdê-los, vendê-los ou entregá-los a ninguém."],
+ ["p", "Nada de contas, anúncios, rastreamento, criação de perfis, nem venda ou compartilhamento dos seus dados. As únicas análises de uso são as contagens anônimas descritas acima, e só se você as ligar. Nada de segmentação por idade ou localização. Nós não recebemos seus dados de saúde, então não temos como perdê-los, vendê-los ou entregá-los a ninguém."],
  ["h2", "Suas escolhas e direitos"],
  ["ul", [
   "Veja, exporte ou apague cada tipo de dado no app: Eu › Seus dados e privacidade. Você também pode apagar tudo de uma vez.",
   "Desinstalar o app ou limpar os dados dele apaga o que está naquele aparelho. Faça um backup antes se quiser guardar.",
   "Não temos nenhuma cópia dos seus dados, então do nosso lado não há nada para consultar ou apagar, exceto o feedback que você nos enviou. Para isso, fale com a gente.",
-  "Esses direitos valem onde quer que você more, inclusive pelo RGPD, pelo RGPD do Reino Unido e pelas leis de privacidade dos estados dos EUA. Pelo feedback que você nos envia, a empresa citada acima é a responsável (o “controlador”)."
+  "Esses direitos valem onde quer que você more, inclusive pelo RGPD, pelo RGPD do Reino Unido e pelas leis de privacidade dos estados dos EUA. Pelo feedback que você nos envia, o desenvolvedor é o responsável (o “controlador”)."
  ]],
  ["h2", "Só para adultos"],
  ["p", "O Littlespring é para adultos a partir de 18 anos. Ele não foi feito para crianças, e não recebemos conscientemente informações de ninguém com menos de 18 anos."],

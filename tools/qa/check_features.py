@@ -103,6 +103,7 @@ def phone(R, browser, base, quick=False):
     pg.set_input_files('#fbfiles', files=[{'name': 'shot.png', 'mimeType': 'image/png', 'buffer': bytes.fromhex('89504e470d0a1a0a0000000d4948445200000001000000010806000000') + b'\0'*40}])
     pg.wait_for_timeout(200)
     R.check('an added screenshot shows in the list and can be removed', ev("document.querySelectorAll('#fbfl .fb-file').length===1") and ev("document.querySelector('[data-fbrm]').click();document.querySelectorAll('#fbfl .fb-file').length===0"))
+    ev("FB_FORM='';fbOpen('idea',true)")
     pg.fill('#fbq-idea', 'A dark garden'); ev("window.__sh=null;navigator.canShare=()=>true;navigator.share=d=>{window.__sh=d;return Promise.resolve()}")
     ev("document.querySelector('[data-fb=share]').click()"); pg.wait_for_timeout(400)
     R.check('Send privately opens the share menu with the report', ev("!!window.__sh&&/A dark garden/.test(window.__sh.text)"))
@@ -2652,3 +2653,53 @@ def drive_sync(R, browser, base):
     R.check('it can move too, with no new passphrase, and gets the data', e2("syCfg().mode==='gd'&&st.food.some(f=>f.n==='QA GitHub Plum')"))
     R.check('no errors (moving from GitHub)', not errs and not errs2, errs + errs2)
     ctx.close(); ctx2.close()
+def counts_and_private_feedback(R, browser, base):
+    """14.11: opt-in anonymous usage counts (off by default, no health data, nothing sent from test copies) and
+    private feedback through a form-to-email service, so no personal email address is in the app."""
+    R.sec('Usage counts and private feedback (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    sent = []
+    pg.route('https://abacus.jasoncameron.dev/**', lambda route: (sent.append(route.request.url), route.fulfill(status=200, body='{"value":1}', headers={'content-type': 'application/json', 'access-control-allow-origin': '*'})))
+    R.check('the app has no personal email address for feedback', not ev("FB_TO") and '@' not in open(ROOT / 'feedback-config.json').read())
+    ev("window.__cntSent=[];localStorage.removeItem('ls_cnt')")
+    show(pg, "go('food')", 400); show(pg, "go('home')", 400)
+    R.check('counts are off until you turn them on: nothing is counted', ev("st.settings.counts===undefined&&!cntOn()&&__cntSent.length===0"), ev("__cntSent"))
+    show(pg, "go('me');meSecOpen.priv=1;render();document.querySelectorAll('#view details.mesec').forEach(d=>d.open=true)", 600)
+    R.check('Me › Your data and privacy has the counts switch, off', ev("(()=>{const c=document.getElementById('cnton');return !!c&&!c.checked})()"))
+    R.check('What leaves this device has no counts row while off', not ev("privOut().some(r=>r[1]==='Usage counts')"))
+    pg.click('#cnton'); pg.wait_for_timeout(400)
+    k = ev("__cntSent.slice()")
+    R.check('turning it on counts today, this month, the kind of device and the language', ev("st.settings.counts===1") and any(x.startswith('day.') for x in k) and any(x.startswith('plat.') for x in k) and any(x.startswith('lang.') for x in k), k)
+    R.check('What leaves this device lists usage counts when on', ev("privOut().some(r=>r[1]==='Usage counts')"))
+    show(pg, "go('food')", 300); show(pg, "go('meals')", 300); show(pg, "go('mind')", 300); show(pg, "go('food')", 300)
+    k = ev("__cntSent.slice()")
+    R.check('opening areas counts each area once a day (Eat once, Mind once)', sum(1 for x in k if x.endswith('.eat')) == 1 and sum(1 for x in k if x.endswith('.mind')) == 1, k)
+    R.check('counts carry no health data, numbers or IDs: only dates and fixed names', all(__import__('re').fullmatch(r'(day\.\d{4}-\d\d-\d\d|month\.\d{4}-\d\d|(plat|lang|area)\.\d{4}-\d\d\.[a-z]+)', x) for x in k), k)
+    R.check('a test copy of the app never sends counts over the network', not sent, sent[:3])
+    show(pg, "render()", 200)
+    R.check('nothing is counted twice on the same day', ev("__cntSent.length") == len(k))
+    pg.click('#view #cnton') if ev("!!document.querySelector('#view #cnton')") else ev("cntSet(false)")
+    R.check('turning it off stops it', ev("st.settings.counts===0&&!cntOn()"))
+    ev("window.__cntSent=[];localStorage.removeItem('ls_cnt')"); show(pg, "go('garden')", 300)
+    R.check('while off, nothing is counted', ev("__cntSent.length===0"))
+    # one-time card on Home
+    show(pg, "delete st.settings.counts;delete st.settings.cntAsked;st.settings.syHint=1;go('home')", 500)
+    has = ev("!!document.querySelector('#view .cntask')")
+    if has:
+        ev("document.querySelector('[data-act=cntno]').click()"); pg.wait_for_timeout(300)
+    R.check('Home asks once; No thanks keeps it off and the card goes away', has and ev("st.settings.counts===0&&st.settings.cntAsked===1&&!document.querySelector('#view .cntask')"), has)
+    # private feedback through the form
+    posts = []
+    def form(route):
+        posts.append(route.request.post_data_buffer or b'')
+        route.fulfill(status=200, body='{"success":"true"}', headers={'content-type': 'application/json', 'access-control-allow-origin': '*'})
+    pg.route('https://formsubmit.co/**', form)
+    ev("FB_FORM='https://formsubmit.co/ajax/testkey123';fbOpen('bug')"); pg.wait_for_timeout(200)
+    R.check('with the form set, Send privately says it goes straight to the maker and is not public', ev("!!document.querySelector('[data-fb=form]')&&/Not public/.test(document.getElementById('fbsheet').textContent)&&!!document.getElementById('fbreply')"))
+    pg.fill('#fbq-happened', 'The timer stopped'); pg.fill('#fbreply', 'me@example.com')
+    ev("document.querySelector('[data-fb=form]').click()"); pg.wait_for_timeout(800)
+    body = (posts[0] if posts else b'').decode('utf8', 'replace')
+    R.check('the report is sent to the form, with the reply address, and the sheet closes', 'The timer stopped' in body and 'me@example.com' in body and ev("document.getElementById('fbsheet').hidden"), body[:200])
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()
