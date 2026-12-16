@@ -1,0 +1,67 @@
+# One-time job (2026-12-16): point the release tags at the rewritten history (email removed), then this file is deleted.
+name: Retag after history cleanup
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retag.yml']
+permissions:
+  contents: write
+jobs:
+  retag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move tags
+        run: |
+          while read t s; do
+            git cat-file -e "$s^{commit}"
+            git push -f origin "$s:refs/tags/$t"
+          done <<'MAP'
+          android-10 cc7217ad8d199352852dd15b7c394fbe5b7ce83e
+          android-11 f0c618875825960681cf6d69b066faf16ca7b74e
+          android-12 41c6566752e84ec4b57bc5f74c5dccba1ee58eaf
+          android-13 816fb3dc8f0299f601493822f119b8fabc420d34
+          android-14 08e19540f59558ecd999d7d27cbc98b555faea46
+          android-15 d9fc3aca7267c58e782564166ccedfaad20aefb2
+          android-16 743ed84f41f89fdd36384d28ab8d639bdd21f54c
+          android-17 aa3ffcaf055fcd793b49b7215e0324a420343fd7
+          android-18 d4481e2191fe82dc3958d552d1752cf24667b95f
+          android-19 8069d7fa9458d2a204623c9178a6971b6e9bf13f
+          android-20 72d4b0ced31ce3d8208a2c88dd98f38b4ea9ab49
+          android-21 e06df80f121df62cf8aec815df0bd80f7a801a50
+          android-22 0454a40b9abc6922e592cbba2dc2ef828616b046
+          android-23 2d3e78983863aa6c3f6d7d7bdc3a6ab28f3bf1db
+          android-24 dd5a4126e843571f4652b2db3e5ae36d4a311688
+          android-25 f58043476e9a40d81c9aa432ae1c0b0067394670
+          android-26 247c3a358fa698ad6a09ffa6c45d3b4a7187970a
+          android-27 f60f191feddba3858bc0bbe3d96f38fa4111c2ec
+          android-28 5a4e634d074d94348a287b8e7c3c301503ced102
+          android-29 f35cf1f8b8a4c4fc743bd01fe280ff22ff09fdf4
+          android-3 83f4c1adc2814d1d923055c110fa38e00acd323e
+          android-30 dbcc4e7e89e211d5d1528efbe42b11842976015e
+          android-31 c6d83d5c3c330b23f413837eef344fb4eb948bd6
+          android-32 2df4676c915badfcfc94fdd0f9d5597838e443d9
+          android-33 70f4e293873a332ccf3564aff1f80ba60d6a9ebf
+          android-34 f704794a89d31611c239c2097f5cc840c522711a
+          android-35 24fa155ae66a4f9b81cc767ca5d1c7f0766d0cc0
+          android-36 4ed88116a4570eb8022a98436f86e09eba4c2139
+          android-37 074a795cb97d3f5de987727fac3f0d33067cbe23
+          android-38 9267526e8c4ee81689847c53cc7f61f912a43077
+          android-39 7ebe6cfd1518ea6b960e4ee9ba3174e9f778a678
+          android-4 b32c4c222b6d3e49ad2c247c729cc5a7eab9094e
+          android-40 094bd74a7d4c19a090c8615947a503e2ca1fc90b
+          android-41 50816c03a7754b2ee010b84167d743b81a6f8148
+          android-42 38a068adecfeb26d21edd4418630a2e87e05f876
+          android-43 9b7e85155f3c9ae42a7b0cff11da1e6f32459f29
+          android-44 492e580e56ceff0c89114e4a68d9a2bb1978de2b
+          android-45 410c6fb2c978f1f02d880b2ddbeb03991c767bc9
+          android-46 2a2abac652c1f006ad3583f449f7bca975f73f34
+          android-47 0e947c48a91fb929576ab5efdeccdb9f94099525
+          android-5 abf54b3e9ad022524775ee27d8598e6f075dde1e
+          android-6 25d843558b11604d4a7d1ee18ffebf01db8f1300
+          android-8 ab7c9b29a197a49b5d203ed042870e37004f3f3a
+          android-9 f4942f4555d760da4f537c4a24780c1f6d459f73
+          web-update 0e947c48a91fb929576ab5efdeccdb9f94099525
+          MAP
