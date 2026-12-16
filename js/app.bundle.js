@@ -321,7 +321,7 @@ function vLibrary(){
 var wzStep=0;
 function eqChips(){return EQUIP.map(([k,l])=>`<button class="chip" data-act="eqtog" data-k="${k}" aria-pressed="${myEq().includes(k)}">${l}</button>`).join('')+`<p class="lab" style="margin:4px 0 0">${myEq().length?'':'No equipment: you’ll get bodyweight exercises that need only a chair, a wall and some floor. '}Floor, wall and chair exercises are always included.</p>`}
 function vWelcome(){const N=4,dots=`<div class="row" style="gap:6px;justify-content:center;margin:6px 0 14px">${[...Array(N)].map((_,i)=>`<span style="width:${i===wzStep?22:8}px;height:8px;border-radius:4px;background:${i<=wzStep?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`;
- const nav=(next,back=true)=>`<div class="row" style="gap:8px;margin-top:14px;flex-wrap:nowrap">${back?'<button data-act="wz" data-g="back">Back</button>':''}<button class="pri" style="flex:1" data-act="wz" data-g="next">${next}</button></div><button class="ghost" data-act="wz" data-g="skip" style="width:100%;margin-top:6px">Skip setup</button>`;
+ const nav=(next,back=true)=>`<div class="row" style="gap:8px;margin-top:14px;flex-wrap:nowrap">${back?'<button data-act="wz" data-g="back">‹ Back</button>':''}<button class="pri" style="flex:1" data-act="wz" data-g="next">${next}</button></div><button class="ghost" data-act="wz" data-g="skip" style="width:100%;margin-top:6px">Skip setup</button>`;
  const steps=[
  ()=>`<div class="card wzcard" style="text-align:center;padding:26px 18px"><img src="img/art/welcome.webp" alt="Sprig the seedling waving beside a sunrise path" class="art fadein" style="width:100%;max-width:340px;display:block;margin:0 auto"><h1 style="margin:12px 0 2px">Welcome to Littlespring</h1><p style="margin:0 0 10px;font-weight:700;color:var(--acc)">Grow a little every day.</p>
   <p class="mut" style="margin:0 0 14px">One app for your workouts, food, sleep, mood and habits. Everything stays private on this phone.</p>
@@ -737,10 +737,14 @@ V0.addEventListener('click',async ev=>{
  if(a==='shareapp'){const url=location.href.split('#')[0].split('?')[0],t='Littlespring: a free all-in-one health app for workouts, meal plans and progress. Open it and add it to your home screen:';if(navigator.share)navigator.share({title:'Littlespring',text:t,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t+' '+url);toast('Link copied')}return}
  if(a==='rewz'){st.settings.welcomed=false;st.settings.wzAgain=1;wzStep=1;save();render();return}
  if(a==='wz'){const g=b.dataset.g;if(g==='restore'){st.settings.welcomed=true;save();location.hash='#me';tab='me';render();setTimeout(()=>toast('Use Restore from file under Your data'),400);return}
-  if(g==='skip')return finishWelcome();if(g==='back'){wzStep=Math.max(0,wzStep-1);render();scrollTo(0,0);return}
+  if(g==='skip')return finishWelcome();
+  // 14.11: right after the welcome screen, pick what you want help with first (js/firstrun.js); steps that don't apply are skipped
+  if(typeof frAsk==='function'&&wzPick&&frAsk()){if(g==='back'){wzPick=false;wzStep=0;render();scrollTo(0,0);return}if(g==='next')return frContinue()}
+  if(g==='back'){wzStep=typeof frPrev==='function'?frPrev(wzStep):Math.max(0,wzStep-1);if(wzStep===0&&typeof frAsk==='function'&&frAsk())wzPick=true;render();scrollTo(0,0);return}
+  if(wzStep===0&&g==='next'&&typeof frAsk==='function'&&frAsk()){wzPick=true;render();scrollTo(0,0);return}
   if(wzStep===1&&g==='next'){const P=prof(),miss=[!P.sex&&'gender',!(+P.age>0)&&'age',!(+P.hcm>0)&&'height',!(+P.w>0)&&'weight'].filter(Boolean);if(miss.length){const T=typeof t==='function'?t:(x=>x);toast(T('Please add your {x}. They’re needed for your calories.').replace('{x}',miss.map(x=>T(x)).join(', ')));const f=document.querySelector(`[data-c="${{gender:'sex',age:'age',height:st.settings.unit==='kg'?'hcm':'hft',weight:'w'}[miss[0]]}"]`);if(f){f.focus();f.scrollIntoView({block:'center'})}return}}
   if(wzStep===1){const R=calcRes();if(R){st.settings.kcalT=R.target;st.settings.kcalLo=R.fast<R.target?R.fast:null;st.settings.protT=R.prot}}
-  if(wzStep>=3)return finishWelcome();wzStep++;save();render();scrollTo(0,0);return}
+  {const nx=typeof frNext==='function'?frNext(wzStep):wzStep+1;if(wzStep>=3||nx==null)return finishWelcome();wzStep=nx}save();render();scrollTo(0,0);return}
  if(a==='wztgt'){st.settings.target=+b.dataset.n;save();render();return}
  if(a==='eqtog'){const E=[...myEq()],k=b.dataset.k,i=E.indexOf(k);i>=0?E.splice(i,1):E.push(k);st.settings.equip=E;save();render();return}
  if(a==='apapply'){const U=snap(),d=+b.dataset.d,S=st.settings;S.kcalT=(+S.kcalT||0)+d;if(kLo())S.kcalLo=+S.kcalLo+d;S.apSnooze=Date.now()+14*864e5;save();render();U('Calorie limit is now '+S.kcalT);return}
@@ -4169,7 +4173,7 @@ var GSTEPS=[
   p:{p:'hub',m:{hubMode:'over'},sel:'text:Health Connect',say:'Tap <b>Connect</b> and allow the data you want. Littlespring only reads it, and it stays on your phone.'}},
  {id:'garden',t:'Visit Sprig’s garden',d:'Spend leaves on decorations',done:()=>!!st.settings.gsGarden,
   p:{p:'garden',sel:'.gscroll',flag:'gsGarden',say:'This is my garden! You earn 🍃 leaves as you use the app. Spend them in the shop below and decorations grow right into the scene.'}}];
-var gsSteps=()=>GSTEPS.filter(s=>!s.native||NATIVE);
+var gsSteps=()=>GSTEPS.filter(s=>(!s.native||NATIVE)&&(typeof frGsOK!=='function'||frGsOK(s.id)));
 function gsReward(){const S=st.settings,D=S.gsDone||(S.gsDone=[]);let n=0;gsSteps().forEach(s=>{try{if(!D.includes(s.id)&&s.done()){D.push(s.id);n++}}catch(e){}});
  if(n){const g=GD();g.bonus=(+g.bonus||0)+10*n;save();setTimeout(()=>toast(`✓ Guide step done · +${10*n} 🍃 leaves`),500)}}
 function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();const L=gsSteps(),done=L.filter(s=>{try{return s.done()}catch(e){return false}});
@@ -4289,6 +4293,7 @@ var HELP=[
   ['Meal notes from the widget','Eat → Meal notes from your home screen.',{p:'food',say:'Tap <b>Turn into food logs</b> to check the foods and add them to that meal.'}],
   ['Sprig widget and quick log','Computer: right-click the app icon → Quick log. Android: the Sprig widget opens Say it.',{p:'home',qa:'menu',say:'This quick-log screen lets you log and get on with your day.'}],
   ['Sprig’s tour of the app','Tap Dewey in the corner → Sprig’s whole tour, or Tour this page.',{p:'help',sel:'[data-act=tourgo]',say:'Tap <b>Take Sprig’s tour</b> here, or tap Dewey in the corner on any page for a tour of just that page.'}],
+  ['Add more help after a calm start','When you start, you pick what you want help with first, and the rest is tucked away. Add more from the Want help with more? card on Home, or Me → Settings → Appearance and layout → Choose what shows.',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b> to add anything back. The <b>Want help with more?</b> card on Home does it in one tap too.'}],
   ['Choose what shows in the app','Me → Settings → Appearance and layout → What are you interested in?',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b>. Anything you turn off is tucked away, and you can turn it back on here.'}],
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
@@ -4763,6 +4768,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.11','2026-12-16','A calmer start',['New here? Right after the welcome screen, pick what you want help with first. Only those parts show at the start, so the app feels calmer.','Setup skips the steps you don’t need, Getting started lists only what you picked, and Home leaves out cards for the rest.','Add more any time with one tap from the Want help with more? card on Home, or in Me › Settings › Choose what shows. Nothing is removed.','If you already use Littlespring, nothing changes for you.']],
  ['14.10','2026-12-16','Tip jar',['Getting ready for an optional tip jar in Me › About and sharing. Littlespring stays free, with no ads and nothing locked. The tip jar shows up once tips open.','A tip is never needed and changes nothing in the app: no extra features, no badges, nothing saved.','The privacy policy now explains how tips are paid.']],
  ['14.9','2026-12-16','Takeout dishes',['The restaurant dishes from Wonder are now plain takeout dishes, like Pad Thai with Chicken or Butter Chicken, with the same estimated numbers. Wonder’s restaurant names and menu links are gone.','What should I eat? still suggests takeout dishes to order, with a button to find that kind of food nearby.']],
  ['14.8','2026-12-16','Phone texts in your language',['The Android app’s own texts now follow the language you picked: reminders, the lock screen, night mode and the alarm, walk and sound notifications, and the widgets (needs the new Android app, build 44)']],
@@ -5617,7 +5623,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.10',APP_NOTE='Tip jar';
+var APP_VER='14.11',APP_NOTE='A calmer start';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -9859,9 +9865,9 @@ V0.addEventListener('change',e=>{const t=e.target,S=st.settings;
 var wzLockOK=()=>typeof NATIVE!=='undefined'&&NATIVE;
 function wzLockHTML(){const on=st.settings.wzLock!==false;
  return`<div class="card" id="wzlock"><img src="img/art/still-lock-sprig.webp" alt="" style="width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 6px"><label class="row" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="wzlk" ${on?'checked':''} style="width:22px;min-height:22px;margin-top:2px"><span><b>Lock Littlespring with your fingerprint, face or PIN</b><br><span class="lab">Asks when you open the app, so nobody else can see your health data on this phone. Untick it if you’d rather not. You can change it any time in Me › Settings.</span></span></label></div>`}
-{const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===3&&wzLockOK()&&!document.getElementById('wzlock')){const n=document.querySelector('#view [data-act=wz][data-g=next]');const row=n&&n.closest('.row');if(row)row.insertAdjacentHTML('beforebegin',wzLockHTML())}}catch(e){}return r}}
+{const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===(typeof frLast==='function'?frLast():3)&&wzLockOK()&&!document.getElementById('wzlock')){const n=document.querySelector('#view [data-act=wz][data-g=next]');const row=n&&n.closest('.row');if(row)row.insertAdjacentHTML('beforebegin',wzLockHTML())}}catch(e){}return r}}
 document.addEventListener('change',e=>{if(e.target.id==='wzlk'){st.settings.wzLock=e.target.checked;save()}});
-{const _f=finishWelcome;finishWelcome=function(){const S=st.settings,want=wzLockOK()&&S.wzLock!==false&&wzStep===3;const r=_f.apply(this,arguments);
+{const _f=finishWelcome;finishWelcome=function(){const S=st.settings,want=wzLockOK()&&S.wzLock!==false&&wzStep===(typeof frLast==='function'?frLast():3);const r=_f.apply(this,arguments);
  if(want)setTimeout(()=>{nat('LSExtras','setLock',{on:true}).then(x=>{if(typeof NS!=='undefined')NS.lock={...(NS.lock||{}),...(x||{})};if(x&&x.on)toast('App lock on')}).catch(e=>toast(/confirm/i.test(String(e&&e.message||e))?'App lock stays off. Turn it on any time in Me › Settings.':'Set up a screen lock on your phone first, then turn on App lock in Me › Settings'))},600);return r}}
 
 ;
@@ -10053,7 +10059,7 @@ function tourAsk(){const S=st.settings;S.tourAsked=1;save();let o=document.getEl
   <div class="tourcard tourbtns"><button class="pri wide" data-tour="go">🌱 Tour with Sprig</button><button class="wide" data-tour="own">Explore on my own</button></div>`;
  o.querySelector('[data-tour=go]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('#tourask [data-tour]');if(!b)return;document.getElementById('tourask').hidden=true;
- if(b.dataset.tour==='go'){go('home');setTimeout(()=>tourStart(),250)}else intOpen()});
+ if(b.dataset.tour==='go'){go('home');setTimeout(()=>tourStart(),250)}else if(!st.settings.intDone)intOpen()});
 {const _f=finishWelcome;finishWelcome=function(){const S=st.settings,ask=!S.tourAsked;if(ask)S.gsTip=1;const r=_f.apply(this,arguments);if(ask)setTimeout(()=>{gsClear&&gsClear();tourAsk()},700);return r}}
 
 /* ---------- what are you interested in? ---------- */
@@ -10101,6 +10107,92 @@ setTimeout(navOffApply,0);
 /* the Getting started card on Home offers the tour too, until you've taken it */
 {const _g=guideCardHTML;guideCardHTML=function(){const h=_g.apply(this,arguments);if(!h||st.settings.tourDone)return h;
  return h.replace('<ol class="gslist">','<div class="row gstour" style="gap:8px;flex-wrap:nowrap;align-items:center;margin:4px 0 8px"><img src="img/art/sprig-wave.webp" alt="" style="width:44px;height:44px;object-fit:contain;flex:none"><span class="lab" style="flex:1">New here? Sprig can show you around first.</span><button data-act="tourgo">Tour with Sprig</button></div><ol class="gslist">')}}
+
+;
+
+/* ---- js/firstrun.js ---- */
+/* Littlespring · A calmer first run (14.11).
+   Right after the welcome screen, new people pick what they want help with first (the same interests as
+   "What are you interested in?" in tour.js). Only those parts show at the start: bottom tabs, setup steps,
+   Getting started, Home cards, the Today list and rings. Nothing is removed: everything else is tucked away
+   and comes back with one tap ("Want help with more?" on Home, Me › Arrange tabs, or Dewey's menu).
+   People who set up before 14.11 never see this: it only runs inside first-time setup. */
+
+var wzPick=false;const frSel=new Set();
+var frOn=k=>{try{return intOn(k)}catch(e){return true}};
+var frAny=(...k)=>k.some(frOn);
+// which setup steps apply: 1 About you (calories), 2 Training, 3 Eating
+var frStepOK=i=>i===0||(i===1?frAny('move','food','weight'):i===2?frOn('move'):i===3?frOn('food'):false);
+function frNext(i){for(let j=i+1;j<=3;j++)if(frStepOK(j))return j;return null}
+function frPrev(i){for(let j=i-1;j>=1;j--)if(frStepOK(j))return j;return 0}
+function frLast(){for(let j=3;j>=1;j--)if(frStepOK(j))return j;return-1}
+// the picker is part of first-time setup only (not "Set your goals" again from Getting started)
+var frAsk=()=>!st.settings.welcomed&&!st.settings.wzAgain;
+// the interests offered first (Self-care, health care and stats can be added later)
+var FRMAIN=['move','food','weight','sleep','yoga','mind'];
+
+function frPickHTML(){const L=INTS.filter(x=>FRMAIN.includes(x[0]));
+ return`<div class="card wzcard" id="frpick" style="padding:20px 16px"><img src="img/art/still-interests.webp" alt="" style="width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 4px">
+ <h2 style="margin:0 0 4px;text-align:center">What would you like help with first?</h2>
+ <p class="mut" style="margin:0 0 4px;text-align:center">Pick one or two. We’ll start with just those, so things stay calm.</p>
+ <div class="intlist frlist">${L.map(([k,i,l])=>`<label class="introw frrow"><input type="checkbox" data-frp="${k}" ${frSel.has(k)?'checked':''}><span aria-hidden="true">${i}</span><span>${l}</span></label>`).join('')}</div>
+ <p class="lab" style="margin:10px 0 0;text-align:center">You can add the rest any time. Nothing is deleted or locked.</p>
+ <div class="row" style="gap:8px;margin-top:14px;flex-wrap:nowrap"><button data-act="wz" data-g="back">‹ Back</button><button class="pri" style="flex:1" data-act="wz" data-g="next">Continue</button></div>
+ <button class="ghost" data-act="frall" style="width:100%;margin-top:6px">Show me everything</button></div>`}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-frp]');if(!c)return;c.checked?frSel.add(c.dataset.frp):frSel.delete(c.dataset.frp)});
+
+// at the start, Mind's Lessons and Therapy go with “Mind, mood and habits”, so the Mind tab only shows if you picked it
+var frIds=(k,ids)=>k==='mind'?ids.concat(['mind|learn','mind|therapy']):ids;
+// turn on what was picked, tuck away the rest (same layout.off / layout.hidden that tour.js uses)
+function frApply(sel){const L=lay(),A=new Set(INTS.flatMap(x=>frIds(x[0],x[3]))),off=new Set((L.off||[]).filter(id=>!A.has(id))),hid=new Set((L.hidden||[]).filter(id=>!(L.off||[]).includes(id)));
+ if(sel)INTS.forEach(([k,,,ids])=>{if(!sel.has(k))frIds(k,ids).forEach(id=>{off.add(id);hid.add(id)})});
+ const S=st.settings;S.layout={...L,off:[...off],hidden:[...hid]};S.intDone=1;S.frFirst=sel?[...sel]:'all';save();try{navOffApply()}catch(e){}}
+// Continue on the picker (called from the setup buttons in training.js)
+function frContinue(){if(!frSel.size){toast('Pick at least one, or tap Show me everything');return}
+ frApply(frSel);wzPick=false;const n=frNext(0);if(n==null)return finishWelcome();wzStep=n;save();render();scrollTo(0,0)}
+V0.addEventListener('click',e=>{if(!e.target.closest('[data-act=frall]'))return;frApply(null);wzPick=false;wzStep=1;save();render();scrollTo(0,0)});
+
+// setup: show the picker, skip steps that don't apply, the progress dots count only the steps you'll see, and the last one says Finish
+{const _v=vWelcome;vWelcome=function(){if(wzPick&&frAsk()){const r=_v.apply(this,arguments);const w=document.querySelector('#view .wrap');if(w)w.innerHTML=frDots('pick')+frPickHTML();return r}
+ const r=_v.apply(this,arguments);try{const w=document.querySelector('#view .wrap'),d=w&&w.firstElementChild;if(d&&!d.classList.contains('card'))d.outerHTML=frDots(wzStep);
+  if(wzStep>0&&wzStep===frLast()){const b=document.querySelector('#view [data-act=wz][data-g=next]');if(b&&!/Finish/.test(b.textContent))b.textContent='Finish'}}catch(e){}return r}}
+function frDots(cur){const L=[0,...(frAsk()?['pick']:[]),...[1,2,3].filter(frStepOK)],i=Math.max(0,L.indexOf(cur));
+ return`<div class="row" style="gap:6px;justify-content:center;margin:6px 0 14px" aria-hidden="true">${L.map((_,j)=>`<span style="width:${j===i?22:8}px;height:8px;border-radius:4px;background:${j<=i?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`}
+
+/* ---------- after setup: only what was picked ---------- */
+// Explore on my own: don't ask about interests again when the picker already did
+// (tour.js opens "What are you interested in?" only while intDone isn't set)
+
+// Home cards that belong to a part of the app that's tucked away
+var FRHOME={next:['move'],phase:['move'],treat:['move'],meals:['food'],stats:['move','weight','care']};
+var FRRING={food:['food'],workout:['move'],'qa:walk':['move'],mind:['mind']};
+{const _h=vHome;vHome=function(){const r=_h.apply(this,arguments);try{if(tourOffSet().size){
+ // workouts tucked away: the top of Home doesn't count workouts
+ if(!frOn('move')){const h=document.querySelector('#view .hero');if(h){h.querySelectorAll('svg.ring,.week,.legend').forEach(n=>n.remove());const H=h.querySelector('h1'),P=h.querySelector('.hero-in p');if(H)H.textContent='Little by little';if(P)P.textContent='Small steps add up.'}}
+ Object.entries(FRHOME).forEach(([k,I])=>{if(!frAny(...I))document.querySelectorAll(`#view .hsec[data-hk="${k}"]`).forEach(n=>n.remove())});
+ document.querySelectorAll('#view [data-act=ringgo]').forEach(b=>{const I=FRRING[b.dataset.to];if(I&&!frAny(...I))b.remove()});
+ const more=frMoreHTML();if(more){const g=document.querySelector('#view .gscard');if(g)g.insertAdjacentHTML('afterend',more);else{const w=document.querySelector('#view .wrap');if(w)w.insertAdjacentHTML('beforeend',more)}}}}catch(e){}return r}}
+// Today list: leave out meals, workouts, weigh-ins, sleep, mood or habits that are tucked away
+{const _t=todayItems;todayItems=function(){const I=_t.apply(this,arguments);if(!tourOffSet().size)return I;
+ const need={workout:['move'],weigh:['weight'],sleep:['sleep'],mood:['mind'],habits:['mind']};
+ return I.filter(x=>/^meal-/.test(x.k)?frOn('food'):need[x.k]?frAny(...need[x.k]):true)}}
+// Getting started: only the steps for what's on
+var FRGS={goals:['move','food','weight'],weight:['weight'],workout:['move'],food:['food'],sleep:['sleep'],mood:['mind'],habit:['mind'],meals:['food'],health:['move','weight','sleep']};
+function frGsOK(id){const I=FRGS[id];return!I||frAny(...I)}
+
+/* ---------- want help with more? ---------- */
+// a small card on Home with the parts that are tucked away, one tap each; "Not now" hides it for a week
+function frMoreHTML(){const S=st.settings;if(!S.frFirst||S.frFirst==='all'||!S.welcomed)return'';if(+S.frMoreT&&Date.now()-S.frMoreT<7*864e5)return'';
+ const L=INTS.filter(x=>!frOn(x[0]));if(!L.length)return'';
+ return`<div class="card frmore" id="frmore"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><img src="img/art/still-interests.webp" alt="" style="width:52px;height:52px;object-fit:contain;flex:none"><div style="flex:1;min-width:0"><b>Want help with more?</b><span class="lab" style="display:block">Tap to add it. It shows up in your tabs right away.</span></div></div>
+ <div class="row" style="gap:6px;margin-top:8px">${L.map(([k,i,l])=>`<button class="chip" data-act="fradd" data-k="${k}"><span aria-hidden="true">${i}</span> ${l}</button>`).join('')}</div>
+ <button class="ghost" data-act="frlater" style="margin-top:4px">Not now</button></div>`}
+function frAdd(k){const I=INTS.find(x=>x[0]===k);if(!I)return;const L=lay(),ids=new Set(frIds(k,I[3]));
+ st.settings.layout={...L,off:(L.off||[]).filter(x=>!ids.has(x)),hidden:(L.hidden||[]).filter(x=>!ids.has(x))};save();try{navOffApply()}catch(e){}render();toast(t('Added: {x}').replace('{x}',t(I[2])))}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=fradd],[data-act=frlater]');if(!b)return;
+ if(b.dataset.act==='fradd')frAdd(b.dataset.k);else{st.settings.frMoreT=Date.now();save();render()}});
+// "What are you interested in?" later: with Mind on, Lessons and Therapy come back too
+{const _s=intSave;intSave=function(){const r=_s.apply(this,arguments);try{if(frOn('mind')){const L=lay(),x=new Set(frIds('mind',[]));if((L.off||[]).some(id=>x.has(id))){st.settings.layout={...L,off:L.off.filter(id=>!x.has(id)),hidden:(L.hidden||[]).filter(id=>!x.has(id))};save();navOffApply();render()}}}catch(e){}return r}}
 
 ;
 

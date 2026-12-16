@@ -60,6 +60,7 @@ STEPS = [
     ('Duplicate foods', 'check_features', 'food_dupes', ()),
     ('Dewey’s courses', 'check_features', 'courses', ()),
     ('Sprig’s tour', 'check_features', 'tour_interests', ()),
+    ('Calmer first run', 'check_features', 'calm_first_run', ()),
     ('Dewey’s coaches', 'check_features', 'coaches', ()),
     ('Quick log', 'check_features', 'quicklog', ()),
     ('Arrange Home', 'check_features', 'home_drag', ()),

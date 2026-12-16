@@ -68,7 +68,7 @@ const GSTEPS=[
   p:{p:'hub',m:{hubMode:'over'},sel:'text:Health Connect',say:'Tap <b>Connect</b> and allow the data you want. Littlespring only reads it, and it stays on your phone.'}},
  {id:'garden',t:'Visit Sprig’s garden',d:'Spend leaves on decorations',done:()=>!!st.settings.gsGarden,
   p:{p:'garden',sel:'.gscroll',flag:'gsGarden',say:'This is my garden! You earn 🍃 leaves as you use the app. Spend them in the shop below and decorations grow right into the scene.'}}];
-const gsSteps=()=>GSTEPS.filter(s=>!s.native||NATIVE);
+const gsSteps=()=>GSTEPS.filter(s=>(!s.native||NATIVE)&&(typeof frGsOK!=='function'||frGsOK(s.id)));
 function gsReward(){const S=st.settings,D=S.gsDone||(S.gsDone=[]);let n=0;gsSteps().forEach(s=>{try{if(!D.includes(s.id)&&s.done()){D.push(s.id);n++}}catch(e){}});
  if(n){const g=GD();g.bonus=(+g.bonus||0)+10*n;save();setTimeout(()=>toast(`✓ Guide step done · +${10*n} 🍃 leaves`),500)}}
 function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();const L=gsSteps(),done=L.filter(s=>{try{return s.done()}catch(e){return false}});
@@ -188,6 +188,7 @@ const HELP=[
   ['Meal notes from the widget','Eat → Meal notes from your home screen.',{p:'food',say:'Tap <b>Turn into food logs</b> to check the foods and add them to that meal.'}],
   ['Sprig widget and quick log','Computer: right-click the app icon → Quick log. Android: the Sprig widget opens Say it.',{p:'home',qa:'menu',say:'This quick-log screen lets you log and get on with your day.'}],
   ['Sprig’s tour of the app','Tap Dewey in the corner → Sprig’s whole tour, or Tour this page.',{p:'help',sel:'[data-act=tourgo]',say:'Tap <b>Take Sprig’s tour</b> here, or tap Dewey in the corner on any page for a tour of just that page.'}],
+  ['Add more help after a calm start','When you start, you pick what you want help with first, and the rest is tucked away. Add more from the Want help with more? card on Home, or Me → Settings → Appearance and layout → Choose what shows.',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b> to add anything back. The <b>Want help with more?</b> card on Home does it in one tap too.'}],
   ['Choose what shows in the app','Me → Settings → Appearance and layout → What are you interested in?',{p:'me',sel:'text:Appearance and layout',say:'Open <b>Appearance and layout</b> and tap <b>Choose what shows</b>. Anything you turn off is tucked away, and you can turn it back on here.'}],
   ['Rearrange or hide tabs','Me → Settings → Appearance and layout → Arrange tabs.',{p:'me',sel:'text:Arrange tabs',say:'Drag tabs into the order you like, or hide ones you don’t use.'}],
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],

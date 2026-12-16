@@ -1638,3 +1638,7 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
 
 /* 13.1: during a tour there's room under the page, so even the last thing on it can come to the middle, clear of Sprig's bubble */
 html.touring #view{padding-bottom:60vh}
+/* 14.11 first-run picker: picked rows stand out instead of fading the others */
+.frlist .frrow{opacity:1}
+.frlist .frrow:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}
+.frmore .chip{margin:0;white-space:normal;text-align:left;height:auto;max-width:100%}

@@ -56,7 +56,7 @@ function tourAsk(){const S=st.settings;S.tourAsked=1;save();let o=document.getEl
   <div class="tourcard tourbtns"><button class="pri wide" data-tour="go">🌱 Tour with Sprig</button><button class="wide" data-tour="own">Explore on my own</button></div>`;
  o.querySelector('[data-tour=go]').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('#tourask [data-tour]');if(!b)return;document.getElementById('tourask').hidden=true;
- if(b.dataset.tour==='go'){go('home');setTimeout(()=>tourStart(),250)}else intOpen()});
+ if(b.dataset.tour==='go'){go('home');setTimeout(()=>tourStart(),250)}else if(!st.settings.intDone)intOpen()});
 {const _f=finishWelcome;finishWelcome=function(){const S=st.settings,ask=!S.tourAsked;if(ask)S.gsTip=1;const r=_f.apply(this,arguments);if(ask)setTimeout(()=>{gsClear&&gsClear();tourAsk()},700);return r}}
 
 /* ---------- what are you interested in? ---------- */
