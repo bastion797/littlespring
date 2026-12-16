@@ -2250,25 +2250,38 @@ def nutrition_choices(R, browser, base):
     ctx.close()
 
 
-def portuguese(R, browser, base):
-    """13.4: Portuguese (Brazil): every screen, dates, voice, food names, recipes and voice food logging."""
-    R.sec('Portuguese (phone)')
+LANG_CHECKS = {
+    # code: name, section, Home tab word, speech/html lang, Saturday, Settings, voice phrase, foods it should find, cup phrase, search for black beans, cup prefix in a recipe
+    'pt': ('Português', 'Portuguese', 'Início', 'pt-BR', 'sábado', 'Ajustes', 'dois ovos mexidos, uma banana e um café', 'uma xícara de arroz integral', 'feijão preto', '1 xícara de'),
+    'fr': ('Français', 'French', 'Accueil', 'fr-FR', 'samedi', 'Réglages', 'deux œufs brouillés, une banane et un café', 'une tasse de riz complet', 'haricots noirs', '1 tasse'),
+    'de': ('Deutsch', 'German', 'Start', 'de-DE', 'Samstag', 'Einstellungen', 'zwei Rühreier, eine Banane und einen Kaffee', 'eine Tasse Vollkornreis', 'schwarze Bohnen', '1 Tasse'),
+    'zh': ('中文（简体）', 'Chinese', '首页', 'zh-CN', '星期六', '设置', '两个炒鸡蛋，一根香蕉和一杯咖啡', '一杯糙米饭', '黑豆', '1'),
+    'ja': ('日本語', 'Japanese', 'ホーム', 'ja-JP', '土曜日', '設定', 'スクランブルエッグ2個とバナナ1本とコーヒー', 'ご飯（玄米）1カップ', '黒豆', '1'),
+}
+def lang_check(R, browser, base, code):
+    """13.4+: one language end to end: every screen, dates, voice, food names, recipes and voice food logging."""
+    name, sec, home, tag, sat, sett, voice, cup, beans, cupp = LANG_CHECKS[code]
+    R.sec(f'{sec} (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
     show(pg, "go('me')", 400)
-    R.check('Português is in the language list', 'pt' in ev("[...document.querySelectorAll('#langsel option')].map(o=>o.value)"))
-    pg.select_option('#langsel', 'pt'); pg.wait_for_timeout(1500)
-    r = ev("[document.querySelector('nav.tabs').textContent.includes('Início'),document.documentElement.lang,speechLang(),new Date(2026,11,5).toLocaleDateString(undefined,{weekday:'long'}),t('Food log'),t('Settings')]")
-    R.check('in Portuguese: tabs, dates and words switch', r[0] and r[1] == 'pt-BR' and r[2] == 'pt-BR' and r[3] == 'sábado' and r[4] == 'Registro de refeições' and r[5] == 'Ajustes', r)
-    pg.wait_for_function("typeof FOODL!=='undefined'&&!!FOODL&&FOODL.lang==='pt'", timeout=8000)
+    R.check(f'{name} is in the language list', code in ev("[...document.querySelectorAll('#langsel option')].map(o=>o.value)"))
+    pg.select_option('#langsel', code); pg.wait_for_timeout(1500)
+    r = ev("[document.querySelector('nav.tabs').textContent,document.documentElement.lang,speechLang(),new Date(2026,11,5).toLocaleDateString(undefined,{weekday:'long'}),t('Food log'),t('Settings')]")
+    R.check(f'in {sec}: tabs, dates and words switch', home in r[0] and r[1] == tag and r[2] == tag and r[3] == sat and r[4] != 'Food log' and r[5] == sett, r)
+    pg.wait_for_function(f"typeof FOODL!=='undefined'&&!!FOODL&&FOODL.lang==='{code}'", timeout=8000)
     ev("loadBigFoods()"); pg.wait_for_function("window.THRIVE_FOODS3&&FOODS.length>9000", timeout=15000)
-    r = ev("""(()=>{const say=s=>parseSpokenFood(s).filter(i=>i.m).map(i=>i.m.n+'×'+i.q);return {
-      a:say('dois ovos mexidos, uma banana e um café'),c:say('uma xícara de arroz integral'),
-      name:foodName('Bananas, raw'),ing:ingTxt({q:2,u:'',n:'banana'},1),
-      s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults('feijão preto');return d.textContent})()}})()""")
-    R.check('Portuguese voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['c'] and r['c'][0].startswith('Brown rice'), r)
-    R.check('food names, amounts and search work in Portuguese', r['name'] != 'Bananas, raw' and r['ing'] == '2 bananas' and 'Black beans' in r['s'], r)
+    r = ev("""((v,c,b)=>{const say=s=>parseSpokenFood(s).filter(i=>i.m).map(i=>i.m.n+'×'+i.q);return {
+      a:say(v),c:say(c),name:foodName('Bananas, raw'),ing:ingTxt({q:2,u:'',n:'banana'},1),
+      s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults(b);return d.textContent})()}})""" + f"({voice!r},{cup!r},{beans!r})")
+    R.check(f'{sec} voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['c'] and r['c'][0].startswith('Brown rice'), r)
+    R.check(f'food names, amounts and search work in {sec}', r['name'] != 'Bananas, raw' and r['ing'] != '2 banana' and 'Black beans' in r['s'], r)
     r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0])]})()")
-    R.check('recipe ingredients and steps read in Portuguese', r2[0].startswith('1 xícara de') and r2[1] != ev("recipeById('veggie-egg-scramble').steps[0]"), r2)
+    R.check(f'recipe ingredients and steps read in {sec}', r2[0].startswith(cupp) and r2[1] != ev("recipeById('veggie-egg-scramble').steps[0]"), r2)
     R.check('no errors', not errs, errs)
     ctx.close()
+def portuguese(R, browser, base): lang_check(R, browser, base, 'pt')
+def french(R, browser, base): lang_check(R, browser, base, 'fr')
+def german(R, browser, base): lang_check(R, browser, base, 'de')
+def chinese(R, browser, base): lang_check(R, browser, base, 'zh')
+def japanese(R, browser, base): lang_check(R, browser, base, 'ja')

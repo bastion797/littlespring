@@ -3,7 +3,7 @@
    anything else filled in at run time; a translation can reorder them as {1}, {2}… Untranslated text stays in English.
    Dates and numbers follow the chosen language too. Tools: tools/i18n/extract.py (keys) and tools/i18n/check.py (gaps). */
 
-const LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR']};
+const LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
 const I18N_READY=['en','es','pt'];
 const langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));

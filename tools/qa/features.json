@@ -541,7 +541,7 @@
                 "js/onboard.js"
             ],
             "help": [
-                "Language (English, Español or Português)",
+                "App language",
                 "Units (lb/kg, °F/°C)",
                 "Gender and calories",
                 "Sounds, loading animation and app lock"

@@ -116,6 +116,8 @@ const FLPL={es:w=>/[sxz]$/i.test(w)?w:/[aeiouáéó]$/i.test(w)?w+'s':w.replace(
  const b=u.split(' ')[0];if(pl&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=foodName(i.n);
  if(pl&&!u&&FLPL[FOODL.lang]&&!/[()]/.test(n)){const W=n.split(' ');W[0]=FLPL[FOODL.lang](W[0]);n=W.join(' ')}
  const X=FLU[FOODL.lang]||{},of=X.of==null?'de':X.of,sp=X.gap==null?' ':X.gap;
+ // French "de" + a vowel → "d’" joined to the food: 1 tasse d’avoine
+ if(u&&X.ofV&&/^[aeiouyhâàéèêîôœ]/i.test(n))return [q!=null?fmtQ(q):'',fU(u)+' '+X.ofV+n].filter(Boolean).join(sp);
  return [q!=null?fmtQ(q):'',u?fU(u)+(of&&sp?' ':'')+of:'',n].filter(Boolean).join(sp)}}
 {const _lb=loadBigFoods;loadBigFoods=function(){return _lb().then(r=>{flInject();return r})}}
 (window.__i18nP||Promise.resolve()).then(()=>flLoad(I18L));

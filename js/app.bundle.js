@@ -4242,7 +4242,7 @@ var HELP=[
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
-  ['Language (English, Español or Português)','Me → Settings → Language.',{p:'me',sel:'#langsel',say:'Pick English, Español or Português. The whole app switches right away.'}],
+  ['App language','Me → Settings → Language: English, Español, Português, Français, Deutsch, 中文 or 日本語.',{p:'me',sel:'#langsel',say:'Pick your language. The whole app switches right away.'}],
   ['Gender and calories','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Gender, age, height and weight work out your calories. Non-binary uses the average of the male and female formulas.'}],
   ['What changed in the latest update','Me → What’s new lists every update.',{p:'changes',say:'Every update, newest first.'}],
   ['Report a bug or send feedback','Help → Send feedback or report a problem, or tap Dewey.',{p:'help',sel:'[data-act=feedback]',say:'Pick bug, idea, confusing or love it, answer a few short questions, and add screenshots or a video if you like.'}],
@@ -5779,7 +5779,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#qa [data-sp=feedback
    anything else filled in at run time; a translation can reorder them as {1}, {2}… Untranslated text stays in English.
    Dates and numbers follow the chosen language too. Tools: tools/i18n/extract.py (keys) and tools/i18n/check.py (gaps). */
 
-var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR']};
+var LANGS={en:['English','en-US'],es:['Español','es-419'],pt:['Português','pt-BR'],fr:['Français','fr-FR'],de:['Deutsch','de-DE'],zh:['中文（简体）','zh-CN'],ja:['日本語','ja-JP']};
 // languages people can pick; one in LANGS but not here is still being translated (testers: st.settings.langBeta=true shows all)
 var I18N_READY=['en','es','pt'];
 var langOK=c=>LANGS[c]&&(I18N_READY.includes(c)||(st&&st.settings&&st.settings.langBeta));
@@ -5967,6 +5967,8 @@ var FLPL={es:w=>/[sxz]$/i.test(w)?w:/[aeiouáéó]$/i.test(w)?w+'s':w.replace(/�
  const b=u.split(' ')[0];if(pl&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=foodName(i.n);
  if(pl&&!u&&FLPL[FOODL.lang]&&!/[()]/.test(n)){const W=n.split(' ');W[0]=FLPL[FOODL.lang](W[0]);n=W.join(' ')}
  const X=FLU[FOODL.lang]||{},of=X.of==null?'de':X.of,sp=X.gap==null?' ':X.gap;
+ // French "de" + a vowel → "d’" joined to the food: 1 tasse d’avoine
+ if(u&&X.ofV&&/^[aeiouyhâàéèêîôœ]/i.test(n))return [q!=null?fmtQ(q):'',fU(u)+' '+X.ofV+n].filter(Boolean).join(sp);
  return [q!=null?fmtQ(q):'',u?fU(u)+(of&&sp?' ':'')+of:'',n].filter(Boolean).join(sp)}}
 {const _lb=loadBigFoods;loadBigFoods=function(){return _lb().then(r=>{flInject();return r})}}
 (window.__i18nP||Promise.resolve()).then(()=>flLoad(I18L));
@@ -6014,6 +6016,77 @@ FLX.pt={
  split:'e|depois|tambem|mais|alem'};
 
 FLPL.pt=w=>/s$/i.test(w)?w:/ão$/i.test(w)?w.replace(/ão$/,'ões'):/[aeiouáéó]$/i.test(w)?w+'s':/[rz]$/i.test(w)?w+'es':/l$/i.test(w)?w.replace(/l$/,'is'):w+'s';
+
+/* French (13.5) */
+FOOD_LANGS.push('fr');
+FLU.fr={w:{cup:'tasse',cups:'tasses',large:'grand',small:'petit',medium:'moyen',slice:'tranche',slices:'tranches',piece:'morceau',pieces:'morceaux',regular:'normal',size:'taille',or:'ou',serving:'portion',servings:'portions',
+  inch:'pouce',inches:'pouces',cooked:'cuit',miniature:'miniature',sandwich:'sandwich',can:'canette',cans:'canettes',package:'paquet',yields:'donne',single:'individuel',container:'pot',fillet:'filet',bag:'sachet',
+  tablespoon:'cuillère à soupe',tablespoons:'cuillères à soupe',tbsp:'c. à s.',tsp:'c. à c.',teaspoon:'cuillère à café',teaspoons:'cuillères à café',diced:'en dés',thin:'fin',nfs:'non précisé',drink:'boisson',bite:'bouchée',bites:'bouchées',bottle:'bouteille',bottles:'bouteilles',
+  whole:'entier',of:'de',egg:'œuf',eggs:'œufs',thick:'épais',per:'par',with:'avec',bar:'barre',roll:'petit pain',packet:'sachet',packets:'sachets',stick:'bâtonnet',chopped:'haché',drumstick:'pilon',breast:'blanc',thigh:'cuisse',
+  snack:'en-cas',bone:'os',slider:'mini-burger',pancake:'pancake',shell:'coquille',patty:'galette',without:'sans',crust:'pâte',chicken:'poulet',fruit:'fruit',pouch:'gourde',steak:'steak',fish:'poisson',pie:'tarte',
+  potato:'pomme de terre',sauce:'sauce',skin:'peau',cookie:'cookie',cookies:'cookies',shredded:'râpé',mashed:'écrasé',sliced:'tranché',salad:'salade',cracker:'cracker',bread:'pain',link:'saucisse',wing:'aile',boneless:'désossé',
+  frozen:'surgelé',cake:'gâteau',box:'boîte',cream:'crème',order:'portion',meal:'repas',raw:'cru',half:'moitié',scoop:'boule',scoops:'boules',quarter:'quart',bowl:'bol',bowls:'bols',hamburger:'hamburger',nut:'noix',
+  halves:'moitiés',chop:'côtelette',cubes:'cubes',cube:'cube',juice:'jus',bun:'pain',spear:'pointe',chunk:'morceau',chunks:'morceaux',ear:'épi',kernel:'grain',layer:'couche',bean:'haricot',biscuit:'biscuit',leaf:'feuille',leaves:'feuilles',
+  cone:'cornet',double:'double',square:'carré',strip:'lanière',strips:'lanières',wedge:'quartier',glass:'verre',glasses:'verres',pod:'cosse',handful:'poignée',handfuls:'poignées',plate:'assiette',plates:'assiettes',mug:'mug',mugs:'mugs',
+  portion:'portion',portions:'portions',spoonful:'cuillerée',shot:'shot',shots:'shots',tortilla:'tortilla',tortillas:'tortillas',taco:'taco',tacos:'tacos',
+  pack:'paquet',pouches:'gourdes',containers:'pots',carton:'brique',cartons:'briques',dozen:'douzaine',pinch:'pincée',dash:'trait',clove:'gousse',cloves:'gousses',head:'tête',bunch:'botte',sprig:'brin',sheet:'feuille'},
+ fem:/^(tasse|tasses|tranche|tranches|portion|portions|taille|canette|canettes|cuillère|cuillères|boisson|bouchée|bouchées|bouteille|bouteilles|barre|cuisse|coquille|galette|pâte|gourde|gourdes|tarte|pomme|sauce|peau|salade|saucisse|aile|boîte|crème|moitié|moitiés|boule|boules|côtelette|pointe|couche|feuille|feuilles|lanière|lanières|poignée|poignées|assiette|assiettes|cuillerée|tortilla|tortillas|brique|briques|douzaine|pincée|gousse|gousses|tête|botte)$/,
+ phrase:[[/\bns as to size\b/gi,'taille non précisée'],[/\bns as to [a-z ]+$/gi,'non précisé'],[/\bpalm-size portions?\b/g,'portion de la taille de la paume'],[/\bfist-size portions?\b/g,'portion de la taille du poing'],[/\bthumb-size portions?\b/g,'portion de la taille du pouce'],[/\bguideline amount\b/g,'quantité de référence'],
+  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'format en-cas'],[/\bextra-large\b/g,'très grand'],[/\bfun size\b/g,'format mini']],
+ size:{small:['petit','petite'],medium:['moyen','moyenne'],large:['grand','grande'],big:['grand','grande']},after:true,plS:true,gap:' ',of:'de',ofV:'d’',
+ plNum:r=>r.replace(/^((?:\d+(?:[.,]\d+)?)\s+)(grand|grande|moyen|moyenne|petit|petite)\b/,(m,n,w)=>parseFloat(n.replace(',','.'))>1?n+w+'s':m)};
+
+FLX.fr={
+ stop:'de du des d la le les l un une et ou avec en au aux mon ma mes pour que qui j je ai mange mangee bu pris prise avons on a petit-dejeuner dejeuner diner gouter collation repas aujourd hui hier juste peu un-peu aussi encore tasse tasses bol bols assiette assiettes verre verres morceau morceaux tranche tranches portion portions grand grande grands grandes petit petite moyen moyenne',
+ neu:'cuit cuite cuits cuites cru crue frais fraiche nature maison prepare preparee surgele surgelee entier entiere sans avec de du des la le les au et ou en type facon style sel ajoute precise fait faite',
+ num:{un:1,une:1,una:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,quinze:15,vingt:20,trente:30},
+ unit:{tasse:'cup',tasses:'cups',cuillere:'tbsp',cuilleres:'tbsp',gramme:'g',grammes:'g',once:'oz',onces:'oz',livre:'lb',livres:'lb',kilo:'kg',kilos:'kg',
+  bol:'bowl',bols:'bowls',assiette:'plate',assiettes:'plates',verre:'glass',verres:'glasses',tranche:'slice',tranches:'slices',rondelle:'slice',rondelles:'slices',poignee:'handful',poignees:'handfuls',canette:'can',canettes:'cans',boite:'can',boites:'cans',
+  bouteille:'bottle',bouteilles:'bottles',boule:'scoop',boules:'scoops',bouchee:'bite',bouchees:'bites',shot:'shot',shots:'shots'},
+ size:{grand:'large',grande:'large',grands:'large',grandes:'large',moyen:'medium',moyenne:'medium',moyens:'medium',moyennes:'medium',petit:'small',petite:'small',petits:'small',petites:'small'},
+ syn:{du:'de',des:'de',demi:'meio',demie:'meio',une:'una',douzaine:'docena',oeufs:'oeuf',patates:'pommes de terre',patate:'pomme de terre',frites:'frites',coca:'soda',sodas:'soda',biere:'biere',yaourt:'yaourt',yogourt:'yaourt'},
+ vdef:{riz:'White rice (cooked)',poulet:'Chicken breast',oeuf:'Egg',pain:'Whole-grain bread','pain grille':'Bread, wheat, toasted',toast:'Bread, wheat, toasted',flocons:'Instant oatmeal packet',lait:'2% milk',cafe:'Coffee (black)',
+  pates:'Pasta (cooked)',steak:'Sirloin steak',frites:'French fries',hamburger:'Cheeseburger',burger:'Cheeseburger',pizza:'Pizza (cheese)',saumon:'Salmon','pomme de terre':'Potato',pomme:'Apple',banane:'Banana',
+  'oeuf brouille':'Egg, whole, cooked, scrambled','oeufs brouilles':'Egg, whole, cooked, scrambled',avocat:'Avocado','riz complet':'Brown rice (cooked)','jus d orange':'Orange juice',soda:'Soft drink, cola',salade:'Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing',cereales:'Cereal, ready-to-eat, NFS'},
+ solo:'grille grillee roti rotie four cuit cuite vapeur cru crue pane panee vert verte verts rouge rouges blanc blanche noir noire jaune epice epicee sucre sucree sale salee froid froide chaud chaude grand petit moyen frit frite',
+ stem:w=>w.replace(/aux$/,'al').replace(/[sx]$/,''),minPre:5,
+ split:'et|puis|ensuite|aussi|plus',
+ prep:(s,X)=>flPrep(String(s).replace(/\b([dlj])['’]\s*/gi,(m,c)=>c.toLowerCase()==='d'?'de ':'').replace(/œ/g,'oe'),X)};
+FLPL.fr=w=>/[sxz]$/i.test(w)?w:/(eau|au|eu)$/i.test(w)?w+'x':/al$/i.test(w)?w.replace(/al$/,'aux'):w+'s';
+
+/* German (13.5): sizes go before the thing, nouns start with a capital */
+FOOD_LANGS.push('de');
+FLU.de={w:{cup:'Tasse',cups:'Tassen',large:'groß',small:'klein',medium:'mittel',slice:'Scheibe',slices:'Scheiben',piece:'Stück',pieces:'Stück',regular:'normal',size:'Größe',or:'oder',serving:'Portion',servings:'Portionen',
+  inch:'Zoll',inches:'Zoll',cooked:'gekocht',miniature:'Mini',sandwich:'Sandwich',can:'Dose',cans:'Dosen',package:'Packung',yields:'ergibt',single:'einzeln',container:'Becher',fillet:'Filet',bag:'Beutel',
+  tablespoon:'Esslöffel',tablespoons:'Esslöffel',tbsp:'EL',tsp:'TL',teaspoon:'Teelöffel',teaspoons:'Teelöffel',diced:'gewürfelt',thin:'dünn',nfs:'ohne Angabe',drink:'Getränk',bite:'Bissen',bites:'Bissen',bottle:'Flasche',bottles:'Flaschen',
+  whole:'ganz',of:'',egg:'Ei',eggs:'Eier',thick:'dick',per:'pro',with:'mit',bar:'Riegel',roll:'Brötchen',packet:'Päckchen',packets:'Päckchen',stick:'Stange',chopped:'gehackt',drumstick:'Unterschenkel',breast:'Brust',thigh:'Oberschenkel',
+  snack:'Snack',bone:'Knochen',slider:'Mini-Burger',pancake:'Pfannkuchen',shell:'Schale',patty:'Patty',without:'ohne',crust:'Boden',chicken:'Hähnchen',fruit:'Obst',pouch:'Quetschbeutel',steak:'Steak',fish:'Fisch',pie:'Kuchen',
+  potato:'Kartoffel',sauce:'Soße',skin:'Haut',cookie:'Keks',cookies:'Kekse',shredded:'gerieben',mashed:'zerdrückt',sliced:'in Scheiben',salad:'Salat',cracker:'Cracker',bread:'Brot',link:'Würstchen',wing:'Flügel',boneless:'ohne Knochen',
+  frozen:'tiefgekühlt',cake:'Kuchen',box:'Schachtel',cream:'Sahne',order:'Portion',meal:'Mahlzeit',raw:'roh',half:'Hälfte',scoop:'Kugel',scoops:'Kugeln',quarter:'Viertel',bowl:'Schüssel',bowls:'Schüsseln',hamburger:'Hamburger',nut:'Nuss',
+  halves:'Hälften',chop:'Kotelett',cubes:'Würfel',cube:'Würfel',juice:'Saft',bun:'Brötchen',spear:'Stange',chunk:'Stück',chunks:'Stücke',ear:'Kolben',kernel:'Korn',layer:'Schicht',bean:'Bohne',biscuit:'Keks',leaf:'Blatt',leaves:'Blätter',
+  cone:'Waffel',double:'doppelt',square:'Quadrat',strip:'Streifen',strips:'Streifen',wedge:'Spalte',glass:'Glas',glasses:'Gläser',pod:'Schote',handful:'Handvoll',handfuls:'Handvoll',plate:'Teller',plates:'Teller',mug:'Becher',mugs:'Becher',
+  portion:'Portion',portions:'Portionen',spoonful:'Löffel',shot:'Shot',shots:'Shots',tortilla:'Tortilla',tortillas:'Tortillas',taco:'Taco',tacos:'Tacos',
+  pack:'Packung',pouches:'Quetschbeutel',containers:'Becher',carton:'Packung',cartons:'Packungen',dozen:'Dutzend',pinch:'Prise',dash:'Spritzer',clove:'Zehe',cloves:'Zehen',head:'Kopf',bunch:'Bund',sprig:'Zweig',sheet:'Blatt'},
+ phrase:[[/\bns as to size\b/gi,'Größe ohne Angabe'],[/\bns as to [a-z ]+$/gi,'ohne Angabe'],[/\bpalm-size portions?\b/g,'Portion so groß wie die Handfläche'],[/\bfist-size portions?\b/g,'Portion so groß wie eine Faust'],[/\bthumb-size portions?\b/g,'Portion so groß wie ein Daumen'],[/\bguideline amount\b/g,'Richtmenge'],
+  [/\bfl oz\b/g,'fl oz'],[/\bsnack-size\b/g,'Snackgröße'],[/\bextra-large\b/g,'extragroß'],[/\bfun size\b/g,'Minigröße']],
+ size:{small:['kleine','kleine'],medium:['mittlere','mittlere'],large:['große','große'],big:['große','große']},after:false,gap:' ',of:''};
+
+FLX.de={
+ stop:'ich hatte habe hab gegessen getrunken esse trinke ein eine einen einem einer eines und oder mit zum zur zu im in am an auf von vom der die das den dem des mein meine fur heute gestern nur etwas noch auch fruhstuck mittagessen abendessen snack mahlzeit tasse tassen schussel schusseln teller glas glaser stuck scheibe scheiben portion portionen gross grosse grossen klein kleine kleinen mittel mittlere',
+ neu:'gekocht gekochte gekochter roh rohe frisch frische natur hausgemacht zubereitet tiefgekuhlt ganz ganze ohne mit von und oder in art salz gesalzen angabe gemacht',
+ num:{ein:1,eine:1,einen:1,einem:1,einer:1,zwei:2,drei:3,vier:4,funf:5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,zwolf:12,funfzehn:15,zwanzig:20,dreissig:30},
+ unit:{tasse:'cup',tassen:'cups',essloffel:'tbsp',loffel:'tbsp',teeloffel:'tsp',gramm:'g',unze:'oz',unzen:'oz',pfund:'lb',kilo:'kg',
+  schussel:'bowl',schusseln:'bowls',schale:'bowl',schalen:'bowls',teller:'plate',glas:'glass',glaser:'glasses',scheibe:'slice',scheiben:'slices',handvoll:'handful',dose:'can',dosen:'cans',
+  flasche:'bottle',flaschen:'bottles',kugel:'scoop',kugeln:'scoops',bissen:'bite',shot:'shot',shots:'shots'},
+ size:{gross:'large',grosse:'large',grossen:'large',grosser:'large',grosses:'large',mittel:'medium',mittlere:'medium',mittleren:'medium',klein:'small',kleine:'small',kleinen:'small',kleiner:'small',kleines:'small'},
+ syn:{halbe:'meio',halben:'meio',halb:'meio',halbes:'meio',dutzend:'docena',ruhrei:'ruhrei',ruhreier:'ruhrei',spiegeleier:'spiegelei',eier:'ei',pommes:'pommes',cola:'cola',kaffe:'kaffee'},
+ vdef:{reis:'White rice (cooked)',hahnchen:'Chicken breast',huhn:'Chicken breast',ei:'Egg',brot:'Whole-grain bread',toast:'Bread, wheat, toasted',haferflocken:'Instant oatmeal packet',milch:'2% milk',kaffee:'Coffee (black)',
+  nudeln:'Pasta (cooked)',pasta:'Pasta (cooked)',steak:'Sirloin steak',pommes:'French fries',burger:'Cheeseburger',hamburger:'Cheeseburger',pizza:'Pizza (cheese)',lachs:'Salmon',kartoffel:'Potato',kartoffeln:'Potato',apfel:'Apple',banane:'Banana',
+  ruhrei:'Egg, whole, cooked, scrambled',avocado:'Avocado',vollkornreis:'Brown rice (cooked)',orangensaft:'Orange juice',cola:'Soft drink, cola',salat:'Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing',musli:'Cereal, ready-to-eat, NFS',cornflakes:'Cereal, ready-to-eat, NFS'},
+ solo:'gegrillt gegrillte gebraten gebratene gebacken gekocht gedampft roh paniert grun grune rot rote weiss weisse schwarz schwarze gelb scharf susse suss salzig kalt kalte warm heiss gross klein frittiert',
+ stem:w=>w.replace(/(en|er|e|n|s)$/,''),minPre:5,
+ split:'und|dann|danach|ausserdem|auch|plus'};
+FLPL.de=w=>w;
 
 ;
 
@@ -8954,15 +9027,19 @@ if(typeof foodName==='function'){const _fn=foodName;foodName=function(n){const r
 function tempIsC(){const S=st.settings;return S.tempU?S.tempU==='c':S.unit==='kg'}
 
 /* ---------- 1. the language screen ---------- */
-var LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!'};
+var LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!',fr:'Bonjour !',de:'Hallo!',zh:'你好！',ja:'こんにちは！'};
+// "choose your language" and "change it any time" in each language; only the languages on offer are shown
+var LANGPICK={es:['Elige tu idioma','Puedes cambiarlo cuando quieras en Yo › Ajustes.'],pt:['Escolha seu idioma','Você pode mudar quando quiser em Eu › Ajustes.'],
+ fr:['Choisis ta langue','Tu peux la changer quand tu veux dans Moi › Réglages.'],de:['Wähle deine Sprache','Du kannst sie jederzeit unter Ich › Einstellungen ändern.'],
+ zh:['选择你的语言','你可以随时在 我 › 设置 中更改。'],ja:['言語を選んでください','「マイページ › 設定」でいつでも変更できます。']};
 function langPickShow(){const S=st.settings;let o=document.getElementById('langpick');
  if(S.welcomed||S.langSet){if(o)o.remove();return}
  const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
  if(!o){o=document.createElement('div');o.id='langpick';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Language · Idioma');o.dataset.notr='1';document.body.appendChild(o)}
  const cur=appLang();
- o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma · Escolha seu idioma</p>
+ o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px" data-notr>${L.filter(c=>LANGPICK[c]).map(c=>`<span lang="${LANGS[c][1]}">${LANGPICK[c][0]}</span>`).join(' · ')}</p>
   <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
-  <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes. · Você pode mudar quando quiser em Eu › Ajustes.</p></div>`}
+  <p class="lab" style="margin:12px 0 0" data-notr>You can change this any time in Me › Settings.${L.filter(c=>LANGPICK[c]).map(c=>` · <span lang="${LANGS[c][1]}">${LANGPICK[c][1]}</span>`).join('')}</p></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
  S.lang=c;S.langSet=1;// metric is the usual choice outside the US: suggest it, still changeable on the next screens
  if(!S.unitPicked&&c!=='en'&&S.unit!=='kg'){try{setUnit('kg')}catch(x){S.unit='kg'}}

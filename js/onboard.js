@@ -7,15 +7,19 @@
 function tempIsC(){const S=st.settings;return S.tempU?S.tempU==='c':S.unit==='kg'}
 
 /* ---------- 1. the language screen ---------- */
-const LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!'};
+const LANGFLAG={en:'Hello!',es:'¡Hola!',pt:'Olá!',fr:'Bonjour !',de:'Hallo!',zh:'你好！',ja:'こんにちは！'};
+// "choose your language" and "change it any time" in each language; only the languages on offer are shown
+const LANGPICK={es:['Elige tu idioma','Puedes cambiarlo cuando quieras en Yo › Ajustes.'],pt:['Escolha seu idioma','Você pode mudar quando quiser em Eu › Ajustes.'],
+ fr:['Choisis ta langue','Tu peux la changer quand tu veux dans Moi › Réglages.'],de:['Wähle deine Sprache','Du kannst sie jederzeit unter Ich › Einstellungen ändern.'],
+ zh:['选择你的语言','你可以随时在 我 › 设置 中更改。'],ja:['言語を選んでください','「マイページ › 設定」でいつでも変更できます。']};
 function langPickShow(){const S=st.settings;let o=document.getElementById('langpick');
  if(S.welcomed||S.langSet){if(o)o.remove();return}
  const L=Object.keys(LANGS).filter(langOK);if(L.length<2){S.langSet=1;return}
  if(!o){o=document.createElement('div');o.id='langpick';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Language · Idioma');o.dataset.notr='1';document.body.appendChild(o)}
  const cur=appLang();
- o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px">Elige tu idioma · Escolha seu idioma</p>
+ o.innerHTML=`<div class="tourcard" style="text-align:center"><img src="img/art/still-lang-hello.webp" alt="" style="width:120px;height:120px;object-fit:contain"><h2 style="margin:6px 0 2px">Choose your language</h2><p class="lab" style="margin:0 0 12px" data-notr>${L.filter(c=>LANGPICK[c]).map(c=>`<span lang="${LANGS[c][1]}">${LANGPICK[c][0]}</span>`).join(' · ')}</p>
   <div class="langlist">${L.map(c=>`<button class="langbtn${c===cur?' pri':''}" data-lang="${c}" lang="${LANGS[c][1]}"><b>${esc(LANGS[c][0])}</b><span>${esc(LANGFLAG[c]||'')}</span></button>`).join('')}</div>
-  <p class="lab" style="margin:12px 0 0">You can change this any time in Me › Settings. · Puedes cambiarlo cuando quieras en Yo › Ajustes. · Você pode mudar quando quiser em Eu › Ajustes.</p></div>`}
+  <p class="lab" style="margin:12px 0 0" data-notr>You can change this any time in Me › Settings.${L.filter(c=>LANGPICK[c]).map(c=>` · <span lang="${LANGS[c][1]}">${LANGPICK[c][1]}</span>`).join('')}</p></div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('#langpick [data-lang]');if(!b)return;const S=st.settings,c=b.dataset.lang;
  S.lang=c;S.langSet=1;// metric is the usual choice outside the US: suggest it, still changeable on the next screens
  if(!S.unitPicked&&c!=='en'&&S.unit!=='kg'){try{setUnit('kg')}catch(x){S.unit='kg'}}
