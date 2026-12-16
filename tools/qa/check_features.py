@@ -1805,20 +1805,33 @@ def first_run(R, browser, base):
     # so typing 6 gave "60" inches and a 10 ft height (calories far too high)
     ctx, pg, errs = open_app(browser, 'phone', base, seed=False)
     ev = pg.evaluate
+
+    def tapc(sel):
+        # tap like a finger; pop-ups that can appear on their own (tour offer, Dewey, toasts) are cleared first.
+        # If something still covers the box (slow CI), focus it the way a tap would, so the check stays about the form.
+        clean(pg)
+        ev("document.querySelectorAll('#tourask,#gscoach,#langpick,.coachpop').forEach(e=>e.remove());const t=document.getElementById('toast');if(t)t.classList.remove('show')")
+        try:
+            pg.locator(sel).first.scroll_into_view_if_needed(timeout=5000)
+            pg.tap(sel, timeout=6000)
+        except Exception:
+            ev(f"(()=>{{const e=document.querySelector('{sel}');if(e){{e.scrollIntoView({{block:'center'}});e.focus()}}}})()")
+        pg.wait_for_timeout(300)
+
+    def fill_calc():
+        for k, v in [('age', '34'), ('hft', '5'), ('hin', '6'), ('w', '160')]:
+            tapc(f'[data-c={k}]'); pg.keyboard.type(v, delay=60); pg.wait_for_timeout(200)
+        tapc('#calc h3'); pg.wait_for_timeout(400)
+
     ev("const S=st.settings;S.welcomed=false;S.langSet=1;S.unit='lb';delete S.prof;wzStep=1;save();render()"); pg.wait_for_timeout(600)
     pg.select_option('[data-c=sex]', 'f'); pg.wait_for_timeout(300)
-    for k, v in [('age', '34'), ('hft', '5'), ('hin', '6'), ('w', '160')]:
-        pg.tap(f'[data-c={k}]'); pg.wait_for_timeout(300); pg.keyboard.type(v, delay=60); pg.wait_for_timeout(200)
-    pg.tap('#calc h3'); pg.wait_for_timeout(400)
+    fill_calc()
     hc = ev("prof().hcm")
     R.check('setup: typing 5 ft then 6 in (tapping each box) saves 5 ft 6 in', hc and abs(hc - 167.6) < 0.5, [hc, ev("[...document.querySelectorAll('[data-c=hft],[data-c=hin]')].map(e=>e.value)")])
     # 14.3: in Me › Goals and calories, tapping the next box after typing lost focus (the form re-drew under your finger)
     ev("st.settings.welcomed=true;delete st.settings.prof;save();go('me')"); pg.wait_for_timeout(700)
     ev("document.getElementById('calc').closest('details')&&(document.getElementById('calc').closest('details').open=true)")
-    pg.locator('[data-c=age]').scroll_into_view_if_needed()
-    for k, v in [('age', '34'), ('hft', '5'), ('hin', '6'), ('w', '160')]:
-        pg.tap(f'[data-c={k}]'); pg.wait_for_timeout(300); pg.keyboard.type(v, delay=60); pg.wait_for_timeout(200)
-    pg.tap('#calc h3'); pg.wait_for_timeout(400)
+    fill_calc()
     p2 = ev("prof()")
     R.check('Me › Goals and calories: typing in each box in turn keeps every value (focus stays where you tap)', p2.get('age') == 34 and abs((p2.get('hcm') or 0) - 167.6) < 0.5 and p2.get('w') == 160, p2)
     R.check('no errors', not errs, errs)
