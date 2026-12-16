@@ -4760,6 +4760,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['14.7','2026-12-16','Weather from MET Norway',['The garden’s weather and the weather in Connections now come from MET Norway, the Norwegian weather service, which lets apps like this one use its forecasts.','Connections now keeps each day’s weather from the forecast, starting the day you turn on Match my weather. Weather you already have stays.']],
  ['14.6','2026-12-16','US grocery products',['Food search now finds over 360,000 US grocery products from the USDA’s public list, like fairlife milk or Great Value yogurt. They show under your results as you type, with the numbers from the label.','Barcode scans check the USDA list too when Open Food Facts doesn’t have the product.','The grocery-store brand products copied from another website are gone, since the USDA list covers them. Restaurant dishes are still here.']],
  ['14.5','2026-12-16','Food search in your language',['Searching packaged foods online now looks in your language first, so French, German, Spanish, Portuguese, Chinese and Japanese products are easier to find, and they show their name in your language when Open Food Facts has it','Picking a store like Lidl or Aldi no longer limits the online search to US products when the app isn’t in English']],
  ['14.4','2026-12-16','Clearer privacy',['A new, fuller privacy policy lists everything that ever leaves your phone, in all seven languages. Find it in Me › Your data and privacy.','A consumer health data notice for Washington, Nevada and Connecticut: your health data stays on your device and is never sold or shared.','Lab results and blood pressure use plainer words, like “Above the usual range”, instead of medical terms.','Getting ready for Google Play: the Play version will get its updates from the Play Store.']],
@@ -5500,7 +5501,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='14.6',APP_NOTE='US grocery products';
+var APP_VER='14.7',APP_NOTE='Weather from MET Norway';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7046,14 +7047,23 @@ V0.addEventListener('submit',e=>{if(e.target.id!=='g2f')return;e.preventDefault(
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='hub'&&hubMode==='over'&&!document.querySelector('#view .recapcard')&&typeof recapOpen==='function'){const c=document.querySelector('#view .gcard')||document.querySelector('#view .wrap .card');
  if(c)c.insertAdjacentHTML('afterend',`<button class="card recapcard" data-act="recap"><span class="rc-sprig" aria-hidden="true" style="font-size:28px">📖</span><span style="flex:1;text-align:left"><b>Your week in review</b><span class="lab" style="display:block">Your highlights as a story you can share</span></span><span aria-hidden="true">▶</span></button>`)}}catch(e){}return r}}
 /* ---------- a garden with your real weather ---------- */
-var WXC=c=>c==null?null:c>=95?'storm':c>=71&&c<=77||c===85||c===86?'snow':c>=51&&c<=67||c>=80&&c<=82?'rain':c>=45&&c<=48?'fog':c>=2&&c<=3?'cloud':'clear';
+/* Weather comes from MET Norway (api.met.no): free, worldwide, CC BY 4.0, commercial use allowed with credit.
+   Their terms: no more than 4 decimals in the position (we send 1), don't ask again before the Expires time,
+   browsers are identified by their Origin. Temperatures arrive in °C; rain in mm. One response feeds the garden and Connections. */
+var metC=null;
+async function metFetch(){const S=st.settings,k=S.gLoc.lat+','+S.gLoc.lon;if(metC&&metC.k===k&&Date.now()<metC.exp)return metC.j;
+ const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${S.gLoc.lat}&lon=${S.gLoc.lon}`);if(!r.ok)throw new Error('weather '+r.status);
+ const j=await r.json(),ex=Date.parse(r.headers.get('expires')||'');metC={k,j,exp:isNaN(ex)?Date.now()+30*6e4:ex};return j}
+var metT=c=>c==null?null:Math.round(tempIsC()?c:c*9/5+32);
+var WXC=s=>!s?null:/thunder/.test(s)?'storm':/snow/.test(s)?'snow':/rain|sleet/.test(s)?'rain':/fog/.test(s)?'fog':/cloudy/.test(s)?'cloud':'clear';
 async function wxGet(force){const S=st.settings;if(!S.gWeather||!S.gLoc)return null;const W=S.gWx;if(!force&&W&&Date.now()-W.at<45*6e4)return W;
- try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${S.gLoc.lat}&longitude=${S.gLoc.lon}&current=weather_code,temperature_2m,is_day&temperature_unit=${tempIsC()?'celsius':'fahrenheit'}`);const j=await r.json();const c=j.current||{};S.gWx={at:Date.now(),code:c.weather_code,t:Math.round(c.temperature_2m),day:c.is_day,k:WXC(c.weather_code)};save0();return S.gWx}catch(e){return W||null}}
+ try{const j=await metFetch(),x=((j.properties||{}).timeseries||[])[0]||{},D=x.data||{},n=D.next_1_hours||D.next_6_hours||{},s=(n.summary||{}).symbol_code||'',i=(D.instant||{}).details||{};
+  S.gWx={at:Date.now(),code:s,t:metT(i.air_temperature),day:/_night|_polartwilight/.test(s)?0:1,k:WXC(s)};save0();return S.gWx}catch(e){return W||null}}
 async function wxOn(){if(!navigator.geolocation){toast('Location isn’t available here');return}
  navigator.geolocation.getCurrentPosition(async p=>{st.settings.gLoc={lat:Math.round(p.coords.latitude*10)/10,lon:Math.round(p.coords.longitude*10)/10};st.settings.gWeather=true;save();await wxGet(true);render();toast('The garden now shows your weather')},()=>{toast('Allow location to match the weather');render()},{maximumAge:36e5,timeout:15000})}
 function wxFX(k){if(!k||k==='clear'||k==='fog'||k==='cloud')return k==='cloud'||k==='fog'?`<div class="wx wx-${k}" aria-hidden="true"></div>`:'';const n=k==='snow'?40:60;
  return`<div class="wx wx-${k}" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-((i*0.37)%2.5).toFixed(2)}s;animation-duration:${k==='snow'?(4+(i%5)*.6).toFixed(1):(0.6+(i%4)*.12).toFixed(2)}s"></i>`).join('')}</div>`}
-function wxCardHTML(){const S=st.settings,W=S.gWx;return`<div class="card wxcard"><label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="gwx" ${S.gWeather?'checked':''} style="width:22px;min-height:22px"><span><b>🌦️ Match my weather</b><span class="lab" style="display:block">${S.gWeather&&W?`Now: ${W.t}° and ${({clear:'clear',cloud:'cloudy',rain:'raining',snow:'snowing',storm:'stormy',fog:'foggy'})[W.k]||'—'}. `:''}Rain, snow, clouds and storms show in the garden. Uses your rough location (to about 10 km), sent only to the free Open-Meteo weather service.</span></span></label></div>`}
+function wxCardHTML(){const S=st.settings,W=S.gWx;return`<div class="card wxcard"><label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="gwx" ${S.gWeather?'checked':''} style="width:22px;min-height:22px"><span><b>🌦️ Match my weather</b><span class="lab" style="display:block">${S.gWeather&&W?`Now: ${W.t}° and ${({clear:'clear',cloud:'cloudy',rain:'raining',snow:'snowing',storm:'stormy',fog:'foggy'})[W.k]||'—'}. `:''}Rain, snow, clouds and storms show in the garden. Uses your rough location (to about 10 km), sent only to the free MET Norway weather service.</span></span></label></div>`}
 document.addEventListener('change',e=>{if(e.target.id==='gwx'){if(e.target.checked)wxOn();else{st.settings.gWeather=false;save();render()}}});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='garden'){const P=document.querySelector('#view .gpanel[data-area=main]');const S=st.settings;
  if(P&&!P.querySelector('.wx')&&S.gWeather&&S.gWx){P.insertAdjacentHTML('beforeend',wxFX(S.gWx.k))}
@@ -7087,7 +7097,7 @@ var PRIV=[
  ['meals','🍳','Meal plans, recipes and groceries','Your plans, own recipes, grocery list, pantry and receipts',()=>(st.recipes||[]).length+Object.keys(st.mealPlan||{}).length+(st.grocery||[]).length,o=>({mealPlan:o.mealPlan,recipes:o.recipes,grocery:o.grocery,receipts:o.receipts,meals:o.meals}),()=>{st.mealPlan={};st.recipes=[];st.grocery=[];st.receipts=[];st.meals=[]}],
  ['garden','🌱','Garden, badges and goals','Garden items, badge history, goals with dates',()=>(st.settings.badgeLog||[]).length+goals2().length,o=>({garden:o.garden,goals2:o.goals2,badgeLog:o.settings&&o.settings.badgeLog}),()=>{st.garden={};st.goals2=[];st.settings.badgeLog=[];st.settings.badgesGot=[]}]];
 function privOut(){const S=st.settings,L=[['🍎','Food lookups','When you search foods or scan a barcode, the food name or barcode (and the store, if you pick one, and the app’s language) is sent to Open Food Facts (a free public database). US grocery products come in small pieces from Littlespring’s own website. Nothing about you.'],typeof PLAYB!=='undefined'&&PLAYB?['🔄','App updates','Updates come through Google Play. The app’s pages load from GitHub Pages, which sees your IP address, like any website.']:['🔄','App updates','The app checks GitHub for a newer version. GitHub sees your IP address, like any website, and nothing else.']];
- if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to Open-Meteo for the weather, once an hour for the garden and once a day for the last 3 months used in Connections. Turn it off in the garden.`]);
+ if(S.gWeather)L.push(['🌦️','Garden weather',`Your rough location (to about 10 km) goes to MET Norway for the weather forecast, about once an hour. Each day’s forecast is kept for Connections. Turn it off in the garden.`]);
  if(typeof syCfg==='function'&&syCfg())L.push(['🔐','Sync','Your data, encrypted on this device first, goes to your own private GitHub repository. No one else can read it.']);
  if(S.voiceCloud)L.push(['🎤','Voice typing','Speech is turned into text by your phone’s speech service (Google on Android).']);
  return L}
@@ -8023,16 +8033,21 @@ GDECO.push(['discovery','bed','Discovery flowers','lab']);GDATA.layers['deco-dis
 /* ---- js/forecast2.js ---- */
 /* Littlespring · Weather in Connections, tomorrow's forecast and the symptom detective (12.67).
    - Weather: with "Match my weather" on in the garden, the daily high, rain and air pressure for the last 3 months are kept
-     in st.wxDays {'YYYY-MM-DD': {hi, rain, p}} (same rough location, same free Open-Meteo service). Connections compares them
+     in st.wxDays {'YYYY-MM-DD': {hi, rain, p}} (same rough location, same free MET Norway forecast, see cool2.js). MET Norway has no
+     past weather, so each day keeps the forecast made for it the day before (from the day you turn it on). Connections compares them
      with mood, energy, sleep and symptoms.
    - Tomorrow's forecast: in the evening Sprig gives one line about tomorrow, built from your own Connections.
    - Symptom detective: when a symptom keeps coming back, Dewey asks one question that fills a gap in your logs.
      Answers are kept in st.dayFlags {'YYYY-MM-DD': {late:1|0, drink:1|0, caf:1|0}} and used by Connections. */
 var wxDays=()=>st.wxDays&&typeof st.wxDays==='object'&&!Array.isArray(st.wxDays)?st.wxDays:(st.wxDays={});
 async function wxHistory(force){const S=st.settings;if(!S.gWeather||!S.gLoc||!navigator.onLine)return;if(!force&&S.wxHistAt===today())return;
- try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${S.gLoc.lat}&longitude=${S.gLoc.lon}&daily=temperature_2m_max,precipitation_sum&hourly=pressure_msl&past_days=92&forecast_days=2&timezone=auto&temperature_unit=${tempIsC()?'celsius':'fahrenheit'}`;
-  const j=await (await fetch(u)).json(),W=wxDays(),P={};(j.hourly&&j.hourly.time||[]).forEach((t,i)=>{const d=t.slice(0,10),v=j.hourly.pressure_msl[i];if(v!=null)(P[d]=P[d]||[]).push(v)});
-  (j.daily&&j.daily.time||[]).forEach((d,i)=>{const p=P[d];W[d]={hi:Math.round(j.daily.temperature_2m_max[i]),rain:Math.round((j.daily.precipitation_sum[i]||0)*10)/10,p:p&&p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length):null,u:tempIsC()?'c':'f'}});
+ try{const j=await metFetch(),W=wxDays(),td=today(),H={};
+  ((j.properties||{}).timeseries||[]).forEach(x=>{const d=iso(new Date(x.time)),D=x.data||{},i=(D.instant||{}).details||{},h=H[d]=H[d]||{t:[],p:[],r:0};
+   if(i.air_temperature!=null)h.t.push(i.air_temperature);if(i.air_pressure_at_sea_level!=null)h.p.push(i.air_pressure_at_sea_level);
+   const n=D.next_1_hours&&D.next_1_hours.details||D.next_6_hours&&D.next_6_hours.details;if(n&&n.precipitation_amount!=null)h.r+=n.precipitation_amount});
+  // past days are never changed; today keeps the forecast it got yesterday; later days get the newest forecast
+  Object.keys(H).forEach(d=>{const h=H[d];if(d<td||(d===td&&W[d])||!h.t.length||(d>td&&h.t.length<3))return;
+   W[d]={hi:metT(Math.max(...h.t)),rain:Math.round(h.r*10)/10,p:h.p.length?Math.round(h.p.reduce((a,b)=>a+b,0)/h.p.length):null,u:tempIsC()?'c':'f'}});
   Object.keys(W).forEach(d=>{if(d<addD(today(),-400))delete W[d]});S.wxHistAt=today();save0()}catch(e){}}
 setTimeout(()=>wxHistory(),4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxHistory()});
 // turning garden weather on fetches the history straight away
@@ -8722,7 +8737,7 @@ if(typeof PRIV!=='undefined'){const add=r=>{if(!PRIV.some(x=>x[0]===r[0]))PRIV.p
  add(['lab','📓','Experiments','Dewey’s lab notebook',()=>(st.experiments||[]).length,o=>({experiments:o.experiments}),()=>{st.experiments=[]}]);
  add(['friends','💚','Friends','Friends’ cards, cheers and shared challenges',()=>(st.friends||[]).length+(st.fchal||[]).length,o=>({friends:o.friends,fchal:o.fchal}),()=>{st.friends=[];st.fchal=[];delete st.settings.fcheers;delete st.settings.finbox}]);
  add(['days','📅','Day notes','Rest, sick and injured days, and your answers to Dewey’s questions',()=>Object.keys(st.dayStatus||{}).length+Object.keys(st.dayFlags||{}).length,o=>({dayStatus:o.dayStatus,dayFlags:o.dayFlags}),()=>{st.dayStatus={};st.dayFlags={}}]);
- add(['wx','☀️','Weather history','Daily weather for the last 3 months, used in Connections',()=>(st.wxDays&&typeof st.wxDays==='object'?Object.keys(st.wxDays).length:0),o=>({wxDays:o.wxDays}),()=>{delete st.wxDays}]);}
+ add(['wx','☀️','Weather history','Daily weather from the forecast, used in Connections',()=>(st.wxDays&&typeof st.wxDays==='object'?Object.keys(st.wxDays).length:0),o=>({wxDays:o.wxDays}),()=>{delete st.wxDays}]);}
 
 ;
 
@@ -10092,7 +10107,7 @@ var CREDITS=[
   ['Restaurant and brand names','Belong to their owners. Littlespring isn’t connected with or endorsed by them.',''],
   ['Recipes and grocery prices','Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.','']]],
  ['☀️','Weather',[
-  ['Open-Meteo','Weather forecasts for the garden and the heat tips. Data under CC BY 4.0.','https://open-meteo.com']]],
+  ['MET Norway','Weather forecasts for the garden and Connections, from the Norwegian Meteorological Institute. Data under CC BY 4.0.','https://api.met.no']]],
  ['🔔','Sounds',[
   ['Sleep sounds and bells','Recordings shared on freesound.org, Wikimedia Commons and Pixabay, under CC0, public domain, the Pixabay license or CC BY. Each recordist is listed under Sleep sounds › Sound credits.','']]],
  ['📝','Fonts',[

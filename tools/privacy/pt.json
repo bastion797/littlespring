@@ -35,7 +35,7 @@
  ["p", "Só isto, e só quando você usa o recurso:"],
  ["ul", [
   "<b>Busca de alimentos e códigos de barras</b>: as palavras que você busca, o número do código de barras, a loja se você escolher uma e o idioma do app vão para o Open Food Facts, um banco de dados de alimentos público e gratuito. A lista do USDA de produtos de supermercado dos EUA vem em pedaços pequenos do próprio site do Littlespring; os nomes dos arquivos mostram só as primeiras letras das suas palavras. Nada sobre você é enviado.",
-  "<b>Clima</b> (só com “Combinar com meu clima” ligado): sua localização, arredondada para cerca de 10 km, vai para o Open-Meteo para a previsão do tempo, mais ou menos uma vez por hora. Desligue no jardim.",
+  "<b>Clima</b> (só com “Combinar com meu clima” ligado): sua localização, arredondada para cerca de 10 km, vai para o MET Norway para a previsão do tempo, mais ou menos uma vez por hora. Desligue no jardim.",
   "<b>Voz</b>: a “Voz privada” transforma a fala em texto no seu celular, então nada do que você diz sai dele. Se o seu celular não consegue fazer isso, a voz fica desligada, a menos que você ligue a voz online em Ajustes. Nesse caso, quem cuida disso é o serviço de fala do seu celular (o Google, no Android) ou o seu navegador.",
   "<b>Sincronização</b> (opcional): seus dados são criptografados no seu aparelho com a sua senha (AES-256) antes de serem salvos em um repositório privado do GitHub que é seu. O GitHub e nós só vemos dados embaralhados.",
   "<b>Backups</b>: os arquivos de backup que você salva são seus. No Android, você pode escolher uma pasta (por exemplo, no Google Drive) para um backup automático, criptografado para que só a sua senha consiga abrir.",

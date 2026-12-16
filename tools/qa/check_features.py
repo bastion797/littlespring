@@ -1011,6 +1011,19 @@ def lab_weather(R, browser, base):
     # Today asks when the logs can't tell
     ev("(()=>{exps().push({id:'x2',k:'wind',name:'Bedtime yoga or breathing',start:addD(today(),-2),days:14,status:'on',log:{}});save()})()")
     R.check('Today asks about the experiment when your logs can’t tell', ev("todayItems().some(i=>i.k==='lab')"))
+    # weather comes from MET Norway (14.7): the garden's current weather and each day's forecast for Connections
+    import json as _j, datetime as _dt
+    t0 = _dt.datetime.now(_dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
+    ts = [{'time': (t0 + _dt.timedelta(hours=h)).strftime('%Y-%m-%dT%H:%M:%SZ'), 'data': {'instant': {'details': {'air_temperature': 20 + (h % 24) / 4, 'air_pressure_at_sea_level': 1005}},
+           'next_1_hours': {'summary': {'symbol_code': 'heavyrainandthunder' if h == 0 else 'rain'}, 'details': {'precipitation_amount': 0.5}}}} for h in range(72)]
+    met = []
+    pg.route('**/api.met.no/**', lambda r: (met.append(r.request.url), r.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=_j.dumps({'properties': {'timeseries': ts}}))))
+    ev("(()=>{metC=null;st.settings.gWeather=true;st.settings.gLoc={lat:40.7,lon:-74};st.settings.tempU='c';const W=wxDays();W[addD(today(),-1)]={hi:5,rain:0,p:1020,u:'c'};delete W[today()];delete W[addD(today(),1)];save()})()")
+    pg.evaluate("wxGet(true)"); pg.evaluate("wxHistory(true)")
+    wx = ev("JSON.stringify({g:st.settings.gWx,y:wxDays()[addD(today(),-1)],t:wxDays()[addD(today(),1)]})")
+    R.check('Garden weather comes from MET Norway: a storm now, in °C, and only rough location sent', '"k":"storm"' in wx and '"t":20' in wx and met and 'lat=40.7&lon=-74' in met[0] and 'open-meteo' not in ev("document.querySelector('meta[http-equiv=Content-Security-Policy]').content"), (wx, met[:1]))
+    R.check('…tomorrow’s forecast is kept for Connections (rain added up), and past days stay as they were', '"rain":12' in wx and '"y":{"hi":5' in wx and len(met) == 1, wx)
+    pg.unroute('**/api.met.no/**'); ev("delete st.settings.tempU;save()")
     # weather connections
     ev("""(()=>{st.settings.gWeather=true;st.settings.gLoc={lat:40.7,lon:-74};st.settings.wxHistAt=today();const W=wxDays();st.moods=[];st.symptoms=[];
       for(let i=1;i<=40;i++){const d=addD(today(),-i),hot=i%3===0,rain=i%4===0,drop=i%5===0;W[d]={hi:hot?92:70,rain:rain?6:0,p:drop?1000:1012,u:'f'};
@@ -1476,7 +1489,7 @@ def art_pack_13(R, browser, base):
     R.check('the craving timer shows the wave', ev("!document.querySelector('#sossheet .soswave')||!!document.querySelector('#sossheet img.still13[data-n=\"craving-wave\"]')"))
     R.check('only one picture per sheet', ev("document.querySelectorAll('#sossheet img.still13').length<=1"))
     ev("sosOpen=false;sosShow();credOpen=true;credShow()"); pg.wait_for_timeout(200)
-    R.check('Credits lists food, weather, fonts and code sources', ev("(()=>{const t=document.getElementById('credsheet').innerText;return ['USDA','Open Food Facts','FatSecret','Wonder','Open-Meteo','SIL Open Font','ZXing','PDF.js'].every(w=>t.includes(w))})()"))
+    R.check('Credits lists food, weather, fonts and code sources', ev("(()=>{const t=document.getElementById('credsheet').innerText;return ['USDA','Open Food Facts','FatSecret','Wonder','MET Norway','SIL Open Font','ZXing','PDF.js'].every(w=>t.includes(w))})()"))
     ev("credOpen=false;credShow();location.hash='#me'"); pg.wait_for_timeout(400)
     R.check('About has a Credits button', ev("!!document.querySelector('[data-act=credopen]')"))
     ev("nightSt={ringing:true,on:true};wakeShow()"); pg.wait_for_timeout(200)

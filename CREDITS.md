@@ -17,7 +17,7 @@ Restaurant and brand names belong to their owners. Littlespring isn't connected 
 **Note on FatSecret:** the brand data was collected from FatSecret's public web pages. Crediting a source doesn't by itself give permission to reuse its data. The licensed route is the FatSecret Platform API, which requires a "Powered by fatsecret" credit.
 
 ## Weather
-[Open-Meteo](https://open-meteo.com) forecasts, CC BY 4.0.
+Weather forecasts from [MET Norway](https://api.met.no) (the Norwegian Meteorological Institute), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Littlespring summarizes them into daily highs, rain and air pressure. Until 14.7 the app used Open-Meteo.
 
 ## Sounds
 See brand/SOUND_CREDITS.md and Sleep sounds › Sound credits in the app. All recordings are CC0, public domain, Pixabay license or CC BY.

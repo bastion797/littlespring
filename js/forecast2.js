@@ -1,15 +1,20 @@
 /* Littlespring · Weather in Connections, tomorrow's forecast and the symptom detective (12.67).
    - Weather: with "Match my weather" on in the garden, the daily high, rain and air pressure for the last 3 months are kept
-     in st.wxDays {'YYYY-MM-DD': {hi, rain, p}} (same rough location, same free Open-Meteo service). Connections compares them
+     in st.wxDays {'YYYY-MM-DD': {hi, rain, p}} (same rough location, same free MET Norway forecast, see cool2.js). MET Norway has no
+     past weather, so each day keeps the forecast made for it the day before (from the day you turn it on). Connections compares them
      with mood, energy, sleep and symptoms.
    - Tomorrow's forecast: in the evening Sprig gives one line about tomorrow, built from your own Connections.
    - Symptom detective: when a symptom keeps coming back, Dewey asks one question that fills a gap in your logs.
      Answers are kept in st.dayFlags {'YYYY-MM-DD': {late:1|0, drink:1|0, caf:1|0}} and used by Connections. */
 const wxDays=()=>st.wxDays&&typeof st.wxDays==='object'&&!Array.isArray(st.wxDays)?st.wxDays:(st.wxDays={});
 async function wxHistory(force){const S=st.settings;if(!S.gWeather||!S.gLoc||!navigator.onLine)return;if(!force&&S.wxHistAt===today())return;
- try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${S.gLoc.lat}&longitude=${S.gLoc.lon}&daily=temperature_2m_max,precipitation_sum&hourly=pressure_msl&past_days=92&forecast_days=2&timezone=auto&temperature_unit=${tempIsC()?'celsius':'fahrenheit'}`;
-  const j=await (await fetch(u)).json(),W=wxDays(),P={};(j.hourly&&j.hourly.time||[]).forEach((t,i)=>{const d=t.slice(0,10),v=j.hourly.pressure_msl[i];if(v!=null)(P[d]=P[d]||[]).push(v)});
-  (j.daily&&j.daily.time||[]).forEach((d,i)=>{const p=P[d];W[d]={hi:Math.round(j.daily.temperature_2m_max[i]),rain:Math.round((j.daily.precipitation_sum[i]||0)*10)/10,p:p&&p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length):null,u:tempIsC()?'c':'f'}});
+ try{const j=await metFetch(),W=wxDays(),td=today(),H={};
+  ((j.properties||{}).timeseries||[]).forEach(x=>{const d=iso(new Date(x.time)),D=x.data||{},i=(D.instant||{}).details||{},h=H[d]=H[d]||{t:[],p:[],r:0};
+   if(i.air_temperature!=null)h.t.push(i.air_temperature);if(i.air_pressure_at_sea_level!=null)h.p.push(i.air_pressure_at_sea_level);
+   const n=D.next_1_hours&&D.next_1_hours.details||D.next_6_hours&&D.next_6_hours.details;if(n&&n.precipitation_amount!=null)h.r+=n.precipitation_amount});
+  // past days are never changed; today keeps the forecast it got yesterday; later days get the newest forecast
+  Object.keys(H).forEach(d=>{const h=H[d];if(d<td||(d===td&&W[d])||!h.t.length||(d>td&&h.t.length<3))return;
+   W[d]={hi:metT(Math.max(...h.t)),rain:Math.round(h.r*10)/10,p:h.p.length?Math.round(h.p.reduce((a,b)=>a+b,0)/h.p.length):null,u:tempIsC()?'c':'f'}});
   Object.keys(W).forEach(d=>{if(d<addD(today(),-400))delete W[d]});S.wxHistAt=today();save0()}catch(e){}}
 setTimeout(()=>wxHistory(),4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxHistory()});
 // turning garden weather on fetches the history straight away

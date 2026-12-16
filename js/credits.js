@@ -9,7 +9,7 @@ const CREDITS=[
   ['Restaurant and brand names','Belong to their owners. Littlespring isn’t connected with or endorsed by them.',''],
   ['Recipes and grocery prices','Written for Littlespring. Recipe nutrition is estimated from USDA data, and prices are rough averages.','']]],
  ['☀️','Weather',[
-  ['Open-Meteo','Weather forecasts for the garden and the heat tips. Data under CC BY 4.0.','https://open-meteo.com']]],
+  ['MET Norway','Weather forecasts for the garden and Connections, from the Norwegian Meteorological Institute. Data under CC BY 4.0.','https://api.met.no']]],
  ['🔔','Sounds',[
   ['Sleep sounds and bells','Recordings shared on freesound.org, Wikimedia Commons and Pixabay, under CC0, public domain, the Pixabay license or CC BY. Each recordist is listed under Sleep sounds › Sound credits.','']]],
  ['📝','Fonts',[
