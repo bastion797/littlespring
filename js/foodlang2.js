@@ -69,7 +69,7 @@ FLX.fr={
  syn:{du:'de',des:'de',demi:'meio',demie:'meio',une:'una',douzaine:'docena',oeufs:'oeuf',patates:'pommes de terre',patate:'pomme de terre',frites:'frites',coca:'soda',sodas:'soda',biere:'biere',yaourt:'yaourt',yogourt:'yaourt'},
  vdef:{riz:'White rice (cooked)',poulet:'Chicken breast',oeuf:'Egg',pain:'Whole-grain bread','pain grille':'Bread, wheat, toasted',toast:'Bread, wheat, toasted',flocons:'Instant oatmeal packet',lait:'2% milk',cafe:'Coffee (black)',
   pates:'Pasta (cooked)',steak:'Sirloin steak',frites:'French fries',hamburger:'Cheeseburger',burger:'Cheeseburger',pizza:'Pizza (cheese)',saumon:'Salmon','pomme de terre':'Potato',pomme:'Apple',banane:'Banana',
-  'oeuf brouille':'Egg, whole, cooked, scrambled','oeufs brouilles':'Egg, whole, cooked, scrambled',avocat:'Avocado','riz complet':'Brown rice (cooked)','jus d orange':'Orange juice',soda:'Soft drink, cola',salade:'Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing',cereales:'Cereal, ready-to-eat, NFS'},
+  'oeuf brouille':'Egg, whole, cooked, scrambled','oeuf brouilles':'Egg, whole, cooked, scrambled','oeufs brouilles':'Egg, whole, cooked, scrambled',avocat:'Avocado','riz complet':'Brown rice (cooked)','jus d orange':'Orange juice',soda:'Soft drink, cola',salade:'Lettuce, salad with assorted vegetables including tomatoes and/or carrots, no dressing',cereales:'Cereal, ready-to-eat, NFS'},
  solo:'grille grillee roti rotie four cuit cuite vapeur cru crue pane panee vert verte verts rouge rouges blanc blanche noir noire jaune epice epicee sucre sucree sale salee froid froide chaud chaude grand petit moyen frit frite',
  stem:w=>w.replace(/aux$/,'al').replace(/[sx]$/,''),minPre:5,
  split:'et|puis|ensuite|aussi|plus',

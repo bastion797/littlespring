@@ -1,0 +1,389 @@
+0	Suivi du cycle
+1	Le suivi du cycle est désactivé. Tes données de cycle sont conservées.
+2	Le suivi du cycle est activé. Tu le trouveras dans Corps › Cycle.
+3	Calme quotidien
+4	Limite quotidienne de calories
+5	Calories quotidiennes
+6	Limite quotidienne · {x}
+7	Mouvements quotidiens
+8	Notes du jour
+9	Protéines quotidiennes
+10	Rappels quotidiens dans Google Agenda
+11	Objectif de pas quotidien
+12	Rappel d’étirement quotidien à {x}
+13	Variations quotidiennes
+14	Objectif quotidien
+15	Objectif d’eau quotidien
+16	Météo quotidienne des {n} derniers mois, utilisée dans Liens
+17	Le poids varie de quelques livres d’un jour à l’autre avec l’eau et la nourriture. Pèse-toi à la même heure et suis la tendance.
+18	Produits laitiers et œufs
+19	Des produits laitiers mais pas d’œufs, de viande ni de poisson.
+20	Dangereux pour tout le monde
+21	Cookie toffee chocolat noir et blanc de Hungry Gnome
+22	Le mode sombre est plus doux pour les yeux le soir : images de page plus sombres et barres du haut et du bas plus foncées.
+23	Ligne pointillée : objectif habituel, {x} {x}.
+24	Nombre de données
+25	Données protégées du nettoyage
+26	Date (mois et jour)
+27	Date de naissance
+28	Date de l’analyse
+29	Journée terminée
+30	Journée terminée. Bravo de l’avoir notée.
+31	Finisseur de journée
+32	Notes du jour
+33	Jour du mois
+34	Jour de ton cycle
+35	Jour {x} sur {x}
+36	Lumière du jour et plein air
+37	Jours d’affilée avec une séance, du yoga ou une marche notée. Les jours de repos, de maladie ou de blessure que tu marques dans l’onglet Sport la maintiennent.
+38	Jours d’affilée avec au moins un aliment noté.
+39	Jours de repas notés
+40	Jours où tu as atteint ton objectif d’eau.
+41	Jours où tes protéines ont atteint ton objectif quotidien.
+42	Jours où tes pas ont atteint ton objectif quotidien. Pas besoin qu’ils soient d’affilée.
+43	Jours avec au moins un aliment noté.
+44	Jours avec repas notés
+45	Jours avec {x}
+46	Jours où tu as bougé cette semaine : {x} sur {n}
+47	Jours où tu as choisi au moins un mot pour ton humeur.
+48	Jours où tu as noté ton énergie l’après-midi.
+49	Dead bug
+50	Journal de débogage ({n} derniers) :
+51	Mode débogage
+52	Mode débogage (touche le numéro de version {n} fois)
+53	Mode débogage activé ·
+54	Mode débogage, balayages plus fluides
+55	Panneau de débogage
+56	Rapport de débogage copié
+57	Des protéines correctes pour les calories.
+58	Décider quoi commander avant d’arriver
+59	Décore le jardin de Sprig
+60	Décorations : remplace-en une par une autre que tu possèdes, ou range-la, directement depuis cette carte. Les zones du jardin ont un raccourci, comme « Commencer une séance » dans la cour d’entraînement
+61	Chips de pommes de terre au sel de mer Deep River
+62	Inspire profondément… et expire.
+63	Bruit profond apaisant
+64	Bol chantant grave
+65	Sommeil profond
+66	Sommeil plus profond
+67	Courbatures
+68	Supprimer TOUT ce que tu as noté sur cet appareil ? Tes réglages restent.
+69	Tout supprimer
+70	Supprimer toutes les photos de progrès et images d’exercices sur cet appareil ?
+71	Supprimer tous les dossiers
+72	Supprimer tous tes {x} ? ({x} éléments)
+73	Supprimer l’extrait
+74	Supprimer l’entrée
+75	Supprimer l’entrée du {x}
+76	Supprimer tous les dossiers médicaux de ce téléphone ? Les copies exportées ne sont pas concernées. C’est irréversible.
+77	Tout supprimer
+78	Supprimer les mensurations du {x}
+79	Supprimer la nuit
+80	Supprimer la note
+81	Supprimer la note du {x}
+82	Supprimer la photo du {x}
+83	Supprimer la mesure
+84	Supprimer la recette
+85	Supprimer le résultat
+86	Supprimer les aliments sélectionnés
+87	Supprimer cet objectif
+88	Supprimer cette note
+89	Supprimer cette note ?
+90	Supprimer cette séance
+91	Supprimer l’entrée de tour de taille
+92	Supprimer {x}
+93	Supprimer « {x} » et ses fichiers ? C’est irréversible.
+94	{x} aliment supprimé
+95	{x} aliments supprimés
+96	{x} aliment{x} supprimé(s)
+97	Une suppression peut être annulée tout de suite avec le bouton Annuler l’action qui apparaît. Fais une sauvegarde d’abord si tu as un doute.
+98	Bacon, œuf et fromage dans un petit pain du traiteur
+99	Wrap salade de poulet du traiteur
+100	Ondes delta pour dormir (écouteurs)
+101	Vidéo de démo
+102	Détartrage dentaire
+103	Décris ce que tu as mangé
+104	Nuit dans le désert
+105	Remise en forme pour le travail de bureau
+106	Yoga pause au bureau
+107	Détails et quantité pour {x}
+108	Dewey a une petite leçon pour toi presque tous les jours. Touche <b>Commencer</b> quand tu as deux minutes.
+109	Dewey a une pose qui parle pour chaque partie de l’appli : un haltère dans Sport, une fourchette dans Manger, un mètre ruban dans Corps, du thé dans Esprit, un porte-bloc dans Centre, un livre dans Moi et un arrosoir dans le jardin
+110	Dewey a de nouvelles tenues pour chaque coach : coach sportif, nutritionniste, prof de yoga, guide du soin de soi et statisticien.
+111	Dewey dans la lumière du jardin
+112	Dewey est maintenant ton {x}
+113	Dewey est plus clair
+114	Dewey commence maintenant en haut à droite, sous l’en-tête. Maintiens-le et fais-le glisser pour le placer n’importe où sur l’écran, et il y reste.
+115	Dewey propose maintenant quatre courts cours : Nutrition, Science de l’exercice, Esprit et psychologie, et Sommeil et méditation. Ça fait {n} leçons en tout, et les anciennes y ont été intégrées.
+116	Dewey me fait la lecture tous les jours.
+117	Dewey te fait visiter le jardin
+118	Dewey reste en place
+119	Dewey porte toujours sa tenue sur chaque onglet, mais reste immobile en flottant doucement au lieu de parler. Il ne bouge la bouche que quand il dit quelque chose.
+120	Dewey parle à sa façon partout
+121	Dewey le ver de bibliothèque en pleine lecture avec Sprig
+122	Dewey le ver de bibliothèque, l’ami de Sprig, est maintenant ton assistant : il apparaît, te fait coucou, parle quand il a une astuce, montre des choses dans le guide et fait la sieste tard le soir
+123	Dewey le coach sportif peut changer ta routine : touche Changer ma routine, réponds à quelques questions sur ton objectif, ton temps, ton matériel et tes zones sensibles, et il choisit la routine qui te convient.
+124	Dewey porte la tenue de l’onglet où tu es, et Sprig est plus grand sur Accueil.
+125	Dewey restera silencieux ici. Touche-le dans le coin pour réactiver
+126	Les animations de Dewey ne clignotent plus : chaque image a maintenant les mêmes couleurs
+127	Les conseils de Dewey sur chaque page
+128	Les conseils de Dewey, le plan Simple et Soin de soi
+129	Les cours de Dewey et un meilleur formulaire de bug
+130	Les leçons quotidiennes de Dewey : une leçon de {n} minutes par jour sur les habitudes, l’alimentation, le sommeil, le stress et le mouvement, avec une question à la fin. Celle du jour est sur Accueil, et les précédentes dans Esprit › Leçons.
+131	L’entrée de Dewey
+132	L’aide de Dewey sur chaque page
+133	Le carnet de labo de Dewey
+134	La leçon de Dewey
+135	Leçon de Dewey · {x} · {x} sur {x}
+136	Les leçons de Dewey
+137	La planification des repas de Dewey commence toujours par la première question, et Retour est maintenant à gauche.
+138	Les images de Dewey dans chaque sujet d’aide, le guide de démarrage, Nouveautés et la recherche
+139	L’animation d’apparition de Dewey utilise maintenant ses vraies couleurs, donc il ne change plus de couleur quand il se pose sur sa feuille.
+140	Salade de la maison Di Fara
+141	Plage du diabète
+142	Dépistage du diabète (HbA1c ou glycémie à jeun) tous les {n} ans, surtout en cas de surpoids.
+143	Tu l’as fait ?
+144	As-tu mangé près de l’heure du coucher hier soir ?
+145	As-tu bu de l’alcool hier ?
+146	As-tu pris de la caféine tard hier ?
+147	Voulais-tu dire…
+148	Je n’ai pas compris. Réessaie.
+149	Pas pris
+150	Pas pris de {x}
+151	Je n’ai rien entendu. Réessaie.
+152	Diet Coke
+153	Diet Dr Pepper
+154	Autre routine, juste aujourd’hui
+155	Différentes routines que tu as terminées au moins une fois.
+156	Sauce pour steak moutarde de Dijon-soja
+157	Chips aux cornichons à l’aneth
+158	Baisse les lumières
+159	Déconnecter et enregistrer
+160	Fleurs de découverte
+161	Plat (restaurant, Wonder)
+162	Fermer le résumé
+163	Distance (est.)
+164	Distance ({x}, facultatif)
+165	Distance parcourue
+166	Distance{x}
+167	Tonnerre au loin
+168	Faire du cardio à la place
+169	Le café et le thé comptent-ils pour ton eau ?
+170	Fais la routine Soin du dos et mobilité
+171	Fais-les une ou deux fois, puis ajoute quelques minutes de marche ou de marche sur place pour arriver à environ {x} minutes. Tout compte.
+172	Fais cet exercice deux fois pour voir une tendance
+173	Suis-tu une façon de manger particulière ?
+174	Fais ta première séance
+175	Faire {n} séances
+176	Faire {x} séance
+177	Faire {x} séances
+178	Téléphone du médecin
+179	Médecin, cabinet ou laboratoire (facultatif)
+180	Documents › Littlespring
+181	Tout faire en même temps
+182	Le faire parce qu’on aime ça prédisait qu’on s’y tiendrait.
+183	Terminé ! Beau travail. 🎉
+184	C’est fait. Réactive ce que tu veux quand tu veux dans Moi › Organiser les onglets
+185	Tu ne connais pas les calories ? Laisse vide, ou estime-les avec une appli de nutrition.
+186	Couronne de porte
+187	Étirement des pectoraux dans l’encadrement de porte
+188	Dose (facultatif)
+189	Double burger K-BBQ
+190	Double smash burger
+191	Doubler le poids
+192	Télécharger le CSV
+193	Télécharger toutes les données (CSV)
+194	Échec du téléchargement : {x} ({x})
+195	Télécharger les données personnelles
+196	Télécharger la mise à jour
+197	Téléchargement {x} : {x} ({x} ms)
+198	Téléchargement de la version
+199	Téléchargement en cours. Ouvre le fichier quand il est terminé pour l’installer.
+200	Fais glisser sur le côté pour regarder autour !
+201	Fais glisser sur le côté pour regarder autour, et touche les choses pour voir ce que c’est.
+202	Bois un verre d’eau avant chaque repas. Victoire facile !
+203	Boire du café toute la soirée
+204	Bois un peu d’eau
+205	Atteins ton objectif d’eau
+206	Boire de l’alcool ne t’a pas fait ronfler plus jusqu’ici.
+207	Boire de l’eau plus tôt n’a pas changé ton énergie jusqu’ici.
+208	Nouilles drunken au poulet
+209	Nouilles drunken aux crevettes
+210	Nouilles drunken au tofu
+211	Yeux secs
+212	Bouche sèche
+213	Peau sèche
+214	Le vin sec est le choix le moins sucré.
+215	Haltère + banc
+216	Haltère contre la poitrine, assieds-toi en arrière vers le banc, redresse-toi bien. Garde la poitrine haute.
+217	Développé couché aux haltères
+218	Mollets debout aux haltères
+219	Poignée d’haltère
+220	Haltères + banc
+221	Des haltères et un banc
+222	Dunkin’ Wake-Up Wrap (œuf et fromage)
+223	Café glacé moyen Dunkin’ avec lait et sucre
+224	Pendant un scan corporel, tu dois :
+225	Pendant une activité modérée, tu peux parler mais pas chanter. Pendant une activité intense, tu ne peux dire que quelques mots avant de reprendre ton souffle.
+226	Barre EZ
+227	Chaque badge (Bronze → Mythique)
+228	Chaque bouton ouvre Google Agenda avec un rappel répété prêt à être enregistré.
+229	Chaque jour de cuisine indique quoi préparer et en quelle quantité, pour qu’une seule session couvre aussi tes restes. Change la fréquence de cuisine dans les réglages du menu de la semaine (actuellement : {x}).
+230	Chaque jour affiche ses repas. Touche-en un pour la recette, ↻ pour le remplacer, et ✓ une fois que tu l’as mangé.
+231	Chaque verre d’eau enregistre maintenant son heure. Liens vérifie si l’eau du soir te réveille la nuit et si boire plus tôt aide ton énergie.
+232	Chaque verre d’eau envoie une goutte à Sprig, et atteindre ton objectif d’eau fait briller le jardin.
+233	Chaque leçon est faite de quelques cartes où Dewey t’explique tout, de petites vérifications en chemin et d’une petite chose à essayer. Chaque leçon cite ses sources à la fin.
+234	Chaque page se souvient d’où tu en étais et des sections que tu avais ouvertes
+235	Chaque section se souvient du dernier sous-onglet utilisé, donc Manger s’ouvre sur Menu de la semaine si c’est là que tu étais.
+236	Chaque série terminée
+237	De chaque côté :
+238	Chaque étape rapporte {n} 🍃 feuilles. Touche {x} dans le coin à tout moment pour de l’aide, ou retrouve tout dans
+239	Chaque analyse avec deux résultats ou plus a son graphique, avec son objectif habituel en ligne pointillée.
+240	Chaque fois que tu bats ton poids le plus lourd sur un exercice.
+241	Chaque fois que tu coches une habitude.
+242	Chaque séance
+243	Notes précédentes ({x})
+244	Plus tôt cette semaine
+245	Mises à jour précédentes
+246	Lève-tôt
+247	Profond au début, paradoxal à la fin
+248	En début de nuit, tu as plus de sommeil profond. Plus tard, les phases de sommeil paradoxal s’allongent. Écourter ta nuit réduit surtout le sommeil paradoxal.
+249	Gagne un repas plaisir en faisant du sport. Un jour plaisir, ta limite de calories augmente pour cette journée.
+250	En gagner un tous les
+251	Gagner {n} badges
+252	Décorations gagnées
+253	{x} gagné
+254	Soulager le mal de dos ou les douleurs articulaires
+255	Noter ses repas plus facilement
+256	Options plus faciles
+257	Remplacements plus faciles :
+258	Plus facile de s’y retrouver : les rangées de puces qui défilent s’estompent au bord, la première puce indique ce qu’elle ouvre (Séance, Pesée, Résumé…), et Humeur a de nouveau son propre onglet dans Esprit.
+259	Plus facile à utiliser partout
+260	Du mouvement facile plus des étirements dynamiques t’échauffent sans baisse de performance.
+261	Doux pour une zone douloureuse
+262	Doux pour ton
+263	Respiration assise facile
+264	Sources faciles
+265	Astuces faciles
+266	Effort facile à modéré, assis bien droit.
+267	À manger frais.
+268	Mange lentement et pose ta fourchette entre les bouchées. La satiété met du temps à arriver.
+269	Manger › Journal alimentaire peut trouver des aliments que tu manges déjà, et des recettes, riches en fibres ou en protéines.
+270	Manger → Jours de cuisine.
+271	Manger → carte de Dewey → Planifie ma semaine avec moi.
+272	Manger → Journal alimentaire → Ajouter un aliment → Manger dehors.
+273	Manger → Journal alimentaire → Ajouter un aliment → tape un aliment → Magasin → Chercher des produits emballés en ligne.
+274	Manger → Journal alimentaire → Ajouter un aliment, puis cherche, par ex. « Big Mac » ou « Trader Joe’s ».
+275	Manger → Journal alimentaire → Manger dehors, ou cherche un plat quand tu ajoutes un aliment.
+276	Manger → Journal alimentaire → Trouver des aliments riches en → Rassasiant par calorie, ou touche n’importe quel aliment.
+277	Manger → Journal alimentaire → Faim, ou autre chose ?
+278	Manger → Journal alimentaire → Scanner un code-barres.
+279	Manger → Journal alimentaire → Que manger ?
+280	Manger → Journal alimentaire → touche un aliment → Heure du repas.
+281	Manger → Journal alimentaire → « Trouver des aliments riches en ».
+282	Manger → Journal alimentaire, vers le bas. Lance-le maintenant ou à partir de ton dernier repas.
+283	Manger → Journal alimentaire. Cherche, dis-le, scanne un code-barres ou tape-le.
+284	Manger → Liste de courses
+285	Manger → Liste de courses.
+286	Manger → Notes de repas depuis ton écran d’accueil.
+287	Manger → Menu de la semaine → Remplir les repas vides.
+288	Manger → Recettes, avec « Que puis-je cuisiner ? » à partir de ce que tu as.
+289	Manger seul
+290	Manger près de l’heure du coucher n’a pas réduit ton sommeil jusqu’ici.
+291	Manger plus tard le matin n’a pas nui à tes après-midis jusqu’ici.
+292	Alimentation dans les clous.
+293	Manger dehors
+294	Manger dehors et avec d’autres
+295	Manger dehors fait maintenant partie d’Ajouter un aliment, en haut du journal alimentaire.
+296	Tu manges dehors ? Cherche des restaurants ci-dessous.
+297	Manger avec des amis et la famille avait l’effet le plus net.
+298	Manger avec des amis ou la famille
+299	Manger avec des inconnus
+300	Manger : ton journal alimentaire, ton menu de la semaine, tes recettes et ta liste de courses.
+301	Edamame (écossés)
+302	Modifie n’importe quelle nuit de sommeil plus tard, y compris celles suivies par ton téléphone
+303	Modifier la liste et les rappels
+304	Modifier la nuit du {x}
+305	Modifier la note
+306	Modifier la note du {x}
+307	Modifier ou supprimer
+308	Modifier la recette
+309	Modifier le sommeil
+310	L’effort est personnel. Ce qui est modéré pour toi peut être facile pour quelqu’un d’autre.
+311	Soupe aux œufs battus
+312	Sandwich à la salade d’œufs
+313	Panier d’œufs
+314	Blancs d’œufs
+315	Œuf entier, cuit, brouillé
+316	Aubergines à la parmesane
+317	Œufs et produits laitiers, ni viande ni poisson.
+318	Des œufs mais pas de produits laitiers, de viande ni de poisson.
+319	Coudes et poignets
+320	Ailleurs dans l’appli
+321	Carte d’urgence enregistrée
+322	Contact d’urgence
+323	Mots pour les émotions et outils d’une minute
+324	Messages d’encouragement
+325	Les messages d’encouragement sont désactivés
+326	Messages d’encouragement de Sprig
+327	Sauvegarde chiffrée enregistrée
+328	Dossiers médicaux chiffrés
+329	Synchronisation chiffrée entre ton téléphone et ton ordinateur
+330	Chiffrement de ce que l’appli enregistre sur ton téléphone, par Paul Miller, licence MIT.
+331	Chiffrement sur l’appareil
+332	Quitter le mode nuit
+333	Terminer la séance
+334	Terminer cette séance ?
+335	Terminer cette séance de yoga ?
+336	Termine la séance et l’enregistre dans ton historique. Tu gagnes des XP.
+337	Coup de fatigue
+338	Densité énergétique
+339	La densité énergétique, c’est le nombre de calories d’un aliment par rapport à son poids. Les aliments riches en eau et en fibres comme les légumes, les fruits, les soupes et les salades ont peu de calories par bouchée.
+340	Énergie qui entre, énergie qui sort
+341	Énergie ce matin
+342	Énergie {x} sur {n}
+343	Muffin anglais
+344	Texte en anglais
+345	Profites-en. S’asseoir et manger lentement rend le moment plus satisfaisant.
+346	Profite de ta pause
+347	Profite de ta pause !
+348	Régale-toi ! La limite du jour est relevée
+349	Aimer l’activité en elle-même
+350	Entre un objectif et une date après aujourd’hui
+351	Entre un poids ou un tour de taille
+352	Entre une quantité
+353	Entre le nombre de minutes
+354	Entre les minutes de marche
+355	Entre la phrase secrète choisie sur ton autre appareil
+356	Entre la valeur du résultat
+357	Indique quand tu y es allé la dernière fois. Littlespring te rappelle de prendre rendez-vous.
+358	Indique quand tu y es allé la dernière fois. L’appli calcule quand c’est à refaire et te rappelle de prendre rendez-vous.
+359	Entre ton poids
+360	Entrée supprimée
+361	Matériel dont tu disposes
+362	Erreurs conservées des précédentes ouvertures de l’appli
+363	Erreurs précédentes conservées :
+364	Salade de poulet miel-gochujang d’Esther Choi
+365	Bol Séoul d’Esther Choi
+366	Bol de nouilles Seoul-ba au thon d’Esther Choi
+367	Jours fertiles estimés autour de l’ovulation.
+368	Max estimé sur {n} répétition(s)
+369	Estimations à partir d’ingrédients habituels. Le % de la valeur quotidienne est basé sur un régime de {n} calories.
+370	Estime ce que tu dépenses en une journée, puis propose un objectif adapté à ton but.
+371	Voix éthérées
+372	Même une pause respiration de {n} minutes réduit le stress.
+373	Même une minute de respiration aide.
+374	Marche du soir
+375	L’eau du soir ne t’a pas réveillé plus jusqu’ici.
+376	Les séances du soir n’ont pas réduit ton sommeil jusqu’ici.
+377	Prix des événements
+378	Tu as remarqué que tu as plus faim après une mauvaise nuit ? Tu ne l’imagines pas.
+379	Chaque dimanche
+380	Chaque petit effort compte
+381	Chaque petit effort compte. Même cinq minutes valent mieux que rien.
+382	Chaque coche donne maintenant le même petit son et la même vibration.
+383	Tous les jours
+384	Chaque jour compte
+385	Chaque jour de l’année, coloré selon l’humeur, l’énergie, le sommeil ou le mouvement.
+386	Chaque jour de {x}
+387	Chaque exercice a un GIF.
+388	Ici, chaque exercice ménage les articulations, se fait à la maison et est choisi pour être doux pour le bas du dos. Utilise une routine toute faite, ou remplace des exercices un par un dans ton plan.

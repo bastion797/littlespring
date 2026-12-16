@@ -1,0 +1,614 @@
+0	Frühstücksauflauf mit Wurst, Paprika und Spinat
+1	Hähnchenwurst-Blumenkohl-Pfanne mit Eiern
+2	Cajun-Jambalaya mit Hähnchenschenkeln und Blumenkohlreis
+3	Kohlrouladen-Pfanne mit Pute (ungefüllt)
+4	Salsa-verde-Schweinefleisch mit Koriander-Limetten-Blumenkohlreis
+5	Knusprige Thunfisch-Küchlein mit Knoblauch-Bohnen
+6	Apfelessig
+7	Schweineschulter ohne Knochen
+8	Grüne Bohnen (TK)
+9	Philly Cheesesteak
+10	Fettuccine Alfredo
+11	Patty Melts
+12	Winter's Bounty Bowl
+13	Esther Chois Gochujang-Honig-Hähnchensalat
+14	Esther Chois Seoul Bowl
+15	Esther Chois Seoul-ba-Nudel-Bowl mit Thunfisch
+16	Bobby Flays Zitrus-Blauschimmelkäse-Salat
+17	Maydans Fattoush-Salat
+18	Blauschimmelkäse-Pekannuss-Salat
+19	Rote-Bete-Ziegenkäse-Salat
+20	Mandarinen-Crunch-Salat
+21	Thai-Erdnuss-Salat
+22	Scharfer Lachs-Sashimi-Salat
+23	Cobb Salad
+24	Griechischer Salat
+25	Royal Caesar Salad
+26	Buffalo-Salat
+27	Crispy-Rice-Bowl
+28	Herbst-Bowl
+29	Royal Roots Bowl
+30	Pesto-Parmesan-Bowl
+31	Miso-Avocado-Bowl
+32	Selbst zusammenstellen
+33	Kinder-Hähnchenstreifen
+34	Kinder-Mac-and-Cheese
+35	Schoko-Pekannuss-Pie von Four & Twenty Blackbirds
+36	Pumpkin-Spice-Pudding von Magnolia Bakery
+37	Meersalz-Schokostückchen-Cookie von Hungry Gnome
+38	Cookie mit dunkler und weißer Schokolade und Toffee von Hungry Gnome
+39	Cookie-Butter-Cookie von Hungry Gnome
+40	Chocolatier Killer Brownie
+41	Brookie Killer Brownie
+42	Bananenpudding mit Waffelkeks-Stückchen von Magnolia Bakery
+43	Cookies-&-Cream-Vanillepudding von Magnolia Bakery
+44	Mini-Cupcakes von Baked by Melissa
+45	Klassisches Brathähnchen, 4 Stück
+46	Scharfes Brathähnchen Nashville-Style, 4 Stück
+47	Klassisches Brathähnchen, 8 Stück
+48	Scharfes Brathähnchen Nashville-Style, 8 Stück
+49	Mr. D’s scharfes Hähnchen-Sandwich
+50	Mr. D’s Hähnchen-Sandwich
+51	Biscuits
+52	Süßkartoffelpommes
+53	Maisbrot
+54	Kartoffelsalat
+55	Süß-herzhafte Bohnen
+56	Mr. D's Krautsalat
+57	M's Hähnchenstreifen
+58	Buffalo Wings
+59	Chica Spice Wings
+60	Scharfe Ahorn-Wings
+61	Pommes
+62	Chica-Pommes
+63	Zwiebelringe
+64	Mac and Cheese mit Speck
+65	Mac and Cheese mit Grünzeug und Speck
+66	Klassischer Krautsalat
+67	Streetbird-Krautsalat
+68	Streetbird-Sauce
+69	Buffalo-Sauce
+70	Soulfire-Sauce
+71	BBQ-Sauce mit braunem Zucker
+72	Scharfe Ahorn-Chili-Sauce
+73	Buttermilch-Ranch
+74	Avocado-Ranch
+75	Honig-Senf
+76	Knoblauch-Aioli
+77	Burger Stack (ohne Käse)
+78	Burger Stack im glutenfreien Brötchen
+79	Shroomshire Cheesesteak
+80	Koreanisches Cheesesteak
+81	Puten-Sandwich
+82	Fred's Pommes
+83	Old-Bay-Pommes
+84	Knoblauch-Pommes
+85	Deep River Kartoffelchips mit Meersalz
+86	Lil' Fred's Cheeseburger
+87	Knoblauchknoten, 3 Stück
+88	Knoblauchknoten, 6 Stück
+89	Mozzarella-Sticks
+90	Burrata mit Tomaten-Confit
+91	Salat des Hauses
+92	Caesar Salad
+93	Käsepizza
+94	Salami-Pizza
+95	Wodka-Pizza
+96	Tomatenpizza
+97	Pizza Bianca
+98	Pizza Primavera
+99	Rucola-Pizza
+100	Caprese-Pizza
+101	Trüffel-Pilz-Pizza
+102	Pizza mit scharfem Honig und Wurst
+103	Kalabrische Pizza
+104	Pizza Margherita
+105	Rote-Bete-Salat mit Tahini-Joghurt
+106	JW-Hähnchen mit Chimichurri
+107	Ofenlachs mit Chimichurri
+108	Gebratener Wolfsbarsch
+109	Geschmorte Short Rib
+110	Fettuccine mit Garnelen und Haselnuss-Pesto
+111	Orecchiette mit Wurst und Pilzen
+112	Garnelen und Haselnuss-Pesto auf glutenfreien Fusilli
+113	Knusprige Parmesan-Kartoffeln
+114	Rosenkohl mit Speck
+115	Gerösteter Broccolini
+116	Frühlingsrollen mit Schweinefleisch
+117	Frühlingszwiebel-Pfannkuchen
+118	Teigtaschen mit Schweinefleisch
+119	Chili-Crisp-Wings
+120	Char-Siu-Spareribs
+121	Sauer-scharf-Suppe
+122	Eierflockensuppe
+123	Gebratener Reis mit Schweinefleisch
+124	Gebratener Reis mit Hähnchen
+125	Gebratener Reis mit Garnelen
+126	Gebratener Reis mit Gemüse
+127	Lo Mein mit Hähnchen
+128	Lo Mein mit Schweinefleisch
+129	Lo Mein mit Garnelen
+130	Lo Mein mit Gemüse
+131	Sesam-Hähnchen
+132	General Tso's Chicken
+133	Süß-saures Hähnchen
+134	Rind mit Brokkoli
+135	Pfeffersteak
+136	General Tso's Garnelen
+137	Süß-saure Garnelen
+138	Chinesische grüne Bohnen
+139	Jasminreis
+140	Knoblauchbrot
+141	Sonntags-Fleischbällchen
+142	Rucolasalat
+143	Hähnchen-Parmesan mit Wodkasauce
+144	Hähnchen-Parmesan
+145	Hähnchen-Parmesan mit Pasta Pomodoro
+146	Auberginen-Parmigiana
+147	Halbes Hähnchen mit Romesco
+148	Hähnchen Milanese
+149	Schweinekotelett mit Romesco
+150	Rigatoni alla Vodka
+151	Rigatoni Bolognese
+152	Beilage Rigatoni Pomodoro
+153	Wodkasauce auf glutenfreien Fusilli
+154	Bolognese auf glutenfreien Fusilli
+155	Pomodoro-Sauce auf glutenfreien Fusilli
+156	Doppelter K-BBQ-Burger
+157	K-BBQ-Burger
+158	K-Town-Pommes mit Topping
+159	Klassischer Cheeseburger
+160	Klassischer Doppelburger
+161	Klassischer Burger
+162	Doppelter Bacon-Cheeseburger
+163	Bacon-Cheeseburger
+164	Smash-Burger-Taco
+165	Cry Baby Taco
+166	Klassischer Hotdog
+167	Cry Baby Hotdog
+168	Käse-Hotdog
+169	Klassische Pommes
+170	Barbecue-Pommes
+171	Trüffel-Pommes
+172	Käse-Pommes
+173	Bulgogi-Mayo
+174	Babe Sauce
+175	Chipotle-Mayo
+176	BBQ-Sauce
+177	Queso Blanco
+178	Klassische Soja-Knoblauch-Wings (6 Stück)
+179	Soja-Knoblauch-Wings ohne Knochen (6 Stück)
+180	K-BBQ-Pizza
+181	Harissa-Hähnchen-Crunch-Bowl
+182	Hähnchen-Souvlaki-Avocado-Bowl
+183	Steak-Souvlaki-Feta-Bowl
+184	Griechischer Salat mit Hähnchen-Souvlaki
+185	Falafel-Bowl
+186	Bowl mit Za'atar-Karotten und Brokkoli
+187	Harissa-Hähnchen-Crunch-Wrap
+188	Hähnchen-Souvlaki-Avocado-Wrap
+189	Steak-Souvlaki-Feta-Wrap
+190	Falafel-Wrap
+191	Wrap mit Za'atar-Karotten und Brokkoli
+192	Bowl nach Wahl
+193	Wrap nach Wahl
+194	Mediterrane Pommes
+195	Falafel als Beilage
+196	Rote Paprika und Feta
+197	Auberginen-Aufstrich
+198	Harissa-Dip
+199	Kinder-Käsetoast
+200	Kinder-Burger
+201	Kinder-Cheeseburger
+202	Kinder-Nudeln mit Tomatensauce
+203	Kinder-Caesar-Salad
+204	Kinder-Bowl mit Hähnchen und Reis
+205	Kinder-Pommes
+206	Gemüsesticks mit Ranch
+207	Gedämpfter Brokkoli
+208	Annie's Organic Cheddar Bunnies
+209	Buddy Fruits Apfelmus-Quetschie
+210	Rinderbrust
+211	Schweinerippchen
+212	BBQ-Schweinefleisch
+213	Klassisches Rinderbrust-Sandwich
+214	BBQ-Schweinefleisch-Sandwich
+215	Pastrami-Sandwich
+216	Klassisches Rinderbrust-Sandwich im glutenfreien Brötchen
+217	BBQ-Schweinefleisch-Sandwich im glutenfreien Brötchen
+218	Tejas-Puten-Sandwich
+219	Karottensoufflé
+220	Gebackene Bohnen nach Texas-Art
+221	Queso mit Chips
+222	Queso mit Chips (XL)
+223	Original-BBQ-Sauce
+224	Süße, klebrige BBQ-Sauce
+225	Carolina-Gold-BBQ-Sauce
+226	Aufstrich-Duo
+227	Fattoush-Salat
+228	Hähnchen-Kebab
+229	Rindfleisch-Kebab
+230	Lamm-Shawarma
+231	Hähnchen-Shawarma
+232	Gemüse-Shawarma
+233	Fladenbrot
+234	Rosenkohl
+235	Burrito nach Wahl
+236	Burrito-Bowl nach Wahl
+237	Quesadilla nach Wahl
+238	Salat nach Wahl
+239	Tacos nach Wahl
+240	Essentials Bowl
+241	Sabroso Bowl
+242	Ranchero Bowl
+243	Basics Bowl
+244	Picante Bowl
+245	Fajita-Bowl mit weißem Reis
+246	Fajita-Bowl mit Vollkornreis
+247	Campesino Bowl
+248	Chips mit Guacamole
+249	Chips mit Queso
+250	Chips mit Pico de Gallo
+251	Chips mit roter Chili-Salsa
+252	Chips mit Tomatillo-Salsa
+253	Chips mit Mais-Salsa
+254	Chips mit Guacamole (XL)
+255	Chips mit Queso (XL)
+256	Tortilla-Chips
+257	Mexikanische Pommes
+258	Schwarze Bohnen
+259	Pintobohnen
+260	Cobb Salad mit grüner Chili
+261	Caesar Salad mit Grünkohl und Römersalat
+262	Burrata Caprese mit Haselnüssen
+263	Zitronen-Kapern-Hähnchen
+264	Schweinekotelett mit Bourbon-Glasur
+265	Wolfsbarsch mit Orangen-Mojo
+266	Blumenkohl mit rotem Chimichurri
+267	Parmesan-Pommes
+268	Kartoffelpüree mit Trüffel und Pilzen
+269	Angeröstete grüne Bohnen mit Mandeln
+270	Ofenkartoffel Southwest
+271	Bobbys Signature-Steaksauce
+272	Rotes Chimichurri
+273	Chipotle-Aioli
+274	Poke-Bowl mit Lachs und Thunfisch
+275	Thunfisch-Poke-Bowl
+276	Lachs-Poke-Bowl
+277	Scharfe Poke-Bowl mit Lachs und Thunfisch
+278	Scharfe Thunfisch-Poke-Bowl
+279	Scharfe Lachs-Poke-Bowl
+280	Bowl mit gekühlten Garnelen
+281	Tofu-Poke-Bowl
+282	Poke-Bowl nach Wahl – 2 Proteine
+283	Gesalzene Edamame
+284	Wakame-Salat
+285	Weißer Reis
+286	Kleine Fleischbällchen
+287	Tomaten-Gurken-Salat
+288	Aufstrich-Trio
+289	Scharfe Paprika mit Feta
+290	Aubergine
+291	Falafel-Souvlaki
+292	Hähnchen-Souvlaki
+293	Rindfleisch-Souvlaki
+294	Einfach gebratener Wolfsbarsch
+295	Zitroniger Kichererbsensalat
+296	Gerösteter Blumenkohl mit Zhug
+297	Zitronenkartoffeln
+298	Wedge Salad
+299	Marc's Chopped Salad
+300	Spinat-Artischocken-Dip
+301	Rauchiges BLT-Flatbread
+302	Focaccia mit karamellisierten Zwiebeln
+303	Hähnchen Piccata
+304	Französisches Brathähnchen
+305	Trüffel-Pilz-Fettuccine
+306	Zitronen-Oregano-Lachs
+307	Gegrilltes Rumpsteak
+308	Beilagen-Caesar-Salad
+309	Beilagensalat des Hauses
+310	Käsige Cavatappi mit Speck
+311	Angerösteter Chili-Brokkoli
+312	Buttriges Kartoffelpüree
+313	Drillinge mit Topping
+314	Knoblauch-Bohnen
+315	Zitronen-Parmesan-Rosenkohl
+316	Parmesan-Kräuter-Pommes
+317	Kräuterreis nach Hausmacherart
+318	Kalabrisches Ranch
+319	Klassische Steaksauce
+320	Chimichurri
+321	Dijon-Soja-Steaksauce
+322	Romesco aus roter Paprika
+323	Meerrettich-Remoulade
+324	Soja-Knoblauch-Wings, 6 Stück
+325	Soja-Knoblauch-Wings, 12 Stück
+326	Wings, 6 Stück
+327	Wings, 12 Stück
+328	Wings, 24 Stück
+329	Wings, 36 Stück
+330	Pommes frites
+331	Togarashi-Pommes
+332	Gemüsesticks
+333	Kleines Ranch
+334	Kleiner Blauschimmelkäse-Dip
+335	Kleine Buffalo-Sauce
+336	Käse-Knoblauchbrot
+337	Brick-Hähnchenstreifen
+338	Brick Buffalo Wings
+339	Fleischbällchen in Sauce
+340	Brick Caesar Salad
+341	Brick Griechischer Salat
+342	Brick Salat des Hauses
+343	Klassische Red-Top-Pizza
+344	Scharfe Salami-Pizza
+345	Gemüsepizza
+346	Pizza für Fleischliebhaber
+347	Buffalo-Hähnchen-Pizza
+348	BBQ-Hähnchen-Pizza
+349	Cheeseburger-Pizza
+350	Motor City Supreme Pizza
+351	Brick Pommes frites
+352	Brick Zwiebelringe
+353	Mike's Hot Honey
+354	Ranch als Beilage
+355	Blauschimmelkäse-Dip als Beilage
+356	Tomatensauce als Beilage
+357	Bulgogi-Sauce als Beilage
+358	Antipasti-Salat
+359	Di Fara Salat des Hauses
+360	Original-Pizza vom Blech
+361	Pizza nach Wahl
+362	Normale Pizza
+363	Blechpizza mit Wodkasauce
+364	Salami-Blechpizza
+365	Pizza mit Salami, Wurst und Fleischbällchen
+366	Chicken Wings mit Sweet-Chili-Sauce
+367	Thailändische Frühlingsrollen
+368	Tom-Yum-Suppe
+369	Thailändischer Gemüsesalat
+370	Sweet-Chili-Teigtaschen mit Schweinefleisch
+371	Thailändischer gebratener Reis mit Hähnchen
+372	Thailändischer gebratener Reis mit Garnelen
+373	Thailändischer gebratener Reis mit Rind
+374	Thailändischer gebratener Reis mit Tofu
+375	Ananas-Bratreis mit Hähnchen
+376	Ananas-Bratreis mit Garnelen
+377	Ananas-Bratreis mit Tofu
+378	Pad Thai mit Hähnchen
+379	Pad Thai mit Garnelen
+380	Pad Thai mit Tofu
+381	Drunken Noodles mit Hähnchen
+382	Drunken Noodles mit Garnelen
+383	Drunken Noodles mit Tofu
+384	Panang-Curry mit Hähnchen
+385	Panang-Curry mit Garnelen
+386	Panang-Curry mit Rind
+387	Panang-Curry mit Tofu
+388	Grünes Curry mit Hähnchen
+389	Grünes Curry mit Garnelen
+390	Grünes Curry mit Tofu
+391	Massaman-Curry mit Rind
+392	Kokosreis
+393	Gedämpfter Jasminreis
+394	Reis-Bowl mit Hähnchen und Queso
+395	Hähnchen-Fajita-Reis-Bowl
+396	Steak-Fajita-Reis-Bowl
+397	Reis-Bowl mit Carnitas und roter Chili
+398	Gemüse-Reis-Bowl
+399	Reis-Bowl nach Wahl
+400	Chips + Guacamole
+401	Chips + Queso
+402	Chips + Pico de Gallo
+403	Chips + rote Chili-Salsa
+404	Chips + Tomatillo-Salsa
+405	Chips + Mais-Salsa
+406	Samosas
+407	Pakora
+408	Masala-Pommes
+409	Tandoori-gewürzte Wings
+410	Chicken-Tikka-Rolle
+411	Paneer-Tikka-Rolle
+412	Tikka-Rolle mit geröstetem Blumenkohl
+413	Naan-Toastie mit Tandoori-Hähnchen
+414	Naan-Toastie mit Tandoori-Paneer
+415	Naan-Toastie mit geröstetem Blumenkohl
+416	Chicken Tikka Masala
+417	Butter Chicken
+418	Hähnchen-Vindaloo
+419	Hähnchen-Korma
+420	Lamm-Vindaloo
+421	Lamm-Korma
+422	Paneer Tikka Masala
+423	Blumenkohl Tikka Masala
+424	Butter Paneer
+425	Blumenkohl-Vindaloo
+426	Gemüse-Korma
+427	Basmatireis
+428	Jeera-Reis (Kreuzkümmelreis)
+429	Tandoori-Mayo
+430	Tamarinden-Chutney
+431	Koriander-Chutney
+432	Tender Supreme
+433	Wing Supreme
+434	2 Stück helles Fleisch
+435	2 Stück dunkles Fleisch
+436	4 Stück gemischt
+437	Flügel
+438	Unterschenkel
+439	Brust
+440	Hähnchenstreifen
+441	Buffalo Wings, 5 Stück
+442	Buffalo Wings, 10 Stück
+443	Sriracha-BBQ-Wings, 5 Stück
+444	Sriracha-BBQ-Wings, 10 Stück
+445	Klassischer Tender Dog
+446	Scharf-süßer Tender Dog
+447	Klassisches Hähnchen-Sandwich
+448	Scharf-süßes Hähnchen-Sandwich
+449	Smash-Burger
+450	Doppelter Smash-Burger
+451	Pommes frites, klein
+452	Pommes frites, groß
+453	Süßkartoffelpommes, klein
+454	Süßkartoffelpommes, groß
+455	Mac and Cheese, klein
+456	Mac and Cheese, groß
+457	Krautsalat, klein
+458	Krautsalat, groß
+459	Street Corn, klein
+460	Street Corn, groß
+461	Rosenkohl, klein
+462	Rosenkohl, groß
+463	Green Granny Salat
+464	Italienischer Kichererbsensalat
+465	Pizza nach Wahl
+466	Jalapeño-Popper-Pizza
+467	Sweet Sting Pizza
+468	Drunken Pig Pizza
+469	Barbecue-Hähnchen-Pizza
+470	Deluxe-Pizza
+471	Ranch Hand Pizza
+472	Aloha-Pizza
+473	Gemüse-Pesto-Pizza
+474	Green Goddess
+475	Hot Honey
+476	French-Dip-Sandwich
+477	Super-Krautsalat
+478	Streichholz-Chips
+479	Süß-scharfe Paprika
+480	Meerrettich-Aioli
+481	Crispy Rice mit Avocado
+482	Crispy Rice mit scharfem Thunfisch
+483	Crispy Rice mit scharfem Thunfisch und Avocado
+484	Hähnchen-Teigtaschen
+485	Gemüse-Teigtaschen
+486	Karaage-Donburi
+487	Hähnchen-Karaage
+488	Misosuppe
+489	Algensalat
+490	California Roll
+491	Gelbschwanzmakrele-Jalapeño-Rolle
+492	Scharfe Lachsrolle
+493	Everything Roll
+494	Lachsrolle
+495	Lachs-Avocado-Rolle
+496	Scharfe Thunfischrolle
+497	Gelbschwanzmakrele-Frühlingszwiebel-Rolle
+498	Scharfe Jakobsmuschel-Rolle
+499	Hummerrolle
+500	Garnelenrolle
+501	Aal-Gurken-Rolle
+502	Gurkenrolle
+503	Gurken-Avocado-Rolle
+504	Avocadorolle
+505	Lachs-Nigiri
+506	Thunfisch-Nigiri
+507	Gelbschwanzmakrele-Nigiri
+508	Gelbschwanzmakrele-Bauch-Nigiri
+509	Jakobsmuschel-Nigiri
+510	Garnelen-Nigiri
+511	Unagi-Nigiri
+512	Nigiri-Auswahl
+513	Scharfes Jakobsmuschel-Gunkan
+514	Garnelen-Gunkan
+515	Ikura-Gunkan
+516	Lachs-Donburi
+517	Thunfisch-Donburi
+518	Unagi-Donburi
+519	Crispy-Rice-Lunchbox
+520	Happy Bite Lunchbox
+521	Happy Life Lunchbox
+522	Garden Delight Lunchbox
+523	Sushireis
+524	Gedämpfter Reis
+525	Saucen-Auswahl
+526	Hausgemachte scharfe Mayo
+527	Aalsauce
+528	Eingelegter Ingwer
+529	Rinderbrust-Sandwich
+530	Pulled-Pork-Sandwich
+531	Kick'n Chicken Sandwich
+532	Scharfes Crispy-Chicken-Sandwich
+533	BBQ-Crispy-Chicken-Sandwich
+534	Carolina-Gold-Crispy-Chicken-Sandwich
+535	Spareribs
+536	Pulled Pork
+537	Bratwurst
+538	Kick'n Chicken
+539	Scharfe Wings
+540	BBQ-Wings
+541	Fleischplatte mit 2 Sorten
+542	Fleischplatte mit 3 Sorten
+543	Mac and Cheese
+544	Gebackene Bohnen mit Burnt Ends
+545	Geröstete Süßkartoffeln mit kandierten Pekannüssen
+546	Krautsalat
+547	Eingelegte rote Zwiebeln
+548	Gewürzgurkenscheiben
+549	Brötchen
+550	Extra BBQ-Sauce
+551	Extra Chipotle-BBQ-Sauce
+552	Extra Chipotle-Mayo
+553	Extra Chili-Limetten-Sauce
+554	Extra Carolina-Gold-Sauce
+555	Extra Ranch
+556	Kindermenü
+557	Zimtschnecken-Brotpudding
+558	Bagel-Sandwich nach Wahl
+559	Bagel mit Aufstrich
+560	Signature-Favorit
+561	Puten-Club-Sandwich
+562	Pizza-Bagel
+563	Hähnchensalat-Sandwich
+564	Eiersalat-Sandwich
+565	Thunfischsalat-Sandwich
+566	Weißfischsalat-Sandwich
+567	Croissant
+568	Frischer Muffin
+569	Plunderteilchen
+570	Zimtschnecke
+571	Berühmter Black-&-White-Cookie
+572	Regenbogenkeks
+573	Joghurt-Parfait
+574	Obstbecher
+575	Jarritos Limette
+576	Pure Leaf Grüner Eistee, ungesüßt
+577	Pure Leaf Schwarzer Eistee (Himbeere)
+578	Celsius Tropical Vibe Energydrink
+579	La Colombe Black Cold Brew
+580	La Colombe Vanilla Draft Latte
+581	Open Water stilles Wasser
+582	Open Water Sprudelwasser
+583	Honest Kids Apfelsaftgetränk
+584	Horizon Organic fettarme Milch
+585	Nesquik Milch
+586	Natalie's Orangensaft
+587	Tropicana Orangensaft
+588	Tropicana Apfelsaft
+589	Harney & Sons Limonade
+590	Filterkaffee
+591	Espresso
+592	Americano
+593	Cappuccino
+594	Latte
+595	Chai Latte
+596	Matcha Latte
+597	Mokka
+598	Heiße Schokolade
+599	Teebeutel
+600	Coca-Cola
+601	Diet Coke
+602	Sprite
+603	Sprite Zero
+604	Diet Dr Pepper
+605	Canada Dry Ginger Ale
+606	Poppi Erdbeer-Zitrone
+607	Sanpellegrino Aranciata
+608	Spindrift Zitrone
+609	Spindrift Grapefruit
+610	Vitamin Water
+611	Snapple
+612	Gatorade
+613	Oreos

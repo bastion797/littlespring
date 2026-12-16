@@ -1,0 +1,696 @@
+0	Apfel
+1	Banane
+2	Orange
+3	Birne
+4	Weintrauben
+5	Erdbeeren
+6	Heidelbeeren
+7	Himbeeren
+8	Beerenmischung
+9	Ananas
+10	Mango
+11	Wassermelone
+12	Cantaloupe-Melone
+13	Pfirsich
+14	Kiwi
+15	Clementine
+16	Kirschen
+17	Avocado
+18	Rosinen
+19	Datteln
+20	Brokkoli
+21	Spinat (roh)
+22	Grünkohl
+23	Blattsalatmischung
+24	Römersalat
+25	Karotten
+26	Mini-Karotten
+27	Paprika
+28	Gurke
+29	Tomate
+30	Kirschtomaten
+31	Zucchini
+32	Blumenkohl
+33	Grüne Bohnen
+34	Spargel
+35	Rosenkohl
+36	Champignons
+37	Zwiebel
+38	Staudensellerie
+39	Weißkohl
+40	Süßkartoffel
+41	Kartoffel
+42	Mais
+43	Erbsen
+44	Edamame (geschält)
+45	TK-Gemüsemischung
+46	Blumenkohlreis
+47	Salsa
+48	Pico de Gallo
+49	Krautsalat-Mischung
+50	Hähnchenbrust
+51	Hähnchenschenkel (ohne Haut)
+52	Brathähnchen (ohne Haut)
+53	Putenhack 93 %
+54	Putenbrust (Aufschnitt)
+55	Rinderhack 93 %
+56	Rinderhack 80 %
+57	Rumpsteak
+58	Flanksteak
+59	Schweinefilet
+60	Schweinekotelett
+61	Speck
+62	Putenspeck
+63	Hähnchenwurst
+64	Schinken (Aufschnitt)
+65	Lachs
+66	Thunfisch (im eigenen Saft)
+67	Kabeljau
+68	Tilapia
+69	Garnelen
+70	Räucherlachs
+71	Sardinen (Dose)
+72	Beef Jerky
+73	Tofu (extra fest)
+74	Tempeh
+75	Schwarze Bohnen
+76	Kichererbsen
+77	Kidneybohnen
+78	Linsen (gekocht)
+79	Pintobohnen
+80	Hummus
+81	Veggie-Burger
+82	Seitan
+83	Ei
+84	Eiweiß
+85	Griechischer Joghurt (0,1 %, natur)
+86	Griechischer Joghurt (2 %, natur)
+87	Fruchtjoghurt
+88	Hüttenkäse (fettarm)
+89	Magermilch
+90	Milch 2 %
+91	Vollmilch
+92	Mandeldrink (ungesüßt)
+93	Sojadrink (ungesüßt)
+94	Haferdrink
+95	Cheddar
+96	Mozzarella (halbfett)
+97	Käsesticks (light)
+98	Feta
+99	Parmesan (gerieben)
+100	Frischkäse (light)
+101	Butter
+102	Saure Sahne
+103	Ricotta (halbfett)
+104	Emmentaler
+105	Kefir
+106	Vollkornbrot
+107	Weißbrot
+108	Bagel
+109	Bagel Thin
+110	English Muffin
+111	Vollkorn-Tortilla (20 cm)
+112	Weizentortilla (25 cm)
+113	Maistortilla
+114	Pita (Vollkorn)
+115	Burgerbrötchen
+116	Vollkornreis (gekocht)
+117	Weißer Reis (gekocht)
+118	Quinoa (gekocht)
+119	Nudeln (gekocht)
+120	Vollkornnudeln (gekocht)
+121	Haferflocken (trocken)
+122	Instant-Haferbrei (Portionsbeutel)
+123	Granola
+124	Cheerios
+125	Kleieflocken
+126	Couscous (gekocht)
+127	Reiswaffeln
+128	Cracker (Vollkorn)
+129	Popcorn (ohne Fett)
+130	Brezeln
+131	Soba-Nudeln (gekocht)
+132	Reisnudeln (gekocht)
+133	Waffel (TK)
+134	Pfannkuchen
+135	Erdnussbutter
+136	Mandelmus
+137	Mandeln
+138	Walnüsse
+139	Cashewkerne
+140	Erdnüsse
+141	Nussmischung
+142	Kürbiskerne
+143	Chiasamen
+144	Leinsamen (geschrotet)
+145	Olivenöl
+146	Mayo
+147	Light-Mayo
+148	Tahini
+149	Pesto
+150	Ketchup
+151	Senf
+152	Ranch-Dressing
+153	Leichte Vinaigrette
+154	Balsamico-Essig
+155	Sojasauce (salzreduziert)
+156	Honig
+157	Ahornsirup
+158	Zucker
+159	Marmelade
+160	Marinara-Sauce
+161	BBQ-Sauce
+162	Teriyaki-Sauce
+163	Guacamole
+164	Proteinriegel
+165	Müsliriegel
+166	Zartbitterschokolade
+167	Kartoffelchips
+168	Tortilla-Chips
+169	Keks
+170	Eiscreme
+171	Frozen Joghurt
+172	Proteinpulver (Whey)
+173	Proteinshake (trinkfertig)
+174	Kaffee (schwarz)
+175	Latte (Milch 2 %)
+176	Orangensaft
+177	Limonade
+178	Light-Limonade
+179	Sportgetränk
+180	Bier
+181	Leichtbier
+182	Wein
+183	Sprudelwasser
+184	Putensandwich
+185	Cheeseburger
+186	Pizza (Käse)
+187	Hähnchen-Burrito
+188	Burrito-Bowl (Hähnchen)
+189	Caesar Salad mit Hähnchen
+190	Chicken Nuggets
+191	Pommes frites
+192	Sushi-Rolle (California)
+193	Pad Thai
+194	Hühnernudelsuppe
+195	Fertiggericht (leicht)
+196	Mac and Cheese
+197	Gebratener Reis
+198	Spaghetti Bolognese
+199	Joghurt-Beeren-Bowl
+200	Gemüse-Rührei mit Toast
+201	Protein-Overnight-Oats
+202	Bananen-Hüttenkäse-Pfannkuchen
+203	Frühstücksburritos zum Einfrieren
+204	Erdnussbutter-Bananen-Smoothie
+205	Spinat-Feta-Eiermuffins
+206	Herzhafte Hüttenkäse-Bowl
+207	Avocado-Ei-Toast
+208	Beeren-Chiapudding
+209	Tofu-Gemüse-Rührei
+210	Gebackene Haferflocken-Muffins
+211	Puten-Süßkartoffel-Pfanne
+212	Shakshuka mit Toast
+213	Beeren-Protein-Smoothie
+214	Huevos-rancheros-Bowl
+215	Apfel-Zimt-Haferbrei
+216	Bagel Thin mit Räucherlachs
+217	Eiweiß-Gemüse-Omelett
+218	Frühstücks-Quesadilla
+219	Hähnchen-Quinoa-Meal-Prep-Bowls
+220	Puten-Hummus-Wrap
+221	Leichtes Thunfischsalat-Sandwich
+222	Herzhafte Linsensuppe
+223	Griechischer Salat mit Kichererbsen
+224	Hähnchen-Burrito-Bowls
+225	Asiatische Hähnchen-Salatwraps
+226	Quinoa-Salat mit schwarzen Bohnen
+227	Mediterraner Thunfisch-Salat mit weißen Bohnen
+228	Leichter Hähnchen-Caesar-Wrap
+229	Eiersalat-Sandwich mit griechischem Joghurt
+230	Gemüse-Minestrone
+231	Hähnchen-Tortilla-Suppe
+232	Buddha-Bowl mit Süßkartoffel und Kichererbsen
+233	Puten-Avocado-Salat
+234	Garnelen-Avocado-Salat
+235	Hähnchen-Pesto-Nudelsalat
+236	Hummus-Gemüse-Pita
+237	Leichter Cobb Salad
+238	Sesam-Soba-Bowl mit Edamame
+239	Gebratener Reis mit Hähnchen und Gemüse
+240	Lachs und Gemüse vom Blech
+241	Chili mit Pute und Bohnen
+242	Hähnchen-Gemüse-Pfanne
+243	Tacos mit magerem Rind
+244	Knoblauch-Garnelen mit Zucchini-Nudeln
+245	Paprika-Hähnchen mit Süßkartoffel und grünen Bohnen
+246	Tofu-Gemüse-Curry
+247	Putenbällchen mit Spaghettikürbis
+248	Griechische Hähnchen-Souvlaki-Bowls
+249	Gebackener Kabeljau mit Tomaten und Oliven
+250	Gefüllte Paprika mit Pute
+251	Enchiladas mit schwarzen Bohnen und Süßkartoffel
+252	Zitronen-Knoblauch-Hähnchen mit Spargel aus einer Pfanne
+253	Rind mit Brokkoli
+254	Kichererbsen-Spinat-Curry
+255	Putenburger mit Süßkartoffelpommes
+256	Schweinefilet mit Äpfeln und grünen Bohnen
+257	Teriyaki-Lachs-Reisbowls
+258	Puten-Zucchini-Lasagne
+259	Hähnchen-Fajitas vom Blech
+260	Linsen-Bolognese
+261	Cajun-Pfanne mit Garnelen und Wurst
+262	Leichtes überbackenes Hähnchen-Parmesan
+263	Thai-Erdnuss-Hähnchen-Nudeln
+264	Knuspriger Tofu aus dem Wok
+265	Hähnchenwurst vom Blech
+266	Weißes Hähnchen-Chili
+267	Hähnchen-Gemüse-Suppe
+268	Zitronenpfeffer-Tilapia mit Reis und Erbsen
+269	Steak mit Süßkartoffel und Brokkoli
+270	Gemüse-Quesadillas mit schwarzen Bohnen
+271	Frühlingsrolle in der Schüssel
+272	Apfel mit Erdnussbutter
+273	Hüttenkäse mit Beeren
+274	Hummus mit knackigem Gemüse
+275	Hartgekochte Eier und Karotten
+276	Joghurt-Ranch-Dip mit Gemüse
+277	Knusprig geröstete Kichererbsen
+278	Edamame mit Meersalz
+279	Puten-Käse-Röllchen
+280	Energiebällchen ohne Backen
+281	Banane mit Mandelmus
+282	Reiswaffeln mit Hüttenkäse und Tomate
+283	Kleine Studentenfutter-Portion
+284	Schoko-Proteinshake
+285	Birne und Käsesticks
+286	Joghurt-Beeren-Bruch (gefroren)
+287	Steak und Eier mit Knoblauchspinat
+288	Großes Gemüse-Omelett mit Hähnchenwurst und Avocado
+289	Frühstücksteller mit Räucherlachs und Avocado
+290	Scharfe Frühstückspfanne mit Pute und Ei
+291	Mandelmehl-Pfannkuchen
+292	Große Hähnchen-Avocado-Salatbowl
+293	Salade niçoise mit Lachs
+294	Burger-Bowl ohne Brötchen
+295	Thunfisch-Avocado-Salat
+296	Hähnchen-Shawarma-Bowl mit Blumenkohlreis
+297	Thailändischer Rindfleischsalat
+298	Steak mit Chimichurri und Ofengemüse
+299	Knuspriger Lachs mit Avocado-Salsa
+300	Zitronen-Hähnchenschenkel mit Oliven und Blumenkohl
+301	Schweinekoteletts mit Mandel-Bohnen
+302	Gebratener Blumenkohlreis mit Garnelen
+303	Low-Carb-Rind mit Brokkoli
+304	Puten-Köfte mit Tahinisauce und Salat
+305	Kokos-Hähnchen-Curry mit Blumenkohlreis
+306	Hähnchenwurst mit Paprika und Zwiebeln
+307	Hähnchen-Fajita-Bowl ohne Reis
+308	Zucchini-Nudeln mit Puten-Bolognese
+309	Guacamole mit Gemüsesticks
+310	Eine Handvoll Nussmischung
+311	Hartgekochte Eier mit Avocado
+312	Puten-Avocado-Röllchen
+313	Hähnchen-Tacos mit Limetten-Krautsalat
+314	Salsa-Hähnchen-Tacos aus dem Slow Cooker
+315	Knusprig gebackene Fisch-Tacos
+316	Chili-Limetten-Garnelen-Tacos
+317	Tacos mit schwarzen Bohnen und Süßkartoffel
+318	Hähnchen-Taco-Bowls
+319	Puten-Taco-Salatwraps
+320	Einfache Carnitas-Tacos
+321	Frühstückstacos mit Ei und schwarzen Bohnen
+322	Protein-Arme-Ritter
+323	Sandwich mit Putenspeck und Ei
+324	Süßkartoffel-Ei-Pfanne
+325	Fluffige Hüttenkäse-Pfannkuchen
+326	Joghurt-Granola-Parfait
+327	Spinat-Champignon-Frittata
+328	Erdnussbutter-Bananen-Haferbrei
+329	Frühstückswrap mit Ei und Gemüse
+330	Mango-Matcha-Protein-Smoothie
+331	Rührei mit Räucherlachs
+332	Hähnchen-Caprese-Sandwich
+333	Knackiger asiatischer Hähnchensalat
+334	Pita mit gebackenen Falafeln
+335	Puten-Club-Wrap
+336	Cremige Tomaten-Basilikum-Suppe
+337	Käsetoast mit Tomate
+338	Lachs-Bowl im Poke-Stil
+339	Klassische Hühnernudelsuppe
+340	Mediterraner Quinoa-Salat
+341	Buffalo-Hähnchen-Wrap
+342	Gebratener Reis mit Gemüse und Ei
+343	Warmer Linsensalat mit Feta
+344	Leichtes Chicken Tikka Masala
+345	Spaghetti mit magerer Fleischsauce
+346	Honig-Knoblauch-Lachs mit Reis
+347	Hähnchen-Shawarma-Wraps vom Blech
+348	Lo Mein mit Rind und Gemüse
+349	Gefüllte Süßkartoffeln mit BBQ-Hähnchen
+350	Garnelen Scampi
+351	Ingwer-Schwein mit grünen Bohnen aus dem Wok
+352	Hähnchen-Enchilada-Pfanne
+353	Pesto-Lachs mit Ofentomaten
+354	Puten-Sloppy-Joes
+355	Leichtes Hähnchen Marsala
+356	Gemüse-Chili mit drei Bohnensorten
+357	Koreanische Rinderhack-Bowls
+358	Blumenkohl-Mac-and-Cheese
+359	Knusprig gebackene Chicken Wings
+360	Zitronen-Kräuter-Schweinekoteletts mit Kartoffeln
+361	Fish and Chips aus dem Ofen
+362	Teriyaki-Hähnchen mit Ananas
+363	Leichtes Butter Chicken
+364	Gemüselasagne mit Spinat und Ricotta
+365	Mongolisches Rind mit Brokkoli
+366	Griechische Putenburger
+367	Ratatouille mit Hähnchen
+368	Leichtes Pad Thai mit Hähnchen
+369	Bananen-Protein-Muffins
+370	Hüttenkäse mit Ananas
+371	Gefüllte Eier mit griechischem Joghurt
+372	Thunfisch-Gurken-Häppchen
+373	Schoko-Proteinpudding
+374	Apfel-Nachos
+375	Parmesan-Popcorn
+376	Snackbox mit Hummus und Pute
+377	Erdbeeren in Zartbitterschokolade
+378	Gebackene Zimtäpfel mit Joghurt
+379	Schoko-Bananen-Eis
+380	Schoko-Protein-Tassenkuchen
+381	Gefrorene Joghurt-Beeren-Häppchen
+382	Klassische Buttermilch-Pfannkuchen
+383	Selbstgemachte Zimtschnecken
+384	Biscuits mit Wurst-Gravy
+385	Bagel mit Speck, Ei und Käse
+386	Klassische Arme Ritter
+387	Schokostückchen-Waffeln
+388	Philly Cheesesteak
+389	Klassischer Käsetoast
+390	Klassisches BLT
+391	Frittierte Hähnchenstreifen mit Pommes
+392	Überbackene Nachos mit Rind
+393	Chili-Cheese-Dogs
+394	Selbstgemachte Salami-Pizza
+395	Klassischer Cheeseburger mit Pommes
+396	Southern Fried Chicken
+397	Überbackene Mac and Cheese
+398	Fettuccine Alfredo
+399	Spaghetti Carbonara
+400	Klassische Lasagne mit Fleisch
+401	Orangen-Hähnchen wie vom Lieferdienst
+402	Klassisches Hähnchen-Parmesan
+403	BBQ-Baby-Back-Ribs aus dem Ofen
+404	Große Burritos mit Rind und Käse
+405	Frittierte Garnelen im Körbchen
+406	Schokocookies
+407	Saftige Brownies
+408	Schokoladen-Schichttorte
+409	Klassischer Apfelkuchen
+410	Bananenbrot
+411	Eisbecher mit heißer Schokosauce
+412	Schoko-Milchshake
+413	Mozzarella-Sticks
+414	Gefüllte Kartoffelschalen
+415	Butter-Popcorn wie im Kino
+416	Beef Jerky und Mandeln
+417	Teriyaki-Bowls mit Hähnchen und Vollkornreis
+418	Teriyaki-Bowls mit Hähnchenschenkeln und Jasminreis
+419	Teriyaki-Bowls mit Pute und Blumenkohlreis
+420	Teriyaki-Bowls mit Rind und Quinoa
+421	Teriyaki-Bowls mit Schweinefleisch und Jasminreis
+422	Teriyaki-Bowls mit Lachs und Blumenkohlreis
+423	Teriyaki-Bowls mit Garnelen und Quinoa
+424	Teriyaki-Bowls mit Tofu und Vollkornreis
+425	Teriyaki-Bowls mit Kabeljau und Blumenkohlreis
+426	Burrito-Bowls mit Hähnchen und Quinoa
+427	Burrito-Bowls mit Hähnchenschenkeln und Vollkornreis
+428	Burrito-Salat-Bowls mit Rind
+429	Burrito-Bowls mit Steak und Quinoa
+430	Burrito-Bowls mit Schweinefleisch und Vollkornreis
+431	Burrito-Bowls mit Lachs und Blumenkohlreis
+432	Burrito-Bowls mit Tofu und Quinoa
+433	Burrito-Bowls mit Kichererbsen und Vollkornreis
+434	Burrito-Bowls mit Tempeh und Blumenkohlreis
+435	Griechische Bowls mit Hähnchen und Vollkornreis
+436	Griechische Bowls mit Hähnchenschenkeln und Quinoa
+437	Griechische Bowls mit Pute und Farro
+438	Griechische Salat-Bowls mit Rind
+439	Griechische Bowls mit Lachs und Quinoa
+440	Griechische Bowls mit Garnelen und Farro
+441	Griechische Salat-Bowls mit Tofu
+442	Griechische Bowls mit Ei und Quinoa
+443	Griechische Bowls mit Linsen und Farro
+444	Griechische Salat-Bowls mit Kabeljau
+445	Thai-Erdnuss-Bowls mit Hähnchen und Blumenkohlreis
+446	Thai-Erdnuss-Bowls mit Pute und Vollkornreis
+447	Thai-Erdnuss-Bowls mit Rind und Quinoa
+448	Thai-Erdnuss-Bowls mit Steak und Blumenkohlreis
+449	Thai-Erdnuss-Nudel-Bowls mit Schweinefleisch
+450	Thai-Erdnuss-Bowls mit Garnelen und Quinoa
+451	Thai-Erdnuss-Bowls mit Tofu und Blumenkohlreis
+452	Thai-Erdnuss-Nudel-Bowls mit Kichererbsen
+453	Thai-Erdnuss-Bowls mit Ei und Quinoa
+454	Thai-Erdnuss-Bowls mit Linsen und Blumenkohlreis
+455	Koreanische Bowls mit Hähnchen und Jasminreis
+456	Koreanische Bowls mit Hähnchenschenkeln und Vollkornreis
+457	Koreanische Bowls mit Rind und Jasminreis
+458	Koreanische Bowls mit Steak und Vollkornreis
+459	Koreanische Bowls mit Schweinefleisch und Blumenkohlreis
+460	Koreanische Bowls mit Garnelen und Vollkornreis
+461	Koreanische Bowls mit Tofu und Blumenkohlreis
+462	Koreanische Bowls mit Tempeh und Jasminreis
+463	Koreanische Bowls mit Ei und Vollkornreis
+464	BBQ-Bowls mit Hähnchenschenkeln und Süßkartoffel
+465	BBQ-Bowls mit Pute und Vollkornreis
+466	BBQ-Bowls mit Rind und Quinoa
+467	BBQ-Bowls mit Schweinefleisch und Süßkartoffel
+468	BBQ-Bowls mit Garnelen und Vollkornreis
+469	BBQ-Bowls mit Tofu und Quinoa
+470	BBQ-Salat-Bowls mit Kichererbsen
+471	BBQ-Bowls mit schwarzen Bohnen und Vollkornreis
+472	Pesto-Bowls mit Hähnchen und Farro
+473	Pesto-Salat-Bowls mit Hähnchenschenkeln
+474	Pesto-Bowls mit Steak und Quinoa
+475	Pesto-Salat-Bowls mit Lachs
+476	Pesto-Bowls mit Garnelen und Quinoa
+477	Pesto-Bowls mit Tofu und Farro
+478	Pesto-Bowls mit Ei und Quinoa
+479	Pesto-Bowls mit Kabeljau und Farro
+480	Kokos-Curry-Bowls mit Hähnchen und Jasminreis
+481	Kokos-Curry-Bowls mit Hähnchenschenkeln und Vollkornreis
+482	Kokos-Curry-Bowls mit Rind und Quinoa
+483	Kokos-Curry-Bowls mit Schweinefleisch und Jasminreis
+484	Kokos-Curry-Bowls mit Lachs und Vollkornreis
+485	Kokos-Curry-Bowls mit Tofu und Quinoa
+486	Kokos-Curry-Bowls mit Kichererbsen und Jasminreis
+487	Kokos-Curry-Bowls mit Tempeh und Vollkornreis
+488	Kokos-Curry-Bowls mit Ei und Blumenkohlreis
+489	Kokos-Curry-Bowls mit Linsen und Jasminreis
+490	Kokos-Curry-Bowls mit Kabeljau und Vollkornreis
+491	Mediterrane Salat-Bowls mit Hähnchen
+492	Mediterrane Bowls mit Pute und Quinoa
+493	Mediterrane Bowls mit Rind und Farro
+494	Mediterrane Salat-Bowls mit Steak
+495	Mediterrane Bowls mit Schweinefleisch und Vollkornreis
+496	Mediterrane Bowls mit Garnelen und Farro
+497	Mediterrane Salat-Bowls mit Tofu
+498	Mediterrane Bowls mit Kichererbsen und Vollkornreis
+499	Mediterrane Bowls mit Tempeh und Quinoa
+500	Mediterrane Salat-Bowls mit schwarzen Bohnen
+501	Mediterrane Bowls mit Linsen und Vollkornreis
+502	Mediterrane Bowls mit Kabeljau und Quinoa
+503	Honig-Knoblauch-Bowls mit Hähnchenschenkeln und Blumenkohlreis
+504	Honig-Knoblauch-Bowls mit Pute und Jasminreis
+505	Honig-Knoblauch-Bowls mit Rind und Vollkornreis
+506	Honig-Knoblauch-Bowls mit Steak und Blumenkohlreis
+507	Honig-Knoblauch-Bowls mit Lachs und Vollkornreis
+508	Honig-Knoblauch-Bowls mit Garnelen und Blumenkohlreis
+509	Honig-Knoblauch-Bowls mit Tofu und Jasminreis
+510	Honig-Knoblauch-Bowls mit Kabeljau und Blumenkohlreis
+511	Zitronen-Kräuter-Bowls mit Hähnchen und Quinoa
+512	Zitronen-Kräuter-Bowls mit Hähnchenschenkeln und Farro
+513	Zitronen-Kräuter-Salat-Bowls mit Pute
+514	Zitronen-Kräuter-Bowls mit Schweinefleisch und Quinoa
+515	Zitronen-Kräuter-Bowls mit Lachs und Farro
+516	Zitronen-Kräuter-Salat-Bowls mit Garnelen
+517	Zitronen-Kräuter-Bowls mit Kichererbsen und Quinoa
+518	Zitronen-Kräuter-Bowls mit Tempeh und Farro
+519	Zitronen-Kräuter-Salat-Bowls mit Ei
+520	Zitronen-Kräuter-Bowls mit schwarzen Bohnen und Süßkartoffel
+521	Zitronen-Kräuter-Bowls mit Kabeljau und Farro
+522	Chipotle-Bowls mit Hähnchen und Süßkartoffel
+523	Chipotle-Salat-Bowls mit Hähnchenschenkeln
+524	Chipotle-Bowls mit Pute und Vollkornreis
+525	Chipotle-Bowls mit Steak und Süßkartoffel
+526	Chipotle-Salat-Bowls mit Schweinefleisch
+527	Chipotle-Bowls mit Lachs und Vollkornreis
+528	Chipotle-Bowls mit Tofu und Süßkartoffel
+529	Chipotle-Salat-Bowls mit Kichererbsen
+530	Chipotle-Bowls mit Tempeh und Vollkornreis
+531	Chipotle-Bowls mit Ei und Blumenkohlreis
+532	Chipotle-Salat-Bowls mit Linsen
+533	Chipotle-Bowls mit Kabeljau und Vollkornreis
+534	Cajun-Bowls mit Hähnchen und Süßkartoffel
+535	Cajun-Bowls mit Pute und Blumenkohlreis
+536	Cajun-Bowls mit Rind und Süßkartoffel
+537	Cajun-Bowls mit Steak und Vollkornreis
+538	Cajun-Bowls mit Schweinefleisch und Blumenkohlreis
+539	Cajun-Bowls mit Garnelen und Vollkornreis
+540	Cajun-Bowls mit Tofu und Blumenkohlreis
+541	Cajun-Bowls mit Kichererbsen und Süßkartoffel
+542	Cajun-Bowls mit Ei und Blumenkohlreis
+543	Cajun-Bowls mit schwarzen Bohnen und Süßkartoffel
+544	Cajun-Bowls mit Linsen und Vollkornreis
+545	Cajun-Bowls mit Kabeljau und Blumenkohlreis
+546	Sesam-Ingwer-Bowls mit Hähnchenschenkeln und Vollkornreis
+547	Sesam-Ingwer-Bowls mit Pute und Quinoa
+548	Sesam-Ingwer-Bowls mit Rind und Blumenkohlreis
+549	Sesam-Ingwer-Nudel-Bowls mit Steak
+550	Sesam-Ingwer-Bowls mit Lachs und Quinoa
+551	Sesam-Ingwer-Bowls mit Garnelen und Blumenkohlreis
+552	Sesam-Ingwer-Nudel-Bowls mit Tofu
+553	Sesam-Ingwer-Bowls mit Ei und Quinoa
+554	Sesam-Ingwer-Bowls mit Linsen und Blumenkohlreis
+555	Sesam-Ingwer-Nudel-Bowls mit Kabeljau
+556	Harissa-Bowls mit Hähnchen und Farro
+557	Harissa-Salat-Bowls mit Pute
+558	Harissa-Bowls mit Rind und Quinoa
+559	Harissa-Bowls mit Steak und Farro
+560	Harissa-Salat-Bowls mit Lachs
+561	Harissa-Bowls mit Garnelen und Quinoa
+562	Harissa-Bowls mit Tofu und Farro
+563	Harissa-Bowls mit Kichererbsen und Süßkartoffel
+564	Harissa-Bowls mit Ei und Quinoa
+565	Harissa-Bowls mit schwarzen Bohnen und Farro
+566	Harissa-Bowls mit Linsen und Süßkartoffel
+567	Street-Style-Tacos mit Hähnchen
+568	Street-Style-Tacos mit Hähnchenschenkeln
+569	Street-Style-Tacos mit Pute
+570	Street-Style-Tacos mit Rind
+571	Street-Style-Tacos mit Steak
+572	Street-Style-Tacos mit Lachs
+573	Street-Style-Tacos mit Kabeljau
+574	Street-Style-Tacos mit Tofu
+575	Street-Style-Tacos mit schwarzen Bohnen
+576	Street-Style-Tacos mit Tempeh
+577	Street-Style-Tacos mit Linsen
+578	Tacos mit Chipotle-Krautsalat und Hähnchenschenkeln
+579	Tacos mit Chipotle-Krautsalat und Pute
+580	Tacos mit Chipotle-Krautsalat und Rind
+581	Tacos mit Chipotle-Krautsalat und Schweinefleisch
+582	Tacos mit Chipotle-Krautsalat und Lachs
+583	Tacos mit Chipotle-Krautsalat und Garnelen
+584	Tacos mit Chipotle-Krautsalat und Kabeljau
+585	Tacos mit Chipotle-Krautsalat und schwarzen Bohnen
+586	Tacos mit Chipotle-Krautsalat und Kichererbsen
+587	Tacos mit Chipotle-Krautsalat und Tempeh
+588	Tacos mit Chipotle-Krautsalat und Linsen
+589	Tacos mit Mango-Salsa und Hähnchenschenkeln
+590	Tacos mit Mango-Salsa und Pute
+591	Tacos mit Mango-Salsa und Rind
+592	Tacos mit Mango-Salsa und Steak
+593	Tacos mit Mango-Salsa und Schweinefleisch
+594	Tacos mit Mango-Salsa und Garnelen
+595	Tacos mit Mango-Salsa und Kabeljau
+596	Tacos mit Mango-Salsa und Tofu
+597	Tacos mit Mango-Salsa und Kichererbsen
+598	Tacos mit Mango-Salsa und Linsen
+599	Baja-Tacos mit Hähnchen
+600	Baja-Tacos mit Hähnchenschenkeln
+601	Baja-Tacos mit Pute
+602	Baja-Tacos mit Steak
+603	Baja-Tacos mit Schweinefleisch
+604	Baja-Tacos mit Lachs
+605	Baja-Tacos mit Garnelen
+606	Baja-Tacos mit Tofu
+607	Baja-Tacos mit Kichererbsen
+608	Tacos al pastor mit Hähnchen
+609	Tacos al pastor mit Hähnchenschenkeln
+610	Tacos al pastor mit Pute
+611	Tacos al pastor mit Steak
+612	Tacos al pastor mit Schweinefleisch
+613	Tacos al pastor mit Lachs
+614	Tacos al pastor mit Garnelen
+615	Tacos al pastor mit Kabeljau
+616	Tacos al pastor mit schwarzen Bohnen
+617	Tacos al pastor mit Tempeh
+618	Koreanische Tacos mit Hähnchen
+619	Koreanische Tacos mit Hähnchenschenkeln
+620	Koreanische Tacos mit Rind
+621	Koreanische Tacos mit Steak
+622	Koreanische Tacos mit Schweinefleisch
+623	Koreanische Tacos mit Lachs
+624	Koreanische Tacos mit Tofu
+625	Koreanische Tacos mit Tempeh
+626	Tacos mit Avocado-Creme und Hähnchen
+627	Tacos mit Avocado-Creme und Hähnchenschenkeln
+628	Tacos mit Avocado-Creme und Pute
+629	Tacos mit Avocado-Creme und Steak
+630	Tacos mit Avocado-Creme und Schweinefleisch
+631	Tacos mit Avocado-Creme und Lachs
+632	Tacos mit Avocado-Creme und Garnelen
+633	Tacos mit Avocado-Creme und Tofu
+634	Tacos mit Avocado-Creme und schwarzen Bohnen
+635	Tacos mit Avocado-Creme und Kichererbsen
+636	Tacos mit Avocado-Creme und Tempeh
+637	Penne marinara mit Hähnchen
+638	Spaghetti marinara mit Pute
+639	Rotini marinara mit Garnelen
+640	Linguine marinara mit Kichererbsen
+641	Rigatoni marinara mit Rind
+642	Orzo marinara mit Tofu
+643	Fusilli marinara mit Hähnchenschenkeln
+644	Pesto-Farfalle mit Hähnchen
+645	Pesto-Spaghetti mit Garnelen
+646	Pesto-Rotini mit Lachs
+647	Pesto-Linguine mit Kichererbsen
+648	Pesto-Rigatoni mit Tofu
+649	Pesto-Orzo mit Hähnchenschenkeln
+650	Zitronen-Knoblauch-Fusilli mit Hähnchen
+651	Zitronen-Knoblauch-Farfalle mit Pute
+652	Zitronen-Knoblauch-Spaghetti mit Lachs
+653	Zitronen-Knoblauch-Rotini mit Kichererbsen
+654	Zitronen-Knoblauch-Linguine mit Tofu
+655	Zitronen-Knoblauch-Rigatoni mit Hähnchenschenkeln
+656	Orzo in Tomatenrahm mit Hähnchen
+657	Fusilli in Tomatenrahm mit Pute
+658	Farfalle in Tomatenrahm mit Garnelen
+659	Penne in Tomatenrahm mit Lachs
+660	Rotini in Tomatenrahm mit Rind
+661	Linguine in Tomatenrahm mit Tofu
+662	Rigatoni in Tomatenrahm mit Hähnchenschenkeln
+663	Scharfe Orzo all’arrabbiata mit Hähnchen
+664	Scharfe Fusilli all’arrabbiata mit Pute
+665	Scharfe Farfalle all’arrabbiata mit Garnelen
+666	Scharfe Penne all’arrabbiata mit Kichererbsen
+667	Scharfe Rotini all’arrabbiata mit Tofu
+668	Scharfe Linguine all’arrabbiata mit Hähnchenschenkeln
+669	Leichte Rigatoni Alfredo mit Hähnchen
+670	Leichte Orzo Alfredo mit Garnelen
+671	Leichte Fusilli Alfredo mit Lachs
+672	Leichte Farfalle Alfredo mit Kichererbsen
+673	Leichte Penne Alfredo mit Hähnchenschenkeln
+674	Spaghetti puttanesca mit Hähnchen
+675	Linguine puttanesca mit Garnelen
+676	Rigatoni puttanesca mit Kichererbsen
+677	Orzo puttanesca mit Rind
+678	Fusilli puttanesca mit Tofu
+679	Farfalle in leichter Wodkasauce mit Hähnchen
+680	Penne in leichter Wodkasauce mit Pute
+681	Spaghetti in leichter Wodkasauce mit Garnelen
+682	Linguine in leichter Wodkasauce mit Rind
+683	Rigatoni in leichter Wodkasauce mit Hähnchenschenkeln
+684	Orzo mit gerösteter Paprika und Hähnchen
+685	Fusilli mit gerösteter Paprika und Pute
+686	Farfalle mit gerösteter Paprika und Garnelen
+687	Penne mit gerösteter Paprika und Lachs
+688	Spaghetti mit gerösteter Paprika und Kichererbsen
+689	Rotini mit gerösteter Paprika und Rind
+690	Rigatoni mit gerösteter Paprika und Hähnchenschenkeln
+691	Orzo mit Knoblauchspinat, weißen Bohnen und Hähnchen
+692	Fusilli mit Knoblauchspinat, weißen Bohnen und Pute
+693	Farfalle mit Knoblauchspinat, weißen Bohnen und Garnelen
+694	Penne mit Knoblauchspinat, weißen Bohnen und Lachs
+695	Spaghetti mit Knoblauchspinat, weißen Bohnen und Kichererbsen

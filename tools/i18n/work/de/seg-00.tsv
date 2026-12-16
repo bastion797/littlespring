@@ -1,0 +1,3000 @@
+0	Schweinefleisch
+1	frisch
+2	Schlachtkörper
+3	roh
+4	Rückenspeck
+5	Bauch
+6	Keule (Schinken)
+7	ganz
+8	gegart
+9	gebraten
+10	Suppe
+11	vegetarisches Gemüse
+12	aus der Dose
+13	mit gleicher Menge Wasser zubereitet
+14	Gemüse mit Rind
+15	Rinderbrühe oder Bouillon
+16	Pulver
+17	mit Wasser zubereitet
+18	Rinderbrühe
+19	gewürfelt
+20	Hühnerbrühe oder Bouillon
+21	trocken
+22	Hühnerbrühwürfel
+23	Hühnercremesuppe
+24	Mischung
+25	Zwiebel
+26	Pute mit Gemüse
+27	Acerola
+28	(Westindische Kirsche)
+29	Acerolasaft
+30	Äpfel
+31	ohne Schale
+32	gekocht
+33	Mikrowelle
+34	gesüßt
+35	in Scheiben
+36	abgetropft
+37	nicht erhitzt
+38	erhitzt
+39	getrocknet (wenig Feuchtigkeit)
+40	geschwefelt
+41	ungegart
+42	gedünstet
+43	getrocknet
+44	ohne Zuckerzusatz
+45	Hüfthälfte
+46	Haxenhälfte
+47	Lende
+48	geschmort
+49	gegrillt
+50	Tomate
+51	Hühnernudel
+52	Rind mit Pilzen
+53	Hähnchen mit Pilzen
+54	Tomatencremesuppe
+55	Aprikosen
+56	in Wasser eingelegt
+57	mit Flüssigkeit
+58	in Saft eingelegt
+59	in sehr leichtem Sirup
+60	in leichtem Sirup
+61	in schwerem Sirup
+62	mit Zuckerzusatz
+63	tiefgekühlt
+64	ungesüßt
+65	getrocknet (wenig Feuchtigkeit)
+66	Aprikosennektar
+67	ohne zugesetzte Ascorbinsäure
+68	Schulter (Koteletts oder Braten)
+69	mit Knochen
+70	Schulter (Koteletts)
+71	Schulter (Braten)
+72	mittlere Lende (Koteletts)
+73	handelsüblich
+74	Ramen-Nudeln
+75	alle Geschmacksrichtungen
+76	Brokkoli mit Käse
+77	konzentriert
+78	Maisgrieß
+79	weiß
+80	normal und schnell
+81	mit Wasser gekocht
+82	Weizengrieß
+83	Hafer
+84	nicht angereichert
+85	Avocados
+86	alle handelsüblichen Sorten
+87	Kalifornien
+88	Florida
+89	Bananen
+90	getrocknet
+91	oder Bananenpulver
+92	Brombeeren
+93	Brombeersaft
+94	Kirschen
+95	sauer
+96	schwerer Sirup
+97	Heidelbeeren
+98	wild
+99	Boysenbeeren
+100	Brotfrucht
+101	Karambole
+102	(Sternfrucht)
+103	Carissa
+104	(Natalpflaume)
+105	Cherimoya
+106	Hüfte (Koteletts)
+107	Hüfte (Braten)
+108	Filet
+109	obere Lende (Koteletts)
+110	ohne Knochen
+111	obere Lende (Braten)
+112	Soße
+113	Erdnuss
+114	aus Kokosnuss
+115	Wasser
+116	Zucker
+117	Erdnüsse
+118	Pesto
+119	verzehrfertig
+120	gekühlt
+121	ungekühlt haltbar
+122	scharfe Chili
+123	Sriracha
+124	Gemüsebrühe
+125	verzehrfertig
+126	Käsesoßenmischung
+127	Hähnchen-Mais-Eintopf
+128	stückig
+129	eine Marke
+130	Hähnchen-Pilz-Eintopf
+131	Kartoffel-Schinken-Eintopf
+132	Rindfleischburger mit Gemüse
+133	Bohnen mit Speck
+134	Rind mit Gemüse und Gerste
+135	Hähnchen mit Sternchennudeln
+136	Schälerbsen mit Schinken und Speck
+137	Instant
+138	angereichert
+139	natur
+140	mit Zimt und Gewürzen
+141	mit Rosinen und Gewürzen
+142	warmer Vollkorn-Weizenbrei
+143	gelb
+144	sauer
+145	rot
+146	süß
+147	entsteint
+148	in sehr schwerem Sirup
+149	Holzäpfel
+150	Cranberrys
+151	Cranberrysoße
+152	Cranberry-Orangen-Relish
+153	Johannisbeeren
+154	schwarze europäische
+155	rot und weiß
+156	Korinthen
+157	Netzannone
+158	(Ochsenherz)
+159	Datteln
+160	Deglet Nour
+161	Holunderbeeren
+162	Feigen
+163	mittlere Lende (Braten)
+164	mittleres Rippenstück (Koteletts oder Braten)
+165	mittleres Rippenstück (Koteletts)
+166	Rind und Gemüse
+167	Käse
+168	Nudeln
+169	Spaghetti/Marinara
+170	natriumreduziert
+171	Bratensoße
+172	braun, Instant
+173	Instant, Rind
+174	Instant, Pute
+175	Alfredo-Mischung
+176	Paprika
+177	scharf
+178	Chili
+179	reif, rot
+180	unreif, grün
+181	Fischbrühe
+182	natriumarm
+183	mit Wasser
+184	für die Mikrowelle
+185	Stachelbeeren
+186	Goji-Beeren
+187	Grapefruit
+188	rosa, rot und weiß
+189	alle Anbaugebiete
+190	rosa und rot
+191	Kalifornien und Arizona
+192	Filets
+193	mittleres Rippenstück (Braten)
+194	Hüfte (Koteletts oder Braten)
+195	Erbse
+196	Pilzcremesuppe
+197	Kartoffelsuppe
+198	Trockenmischung
+199	Hühnerbrühe
+200	Worcestershire
+201	Gemüse mit Hähnchen
+202	Fleisch oder Geflügel
+203	zubereitet
+204	Rind und Pilze
+205	stückig
+206	Boeuf Stroganoff
+207	stückig
+208	Brühwürfel und Körnerbrühe
+209	Grapefruitsaft
+210	aus Dose oder Flasche
+211	tiefgekühltes Konzentrat
+212	unverdünnt
+213	rosa oder rot
+214	mit Calciumzusatz
+215	Weintrauben
+216	Muscadine
+217	Traubensaft
+218	mit zugesetzter Ascorbinsäure
+219	amerikanische Sorte (leicht schälbar)
+220	rot oder grün (europäische Sorte
+221	wie Thompson Seedless)
+222	Thompson Seedless
+223	Physalis
+224	(Kapstachelbeeren oder Poha)
+225	Guaven
+226	gewöhnlich
+227	Erdbeere
+228	Guavensoße
+229	Jackfrucht
+230	Jambolan
+231	(Jambolan)
+232	Jujube
+233	chinesisch
+234	Kiwi
+235	grün
+236	Kumquats
+237	Salsa
+238	selbst gemacht
+239	dünn
+240	mittel
+241	dick
+242	Pfeffer oder scharf
+243	Fond
+244	Rind
+245	selbst zubereitet
+246	Hähnchen
+247	Fisch
+248	Hoisin
+249	Auster
+250	Minestrone
+251	natriumreduziert
+252	Teriyaki
+253	Rindgeschmack
+254	Hähnchengeschmack
+255	Barbecue-Fleischkäse
+256	Bierwurst
+257	Biersalami
+258	Schwein und Rind
+259	Wurst
+260	Berliner Wurst
+261	Blutwurst
+262	Bockwurst
+263	Kalb
+264	Mortadella-Aufschnitt
+265	Rind und Schwein
+266	Zitronen
+267	ohne Schale
+268	Zitronensaft
+269	Zitronensaft aus Konzentrat
+270	unverdünnt
+271	Zitronenschale
+272	Limetten
+273	Limettensaft
+274	Litschis
+275	Loganbeeren
+276	Longans
+277	Wollmispeln
+278	Mammiapfel
+279	(Mamey)
+280	Mangos
+281	Mangostane
+282	in Sirup
+283	Mango
+284	Cantaloupe-Melone
+285	Melonen
+286	Casaba
+287	Honigmelone
+288	Melonenkugeln
+289	Maulbeeren
+290	Spargelcremesuppe
+291	mit gleicher Menge Milch zubereitet
+292	Hähnchen-Gemüse mit Kartoffel und Käse
+293	Selleriecremesuppe
+294	Gemüse
+295	Pute
+296	Bratwurst
+297	Braunschweiger (eine Leberwurst)
+298	Brotwurst
+299	Würstchen
+300	Käsewürstchen
+301	geräuchertes Käsewürstchen
+302	Hähnchenaufstrich
+303	Chorizo
+304	Corned-Beef-Laib
+305	in Aspik
+306	Fleischkäse nach holländischer Art
+307	Frankfurter
+308	Schinken
+309	gehackt
+310	nicht aus der Dose
+311	abgepackt (96 % fettfrei
+312	mit Wasserzusatz)
+313	normal (etwa 11 % Fett)
+314	gehackt
+315	Schinkensalat-Aufstrich
+316	Schinken-Käse-Laib oder -Rolle
+317	Schinken-Käse-Aufstrich
+318	Presskopf
+319	Nektarinen
+320	Ohelo-Beeren
+321	Oliven
+322	reif
+323	aus der Dose (klein bis extra groß)
+324	aus der Dose (Jumbo bis Super Colossal)
+325	eingelegt
+326	Orangen
+327	Valencia
+328	Navel
+329	mit Schale
+330	Orangensaft
+331	gekühlt
+332	auch aus Konzentrat
+333	Orangenschale
+334	Orangen-Grapefruit-Saft
+335	Mandarinen
+336	(Mandarinen)
+337	Zwiebelcremesuppe
+338	Austerneintopf
+339	Knackwurst
+340	Knackwurst
+341	Lebanon Bologna
+342	Leberkäse
+343	Leberwurst
+344	Leberwurst
+345	Roastbeef
+346	Feinkost-Art
+347	abgepackt
+348	Frühstücksfleisch
+349	Putenbrust
+350	salzarm
+351	abgepackt oder von der Theke
+352	Mortadella
+353	Olivenfleischkäse
+354	Pastrami
+355	Pastete
+356	Hühnerleber
+357	Gänseleber
+358	geräuchert
+359	Leber
+360	nicht näher bezeichnet
+361	italienisch
+362	Pfeffer-Fleischkäse
+363	Peperoni-Salami
+364	Fleischkäse mit Gurke und Paprika
+365	polnische Wurst
+366	Luxus-Fleischkäse
+367	Mother's Loaf
+368	Picknick-Fleischkäse
+369	Schweinswurst
+370	Würstchen/Patty
+371	in der Pfanne gebraten
+372	Mandarinensaft
+373	Papayas
+374	Papaya
+375	Papayanektar
+376	Passionsfrucht
+377	(Granadilla)
+378	violett
+379	Maracujasaft
+380	Pfirsiche
+381	sehr leichter Sirup
+382	gewürzt
+383	Pfirsichnektar
+384	Kartoffelcremesuppe
+385	nach Rezept zubereitet
+386	mit Butter
+387	süßsauer
+388	Wurst aus Schwein und Rind
+389	Geflügelsalat-Brotaufstrich
+390	Salami
+391	luftgetrocknet oder hart
+392	Brotaufstrich
+393	geräuchertes Würstchen
+394	mit Magermilchpulver
+395	Thüringer
+396	Zervelatwurst
+397	Sommerwurst
+398	Wiener
+399	Honigrollwurst
+400	Aufschnittwurst
+401	New-England-Wurst
+402	Birnen
+403	Birnennektar
+404	Kakis
+405	japanisch
+406	einheimisch
+407	Ananas
+408	alle Sorten
+409	Stücke
+410	Ananassaft
+411	Pitanga
+412	(Surinamkirsche)
+413	Putenspeck
+414	und Rindswurst
+415	fettarm
+416	und Pute
+417	fettfrei
+418	Leberwurstaufstrich
+419	Roastbeef-Aufstrich
+420	weniger Natrium
+421	Würstchen
+422	polnisch
+423	Rind mit Hähnchen
+424	mit Cheddar
+425	Sommer
+426	Sticks
+427	Frühstückswürstchen
+428	mild
+429	Schweizer Wurst
+430	mit Schweizer Käse
+431	Speck-Rind-Sticks
+432	Rind und Pute
+433	light
+434	98 % fettfrei
+435	Milch-Müsliriegel
+436	Reis-Weizen-Müsliriegel
+437	Kochbananen
+438	Pflaumen
+439	Granatäpfel
+440	Kaktusfeigen
+441	Trockenpflaumen
+442	getrocknet (Trockenpflaumen)
+443	Pflaumensaft
+444	Pomelo
+445	Quitten
+446	Rosinen
+447	hell, kernlos
+448	kernlos
+449	entkernt
+450	Rambutan
+451	Himbeeren
+452	mit gleicher Menge fettarmer Milch (2 %) zubereitet
+453	ohne Haut
+454	Jagdwurst
+455	mit Pistazien
+456	Hähnchenbrust
+457	fettfrei
+458	Mesquite-Geschmack
+459	im Ofen gebraten
+460	Kielbasa
+461	Pute und Rind
+462	ofengebratene Hähnchenbrustrolle
+463	Schwein und Pute
+464	Honig
+465	Makkaroni-Käse-Fleischkäse
+466	50 % weniger Natrium
+467	Trüffelgeschmack
+468	Brust
+469	Zitronenpfeffer-Geschmack
+470	97 % fettfrei
+471	vom Grill
+472	Aufschnitt
+473	Fleisch
+474	Scrapple
+475	Incaparina
+476	Trockenmischung (Mais- und Sojamehl)
+477	Rhabarber
+478	mit Zucker
+479	Roselle
+480	Rosenäpfel
+481	Sapodilla
+482	Sapote
+483	Mamey
+484	Stachelannone
+485	Erdbeeren
+486	Zimtäpfel
+487	(Süßsack)
+488	Tamarinden
+489	Wassermelone
+490	Maraschinokirschen
+491	Feijoa
+492	asiatisch
+493	Fruchtcocktail
+494	leichter Sirup
+495	schwarze Bohnen
+496	Bohnen mit Schweinefleisch
+497	Bohnen mit Würstchen
+498	Rindfleisch-Nudel
+499	durchgegart
+500	in der Mikrowelle erhitzt
+501	Rindswurst
+502	vorgegart
+503	Putenwurst
+504	Wurst aus Schwein und Pute
+505	Feinkost
+506	Grillhähnchen-Würzung
+507	Fleisch und Geflügel
+508	gegrillt
+509	fettreduziert
+510	Apfelsaft
+511	Apfelmus
+512	rosa
+513	Williams Christ
+514	rote Anjou
+515	Bosc
+516	grüne Anjou
+517	Medjool
+518	Durian
+519	roh oder tiefgekühlt
+520	Pflaumenpüree
+521	Hähnchen-Gumbo
+522	Hähnchen mit Reis
+523	Chili mit Rind
+524	Bouillon
+525	Consommé
+526	Fleischbällchen
+527	nach italienischer Art
+528	Speck
+529	Hähnchen oder Pute
+530	natriumärmer
+531	extra mager
+532	und Rind
+533	kandierte Früchte
+534	Abiyuch
+535	Rowal
+536	traditionelle Sorten
+537	extra süße Sorte
+538	Clementinen
+539	Guanabana-Nektar
+540	Guavennektar
+541	Mangonektar
+542	Tamarindennektar
+543	Granatapfelsaft
+544	in Flaschen
+545	Saft
+546	Apfel-Trauben-Mischung
+547	frittiert
+548	Nance
+549	Sirup
+550	Naranjilla-Fruchtmark (Lulo)
+551	Hornmelone (Kiwano)
+552	Pilz-Gerste
+553	Schälerbsen mit Schinken
+554	Garnelencremesuppe
+555	Tomatenreis
+556	Puten-Nudel
+557	Ahorn und brauner Zucker
+558	Orangen-Ananas-Saftmischung
+559	Red Delicious
+560	Golden Delicious
+561	Granny Smith
+562	Gala
+563	Fuji
+564	mit Sucralose
+565	Mischung parierter Handelsteilstücke
+566	Keule (Oberschale)
+567	paniert
+568	nicht paniert
+569	Rippe
+570	Tee
+571	Zitrone
+572	Diät
+573	Kräuter
+574	außer Kamille
+575	aufgebrüht
+576	Kakaomischung
+577	mit Aspartam
+578	mit Kohlensäure
+579	Cola
+580	Fast-Food-Cola
+581	Fruchtpunsch-Saftgetränk
+582	Getränk mit Orangengeschmack
+583	Frühstücksart
+584	kalorienarm
+585	Leitungswasser
+586	Trinkwasser
+587	Brunnenwasser
+588	Likör
+589	Kaffee
+590	26,5 % vol
+591	Kaffee mit Sahne
+592	17 % vol
+593	Bohnen
+594	schwarz
+595	Borlotti (Roman)
+596	französisch
+597	Great Northern
+598	Kidneybohnen
+599	alle Sorten
+600	kalifornische rote
+601	Royal Red
+602	weiße Bohnen
+603	Schulter
+604	ganz (Bug und Schaufel)
+605	Bug
+606	Schulterkotelett
+607	Schaufel
+608	Hüfte
+609	gewürfelt für Eintopf (Keule und Schulter)
+610	Flanke
+611	Steak
+612	Ribeye
+613	schmales Ende (Rippen 10–12)
+614	untere Hüfte
+615	Tri-Tip-Braten
+616	Keule
+617	Oberschalensteak
+618	Orangengetränk
+619	mit Saft und Fruchtfleisch
+620	aus der Leitung
+621	Cranberry-Saftcocktail
+622	Orangen-Frühstücksgetränk
+623	trinkfertig
+624	mit zugesetzten Nährstoffen
+625	Pintobohnen
+626	kleine weiße
+627	Dicke Bohnen (Ackerbohnen)
+628	Johannisbrotmehl
+629	Kichererbsen (Garbanzo-Bohnen
+630	Bengal Gram)
+631	Chili mit Bohnen
+632	Kuhbohnen
+633	Catjang
+634	gewöhnlich (Schwarzaugenbohnen
+635	Crowder
+636	Southern)
+637	aus der Dose mit Schweinefleisch
+638	gemahlen
+639	australisch
+640	Rippenbraten
+641	Ziege
+642	Hochrippenbraten
+643	America's Beef Roast
+644	Dünnung
+645	inneres Saumfleisch
+646	äußeres Saumfleisch
+647	Propel Zero
+648	mit Fruchtgeschmack
+649	ohne Kohlensäure
+650	Whiskey-Sour-Mischung
+651	mit Kalium- und Natriumzusatz
+652	Whiskey Sour
+653	destilliert
+654	alle (Gin
+655	Rum
+656	Wodka
+657	Whiskey) 47 % vol
+658	Whiskey) 50 % vol
+659	31,5 % vol
+660	Wein
+661	Dessert
+662	Limonade
+663	mit destilliertem Wasser zubereitet
+664	Kamille
+665	Whiskey) 43 % vol
+666	Whiskey) 45 % vol
+667	Erfrischungsgetränk mit Kohlensäure
+668	Limonade mit Schokoladengeschmack
+669	alkoholfrei
+670	allgemein
+671	Schokoladengetränkepulver für Milch
+672	Linsen
+673	Limabohnen
+674	groß
+675	dünnsamig (Baby)
+676	Lupinen
+677	Mattenbohnen
+678	Helmbohnen
+679	Mungbohnen
+680	Nudeln
+681	Glasnudeln (Mungbohnen)
+682	Urdbohnen
+683	Erbsen
+684	geschält
+685	spanisch
+686	Valencia
+687	Nacken
+688	Short Ribs
+689	untere Hüfte
+690	Bier
+691	normal
+692	alle
+693	light
+694	Daiquiri
+695	Piña Colada
+696	Mandelmilch
+697	Vanillegeschmack
+698	Tequila Sunrise
+699	Energydrink
+700	Zitrus
+701	Whiskey und Pulvermischung
+702	Powerade Zero ION4
+703	kalorienfrei
+704	verschiedene Geschmacksrichtungen
+705	Tafel
+706	Merlot
+707	Virginia
+708	Erdnussmehl
+709	entfettet
+710	Straucherbsen (Red Gram)
+711	fleischlos
+712	Fleischstrecker
+713	Sojabohnen
+714	reif, gegart
+715	gesalzen
+716	trocken geröstet
+717	Miso
+718	Natto
+719	Tempeh
+720	Sojamehl
+721	vollfett
+722	fettarm
+723	Sojaschrot
+724	Sojamilch
+725	Original und Vanille
+726	nicht angereichert
+727	Sojaproteinkonzentrat
+728	durch Alkoholextraktion hergestellt
+729	Sojaproteinisolat
+730	aus Artikel 14028 zubereitet
+731	Crème de Menthe
+732	36 % vol
+733	Whiskey) 40 % vol
+734	Horchata
+735	verschiedene Marken
+736	alle mit Morro-Samen
+737	Trinkmahlzeit
+738	Erdnussgeschmack
+739	Fruchtsaftgetränk
+740	zuckerreduziert
+741	mit Vitamin-E-Zusatz
+742	Reismilch
+743	Sojasoße aus Soja und Weizen (Shoyu)
+744	Sojasoße aus Soja (Tamari)
+745	Sojasoße aus hydrolysiertem Pflanzeneiweiß
+746	Tofu
+747	gefriergetrocknet (Koyadofu)
+748	Okara
+749	gesalzen und fermentiert (Fuyu)
+750	Spargelbohnen
+751	Flügelbohnen
+752	Hummus
+753	selbst zubereitet
+754	Falafel
+755	Vitamine A und D
+756	Gemüse- oder Sojaburger
+757	Erdnussaufstrich
+758	Erdnussbutter
+759	cremig
+760	mit Vitaminen und Mineralstoffen angereichert
+761	Lamm
+762	Gin
+763	45 % vol
+764	40 % vol
+765	Whiskey
+766	43 % vol
+767	Schokolade
+768	Açaí-Beerengetränk
+769	Molkenproteinisolat-Pulver
+770	Energydrink mit Sprudelwasser und Maissirup
+771	zuckerfrei
+772	Schokoladenpulver
+773	ohne Zuckerzusatz
+774	ohne Fruchtfleisch
+775	Proteinpulver auf Molkenbasis
+776	Proteinpulver auf Sojabasis
+777	Getränk mit Fruchtgeschmack
+778	unter 3 % Saft
+779	nicht mit Vitamin C angereichert
+780	Hibiskus
+781	über 3 % Saft
+782	viel Vitamin C
+783	Nährstoff-Shake-Pulver
+784	proteinreich
+785	Sardelle
+786	europäisch
+787	in Öl, aus der Dose
+788	Barsch
+789	Süßwasser
+790	gemischte Arten
+791	gestreift
+792	Blaufisch
+793	Quappe
+794	Butterfisch
+795	Karpfen
+796	trocken gegart
+797	Wels
+798	Getüpfelter Gabelwels
+799	paniert und frittiert
+800	Kaviar
+801	schwarz und rot
+802	körnig
+803	Maräne
+804	Kabeljau
+805	Atlantik
+806	mit Flüssigkeit
+807	getrocknet und gesalzen
+808	Pazifik
+809	roh (eventuell zuvor tiefgekühlt)
+810	Kichererbsenmehl (Besan)
+811	extra fest
+812	mit Nigari zubereitet
+813	hart
+814	Refried Beans
+815	vegetarisch
+816	Frijoles rojos volteados (Refried Beans
+817	aus der Dose)
+818	Filetsteak
+819	Lendensteak
+820	ohne Fettrand
+821	gelbgrüne Zitruslimonade mit Koffein
+822	Schoko-Malz
+823	mit fettfreier Milch zubereitet
+824	Kokoswasser
+825	Cabernet Sauvignon
+826	Cabernet Franc
+827	Pinot Noir
+828	Syrah
+829	Barbera
+830	Zinfandel
+831	Petite Sirah
+832	Claret
+833	Umberfisch
+834	Lumb
+835	Mahi-Mahi
+836	Trommelfisch
+837	Süßwasser
+838	Aal
+839	Fischstäbchen
+840	Plattfisch (Flunder und Seezunge)
+841	Gefilte Fisch
+842	süßes Rezept
+843	Zackenbarsch
+844	Schellfisch
+845	Heilbutt
+846	Atlantik und Pazifik
+847	Grönland
+848	Hering
+849	Sojamilch (alle Geschmacksrichtungen)
+850	angereichert
+851	fettarm
+852	fettfrei
+853	obere Hüfte
+854	kurze Lende
+855	Porterhouse-Steak
+856	USDA Choice
+857	USDA Select
+858	Lemberger
+859	Sangiovese
+860	Carignan
+861	Pinot Gris (Grigio)
+862	Chenin Blanc
+863	Fumé Blanc
+864	Gemüse-Frucht-Saftgetränk
+865	Müller-Thurgau
+866	Sodawasser
+867	Gewürztraminer
+868	Spätlese
+869	Sémillon
+870	Cream Soda
+871	Riesling
+872	Sauvignon Blanc
+873	Ginger Ale
+874	Pinot Blanc
+875	Muskateller
+876	Traubenlimonade
+877	außer Cola oder Pepper
+878	ohne Koffein
+879	Zitronen-Limetten-Limonade
+880	ohne Koffein
+881	mit Koffein und Süßstoffen
+882	Orange
+883	Burgunder
+884	Pepper-Art
+885	mit Koffein
+886	geräuchert
+887	Leng
+888	Lengdorsch
+889	Makrele
+890	Stöcker
+891	Königsmakrele
+892	Pazifik und Stöcker
+893	Milchfisch
+894	Seeteufel
+895	Meeräsche
+896	Rotbarsch
+897	Aalmutter
+898	Meer
+899	Barsch
+900	Hecht
+901	nördlich
+902	Zander
+903	Seelachs
+904	Alaska
+905	T-Bone-Steak
+906	Kugel
+907	Braten
+908	Root Beer
+909	Gamay
+910	Mourvèdre
+911	Chardonnay
+912	Kiwi-Erdbeer-Saftgetränk
+913	Schokoladengetränk
+914	auf Milch- und Sojabasis
+915	trinkfertig
+916	Schoko-Malzpulver
+917	mit 1%-Milch zubereitet
+918	Limettenlimonade
+919	viel Koffein
+920	Getränkepulver mit Johannisbrotgeschmack
+921	mit Vollmilch zubereitet
+922	Kokosmilch
+923	mit Calcium angereichert
+924	Vitamine A
+925	B12
+926	D2
+927	Vanille
+928	auf Milchbasis
+929	Limonaden-Fruchtsaftgetränk light
+930	mit Vitamin E und C angereichert
+931	Schokoladengetränkepulver
+932	Tonic Water
+933	trocken gegart (eventuell zuvor tiefgekühlt)
+934	Pompano
+935	Felsenbarsch
+936	Rogen
+937	Granatbarsch
+938	Kohlenfisch
+939	Lachs
+940	Königslachs
+941	Ketalachs
+942	aus der Dose mit Gräten
+943	Silberlachs
+944	feucht gegart
+945	gesamter Doseninhalt
+946	Rotlachs
+947	mit Leitungswasser abgespült
+948	mit Salz gekocht
+949	Rinderhackfleisch
+950	70 % mageres Fleisch / 30 % Fett
+951	Krümel
+952	in der Pfanne angebraten
+953	Hackbraten
+954	gebacken
+955	Patty, gegart
+956	in der Pfanne gebraten
+957	Patty
+958	Schulterschaufelsteak
+959	Brust
+960	flache Hälfte
+961	ohne Knochen, roh
+962	Frühstücksmischung
+963	Schokoladensirup
+964	eisgekühlt
+965	Mokka
+966	Oolong
+967	Muschel-Tomatensaft
+968	Ginseng und Honig
+969	mit Vitamin C angereichert
+970	mit Leitungswasser zubereitet
+971	entkoffeiniert
+972	halber Koffeingehalt
+973	Sardine
+974	in Öl, aus der Dose, mit Gräten
+975	in Tomatensoße, aus der Dose, mit Gräten
+976	Scup
+977	Wolfsbarsch
+978	Meerforelle
+979	Alse
+980	amerikanisch
+981	Hai
+982	im Teigmantel frittiert
+983	Schafskopfbrasse
+984	Stint
+985	Regenbogen
+986	Schnapper
+987	Punkt-Umberfisch
+988	Stör
+989	Sauger
+990	Sonnenbarsch
+991	Kürbiskern
+992	Surimi
+993	Schwertfisch
+994	Ziegelbarsch
+995	in Öl geröstet
+996	trocken geröstet
+997	Schulterschmorbraten oder -steak
+998	Aloe-Vera-Saftgetränk
+999	mit Zichorie
+1000	Zichorie
+1001	Forelle
+1002	Thunfisch
+1003	Roter Thun
+1004	in Wasser, aus der Dose
+1005	Echter Bonito
+1006	Gelbflossen-Thun
+1007	Thunfischsalat
+1008	Steinbutt
+1009	Renke
+1010	Wittling
+1011	Seewolf
+1012	Gelbschwanzmakrele
+1013	Krabbe
+1014	Alaska-Königskrabbe
+1015	blau
+1016	Krabbenküchlein
+1017	eigenes Rezept
+1018	Dungeness
+1019	Schneekrabbe
+1020	Flusskrebs
+1021	cremig
+1022	Erdnussbutter mit Omega-3
+1023	cremig
+1024	traditionell
+1025	ohne Salzzusatz
+1026	durch Säurewäsche hergestellt
+1027	Kalium-Variante
+1028	Sojasoße
+1029	aus hydrolysiertem Pflanzeneiweiß
+1030	fest
+1031	mit Calciumsulfat zubereitet
+1032	Kaffeeersatz
+1033	Getreidegetränk
+1034	Cranberry-Apfel-Saftgetränk
+1035	Malzbier
+1036	alkoholische Limonade
+1037	Cranberry-Aprikosen-Saftgetränk
+1038	Cranberry-Trauben-Saftgetränk
+1039	Mischung mit Eierpunschgeschmack
+1040	Hummer
+1041	Garnele
+1042	Languste
+1043	Abalone
+1044	Venusmuschel
+1045	flüssig
+1046	Sepia
+1047	Miesmuschel
+1048	Oktopus
+1049	östlich
+1050	mehr Alkohol
+1051	Starkbiergetränk
+1052	Rosé
+1053	Zitrusfruchtsaftgetränk
+1054	Fruchtpunschgetränk
+1055	ohne zugesetzte Nährstoffe
+1056	Jakobsmuschel
+1057	Tintenfisch
+1058	Wellhornschnecke
+1059	nicht näher bezeichnet
+1060	(Lachs, geräuchert)
+1061	mit Gräten und Flüssigkeit
+1062	Traubengetränk
+1063	Pfirsich
+1064	Traubensaftgetränk
+1065	Getränk mit Limonadengeschmack
+1066	Malzgetränkepulver
+1067	natürlich
+1068	auf Milchbasis.
+1069	mit Vitamin-C-Zusatz
+1070	Malzgetränk
+1071	auch alkoholfreies Bier
+1072	aus Zucht
+1073	Fechterschnecke
+1074	gebacken oder gegrillt
+1075	Orangen-Aprikosen-Saftgetränk
+1076	Ananas-Grapefruit-Saftgetränk
+1077	Ananas-Orangen-Saftgetränk
+1078	Getränkepulver mit Erdbeergeschmack
+1079	mit Natriumsaccharin gesüßt
+1080	mit Zitronengeschmack
+1081	Tilapia
+1082	ohne Haut und Gräten
+1083	roh (nicht zuvor tiefgekühlt)
+1084	gegart (nicht zuvor tiefgekühlt)
+1085	Bachforelle
+1086	Bundesstaat New York
+1087	Adzuki
+1088	Yokan
+1089	aus Adzukibohnen und Zucker zubereitet
+1090	natur oder vegetarisch
+1091	mit Rind
+1092	mit Würstchen
+1093	mit Schweinefleisch
+1094	mit Schweinefleisch und süßer Soße
+1095	mit Schweinefleisch und Tomatensoße
+1096	Neuseeland
+1097	importiert
+1098	Vorderhaxe
+1099	Keulenkotelett/-steak
+1100	Lendenkotelett
+1101	Rack, teilweise freigelegt
+1102	gerade geschnittene Schulter
+1103	Ei
+1104	Spinat
+1105	Chow Mein
+1106	Soba
+1107	Somen
+1108	ohne Salzzusatz
+1109	Vollkorn
+1110	Spaghetti
+1111	Weizenmehle
+1112	Brot
+1113	Gerstenmehl oder -schrot
+1114	Gerstenmalzmehl
+1115	Hafermehl
+1116	teilweise entkleit
+1117	Reisnudeln
+1118	Quinoa
+1119	Haferkleie
+1120	getoastet
+1121	Haferflocken
+1122	Pita
+1123	Eiweißbrot (inkl. Gluten)
+1124	Pumpernickel
+1125	Rosinen
+1126	kalorienreduziert
+1127	Roggen
+1128	Weizen
+1129	Reiskleie
+1130	Backmischung für Muffins mit künstlichem Heidelbeeraroma
+1131	Puddings
+1132	verzehrfertig
+1133	mit 2%-Milch zubereitet
+1134	Eiercreme
+1135	Reis
+1136	Tapioka
+1137	Labferment
+1138	Dinkel
+1139	Teff
+1140	mit Salzzusatz
+1141	Maiskorn
+1142	Maismehl
+1143	Vollkorn
+1144	blau (Harina de maíz morado)
+1145	Masa
+1146	Maisgrieß
+1147	entkeimt
+1148	mit Backtriebmittel
+1149	gesiebt
+1150	mit Weizenmehlzusatz
+1151	Hominy
+1152	Weizenmehl
+1153	Allzweck
+1154	mit Calcium angereichert
+1155	weißer Reis
+1156	Langkorn
+1157	Weizenkleie
+1158	nach Rezept zubereitet
+1159	mit Magermilchpulver
+1160	mit fettarmer Milch (2 %)
+1161	Semmelbrösel
+1162	gerieben
+1163	Grissini
+1164	Brotfüllung
+1165	Maisbrot
+1166	Cracker
+1167	Sandwich-Art mit Käsefüllung
+1168	Waffeln
+1169	Buttermilch
+1170	zum Aufwärmen
+1171	Waffel
+1172	Kuchenboden
+1173	Keks-Art
+1174	Graham-Cracker
+1175	fertiger Boden
+1176	Süßigkeiten
+1177	Praline
+1178	Eisspezialitäten
+1179	Wassereis-Art
+1180	Frucht
+1181	Kokoscreme
+1182	Desserts
+1183	Tabletten
+1184	Glasuren
+1185	Kokos-Nuss
+1186	Frischkäsegeschmack
+1187	Flan
+1188	Karamellpudding
+1189	parboiled
+1190	Mittelkorn
+1191	Rundkorn
+1192	Hartweizengrieß
+1193	mit Protein angereichert
+1194	gegart (N × 6,25)
+1195	ungebleicht
+1196	trocken (N × 6,25)
+1197	ohne Salz gegart
+1198	Kuchen
+1199	Engelskuchen
+1200	Pudding-Art
+1201	Karotte
+1202	Kirsch-Fudge mit Schokoladenglasur
+1203	nach Rezept zubereitet, ohne Glasur
+1204	nach Rezept zubereitet, mit Kokosglasur
+1205	Streuselkuchen
+1206	mit Cremefüllung und Schokoladenglasur
+1207	Zimt mit Streuseln
+1208	German Chocolate
+1209	tiefe Form
+1210	ungebacken
+1211	mit angereichertem Mehl
+1212	Schokoladenstückchen
+1213	Tostada-Schalen
+1214	Mais
+1215	salvadorianischer süßer Käsekuchen (Quesadilla salvadoreña)
+1216	Rührkuchen-Art
+1217	salvadorianisches Pan de torta
+1218	Pan dulce
+1219	süßes Hefebrot
+1220	Keikitos (Muffins)
+1221	lateinamerikanisches Backwerk
+1222	Gebäck
+1223	Pastelitos de guayaba (Guavengebäck)
+1224	Knoblauchbrot
+1225	mit Butter zubereitet
+1226	locker
+1227	Eiscreme
+1228	Frucht- und Safteis
+1229	Kaffeebohnen mit Zartbitterschokolade
+1230	Hirsemehl
+1231	Sorghummehl
+1232	Weichweizen
+1233	raffiniert
+1234	Vollkorn
+1235	51 % Vollkornweizen
+1236	Rest angereicherter Hartweizengrieß
+1237	Lebkuchen
+1238	Marmor
+1239	Ananas-Kopfüber
+1240	Shortcake
+1241	Biskuit-Art
+1242	Snackkuchen
+1243	mit Cremefüllung
+1244	Schokolade mit Glasur
+1245	Biskuit
+1246	für besondere Ernährung (inkl. Zitronengeschmack)
+1247	Zimtschnecken
+1248	glasiert (inkl. Honigschnecken)
+1249	Salzcracker
+1250	Vollkorn (inkl. Mehrkorn)
+1251	Weißweizen
+1252	Bagels
+1253	Windbeutel
+1254	Éclair
+1255	mit Pudding- oder Cremefüllung
+1256	Tortillas
+1257	back- oder bratfertig
+1258	Mehl
+1259	Kartoffel
+1260	Focaccia
+1261	italienisches Fladenbrot
+1262	Kaffeebohnen mit Vollmilchschokolade
+1263	Limette
+1264	Limonade
+1265	Frozen Yogurt
+1266	Softeis
+1267	Fruchtmus
+1268	Apfel
+1269	Marmeladen und Konfitüren
+1270	Gelees
+1271	Fudge
+1272	Schoko-Marshmallow
+1273	mit Nüssen
+1274	nach Rezept zubereitet
+1275	Orangenmarmelade
+1276	Melasse
+1277	Pektin
+1278	Käsekuchen aus Backmischung
+1279	ohne Backen
+1280	Kekse
+1281	Brownies
+1282	Kuchen-Art (inkl. Trolley Cakes)
+1283	Schokoladenwaffeln
+1284	Kühlteig
+1285	mit Margarine
+1286	Schoko-Doppelkeks
+1287	mit Cremefüllung
+1288	mit extra Cremefüllung
+1289	Feigenriegel
+1290	Glückskekse
+1291	Kuchenfüllungen
+1292	Kirsche
+1293	Banane
+1294	Zucker
+1295	braun
+1296	Kristallzucker
+1297	Puderzucker
+1298	Ahorn
+1299	Ingwerkekse
+1300	Graham-Cracker
+1301	natur oder Honig (inkl. Zimt)
+1302	mit Schokoladenüberzug
+1303	Löffelbiskuits
+1304	mit Zitronensaft und -schale
+1305	Marshmallow
+1306	mit Schokoladenüberzug (inkl. Marshmallow-Pies)
+1307	mit Rosinen
+1308	Erdnussbutter-Doppelkeks
+1309	weiche Art
+1310	Fruchtsirup
+1311	Wabenstruktur
+1312	mit Erdnussbutter
+1313	mit Fruchtgeschmack
+1314	Sirupe
+1315	Fudge-Art
+1316	dunkel
+1317	mit hohem Fructosegehalt
+1318	Malz
+1319	Sorghum
+1320	Tafelsirupmischungen
+1321	Pfannkuchen
+1322	mit 2 % Ahorn
+1323	Rohr und 15 % Ahorn
+1324	Raffinerie
+1325	und Zucker
+1326	Toppings
+1327	Butterscotch oder Karamell
+1328	Marshmallowcreme
+1329	Nüsse in Sirup
+1330	mit Margarine zubereitet
+1331	Dünnung, Hälfte
+1332	Spitzenhälfte
+1333	Haxe (vorne und hinten)
+1334	für besondere Ernährung
+1335	Zuckerwaffel
+1336	Zuckerwaffeln mit Cremefüllung
+1337	Vanille-Doppelkeks mit Cremefüllung
+1338	Blätterteig
+1339	backfertig
+1340	Vanillewaffeln
+1341	fettärmer
+1342	fettreicher
+1343	Sandwich-Art mit Erdnussbutterfüllung
+1344	Knäckebrot
+1345	Glasur
+1346	Toffee
+1347	Toffee
+1348	Divinity
+1349	Ananas-Kokos
+1350	Bananenchips
+1351	Matze
+1352	Melba-Toast
+1353	Roggen (inkl. Pumpernickel)
+1354	Milch
+1355	Zwieback
+1356	Waffeln
+1357	gewürzt
+1358	Salzcracker (inkl. Oyster
+1359	Soda
+1360	Suppe)
+1361	normale Snack-Art
+1362	Sandwich
+1363	mit Käsefüllung
+1364	mit Erdnussbutterfüllung
+1365	Crackermehl
+1366	Windbeutelhülle
+1367	Croissants
+1368	Butter
+1369	Butterscotch
+1370	Johannisbrot
+1371	Karamellbonbons
+1372	Schokoladenrolle
+1373	Backschokolade
+1374	Stücke
+1375	Kuvertüre
+1376	Joghurt
+1377	Halbbitterschokolade
+1378	süße Schokolade
+1379	Fondant mit Schokoladenüberzug
+1380	Snack
+1381	Kartoffelchips
+1382	aus getrockneten Kartoffeln
+1383	Kartoffelsticks
+1384	Maiswaffeln
+1385	Tortillachips
+1386	ohne Fett gebacken
+1387	Käseflips
+1388	auf Maisbasis
+1389	Popcorn
+1390	Zuckersirup/Karamell
+1391	Croûtons
+1392	Plundergebäck
+1393	Zimt
+1394	Nuss (inkl. Mandel
+1395	Rosinen-Nuss
+1396	Zimt-Nuss)
+1397	Donuts
+1398	Kuchen-Art
+1399	natur (inkl. ungezuckert
+1400	Old-fashioned)
+1401	mit Schokoladenüberzug oder glasiert
+1402	gezuckert oder glasiert
+1403	French Crullers
+1404	glasiert
+1405	mit Hefe
+1406	glasiert (inkl. Honigschnecken)
+1407	mit Geleefüllung
+1408	English Muffins
+1409	mit Calciumpropionat (inkl. Sauerteig)
+1410	weiße Schokolade
+1411	reichhaltig
+1412	französische Vanille
+1413	Sorbet
+1414	Tarochips
+1415	mit Butter
+1416	mit Ölzusatz
+1417	Kalium
+1418	Natrium
+1419	ohne Salzzusatz
+1420	Aprikose
+1421	mit Kaliumzusatz
+1422	Haxe
+1423	vorne
+1424	hinten
+1425	mageres Fleisch und Fett
+1426	85 % mager / 15 % Fett
+1427	intermuskuläres Fett
+1428	Unterhautfett
+1429	Hirn
+1430	eingeweicht und gebraten
+1431	Hüftstück
+1432	schnell gebraten
+1433	Mehrkorn (inkl. Granola)
+1434	Mehrkorn
+1435	getoastet (inkl. Granola)
+1436	Rosinen-Zimt (inkl. Apfel-Zimt)
+1437	Rosinen-Zimt
+1438	getoastet (inkl. Apfel-Zimt)
+1439	French Toast
+1440	Hushpuppies
+1441	Eiswaffeln
+1442	Kuchen- oder Waffel-Art
+1443	gerollt
+1444	Muffins
+1445	Heidelbeere
+1446	für den Toaster
+1447	Fondant
+1448	Vanille mit Nüssen
+1449	Gummibonbons
+1450	Fruchtgummi
+1451	Jellybeans
+1452	Zuckermandeln
+1453	Kakao
+1454	Trockenpulver
+1455	fettreich oder Frühstück
+1456	alkalisiert
+1457	weiche Frucht-Nuss-Stücke
+1458	Flap
+1459	Lammhackfleisch
+1460	Herz
+1461	eingeweicht und geköchelt
+1462	Bries
+1463	Hoden
+1464	Zunge, Schweizer Schnitt
+1465	Schulterkoteletts, gerade geschnitten
+1466	schnell gebraten
+1467	Rücken
+1468	Hinterhaxe
+1469	Nackenkoteletts
+1470	Pfannkuchen natur
+1471	zum Aufwärmen (inkl. Buttermilch)
+1472	Pfannkuchen
+1473	komplett (inkl. Buttermilch)
+1474	komplett
+1475	unvollständig (inkl. Buttermilch)
+1476	unvollständig
+1477	Buchweizen
+1478	Pie
+1479	Bananencreme
+1480	aus Fertigmischung zubereitet
+1481	Marshmallows
+1482	Halva
+1483	Vollmilchschokolade
+1484	mexikanisch
+1485	Nuss-Nougat-Creme
+1486	Erdnüsse mit Vollmilchschokolade
+1487	Rosinen mit Vollmilchschokolade
+1488	kohlenhydratarm
+1489	45–59 % Kakaoanteil
+1490	60–69 % Kakaoanteil
+1491	70–85 % Kakaoanteil
+1492	zum Backen
+1493	mit Zucker und Sucralose
+1494	Turbinado
+1495	Zuckerersatz
+1496	Knusperriegel mit Erdnussbutterfüllung
+1497	kanadisch
+1498	Süßungsmittel
+1499	Agave
+1500	Schulter im Netz
+1501	gerollt
+1502	Rack, vollständig freigelegt
+1503	langsam gebraten
+1504	Mousse au Chocolat
+1505	frittierte Teigtaschen
+1506	Zitronen-Baiser
+1507	Mincemeat
+1508	Pekannuss
+1509	Kürbis
+1510	Vanillecreme
+1511	Standard-Art
+1512	mit Mandeln
+1513	mit Puffreis
+1514	Trüffelpralinen
+1515	Pflanzenextraktpulver aus Steviablättern
+1516	Fruchtsnacks
+1517	mit viel Vitamin C
+1518	Marmeladen
+1519	Konfitüren
+1520	Orangenmarmeladen
+1521	mit Fruchtsaft gesüßt
+1522	Tamarinde
+1523	Kokosriegel
+1524	ohne Schokoladenüberzug
+1525	Amarant
+1526	Pfeilwurzelmehl
+1527	Gerste
+1528	geschält
+1529	Keule
+1530	Oberschale
+1531	ohne Deckel
+1532	Schnitzel
+1533	Kotelett
+1534	Vorderhaxe
+1535	Ossobuco
+1536	nur äußeres Fett
+1537	nur Zwischenfett
+1538	Filoteig
+1539	Popovers
+1540	Brötchen
+1541	Tafelbrötchen
+1542	Hamburger oder Hotdog
+1543	hart (inkl. Kaisersemmel)
+1544	Strudel
+1545	süße Brötchen
+1546	Kühlteig mit Glasur
+1547	Taco-Schalen
+1548	Erdnussriegel
+1549	Erdnusskrokant
+1550	Sesamkrokant
+1551	Graupen
+1552	Buchweizengrütze
+1553	Buchweizenmehl
+1554	Vollkorn
+1555	Bulgur
+1556	Maiskleie
+1557	roh
+1558	Maisstärke
+1559	Couscous
+1560	Hirse
+1561	Vollkornreis
+1562	äußeres Fett
+1563	Zwischenfett
+1564	Wan-Tan-Blätter (inkl. Frühlingsrollenteig)
+1565	ohne Rosinen
+1566	Protein
+1567	(inkl. Gluten)
+1568	Weizenkeime
+1569	Toaster-Gebäck
+1570	brauner Zucker und Zimt
+1571	für den Toaster, mit Rosinen
+1572	Eiercreme
+1573	Götterspeise
+1574	kalorienreduziert
+1575	Gelatine
+1576	Mousse
+1577	Kaugummi
+1578	vorgegart oder Instant
+1579	Klebreis
+1580	Reismehl
+1581	Roggenkorn
+1582	Roggenmehl
+1583	Sorghumkorn
+1584	Perlhirse
+1585	Triticale
+1586	Triticalemehl
+1587	mit Calciumpropionat (inkl. Zwiebel
+1588	Mohn
+1589	Sesam)
+1590	Zimt-Rosinen
+1591	Biscuits
+1592	natur oder Buttermilch
+1593	Ei und Zwiebel
+1594	Vanillewaffel
+1595	zum Aufwärmen
+1596	Trockenmischung (inkl. Maismuffin-Mischung)
+1597	ohne Zitronensaft und -schale
+1598	salzarm (inkl. Oyster
+1599	ohne Salz obenauf (inkl. Oyster
+1600	Apfel-Crumble
+1601	Hartweizen, rot, Sommer
+1602	Hartweizen, rot, Winter
+1603	Weichweizen, rot, Winter
+1604	Hartweizen, weiß
+1605	Weichweizen, weiß
+1606	Hartweizen
+1607	gebleicht
+1608	Tortillamischung
+1609	gekeimt
+1610	Wildreis
+1611	glutenfrei
+1612	frisch, gekühlt
+1613	wie gekauft
+1614	mit Ei
+1615	ohne Ei
+1616	Makkaroni
+1617	Mehrkorn
+1618	Boston Brown Bread
+1619	Weizenschrot
+1620	französisch oder Wiener Art (inkl. Sauerteig)
+1621	französisch oder Wiener Art
+1622	getoastet (inkl. Sauerteig)
+1623	Irish Soda Bread
+1624	Mehrkorn
+1625	getoastet (inkl. Vollkorn)
+1626	Frucht (inkl. Apfel
+1627	Erdbeere)
+1628	Himbeere
+1629	ohne Calciumpropionat (inkl. Sauerteig)
+1630	mit Calciumpropionat (inkl. Sauerteig)
+1631	ohne Calciumzusatz
+1632	natriumarm
+1633	Frühstückstörtchen
+1634	Oberschenkel
+1635	vom ganzen Tier
+1636	mit zugesetzter Lösung
+1637	Handelsteile
+1638	Fleisch und Haut
+1639	Flügel
+1640	Unterschenkel
+1641	Milchdessert-Riegel
+1642	aus fettarmer Milch
+1643	Nahrungsergänzung für Menschen mit Diabetes
+1644	mexikanische Mischung
+1645	Käseprodukt
+1646	Schmelzkäse
+1647	mit Vitamin D angereichert
+1648	ohne Vitamin-D-Zusatz
+1649	Schmelzkäsezubereitung
+1650	pasteurisiert
+1651	griechisch
+1652	stabilisiert
+1653	glukosereduziert
+1654	Streichkäse
+1655	auf Basis von Schmelz- oder Cheddarkäse
+1656	Cheddar
+1657	Eiscreme
+1658	Softeis
+1659	Eis am Stiel
+1660	Stiel oder Nugget
+1661	mit Knusperüberzug
+1662	fettfrei
+1663	Schweizer
+1664	Teig
+1665	dunkles Fleisch
+1666	Rücken
+1667	Bohnen mit Schinken
+1668	Rinderbrühe oder Bouillon aus der Dose
+1669	Queso Cotija
+1670	würzig
+1671	Mozzarella
+1672	feuchtigkeitsarm
+1673	teilentrahmt
+1674	gerieben
+1675	Kondensmilch
+1676	2 % Fett
+1677	mit Vitamin-A- und Vitamin-D-Zusatz
+1678	Vollmilch
+1679	fettfrei
+1680	Brathähnchen
+1681	Fleisch, Haut, Innereien und Hals
+1682	Kanadagans
+1683	Brustfleisch
+1684	Innereien
+1685	geköchelt
+1686	helles Fleisch
+1687	Suppenhuhn
+1688	und Innereien und Hals
+1689	stückige Hühnernudel
+1690	Hähnchen mit Reis
+1691	Hähnchen und Gemüse
+1692	Hähnchen-Gemüse
+1693	Muscheleintopf
+1694	nach Manhattan-Art
+1695	Manhattan
+1696	andere Geschmacksrichtungen als Schokolade
+1697	mit Schokolade und Nüssen überzogen
+1698	Eisbecher in der Waffel
+1699	Light-Eiscreme
+1700	Creamsicle
+1701	Sahne
+1702	Kaffeesahne
+1703	Piment
+1704	Anissamen
+1705	Basilikum
+1706	Lorbeerblatt
+1707	Kümmel
+1708	Kardamom
+1709	Selleriesamen
+1710	Kerbel
+1711	Chilipulver
+1712	Kapaune
+1713	Ente
+1714	Hausente
+1715	Gans
+1716	Perlhuhn
+1717	Fasan
+1718	nur Fleisch
+1719	Wachtel
+1720	New England
+1721	Rinderbrühe, Bouillon und Consommé
+1722	Linsen mit Schinken
+1723	Pilze mit Rinderfond
+1724	Gewürznelken
+1725	Korianderblatt
+1726	Koriandersamen
+1727	Kreuzkümmel
+1728	Currypulver
+1729	Dillsamen
+1730	Dill
+1731	Fenchelsamen
+1732	Bockshornkleesamen
+1733	Knoblauchpulver
+1734	Ingwer
+1735	Muskatblüte
+1736	Majoran
+1737	Senfsaat
+1738	Muskatnuss
+1739	Zwiebelpulver
+1740	Oregano
+1741	Paprikapulver
+1742	Petersilie
+1743	Pfeffer
+1744	rot oder Cayenne
+1745	Mohn
+1746	Geflügelgewürz
+1747	Taube
+1748	(Taube)
+1749	helles Fleisch ohne Haut
+1750	Haut vom ganzen Tier
+1751	(hell und dunkel)
+1752	Haut vom ganzen Tier (hell und dunkel)
+1753	Magen
+1754	alle Klassen
+1755	Au jus
+1756	Pilz
+1757	nicht näher bezeichnete Art
+1758	Sofrito
+1759	Barbecue
+1760	Pflaume
+1761	Pizza
+1762	Salbei
+1763	Bohnenkraut
+1764	Estragon
+1765	Thymian
+1766	Kurkuma
+1767	Senf
+1768	Pumpkin-Pie-Gewürz
+1769	Rosmarin
+1770	Safran
+1771	Salz
+1772	Essig
+1773	Apfel
+1774	Vanilleextrakt
+1775	Kapern
+1776	Meerrettich
+1777	Pfefferminze
+1778	Grüne Minze
+1779	Rotwein
+1780	Balsamico
+1781	Gewürzmischung
+1782	Sazón
+1783	Koriander & Annatto
+1784	Taco
+1785	Original
+1786	Fett
+1787	Rindertalg
+1788	Schmalz
+1789	Pute vom ganzen Tier
+1790	Hals
+1791	dunkles Fleisch vom ganzen Tier
+1792	Tomate-Rind mit Nudeln
+1793	stückiges Gemüse
+1794	stückiges Rind
+1795	Gemüse mit Rinderbrühe
+1796	Gemüsecremesuppe
+1797	Salatdressing
+1798	Russian Dressing
+1799	Sesamdressing
+1800	Thousand Island
+1801	French Dressing
+1802	italienisches Dressing
+1803	Thousand-Island-Dressing
+1804	Mayonnaise
+1805	mit gehackter Gurke
+1806	nicht näher bezeichnete Öle
+1807	Sojaöl
+1808	Salat- oder Speiseöl
+1809	(teilweise gehärtet)
+1810	Reiskleieöl
+1811	Weizenkeimöl
+1812	Erdnussöl
+1813	Kokosöl
+1814	Olivenöl
+1815	Palmöl
+1816	Sesamöl
+1817	Sonnenblumenöl
+1818	linolsäurereich (unter 60 %)
+1819	Margarine
+1820	Soja (gehärtet)
+1821	vom ganzen Tier
+1822	Brathähnchen
+1823	Rücken vom ganzen Tier
+1824	junge Henne
+1825	nur Haut
+1826	mit Brühe
+1827	Pâté de Foie gras
+1828	aus der Dose (Gänseleberpastete)
+1829	gewürfelt
+1830	helles und dunkles Fleisch
+1831	Pute mit Bratensoße
+1832	vorgewürzt
+1833	Putenoberschenkel
+1834	Putenbraten
+1835	Putensticks
+1836	im Teigmantel
+1837	Geflügel
+1838	Separatorenfleisch
+1839	aus Rücken und Hals mit Haut
+1840	Butterschmalz
+1841	wasserfrei
+1842	Brick
+1843	Brie
+1844	Camembert
+1845	Kümmel
+1846	Cheshire
+1847	Colby
+1848	Hüttenkäse
+1849	mit Sahne
+1850	große oder kleine Körner
+1851	mit Frucht
+1852	ohne Sahne
+1853	2 % Milchfett
+1854	1 % Milchfett
+1855	Edamer
+1856	Feta
+1857	Fontina
+1858	Gjetost
+1859	Gouda
+1860	Gruyère
+1861	Essig und Öl
+1862	Baumwollsaat
+1863	Öl
+1864	Kakaobutter
+1865	Baumwollsaatöl
+1866	linolsäurereich
+1867	(ca. 65 %)
+1868	Distelöl
+1869	(über 70 %)
+1870	Pflanzenöl
+1871	Palmkern
+1872	Mohnöl
+1873	Tomatenkernöl
+1874	Teesamenöl
+1875	Traubenkernöl
+1876	Hammeltalg
+1877	Walnussöl
+1878	Mandelöl
+1879	Aprikosenkernöl
+1880	Sojalecithinöl
+1881	Haselnussöl
+1882	Babassuöl
+1883	Sheaöl
+1884	Blauschimmel- oder Roquefort-Dressing
+1885	Cupuaçu-Öl
+1886	(teilweise gehärtet) und Baumwollsaat
+1887	aus Rücken und Hals ohne Haut
+1888	von ausgewachsenen Hennen
+1889	von Putenkarkassen
+1890	Putenhackfleisch
+1891	Stubenküken
+1892	ohne Brühe
+1893	mit Barbecue-Geschmack
+1894	erhitzt (Mikrowelle)
+1895	Hähnchen-Patty
+1896	Hähnchenbrust-Streifen
+1897	Limburger
+1898	Monterey Jack
+1899	teilentrahmte Milch
+1900	Münster
+1901	Neufchâtel
+1902	Parmesan
+1903	Port Salut
+1904	Provolone
+1905	Ricotta
+1906	Romano
+1907	Roquefort
+1908	Tilsiter
+1909	mit Vitamin D angereichert
+1910	Paprika
+1911	Muskatbutter
+1912	Ucuhuba-Butter
+1913	Avocadoöl
+1914	Rapsöl
+1915	Senföl
+1916	ölsäurereich (70 % und mehr)
+1917	margarineähnlich
+1918	Margarine-Butter-Mischung
+1919	Sojaöl und Butter
+1920	Haferöl
+1921	Fischöl
+1922	Lebertran
+1923	Menhaden
+1924	vollständig gehärtet
+1925	Stück
+1926	Bratenfett (Schmalz
+1927	Hammeltalg)
+1928	tierisches Fett
+1929	Speckfett
+1930	Füße
+1931	Originalwürzung
+1932	Kaltpackung
+1933	leicht (Kaffeesahne)
+1934	leichte Schlagsahne
+1935	Schlagsahne
+1936	geschlagen
+1937	Sahnetopping
+1938	Sprühsahne
+1939	gesäuert
+1940	Eierpunsch
+1941	saures Dressing
+1942	ohne Butterfett
+1943	Sahneersatz
+1944	mit Pflanzenfett
+1945	mit gehärteten Pflanzenölen
+1946	mit laurinsäurehaltigem Öl
+1947	Sahneersatz
+1948	mit laurinsäurehaltigem Öl und Natriumkaseinat
+1949	Desserttopping
+1950	80 % Fett
+1951	Mischung
+1952	Becher
+1953	Pflanzenfett-Streichfett
+1954	60 % Fett
+1955	Stück/Becher/Flasche
+1956	Margarine-Streichfett
+1957	etwa 48 % Fett
+1958	20 % Fett
+1959	Ranch-Dressing
+1960	Kragenhuhn
+1961	1,5 Unzen mit 1/2 Tasse Milch zubereitet
+1962	halbfest
+1963	Milchersatz
+1964	3,25 % Milchfett
+1965	mit Vitamin-D-Zusatz
+1966	Erzeugermilch
+1967	3,7 % Milchfett
+1968	mit Vitamin-A- und Vitamin-D-Zusatz (fettfrei oder entrahmt)
+1969	flüssig
+1970	ohne Vitamin-A- und Vitamin-D-Zusatz
+1971	calciumreduziert
+1972	margarineähnliches Pflanzenfett-Streichfett
+1973	67–70 % Fett
+1974	Schokoladengetränk
+1975	heißer Kakao
+1976	Muttermilch
+1977	reif
+1978	Büffel
+1979	Schaf
+1980	Milchshakes
+1981	dick, Schokolade
+1982	dick, Vanille
+1983	Molke
+1984	Sauermolke
+1985	8 g Protein pro 8 Unzen
+1986	12 g Protein pro 8 Unzen
+1987	Magermilch
+1988	13 g Protein pro 8 Unzen
+1989	11 g Protein pro 8 Unzen
+1990	9 g Protein pro 8 Unzen
+1991	10 g Protein pro 8 Unzen
+1992	Honig-Senf-Dressing
+1993	Sprühdressing
+1994	Honig-Senf
+1995	Mohn
+1996	Eigelb
+1997	gezuckert
+1998	hart gekocht
+1999	Omelett
+2000	pochiert
+2001	Rührei
+2002	Flocken
+2003	Caesar
+2004	Dressing
+2005	Leinöl
+2006	mit zugesetzten Leinsamen
+2007	mit Olivenöl
+2008	Mayonnaise-Art
+2009	in der Pfanne gebratene Krümel
+2010	Pattys
+2011	93 % mager
+2012	7 % Fett
+2013	85 % mager
+2014	15 % Fett
+2015	Haut (Unter- und Oberschenkel)
+2016	Eiersatz
+2017	ohne Vitamin-A- und Vitamin-D-Zusatz (fettfrei oder entrahmt)
+2018	mit Vitamin-A-Zusatz
+2019	harte Sorte
+2020	halbfeste Sorte
+2021	weiche Sorte
+2022	Käseersatz
+2023	Käsesoße
+2024	Queso añejo
+2025	Queso asadero
+2026	Queso Chihuahua
+2027	Cheddar oder Colby
+2028	1 % Fett
+2029	saure Sahne
+2030	Parmesan-Topping
+2031	Magermilch
+2032	Reddi-wip fettfreies Sahnetopping
+2033	mit kalorienarmem Süßungsmittel
+2034	trocken gerieben
+2035	aromatisiert
+2036	Mischung
+2037	Fruchtsorte
+2038	Proteinergänzung
+2039	Muscle Milk
+2040	Muscle Milk Light
+2041	Dulce de leche
+2042	flüssig oder tiefgekühlt
+2043	trocken, weiß
+2044	Queso seco
+2045	Masthähnchen
+2046	Queso fresco
+2047	Queso blanco
+2048	Riegel oder Stiel
+2049	mit Schokoladenüberzug
+2050	Eis-Sandwich
+2051	Eis-Keks-Sandwich
+2052	mit Light-Eiscreme
+2053	fettfreie Eiscreme
+2054	gegart, geköchelt
+2055	Haut
+2056	aus Handelsteilen
+2057	aus dunklem Fleisch
+2058	obere Schaufel
+2059	Schulterbraten
+2060	Schultersteak
+2061	95 % mageres Fleisch / 5 % Fett
+2062	90 % mageres Fleisch / 10 % Fett
+2063	85 % mageres Fleisch / 15 % Fett
+2064	80 % mageres Fleisch / 20 % Fett
+2065	dicke Schulter
+2066	Schulterfilet
+2067	Medaillon
+2068	Kugel
+2069	Kugelseite
+2070	Schulterdeckel- und Mittelsteaks
+2071	Kugelmitte
+2072	Unterschale
+2073	Unterschale
+2074	grasgefüttert
+2075	Wagyu
+2076	austral. Marmorierungsgrad 9
+2077	75 % mageres Fleisch / 25 % Fett
+2078	Nacken-Rippchen nach Landart
+2079	Nackensteak
+2080	Schulterschmorbraten
+2081	falsches Filetsteak
+2082	Nacken für Eintopf
+2083	Steak unter der Schaufel
+2084	Schmorbraten unter der Schaufel
+2085	Oberschalenbraten
+2086	Rinderrundbraten
+2087	Rinderrundsteak
+2088	Filetbraten
+2089	Schmorbraten oder Steak unter der Schaufel
+2090	mittleres Steak unter der Schaufel
+2091	Denver Cut
+2092	Brezeln
+2093	weich
+2094	ungesalzen
+2095	normaler Geschmack (Butter)
+2096	mit Palmöl
+2097	Dünnungssteak
+2098	inneres Saumfleisch
+2099	äußeres Saumfleisch
+2100	Ribeye-Steak
+2101	Back Ribs
+2102	Bolar Blade
+2103	Brust, Nabelende
+2104	Brust, Spitzenende
+2105	Hochrippe
+2106	Rib Eye
+2107	Rinderrolle
+2108	flach
+2109	Hinterhesse
+2110	Oberschale
+2111	Verarbeitungsrindfleisch
+2112	Schaufelstück
+2113	Rippen, vorbereitet
+2114	Hüftmitte
+2115	Roastbeef
+2116	Makkaroni mit Käse
+2117	Fertiggericht aus der Dose
+2118	Spaghetti mit Fleischsoße
+2119	Tiefkühlgericht
+2120	Rindfleisch-Makkaroni mit Tomatensoße
+2121	Nudeln mit Würstchenscheiben in Tomatensoße
+2122	Puten-Pastete
+2123	Rindfleisch-Pastete
+2124	Ravioli
+2125	mit Käsefüllung
+2126	Fettgehalt nicht angegeben
+2127	mit Fleischfüllung
+2128	mit Tomaten- oder Fleischsoße
+2129	Chili con Carne mit Bohnen
+2130	Rindereintopf
+2131	Hähnchen-Pastete
+2132	Lasagne
+2133	ohne Bohnen
+2134	mit Fleischbällchen in Tomatensoße
+2135	Nudeln mit Tomatensoße
+2136	ohne Fleisch
+2137	Lasagne mit Fleisch & Soße
+2138	Burrito
+2139	Rind und Bohnen
+2140	Bohnen und Käse
+2141	93 % mageres Fleisch / 7 % Fett
+2142	93 % mageres Fleisch / 7 % Fett
+2143	97 % mageres Fleisch / 3 % Fett
+2144	97 % mageres Fleisch / 3 % Fett
+2145	Frühlingsrollen
+2146	Makkaroni-mit-Käse-Gericht mit Soßenpulver
+2147	aus der Packung
+2148	Hüftfilet
+2149	kleiner Hüftbraten
+2150	Lean Pockets
+2151	Fleischbällchen & Mozzarella
+2152	Mikrowellenschalen
+2153	Kartoffelsalat mit Ei
+2154	Pulled Pork in Barbecuesoße
+2155	Corn Dogs
+2156	Nuggets
+2157	dunkles und helles Fleisch
+2158	vorgegart
+2159	nicht aufgewärmt
+2160	helles Fleisch
+2161	Lasagne mit Fleischsoße
+2162	Hähnchenstreifen
+2163	kleiner Hüftbraten/-filet
+2164	kleiner Ribeye-Braten/-filet
+2165	Ribeye-Cap-Steak
+2166	Ribeye-Filet
+2167	Reis-Fadennudel-Mischung
+2168	mit 80%-Margarine zubereitet
+2169	kleiner Ribeye-Braten
+2170	Tri-Tip-Steak
+2171	Eier
+2172	tiefgekühlte Mischung
+2173	Taube
+2174	gegart (inkl. Jungtaube)
+2175	nach asiatischer Art
+2176	Sojabohne
+2177	Quark
+2178	Kartoffeln
+2179	gepökelt
+2180	mager und fett
+2181	Mayonnaise und Mayonnaise-Art
+2182	Speck und Tomate
+2183	Saft-Art
+2184	ohne Natriumzusatz
+2185	kalorienarm oder Diät
+2186	Tomaten-Gemüse-Saft
+2187	ohne Knochen
+2188	Getränk mit Schokoladengeschmack
+2189	auf Molke- und Milchbasis
+2190	Cranberrysaft
+2191	Rübenblätter
+2192	helles oder dunkles Fleisch
+2193	ohne Haut und Knochen
+2194	Palmherzen
+2195	mit Gemüse
+2196	Cheddar oder Schmelzkäse
+2197	mit Kaffeeweißer
+2198	mit Vitamin-C-Zusatz
+2199	Hefeextrakt-Aufstrich
+2200	Saft mit Sahne
+2201	Tofu-Joghurt
+2202	Reis (Sake)
+2203	gepufft
+2204	Qualle
+2205	Rolle
+2206	Bolillo
+2207	Keks
+2208	Vanille mit Karamell
+2209	Kokosnuss
+2210	und Schokoladenüberzug
+2211	fett- und natriumarm
+2212	Frühstücksriegel
+2213	Cornflakes-Boden mit Frucht
+2214	Mayonnaise-Dressing
+2215	ohne Cholesterin
+2216	Maiskeimöl
+2217	und Olive
+2218	Tafel
+2219	Fructose
+2220	Sellerieflocken
+2221	Tierform
+2222	mit Glasur oder Zuckerguss
+2223	Mehrkorn
+2224	Butter oder Zucker
+2225	mit Schokoladenglasur oder -füllung
+2226	mit Glasur oder Überzug
+2227	Vollkornweizen
+2228	Hafer-Doppelkeks
+2229	Schokoladengeschmack
+2230	selbst eingemacht
+2231	Cocktailmischung
+2232	konzentriert
+2233	alle Geschmacksrichtungen außer Schokolade
+2234	Weizengluten
+2235	(Bucht- und Meeres-)
+2236	gedämpft
+2237	Rohr
+2238	Schnecke
+2239	natur oder Honig
+2240	mit Vollkornweizen
+2241	Kokosmakrone
+2242	Shortbread
+2243	mit Schokoladenüberzug
+2244	Hamburger oder Hotdog
+2245	Weizen/Weizenschrot
+2246	Sandwich-Art
+2247	mit Erdnussbutterfüllung
+2248	Vollkorn, hell
+2249	Hamburger
+2250	dünne Toastscheiben
+2251	Wassercracker
+2252	Schokostückchen-Doppelkeks
+2253	mit Puffreis
+2254	mit Puffreis und Schokostückchen
+2255	Vollkornreis-Chips
+2256	Brezel
+2257	mit harter Schokoladenhülle
+2258	Beerenmischungsriegel
+2259	Schokoladenwaffel
+2260	Zitronenwaffel
+2261	Vanille-Doppelkeks
+2262	Mehrsaat und Mehrkorn
+2263	in Fischform
+2264	Keksstangen mit Schokoladencreme
+2265	Krabbenchips
+2266	Reiscracker
+2267	Marie-Keks
+2268	Grenadine
+2269	Getränk mit Fruchtgeschmack
+2270	Pulvermischung
+2271	Putenschinken
+2272	abgepackt oder an der Theke geschnitten
+2273	Mehrkorn (inkl. Vollkorn)
+2274	Tierkekse (inkl. Pfeilwurz
+2275	Teegebäck)
+2276	Milchdessert
+2277	ohne Milchfett
+2278	Schlagtopping
+2279	Pfefferdressing
+2280	kalorienreduziert oder Diät
+2281	cholesterinfrei
+2282	Müsliriegel
+2283	mit Vollmilchschokoladenüberzug
+2284	Pflanzenöl-Butter-Streichfett
+2285	Wurst aus Pute und Schwein
+2286	lose
+2287	Patty oder Würstchen
+2288	mit Tofu
+2289	verde
+2290	auf Tomatenbasis
+2291	Remoulade
+2292	Cocktail
+2293	Dip
+2294	Salsa con queso
+2295	Käse und Salsa, mittelscharf
+2296	Rösti
+2297	in Rapsöl gebraten
+2298	Süßkartoffeln
+2299	Pommes frites
+2300	quer geschnitten
+2301	Süßkartoffel-Kroketten
+2302	gelbfleischig
+2303	bei der Verarbeitung gesalzen
+2304	in Spalten
+2305	quer geschnitten
+2306	Ingwerwurzel
+2307	mit künstlichem Süßstoff
+2308	scharf eingelegt
+2309	püriert
+2310	Reispilaw-Geschmack
+2311	ohne Zucker gesüßt
+2312	Schweinswürstchen mit Reis
+2313	zum Anbraten
+2314	mayonnaiseähnlich
+2315	Papad
+2316	Reiswaffel
+2317	Cracker (inkl. Hain Mini-Reiswaffeln)
+2318	Krautsalat-Dressing
+2319	kaltgepresst
+2320	laktosereduziert
+2321	aus Erdnussbutter
+2322	Rind mit Gerste
+2323	Enchilada
+2324	Wasabi
+2325	Bohne
+2326	Originalgeschmack
+2327	Packungsmischung mit Käsesoße
+2328	Taquitos
+2329	Hähnchen und Käse
+2330	im Ofen erhitzt
+2331	Rind und Käse
+2332	Nudelmischung
+2333	klassische Cheeseburger-Makkaroni
+2334	klassisch Rind
+2335	italienische Lasagne
+2336	gelber Reis mit Würzung
+2337	Trockenmischung im Beutel
+2338	Pizzarollen
+2339	Potsticker oder Wan Tan
+2340	Schwein und Gemüse
+2341	Stück oder Becher
+2342	Orangensaftgetränk
+2343	Gummen
+2344	Samengummen (inkl. Johannisbrotkernmehl
+2345	Guarkernmehl)
+2346	Mais- und Rapsöl
+2347	mit Calcium angereichert (fettfrei oder entrahmt)
+2348	Makkaroni oder Nudeln mit Käse
+2349	aus fettreduzierter Fertigmischung
+2350	Teigtasche
+2351	Soße auf Tomatenbasis
+2352	für die Mikrowelle
+2353	italienische Vier-Käse-Lasagne
+2354	spanische Reismischung
+2355	Oberschenkel
+2356	aufgewärmt
+2357	Reismischung
+2358	Käsegeschmack
+2359	Butter-Margarine-Mischung
+2360	Caesar-Dressing
+2361	Krautsalat
+2362	Green Goddess
+2363	Blauschimmel- oder Roquefortkäse
+2364	ohne Zucker (mit Natriumsaccharin)
+2365	alle Geschmacksrichtungen
+2366	Karamell mit Nüssen
+2367	Teigtasche
+2368	mit Kartoffel- oder Käsefüllung
+2369	mit Eifüllung
+2370	Fleisch und Käse
+2371	weiß und wild
+2372	Salisbury-Steak mit Bratensoße
+2373	Frühstücks-Biscuit mit Ei und Käse
+2374	Nougat
+2375	Gummibonbons
+2376	ohne Zucker oder kalorienarm (Sorbit)
+2377	diätetisch oder kalorienarm (Sorbit)
+2378	zuckerarm oder kalorienarm
+2379	zuckerfrei
+2380	Getränk
+2381	Milchshake-Mischung
+2382	keine Schokolade
+2383	Frühstücksriegel
+2384	Kokos (inkl. Müsliriegel)
+2385	Ranch-Art
+2386	Fadennudeln
+2387	aus Soja
+2388	Flüssigkeit von gekochten Kidneybohnen
+2389	Aufschnittscheiben
+2390	vegetarische Filets
+2391	vegetarischer Hackbraten oder Pattys
+2392	Radieschen
+2393	nach hawaiianischer Art
+2394	Kohl
+2395	nach japanischer Art
+2396	Aubergine
+2397	zum Kochen
+2398	Saccharin (Natriumsaccharin)
+2399	Instant-Frühstückspulver
+2400	nicht angerührt
+2401	Speckwürfel
+2402	Butterersatz
+2403	ohne Fett
+2404	Tomatensoße
+2405	Schlagsahneersatz
+2406	diätetisch
+2407	aus Pulvermischung
+2408	Eiscreme-Art
+2409	Eisbecher
+2410	auf Frischkäsebasis
+2411	gesamter essbarer Anteil
+2412	Scheibe
+2413	in der Pfanne gebraten
+2414	Schinken im eigenen Saft
+2415	spiralförmig geschnitten
+2416	Hüfte
+2417	Schinken-Wasser-Erzeugnis
+2418	Schinken mit Wasserzusatz
+2419	mit essbarer Hülse
+2420	normale Packung
+2421	grün (inkl. Baby- und Lesueur-Sorten)
+2422	Erbsen und Karotten
+2423	Erbsen und Zwiebeln
+2424	Paprikaschoten
+2425	sautiert
+2426	Sandwich-Steaks
+2427	zerkleinert
+2428	geformt und dünn geschnitten
+2429	Frühstücksstreifen
+2430	roh oder nicht erhitzt
+2431	Corned Beef
+2432	gehacktes Rindfleisch
+2433	Straucherbsen
+2434	unreif, roh
+2435	unreif, gegart
+2436	Poi
+2437	Kermesbeeren-Triebe
+2438	(Poke)
+2439	Fruchtfleisch und Schale
+2440	Russet
+2441	Fruchtfleisch
+2442	in der Schale gegart
+2443	ohne Schale gegart
+2444	scharfe Chili
+2445	ohne Kerne
+2446	Spareribs
+2447	mit Vollmilch und Margarine
+2448	überbacken
+2449	selbst zubereitet mit Butter
+2450	gratiniert
+2451	nach Rezept selbst zubereitet mit Butter
+2452	Flocken ohne Milch
+2453	Trockenform
+2454	Granulat ohne Milch
+2455	Granulat mit Milch
+2456	in der Schale
+2457	Schale mit Salz
+2458	nach Rezept selbst zubereitet mit Margarine
+2459	selbst zubereitet mit Margarine
+2460	Bugschmorbraten
+2461	Schaufelbraten
+2462	breites Ende (Rippen 6–9)
+2463	Keulendeckelsteak
+2464	Schulterbrust
+2465	in Rapsöl gebraten
+2466	mit Buttersoße
+2467	O'Brien
+2468	Kartoffelkroketten
+2469	vorfrittiert
+2470	extrudiert
+2471	Kartoffelmehl
+2472	Kartoffelsalat
+2473	Kürbisblüten
+2474	Schulterfilet
+2475	kleines Schulterfilet
+2476	Keulenbraten aus der Hüftspitze
+2477	84 % mager / 16 % Fett
+2478	96 % mager / 4 % Fett
+2479	72 % mager / 28 % Fett
+2480	Schweinelende
+2481	Back Ribs
+2482	nur mager
+2483	gegart, gebraten
+2484	Rippchen nach Landart
+2485	Kürbiskuchen-Mischung
+2486	Portulak
+2487	asiatisch
+2488	Steckrüben
+2489	Schwarzwurzel
+2490	(Haferwurzel)
+2491	Sauerkraut
+2492	Algen
+2493	Agar
+2494	Irisch Moos
+2495	Seetang
+2496	Purpurtang
+2497	Sesbania-Blüte
+2498	Kürbisblätter
+2499	im Wok gebraten
+2500	Tomaten
+2501	in Tomatensaft eingelegt
+2502	Tomatensaft
+2503	aus der Dose, mit Zusatz
+2504	ganze Körner
+2505	(Koteletts)
+2506	vorgeschnitten
+2507	natriumreduziert/-arm
+2508	Kasseler
+2509	Alfalfasamen
+2510	Amarantblätter
+2511	Pfeilkraut
+2512	gehackt oder Blatt
+2513	Kürbis
+2514	Crookneck und Straightneck
+2515	fest
+2516	Zucchini
+2517	mit Schale
+2518	Winter
+2519	Eichelkürbis
+2520	Butternut
+2521	cremig
+2522	vakuumverpackt
+2523	vom Kolben geschnittene Körner
+2524	Körner am Kolben
+2525	Vorderschinken
+2526	(Schweinenacken)
+2527	Schulter (Steaks)
+2528	Nacken (Steaks)
+2529	Nacken (Braten)
+2530	Artischocken
+2531	(Kugel- oder französische)
+2532	Spargel
+2533	Balsambirne (Bittergurke)
+2534	Blattspitzen
+2535	Schoten
+2536	Bambussprossen
+2537	unreif, aus der Dose
+2538	unreif, tiefgekühlt
+2539	Fordhook
+2540	Baby
+2541	Hubbard
+2542	oder gebacken
+2543	Succotash
+2544	(Mais und Limabohnen)
+2545	mit Rahmmais
+2546	Wasserspinat
+2547	(Stinkkohl)
+2548	Wasserspinat (Stinkkohl)
+2549	Süßkartoffelblätter
+2550	Süßkartoffel
+2551	in der Schale gebacken
+2552	Brechbohnen
+2553	mit Vollmilch und Butter
+2554	Ketchup
+2555	Essiggurken
+2556	Gurke
+2557	Dill oder Kosher Dill
+2558	UV-Licht ausgesetzt
+2559	Pilze
+2560	Portobello
+2561	süß (inkl. Bread-and-Butter-Gurken)
+2562	Gurkenrelish
+2563	Hotdog
+2564	Dill
+2565	gefriergetrocknet
+2566	Shellie
+2567	alle Arten
+2568	abgetropft, ohne Salz
+2569	Rote Bete
+2570	Rote-Bete-Blätter
+2571	Taroblätter
+2572	Tarosprossen
+2573	Taro
+2574	tahitianisch
+2575	mit grünen Chilis
+2576	Tomatenprodukte
+2577	mit Tomatenmark
+2578	mit Püree
+2579	Tomatenpulver
+2580	mit Pilzen
+2581	mit Zwiebeln
+2582	mit Kräutern und Käse
+2583	grüne Paprika
+2584	und Sellerie
+2585	mit Tomatenstückchen
+2586	Radicchio
+2587	Tomatillos
+2588	sonnengetrocknet
+2589	in Öl eingelegt
+2590	Fenchel
+2591	Knolle
+2592	Rucola
+2593	Karotten
+2594	Nopales
+2595	Enoki
+2596	Blumenkohl
+2597	Brokkoli
+2598	Chinakohl
+2599	Zitronengras
+2600	Fava
+2601	in der Schote
+2602	Weinblätter
+2603	extra mager (etwa 5 % Fett)
+2604	extra mager (etwa 4 % Fett)
+2605	normal (etwa 13 % Fett)
+2606	Mittelscheibe
+2607	nach Landart
+2608	Dicke Bohnen
+2609	Stangen
+2610	Stängelkohl
+2611	Rosenkohl
+2612	Klettenwurzel
+2613	Pestwurz
+2614	(Fuki)
+2615	Baumfarn
+2616	Speiserüben
+2617	Rübenblätter und Rüben
+2618	Gemüsesaft-Cocktail
+2619	gemischt
+2620	Malabarspinat
+2621	(Basella)
+2622	Wasserkastanien
+2623	(Matai)
+2624	Brunnenkresse
+2625	Wachskürbis
+2626	(chinesische Wintermelone)
+2627	Flügelbohnenblätter
+2628	Jalapeño
+2629	Serrano
+2630	Ancho
+2631	ungarisch
+2632	Pasilla
+2633	Chow-Chow
+2634	mit Blumenkohl, Zwiebel, Senf
+2635	Epazote
+2636	Weidenröschen
+2637	Blätter
+2638	Malabarspinat
+2639	Pilze
+2640	Wolkenohrpilze
+2641	Strohpilze
+2642	Wurzel
+2643	Yautia (Tannia)
+2644	Maitake
+2645	Farnspitzen
+2646	Brotfruchtsamen
+2647	Brotnussbaumsamen
+2648	Chiasamen
+2649	Baumwollsaatmehl
+2650	teilentfettet (drüsenfrei)
+2651	fettarm (drüsenfrei)
+2652	Baumwollsaatschrot
+2653	Hanfsamen
+2654	Lotossamen
+2655	Pökelfleisch
+2656	Schulterrolle
+2657	Wirsing
+2658	Pak Choi
+2659	Pak Choi
+2660	Kimchi
+2661	chinesisch (Pe-tsai)
+2662	Kardone
+2663	Maniok
+2664	Flügelbohnenknolle
+2665	Yamswurzel
+2666	Yambohne (Jicama)
+2667	Harvard
+2668	Borretsch
+2669	Schnittlauch
+2670	Ampfer
+2671	Eppaw
+2672	Moringaschoten
+2673	Grünkohl
+2674	schottisch
+2675	Lauch
+2676	(Schaft und unterer Blattteil)
+2677	Mung
+2678	weißer Eiszapfen-Rettich
+2679	Schalotten
+2680	Kürbiskerne
+2681	Distelsamenkerne
+2682	Distelsamenschrot
+2683	teilentfettet
+2684	Sesamsamen
+2685	geröstet
+2686	Sesamkerne
+2687	geröstet, mit Zusatz (geschält)
+2688	Sesammehl
+2689	Sesamschrot
+2690	Sonnenblumenkerne
+2691	in Öl geröstet
+2692	Sonnenblumenkernmus
+2693	Sonnenblumenkernmehl
+2694	Eicheln
+2695	Eichelmehl
+2696	vollfett
+2697	Mandeln
+2698	blanchiert
+2699	trocken geröstet, mit Zusatz
+2700	in Öl geröstet, mit Zusatz
+2701	Marzipanrohmasse
+2702	Bucheckern
+2703	Paranüsse
+2704	nicht blanchiert
+2705	Butternüsse
+2706	Cashewnüsse
+2707	extra mager und normal
+2708	Sellerie
+2709	Spargelsalat
+2710	Mangold
+2711	Chayote
+2712	Chicorée
+2713	Zichorienblätter
+2714	Zichorienwurzeln
+2715	Blattkohl
+2716	Koriander
+2717	Knollensellerie
+2718	nach spanischer Art
+2719	Karottensaft
+2720	Maisauflauf
+2721	mit Vollmilch
+2722	Spinatsoufflé
+2723	kandiert
+2724	Spirulina
+2725	Wakame
+2726	Cashewmus
+2727	natur, mit Zusatz
+2728	Esskastanien
+2729	gekocht und gedämpft
+2730	ungeschält
+2731	geschält
+2732	Kokosfleisch
+2733	getrocknet (Kokosraspeln)
+2734	ungesüßt
+2735	abgepackt
+2736	roh (aus geriebenem Fruchtfleisch gepresst)
+2737	roh (aus geriebenem Fruchtfleisch und Wasser gepresst)
+2738	aus der Dose (aus geriebenem Fruchtfleisch und Wasser gepresst)
+2739	Kokoswasser (Flüssigkeit aus Kokosnüssen)
+2740	Haselnüsse
+2741	Ginkgonüsse
+2742	Hickorynüsse
+2743	Macadamianüsse
+2744	mit Leitungswasser abgespült
+2745	Mais mit roter und grüner Paprika
+2746	Feldsalat
+2747	Kuhbohnen (Schwarzaugenbohnen)
+2748	junge Schoten mit Samen
+2749	Spargelbohne
+2750	Kresse
+2751	Garten
+2752	Kartoffelpuffer
+2753	Radieschensamen
+2754	zerdrückt
+2755	Pfeilwurz
+2756	Nussmischung
+2757	mit Erdnüssen
+2758	ohne Erdnüsse
+2759	Pekannüsse
+2760	Pilinüsse
+2761	Pinienkerne
+2762	Pinyon
+2763	Pistazien
+2764	Walnüsse
+2765	englisch
+2766	Baumwollsamenkerne
+2767	geröstet (drüsenfrei)
+2768	Kürbiskerne
+2769	Löwenzahnblätter
+2770	Edamame
+2771	Endivie
+2772	Escariol
+2773	Knoblauch
+2774	Flaschenkürbis
+2775	weißblühend (Kalebasse)
+2776	Schwammkürbis (Luffa)
+2777	Moringablätter
+2778	Helmbohnen
+2779	Topinambur
+2780	Judasohr
+2781	(Pepeao)
+2782	Pepeao
+2783	Sesammus
+2784	Paste
+2785	fettreich
+2786	Wassermelonenkerne
+2787	tiefgekühlt (aus geriebenem Fruchtfleisch und Wasser gepresst)
+2788	Raukensamen (Sisymbrium)
+2789	Mandelmus
+2790	Tahini
+2791	aus rohen, steingemahlenen Kernen
+2792	zubereitet
+2793	auf Weizenbasis
+2794	alle Geschmacksrichtungen außer Macadamia
+2795	getrocknet (geschält)
+2796	honiggeröstet
+2797	Leinsamen
+2798	Jute
+2799	Gemüsepflanze
+2800	Kanpyo
+2801	(getrocknete Kürbisstreifen)
+2802	Shiitake
+2803	Pfifferling
+2804	Morchel
+2805	Kohlrabi
+2806	Weißer Gänsefuß
+2807	(Schaft und unterer Blattteil)
+2808	Salat
+2809	Kopfsalat (inkl. Boston- und Bibb-Sorten)
+2810	Römersalat
+2811	Eisbergsalat (inkl. Krachsalat)
+2812	grüner Blattsalat
+2813	Lotoswurzel
+2814	Blütenstände
+2815	Stiele
+2816	gewöhnlich (dänisch
+2817	heimisch
+2818	und Spitzkohl)
+2819	gelagert
+2820	leicht gesalzen
+2821	Kernart nicht angegeben
+2822	mit Erdnüssen
+2823	ohne Erdnüsse
+2824	Strip-Steaks
+2825	ausgelassenes Fett
+2826	Bergyams
+2827	Hawaii
+2828	oder Champignon braun
+2829	Senfblätter
+2830	roter Blattsalat
+2831	Senfspinat
+2832	(Komatsuna)
+2833	Neuseeländer Spinat
+2834	Okra
+2835	eingelegte Schweinshaxen
+2836	Zwiebeln
+2837	getrocknete Flocken
+2838	Frühlingszwiebeln (inkl. Grün und Knolle)
+2839	jung, grün
+2840	nur das Grün
+2841	Winterheckenzwiebel
+2842	Zwiebelringe
+2843	im Ofen erhitzt
+2844	Pastinaken
+2845	o. n. A.
+2846	fettreduziert (2 %)
+2847	fettarm (1 %)
+2848	fettfrei (entrahmt)
+2849	laktosefrei
+2850	Kefir
+2851	Ziegenmilch
+2852	angerührt
+2853	Fettgehalt nicht angegeben
+2854	Pflanzenmilch
+2855	Sojamilch
+2856	Hafermilch
+2857	Milchart oder Geschmack nicht angegeben
+2858	Milchart nicht angegeben
+2859	fettarme Milch
+2860	andere Geschmacksrichtungen als Frucht
+2861	mit Hafer
+2862	Joghurt in der Tube
+2863	Chipotle-Dip
+2864	auf Joghurtbasis
+2865	Zwiebeldip
+2866	Ranch-Dip
+2867	Spinatdip
+2868	Tzatziki
+2869	Gemüsedip
+2870	Joghurt-Parfait
+2871	Frozen Yogurt
+2872	Frozen-Yogurt-Sandwich
+2873	Frozen-Yogurt am Stiel
+2874	Frozen Yogurt in der Waffel
+2875	Waffeltüte
+2876	Schokomilch
+2877	heiße Schokolade / Kakao
+2878	mit Vollmilch oder fettreduzierter Milch (2 %)
+2879	mit fettarmer (1 %) oder fettfreier Milch (entrahmt)
+2880	mit Pflanzenmilch
+2881	mit Schlagsahne
+2882	Nesquik
+2883	mit Wasser
+2884	Erdbeermilch
+2885	fettfrei (entrahmt)
+2886	mit Malz
+2887	Milchshake
+2888	Milchshake mit Malz
+2889	Fast Food
+2890	Licuado oder Batido
+2891	Frucht-Smoothie
+2892	mit ganzer Frucht und Milchprodukt
+2893	mit Proteinzusatz
+2894	Frucht-Smoothie-Saftgetränk
+2895	mit Milchprodukt
+2896	Schokomilchgetränk
+2897	Kakaopulver
+2898	Schokoladengetränkepulver
+2899	Erdbeergetränkepulver
+2900	nicht angegeben, ob leicht
+2901	schwer
+2902	oder Kaffeesahne
+2903	Kaffeeweißer
+2904	Soja
+2905	Imitat
+2906	mit weiteren Zutaten
+2907	Gelato
+2908	mit Schokoladenüberzug
+2909	Eiscreme-Schokoriegel
+2910	Eis in der Waffel
+2911	in Kugeln
+2912	Eiscreme-Soda
+2913	Eisbecher
+2914	Frucht-Topping
+2915	Bananensplit
+2916	Hot-Fudge-Topping
+2917	Karamell-Topping
+2918	mit Süßigkeiten oder Keksen gemixt
+2919	aus dem Fast-Food-Restaurant
+2920	Light-Eis-Sandwich
+2921	Light-Eis am Stiel
+2922	Schoko-Eis am Stiel
+2923	Light-Eis in der Waffel
+2924	alle Geschmacksrichtungen
+2925	Pudding
+2926	Vanillecreme
+2927	Crème brûlée
+2928	Firni
+2929	Indian Pudding
+2930	aus Trockenmischung
+2931	Bananenpudding
+2932	Barfi oder Burfi
+2933	indisches Dessert
+2934	Trifle
+2935	Tiramisu
+2936	weiße Soße oder Bratensoße
+2937	Blauschimmel oder Roquefort
+2938	Colby Jack
+2939	Gouda oder Edamer
+2940	teilentrahmt
+2941	Port Salut
+2942	Paneer
+2943	gereifter mexikanischer Käse
+2944	Hüttenkäse
+2945	Farmerkäse
+2946	trockener Quark
+2947	puerto-ricanischer Weißkäse
+2948	Frischkäse
+2949	Schmelzkäse- und Schweizer-Mischungen
+2950	Schmelzkäsezubereitung
+2951	verarbeitet
+2952	mit Wein
+2953	auf Schweizer-Käse-Basis
+2954	Sprühdose
+2955	Käseimitat
+2956	mit Götterspeise
+2957	mit Götterspeise und Obst
+2958	mit Götterspeise und Gemüse
+2959	Käsekugel
+2960	Artischockendip
+2961	Spinat-Artischocken-Dip
+2962	Meeresfrüchte-Dip
+2963	Käsedip mit Chili
+2964	Käsedip
+2965	Belag einer Käsepizza
+2966	Belag einer Gemüsepizza
+2967	Belag einer Fleischpizza
+2968	Belag einer Fleisch-Gemüse-Pizza
+2969	Käsefondue
+2970	Käsesoufflé
+2971	Welsh Rarebit
+2972	Käsesandwich
+2973	Schmelzkäse
+2974	auf Weißbrot
+2975	auf Weizenbrot
+2976	Cheddar
+2977	fettreduzierter Käse
+2978	gegrilltes Käsesandwich
+2979	Alfredo-Soße
+2980	Alfredo-Soße mit Gemüse
+2981	Alfredo-Soße mit Fleisch
+2982	Alfredo-Soße mit Fleisch und Gemüse
+2983	Alfredo-Soße mit Geflügel
+2984	Alfredo-Soße mit Geflügel und Gemüse
+2985	Alfredo-Soße mit Meeresfrüchten
+2986	Alfredo-Soße mit Meeresfrüchten und Gemüse
+2987	Mozzarella-Sticks
+2988	oder frittiert
+2989	Mozzarella
+2990	und Basilikum
+2991	mit Essig-Öl-Dressing
+2992	Fleischart nicht angegeben
+2993	nicht angegeben, ob Fett mitgegessen
+2994	Würfel
+2995	Ribeye
+2996	mager und Fett mitgegessen
+2997	nur mageres Fleisch gegessen
+2998	Strip
+2999	T-Bone

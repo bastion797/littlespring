@@ -1,0 +1,696 @@
+0	Pomme
+1	Banane
+2	Orange
+3	Poire
+4	Raisin
+5	Fraises
+6	Myrtilles
+7	Framboises
+8	Fruits rouges mélangés
+9	Ananas
+10	Mangue
+11	Pastèque
+12	Melon cantaloup
+13	Pêche
+14	Kiwi
+15	Clémentine
+16	Cerises
+17	Avocat
+18	Raisins secs
+19	Dattes
+20	Brocoli
+21	Épinards (crus)
+22	Chou kale
+23	Mesclun
+24	Laitue romaine
+25	Carottes
+26	Mini-carottes
+27	Poivron
+28	Concombre
+29	Tomate
+30	Tomates cerises
+31	Courgette
+32	Chou-fleur
+33	Haricots verts
+34	Asperges
+35	Choux de Bruxelles
+36	Champignons
+37	Oignon
+38	Céleri
+39	Chou
+40	Patate douce
+41	Pomme de terre
+42	Maïs
+43	Petits pois
+44	Edamame (écossés)
+45	Légumes mélangés surgelés
+46	Riz de chou-fleur
+47	Salsa
+48	Pico de gallo
+49	Mélange pour coleslaw
+50	Blanc de poulet
+51	Haut de cuisse de poulet (sans peau)
+52	Poulet rôti (sans peau)
+53	Dinde hachée 93 %
+54	Blanc de dinde (charcuterie)
+55	Bœuf haché 93 %
+56	Bœuf haché 80 %
+57	Steak d’aloyau
+58	Bavette
+59	Filet mignon de porc
+60	Côtelette de porc
+61	Bacon
+62	Bacon de dinde
+63	Saucisse de poulet
+64	Jambon (charcuterie)
+65	Saumon
+66	Thon (en conserve, au naturel)
+67	Cabillaud
+68	Tilapia
+69	Crevettes
+70	Saumon fumé
+71	Sardines (en conserve)
+72	Bœuf séché
+73	Tofu (extra-ferme)
+74	Tempeh
+75	Haricots noirs
+76	Pois chiches
+77	Haricots rouges
+78	Lentilles (cuites)
+79	Haricots pinto
+80	Houmous
+81	Burger végétarien
+82	Seitan
+83	Œuf
+84	Blancs d’œufs
+85	Yaourt grec (0 %, nature)
+86	Yaourt grec (2 %, nature)
+87	Yaourt aromatisé
+88	Cottage cheese (allégé)
+89	Lait écrémé
+90	Lait demi-écrémé (2 %)
+91	Lait entier
+92	Lait d’amande (non sucré)
+93	Lait de soja (non sucré)
+94	Lait d’avoine
+95	Cheddar
+96	Mozzarella (demi-écrémée)
+97	Fromage à effilocher (allégé)
+98	Feta
+99	Parmesan (râpé)
+100	Fromage frais (allégé)
+101	Beurre
+102	Crème aigre
+103	Ricotta (demi-écrémée)
+104	Emmental
+105	Kéfir
+106	Pain complet
+107	Pain blanc
+108	Bagel
+109	Bagel fin
+110	Muffin anglais
+111	Tortilla de blé complet (20 cm)
+112	Tortilla de blé (25 cm)
+113	Tortilla de maïs
+114	Pita (complète)
+115	Pain à burger
+116	Riz complet (cuit)
+117	Riz blanc (cuit)
+118	Quinoa (cuit)
+119	Pâtes (cuites)
+120	Pâtes complètes (cuites)
+121	Flocons d’avoine (crus)
+122	Sachet de porridge instantané
+123	Granola
+124	Cheerios
+125	Pétales de son
+126	Couscous (cuit)
+127	Galettes de riz
+128	Crackers (complets)
+129	Pop-corn (à l’air chaud)
+130	Bretzels
+131	Nouilles soba (cuites)
+132	Nouilles de riz (cuites)
+133	Gaufre (surgelée)
+134	Pancakes
+135	Beurre de cacahuète
+136	Purée d’amande
+137	Amandes
+138	Noix
+139	Noix de cajou
+140	Cacahuètes
+141	Mélange de noix
+142	Graines de courge
+143	Graines de chia
+144	Graines de lin moulues
+145	Huile d’olive
+146	Mayonnaise
+147	Mayonnaise allégée
+148	Tahini
+149	Pesto
+150	Ketchup
+151	Moutarde
+152	Sauce ranch
+153	Vinaigrette allégée
+154	Vinaigre balsamique
+155	Sauce soja (réduite en sel)
+156	Miel
+157	Sirop d’érable
+158	Sucre
+159	Confiture
+160	Sauce marinara
+161	Sauce barbecue
+162	Sauce teriyaki
+163	Guacamole
+164	Barre protéinée
+165	Barre de céréales
+166	Chocolat noir
+167	Chips
+168	Chips de tortilla
+169	Cookie
+170	Glace
+171	Yaourt glacé
+172	Protéine en poudre (whey)
+173	Boisson protéinée (prête à boire)
+174	Café (noir)
+175	Latte (lait demi-écrémé)
+176	Jus d’orange
+177	Soda
+178	Soda light
+179	Boisson pour sportifs
+180	Bière
+181	Bière légère
+182	Vin
+183	Eau gazeuse
+184	Sandwich à la dinde
+185	Cheeseburger
+186	Pizza (fromage)
+187	Burrito au poulet
+188	Bol burrito (poulet)
+189	Salade César au poulet
+190	Nuggets de poulet
+191	Frites
+192	Maki (California)
+193	Pad thaï
+194	Soupe de poulet aux nouilles
+195	Plat surgelé (léger)
+196	Mac and cheese
+197	Riz sauté
+198	Spaghettis à la bolognaise
+199	Bol de yaourt grec aux fruits rouges
+200	Œufs brouillés aux légumes et pain grillé
+201	Overnight oats protéinés
+202	Pancakes banane et cottage cheese
+203	Burritos du matin à congeler
+204	Smoothie banane et beurre de cacahuète
+205	Muffins aux œufs, épinards et feta
+206	Bol salé de cottage cheese
+207	Tartine avocat et œuf
+208	Pudding de chia aux fruits rouges
+209	Tofu brouillé aux légumes
+210	Bouchées de porridge au four
+211	Poêlée de dinde et patate douce
+212	Chakchouka et pain grillé
+213	Smoothie protéiné aux fruits rouges
+214	Bol huevos rancheros
+215	Porridge pomme-cannelle
+216	Bagel fin au saumon fumé
+217	Omelette de blancs d’œufs aux légumes
+218	Quesadilla du matin
+219	Bols de poulet et quinoa à préparer à l’avance
+220	Wrap dinde et houmous
+221	Sandwich à la salade de thon allégé
+222	Soupe de lentilles copieuse
+223	Salade grecque aux pois chiches
+224	Bols burrito au poulet
+225	Wraps de laitue au poulet à l’asiatique
+226	Salade de quinoa et haricots noirs
+227	Salade méditerranéenne thon et haricots blancs
+228	Wrap César au poulet allégé
+229	Sandwich à la salade d’œufs au yaourt grec
+230	Minestrone de légumes
+231	Soupe de poulet à la tortilla
+232	Buddha bowl patate douce et pois chiches
+233	Salade dinde et avocat
+234	Salade crevettes et avocat
+235	Salade de pâtes au poulet et pesto
+236	Pita houmous et légumes
+237	Salade Cobb allégée
+238	Bol soba et edamame au sésame
+239	Riz sauté au poulet et légumes
+240	Saumon et légumes sur plaque
+241	Chili de dinde aux haricots
+242	Poulet sauté aux légumes
+243	Tacos au bœuf maigre
+244	Pâtes de courgette aux crevettes à l’ail
+245	Poulet au paprika, patate douce et haricots verts
+246	Curry de tofu aux légumes
+247	Boulettes de dinde et courge spaghetti
+248	Bols de souvlaki de poulet à la grecque
+249	Cabillaud au four, tomates et olives
+250	Poivrons farcis à la dinde
+251	Enchiladas haricots noirs et patate douce
+252	Poulet citron-ail et asperges en une poêle
+253	Bœuf au brocoli
+254	Curry de pois chiches aux épinards
+255	Burgers de dinde et frites de patate douce
+256	Filet mignon de porc aux pommes et haricots verts
+257	Bols de riz au saumon teriyaki
+258	Lasagnes de courgette à la dinde
+259	Fajitas de poulet sur plaque
+260	Bolognaise de lentilles
+261	Poêlée cajun crevettes et saucisse
+262	Poulet parmesan au four allégé
+263	Nouilles au poulet sauce cacahuète à la thaïe
+264	Tofu croustillant sauté
+265	Saucisses de poulet et légumes sur plaque
+266	Chili blanc au poulet
+267	Soupe de poulet aux légumes
+268	Tilapia citron-poivre, riz et petits pois
+269	Steak, patate douce et brocoli
+270	Quesadillas végétariennes aux haricots noirs
+271	Egg roll en bol
+272	Pomme et beurre de cacahuète
+273	Cottage cheese et fruits rouges
+274	Houmous et légumes croquants
+275	Œufs durs et carottes
+276	Dip ranch au yaourt grec et légumes
+277	Pois chiches rôtis croustillants
+278	Edamame au sel de mer
+279	Roulés dinde-fromage
+280	Bouchées énergétiques sans cuisson
+281	Banane et purée d’amande
+282	Galettes de riz, cottage cheese et tomate
+283	Petit mélange montagnard
+284	Boisson protéinée au chocolat
+285	Poire et fromage à effilocher
+286	Écorce de yaourt glacé aux fruits rouges
+287	Steak, œufs et épinards à l’ail
+288	Grande omelette aux légumes, saucisse de poulet et avocat
+289	Assiette du matin saumon fumé et avocat
+290	Poêlée du matin dinde épicée et œufs
+291	Pancakes à la farine d’amande
+292	Grand bol de salade poulet-avocat
+293	Salade niçoise au saumon
+294	Bol burger sans pain
+295	Salade thon et avocat
+296	Bol shawarma de poulet et riz de chou-fleur
+297	Salade de bœuf à la thaïe
+298	Steak chimichurri et légumes rôtis
+299	Saumon croustillant, salsa d’avocat
+300	Hauts de cuisse de poulet au citron, olives et chou-fleur
+301	Côtelettes de porc et haricots verts aux amandes
+302	Riz sauté de chou-fleur aux crevettes
+303	Bœuf au brocoli pauvre en glucides
+304	Kefta de dinde, sauce tahini et salade
+305	Curry de poulet coco sur riz de chou-fleur
+306	Saucisse de poulet, poivrons et oignons
+307	Bol fajita au poulet, sans riz
+308	Courgettes spaghetti, bolognaise de dinde
+309	Guacamole et bâtonnets de légumes
+310	Poignée de noix mélangées
+311	Œufs durs et avocat
+312	Roulés dinde-avocat
+313	Tacos au poulet, salade de chou au citron vert
+314	Tacos de poulet à la salsa à la mijoteuse
+315	Tacos de poisson croustillant au four
+316	Tacos de crevettes piment-citron vert
+317	Tacos haricots noirs et patate douce
+318	Bols tacos au poulet
+319	Wraps de laitue façon tacos à la dinde
+320	Tacos de carnitas de porc faciles
+321	Tacos du matin œuf et haricots noirs
+322	Pain perdu protéiné
+323	Sandwich œuf et bacon de dinde
+324	Poêlée patate douce et œuf
+325	Pancakes moelleux au cottage cheese
+326	Parfait yaourt et granola
+327	Frittata épinards et champignons
+328	Porridge banane et beurre de cacahuète
+329	Wrap du matin œuf et légumes
+330	Smoothie protéiné mangue-matcha
+331	Œufs brouillés au saumon fumé
+332	Sandwich caprese au poulet
+333	Salade de poulet croquante à l’asiatique
+334	Pita aux falafels au four
+335	Wrap club à la dinde
+336	Velouté tomate-basilic
+337	Croque au fromage et tomate
+338	Bol de saumon façon poke
+339	Soupe de poulet aux nouilles classique
+340	Salade de quinoa méditerranéenne
+341	Wrap de poulet buffalo
+342	Riz sauté aux œufs et légumes
+343	Salade tiède de lentilles à la feta
+344	Poulet tikka masala allégé
+345	Spaghettis à la bolognaise maigre
+346	Saumon miel-ail et riz
+347	Wraps shawarma de poulet sur plaque
+348	Lo mein au bœuf et légumes
+349	Patates douces farcies au poulet barbecue
+350	Crevettes scampi
+351	Porc sauté au gingembre et haricots verts
+352	Poêlée d’enchiladas au poulet
+353	Saumon au pesto et tomates rôties
+354	Sloppy joes à la dinde
+355	Poulet marsala allégé
+356	Chili végétarien aux trois haricots
+357	Bols de bœuf haché à la coréenne
+358	Gratin de chou-fleur façon mac and cheese
+359	Ailes de poulet croustillantes au four
+360	Côtelettes de porc citron-herbes et pommes de terre
+361	Fish and chips au four
+362	Poulet teriyaki à l’ananas
+363	Butter chicken allégé
+364	Lasagnes aux légumes, épinards et ricotta
+365	Bœuf mongol au brocoli
+366	Burgers de dinde à la grecque
+367	Ratatouille au poulet
+368	Pad thaï au poulet allégé
+369	Muffins protéinés à la banane
+370	Cottage cheese à l’ananas
+371	Œufs mimosa au yaourt grec
+372	Bouchées thon-concombre
+373	Pudding protéiné au chocolat
+374	Nachos de pomme
+375	Pop-corn au parmesan
+376	Boîte snack houmous et dinde
+377	Fraises au chocolat noir
+378	Pommes cuites à la cannelle et yaourt
+379	Glace banane-chocolat
+380	Mug cake protéiné au chocolat
+381	Bouchées de yaourt glacé aux fruits rouges
+382	Pancakes au babeurre classiques
+383	Brioches à la cannelle maison
+384	Biscuits et sauce à la saucisse
+385	Bagel bacon, œuf et fromage
+386	Pain perdu classique
+387	Gaufres aux pépites de chocolat
+388	Philly cheesesteak
+389	Croque au fromage classique
+390	BLT classique
+391	Aiguillettes de poulet frites et frites
+392	Nachos garnis au bœuf
+393	Hot-dogs chili-fromage
+394	Pizza pepperoni maison
+395	Cheeseburger classique et frites
+396	Poulet frit du Sud
+397	Mac and cheese au four
+398	Fettuccine Alfredo
+399	Spaghettis carbonara
+400	Lasagnes à la viande classiques
+401	Poulet à l’orange façon traiteur
+402	Poulet parmesan classique
+403	Travers de porc barbecue au four
+404	Gros burritos bœuf et fromage
+405	Panier de crevettes frites
+406	Cookies aux pépites de chocolat
+407	Brownies fondants
+408	Gâteau au chocolat à étages
+409	Tarte aux pommes classique
+410	Banana bread
+411	Sundae au chocolat chaud
+412	Milkshake au chocolat
+413	Bâtonnets de mozzarella
+414	Peaux de pomme de terre garnies
+415	Pop-corn au beurre façon cinéma
+416	Bœuf séché et amandes
+417	Bols de poulet teriyaki et riz complet
+418	Bols de hauts de cuisse de poulet teriyaki et riz jasmin
+419	Bols de dinde teriyaki et riz de chou-fleur
+420	Bols de bœuf teriyaki et quinoa
+421	Bols de porc teriyaki et riz jasmin
+422	Bols de saumon teriyaki et riz de chou-fleur
+423	Bols de crevettes teriyaki et quinoa
+424	Bols de tofu teriyaki et riz complet
+425	Bols de cabillaud teriyaki et riz de chou-fleur
+426	Bols burrito au poulet et quinoa
+427	Bols burrito aux hauts de cuisse de poulet et riz complet
+428	Bols-salade burrito au bœuf
+429	Bols burrito au steak et quinoa
+430	Bols burrito au porc et riz complet
+431	Bols burrito au saumon et riz de chou-fleur
+432	Bols burrito au tofu et quinoa
+433	Bols burrito aux pois chiches et riz complet
+434	Bols burrito au tempeh et riz de chou-fleur
+435	Bols de poulet à la grecque et riz complet
+436	Bols de hauts de cuisse de poulet à la grecque et quinoa
+437	Bols de dinde à la grecque et farro
+438	Bols-salade de bœuf à la grecque
+439	Bols de saumon à la grecque et quinoa
+440	Bols de crevettes à la grecque et farro
+441	Bols-salade de tofu à la grecque
+442	Bols aux œufs à la grecque et quinoa
+443	Bols de lentilles à la grecque et farro
+444	Bols-salade de cabillaud à la grecque
+445	Bols de poulet sauce cacahuète à la thaïe et riz de chou-fleur
+446	Bols de dinde sauce cacahuète à la thaïe et riz complet
+447	Bols de bœuf sauce cacahuète à la thaïe et quinoa
+448	Bols de steak sauce cacahuète à la thaïe et riz de chou-fleur
+449	Bols de nouilles au porc sauce cacahuète à la thaïe
+450	Bols de crevettes sauce cacahuète à la thaïe et quinoa
+451	Bols de tofu sauce cacahuète à la thaïe et riz de chou-fleur
+452	Bols de nouilles aux pois chiches sauce cacahuète à la thaïe
+453	Bols aux œufs sauce cacahuète à la thaïe et quinoa
+454	Bols de lentilles sauce cacahuète à la thaïe et riz de chou-fleur
+455	Bols de poulet à la coréenne et riz jasmin
+456	Bols de hauts de cuisse de poulet à la coréenne et riz complet
+457	Bols de bœuf à la coréenne et riz jasmin
+458	Bols de steak à la coréenne et riz complet
+459	Bols de porc à la coréenne et riz de chou-fleur
+460	Bols de crevettes à la coréenne et riz complet
+461	Bols de tofu à la coréenne et riz de chou-fleur
+462	Bols de tempeh à la coréenne et riz jasmin
+463	Bols aux œufs à la coréenne et riz complet
+464	Bols de hauts de cuisse de poulet barbecue et patate douce
+465	Bols de dinde barbecue et riz complet
+466	Bols de bœuf barbecue et quinoa
+467	Bols de porc barbecue et patate douce
+468	Bols de crevettes barbecue et riz complet
+469	Bols de tofu barbecue et quinoa
+470	Bols-salade de pois chiches barbecue
+471	Bols de haricots noirs barbecue et riz complet
+472	Bols de poulet au pesto et farro
+473	Bols-salade de hauts de cuisse de poulet au pesto
+474	Bols de steak au pesto et quinoa
+475	Bols-salade de saumon au pesto
+476	Bols de crevettes au pesto et quinoa
+477	Bols de tofu au pesto et farro
+478	Bols aux œufs au pesto et quinoa
+479	Bols de cabillaud au pesto et farro
+480	Bols de poulet au curry coco et riz jasmin
+481	Bols de hauts de cuisse de poulet au curry coco et riz complet
+482	Bols de bœuf au curry coco et quinoa
+483	Bols de porc au curry coco et riz jasmin
+484	Bols de saumon au curry coco et riz complet
+485	Bols de tofu au curry coco et quinoa
+486	Bols de pois chiches au curry coco et riz jasmin
+487	Bols de tempeh au curry coco et riz complet
+488	Bols aux œufs au curry coco et riz de chou-fleur
+489	Bols de lentilles au curry coco et riz jasmin
+490	Bols de cabillaud au curry coco et riz complet
+491	Bols-salade de poulet à la méditerranéenne
+492	Bols de dinde à la méditerranéenne et quinoa
+493	Bols de bœuf à la méditerranéenne et farro
+494	Bols-salade de steak à la méditerranéenne
+495	Bols de porc à la méditerranéenne et riz complet
+496	Bols de crevettes à la méditerranéenne et farro
+497	Bols-salade de tofu à la méditerranéenne
+498	Bols de pois chiches à la méditerranéenne et riz complet
+499	Bols de tempeh à la méditerranéenne et quinoa
+500	Bols-salade de haricots noirs à la méditerranéenne
+501	Bols de lentilles à la méditerranéenne et riz complet
+502	Bols de cabillaud à la méditerranéenne et quinoa
+503	Bols de hauts de cuisse de poulet miel-ail et riz de chou-fleur
+504	Bols de dinde miel-ail et riz jasmin
+505	Bols de bœuf miel-ail et riz complet
+506	Bols de steak miel-ail et riz de chou-fleur
+507	Bols de saumon miel-ail et riz complet
+508	Bols de crevettes miel-ail et riz de chou-fleur
+509	Bols de tofu miel-ail et riz jasmin
+510	Bols de cabillaud miel-ail et riz de chou-fleur
+511	Bols de poulet citron-herbes et quinoa
+512	Bols de hauts de cuisse de poulet citron-herbes et farro
+513	Bols-salade de dinde citron-herbes
+514	Bols de porc citron-herbes et quinoa
+515	Bols de saumon citron-herbes et farro
+516	Bols-salade de crevettes citron-herbes
+517	Bols de pois chiches citron-herbes et quinoa
+518	Bols de tempeh citron-herbes et farro
+519	Bols-salade aux œufs citron-herbes
+520	Bols haricots noirs et patate douce citron-herbes
+521	Bols de cabillaud citron-herbes et farro
+522	Bols poulet chipotle et patate douce
+523	Bols-salade de hauts de cuisse de poulet chipotle
+524	Bols de dinde chipotle et riz complet
+525	Bols steak chipotle et patate douce
+526	Bols-salade de porc chipotle
+527	Bols de saumon chipotle et riz complet
+528	Bols tofu chipotle et patate douce
+529	Bols-salade de pois chiches chipotle
+530	Bols de tempeh chipotle et riz complet
+531	Bols aux œufs chipotle et riz de chou-fleur
+532	Bols-salade de lentilles chipotle
+533	Bols de cabillaud chipotle et riz complet
+534	Bols poulet cajun et patate douce
+535	Bols de dinde cajun et riz de chou-fleur
+536	Bols bœuf cajun et patate douce
+537	Bols de steak cajun et riz complet
+538	Bols de porc cajun et riz de chou-fleur
+539	Bols de crevettes cajun et riz complet
+540	Bols de tofu cajun et riz de chou-fleur
+541	Bols pois chiches cajun et patate douce
+542	Bols aux œufs cajun et riz de chou-fleur
+543	Bols haricots noirs cajun et patate douce
+544	Bols de lentilles cajun et riz complet
+545	Bols de cabillaud cajun et riz de chou-fleur
+546	Bols de hauts de cuisse de poulet sésame-gingembre et riz complet
+547	Bols de dinde sésame-gingembre et quinoa
+548	Bols de bœuf sésame-gingembre et riz de chou-fleur
+549	Bols de nouilles au steak sésame-gingembre
+550	Bols de saumon sésame-gingembre et quinoa
+551	Bols de crevettes sésame-gingembre et riz de chou-fleur
+552	Bols de nouilles au tofu sésame-gingembre
+553	Bols aux œufs sésame-gingembre et quinoa
+554	Bols de lentilles sésame-gingembre et riz de chou-fleur
+555	Bols de nouilles au cabillaud sésame-gingembre
+556	Bols de poulet à la harissa et farro
+557	Bols-salade de dinde à la harissa
+558	Bols de bœuf à la harissa et quinoa
+559	Bols de steak à la harissa et farro
+560	Bols-salade de saumon à la harissa
+561	Bols de crevettes à la harissa et quinoa
+562	Bols de tofu à la harissa et farro
+563	Bols pois chiches et patate douce à la harissa
+564	Bols aux œufs à la harissa et quinoa
+565	Bols de haricots noirs à la harissa et farro
+566	Bols lentilles et patate douce à la harissa
+567	Tacos de rue au poulet
+568	Tacos de rue aux hauts de cuisse de poulet
+569	Tacos de rue à la dinde
+570	Tacos de rue au bœuf
+571	Tacos de rue au steak
+572	Tacos de rue au saumon
+573	Tacos de rue au cabillaud
+574	Tacos de rue au tofu
+575	Tacos de rue aux haricots noirs
+576	Tacos de rue au tempeh
+577	Tacos de rue aux lentilles
+578	Tacos aux hauts de cuisse de poulet, salade de chou chipotle
+579	Tacos à la dinde, salade de chou chipotle
+580	Tacos au bœuf, salade de chou chipotle
+581	Tacos au porc, salade de chou chipotle
+582	Tacos au saumon, salade de chou chipotle
+583	Tacos aux crevettes, salade de chou chipotle
+584	Tacos au cabillaud, salade de chou chipotle
+585	Tacos aux haricots noirs, salade de chou chipotle
+586	Tacos aux pois chiches, salade de chou chipotle
+587	Tacos au tempeh, salade de chou chipotle
+588	Tacos aux lentilles, salade de chou chipotle
+589	Tacos aux hauts de cuisse de poulet, salsa de mangue
+590	Tacos à la dinde, salsa de mangue
+591	Tacos au bœuf, salsa de mangue
+592	Tacos au steak, salsa de mangue
+593	Tacos au porc, salsa de mangue
+594	Tacos aux crevettes, salsa de mangue
+595	Tacos au cabillaud, salsa de mangue
+596	Tacos au tofu, salsa de mangue
+597	Tacos aux pois chiches, salsa de mangue
+598	Tacos aux lentilles, salsa de mangue
+599	Tacos Baja au poulet
+600	Tacos Baja aux hauts de cuisse de poulet
+601	Tacos Baja à la dinde
+602	Tacos Baja au steak
+603	Tacos Baja au porc
+604	Tacos Baja au saumon
+605	Tacos Baja aux crevettes
+606	Tacos Baja au tofu
+607	Tacos Baja aux pois chiches
+608	Tacos au poulet façon al pastor
+609	Tacos aux hauts de cuisse de poulet façon al pastor
+610	Tacos à la dinde façon al pastor
+611	Tacos au steak façon al pastor
+612	Tacos au porc façon al pastor
+613	Tacos au saumon façon al pastor
+614	Tacos aux crevettes façon al pastor
+615	Tacos au cabillaud façon al pastor
+616	Tacos aux haricots noirs façon al pastor
+617	Tacos au tempeh façon al pastor
+618	Tacos au poulet à la coréenne
+619	Tacos aux hauts de cuisse de poulet à la coréenne
+620	Tacos au bœuf à la coréenne
+621	Tacos au steak à la coréenne
+622	Tacos au porc à la coréenne
+623	Tacos au saumon à la coréenne
+624	Tacos au tofu à la coréenne
+625	Tacos au tempeh à la coréenne
+626	Tacos au poulet, crème d’avocat
+627	Tacos aux hauts de cuisse de poulet, crème d’avocat
+628	Tacos à la dinde, crème d’avocat
+629	Tacos au steak, crème d’avocat
+630	Tacos au porc, crème d’avocat
+631	Tacos au saumon, crème d’avocat
+632	Tacos aux crevettes, crème d’avocat
+633	Tacos au tofu, crème d’avocat
+634	Tacos aux haricots noirs, crème d’avocat
+635	Tacos aux pois chiches, crème d’avocat
+636	Tacos au tempeh, crème d’avocat
+637	Penne au poulet sauce marinara
+638	Spaghettis à la dinde sauce marinara
+639	Rotini aux crevettes sauce marinara
+640	Linguine aux pois chiches sauce marinara
+641	Rigatoni au bœuf sauce marinara
+642	Orzo au tofu sauce marinara
+643	Fusilli aux hauts de cuisse de poulet sauce marinara
+644	Farfalle au poulet et pesto
+645	Spaghettis aux crevettes et pesto
+646	Rotini au saumon et pesto
+647	Linguine aux pois chiches et pesto
+648	Rigatoni au tofu et pesto
+649	Orzo aux hauts de cuisse de poulet et pesto
+650	Fusilli au poulet citron-ail
+651	Farfalle à la dinde citron-ail
+652	Spaghettis au saumon citron-ail
+653	Rotini aux pois chiches citron-ail
+654	Linguine au tofu citron-ail
+655	Rigatoni aux hauts de cuisse de poulet citron-ail
+656	Orzo au poulet, sauce tomate crémeuse
+657	Fusilli à la dinde, sauce tomate crémeuse
+658	Farfalle aux crevettes, sauce tomate crémeuse
+659	Penne au saumon, sauce tomate crémeuse
+660	Rotini au bœuf, sauce tomate crémeuse
+661	Linguine au tofu, sauce tomate crémeuse
+662	Rigatoni aux hauts de cuisse de poulet, sauce tomate crémeuse
+663	Orzo au poulet all’arrabbiata
+664	Fusilli à la dinde all’arrabbiata
+665	Farfalle aux crevettes all’arrabbiata
+666	Penne aux pois chiches all’arrabbiata
+667	Rotini au tofu all’arrabbiata
+668	Linguine aux hauts de cuisse de poulet all’arrabbiata
+669	Rigatoni au poulet, sauce Alfredo allégée
+670	Orzo aux crevettes, sauce Alfredo allégée
+671	Fusilli au saumon, sauce Alfredo allégée
+672	Farfalle aux pois chiches, sauce Alfredo allégée
+673	Penne aux hauts de cuisse de poulet, sauce Alfredo allégée
+674	Spaghettis au poulet alla puttanesca
+675	Linguine aux crevettes alla puttanesca
+676	Rigatoni aux pois chiches alla puttanesca
+677	Orzo au bœuf alla puttanesca
+678	Fusilli au tofu alla puttanesca
+679	Farfalle au poulet, sauce à la vodka allégée
+680	Penne à la dinde, sauce à la vodka allégée
+681	Spaghettis aux crevettes, sauce à la vodka allégée
+682	Linguine au bœuf, sauce à la vodka allégée
+683	Rigatoni aux hauts de cuisse de poulet, sauce à la vodka allégée
+684	Orzo au poulet et poivron rouge rôti
+685	Fusilli à la dinde et poivron rouge rôti
+686	Farfalle aux crevettes et poivron rouge rôti
+687	Penne au saumon et poivron rouge rôti
+688	Spaghettis aux pois chiches et poivron rouge rôti
+689	Rotini au bœuf et poivron rouge rôti
+690	Rigatoni aux hauts de cuisse de poulet et poivron rouge rôti
+691	Orzo au poulet, épinards à l’ail et haricots blancs
+692	Fusilli à la dinde, épinards à l’ail et haricots blancs
+693	Farfalle aux crevettes, épinards à l’ail et haricots blancs
+694	Penne au saumon, épinards à l’ail et haricots blancs
+695	Spaghettis aux pois chiches, épinards à l’ail et haricots blancs

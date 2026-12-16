@@ -1,0 +1,231 @@
+0	Touche tout ce que tu as gagné et je t’en parle.
+1	Touche tout ce que tu as gagné dans le jardin de Sprig et ses zones, comme les décorations, les pierres de badge, les trophées, les plantes d’habitude, les animaux et les panneaux de sentier. Ça fait un petit rebond et te dit ce que c’est et comment tu l’as obtenu
+2	Touche-le pendant qu’il dort et il se réveille à moitié, marmonne et se rendort
+3	Touche des éléments pour les sélectionner.
+4	Touche-moi si tu as besoin d’aide !
+5	Touche-moi dans le coin, puis choisis où tu veux mon aide : coach sportif, nutritionniste, prof de méditation, guide du soin de soi ou statisticien.
+6	Touche-moi pour ajouter des choses rapidement, ou pour de l’aide. Maintiens et fais-moi glisser pour me déplacer n’importe où.
+7	Touches-en un pour voir ce qui a changé.
+8	Touche les postures ci-dessous pour les ajouter.
+9	Touche quelque chose dans le jardin et Dewey apparaît en bas pour t’en parler : ce que c’est, comment tu l’as gagné et comment ça grandit
+10	Touche des sons ci-dessous pour commencer un mélange
+11	Touche l’anneau <b>Eau</b> à tout moment pour ajouter un verre. Je te demanderai aussi de temps en temps sur l’Accueil.
+12	Touche l’anneau <b>Eau</b> pour ajouter un verre.
+13	Touche l’anneau Eau sur l’Accueil
+14	Touche l’anneau Eau sur l’Accueil.
+15	Touche la zone et obtiens un enchaînement doux qui évite de la solliciter.{x}
+16	Touche le jour où elles ont commencé dans le calendrier ci-dessous, choisis le flux, et Littlespring calcule le reste. Plus tu notes de règles, meilleures sont les prévisions.
+17	Touche le visage qui correspond à aujourd’hui.
+18	Touche le visage qui correspond à aujourd’hui. Avec le temps, je te montrerai ce qui va de pair avec tes meilleurs jours.
+19	Touche le micro et dis quelque chose comme « deux œufs, une banane et un café noir » ou « poulet halal sur salade ».
+20	Touche le 🎤 de ton clavier pour dicter à la place.
+21	Touche des choses dans le jardin
+22	Touche pour ajouter à nouveau
+23	Touche pour cocher les habitudes du jour.
+24	Touche pour noter tout le repas
+25	Touche pour parler
+26	Touche « Terminer la journée » dans le journal alimentaire
+27	Toucher « Terminer la journée » dans le journal alimentaire pendant {x} jours
+28	Touche « Montre-moi » et je te le montrerai.
+29	Touche ☆ sur n’importe quelle entrée pour l’épingler comme moment clé et lui donner un nom. Les temps forts affichent tes grands moments sous forme de frise.
+30	Touche ☆ sur n’importe quelle note, séance ou journée de gratitude pour l’épingler comme moment clé. Tes grands moments se rassemblent ici en une frise à revoir.
+31	Touche ✓ quand tu manges un repas et il est ajouté à ton journal alimentaire. Touche ×{n} pour changer les portions.
+32	Touche 🏠 sur n’importe quel article de courses, ou ajoute-les ici.
+33	Touche 👍 😐 ou 👎 après chaque exercice pour remplir ceci.
+34	Toucher Noter à côté du petit-déjeuner, du déjeuner ou du dîner sur l’Accueil ouvre maintenant Manger › Journal alimentaire avec ce repas déjà choisi dans Ajouter un aliment, prêt pour chercher, scanner ou dire ce que tu as mangé.
+35	Toucher une pierre de badge sur l’allée des badges affiche maintenant la date où tu l’as gagné.
+36	Toucher un bouton ne fait plus clignoter la page : le fondu ne se joue qu’à l’ouverture d’une page, pas à chaque changement dessus.
+37	Toucher un son de méditation en joue un court extrait, et tu peux ajouter ou retirer des sons pendant la lecture.
+38	Les touches ici sont ajoutées quand tu ouvres Littlespring
+39	Cible ({x})
+40	Cible atteinte
+41	Sachet de thé
+42	Apprends à ta sangle abdominale à protéger ton dos.
+43	Sandwich à la dinde Tejas
+44	Dis à l’app ce qu’il y a dans ton frigo et elle trouve des recettes.
+45	Dis au coach sportif « J’ai mal quelque part aujourd’hui » et il remplace seulement les mouvements du jour qui sollicitent cet endroit par des plus doux.
+46	Calme du temple
+47	Dix de faits
+48	Seins sensibles
+49	Contracte fort chaque muscle
+50	Sauce teriyaki
+51	Erreur de test depuis le panneau de débogage
+52	Nom du test
+53	Échec de la notification de test :
+54	Notification de test dans {n} s · autorisation
+55	Tester l’apparence
+56	Tester le téléphone
+57	Échec du son de test :
+58	Son de test · le son est
+59	Les tests tournent en parallèle, donc vérifier une nouvelle version est environ deux fois plus rapide.
+60	Haricots au four à la texane
+61	Le texte s’ajuste mieux en Grand et Très grand et en espagnol : plus de colonnes écrasées, de libellés coupés ou de noms d’onglets qui se chevauchent. Finitions du mode sombre pour la carte du bilan de la semaine.
+62	Taille du texte
+63	Options de taille du texte, de contraste élevé et de mouvement réduit
+64	Un texte qui tient
+65	Riz frit thaï au bœuf
+66	Riz frit thaï au poulet
+67	Riz frit thaï aux crevettes
+68	Riz frit thaï au tofu
+69	Salade thaïe aux cacahuètes
+70	Rouleaux de printemps thaïs
+71	Curry vert thaï au poulet (sans riz)
+72	Pad thaï au poulet
+73	Merci d’avoir pris un moment pour toi.
+74	Merci pour le signalement 💚
+75	Merci de suivre ton sommeil. Les bonnes nuits commencent par bien connaître tes nuits.
+76	Ce code-barres n’est pas dans la base d’aliments. Ajoute-le plutôt à la main.
+77	Cet extrait n’existe plus
+78	Ce code ne déverrouille pas les données synchronisées
+79	C’est ce délai qui explique le nom de courbatures à retardement.
+80	Ça ne ressemble pas à une sauvegarde
+81	Impossible de lire ce fichier. Essaie un fichier MP3 ou M4A.
+82	Ce fichier dépasse {n} Mo. Essaie un GIF plus court ou plus petit.
+83	Ce fichier dépasse {n} Mo. Essaie un son plus court.
+84	Ce fichier n’est pas une photo que l’app peut lire.
+85	Ce n’est pas un fichier de dossiers Littlespring
+86	Ce chiffre pour {x} ne semble pas correct
+87	Ce code n’est pas correct.
+88	Cette phrase secrète ne l’a pas ouvert. Réessaie.
+89	Cette phrase secrète ne correspond pas à celle utilisée sur ton autre appareil
+90	Ce code de récupération n’est pas correct.
+91	Ce dépôt est public. Rends-le d’abord privé (Settings → General → Danger zone → Change visibility), pour que même le fichier brouillé reste caché.
+92	C’est OK. Manger pour d’autres raisons, ça arrive à tout le monde.
+93	C’est Sprig ! Touche pour un encouragement, maintiens pour de l’aide.
+94	C’est juste de la déco. Essaie de toucher un bouton ou une carte.
+95	C’est normal, et c’est ça la pratique. Chaque fois que tu le remarques et reviens doucement, tu fais bien.
+96	Ça dépasse {n} Mo. Essaie une vidéo plus courte
+97	C’est ça.
+98	La visite est finie ! Bonne route. Les petits pas de chaque jour s’additionnent, et je grandirai juste à côté de toi. 🌱
+99	C’est ta propre carte
+100	Ton objectif de la semaine est atteint. Sprig est fier de toi !
+101	C’est ton {x} dans le {x} !
+102	C’est ta plante {x} ! Elle grandit chaque semaine où tu gardes cette habitude.
+103	C’est ton {x}, un souvenir de la fête !
+104	Le bouton + s’écarte quand tu fais défiler vers le bas, pour ne pas cacher de boutons, et revient quand tu remontes.
+105	La carte Manger dehors affiche {n} plats tant que tu ne cherches pas, pour rester rapide.
+106	Le logo Littlespring dans l’en-tête n’est plus écrasé
+107	Les National Academies comptent les boissons caféinées dans l’eau quotidienne.
+108	Le National Institute of Mental Health conseille un sommeil régulier, de l’exercice, bien manger, limiter la caféine, se détendre, remettre en question les pensées négatives et se tourner vers des personnes de confiance.
+109	Le programme simple, c’est quelques mouvements faciles par jour et une journée plus costaud par semaine, adaptés à ton niveau.
+110	Le programme simple : quelques mouvements faciles chaque jour et une journée plus costaud par semaine, adaptés à ta condition physique. Littlespring propose un niveau selon ton âge, ta taille, ton poids et tes séances récentes, et tu peux le changer à tout moment.
+111	L’onglet Sons s’appelle maintenant Sons pour dormir, avec un nouveau groupe Idéal pour dormir en haut.
+112	Les recommandations d’activité conseillent de commencer bas et d’augmenter progressivement, surtout si tu débutes ou reprends après une pause.
+113	L’alarme utilisera le son d’alarme de ton téléphone
+114	L’app vérifie aussi toute seule à chaque ouverture.
+115	L’app vérifie sur GitHub s’il y a une version plus récente. Seulement la version de l’app.
+116	L’app ne sait pas quels exercices travaillent ta zone {x}, alors elle se base sur les exercices que tu as notés 👎 ou 😐 pour elle. Touche-la quand tu notes la douleur après un exercice pour enrichir ça.
+117	Le délai de verrouillage de l’app que tu choisis s’affiche correctement après l’enregistrement
+118	L’app s’ouvre un peu plus vite : la grande bibliothèque de recettes se charge maintenant juste après l’affichage de l’Accueil.
+119	L’app s’ouvre beaucoup plus vite : tout ce dont elle a besoin se charge maintenant en un seul fichier, directement depuis ton téléphone.
+120	La fenêtre du code-barres passe maintenant au-dessus du clavier pour que tu voies ce que tu tapes.
+121	Le début
+122	La meilleure nouvelle de cette étude concerne les jours manqués.
+123	Le champ montre ce qui est enregistré sur le téléphone
+124	Le champ où tu tapes défile toujours au-dessus du clavier
+125	Le bouton de bug disparaît. Touche le numéro de version {n} fois pour le réactiver.
+126	Le signal devient le déclencheur, donc tu n’as pas à décider sur le moment.
+127	Le cycle
+128	Les jours où tu as fait tes mouvements simples
+129	Le coup de pouce du début se paie plus tard dans la nuit.
+130	Les preuves
+131	L’objectif pour perdre plus vite doit être plus bas que la limite.
+132	Le minuteur de jeûne dans Manger › Journal alimentaire peut partir de ton dernier repas et envoie une notification quand tu atteins ton objectif.
+133	Le formulaire d’avis pose maintenant quelques questions courtes pour chaque type de signalement, pour que bugs et idées soient faciles à comprendre et à corriger.
+134	La première moitié peut sembler plus profonde. La seconde est plus perturbée.
+135	Le premier scan télécharge le lecteur de texte (environ {n} Mo), ensuite il marche hors ligne. Tout reste sur ton téléphone.
+136	Les fleurs te disent bonjour !
+137	La base d’aliments est occupée. Réessaie dans une minute.
+138	Le jardin peut contenir {x}. Retires-en un d’abord.
+139	Le jardin affiche maintenant ta météo
+140	Le but n’est pas de manger seul. C’est de profiter du repas et de te sentir encore bien après.
+141	La bonne nouvelle : il n’est jamais trop tard pour commencer.
+142	Les recommandations
+143	Le slogan de l’en-tête s’écarte avec un texte plus grand pour ne pas buter contre le nom de l’app.
+144	La dernière sauvegarde automatique n’a pas été enregistrée : {x}
+145	La dernière porte sur ce qu’il faut viser, plus ou moins.
+146	Le badge des pas cumulés explique qu’il additionne chaque jour dans l’app, y compris les jours importés depuis Health Connect.
+147	La liste des nuits dans Corps › Sommeil s’adapte à ton écran, affiche une semaine à la fois avec des titres, et a ‹ › et un sélecteur de mois pour les nuits plus anciennes.
+148	La liste affiche une semaine. Touche <b>‹</b> pour la semaine d’avant, ou choisis un mois pour y aller. Chaque nuit est conservée.
+149	L’écran de chargement se joue après chaque déverrouillage
+150	Le guide du menu de la semaine commence de nouveau sur les réglages du menu.
+151	Le planificateur de repas peut remplir toute ta semaine en un geste.
+152	Le planificateur de repas remplit ta semaine et en fait une liste de courses.
+153	Le minimum
+154	Le mélange change au fil de la nuit.
+155	Le sélecteur de mois de la liste du sommeil reste sur le mois choisi.
+156	Plus le mot est précis, plus il a tendance à être utile.
+157	La carte musculaire a une vue Récupération qui montre ce qui récupère encore et ce qui est prêt à travailler aujourd’hui.
+158	Les recommandations plus récentes
+159	Le nutritionniste te demande ton objectif, ta façon de manger et tes allergies, et garde les aliments allergènes hors de ton menu de la semaine.
+160	Le nutritionniste peut planifier ta semaine avec toi : quelques questions sur ce qui compte, quels repas et à quelle fréquence tu cuisines, puis il remplit la semaine et te fait faire le tour.
+161	Le coach nutritionniste te laisse choisir plusieurs objectifs alimentaires à la fois, comme perdre du gras et prendre du muscle ensemble.
+162	Le téléphone n’a pas encore signalé le clavier.
+163	Le bouton Retour du téléphone ferme d’abord ce qui est ouvert dans un onglet et te garde dans cet onglet : fenêtres, ajout rapide, modification des aliments et du sommeil, le choix des repas, les pages de recettes, le scanner de code-barres, le calculateur de disques, les célébrations de badges, Personnaliser l’Accueil, le créateur d’enchaînements de yoga, les zones du jardin et la configuration
+164	Le planificateur équilibre tout ce qui est coché. Touche ↻ Replanifier pour appliquer les changements aux repas déjà prévus.
+165	Le lecteur reste en haut de Sons pendant que tu fais défiler, avec le volume de chaque son à portée de main. Les mélanges tout prêts défilent sur le côté.
+166	Le plus rapide : touche <b>Dis ce que tu as mangé</b> et parle, tout simplement, comme « deux œufs et une tartine ». Je trouverai les aliments.
+167	Le lecteur doit être téléchargé une fois. Ouvre l’app en ligne, puis réessaie.
+168	La recommandation
+169	Le même aliment de marques différentes est toujours gardé, tout comme les aliments qui se ressemblent mais dont les chiffres diffèrent.
+170	La balance monte du jour au lendemain alors que tu n’as rien changé ? C’est normal.
+171	La balance affiche environ {x} {x} de plus le lendemain matin quand tu as mangé près de l’heure du coucher. C’est surtout de la nourriture et de l’eau encore en toi, pas du gras.
+172	Le décor en haut de l’Accueil ne montre plus d’espace sur le bord quand les collines défilent
+173	Le réveil intelligent t’a réveillé {x} minutes plus tôt, en sommeil léger.
+174	L’étude
+175	Le sucre d’une pomme entière
+176	Le sucre du lait nature
+177	Le test de la parole
+178	Le texte d’un dossier peut aussi être gardé dans ses notes, toujours verrouillé et chiffré.
+179	L’heure de ta dernière caféine n’a pas changé ton sommeil jusqu’ici.
+180	Le jeton et la phrase secrète restent sur cet appareil. Si tu oublies la phrase secrète, la copie synchronisée ne peut pas être ouverte (tes données sur chaque appareil restent intactes).
+181	La visite prend environ une minute. Tu peux la demander à Dewey à tout moment.
+182	La courbe de tendance compte plus qu’un seul jour.
+183	Les deux codes ne correspondent pas.
+184	Les deux phrases secrètes ne correspondent pas
+185	Les envies ont disparu
+186	Les envies étaient toujours là. Les gens y cédaient simplement moins.
+187	Le bouton vocal ne clignote plus quand tu fermes la recherche
+188	Le point de la semaine contient une lettre de Sprig : une victoire, une chose que Sprig a remarquée et un objectif pour la semaine prochaine.
+189	Le point de la semaine, le bilan de la semaine, Centre › Stats et le bilan mensuel incluent maintenant ton rythme de sommeil et l’horaire de tes repas, et peuvent proposer un objectif d’horaire pour la semaine prochaine.
+190	Le widget de poids affiche maintenant ton dernier poids de l’app.
+191	La séance, c’est le signal. C’est pendant la récupération que le changement se fait.
+192	La section {x}.
+193	Le champ de recherche « Pas ça ? » (et tout champ que tu touches quand le clavier est déjà ouvert) passe au-dessus du clavier
+194	La réponse émotionnelle de leur cerveau a baissé
+195	Puis fais-en une liste de courses.
+196	Notes de thérapie et de psychiatrie
+197	Il y a un minuteur d’intervalles pour le HIIT et les temps de repos.
+198	Il n’y a pas de chiffre magique. La soif marche bien pour la plupart des gens.
+199	Ils sont exclus des listes de courses et des estimations de coût, et les menus privilégient les recettes qui les utilisent.
+200	Ce sont des tendances, pas des preuves : le sommeil, la position assise et le stress jouent aussi sur la douleur.
+201	Ces notes restent sur ton téléphone (et dans ta synchronisation chiffrée). Elles ne sont jamais sur ta carte d’ami.
+202	Ces réglages décident comment je planifie : ce qu’il faut viser (calories, protéines, budget), quels repas et à quelle fréquence tu cuisines.
+203	Concentration thêta
+204	Ondes thêta (casque)
+205	Ils ont mangé moins et n’avaient pas plus faim ensuite
+206	Ils ont mangé plus
+207	Non
+208	Ils se réparent et s’adaptent pendant la récupération
+209	Des choses à essayer
+210	Des choses à essayer avant la prochaine fois
+211	Ce que tu gardes à la maison va dans le garde-manger.
+212	La soif déguisée
+213	La soif, plus quand il fait chaud ou que tu fais du sport
+214	Cette version de l’app Android n’a pas pu enregistrer ça. Installe la dernière mise à jour (build {n}), puis réessaie.
+215	Cette sauvegarde est verrouillée
+216	Cette branche est mon coin lecture préféré.
+217	Ce navigateur bloque l’enregistrement : utilise Sauvegarde
+218	Ce navigateur ne peut pas afficher de notifications.
+219	Ce navigateur ne peut pas utiliser l’appareil photo. Colle plutôt le code.
+220	Ce navigateur ne peut pas utiliser l’appareil photo. Colle plutôt le lien.
+221	Ce navigateur ne peut pas utiliser l’appareil photo. Tape plutôt le numéro sous le code-barres.
+222	Ça compte comme une séance pour ton objectif de la semaine{x}. Ton programme reste le même pour la prochaine fois.
+223	Cet enchaînement n’a aucune posture
+224	Voici l’<b>Aide</b>. Tous les tutoriels sont ici : cherche n’importe quoi et touche <b>Montre-moi</b>, et Dewey te le montre directement.
+225	Voici l’<b>Accueil</b>. Tes anneaux et ta liste du jour sont ici : touche un anneau pour ajouter de l’eau, un repas ou une marche.
+226	Ceci est une liste de contrôle, pas un avis médical. Suis les instructions de ton médecin et de ton pharmacien.
+227	C’est un instantané. Envoies-en un nouveau quand tu veux que tes amis voient les changements.
+228	Voici mon jardin ! Tu gagnes des feuilles 🍃 en utilisant l’app. Dépense-les dans la boutique ci-dessous et les décorations poussent directement dans le décor.
+229	Voici l’image de cette section. Sprig change ce qu’il fait dans chacune !
+230	Voici ta liste de soin de soi du jour. Touche chaque élément quand tu le fais, matin ou soir.

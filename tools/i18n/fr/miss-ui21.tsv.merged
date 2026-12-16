@@ -1,0 +1,552 @@
+0	Marcher {x} pas en une seule journée
+1	Marche (par minute, jusqu’à {n} par jour)
+2	Marche pendant les {n} jours précédents
+3	Marche cette semaine
+4	Sentier de marche
+5	Les marches seront notées automatiquement
+6	Les marches que tu notes ou suis, plus les marches importées depuis Health Connect.
+7	Pompe contre le mur
+8	Chaise contre le mur
+9	Tu veux quand même une séance complète ?
+10	Tu veux de l’aide pour créer une routine de soin de soi ? Yeux, dents, peau et cheveux : de petites choses qui s’additionnent.
+11	Tu veux de l’aide pour l’alimentation ? Je vais te poser quelques questions rapides sur ta façon de manger et tes allergies, puis je te guiderai à partir de là.
+12	une colonne de date plus les pas, le poids, les heures de sommeil, la fréquence cardiaque ou la tension.
+13	par jour
+14	par jour te garde stable.
+15	un appareil
+16	une note de gratitude
+17	un shake protéiné (+{n} g) plus une boîte de thon ou {n} oz de poulet (+{n} g)
+18	par semaine
+19	un jour de séance
+20	à peu près pareil
+21	à peu près comme le pain, le fromage et la viande
+22	à peu près comme les fruits, les légumes et les soupes-bouillons
+23	à peu près comme les noix, les huiles et le chocolat
+24	à peu près comme le yaourt, le riz, les haricots et le poisson
+25	environ {x} kcal par jour
+26	ajoute un budget hebdomadaire ci-dessous
+27	ajouté à
+28	ajouté à ton garde-manger
+29	après une nuit hors de ton horaire habituel
+30	après une nuit courte
+31	après avoir bu
+32	après avoir mangé près de l’heure du coucher
+33	une heure
+34	et s’ajoute à tes minutes de marche
+35	et coche chaque série au fur et à mesure. Pas motivé ?
+36	et {x} le montre du doigt. Tu peux aussi toucher {x} dans le coin à tout moment.
+37	prairie des animaux
+38	comme avant
+39	a demandé au téléphone de vibrer
+40	fréquence cardiaque moyenne (bpm)
+41	moy. sur {n}
+42	moy. {x} / {n}
+43	moy. {x} verres
+44	moy. {x} h
+45	jeunes pousses
+46	dos biceps
+47	de retour à l’écran
+48	dos épaules
+49	chemin des badges
+50	levure chimique
+51	poivron
+52	meilleure série
+53	mesure de tension
+54	mesures de tension
+55	à aborder la prochaine fois
+56	importe les pas, le poids, le sommeil et la fréquence cardiaque depuis ta montre ou d’autres applis
+57	renforce tout ton corps
+58	d’ici {x}
+59	fais le point sur ton humeur
+60	encouragé : {x}
+61	pectoraux épaules
+62	pectoraux triceps
+63	cuisse de poulet
+64	cuisses de poulet
+65	piment en poudre
+66	spray de cuisson
+67	jours de série 🙏
+68	jours de pas
+69	bois un peu d’eau
+70	haltères ou poids du corps
+71	ex. Prise de sang, bilan annuel
+72	ex. Poulet et riz
+73	ex. Premier {n} km, Nouveau travail, Déménagement à New York
+74	ex. Tisane au lieu du café
+75	ex. Coude gauche, mâchoire
+76	ex. Kinésithérapie
+77	ex. Potassium
+78	ex. Aviron, danse, jardinage
+79	ex. Prendre ses vitamines, Noter le déjeuner, S’étirer
+80	ex. Vitamine D
+81	ex. poulet, riz, épinards
+82	ex. mmol/L
+83	ex. champignons, saumon, poulet
+84	ex. j’ai mal au genou dans les escaliers
+85	ex. huile d’olive, œufs, épices
+86	ex. poids, code-barres, synchronisation
+87	ex. {n} UI
+88	densité énergétique
+89	objectif d’événement atteint
+90	tous les jours
+91	tous les {n} jours
+92	tout ce qui est enregistré est verrouillé avec une clé dans le matériel sécurisé du téléphone
+93	technique d’exercice
+94	expérience terminée
+95	place du festival
+96	mesclun
+97	import de fichier
+98	caser une séance cette semaine
+99	tient en {n} minutes
+100	rentre dans mes calories restantes du jour
+101	à manger à proximité
+102	pour des journées plus calmes et un meilleur sommeil
+103	pour le mode débogage
+104	pour perdre plus vite
+105	pour cette quantité
+106	ami ajouté
+107	grâce au sport
+108	de {x}
+109	depuis {x} ticket de caisse
+110	depuis {x} tickets de caisse
+111	depuis {x} ticket{x} de caisse
+112	g de glucides
+113	g de protéines
+114	ail en poudre
+115	laisse tout reposer un jour
+116	verres aujourd’hui
+117	yaourt grec
+118	yaourt grec
+119	haricot vert
+120	oignons verts
+121	poulet haché
+122	grandis à mesure que tu es présent, avec Dewey pour te faire visiter
+123	h plus tôt
+124	une demi-heure
+125	a quatre boutons que tu choisis.
+126	fréquence cardiaque
+127	cardiofréquencemètre
+128	atteins ton objectif d’eau
+129	thé chaud, nature
+130	comment ça compte
+131	avait mal avant
+132	appli sur l’écran d’accueil de l’iPhone
+133	idée correspond
+134	idées correspondent
+135	en arrière-plan
+136	en arrière-plan, sans ouvrir l’appli
+137	dans le sélecteur de fichiers pour qu’elle ne soit pas sur ton téléphone. Seule ta phrase secrète peut l’ouvrir, donc même Google ne peut pas la lire.
+138	dans la semaine avant tes règles
+139	est doux pour ton dos
+140	est maintenant ton programme
+141	est assez court pour tenir dans n’importe quelle journée
+142	est trop gros
+143	assaisonnement à l’italienne
+144	à l’instant
+145	kcal / portion
+146	kcal par jour
+147	kcal par
+148	kcal au total
+149	garde ta fréquence cardiaque élevée sans impact fort
+150	garde ta colonne soutenue à chaque mouvement
+151	grand ({n} g)
+152	grand bol
+153	la nuit dernière
+154	les {n} derniers jours
+155	les {n} dernières semaines
+156	moins de marche
+157	liste sur l’Accueil te guide à travers tout. Et si jamais tu te perds,
+158	verrouiller tout de suite
+159	note l’eau, les repas et les marches sans ouvrir l’appli
+160	note ce que tu manges
+161	noté ·
+162	noté 🌱
+163	note l’eau, les habitudes, l’humeur, le poids et les notes de repas directement sur ton écran d’accueil. La
+164	bas du dos
+165	bas du dos
+166	humeur plus basse après les longues nuits
+167	bol moyen
+168	min plus tôt
+169	fréquence cardiaque min. (bpm)
+170	min notées
+171	min de méditation notées 🧘
+172	manqué
+173	salade mélangée
+174	toucher encore
+175	déplacé dans ton garde-manger
+176	nuits de sommeil
+177	nuits de sommeil notées
+178	pas d’audio
+179	aucune entrée
+180	pas de séance
+181	non autorisé
+182	non disponible
+183	pas encore vérifié
+184	pas encore lancé
+185	pas encore commencé
+186	non pris en charge
+187	non pris en charge ici
+188	pas encore
+189	de sommeil
+190	de pas
+191	sur {n}
+192	sur {x} · {x}
+193	sur {x} ✓
+194	huile d’olive
+195	sur GitHub (privé, chiffré). Les changements se synchronisent quelques secondes après les avoir faits, et quand tu ouvres ou quittes l’appli.
+196	le jour {x}
+197	le dernier jour
+198	sur cet appareil
+199	en semaine
+200	le week-end
+201	le {x} {x}
+202	une fois par jour, sans que tu aies rien à faire
+203	seulement si tu es en retard
+204	ouvre Littlespring → Moi → Synchronisation →
+205	ouvre le lien, touche le bouton Partager puis
+206	ouvre le lien, touche ⋮ puis
+207	jus d’orange
+208	autre moyen d’accès. Note-la et garde-la en lieu sûr, loin de ton téléphone.
+209	au-dessus du budget, l’option la moins chère
+210	au-dessus de ta limite
+211	sur {x} jours. Ce total est ce que comptent les badges de pas à vie.
+212	article du garde-manger
+213	beurre de cacahuète
+214	par portion
+215	par côté
+216	invites copiées
+217	protéines inconnues
+218	atteindre {n} lb d’ici mars {n}
+219	reconnaissance du texte
+220	retiré de tes zones
+221	en ce moment
+222	mélange de salade
+223	sel et poivre
+224	œuf brouillé
+225	œufs brouillés
+226	fixe un objectif de calories
+227	fixe un objectif de protéines
+228	fixe des objectifs de glucides ou de lipides
+229	épaules triceps
+230	épaules triceps gainage
+231	depuis mon dernier repas
+232	passé aujourd’hui
+233	sons pour dormir
+234	respiration lente, jusqu’au bout.
+235	petit bol
+236	pour que ces rappels puissent te parvenir.
+237	sauce soja
+238	mesclun de printemps
+239	prairie étoilée
+240	commencé pour aujourd’hui
+241	commencé : {x}
+242	nombre de pas
+243	remplacé par
+244	remplacé
+245	touche-moi dans le coin
+246	qui s’adaptent quand quelque chose fait mal
+247	qui respectent tes calories, utilisent les restes et gardent les courses bon marché
+248	la veille
+249	le téléphone les programme même quand l’appli est fermée, sans les afficher sur l’écran de verrouillage
+250	le réglage par défaut du téléphone
+251	les dossiers se verrouillent quand même et restent chiffrés ici
+252	pareil
+253	choses que tu peux ressentir, comme tes pieds sur le sol.
+254	choses que tu peux entendre.
+255	choses que tu peux voir.
+256	choses que tu peux sentir.
+257	heure du repas
+258	pour remplacer un exercice, ou utilise les flèches pour réordonner.
+259	terrain d’entraînement
+260	triceps épaules
+261	essaie ça
+262	sous ta limite de calories
+263	moins de {n} h
+264	moins de {n} heures
+265	moins de {n} min
+266	jusqu’au {x}
+267	haut du dos
+268	te réveille en sommeil léger, avec des extraits de ronflements, ton propre son d’alarme, une montée douce ou le vibreur seul
+269	sentier de marche
+270	puits
+271	navigateur web
+272	bon retour
+273	quand il
+274	avec des données
+275	avec des points hebdomadaires et des ajustements de calories
+276	avec tes objectifs
+277	avec {x} photo
+278	avec {x} photos
+279	à moins de {n} minutes des deux
+280	réveillé {x}×
+281	fait travailler les grands muscles, ce qui brûle le plus
+282	fait travailler tes
+283	tu n’as pas à le porter seul. Parles-en à quelqu’un de confiance, ou aux États-Unis appelle ou envoie un SMS au {n} à tout moment.
+284	ta journée
+285	ton programme
+286	ta séance
+287	ton-nom/littlespring-sync
+288	étang zen
+289	Assortiment de {n} viandes
+290	De {n} h à minuit
+291	{n} ailes de poulet Buffalo
+292	Seau de {n} morceaux de poulet frit classique
+293	{n} morceaux viande brune
+294	{n} morceaux mixtes
+295	Seau de {n} morceaux de poulet frit épicé façon Nashville
+296	{n} ailes soja et ail
+297	{n} ailes BBQ sriracha
+298	{n} morceaux viande blanche
+299	{n} ailes de poulet
+300	{n} ajouté(s) depuis ton écran d’accueil
+301	{n} journée complète
+302	{n} semaine soin du dos
+303	Club des {n}
+304	{n} tasse
+305	{n} tasses de riz blanc (cuit)
+306	{n} tasses de pousses d’épinards
+307	{n} jours
+308	{n} jours à ton objectif d’eau
+309	{n} jours de repas notés
+310	{n} jours ou plus
+311	{n} bonnes nuits
+312	{n} bonnes nuits ({n} heures et +)
+313	{n} bonnes nuits de sommeil d’affilée
+314	{n} h ou plus
+315	{n} heure
+316	{n} heures
+317	{n} h
+318	{n}, c’est à peine perceptible, {n}, tu ne penses qu’à ça.
+319	{n} grand
+320	{n} feuille pour chaque tranche de {n} XP. Des décorations de saison poussent quand tu termines des objectifs d’événement, et des souvenirs de fête quand tu viens le jour même.
+321	{n} séances de méditation
+322	{n} miles parcourus
+323	{n} miles parcourus !
+324	{n} miles parcourus, un marathon entier
+325	{n} miles parcourus, la longueur de Manhattan
+326	{n} min ou plus
+327	{n} min : marche sur place, cercles de bras, puis {n} levers de chaise lents depuis le banc.
+328	{n} minute
+329	{n} minutes
+330	{n} minutes de lumière du jour
+331	{n} minutes de yoga au bureau une fois par jour
+332	{n} minutes de yoga au bureau ? Faisons-le ensemble.
+333	{n} minutes dehors chaque jour
+334	{n} mois avant
+335	{n} mois
+336	{n} nouvelles images de badges et {n} nouveaux emoji personnalisés.
+337	{n} nuits de sommeil notées
+338	{n} nuits selon ton horaire
+339	{n} verres sur {m}
+340	{n} pas sur {m}
+341	{n} ou plus ({n}+ c’est l’idéal)
+342	Bouteille de {n} oz
+343	Canette de {n} oz
+344	Sachet de {n} oz
+345	{n} oz, noir
+346	{n} oz, lait entier
+347	{n} portion
+348	{n} secondes
+349	{n} portion
+350	{n} pas par jour
+351	{n} à {n}
+352	De {n} h à {n} h
+353	{n} à {n} jours
+354	{n} à {n} h
+355	{n} semaine avant
+356	{n} semaines avant
+357	{n} séance par semaine, {n} séries chacune, poids légers.
+358	{n} séances
+359	{n} séances par semaine avec un jour de repos entre, {n} séries chacune.
+360	{n} séances par semaine, en alternant Corps entier A et B.
+361	{n} séances d’ici février {n}
+362	{n} × Banane ({n} moyenne)
+363	Lait à {n} %
+364	{n} heures de sommeil et +
+365	{n} heures et + placent une étoile dans la prairie de Sprig.
+366	{n} min de marche et +
+367	{n} nœuds à l’ail
+368	Moyenne sur {n} jours
+369	Moyenne sur {n} jours {x} {x}.
+370	Moyenne sur {n} jours :
+371	Moyenne sur {n} jours : <b>{x}</b>{x}
+372	Panneau des {n} miles
+373	Respiration {n}-{n}-{n}
+374	{n} h 30
+375	{n} à {n} séries
+376	{x} / {x} XP jusqu’au niveau {x}
+377	{x} / {x} verres
+378	{x} <b>{x} kcal</b> par jour te garde stable.
+379	{x} Chaque objectif fait pousser une décoration {x} dans le Jardin de Sprig. Termine les quatre pour un badge, 🍃 {n} feuilles et un stand de festival décoré.
+380	{x} Termine les quatre pour la décoration {x}, un badge et 🍃 {n} feuilles.
+381	{x} Événement de saison · {x} jour restant
+382	{x} Événement de saison · {x} jours restants
+383	{x} Événement de saison · {x} jour{x} restant(s)
+384	{x} Touche pour parler
+385	{x} Réessayer
+386	{x} ajouté comme ami
+387	{x} ajouté à ton journal alimentaire
+388	{x} encore. Dewey se demande :
+389	{x} journées complètes
+390	{x} et Sprig t’ont manqué. Prêt à grandir un peu aujourd’hui ?
+391	{x} semaines soin du dos
+392	Badge {x}
+393	Stand {x}
+394	{x} séances de calme
+395	{x} défis
+396	Graphique {x}
+397	{x} points cette semaine. Tu te connais un peu mieux à chaque fois.
+398	{x} bilans
+399	{x} retours
+400	{x} jour
+401	{x} jour où tu as bougé, noté tes repas, atteint ton objectif d’eau et pris un moment de pleine conscience
+402	{x} jour ▾
+403	{x} jours
+404	{x} jours à ton objectif d’eau. Le bassin se remplit tous les {n} jours.
+405	{x} jours terminés
+406	{x} jours d’affilée à noter tes repas. Continue comme ça !
+407	{x} jours de repas notés. Des arbres sont plantés à {n} {n} {n} et {n} jours, et grandissent à mesure que tu continues à noter. Des fruits apparaissent les semaines où tu atteins ton objectif de protéines.
+408	{x} jours de repas planifiés
+409	{x} jours où tu as bougé, noté tes repas, atteint ton objectif d’eau et pris un moment de pleine conscience
+410	{x} jours ▾
+411	{x} jour{x}
+412	Démonstration {x}
+413	{x} aliments différents
+414	{x} routines différentes
+415	{x} fait
+416	{x} doses prises
+417	{x} depuis {x} ticket de caisse
+418	{x} depuis {x} tickets de caisse
+419	{x} depuis {x} ticket{x} de caisse
+420	{x} g de protéines
+421	{x} g/jour
+422	{x} verres d’eau
+423	{x} notes de gratitude
+424	{x} habitudes cochées
+425	L’aide {x} est désactivée
+426	{x} heure
+427	{x} heures
+428	{x} est de retour en haut à droite
+429	{x} est maintenant ton programme
+430	{x} est en visite
+431	{x} article · {x} kcal
+432	{x} articles · {x} kcal
+433	{x} entrées de journal
+434	{x} kcal restantes aujourd’hui. ✓ veut dire que ça rentre.
+435	Limite de {x} kcal{x}{x}
+436	{x} kcal · {x} g de protéines
+437	{x} kcal · {x} g de protéines · {x} g de glucides
+438	{x} kcal · {x}p · {x}g · {x}l g
+439	{x} kcal/jour
+440	Souvenir {x} : tu es venu le jour de la fête
+441	{x} restant aujourd’hui.
+442	{x} minutes de méditation
+443	{x} min avant
+444	{x} min de marche
+445	{x} min · {x} kcal · {x} g de protéines{x} · ~{x} par portion
+446	{x} points d’humeur
+447	Encore {x} séance avant ton prochain plaisir
+448	Encore {x} séances avant ton prochain plaisir
+449	Encore {x} séance{x} avant ton prochain plaisir
+450	{x} nuit de sommeil notée
+451	{x} nuits de sommeil notées
+452	{x} nuits de {n} heures et +
+453	{x} pas fait
+454	{x} notes
+455	{x} d’entre elles ont suivi une nuit courte, donc tu rattrapais peut-être ton sommeil.
+456	{x} de ces {x} longues nuits ont commencé ou fini une heure ou plus en dehors de tes horaires habituels, ce qui peut te laisser groggy.
+457	{x} sur {n}
+458	{x} jours sur {n} cette semaine. Le plus gros point est ta plus grosse journée.
+459	{x} sur {x}
+460	{x} jours sur {x}
+461	{x} nuits sur {x}
+462	{x} nuits sur {x} à tes horaires habituels
+463	{x} séances sur {x} cette semaine
+464	{x} dans le temps
+465	{x} au-dessus de ta limite
+466	{x} recettes perso
+467	{x} par côté
+468	{x} records personnels
+469	{x} recettes
+470	{x} rappel enregistré. Ouvre le fichier pour les ajouter à ton agenda.
+471	{x} rappels par semaine
+472	{x} rappels enregistrés. Ouvre le fichier pour les ajouter à ton agenda.
+473	{x} rappels programmés : médicaments, routine du soir, pauses pour bouger et jours de séance, d’après tes réglages dans Soins et Habitudes. Ils se mettent à jour quand tu changes ces réglages.
+474	{x} plats de restaurant
+475	{x} s
+476	{x} sélectionné(s)
+477	{x} t’a envoyé un encouragement : {x}
+478	{x} portion
+479	{x} portions
+480	{x} portion{x}
+481	{x} séries
+482	{x} bouclier
+483	{x} boucliers
+484	{x} bouclier{x}
+485	{x} est apparu {x} jours sur {x} quand la pression atmosphérique a baissé, contre {x} sur {x} les autres jours.
+486	{x} est apparu {x} jours sur {x} {x}, contre {x} sur {x} les autres jours.
+487	{x} pas additionnés sur tous les jours dans l’appli (y compris les jours importés depuis Health Connect)
+488	{x} pas en une journée
+489	{x} pas jusqu’ici aujourd’hui. Une marche de {n} minutes ajoute environ {n}
+490	{x} symptômes notés
+491	{x} cette semaine{x}
+492	{x} fois
+493	{x} aujourd’hui
+494	{x} pas au total
+495	Trophée {x}
+496	{x} signes vitaux
+497	Volume {x}
+498	{x} mesures du tour de taille
+499	{x} minutes de marche
+500	{x} marches
+501	{x} marches cette semaine. Chaque pas compte !
+502	{x} semaine d’affilée dans l’objectif
+503	{x} semaine dans l’objectif · {x} jour d’affilée
+504	{x} séances le week-end
+505	{x} semaines d’affilée dans l’objectif
+506	{x} semaines dans l’objectif · {x} jours d’affilée
+507	{x} pesées
+508	{x} pesées ce mois-ci. Ta tendance devient plus claire.
+509	{x} pèse ({x})
+510	{x} minutes de séance
+511	{x} séance ce mois-ci
+512	{x} séance cette semaine
+513	Encore {x} séance
+514	Encore {x} séance. Même une courte, ça compte !
+515	{x} séance. Tu en as fait {x}.
+516	{x} séances
+517	{x} séances après {n} h
+518	{x} séances avant {n} h
+519	{x} séances ce mois-ci
+520	{x} séances cette semaine
+521	{x} séances cette semaine. Tu es lancé !
+522	Encore {x} séances
+523	Encore {x} séances. Même une courte, ça compte !
+524	{x} séances · {x} jours de repas · {x} notes
+525	{x} séances. Tu en as fait {x}.
+526	{x} séance{x} ce mois-ci
+527	{x} séance{x}. Tu en as fait {x}.
+528	{x} enchaînements de yoga
+529	{x} {x} ajouté au Jardin de Sprig
+530	{x} {x} sur chaque page
+531	{x} {x} en {x} jours
+532	{x} · Leçon {x} sur {x}
+533	{x} · pour {x} portion · {x} min
+534	{x} · pour {x} portions · {x} min
+535	{x} · pour {x} portion{x} · {x} min
+536	{x} · posture {x} sur {x}
+537	{x} · {x} XP au total
+538	{x} · {x} en tout
+539	{x} · {x} min · {x} pas · {x}{x} · ~{x} kcal
+540	{x} · {x} sur {x}
+541	{x} × {x} · {x} kcal · {x} g de protéines
+542	{x} % de la nuit était calme
+543	{x} % du chemin parcouru, maintenant autour de {x} {x}.
+544	{x} % du chemin vers ton objectif
+545	{x} % pris, {n} derniers jours
+546	{x}, touche pour l’ajout rapide et l’aide
+547	{x}. Une journée douce te conviendrait peut-être mieux : du yoga doux ou une marche facile, ça compte quand même.
+548	{x}. Quelque chose de bien aujourd’hui
+549	{x} : la dernière fois
+550	{x} : prochain rendez-vous
+551	{x} : sur {x} % de ces jours ({x} sur {x}), {x}× ta normale.

@@ -1,0 +1,481 @@
+287	Kalorien
+288	Verbrannte Kalorien nach Aktivität: {x}
+289	Kalorien nach Makros: {x}
+290	Kalorien nach Mahlzeit: {x}
+291	Kalorien, Protein, Kohlenhydrate (netto), Zucker, Fett und Kosten sind Schätzungen pro Portion. Budget heißt etwa 3 $ oder weniger.
+292	Kalorien, Protein, Kohlenhydrate (netto), Zucker, Fett und Kosten sind Schätzungen pro Portion. Budget heißt etwa {n} $ oder weniger.
+293	Kalorien: {n}/{n}
+294	Waden
+295	Waden: {n} Sätze
+296	Waden: {n} Sätze
+297	Lagerfeuer
+298	Abbrechen
+299	Diesen Rekord streichen
+300	Kohlenhydrate
+301	Karte von vor weniger als einer Stunde.
+302	Karte von vor {n} Tagen.
+303	Karte von vor {n} Stunden.
+304	Kardinäle
+305	Pflege
+306	Iss dein gewohntes Abendessen
+307	Katze-Kuh
+308	Mitte
+309	Hundert
+310	Herausforderer
+311	Challenges
+312	Challenges {n}/{n}
+313	Chana Masala mit Reis
+314	Meine Stufe ändern
+315	Ziele ändern
+316	Schau bei einem Lebensmittel auf „Kalorien pro Gramm“, um es selbst zu sehen.
+317	Prüfen und hinzufügen
+318	Hak insgesamt {n}-mal Gewohnheiten ab
+319	Hak {x} Gewohnheiten ab
+320	Schau dir unter Körper deine aktiven Minuten pro Woche an. Was bräuchte es, um diese Woche 10 Minuten mehr zu schaffen?
+321	Check-in
+322	Neue Prüfung in {n}:{n}. Mach erst mal etwas anderes.
+323	Cheerleader
+324	Käse
+325	Käse-Quesadilla
+326	Cheeseburger mit Pommes
+327	Brust
+328	Brust (cm)
+329	Brust (in)
+330	Brust: {n} Sätze
+331	Brust: {n} Sätze
+332	Hähnchen
+333	Hähnchen-Tacos ({n})
+334	Schüttelfrost
+335	Chinesisch
+336	Cholesterin, HbA1c, Vitamin D und mehr, mit Verlaufsdiagrammen.
+337	Wähl einen Code
+338	Wähl eine Passphrase (8+ Zeichen)
+339	Wähl eine Passphrase unter <b>Backups sperren</b>. Ab dann ist jede Backup-Datei verschlüsselt, und beim Wiederherstellen wird nach der Passphrase gefragt.
+340	Wähl eine Passphrase unter „Backups sperren“. Ab dann ist jede Backup-Datei verschlüsselt, und beim Wiederherstellen wird nach der Passphrase gefragt.
+341	Wähle, welche Karten auf Start erscheinen.
+342	Auswählen…
+343	Muschel
+344	Löschen
+345	Klettern
+346	Schließen
+347	Cobb Salad
+348	Code
+349	Wie am Handy
+350	Sammler
+351	Comeback
+352	Wohlfühlessen
+353	Engagiert
+354	Kompaktes Layout auf großen Bildschirmen: „Heute“ als Kacheln, Formulare und große Tasten auf angenehmer Breite. Es ist standardmäßig an und lässt sich an derselben Stelle ausschalten.
+355	Kompaktes Layout zeigt „Heute“ als Kacheln und hält Formulare und große Tasten auf angenehmer Breite. Nimm den Haken raus für das geräumigere Layout.
+356	Verstopfung
+357	Zufrieden
+358	Weiter
+359	Kochen
+360	{n} Artikel kopiert
+361	{n} Artikel kopiert
+362	Kopieren
+363	Stattdessen kopieren
+364	Mein Feedback kopieren
+365	Rumpf
+366	Rumpf: {n} Sätze
+367	Rumpf: {n} Sätze
+368	Ecke
+369	Ecke · Herbstevent
+370	Ecke · St. Patrick’s Day
+371	Ecke · Winterevent
+372	Ecke · Winterfeiertage
+373	Füllhorn
+374	Veranda · Halloween
+375	Veranda · Sommerevent
+376	Veranda · Dein Geburtstag
+377	Husten
+378	Die Notizen konnten nicht gespeichert werden
+379	Countdown
+380	Jede Kalorie zählen
+381	Gemütlich
+382	Cracker
+383	Krämpfe
+384	Heißhunger
+385	Heißhunger kommt und geht wie Wellen.
+386	Erstellen
+387	Erstelle dein eigenes Rezept
+388	Erstelle {x} Rezepte
+389	Neugierig
+390	Aktueller Plan · neu laden
+391	Zyklus
+392	Zyklus-Tracking ist aus. Deine Zyklusdaten bleiben erhalten; schalte es unter Ich wieder ein.
+393	Täglich
+394	Täglich in Bewegung
+395	Tägliches Wetter der letzten {n} Monate, genutzt in Zusammenhänge · noch nichts
+396	Laktosefrei
+397	Dunkel
+398	Gestrichelte Linie: übliches Ziel, {x}.
+399	Datum
+400	Tag
+401	Tag {n} von {n}
+402	Tage am Stück mit Training, Yoga oder einem erfassten Spaziergang.
+403	Tage mit Symptomen (%)
+404	Tage mit {n}+ Minuten draußen gehen mit besserer Stimmung einher ({n} ggü. {n}).
+405	Tage, an denen du dein Schrittziel schaffst, gehen mit besserer Stimmung einher ({n} ggü. {n}).
+406	Tage mit Bewegung diese Woche: {n} von {n}
+407	Liebe/r {x},
+408	Debug-Modus zum Testen: Tippe 7-mal auf die Versionsnummer unter Ich → Info. Eine 🐞-Taste zeigt Handy- und App-Details, ein Protokoll von Fehlern und Seitenwechseln sowie Tools: Debug-Bericht kopieren oder teilen, neueste Version holen, Ton, Vibration und Benachrichtigungen testen und so tun, als wärst du ein iPhone.
+409	Tieferer Schlaf die ganze Nacht
+410	Standard
+411	Muskelkater (DOMS) baut sich meist im Lauf des ersten Tages auf und erreicht 24 bis 72 Stunden nach dem Training seinen Höhepunkt. Am häufigsten tritt er nach neuen oder ungewohnten Übungen auf und nach langsamem Absenken von Gewichten.
+412	Löschen
+413	Dessert
+414	Dewey ist wieder oben rechts
+415	Dewey mit Pflegesachen
+416	Deweys Auftritt
+417	Deweys Essensplanung beginnt immer bei der ersten Frage, und „Zurück“ ist jetzt links.
+418	Deweys Einblend-Animation nutzt jetzt seine echten Farben, sodass er nicht mehr die Farbe wechselt, wenn er sich auf sein Blatt setzt.
+419	Deweys tägliche Lektionen
+420	Deweys Laborbuch · noch nichts
+421	Deweys Lektion · {n} Min.
+422	Deweys Lektion · {x} · {n} von {n}
+423	Deweys Rundgang · {n} von {n}
+424	Diamant
+425	Durchfall
+426	Warst du dort? {x}
+427	Ernährung
+428	Abendessen
+429	Entdeckung
+430	Entdeckungsblume
+431	Ausblenden
+432	Abgelenkt
+433	Schwindel
+434	Mach 3 Trainings
+435	Mach sie ein- oder zweimal durch und häng dann ein paar Minuten Gehen oder Marschieren an, um auf etwa {n} Minuten zu kommen. Jede Menge zählt.
+436	Mach {n} Training
+437	Mach {x} verschiedene Routinen
+438	Zählt ein 5-minütiger Spaziergang zu deinen Wochenminuten?
+439	Viele Gewohnheiten auf einmal
+440	Fertig
+441	Für heute erledigt. Morgen gibt es eine neue Lektion. ({n} von {n} gelesen)
+442	Heute erledigt. Gut gemacht!
+443	Fertig! Gut gemacht.
+444	Fertig.
+445	Nicht erfassen
+446	Eingenommene Dosen
+447	Runter
+448	{n} lb weniger
+449	{x} weniger seit deinem ersten Ergebnis ({x}).
+450	Herunterladen
+451	Platzregen
+452	Wisch zur Seite, um dich umzusehen, und tippe auf Dinge, um zu sehen, was sie sind. Look: Winter (folgt der Jahreszeit und den Feiertagen).
+453	Zieh deine Dateien ins GitHub-Formular und tippe dann auf Submit 💚
+454	Ausgelaugt
+455	Trink ein Glas Wasser
+456	Trink ein Glas Wasser und prüf noch mal
+457	Getränke
+458	Getränke haben deinen Schlaf bisher nicht verkürzt.
+459	Entenküken
+460	Heute fällig: {x}
+461	Dumpfer Muskelschmerz, der nach 2 Tagen nachlässt
+462	Kurzhanteln
+463	Ohrenschmerzen
+464	Frühere Notizen ({n})
+465	Verdiene 3 Abzeichen
+466	Verdiene dein erstes Abzeichen
+467	Verdient
+468	Essen
+469	So viel wie möglich essen, weil der Tag eh „frei“ ist
+470	Gar nichts essen, damit du es nicht übertreibst
+471	Den größten Snack essen, den du finden kannst
+472	Essen → Ernährungstagebuch, unter „Heutiges Essen“: Restaurants und Ketten durchsuchen.
+473	Essen
+474	Langsames Essen gibt diesen Signalen Zeit anzukommen, sodass du mit weniger satt wirst.
+475	Mit anderen essen
+476	Bearbeiten
+477	Rekord bearbeiten
+478	Bagel mit Ei und Käse
+479	Eier
+480	Eier, griechischer Joghurt, Fisch, Hähnchen, Tofu, Bohnen und Linsen. Eine Tasse gekochte Linsen hat etwa 18 Gramm.
+481	Egal
+482	Crosstrainer
+483	Stattdessen privat per E-Mail senden
+484	Emotionaler Hunger kommt plötzlich, will ein ganz bestimmtes Essen und kommt oft mit einem Gefühl: Langeweile, Stress, Müdigkeit.
+485	Leer
+486	Aufmunternde Nachrichten sind an
+487	Aufmunternde Nachrichten von Sprig, wenn du etwas einträgst (Gewicht, Essen, Trainings und mehr)
+488	Aufmunternde Nachrichten haben jetzt drei Optionen unter Ich › Einstellungen › Aussehen und Layout: Alle, Ein paar am Tag oder Aus. „Ein paar am Tag“ ist der neue Standard: höchstens 3 Nachrichten am Tag, eine pro Art von Eintrag, und die letzte ist für echten Fortschritt reserviert, etwa eine Serie oder dein erreichtes Wochenziel.
+489	Verschlüsselte Kopie gespeichert
+490	Wird verschlüsselt…
+491	Beendet
+492	Energie
+493	Energie: im Schnitt {n} von {n}
+494	Lieblingsessen langsam genießen und sich auf die Leute konzentrieren
+495	Genieß das Essen, das du am liebsten magst, iss langsamer und konzentrier dich auf die Leute.
+496	Achtsam genießen schlägt beide Extreme.
+497	Gib ein, wann du zuletzt dort warst. Die App rechnet aus, wann du wieder dran bist.
+498	Geschätztes {n}-Wiederholungs-Maximum: das meiste, was du wahrscheinlich einmal heben könntest, berechnet aus deinem besten Satz jeder Einheit. Du musst es nie testen.
+499	Abend
+500	Schon mal gehört, dass eine Gewohnheit 21 Tage braucht? Schauen wir, was die Forschung wirklich herausgefunden hat.
+501	Alle
+502	Alle 2 Tage
+503	Alle 2 Monate
+504	Alle 2 Wochen
+505	Alle 3 Tage (Meal Prep)
+506	Alle 3 Monate
+507	Alle 3 Wochen
+508	Alle 4 Wochen
+509	Alle 6 Monate
+510	Jedes Littlespring-Update, das neueste zuerst. Du hast Version {n}.
+511	Jeden Tag von {n}
+512	Jede Erinnerung hat jetzt eine 🔁 Wiederholen-Einstellung: täglich, wöchentlich, monatlich oder jährlich, alle 1 bis 30 Tage, 1 bis 12 Wochen, 1 bis 24 Monate oder 1 bis 10 Jahre.
+513	Jeden einzelnen Tag
+514	Jedes Training, jeder Satz und jede Notiz · noch nichts
+515	Jedes Training, jeder Satz und jede Notiz · {n} Eintrag
+516	Jedes Training, jeder Satz und jede Notiz · {n} Einträge
+517	Alle {n} Tage
+518	Für alle {n} Wochen, in denen du dein Ziel schaffst, bekommst du einen Schild (du kannst {n} haben). Wenn du eine Woche verpasst, weil du krank, unterwegs oder einfach beschäftigt bist, wird automatisch ein Schild eingesetzt und deine Serie läuft weiter.
+519	Für alle {n} Wochen, in denen du dein Ziel schaffst, bekommst du einen Schild (du kannst {n} haben). Wenn du eine Woche verpasst, weil du krank, unterwegs oder einfach beschäftigt bist, wird automatisch ein Schild eingesetzt und deine Serie läuft weiter. Nächster Schild nach {n} Wochen im Ziel.
+520	Alle {x} Monate
+521	Alle {x} Wochen
+522	Alltag
+523	Jeder rutscht mal aus; was kann ich daraus lernen?
+524	Alles
+525	Alles andere funktioniert gleich. Ein paar Dinge sind wegen Apples Einschränkungen für Web-Apps anders:
+526	Alles, was du gegessen hast, mit Nährwerten
+527	Alles, was du gegessen hast, mit Nährwerten · noch nichts
+528	Alles, was du gegessen hast, mit Nährwerten · {n} Eintrag
+529	Alles, was du gegessen hast, mit Nährwerten · {n} Einträge
+530	Alles · Frühstück, Mittagessen, Abendessen, Snack
+531	Genau 10 Stunden
+532	Genau 7
+533	Genau 8 Gläser, egal was ist
+534	Aufgeregt
+535	Bewegung
+536	Übungen
+537	Erschöpft
+538	Erwartet
+539	Heute erwartet
+540	Experiment gestartet. Tag {n} von {n}.
+541	Experimente
+542	Entdecker
+543	Exportieren
+544	Auge
+545	Augen
+546	Falafel-Wrap
+547	Nüchternblutzucker (mg/dL)
+548	Fett
+549	Fette
+550	Favoriten
+551	Mehr Hunger haben und Lust auf Snacks bekommen
+552	Weniger Hunger haben
+553	Weiblich
+554	Zaun
+555	Zaun · Unabhängigkeitstag
+556	Ferritin (Eisenspeicher) (ng/mL)
+557	Fieber
+558	Ballaststoffe
+559	Fünfzig
+560	Dateien
+561	Filter
+562	Suchen
+563	{x} Essen in der Nähe finden
+564	{x} in der Nähe finden
+565	Abschließen
+566	Schließ ein Ziel im Herbstevent ab
+567	Schließ ein Ziel im Frühlingsevent ab
+568	Schließ ein Ziel im Sommerevent ab
+569	Schließ ein Ziel im Winterevent ab
+570	Schließ deinen Tag im Ernährungstagebuch ab
+571	Schließ insgesamt {n} Meditations- oder Atemeinheiten ab
+572	Schließ insgesamt {n} Sätze ab
+573	Schließ {n} Woche des Rückenprogramms ab
+574	Schließ {n} Woche des Rückenprogramms ab
+575	Schließ {n} Wochen des Rückenprogramms ab
+576	Schließ {n} Wochen des Rückenprogramms ab
+577	Schließ insgesamt {n} Trainings ab
+578	Schließ {n} Trainings an einem Samstag oder Sonntag ab
+579	Schließ insgesamt {n} Yoga-Flows ab
+580	Schließ {x} Tage im Ernährungstagebuch ab
+581	Schließ {x} Sätze ab
+582	Kamin
+583	Erster
+584	Erste persönliche Bestleistung
+585	Zuerst: {x}
+586	Zuerst: {x}.
+587	Fisch
+588	Passt zu meinen restlichen Kalorien heute ({n} kcal)
+589	Korrekturen: Die Kalorienzeile im Monatsbericht liegt nicht mehr auf ihrer Beschriftung, das Gewichtsformular zeigt das ganze Datum, der Wochenring zeigt „3 von 1“, wenn du dein Ziel übertriffst, und Level und Titel werden nicht mehr auf zwei Zeilen getrennt.
+590	Übungen am Boden, an der Wand und auf dem Stuhl sind immer dabei.
+591	Zahnseide
+592	Prächtig
+593	Flow
+594	Blumenbeet · Entdeckung
+595	Blumenbeet · Freundschaft
+596	Blumenbeet · Schlafrhythmus
+597	Blumenbeet · Sommerevent
+598	Konzentriert
+599	Follikelphase
+600	Schriften
+601	Essen
+602	Lebensmitteldaten von Open Food Facts, einer freien gemeinsamen Datenbank. Prüf die Werte mit der Verpackung.
+603	Essen hat weniger Kalorien, wenn man langsam isst
+604	Ernährungstagebuch-Serie
+605	Essen an {n} Tag erfasst
+606	Essen an {n} Tag erfasst, {n} g Protein am Tag.
+607	Essen an {n} Tag erfasst.
+608	Essen an {n} Tagen erfasst
+609	Essen an {n} Tagen erfasst, {n} g Protein am Tag.
+610	Essen an {n} Tagen erfasst.
+611	Essen {n} Tage am Stück erfasst
+612	Lebensmittelnamen erscheinen auf Spanisch: etwa 10.000 Lebensmittel, jeder Rezeptname und die Zutaten der Einkaufsliste.
+613	Essen am {x}
+614	Abwechslung beim Essen
+615	Essen {n}/{n}
+616	Essen: {x}
+617	Lebensmittel
+618	Lebensmittel mit viel Wasser und Ballaststoffen wie Gemüse, Obst, Suppen und Bohnen füllen den Magen ohne viele Kalorien.
+619	Wo flachte bei Erwachsenen ab 60 der Nutzen von mehr Schritten ab?
+620	Für Anfänger empfiehlt das ACSM, jede Muskelgruppe 2 bis 3 Tage pro Woche zu trainieren, mit Pausen dazwischen. Muskeln werden in der Erholung stärker, nicht während des Trainings selbst.
+621	Unterarme
+622	Unterarme: {n} Sätze
+623	Unterarme: {n} Sätze
+624	Vergesslich
+625	Vierter
+626	Fuchs
+627	Häufigkeit
+628	Ausgeruht
+629	Frische Sommerrollen
+630	Neuanfang in Sicht
+631	Fr
+632	Freitag
+633	Freunde
+634	Freundschaft
+635	Karten, Anfeuerungen und gemeinsame Challenges von Freunden · noch nichts
+636	Von
+637	Aus „Hilfe jetzt“: wie hungrig du warst, was du gefühlt hast, Heißhunger vorher und nachher · noch nichts
+638	Von Open Food Facts bei {x}
+639	Von Open Food Facts · prüf das Etikett, wenn es komisch aussieht
+640	Ab Mittag fragt der Stimmungscheck auch, wie deine Energie am Nachmittag ist, und Sprig erinnert dich zwischen 14 und 18 Uhr. Zusammenhänge schaut, was einem Tief vorausgeht: ein großes Mittagessen, eine kurze Nacht, Frühstück oder ein Training am Morgen.
+641	Ab deiner Schlafenszeit bis 6 Uhr macht Dewey überall in der App ein Nickerchen und spricht schläfrig, wenn er etwas zu sagen hat
+642	Seit deinem ersten Wiegen
+643	Vorne
+644	Obst auf der Arbeitsfläche wird gegessen. Chips im oberen Schrank werden weniger gegessen. Sportkleidung, die am Vorabend bereitliegt, wird angezogen.
+645	Frustriert
+646	Sofort volle Lautstärke, mit Vibration.
+647	Sättigungssignale hinken deiner Gabel hinterher.
+648	Sättigungssignale brauchen Zeit, um dein Gehirn zu erreichen
+649	Garten
+650	Gartenbereiche öffnen sich jetzt nach etwa einer Woche Einsatz (zum Beispiel 10 Meilen gegangen oder 7 Tage Essen erfasst) statt sofort.
+651	Gartendeko, Abzeichenverlauf, Ziele mit Datum · noch nichts
+652	Gartendeko, Abzeichenverlauf, Ziele mit Datum · {n} Eintrag
+653	Gartendeko, Abzeichenverlauf, Ziele mit Datum · {n} Einträge
+654	Blähungen
+655	Geschlecht
+656	Aus Geschlecht, Alter, Größe und Gewicht werden deine Kalorien berechnet. Bei nicht-binär wird der Durchschnitt der Formeln für Männer und Frauen verwendet.
+657	Erstellen ({n} Treffer)
+658	Erstellen ({n} Treffer)
+659	Sanft
+660	Sanfter Wecker oder nur Vibration (Android-App)
+661	Was zählt, ist, bei der nächsten Mahlzeit wieder normal zu essen.
+662	Den Tag aufgeben und am Montag neu anfangen
+663	Gläser Wasser
+664	Gläser Wasser und wann du sie getrunken hast · {n} Einträge
+665	Weltenbummler
+666	Glutenfrei
+667	Gesäß
+668	Gesäß: {n} Sätze
+669	Gesäß: {n} Sätze
+670	Mach deinen ersten Spaziergang
+671	Geh etwas früher ins Bett
+672	Geh an {n} Nächten innerhalb von {n} Minuten um deine üblichen Zeiten ins Bett und steh auf · {n} / {n}
+673	Los.
+674	Ziel
+675	Ziel {n}
+676	Ziel {n} kg
+677	Ziel {n} lb
+678	Ziele mit Datum, wie „185 lb bis 1. März“ oder „20 Trainings bis 28. Februar“: ein Fortschrittsbalken, verbleibende Tage, ob du im Plan bist und wann du in deinem Tempo ankommst. Unter Zentrale → Überblick und Körper → Gewicht.
+679	Goblet Squat
+680	Gold
+681	Gold-Abzeichen
+682	Gut
+683	Guten Tag!
+684	Guten Abend!
+685	Guten Morgen!
+686	Dankbar
+687	Dankbarkeit
+688	Super
+689	Griechischer Salat mit Hähnchen
+690	Griechischer Joghurt
+691	Parfait mit griechischem Joghurt
+692	Grünes Curry mit Tofu
+693	Gewächshaus
+694	Gegrilltes Hähnchen-Sandwich
+695	Wachsend
+696	HDL-Cholesterin (mg/dL)
+697	Abgehakte Gewohnheiten
+698	Gewohnheiten
+699	Gewohnheiten & Gesundheit {n}/{n}
+700	Gewohnheiten fürs Leben
+701	Gewohnheiten: {n} von {n} erledigt
+702	Haare
+703	Hängematte
+704	Beinbeuger
+705	Beinbeuger: {n} Sätze
+706	Beinbeuger: {n} Sätze
+707	Glücklich
+708	Harte Selbstkritik
+709	Andere Wege zur Beruhigung geben dir Auswahl: ein paar langsame Atemzüge, ein kurzer Spaziergang, mit jemandem reden.
+710	Hawaiianisch
+711	Kopfschmerzen
+712	Gesundheitszentrale
+713	Gesundheitsübersicht für {x}
+714	Sodbrennen
+715	Igel
+716	Hallo, du,
+717	Hilfe
+718	Hilfeseite mit 50 Antworten, unter Ich
+719	Ausblenden
+720	Hoch
+721	Höhepunkte
+722	Wandern
+723	Hügel
+724	Hügel · Neujahr
+725	Hüften
+726	Hüfte (cm)
+727	Hüfte (in)
+728	Verlauf
+729	Schaff dein tägliches Proteinziel an {n} Tagen
+730	Schaff dein tägliches Schrittziel an {n} Tagen (sie müssen nicht am Stück sein)
+731	Schaff dein tägliches Wasserziel an {n} Tagen (nicht unbedingt am Stück)
+732	Schaff dein Proteinziel an {n} Tag
+733	Schaff dein Proteinziel an {n} Tagen
+734	Schaff dein Schrittziel an {n} Tag
+735	Schaff dein Wasserziel an 5 Tagen
+736	Schaff dein wöchentliches Trainingsziel {n} Wochen am Stück
+737	Schaff {n} g Protein an {n} Tagen
+738	Nesselsucht
+739	Halten
+740	{n} Sekunden halten
+741	Halt mich gedrückt oder tipp mich an, wenn du Hilfe brauchst! Was möchtest du tun?
+742	Gedrückt halten, um den Nachtmodus zu beenden
+743	Dehnen vor dem Training galt früher als leistungsmindernd. Übersichtsarbeiten zeigten, dass der Rückgang klein ist, wenn jede Dehnung unter 60 Sekunden dauert, und größer bei längerem Halten.
+744	Start
+745	Start hat eine einzige Heute-Checkliste mit nur dem, was noch offen ist: Mahlzeiten zum Erfassen, Wasser (+1 direkt dort), letzte Nacht bewerten, dein Training, Wiegen, Stimmung und Gewohnheiten.
+746	Start → Start anpassen, ganz unten.
+747	Hoffnungsvoll
+748	Hoffnungslos
+749	Sauer-scharfe Suppe
+750	Heiße Tage heben deine Stimmung ({n} ggü. {n} von {n}).
+751	Wie lief es? {x}
+752	Wie hast du letzte Nacht geschlafen?
+753	Wie hast du am {x} geschlafen?
+754	Wie er dich weckt
+755	Wie viele Krafteinheiten pro Woche werden Erwachsenen empfohlen?
+756	Wie oft möchtest du kochen?
+757	Wie erholt du aufgewacht bist
+758	Wie war heute?
+759	Wie geht’s deinem Körper heute?
+760	Wie ist deine Energie heute Nachmittag? Ein Tipp hilft Littlespring zu erkennen, was Tiefs auslöst.
+761	Zentrale
+762	Hunger oder etwas anderes?
+763	Gekränkt
+764	Ich kann nicht schlafen
+765	Ich hab’s heute verpasst; ich kann heute Abend kurz spazieren gehen oder morgen hingehen
+766	Ich habe getippt… und dann…
+767	Ich will essen, bin mir aber nicht sicher, ob ich Hunger habe

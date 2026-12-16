@@ -1,0 +1,379 @@
+0	Autorise les notifications pour recevoir des rappels quand Littlespring est ouvert dans un onglet. L’appli Android les envoie même quand elle est fermée.
+1	Autorise le micro pour utiliser la voix.
+2	Autorise le micro pour utiliser la voix. Rien n’est enregistré ni sauvegardé.
+3	Autorise « Activité physique » pour que Littlespring puisse compter tes pas en arrière-plan.
+4	Beurre d’amande
+5	Lait d’amande (non sucré)
+6	Avec du lait d’amande, ça descend à environ {n} kcal et {n} g de glucides.
+7	Presque là
+8	Déjà pauvre en glucides. Laisse tomber la vinaigrette ({n} kcal).
+9	Alterner Corps complet A et B
+10	Alterne les jambes à un rythme régulier.
+11	Vérifie toujours les étiquettes toi-même : les recettes et les produits peuvent changer, et je peux rater un ingrédient.
+12	Musique d’ambiance
+13	Musique d’ambiance désactivée
+14	Musique d’ambiance activée
+15	Volume de la musique d’ambiance
+16	Musique d’ambiance : une musique douce et des sons de la nature qui changent selon la saison et le moment de la journée, les mêmes sur chaque onglet. Active-la avec le bouton musique dans la barre du haut ou dans Moi › Réglages › Apparence et disposition.
+17	American Academy of Dermatology : la crème solaire
+18	American Academy of Ophthalmology : le temps d’écran et tes yeux
+19	American Dental Association : se brosser les dents
+20	Une appli iPhone n’est pas encore disponible.
+21	Une idée
+22	Un plan de {n} semaines, {n} courtes séances par semaine (environ {n} minutes). Il avance quand ta douleur reste faible et recule quand elle s’aggrave. Parle d’abord à ton médecin si ta douleur est forte, nouvelle, ou s’accompagne d’engourdissement ou de faiblesse.
+23	Une série de {n} semaines de séances
+24	Et chaque semaine, ton bilan de la semaine résume tout au même endroit.
+25	Et voici la meilleure nouvelle des recommandations plus récentes.
+26	Et si un jour c’est urgent, l’aide est à un appel ou un texto.
+27	Et les gens ne remarquaient pas que ça se produisait.
+28	Et les plateaux ? Ça arrive à tout le monde.
+29	Et voici mon jardin ! Tu gagnes des 🍃 feuilles en utilisant l’appli, et tu les dépenses en décorations.
+30	Et que disent les recommandations aujourd’hui ?
+31	Et le moment où tu marches peut compter aussi.
+32	Appli Android (dernière version) : un nouveau widget d’écran d’accueil sur une ligne avec Eau, Noter un repas, Sons pour dormir et Marche.
+33	Appli Android (mets à jour vers la dernière version) : les sons pour dormir, la méditation et le yoga continuent quand tu quittes l’appli ou éteins l’écran, avec un lecteur dans le volet des notifications et sur l’écran de verrouillage.
+34	Version de l’appli Android
+35	Appli Android avec podomètre en arrière-plan et suivi des marches
+36	Appli Android {x}{x}
+37	Appli Android : Dis-le et Coucher sur le widget Aujourd’hui ouvrent l’appli à chaque fois, et attendent que tu aies déverrouillé si le verrouillage de l’appli est activé.
+38	Appli Android : les rappels ne s’affichent pas sur l’écran de verrouillage, pour que le nom d’un médicament ou d’une habitude ne soit visible par personne qui prend ton téléphone verrouillé. Ils s’affichent normalement une fois déverrouillé. Tu peux désactiver ça dans Moi › Réglages › Notifications.
+39	Appli Android : le nombre de pas, la détection du sommeil, les marches suivies, le résumé de la nuit et les chiffres des widgets sont maintenant chiffrés aussi. Health Connect reste en lecture seule, et ce qu’il importe est chiffré comme tout le reste.
+40	Appli Android : la feuille du widget Barre rapide ne s’étire plus quand tu le redimensionnes.
+41	Appli Android : le widget Aujourd’hui note l’eau, tes habitudes, ton humeur et ton poids directement sur ton écran d’accueil, sans ouvrir l’appli.
+42	Appli Android : le bouton Mettre à jour vérifie aussi s’il y a une nouvelle version Android et propose de l’installer directement, pour que tu n’aies pas à la chercher dans Moi.
+43	Appli Android : les widgets ont de jolies cartes crème, et le widget de Sprig a ses propres poses au repos, clin d’œil et endormi.
+44	Appli Android : le coach vocal des séances parle maintenant (il était muet avant).
+45	Appli Android : tes données de santé ne sont plus copiées dans la sauvegarde cloud automatique d’Android. Utilise plutôt la sauvegarde chiffrée ou la synchronisation de Littlespring.
+46	Navigateur Android
+47	Extras Android
+48	Android, appli web installée
+49	Android : widget d’écran d’accueil avec ajout rapide
+50	Android : plus d’espace vide au-dessus du clavier
+51	Android : lire les pas, le poids, le sommeil, la fréquence cardiaque et plus depuis Health Connect
+52	Android : la zone de saisie passe au-dessus du clavier même quand le téléphone n’indique pas la taille du clavier
+53	Android : la saisie vocale des repas fonctionne à nouveau
+54	Android : ta voix est transformée en texte sur ton téléphone, donc rien de ce que tu dis n’en sort
+55	Android : délai « rester déverrouillé » corrigé, et le verrouillage ne peut plus être contourné en quittant pendant que l’écran d’empreinte ou de PIN est ouvert
+56	Prairie aux animaux
+57	Cercles de chevilles
+58	Chevilles et pieds
+59	Annie's Organic Cheddar Bunnies
+60	Une autre idée
+61	Encore un
+62	Travail des abdos anti-rotation et anti-cambrure qui protège le dos.
+63	N’importe quel CSV :
+64	Toute activité modérée à intense compte maintenant, quelle que soit sa durée.
+65	Des allergies alimentaires, ou des aliments que tu ne manges jamais ? Je les retirerai de ton menu de la semaine.
+66	N’importe quel repas
+67	Une douleur aujourd’hui ? Touche chaque zone qui fait mal, puis note-la.
+68	Des protéines que tu préfères éviter ? Je les retirerai de ton menu de la semaine.
+69	N’importe quel magasin
+70	N’importe quand aujourd’hui
+71	N’importe quelle année
+72	Autre chose t’a gêné ?
+73	Autre chose ?
+74	Autre chose ? par ex. champignons, noix de coco
+75	Ce qui te trotte dans la tête
+76	Ce qui te trotte dans la tête aujourd’hui
+77	Ce qui t’a semblé bizarre, ou ce qui s’est bien passé
+78	Quelque chose qui devient douloureux ? Choisis-en, ou aucun.
+79	Ce que tu as remarqué
+80	Ce que tu veux retenir
+81	Tout ce que tu veux, à l’heure et les jours que tu choisis.
+82	Quelque chose dont tu voudrais plus ?
+83	Verrouillage de l’appli
+84	Verrouillage de l’appli et sauvegarde chiffrée
+85	Verrouillage de l’appli et écran de chargement
+86	Le verrouillage de l’appli nécessite la version {n} de l’appli Android. Mets d’abord à jour dans Moi → À propos.
+87	Verrouillage de l’appli désactivé
+88	Verrouillage de l’appli activé
+89	Le verrouillage de l’appli reste désactivé. Active-le quand tu veux dans Moi › Réglages.
+90	Le délai du verrouillage s’enregistre vraiment
+91	Mise à jour de l’appli disponible
+92	Mises à jour de l’appli
+93	Version de l’appli
+94	Apparence et disposition
+95	Apple Santé, le comptage des pas, le verrouillage de l’appli et le widget d’écran d’accueil ne sont pour l’instant que dans l’appli Android.
+96	Date du rendez-vous effacée
+97	Résumé pour le rendez-vous
+98	Résumé du rendez-vous pour ton médecin
+99	Zones à découvrir
+100	Cercles de bras
+101	Bras tendu, tire doucement les doigts vers l’arrière, puis vers le bas. Sans à-coups.
+102	Bras et épaules
+103	Bras écartés sur les côtés à hauteur d’épaules. Petits cercles vers l’avant, de plus en plus grands, puis change de sens à mi-parcours.
+104	Le tour du pâté de maisons
+105	Organise Accueil à ta façon
+106	Organiser les onglets
+107	Art et mots
+108	Pizza à la roquette
+109	Salade de roquette
+110	En fichier texte
+111	Aussi souvent que ton type de cheveux le demande.
+112	Quand tu perds du poids, ton corps utilise moins d’énergie, donc les progrès ralentissent. Quelques semaines stables ne veulent pas dire que ça ne marche plus. Les gains de force, le tour de taille et l’énergie comptent aussi comme progrès.
+113	Demande un nouveau lien pour voir les mises à jour.
+114	Demande du poulet sur salade avec plus de viande et peu de sauce blanche : environ {n} kcal, {n} g de glucides.
+115	Demande la moitié de la sauce.
+116	Demande-le en wrap de laitue ou en salade : environ {n} kcal.
+117	Demande sans sirop de sucre et avec un nuage de lait : environ {n} kcal.
+118	Demande-les en bol, sans tortillas.
+119	Demande la sauce blanche à part.
+120	Demander de l’aide est une compétence, pas une faiblesse. Rendons ça un peu plus facile.
+121	Demande ton empreinte, ton visage ou le code PIN du téléphone quand tu ouvres Littlespring.
+122	Demande à l’ouverture de l’appli, pour que personne d’autre ne puisse voir tes données de santé sur ce téléphone. Décoche si tu préfères pas. Tu peux changer ça quand tu veux dans Moi › Réglages.
+123	Au moins {n}
+124	Au moins {n} caractères. Quelques mots dont tu te souviendras (comme « bouilloire bleue le mardi ») sont solides et faciles.
+125	La nuit, Sprig garde son stade de croissance sur Accueil (Feuillu reste Feuillu) et se repose tranquillement au lieu de reprendre son premier look.
+126	La nuit, Sprig dort à son propre stade de croissance : Graine, Pousse, Feuillu, En bouton et En fleur ont chacun un bonnet de nuit, une couverture douillette et une animation de respiration lente, sur Accueil et dans le jardin.
+127	À ce rythme, ton objectif est à plus de {n} ans.
+128	À ce rythme : {x}
+129	À ton rythme actuel ({x} {x}/semaine), tu atteindras {x} {x} vers le {x}.
+130	Au prochain repas, remplis la moitié de l’assiette de légumes ou commence par une salade ou une soupe au bouillon. Puis utilise Rassasiant par calorie dans le journal alimentaire pour comparer les aliments.
+131	Tu as mangé au restaurant ? Ouvre <b>Manger dehors</b> pour trouver le plat.
+132	Joins tes captures d’écran à l’e-mail
+133	Au jus
+134	Échec de la sauvegarde auto :
+135	Sauvegarde auto enregistrée dans
+136	Le remplissage auto planifiera tous les repas
+137	Le remplissage auto planifiera des repas adaptés à ta façon de manger
+138	Sauvegardes chiffrées automatiques sur Google Drive
+139	Sommeil automatique désactivé
+140	Suivi automatique du sommeil
+141	Suivi automatique du sommeil, widget d’écran d’accueil et raccourcis
+142	Marches automatiques désactivées
+143	Les sauvegardes hebdomadaires automatiques ne sont pas disponibles. Utilise <b>Partager la sauvegarde</b> dans Moi et enregistre le fichier dans Fichiers ou iCloud Drive.
+144	Récolte d’automne
+145	Cycle moyen {x} jours · règles {x} jours, d’après tes {x} dernières règles.
+146	Moyenne des {n} dernières entrées
+147	Maki à l’avocat
+148	Pizza au poulet BBQ
+149	Sandwich au poulet croustillant BBQ
+150	Porc BBQ
+151	Sandwich au porc BBQ
+152	Sandwich au porc BBQ sur pain sans gluten
+153	Ailes de poulet BBQ
+154	Sauce barbecue
+155	Baba ghanoush
+156	Mini-carottes
+157	Soin du dos et mobilité
+158	De retour après {n} semaines de pause
+159	Soin du dos
+160	Soin du dos et suivi de la douleur
+161	Retour pendant une séance de yoga ou de méditation demande avant de l’arrêter
+162	Dos à plat contre le mur, genoux au-dessus des chevilles, descends seulement jusqu’où c’est agréable.
+163	De retour dans la rotation
+164	Genou arrière posé sur une surface douce, genou avant au-dessus de la cheville. Lève la poitrine et avance doucement les hanches.
+165	De retour sur les rails
+166	De nouveau en ligne
+167	Mal de dos
+168	Yoga pour soulager le dos
+169	Retour à la muscu
+170	Retour à l’écran de nuit
+171	Retour au rythme habituel
+172	Sauvegarder Littlespring
+173	Sauvegarder automatiquement
+174	Sauvegarder maintenant
+175	Sauvegarder ou restaurer
+176	Sauvegarde tes données de temps en temps !
+177	Retour fonctionne comme prévu
+178	Dos, arrière des épaules et biceps. Excellent pour la posture.
+179	Force sans mal de dos
+180	Soin du dos · Semaine
+181	Son de fond
+182	Sauvegarde copiée. Colle-la dans un endroit sûr.
+183	Phrase secrète de sauvegarde
+184	Sauvegarde restaurée
+185	Sauvegarde enregistrée dans
+186	Sauvegarde enregistrée dans Téléchargements
+187	Sauvegarde partagée
+188	Sauvegarde vers
+189	Sauvegardes et exports, licence MIT.
+190	Les sauvegardes sont maintenant verrouillées
+191	Les sauvegardes peuvent être verrouillées par une phrase secrète : chaque fichier de sauvegarde est alors chiffré, et en restaurer un demande la phrase secrète. Accueil te le rappelle une fois par mois si la synchronisation ou les sauvegardes automatiques ne gardent pas de copie.
+192	Sauvegardes, qualité du sommeil, graphiques interactifs et rappels
+193	Cheeseburger au bacon
+194	Double cheeseburger au bacon
+195	Mac & cheese au bacon
+196	Mauvais rêve
+197	Dates des badges dans le jardin
+198	Promenade des badges
+199	Les badges et récompenses du jardin indiquent le vrai jour où tu les as gagnés. Restaurer une sauvegarde ou importer des données de santé rend chaque récompense avec sa date d’origine.
+200	Badges et niveaux
+201	Les badges gardent leurs noms créatifs, avec exactement ce qui permet de les gagner en plus petit en dessous, aussi dans Récemment gagnés et Presque là.
+202	Badges · {x} sur {x}
+203	Badges, niveaux et sons
+204	Bagel et tartinade
+205	Bagel fin
+206	Bagel au fromage à la crème
+207	Mini-cupcakes Baked by Melissa
+208	Poutre d’équilibre
+209	Équilibre dans le temps
+210	Les pensées équilibrées sont justes et laissent de la place pour la prochaine étape.
+211	Vinaigre balsamique
+212	Éclats de cookie gaufrette au banana pudding de Magnolia Bakery
+213	Pizza au poulet barbecue
+214	Frites barbecue
+215	Lecture de codes-barres, Apache License {n}
+216	Corrections du scanner de codes-barres
+217	Scan des codes-barres partout, événements de saison et récap du dimanche
+218	Sois gentil avec toi-même
+219	Sois précis
+220	Haricots et lentilles
+221	Haricots ou lentilles
+222	Bats un record personnel
+223	Bats un poids ou un nombre de répétitions que tu as déjà fait et ça apparaît ici.
+224	Battre ton record sur un exercice {x} fois
+225	Coucher à {x}
+226	Coucher – réveil
+227	Heure du coucher et du réveil
+228	L’heure du coucher pour Dewey et Sprig
+229	L’heure du coucher approche, à {x}. On pose les écrans, et essaie le yoga du coucher ou la respiration {n}-{n}-{n}.
+230	Du coucher au réveil pour chaque nuit
+231	Yoga de routine du soir
+232	Yoga du coucher
+233	Yoga ou respiration au coucher
+234	Bœuf et brocoli
+235	Brochette de bœuf
+236	Bœuf et brocoli
+237	Bœuf ou steak
+238	Bière ({n} oz)
+239	Salade de betterave et fromage de chèvre
+240	Salade de betterave au yaourt tahini
+241	Avant une séance, quel échauffement correspond le mieux à la recherche ?
+242	Avant {n} h
+243	Avant, {x}
+244	Commencer · {x} min
+245	Poivron
+246	Appartiennent à leurs propriétaires. Littlespring n’est ni lié à eux ni soutenu par eux.
+247	Coin du banc
+248	Banc légèrement incliné, pousse vers le haut et un peu vers l’arrière.
+249	Banc incliné, poitrine appuyée dessus, tire les deux haltères vers tes hanches.
+250	Montées sur banc (rythme régulier)
+251	Banc à la verticale, dos appuyé, pousse au-dessus de la tête sans te cambrer.
+252	Banc à la verticale, un haltère dans les deux mains, descends-le derrière ta tête.
+253	À part les heures, qu’est-ce qui rend le sommeil sain ?
+254	Meilleurs potes
+255	Idéal pour dormir
+256	Meilleures répétitions
+257	Meilleure série
+258	Idéal : assieds-toi au calme {n} minutes, bras au niveau du cœur, prends {n} mesures à une minute d’intervalle. La fréquence cardiaque au repos se mesure mieux juste après le réveil.
+259	Mieux dormir toute la nuit
+260	Mieux ensemble
+261	Les gros déjeuners n’ont pas fait baisser ton énergie de l’après-midi jusqu’ici.
+262	Grands écrans et musique
+263	Grands écrans : panneau Aujourd’hui et scène latérale
+264	Journée à beaucoup de pas
+265	Les journées à beaucoup de pas n’ont pas aidé ton sommeil jusqu’ici.
+266	Grand arbre
+267	Un Sprig plus grand, des bulles bien ajustées
+268	Plus grosse charge :
+269	Plus grosse charge : <b>{x}</b>.
+270	Balade à vélo
+271	Échauffement à vélo, puis jambes et fessiers.
+272	Bird dog
+273	Mangeoire à oiseaux
+274	Nid d’oiseau
+275	Ballons d’anniversaire
+276	Haricots noirs
+277	Haricots noirs
+278	Vessie et cycle
+279	Haricots verts poêlés aux amandes
+280	Blocage des captures d’écran des dossiers médicaux
+281	Tension artérielle
+282	Tension artérielle (minima)
+283	Tension artérielle (maxima)
+284	Tension artérielle et fréquence cardiaque
+285	Contrôle de la tension au moins une fois par an.
+286	Tension artérielle dans le temps
+287	Tension artérielle, fréquence cardiaque et résultats d’analyses
+288	Groupe sanguin
+289	Arche fleurie
+290	Balançoire fleurie
+291	Salade au bleu et aux noix de pécan
+292	Le Bluetooth n’est pas disponible dans ce navigateur. Utilise Chrome sur Android.
+293	Vision floue
+294	Steak Bobby Flay
+295	Salade d’agrumes et bleu de Bobby Flay
+296	Sandwich hero à la dinde de la bodega
+297	Détective du corps
+298	Masse grasse
+299	Mensurations
+300	Scan corporel
+301	Poids du corps
+302	Poids du corps dans le temps
+303	Corps → Soins → Résumé pour le rendez-vous.
+304	Corps → Soins → Bilans de santé.
+305	Corps → Soins → Comment va ton corps aujourd’hui ?
+306	Corps → Soins → Résultats d’analyses, ou Centre → Constantes.
+307	Corps → Soins → Dossiers médicaux → ouvre un dossier → Lire ce dossier.
+308	Corps → Soins → Dossiers médicaux.
+309	Corps → Soins.
+310	Corps → Douleur.
+311	Corps → Photos.
+312	Corps → Soin de soi.
+313	Corps → Sommeil
+314	Corps → Sommeil → Sons pour dormir
+315	Corps → Sommeil → Sons pour dormir.
+316	Corps → Sommeil → Réveil intelligent et ronflements → Son de l’alarme et Vibration.
+317	Corps → Sommeil → Réveil intelligent et ronflements → Son de l’alarme.
+318	Corps → Sommeil → Réveil intelligent et ronflements → Lancer le mode nuit.
+319	Corps → Sommeil → Réveil intelligent et ronflements.
+320	Corps → Sommeil → Lancer le mode nuit.
+321	Corps → Sommeil → Ton rythme de sommeil.
+322	Corps → Sommeil → la liste des nuits. Utilise ‹ et › ou choisis un mois.
+323	Corps → Sommeil. Touche le crayon sur n’importe quelle nuit pour la modifier, même celles venant de ton téléphone.
+324	Corps → Poids → Plus de mensurations.
+325	Corps → Poids.
+326	Corps → Poids. Ça apparaît quand ta moyenne atteint ton poids cible.
+327	Corps → Yoga
+328	Corps → Yoga.
+329	Corps : poids, sommeil, yoga, douleur, soins et photos.
+330	Corps complet au poids du corps
+331	Bas du corps et abdos au poids du corps
+332	Express au poids du corps {n}
+333	Haut du corps et dos au poids du corps
+334	Charnière de hanche au poids du corps
+335	Sauce bolognaise sur fusilli sans gluten
+336	Ailes désossées soja-ail ({n} pièce)
+337	Feuilles bonus dans le jardin
+338	Prends rendez-vous quand tu peux, puis ajoute la date dans Littlespring.
+339	Rendez-vous le
+340	Rendez-vous aujourd’hui
+341	Rendez-vous : {x}, {x}
+342	L’ennui ressemble souvent à la faim. Une petite marche, une chanson ou un texto à un ami peuvent combler le même besoin.
+343	Acheté dans la boutique pour {x} 🍃
+344	Méditation au bol
+345	Bol qui chante sur son bord
+346	Bols au bord du ruisseau
+347	Bols pour dormir
+348	Respiration carrée
+349	Respiration carrée {n}-{n}-{n}-{n}
+350	Ventilateur
+351	Carrée {n}-{n}-{n}-{n}
+352	Brouillard mental
+353	Short rib braisé
+354	Flocons de son
+355	Produits de marque d’Open Food Facts, une base de données alimentaire publique et gratuite. Seuls tes mots de recherche et le magasin choisi sont envoyés.
+356	Bar à la sauce mojo à l’orange
+357	Pain de blé grillé
+358	Les détails te permettent d’explorer mouvement, alimentation, corps, esprit et habitudes. Touche-en un pour l’ouvrir.
+359	Burrito du petit-déjeuner
+360	Respire et détends-toi
+361	Inspire
+362	Inspire sur {n}, expire sur {n}. Les expirations plus longues ont tendance à apaiser.
+363	Inspire lentement. Expire plus longtemps que tu n’as inspiré.
+364	Inspire, deux, trois, quatre · Bloque, deux, trois…
+365	Expire
+366	Expire sur la partie difficile de chaque mouvement, et ne bloque pas ta respiration.
+367	Respire avec moi
+368	Respirer, se reposer, réfléchir
+369	Guide de respiration
+370	Respirer pour se calmer
+371	Brise dans les buissons
+372	Café filtre
+373	Ailes Buffalo Brick
+374	Salade César Brick
+375	Aiguillettes de poulet Brick
+376	Frites Brick
+377	Salade grecque Brick
+378	Salade de la maison Brick

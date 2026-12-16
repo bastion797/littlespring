@@ -21,6 +21,8 @@ One line per index, no blank translations, no tabs or line breaks inside a trans
 - `ui`: app text.
 - `full`: food and recipe names, takeout dishes, ingredients ("2 cups broccoli florets" style names keep the amount).
 - `seg`: one comma-separated piece of a USDA food name ("pork", "fresh", "carcass", "raw"). Translate the piece on its own, lowercase unless it's a name.
+- `xui`: more app text, found on screen in Spanish (same rules as `ui`).
+- `tfull` / `tsteps`: food names and recipe steps added later (new recipes, restaurant menus), same rules as `full` / `steps`.
 - `steps`: recipe steps. Short imperative sentences, the way a cookbook in that language writes them. Keep numbers and units as written.
 
 ## When done

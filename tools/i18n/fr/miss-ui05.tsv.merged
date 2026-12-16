@@ -1,0 +1,354 @@
+0	Objectif à
+1	Objectif atteint
+2	Objectif atteint. Mange quand tu es prêt.
+3	Objectif supprimé
+4	Objectif fixé 🎯
+5	Poids cible
+6	Poids cible ({x})
+7	Objectif {x}
+8	Objectif {x} {x}
+9	Objectifs et calories
+10	Objectifs et réglages
+11	Squat gobelet sur box
+12	Tu pars ? Moi → Réglages → Mode vacances. Choisis tes dates (ou laisse la fin ouverte) : tous les rappels s’arrêtent, ta série de séances est mise en pause au lieu d’être perdue, et tu reçois un seul « bon retour » le matin de ton retour
+13	Tu pars ? Coupe tous les rappels, mets ta série de séances en pause et retrouve un écran d’accueil apaisant au lieu d’une liste de choses à faire.
+14	Se coucher et se lever à peu près à la même heure, même le week-end, aide l’énergie et l’humeur autant que le nombre d’heures.
+15	Bon après-midi
+16	Bonsoir
+17	Bien manger, sans règles
+18	Bonne technique et progrès en sécurité
+19	Une bonne technique, ce n’est pas avoir l’air parfait. C’est faire travailler le muscle, en sécurité.
+20	Bon choix pauvre en glucides tel quel.
+21	Bonjour
+22	Bonjour ☀️
+23	Bonjour ! Voici ta nuit
+24	Bonjour ! Ta nuit est enregistrée dans Sommeil.
+25	Bonne nuit
+26	Bonne nuit ! Le mode nuit est activé.
+27	Bonne nuit ! Je suis ta nuit.
+28	Bonne chose {x}
+29	Bon pour s’entraîner aujourd’hui :
+30	Écran du matin
+31	Google Fit, Fitbit ou un tableur
+32	Compris
+33	Compris. « Remplir les repas vides » ne planifiera pas celui-ci
+34	Augmenter progressivement réduit le risque de blessure.
+35	Bol de céréales aux légumes rôtis
+36	Céréales et pain
+37	Barre de céréales
+38	Journal de gratitude
+39	Note de gratitude
+40	Notes de gratitude
+41	Excellent choix riche en protéines, sans glucides.
+42	Super semaine en mouvement.
+43	Salade grecque
+44	Salade grecque au souvlaki de poulet
+45	Yaourt grec (0 %, nature)
+46	Yaourt grec ({n} %, nature)
+47	Salade Cobb au piment vert
+48	Curry vert au poulet
+49	Curry vert aux crevettes
+50	Curry vert au tofu
+51	Haricots verts
+52	Faux-filet grillé
+53	La version grillée économise environ {n} kcal et {n} g de glucides.
+54	Courses{x}
+55	Jour des courses
+56	Liste de courses
+57	Liste de courses et placard
+58	Liste de courses copiée
+59	Liste de courses mise à jour
+60	Liste de courses : sélectionne plusieurs articles à la fois pour les cocher, décocher, supprimer ou mettre dans ton placard, et Acheté met tout ce qui est coché dans ton placard.
+61	Liste de courses : touche n’importe où sur un article pour le cocher. Les articles cochés restent en place au lieu de sauter en bas.
+62	Prix des courses et placard
+63	C’est l’heure des courses
+64	Matin vaseux
+65	Graines de lin moulues
+66	Grandis un peu chaque jour
+67	Grandis un peu chaque jour.
+68	Pousse toutes les {n} heures de méditation. Tu en es à {x} heures.
+69	Guide masqué. Retrouve-le dans Aide.
+70	Échauffement et retour au calme guidés
+71	Routine du soir guidée avant de dormir
+72	Culpabilité et pression
+73	Machine de salle
+74	Machines de salle
+75	Cholestérol HDL
+76	FC
+77	Créateur d’habitudes
+78	Habitude ancrée
+79	Habitude supprimée
+80	Habitude cochée. Petits pas, grands changements.
+81	Habitudes et santé
+82	Habitudes sur le widget Aujourd’hui (jusqu’à {n})
+83	Habitudes, émotions, stress et motivation.
+84	Aucun effet
+85	Chute de cheveux
+86	Poulet halal du food truck sur riz (sauce blanche, sauce piquante)
+87	Poulet halal du food truck sur salade
+88	Demi-poulet au romesco
+89	Une demi-portion
+90	Six mois
+91	Demi-siècle
+92	Demi-flexion avant
+93	La moitié de ton eau avant {n} h
+94	Étirement du fléchisseur de hanche à genou
+95	Pain à hamburger
+96	Pont ischios (talons sur le banc)
+97	Mains et ongles
+98	Mains contre un mur à hauteur de poitrine, corps droit, plie les coudes pour rapprocher ta poitrine.
+99	Mains contre un mur, un pied en arrière, talon au sol et jambe tendue. Penche-toi jusqu’à sentir l’étirement du mollet.
+100	Mains sur les hanches, pieds écartés à largeur de hanches. Dessine de petits cercles lents avec les hanches, puis change de sens.
+101	Mains sur les hanches, genoux souples. Pousse les hanches en arrière, dos plat, puis redresse-toi et serre les fessiers.
+102	Mains sur le banc, corps aligné, descends la poitrine jusqu’au bord.
+103	Les mains surélevées, c’est plus facile pour le dos qu’une planche au sol.
+104	Ça se fait quand tu ouvres l’app. Mets le fichier sur Google Drive de temps en temps pour qu’il survive à un téléphone perdu.
+105	Happy Bite Lunch Box
+106	Happy Life Lunch Box
+107	Bébé heureux
+108	Bol croquant au poulet harissa
+109	Wrap croquant au poulet harissa
+110	Limonade Harney & Sons
+111	Bol des récoltes
+112	Citrouille des récoltes
+113	Boire plus tôt dans la soirée, boire moins et boire aussi de l’eau peut rendre la nuit moins agitée.
+114	Tête et esprit
+115	Chef du labo
+116	Health Connect et synchronisation
+117	Health Connect n’est pas installé sur ce téléphone. Installe « Health Connect » depuis le Play Store, puis réessaie.
+118	Health Connect se souvient de sa dernière lecture, il ne relit donc pas tout à chaque ouverture de l’app
+119	Soins : médicaments, douleurs, bilans
+120	Dossiers de santé
+121	Score santé
+122	Score santé, habitudes, nutriments et conseils de Sprig
+123	Résumé santé
+124	Bien dormir, ce n’est pas qu’une question d’heures. Une bonne qualité, des horaires réguliers et pas de troubles du sommeil non traités comptent aussi.
+125	Cœur et circulation
+126	Banc en forme de cœur
+127	Cardiofréquencemètre
+128	Cardiofréquencemètre déconnecté
+129	Les mesures de fréquence cardiaque prises avec l’appareil photo gardent leur source
+130	Série la plus lourde de chaque séance (
+131	Flux abondant
+132	Forte pluie
+133	Hihi, ça chatouille !
+134	Taille (cm)
+135	Taille (pieds)
+136	Taille (pouces)
+137	L’Aide présente toutes les nouveautés, avec « Montre-moi » pour chacune.
+138	L’aide de l’ami de Sprig
+139	De l’aide tout de suite
+140	De l’aide tout de suite, dans Esprit › Humeur et dans le journal alimentaire : vérifie si tu as vraiment faim, surfe sur une envie, calme le stress, reprends le cap après une journée difficile ou détends-toi quand tu n’arrives pas à dormir. Écris ta raison d’être pour la revoir quand tu en as besoin.
+141	Aide → Envoyer un avis (ou touche Dewey). Choisis le sujet, écris quelques mots, et ton e-mail s’ouvre avec la version de l’app et les infos du téléphone déjà remplies, pour que les problèmes soient faciles à corriger
+142	Aide → Envoyer un avis ou signaler un problème, ou touche Dewey.
+143	Aide → Dépannage : le clavier affiche ce que le téléphone indique, au cas où il ferait encore des siennes
+144	Aide → la première carte (sur le web, PC, Mac, Linux ou iPhone).
+145	Aide → « Remettre Dewey en haut à droite » le remet en place.
+146	A aidé à dormir
+147	Ici, Littlespring fonctionne comme une app web. Séances, repas, menus de la semaine, journaux de sommeil et d’humeur, Dewey, le Jardin de Sprig et la synchronisation fonctionnent pareil. Ceci ne marche que dans l’app Android :
+148	Voici comment les thérapeutes TCC conseillent de s’y prendre.
+149	Voici ce que la plupart des apps oublient. Ton corps n’est pas une simple calculatrice.
+150	Voici ton mois en un coup d’œil.
+151	Voici ta nouvelle routine. Touche <b>Commencer la séance</b> quand tu es prêt et je te guiderai à chaque série.
+152	Salut ! Ajoute quelque chose vite fait, ou demande-moi de l’aide.
+153	Salut ! Regarde comme ton jardin a grandi !
+154	Salut ! Touche-moi quand tu veux.
+155	Salut, je suis Dewey, l’ami de Sprig !
+156	Salut, Sprig !
+157	Masquer le code de liaison
+158	Masquer le texte de la note jusqu’à ce que je le touche
+159	Masquer les chiffres sur les widgets
+160	Masquer le guide
+161	Masquer cette astuce
+162	Masquer {x} (utiliser un bouton + à la place)
+163	Élevée (stade {n})
+164	Contraste élevé (texte et contours plus marqués)
+165	Riche en protéines
+166	Les jours très sucrés n’ont pas nui à ton énergie du lendemain jusqu’ici.
+167	Cercles de hanches
+168	Hip thrust (dos sur le banc)
+169	Étirement hanches et ischios
+170	J’ai atteint mes macros
+171	Atteins ton objectif quotidien de protéines {x} jours
+172	Atteins ton objectif quotidien de protéines une fois
+173	Atteins ton objectif quotidien de pas {x} jours (pas forcément d’affilée)
+174	Atteins ton objectif quotidien de pas une fois
+175	Atteins ton objectif quotidien d’eau {x} jours (pas forcément d’affilée)
+176	Atteins ton objectif de protéines
+177	Atteins ton objectif de pas {n} jours
+178	Atteins ton objectif d’eau et Sprig arrose le jardin.
+179	Atteins ton objectif d’eau {n} jours
+180	Atteins ton objectif hebdomadaire de séances {x} semaines d’affilée
+181	Atteins {x} g de protéines {n} jours
+182	Voix enrouée
+183	Tiens un haltère sur le côté, l’autre main contre un mur, monte sur la pointe des pieds, redescends lentement.
+184	Tenir pendant
+185	Maintiens-moi ou touche-moi si tu as besoin d’aide !
+186	Garde celle-ci précieusement. Note ce qui a rendu aujourd’hui agréable.
+187	Ne bouge pas… {x} s
+188	Tiens le banc pour l’équilibre, descends le genou arrière bien droit, buste droit.
+189	Maintiens pour quitter le mode nuit
+190	Tenir le plus longtemps possible
+191	Rush des fêtes
+192	Écran d’accueil
+193	Cuisinier maison
+194	L’Accueil est plus calme : une suggestion à la fois (comme les Nouveautés, un point calories ou de nouveaux badges), et « Pas maintenant » affiche la suivante. Le score santé et la carte d’humeur sont maintenant masqués au départ (réactive-les dans Personnaliser l’Accueil), et l’app Android ne te demande plus de partager une sauvegarde qu’elle enregistre déjà toute seule.
+195	Accueil réorganisé. Maintiens et fais glisser une carte pour la déplacer à nouveau
+196	Widgets d’écran d’accueil et « Dis-le »
+197	L’Accueil, ton jardin, les réglages et l’Aide restent toujours.
+198	Widgets d’écran d’accueil
+199	Widgets d’écran d’accueil (app Android)
+200	Riz maison aux herbes
+201	Boisson au jus de pomme Honest Kids
+202	Miel dans le thé
+203	Le miel, le sirop et le sucre de table ajoutés aux aliments comptent tous comme sucres ajoutés.
+204	Lait demi-écrémé bio Horizon Organic
+205	Rémoulade au raifort
+206	Soupe aigre-piquante
+207	Sandwich au poulet piquant et sucré
+208	Hot-dog de poulet piquant et sucré
+209	Chocolat chaud
+210	Miel piquant
+211	Pizza à la saucisse et au miel piquant
+212	Sauce piquante érable et piment
+213	Ailes piquantes à l’érable
+214	Les jours chauds améliorent ton humeur ({x} contre {x} sur {n}).
+215	Bouffées de chaleur
+216	Les nuits chaudes n’ont pas réduit ton sommeil jusqu’ici.
+217	Montgolfière
+218	Heures de sommeil
+219	Comment te sens-tu aujourd’hui ? Un point humeur en un geste aide Littlespring à repérer des tendances.
+220	Comment ça va aujourd’hui ?
+221	Comment ça s’est passé ?
+222	Comment l’alcool affecte-t-il la seconde moitié de la nuit ?
+223	Comment l’alcool affecte-t-il généralement le sommeil ?
+224	À quel point un aliment rassasie (calories par gramme)
+225	Comment se forment les habitudes
+226	À quel point « modéré » est-il intense ? Pas besoin de cardiofréquencemètre pour le savoir.
+227	Ressenti de l’effort :
+228	À quel point ton corps a-t-il faim ?
+229	Ta faim d’hier
+230	Comment ça compte :
+231	Ressenti
+232	Comment ça s’est passé
+233	Combien de temps avant le coucher
+234	Combien de temps peut durer une séance ?
+235	Durée
+236	Combien de temps ?
+237	Combien de jours de renforcement par semaine les recommandations conseillent-elles ?
+238	Combien de séances par semaine te semblent faisables ?
+239	À quel point ça aide ? Pas mal.
+240	Combien d’heures de sommeil les experts recommandent-ils aux adultes ?
+241	De combien de sommeil tu as besoin
+242	De combien d’eau as-tu vraiment besoin ? C’est moins un chiffre fixe que tu ne le penses.
+243	Combien ? ({x})
+244	Comment les muscles et le cœur progressent, et comment s’entraîner en sécurité.
+245	Comment les muscles se renforcent
+246	Fréquence
+247	À quelle fréquence ça arrive ?
+248	À quelle fréquence un débutant devrait-il s’entraîner ?
+249	Niveau de récupération de chaque muscle
+250	À quel point te sens-tu reposé ? ({n} épuisé, {n} en pleine forme)
+251	Comment dois-je planifier tes repas ? Choisis ce qui compte le plus.
+252	Comment fonctionne le sommeil, et apaiser ton corps et ton esprit.
+253	À quelle lenteur ?
+254	Quelle est son intensité maintenant ?
+255	Quelle est l’intensité de l’envie ?
+256	Comment ça va depuis la dernière visite
+257	Comment gagner des XP
+258	Comment l’installer sur un téléphone
+259	Comment surfer
+260	Ton ressenti, un nouveau médicament, tout ce que tu veux dire à ton médecin
+261	Ton ressenti, ton sommeil et tes mouvements
+262	Comment va ton corps aujourd’hui ?
+263	Vent hurlant du désert
+264	Comment est ton énergie ce matin ?
+265	Centre › Vue d’ensemble montre ce que tu as fait il y a un an jour pour jour (ou il y a six mois ou quatre semaines).
+266	Centre → Défis.
+267	Centre → Vue d’ensemble
+268	Centre → Vue d’ensemble → Carnet de labo de Dewey.
+269	Centre → Vue d’ensemble → Health Connect.
+270	Centre → Vue d’ensemble → Importer / Exporter.
+271	Centre → Vue d’ensemble → Suivre une marche. Ou touche l’anneau Marche sur l’Accueil pour ajouter des minutes.
+272	Centre → Vue d’ensemble.
+273	Centre → Stats et rapports.
+274	Centre → Constantes.
+275	Centre : stats, défis, constantes, marches et les données santé de ton téléphone.
+276	La chronologie du Centre montre d’où viennent les pas de chaque jour, plus le total que comptent les badges de pas à vie.
+277	Des changements énormes et instantanés
+278	Des centaines d’exercices ont des GIF qui montrent exactement comment les faire.
+279	La faim et manger lentement
+280	Points faim et envies
+281	Points faim et envies que tu as surmontés dans De l’aide tout de suite.
+282	Hormones de la faim
+283	Faim, ou autre chose ? (point rapide)
+284	Faim, ou autre chose ? Point rapide
+285	Faim ? Point rapide
+286	Habitude d’hydratation
+287	Maître de l’hydratation
+288	Pro de l’hydratation
+289	Je crois en toi !
+290	Je n’ai pas trouvé de routine pour ce mélange. Essaie un peu plus de temps, ou un autre équipement.
+291	Je n’ai rien trouvé à enregistrer là-dedans. Réessaie, ou enregistre-le comme note.
+292	Je l’ai fait
+293	J’ai apprécié mon déjeuner
+294	J’ai fini il y a {n} h
+295	J’ai fait un gros déjeuner, alors je dînerai plus léger
+296	J’ai fait un gros déjeuner, alors la journée est fichue
+297	J’ai une sauvegarde à restaurer
+298	J’ai un code de liaison
+299	Je dois
+300	J’ai ça à la maison
+301	J’ai {x} à la maison
+302	J’adore le calme que je ressens après une marche
+303	J’adore ton {x}. Bon choix !
+304	J’ai ouvert… puis touché…
+305	Je travaille assis à un bureau en semaine. Rappelle-moi de bouger.
+306	Je veux être en meilleure santé
+307	Je suis sorti
+308	Je me demande ce qu’on va planter ensuite…
+309	Je l’ai noté
+310	J’ai résumé ta semaine en trois lignes, plus un petit objectif pour la semaine prochaine.
+311	Glace
+312	Lanternes de glace
+313	Si je finis de déjeuner, alors je ferai le tour du pâté de maisons
+314	Si un mouvement fait mal, essaie une amplitude plus petite, une charge plus légère ou une version plus facile. Les options douces de Littlespring proposent des mouvements plus doux.
+315	Si l’image d’un exercice ne se charge pas avec un signal faible, elle réessaie toute seule, puis affiche une case à toucher pour réessayer.
+316	Si la voix privée n’est pas disponible, utiliser la voix en ligne de Google (ton audio est envoyé à Google)
+317	Si dormir est difficile, la solution la mieux étudiée n’est ni un cachet ni un gadget. C’est un ensemble de compétences.
+318	Si quelque chose fait mal, note-le et les séances le ménageront.
+319	Si le stress ou l’inquiétude gênent ta vie quotidienne, te font éviter des choses ou semblent toujours là, il est peut-être temps d’en parler à un professionnel.
+320	Si l’aliment n’est pas reconnu, enregistre ce que tu as dit comme note dans ton journal alimentaire et corrige-le plus tard.
+321	Si la base d’aliments est occupée, l’app le dit maintenant au lieu de ne rien afficher.
+322	Si les choses te pèsent trop,
+323	Si tu changes la fréquence à laquelle tu cuisines, ajoute à nouveau le rappel du jour de cuisine et supprime l’ancien.
+324	Si tu ne sais pas par où commencer, un médecin généraliste peut faire un premier bilan de santé mentale et t’orienter vers un spécialiste, comme un psychologue, un travailleur social ou un psychiatre.
+325	Si tu bois
+326	Si tu bois, note-le dans Littlespring cette semaine et regarde ton sommeil de la même nuit dans Liens.
+327	Si tu oublies un jour ton code, ce code est le
+328	Si tu oublies un jour ton code, ce code est le <b>seul</b> autre moyen d’entrer. Note-le et garde-le en lieu sûr, loin de ton téléphone.
+329	Si tu as un problème de santé mentale ou physique, parles-en d’abord à ton professionnel de santé, et préviens ton professeur.
+330	Si tu en as encore envie, prends-en : dans une assiette, assis, lentement. Une envie que tu savoures, c’est juste de la nourriture, sans culpabilité.
+331	Si tu ne sais pas par où commencer, qui peut faire un premier bilan de santé mentale ?
+332	Si tu as des courbatures, marque un jour de repos dans Sport et fais plutôt une marche tranquille.
+333	Plans si-alors
+334	Ignorer les erreurs
+335	Imagerie ou scanner
+336	Impérial : lb, ft, miles
+337	Importer une copie
+338	Importer depuis Samsung Health, Google Fit, Fitbit ou un fichier
+339	Importer depuis d’autres apps, ou exporter un CSV
+340	Importé. Déverrouille avec le code de cette copie.
+341	Dans Safari, touche <b>Partager</b> ⬆️, puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.
+342	Dans Samsung Health, touche ☰ ou ton profil, puis ⚙ Paramètres.
+343	En espagnol, les ingrédients et les étapes de chaque recette sont traduits, ainsi que les articles de courses.
+344	Dans une série d’expériences, les personnes encouragées à faire preuve d’autocompassion après un échec ont révisé plus longtemps pour l’examen suivant et étaient plus motivées pour corriger une faiblesse que les autres.
+345	Dans une étude avec des fumeurs, une courte leçon de surf sur l’envie n’a pas affaibli les envies. Mais une semaine plus tard, ceux qui l’avaient apprise fumaient moins de cigarettes que les autres.
+346	Dans un navigateur web, Littlespring ne peut pas chiffrer ce qu’il enregistre comme le fait l’app Android : c’est ton navigateur et ton appareil qui le protègent. Pour les données de santé, l’app Android est l’endroit le plus sûr.
+347	Au lit
+348	En fleur
+349	En cours
+350	Le soir, Sprig donne la météo de demain : une ligne sur demain basée sur tes propres tendances.
+351	Dans les expériences, à quoi l’autocompassion a-t-elle mené ?
+352	Dans le jardin, Dewey prend l’éclairage du jardin comme Sprig
+353	Dans le jardin, Dewey parle de ce que tu as touché avec de vraies phrases : « Oh, c’est ton badge “Première séance” ! », « C’est ta plante Fil dentaire ! Elle pousse chaque semaine où tu gardes cette habitude. »

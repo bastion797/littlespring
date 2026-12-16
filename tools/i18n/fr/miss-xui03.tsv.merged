@@ -1,0 +1,366 @@
+0	Les plateaux sont normaux et souvent temporaires.
+1	Platine
+2	Lecture
+3	Lancer les sons pour dormir
+4	En lecture
+5	Plus {n} minutes de méditation 🧘
+6	Étang
+7	Étang · Événement de printemps
+8	Porc
+9	Publié sur GitHub, où tout le monde peut le lire. Merci de ne pas mettre de détails de santé privés.
+10	Ordonnance
+11	Appuie longuement sur une carte de l’Accueil, puis fais-la glisser où tu veux. Touche Personnaliser Accueil pour choisir les cartes affichées.
+12	Aperçu
+13	Privé : les photos restent sur ce téléphone et ne sont pas dans les sauvegardes. Le mieux : même endroit, même lumière et même pose toutes les {n} à {n} semaines.
+14	Privé : les photos restent sur ce téléphone. Elles sont incluses dans tes fichiers de sauvegarde (tu peux désactiver ça dans Moi → Sauvegarde).
+15	Dans les études, les programmes duraient souvent 8 semaines. Pas besoin de longues séances : quelques minutes la plupart des jours, c’est un bon début, et ça s’additionne.
+16	Progrès
+17	Se promettre de manger moins
+18	Protéines
+19	Protéines en moyenne : {n} g sur ton objectif de {n} g. Ajoute des œufs, du yaourt grec ou du poulet au petit-déjeuner.
+20	Protéines en moyenne : {n} g sur ton objectif de {n} g. Ajoute des œufs, du yaourt grec ou du poulet au petit-déjeuner.
+21	Objectif de protéines
+22	Jours avec objectif de protéines
+23	Objectif de protéines atteint {n} jours
+24	Les protéines sont le nutriment le plus rassasiant, et elles t’aident à garder tes muscles quand tu te mets en forme.
+25	Les protéines rassasient
+26	Protéines : {n}/{n} g
+27	Fier
+28	Notes de psychiatrie
+29	Pouls
+30	Mettre une corbeille de fruits sur le plan de travail
+31	QR code indisponible. Utilise Envoyer le lien.
+32	Quadriceps
+33	Quadriceps : {n} séries
+34	Quadriceps : {n} séries
+35	Question {x} sur {n}
+36	Rapide
+37	Pluie
+38	La pluie, la neige, les nuages et les orages s’affichent dans le jardin. Utilise ta position approximative (à environ {n} km près), envoyée uniquement au service météo gratuit Open-Meteo.
+39	Les jours de pluie vont avec une humeur plus basse ({n} contre {n}). Une lampe lumière du jour ou une marche entre deux averses peuvent aider.
+40	Éruption cutanée
+41	Noter
+42	Noter la nuit dernière ({n} h)
+43	Note ton effort de 0 (assis) à 10 (à fond). Modéré, c’est environ 5 ou 6. Intense commence vers 7 ou 8.
+44	Réimporte quand tu veux : les jours que tu as déjà sont mis à jour, et ce que tu as saisi toi-même est conservé.
+45	Atteindre le niveau {n}
+46	Atteindre le niveau {n} (gagne de l’XP avec tout ce que tu enregistres)
+47	Atteint
+48	Lire
+49	Lire la lettre de Sprig
+50	Relire
+51	Lire {n} leçons de Dewey
+52	Lecture des PDF, par Mozilla, licence Apache 2.0.
+53	Lecture du texte sur les photos, licence Apache 2.0.
+54	Prêt quand tu l’es.
+55	Récents
+56	Erreurs récentes :
+57	Recettes
+58	Enregistrements partagés sur freesound.org, Wikimedia Commons et Pixabay, sous CC0, domaine public, licence Pixabay ou CC BY. Chaque auteur est cité dans Sons pour dormir › Crédits des sons.
+59	Les dossiers ne sont ni dans la synchronisation ni dans ta sauvegarde habituelle. Exporte une copie chiffrée pour les garder en sécurité ; seul ton code d’accès ou ton code de récupération peut l’ouvrir.
+60	En récupération
+61	Récupération
+62	Actualiser
+63	Régulier
+64	Dormir régulièrement moins de 7 heures est associé à la prise de poids, au diabète, à l’hypertension, aux maladies cardiaques, à la dépression, à une immunité plus faible et à plus de douleurs.
+65	Détendu
+66	Souviens-toi de ce que tu ressentais ce jour-là.
+67	Me rappeler de prendre rendez-vous
+68	Rappels
+69	Les rappels sur Android montrent Dewey (build 24)
+70	Retirer
+71	Répétitions
+72	Remplacer
+73	Réinitialiser
+74	Remettre mon plan à ceci
+75	Repos
+76	Repos {n} secondes
+77	Jours de repos, de maladie et de blessure, et tes réponses aux questions de Dewey · rien pour l’instant
+78	Repos.
+79	Reposé
+80	Agité
+81	Restaurer
+82	Résultat
+83	Riz, haricots et bananes plantains
+84	Laisser passer une envie pendant {n} minutes l’a affaiblie {n} fois sur {n}.
+85	Juste après un repas
+86	En hausse
+87	Rivière
+88	Débutant
+89	Difficile
+90	Tour {n}. Effort.
+91	Routines
+92	Course
+93	Triste
+94	Salade
+95	Plateau de makis au saumon
+96	Le sel fait retenir l’eau à ton corps pendant un jour ou deux.
+97	Comme ton premier résultat ({x}).
+98	sam.
+99	Samedi
+100	Enregistrer
+101	Enregistrer comme note à corriger plus tard
+102	Enregistrer ce que j’ai dit comme note à corriger plus tard
+103	Garde ton code de récupération
+104	Enregistrer {n} de tes propres recettes
+105	Enregistré comme note dans Esprit › Journal
+106	Enregistré dans les notes du dossier (chiffré)
+107	Enregistré dans ton journal alimentaire. Touche-le plus tard pour corriger les calories
+108	« {x} » enregistré
+109	Dis bonjour à Sprig sur l’écran d’accueil
+110	Scanner le QR code
+111	Épouvantail
+112	Effrayé
+113	Scientifique
+114	Les soirées sans écran vont avec environ {n} minutes de sommeil en plus.
+115	Les soirées sans écran n’ont pas encore changé ton sommeil.
+116	Soirées sans écran
+117	Faire défiler ton téléphone
+118	Rechercher
+119	Cherche un restaurant ou un plat et touche <b>Ajouter</b>.
+120	Cherche un restaurant ou un plat, comme Royal Greens ou tikka, et touche Ajouter. Les valeurs Wonder sont des estimations.
+121	Cherche parmi plus de {n} plats et boissons des {n} restaurants Wonder quand tu enregistres un repas, ou trouve-les dans Manger dehors. Wonder ne publie pas les valeurs nutritionnelles, donc les chiffres de ses plats sont des estimations prudentes ; les boissons utilisent leurs valeurs d’étiquette habituelles.
+122	Cherche parmi {n} {n} articles de menu et produits quand tu enregistres un repas : {n} chaînes comme McDonald’s, Starbucks, Burger King, Chipotle, Chick-fil-A et Dunkin’, et des marques de distributeur de Trader Joe’s, Kirkland de Costco, Whole Foods, Walmart, Target, Aldi, Goya et plus encore.
+123	Événement saisonnier
+124	Deuxième
+125	Secondes
+126	Sections
+127	Tout voir
+128	Voir la tendance du sommeil
+129	Soin de soi
+130	Bienveillance envers soi
+131	Être bienveillant avec soi, ce n’est pas se laisser tout passer. C’est ce qui permet de continuer.
+132	Sésame
+133	Notes de séances et de rendez-vous, et sujets à aborder · rien pour l’instant
+134	Séances
+135	Règle un rappel de routine du soir dans Corps › Sommeil, et essaie la règle des 20 minutes cette semaine.
+136	Séries
+137	Séries faites en baisse de {n} % par rapport à la semaine dernière.
+138	Séries faites en hausse de {n} % par rapport à la semaine dernière.
+139	Réglages
+140	Apaisé
+141	La configuration propose maintenant de verrouiller l’appli avec ton empreinte, ton visage ou ton PIN, déjà coché. Décoche-le si tu préfères ne pas le faire.
+142	Sexe
+143	Partager
+144	Une douleur vive, nouvelle ou qui s’aggrave est un signe pour arrêter et consulter un médecin ou un kiné.
+145	Plaque au four
+146	Crustacés
+147	Le manque de sommeil augmente la faim et les envies.
+148	Épaules
+149	Épaules : {n} séries
+150	Épaules : {n} séries
+151	Fais-moi visiter
+152	Afficher plus ({n} restants)
+153	Douche
+154	Affichage des {n} premières pages sur {n}.
+155	{n} affichés sur {n}. Cherche pour en voir plus, comme un restaurant ou un plat.
+156	Malade
+157	Côté
+158	Vue de profil
+159	Silence
+160	Argent
+161	Assis-debout
+162	Rester assis longtemps raidit le bas du dos.
+163	Peau
+164	Passer
+165	Sauter le dîner pour compenser
+166	Exclus les protéines que tu ne veux pas, comme le porc ou les crustacés, via les questions de Dewey ou les réglages du plan.
+167	Sauter des repas
+168	Ciel
+169	Ciel · Événement d’été
+170	Luge
+171	Sommeil
+172	Sommeil (heures)
+173	Les experts du sommeil de l’American Academy of Sleep Medicine et de la Sleep Research Society sont d’accord : les adultes devraient dormir 7 heures ou plus par nuit, régulièrement.
+174	Sommeil de la nuit dernière
+175	Nuits par durée de sommeil : {x}
+176	Sons pour dormir en lecture
+177	Minuteur de sommeil · baisse progressivement à la fin
+178	Sommeil {n} h
+179	Dormir {n} heures ou plus pendant {n} nuits (pas forcément d’affilée)
+180	Sommeil {n}/{n}
+181	Sommeil : {n} heures par nuit en moyenne ({n} nuits enregistrées)
+182	Faire une grasse matinée d’une heure ou plus après ton réveil habituel va avec moins d’énergie ({n} contre {n}), même avec le sommeil en plus.
+183	Dormir plus de 9 heures peut convenir aux jeunes adultes, aux personnes qui rattrapent du sommeil perdu ou aux personnes malades.
+184	{n} heures dormies
+185	Respirer lentement calme ton système nerveux.
+186	Les habitudes petites et précises sont celles qu’on garde.
+187	Les petits pas gagnent
+188	Réveil intelligent et ronflements
+189	Smoothie
+190	Collation
+191	Éternuements
+192	Répéter dans 9 minutes
+193	Rappel dans 9 minutes 😴
+194	Ronflements
+195	Sprig des neiges
+196	Donc une meilleure nuit peut rendre plus facile de bien manger le lendemain, sans effort de volonté en plus.
+197	Pour que le réveil puisse te réveiller même quand le téléphone est verrouillé, autorise les alarmes en plein écran pour Littlespring.
+198	Pour que le réveil puisse te réveiller même quand le téléphone est verrouillé, autorise les notifications pour Littlespring.
+199	Sodium
+200	Un peu à chaque repas
+201	Certains aliments d’aujourd’hui n’ont pas d’infos sur les glucides ou le sucre (saisis à la main ou enregistrés avant cette mise à jour), donc ces totaux peuvent être trop bas.
+202	Certaines valeurs ne sont pas connues pour cet aliment.
+203	Parfois
+204	Parfois, c’est la soif. Si c’est la faim, mange.
+205	Son
+206	Sons
+207	Les sons sont maintenant des boutons compacts ; le volume de chaque son de ton mélange est dans la carte du haut.
+208	Sources
+209	Soja
+210	Spaghettis aux boulettes de viande
+211	Cierges magiques
+212	Spécial {n}/{n}
+213	Faire {n} minutes de sport au total
+214	Répartition
+215	Sports
+216	Spotting
+217	Le répartir sur la journée marche mieux qu’une grosse portion au dîner. Vise un peu à chaque repas : œufs, yaourt, haricots, poisson, poulet, tofu.
+218	Le répartir aide la satiété et les muscles.
+219	Sprig et le jardin
+220	Sprig fait coucou
+221	Sprig, {x}, endormi
+222	Visite de Sprig · {n} sur {n}
+223	Toute la visite de Sprig
+224	En germination
+225	Enchaîne-la
+226	Debout
+227	Commencer
+228	Commence par tes dernières règles
+229	Départ {n} kg
+230	Départ {n} lb
+231	Commencer {n} séances après {n} h du soir
+232	Commencer {n} séances avant {n} h du matin
+233	Au départ
+234	À partir de 30 ans environ, on perd naturellement environ 3 à 5 % de sa masse musculaire par décennie. Avec le temps, ça veut dire moins de force et des tâches quotidiennes plus difficiles.
+235	Commence doucement et atteint le volume maximal en une minute environ.
+236	Affamé
+237	Statisticien
+238	Statistiques et rapports
+239	Rester dans ta zone de maintien {n} semaines d’affilée
+240	Stable
+241	Acier
+242	Jours avec objectif de pas
+243	Objectif de pas atteint {n} jours
+244	Pas
+245	Pas, fréquence cardiaque et données de ton téléphone ou d’autres applis · rien pour l’instant
+246	Pas, fréquence cardiaque et données de ton téléphone ou d’autres applis · {n} élément
+247	Pas, fréquence cardiaque et données de ton téléphone ou d’autres applis · {n} éléments
+248	Raideur
+249	Rendez-vous à prendre : {x}
+250	Sauté au wok
+251	Arrêter
+252	Arrêter les sons pour dormir
+253	Arrêter les sons
+254	Arrêté
+255	S’arrête dans {n}:{n}
+256	Chronomètre
+257	Magasin
+258	Série
+259	Ruisseau
+260	Force
+261	La force compte
+262	Force {n}/{n}
+263	Le stress peut faire des plats réconfortants un soulagement, et c’est une réaction très humaine.
+264	Stressé
+265	Fort
+266	Un Sprig tout trapu dans chaque animation, de nouvelles scènes, 36 badges et 22 icônes
+267	Style
+268	Suggéré
+269	Suggéré selon ton âge
+270	Suggéré selon ta taille et ton poids
+271	Suggéré selon tes séances récentes
+272	Résumé
+273	Résumé copié
+274	Soleil
+275	Dimanche
+276	Tournesols
+277	Superset : retour à {x}
+278	Superset : enchaîne avec {x}
+279	Échanger
+280	Transpiration
+281	Sucré
+282	Gonflement
+283	Natation
+284	Fais glisser à gauche ou à droite pour changer de page dans un onglet ; fais glisser un aliment, une pesée ou une nuit vers la gauche pour le supprimer (avec Annuler l’action)
+285	Passe du système impérial au métrique dans le calculateur, et choisis °F ou °C pour la température.
+286	Change de côté
+287	Suivi des symptômes
+288	Symptômes
+289	Symptômes : touche Plus de symptômes pour environ 90 de plus, par groupes comme estomac, respiration, peau et humeur, avec une barre de recherche.
+290	TSH (thyroïde) (mUI/L)
+291	Prendre une photo
+292	Faire une visite ?
+293	Faire une marche de {n} minutes
+294	À retenir
+295	Pris comme prévu environ {n} % du temps
+296	Parle-toi comme tu parlerais à un ami : « C’était une journée difficile. Qu’est-ce qui m’aiderait demain ? »
+297	Poulet tandoori
+298	Touche
+299	Touche Rassasiant par calorie pour voir les aliments que tu manges qui donnent le plus de nourriture pour leurs calories.
+300	Touche Récupération pour voir quels muscles récupèrent encore et lesquels sont prêts à travailler.
+301	Touche Partager ma carte pour montrer ton QR code, ou Ajouter un ami pour scanner le sien.
+302	Touche Sprig {n} fois
+303	Touche Faire la visite de Sprig ici, ou touche Dewey dans le coin de n’importe quelle page pour une visite de cette page seulement.
+304	Touche Transformer en repas enregistrés pour vérifier les aliments et les ajouter à ce repas.
+305	Touche Utiliser mon propre son et choisis une chanson ou un fichier audio sur ton téléphone. Touche Tester pour l’écouter.
+306	Touche le nom d’un aliment, change l’heure du repas et enregistre. Liens s’en sert pour étudier l’heure des repas.
+307	Touche encore pour changer son intensité ; une quatrième touche le retire.
+308	Touche des symptômes et écris une note privée sur ce que tu ressens aujourd’hui.
+309	Touche des symptômes et écris une note privée sur ce que tu ressens aujourd’hui. Touche Plus de symptômes pour environ {n} de plus, groupés et faciles à chercher.
+310	Touche-moi pour ajouter des choses vite, ou pour de l’aide.
+311	Touche les sons ci-dessous pour les mélanger, ou commence avec un mélange tout prêt.
+312	Touche la zone et reçois un enchaînement doux qui évite de la forcer.
+313	Toucher « Terminer la journée » dans le journal alimentaire {n} jours
+314	Toucher des choses comme +1 verre ne fait plus sauter la page : ce que tu as touché reste en place et l’animation se joue au milieu de l’écran. Les pages ne bougent que pour le clavier ou quand Dewey ou Sprig montrent quelque chose.
+315	Dents
+316	Télescope
+317	Dis-nous ce que tu en penses ! Ça va directement à la personne qui fait Littlespring.
+318	Température
+319	Tester
+320	Thaï
+321	Merci !
+322	Merci ! Dewey l’a ajouté à tes notes.
+323	Merci ! Appuie sur Envoyer dans ton appli mail 💚
+324	Merci ! Ton retour a été publié 💚
+325	Ça peut te laisser plus fatigué et plus affamé le lendemain.
+326	Ça ne ressemble pas à un lien d’ami Littlespring
+327	Ça dépasse 50 Mo. Essaie une vidéo plus courte
+328	C’est la quantité hebdomadaire recommandée par les recommandations de santé. Bravo.
+329	C’est pour ça que Littlespring affiche une moyenne sur {n} jours. La tendance sur plusieurs semaines raconte la vraie histoire.
+330	Le %VQ montre quelle part de la quantité d’une journée une portion t’apporte. 5 % ou moins, c’est peu. 20 % ou plus, c’est beaucoup.
+331	L’échelle de 0 à 10
+332	L’objectif des 10 000 pas vient d’une campagne marketing au Japon, pas d’une étude.
+333	Les Dietary Guidelines 2025–2030 conseillent de boire moins d’alcool pour une meilleure santé globale. L’alcool ajoute aussi des calories sans rassasier, et il peut faire baisser ta vigilance face à la nourriture.
+334	Les Dietary Guidelines for Americans 2025–2030 suggèrent 1,2 à 1,6 gramme par kilo par jour, avec des protéines à chaque repas. Pour un adulte de 70 kg (154 lb), ça fait environ 84 à 112 grammes.
+335	L’American Academy of Sleep Medicine recommande fortement la thérapie cognitivo-comportementale de l’insomnie (TCC-I). Elle combine l’apprentissage sur le sommeil et des habitudes comme le contrôle du stimulus et la restriction du sommeil, en général sur 4 à 8 séances.
+336	La valeur quotidienne pour les fibres sur les étiquettes est de 28 grammes par jour. Les haricots, les lentilles, les céréales complètes, les légumes, les fruits, les noix et les graines en sont de bonnes sources.
+337	Les National Academies fixent un apport adéquat d’environ 3,7 litres par jour pour les hommes et 2,7 litres pour les femmes. C’est l’eau totale venant des boissons et de la nourriture, pas seulement l’eau plate.
+338	Le widget Sprig ouvre seulement cet écran d’ajout rapide, pour que tu enregistres et passes à autre chose. <b>Dis-le</b> sur le widget passe directement à la voix.
+339	Le widget Sprig ouvre seulement cet écran d’ajout rapide, pour que tu enregistres et passes à autre chose. Dis-le sur le widget passe directement à la voix.
+340	Les jours avant tes règles. Le sommeil, l’humeur et les envies peuvent changer ; sois indulgent avec toi-même.
+341	Les jours où tu as fait tes mouvements simples · rien pour l’instant
+342	Le moment le plus facile pour commencer une nouvelle habitude, c’est juste après une que tu as déjà.
+343	La première phase de sommeil paradoxal arrive au bout d’environ 90 minutes.
+344	La première fois que tu ouvres Sport, Manger, Esprit, Soin de soi ou Centre, Dewey propose de t’aider : comme coach sportif, nutritionniste, prof de méditation et de yoga, guide de soin de soi ou statisticien. Dis non et il reste discret ; touche-le dans le coin pour changer d’avis.
+345	Le but n’est pas un régime parfait pendant quelques mois. Ce sont des habitudes que tu garderais volontiers des années.
+346	L’habitude que tu as déjà devient le déclencheur de la nouvelle.
+347	La liste montre une semaine. Touche ‹ pour la semaine d’avant, ou choisis un mois pour y aller. Chaque nuit est conservée.
+348	L’apport nutritionnel recommandé, en place depuis longtemps, est de 0,8 gramme de protéines par kilo de poids corporel par jour. Il a été fixé comme la quantité qui évite un manque, pas comme un idéal.
+349	La vieille règle « enlève 3 500 calories, perds une livre » est trop simple. Quand ton poids change, l’énergie que ton corps utilise change aussi, donc les progrès ralentissent avec le temps. Des chercheurs des NIH ont créé leur Body Weight Planner pour en tenir compte.
+350	Les chercheurs ont suggéré de voir les variations entre week-end et semaine comme normales, pas comme une prise de poids. C’est pour ça que Littlespring affiche une moyenne sur 7 jours.
+351	La balance n’a pas bougé depuis {n} jours. Qu’est-ce qui est le plus probable ?
+352	La balance est cassée
+353	La balance affiche environ {n} kg de plus le lendemain matin quand tu as mangé près de l’heure du coucher. C’est surtout de la nourriture et de l’eau encore dans ton corps, pas de la graisse.
+354	La balance affiche environ {n} lb de plus le lendemain matin quand tu as mangé près de l’heure du coucher. C’est surtout de la nourriture et de l’eau encore dans ton corps, pas de la graisse.
+355	La deuxième édition a abandonné l’ancienne règle selon laquelle l’activité ne compte que par tranches de 10 minutes. De petits moments de mouvement dans la journée s’additionnent.
+356	Thème
+357	Thérapie
+358	Notes de thérapie
+359	Ils marchent pour les moments difficiles : « Si on me propose du gâteau au travail, alors je prendrai une petite part et je la mangerai lentement. » « Si je suis fatigué après le travail, alors je ferai juste 5 minutes. »
+360	Cuisse
+361	Cuisse (cm)
+362	Cuisse (in)
+363	Pense à un moment délicat de ta semaine et écris un plan si-alors pour ça.
+364	Troisième
+365	La soif peut beaucoup ressembler à la faim ou à la fatigue.

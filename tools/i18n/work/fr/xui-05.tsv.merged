@@ -1,0 +1,376 @@
+1839	Ta moyenne sur 7 jours sur quelques semaines
+1840	Tes Liens peuvent montrer comment le sommeil influe sur ton humeur et ton énergie.
+1841	Ton énergie de l’après-midi est meilleure quand tu manges avant {n} h du matin ({n} contre {n}).
+1842	Ton énergie de l’après-midi est plus basse après un gros déjeuner ({n} contre {n}). Un déjeuner plus léger et une collation plus tard peuvent aider.
+1843	Ton poids moyen cette semaine est de {n} kg, à peu près comme la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1844	Ton poids moyen cette semaine est de {n} kg, {n} kg de plus que la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1845	Ton poids moyen cette semaine est de {n} kg, {n} kg de moins que la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1846	Ton poids moyen cette semaine est de {n} lb, à peu près comme la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1847	Ton poids moyen cette semaine est de {n} lb, {n} lb de plus que la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1848	Ton poids moyen cette semaine est de {n} lb, {n} lb de moins que la semaine dernière. Les moyennes lissent l’eau et le sel, donc elles racontent la vraie histoire.
+1849	Tes sauvegardes sont verrouillées avec ta phrase secrète. Garde-la par écrit : sans elle, elles ne peuvent pas être ouvertes.
+1850	Ton corps demande une journée plus légère. Une journée douce te conviendrait peut-être mieux : un yoga doux ou une marche tranquille, ça compte aussi.
+1851	Ton énergie est meilleure les jours où tu bois la moitié de ton eau avant {n} h de l’après-midi ({n} contre {n}).
+1852	Ton énergie est meilleure les jours où tu bois la moitié de ton eau avant {n} h de l’après-midi ({x} contre {x})
+1853	Ton énergie est plus haute les lendemains d’un jeûne de {n} heures ou plus ({n} contre {n}).
+1854	Ton énergie est plus haute les jours où tu manges avant {n} h du matin ({n} contre {n}) que quand ton premier repas est après midi.
+1855	Ton énergie est basse. Une journée douce te conviendrait peut-être mieux : un yoga doux ou une marche tranquille, ça compte aussi.
+1856	Ton énergie est plus basse la semaine avant tes règles ({n} contre {n}).
+1857	Ton énergie est plus basse les jours où tu termines un jeûne de {n} heures ou plus ({n} contre {n}). Un jeûne plus court te conviendrait peut-être mieux.
+1858	Ton énergie est plus basse les jours de pluie ({n} contre {n}).
+1859	Ton énergie est plus basse le lendemain d’une journée très sucrée ({n} contre {n}).
+1860	Ton énergie est plus basse le lendemain d’un repas près de l’heure du coucher ({n} contre {n}).
+1861	Ton énergie est plus basse le lendemain d’une caféine tardive ({n} contre {n}).
+1862	Ton énergie baisse en général l’après-midi ({n} le matin, {n} après midi).
+1863	Ta dépense estimée :
+1864	Ta première leçon est au-dessus.
+1865	La première compte le plus
+1866	Tes habitudes ont cessé de marcher
+1867	Ton niveau, tous les badges et comment gagner de l’XP.
+1868	Ton humeur baisse un peu les jours de séance ({n} contre {n}). Peut-être y aller plus doucement ?
+1869	Ton humeur baisse la semaine avant tes règles ({n} contre {n} sur {n}). Prévoir des journées plus légères à ce moment-là peut aider.
+1870	Ton humeur est meilleure après les nuits qui suivent ton rythme habituel ({n} contre {n} sur {n}) qu’après les nuits décalées d’une heure ou plus.
+1871	Ton humeur est meilleure après {n} heures de sommeil ou plus ({n} contre {n} sur {n}).
+1872	Ton humeur est meilleure les jours où tu manges avant {n} h du matin ({n} contre {n}).
+1873	Ton humeur est plus haute la semaine avant tes règles ({n} contre {n} sur {n}).
+1874	Ton humeur est plus basse la semaine avant tes règles ({n} contre {n} sur {n}).
+1875	Ton humeur est plus basse les jours chauds ({n} contre {n} sur {n}).
+1876	Ta grosse journée de la semaine. Fais la séance ci-dessous, ou une marche de {n} minutes. Les deux comptent.
+1877	Tes plans, tes recettes, ta liste de courses, ton garde-manger et tes tickets de caisse · rien pour l’instant
+1878	Tes plans, tes recettes, ta liste de courses, ton garde-manger et tes tickets de caisse · {n} élément
+1879	Tes plans, tes recettes, ta liste de courses, ton garde-manger et tes tickets de caisse · {n} éléments
+1880	Ton objectif de protéines est dans le journal alimentaire.
+1881	Ta position approximative (à environ {n} km près) est envoyée à Open-Meteo pour la météo. Désactive-la dans le jardin.
+1882	Tes routines et les jours où tu les as cochées · rien pour l’instant
+1883	La qualité de ton sommeil est un peu plus basse après les séances ({n} contre {n}). Une séance plus tôt pourrait aider.
+1884	La qualité de ton sommeil est de {n} points plus haute après les jours de séance.
+1885	Ton environnement façonne tes choix plus que ta volonté.
+1886	Ta semaine
+1887	Ton poids peut varier de quelques livres ou d’un ou deux kilos d’un jour à l’autre. L’eau, le sel, les glucides, ton cycle et même l’heure de ton dernier repas jouent tous un rôle.
+1888	Ton poids est resté à peu près stable ces dernières semaines (+{n} lb/semaine). Baisser tes calories de {n} devrait relancer les progrès.
+1889	Ton poids a pris 1 kg le lendemain matin d’un dîner salé. Qu’est-ce qui est le plus probable ?
+1890	Tu n’es pas au top. Une journée douce te conviendrait peut-être mieux : un yoga doux ou une marche tranquille, ça compte aussi.
+1891	Tu as terminé les {n} leçons. Dewey va recommencer depuis le début, et elles se lisent autrement la deuxième fois.
+1892	Zéro
+1893	une baisse de pression atmosphérique
+1894	une journée chaude
+1895	une nuit hors de ton rythme habituel
+1896	environ {n} kcal par jour
+1897	environ {n} kcal · {n} g de protéines
+1898	âge
+1899	de l’alcool la veille
+1900	moy. {n} / {n}
+1901	moy. {n} h
+1902	mieux
+1903	ennuyé
+1904	budget
+1905	calories
+1906	a encouragé :
+1907	jour
+1908	jours
+1909	ex. Premier 5 km, Nouveau travail, Déménagement à NYC
+1910	un repas près de l’heure du coucher la veille au soir
+1911	compléter jusqu’à {n} kcal
+1912	empreinte, visage ou PIN quand tu ouvres l’appli
+1913	fitbit.com → Paramètres → Exportation des données, puis choisis le zip.
+1914	genre
+1915	verres
+1916	heureux
+1917	taille
+1918	thé chaud, nature, Wonder
+1919	de la caféine tardive la veille
+1920	moins d’une heure
+1921	seul
+1922	minutes
+1923	mois
+1924	mois
+1925	nuits
+1926	nuits dans le rythme
+1927	aucun
+1928	rien pour l’instant
+1929	sur {n} jours
+1930	sur {n} ✓
+1931	seulement
+1932	facultatif
+1933	protéines
+1934	triste
+1935	s
+1936	portions
+1937	pack de collation, Wonder
+1938	stressé
+1939	takeout.google.com → Fit → exporter, puis choisis « Daily activity metrics.csv » (ou le zip).
+1940	la semaine avant tes règles
+1941	fatigué
+1942	aujourd’hui
+1943	variété
+1944	semaine
+1945	semaines
+1946	poids
+1947	moins bien
+1948	an
+1949	ans
+1950	{n} / {n} XP jusqu’au niveau {n}
+1951	{n} XP jusqu’au niveau {n} · « {x} » au niveau {n}
+1952	{n} par jour
+1953	{n} minutes actives
+1954	{n} journées complètes
+1955	{n} semaines de soin du dos
+1956	{n} séances calmes
+1957	{n} défis
+1958	{n} bilans d’humeur cette semaine. Tu te connais un peu mieux à chaque fois.
+1959	{n} bilans de santé
+1960	{n} retours
+1961	{n} jour
+1962	{n} jour de retard
+1963	{n} jours terminés
+1964	{n} jours d’affilée à enregistrer tes repas. Continue comme ça !
+1965	{n} jours sur {n} jours
+1966	{n} jours de retard
+1967	{n} jours de journal alimentaire
+1968	{n} jours de repas planifiés
+1969	{n} jours planifiés
+1970	{n} jours ▾
+1971	{n} déc. : pas fait
+1972	{n} aliments différents
+1973	{n} routines différentes
+1974	{n} doses prises
+1975	{n} entrées
+1976	{n} entrée
+1977	{n} ami
+1978	{n} amis
+1979	{n} g de glucides
+1980	{n} g de glucides · {n} g de lipides
+1981	{n} g de lipides
+1982	{n} g de protéines par jour
+1983	{n} g de protéines par jour (objectif {n} g)
+1984	{n} verre d’eau
+1985	{n} verres
+1986	{n} verres d’eau
+1987	{n} notes de gratitude
+1988	{n} h de sommeil en moyenne
+1989	{n} h de sommeil par nuit · humeur {n} sur {n}
+1990	{n} habitudes cochées
+1991	{n} heures de sommeil
+1992	{n} heures de sommeil par nuit, humeur plutôt bonne.
+1993	{n} heures de sommeil par nuit, humeur plutôt excellente.
+1994	{n} heures de sommeil par nuit, humeur plutôt basse.
+1995	{n} heures de sommeil par nuit, humeur plutôt correcte.
+1996	{n} heures de sommeil par nuit, humeur plutôt difficile.
+1997	{n} heures de sommeil par nuit.
+1998	{n} heures de marche
+1999	{n} idée correspond.
+2000	{n} idées correspondent.
+2001	{n} entrées de journal
+2002	{n} kcal par jour en moyenne · {n} jour enregistré
+2003	{n} kcal par jour en moyenne · {n} jour enregistré · {n} sous ta limite
+2004	{n} kcal par jour en moyenne · {n} jours enregistrés
+2005	{n} kcal par jour en moyenne · {n} jours enregistrés · {n} sous ta limite
+2006	{n} feuilles à dépenser
+2007	{n} restants
+2008	{n} restants aujourd’hui.
+2009	Limite {n}
+2010	{n} enregistrés
+2011	{n} minutes de méditation
+2012	{n} millions de pas au total
+2013	{n} min de méditation enregistrées 🧘
+2014	{n} min · environ {n} kcal · {n} g de protéines
+2015	Marche de {n} minutes
+2016	{n} minutes de marche
+2017	{n} bilans d’humeur
+2018	{n} nouveau badge
+2019	{n} nouveaux badges
+2020	{n} nuit de sommeil enregistrée
+2021	{n} nuits sur {n} jours
+2022	{n} nuits enregistrées
+2023	{n} nuits de {n} heures ou plus
+2024	{n} nov. : pas fait
+2025	{n} d’entre elles ont suivi une nuit courte, donc tu rattrapais peut-être du sommeil.
+2026	{n} de ces {n} longues nuits ont commencé ou fini avec une heure ou plus de décalage sur tes horaires habituels, ce qui peut te laisser groggy.
+2027	{n} sur {n}
+2028	{n} jours sur {n}
+2029	{n} jours sur {n} cette semaine. Le plus gros point, c’est ta grosse journée.
+2030	{n} sur {n} faits aujourd’hui. Touche pour cocher.
+2031	{n} verres sur {n}
+2032	{n} leçons lues sur {n}
+2033	{n} minutes sur {n}
+2034	{n} nuits sur {n}
+2035	{n} nuits sur {n} à tes horaires habituels
+2036	{n} lues sur {n}. Une nouvelle se débloque chaque jour.
+2037	{n} séances sur {n}
+2038	{n} recettes perso
+2039	Bouteille de {n} oz, Wonder
+2040	Canette de {n} oz, Wonder
+2041	Gourde de {n} oz, Wonder
+2042	{n} oz, noir, Wonder
+2043	{n} oz, lait entier, Wonder
+2044	{n} de chaque côté
+2045	{n} records personnels
+2046	{n} plats de restaurant
+2047	{n} routines
+2048	{n} s
+2049	{n} séries
+2050	{n} séries · {n} minutes
+2051	{n} bouclier
+2052	{n} depuis {x}
+2053	{n} pas
+2054	{n} pas additionnés sur tous les jours dans l’appli (y compris les jours importés depuis Health Connect)
+2055	{n} pas en une journée
+2056	{n} symptômes enregistrés
+2057	{n} chose enregistrée 🌱
+2058	{n} choses enregistrées 🌱
+2059	{n} cette semaine
+2060	{n} cette semaine · limite {n}
+2061	{n} fois
+2062	{n} fois en {n} jours
+2063	{n} petit plaisir toutes les {n} séances (un jour de marche de {n} min compte pour ½). Il ajoute {n} kcal à la limite de ce jour-là. Tu peux en garder jusqu’à {n}
+2064	{n} constantes
+2065	{n} tours de taille
+2066	{n} minutes de marche
+2067	{n} marches
+2068	{n} marches cette semaine. Chaque pas compte !
+2069	{n} marches · {n} / {n}
+2070	{n} jours avec objectif d’eau
+2071	{n} semaine dans la zone
+2072	{n} semaine dans l’objectif · {n} jours d’affilée
+2073	{n} séances le week-end
+2074	{n} séances le week-end · {n} / {n}
+2075	{n} semaines d’affilée dans l’objectif
+2076	{n} semaines dans la zone
+2077	{n} semaines dans l’objectif · {n} jour d’affilée
+2078	{n} semaines dans l’objectif · {n} jours d’affilée
+2079	{n} pesées
+2080	{n} pesées ce mois-ci. Ta tendance devient plus claire.
+2081	{n} séance
+2082	{n} séance par semaine, {n} séries chacune, charges légères. Semaine {n} sur {n}.
+2083	{n} séance après {n} h du soir
+2084	{n} séance et {n} minutes de marche.
+2085	{n} séance et {n} minutes de marche. Objectif atteint !
+2086	{n} minutes de séance
+2087	{n} séance commencée avant {n} h du matin
+2088	{n} séance cette semaine
+2089	{n} séance · {n} verres d’eau par jour
+2090	{n} séance.
+2091	{n} séance. Objectif atteint !
+2092	{n} séances par semaine, {n} séries chacune, charges légères. Semaine {n} sur {n}.
+2093	{n} séances après {n} h du soir
+2094	{n} séances et {n} minutes de marche.
+2095	{n} séances et {n} minutes de marche. Objectif atteint !
+2096	{n} séances avant {n} h du matin
+2097	{n} séances commencées avant {n} h du matin
+2098	{n} séances cette semaine
+2099	{n} séances cette semaine. Tu es lancé !
+2100	{n} séances · {n} verres d’eau par jour
+2101	{n} séances · {n} min de marche · {n} verres d’eau par jour
+2102	{n} séances · {n} pas · {n} min de marche · {n} verres d’eau par jour
+2103	{n} séances.
+2104	{n} séances. Objectif atteint !
+2105	{n} enchaînements de yoga
+2106	{n} · Un peu
+2107	{n} · Faim
+2108	{n} · Pas du tout
+2109	{n} · Affamé
+2110	{n} · Très faim
+2111	{n} × {n} de chaque côté
+2112	{n} % de la nuit sans bouger
+2113	{n} % du chemin parcouru, maintenant autour de {n} kg.
+2114	{n} % du chemin parcouru, maintenant autour de {n} lb.
+2115	Moyenne sur {n} jours : {n} kg.
+2116	Moyenne sur {n} jours : {n} lb.
+2117	Jeûne de {n} heures atteint
+2118	Série de {n} semaines
+2119	Ancrage {n}-{n}-{n}-{n}-{n}
+2120	Objectif {n}:{n}
+2121	{n} M de pas au total
+2122	{n} k pas au total
+2123	{n} k pas au total
+2124	{n}× par semaine
+2125	{x} Envoie une copie sur Google Drive ou à toi-même.
+2126	{x} commandes courantes à NYC
+2127	{x} démonstration, {x}
+2128	{x} en baisse de {n} % par rapport à la semaine dernière ({x} par jour).
+2129	{x} a poussé dans le jardin de Sprig · objectif d’événement atteint
+2130	{x} a poussé dans le jardin de Sprig · expérience terminée
+2131	{x} a poussé dans le jardin de Sprig · ami ajouté
+2132	{x} a poussé dans le jardin de Sprig · {n} nuits dans ton rythme
+2133	{x} séances de méditation ou de respiration
+2134	{x} minutes de méditation
+2135	{x} minutes de marche
+2136	{x} minutes de séances
+2137	{x} nouveaux records personnels
+2138	{x} verres sur {x}
+2139	{x} verres sur {x} aujourd’hui
+2140	{x} enregistré. Bravo.
+2141	{x} est apparu {n} jours sur {n} après une nuit hors de ton rythme habituel, contre {n} sur {n} les autres jours.
+2142	{x} est apparu {n} jours sur {n} après une nuit courte, contre {n} sur {n} les autres jours.
+2143	{x} est apparu {n} jours sur {n} après avoir bu, contre {n} sur {n} les autres jours.
+2144	{x} est apparu {n} jours sur {n} après un repas près de l’heure du coucher, contre {n} sur {n} les autres jours.
+2145	{x} est apparu {n} jours sur {n} la semaine avant tes règles, contre {n} sur {n} les autres jours.
+2146	{x} est apparu {n} jours sur {n} quand la pression atmosphérique a baissé, contre {n} sur {n} les autres jours.
+2147	{x} pas au total
+2148	{x} en hausse de {n} % par rapport à la semaine dernière ({x} par jour).
+2149	{x} semaine dans l’objectif · {x} jours d’affilée
+2150	{x} semaines d’affilée dans ton objectif hebdomadaire
+2151	{x} semaines dans l’objectif · {x} jour d’affilée
+2152	{x} · Leçon {n} sur {n}
+2153	{x} · environ {n} kcal · {n} g de protéines (une estimation approximative pour une portion de restaurant)
+2154	{x} · {n} min enregistrées
+2155	{x}, règles
+2156	{x}, règles, sélectionné
+2157	{x}, sélectionné
+2158	{x} : aujourd’hui ?
+2159	{x} : hier ?
+2160	{x} : {n} jour, au pire léger ({x})
+2161	{x} : {n} jour, au pire modéré ({x})
+2162	{x} : {n} jour, au pire fort ({x})
+2163	{x} : {n} jours, au pire léger ({x})
+2164	{x} : {n} jours, au pire modéré ({x})
+2165	{x} : {n} jours, au pire fort ({x})
+2166	{x} : {n} séries
+2167	{x}Niveau {x} · {x}
+2168	Jardin de {x} · Sprig est {x}
+2169	· Gagne ton premier badge
+2170	· Termine un événement saisonnier
+2171	· chaque année
+2172	· tous les {n} mois
+2173	· tous les {n} ans
+2174	· {n} jour enregistré
+2175	· {n} jours enregistrés
+2176	· {n} entrées
+2177	· {n} g de glucides
+2178	· {n} g de glucides · {n} g de lipides
+2179	× la quantité que tu as enregistrée
+2180	« Après m’être servi mon café du matin, je boirai un verre d’eau. » Ton café devient le rappel.
+2181	« J’ai déjà mangé un cookie, donc la journée est fichue. » Cette façon de penser transforme un petit choix en toute une mauvaise journée.
+2182	« Si je rentre affamé, alors je prendrai un yaourt pendant que je cuisine »
+2183	« S’il est {n} h du soir et que j’ai envie de grignoter, alors je me ferai d’abord une tasse de thé. »
+2184	« Je vais faire plus d’efforts cette semaine »
+2185	« Jamais de grignotage »
+2186	« {x} » dépasse 25 Mo.
+2187	↻ Replanifier remplace les repas que tu n’as pas encore mangés en suivant tes objectifs
+2188	■ Arrêter
+2189	○ Faire {n} séances
+2190	○ Enregistrer tes repas {n} jours
+2191	○ Dormir {n} heures ou plus pendant {n} nuits
+2192	○ Marcher {n} minutes
+2193	⭐ Temps forts · {n} moment clé
+2194	⭐ Temps forts · {n} moments clés
+2195	⭐ Épinglé comme moment clé
+2196	⭐ Moment clé
+2197	⭐ Enregistré comme moment clé
+2198	🌱 Suggestions
+2199	🎧 En lecture
+2200	🎧 Ton mélange
+2201	🎯 Objectifs avec une date
+2202	🎵 Utiliser mon propre son
+2203	🏋️ Séances
+2204	💡 Points clés
+2205	💧 Eau
+2206	💾 Enregistrer ce mélange
+2207	📄 Lire ce dossier
+2208	📊 Toutes mes statistiques et rapports
+2209	📎 Lire ce dossier
+2210	📝 Notes
+2211	📱 Utiliser Littlespring sur {d}
+2212	📲 Ajoute Littlespring à ton écran d’accueil
+2213	🙏 Gratitude
+2214	🚿 Objectif d’eau ! Sprig a arrosé le jardin

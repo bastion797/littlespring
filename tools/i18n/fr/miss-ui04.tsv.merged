@@ -1,0 +1,401 @@
+0	Toutes les quelques heures dans la journée
+1	Chaque séance terminée compte, yoga compris.
+2	Chaque verre d’eau que tu notes.
+3	Tout voyage commence quelque part.
+4	Chaque feuille ici vient de quelque chose que tu as fait !
+5	Chaque feuille de ce jardin vient de quelque chose que tu as fait.
+6	Chaque leçon cite ses sources à la fin. Les leçons sont des informations générales, pas des conseils médicaux.
+7	Chaque minute
+8	Chaque minute compte.
+9	Tous les mois
+10	Chaque mouvement garde la colonne soutenue ou neutre.
+11	Tous les chiffres de l’étiquette sont pour une portion. Si tu manges deux portions, double tout.
+12	Un sur deux
+13	Toutes les répétitions faites, mais c’était très dur ({x}/{n}). Maîtrise-le à
+14	Chaque répétition, c’est un peu de croissance
+15	Chaque série que tu coches pendant une séance.
+16	Tous les trois ou quatre mois, ou plus tôt si les poils s’abîment.
+17	À chaque fois
+18	Chaque astuce vient d’un organisme de santé comme l’ADA ou l’AAD. Tu peux lire les sources ici.
+19	Toutes les mises à jour, les plus récentes d’abord.
+20	Toutes les semaines
+21	Chaque pesée, saisie ou importée.
+22	Toutes les séances que tu as notées sont ici. Touches-en une pour la voir ou la modifier.
+23	Chaque séance, série et note
+24	Tous les ans
+25	Tous les {n} jours
+26	Tous les {n} jours (préparation des repas)
+27	Toutes les {n} min
+28	Toutes les {n} minutes, regarde quelque chose à environ {n} pieds pendant {n} secondes, et pense à cligner des yeux.
+29	Tous les {n} mois
+30	Toutes les {n} semaines
+31	Tous les {x} jour
+32	Tous les {x} jours
+33	Des portions du quotidien comme des bols, des poignées et des tranches
+34	Pas du quotidien
+35	Force du quotidien
+36	Tout le monde a des jours où un mouvement ne passe pas. C’est une information utile.
+37	Tout le monde commence quelque part. Modifie ça quand tu veux.
+38	Tout ce que Littlespring enregistre sur ce téléphone est chiffré, avec la clé gardée dans le matériel sécurisé du téléphone.
+39	Tout par jour sous forme de tableur (CSV) : pas, sommeil, fréquence cardiaque, poids, calories, protéines, marche et humeur. Pour une sauvegarde complète de l’appli, utilise Moi → Tes données.
+40	Tout a été supprimé
+41	Tout est fait pour aujourd’hui. Ton futur toi te dit merci !
+42	Tout est chiffré avant d’être enregistré, même les titres et les dates.
+43	Tout reste sur
+44	Tout ce que tu notes est stocké
+45	Tout ce que tu as mangé, avec les nutriments, et les notes de repas du widget
+46	Calories de l’exercice
+47	Tapis d’exercice
+48	Les images d’exercices affichent un espace réservé doux pendant le chargement, et les images du jour se téléchargent en arrière-plan après les mises à jour.
+49	Science de l’exercice
+50	Expérience arrêtée
+51	Expériences (carnet de labo de Dewey)
+52	Les expériences que tu as menées sur les {n} jours. Arrêter avant, c’est très bien, ça ne compte juste pas ici.
+53	Explique-moi ça
+54	Explorer seul
+55	Exporter une copie chiffrée
+56	Tout exporter
+57	Exporter {x}
+58	Sauce BBQ en plus
+59	Sauce Carolina Gold en plus
+60	Sauce BBQ au chipotle en plus
+61	Mayo au chipotle en plus
+62	Ranch en plus
+63	Calories en plus un jour plaisir
+64	Examen de la vue
+65	Fatigue oculaire
+66	Yeux, oreilles et bouche
+67	Guirlande lumineuse
+68	Bol de falafels
+69	Falafels en accompagnement
+70	Célèbre cookie noir et blanc
+71	Jeûne terminé à
+72	Jeûne commencé
+73	Perte plus rapide · {x}
+74	Démarrage plus rapide
+75	Démarrage plus rapide et texte plus soigné
+76	On s’endort plus vite, mais le sommeil est plus haché en fin de nuit
+77	On s’endort plus vite, mais on dort moins bien dans l’ensemble.
+78	Objectif de perte plus rapide
+79	Jeûne et objectif de calories
+80	Glycémie à jeun
+81	Objectif de jeûne
+82	Minuteur de jeûne
+83	Limite de lipides (g)
+84	Salade fattouche
+85	Peur d’une visite chez le médecin
+86	Les retours ne sont plus jamais publiés tout seuls sur GitHub : GitHub s’ouvre toujours d’abord, pour que tu voies exactement ce qui devient public.
+87	Retours sur GitHub
+88	Se sentir à plat
+89	Se sentir fatigué après une séance
+90	Se sentir trop plein
+91	Se sentir faible
+92	Explorateur d’émotions
+93	Ce genre de sentiments est plus facile à partager. Envoie un message à quelqu’un en qui tu as confiance, même juste pour dire bonjour.
+94	Pieds écartés de la largeur des hanches devant une chaise solide. Assieds-toi en arrière jusqu’à l’effleurer, puis redresse-toi. Poitrine haute, genoux au-dessus des orteils.
+95	Pieds bien ancrés, bras pliés devant la poitrine. Tourne doucement le haut du corps d’un côté à l’autre. Les hanches restent face à l’avant.
+96	Ferritine (réserves de fer)
+97	Fertile (estimation)
+98	Fenêtre de fertilité
+99	Fenêtre de fertilité (estimation)
+100	Place du festival
+101	Fettuccine aux crevettes et pesto de noisettes
+102	Moins d’ingrédients
+103	Moins de portions
+104	Moins de petits onglets : Jours de cuisine, Photos, Douleur, Humeur, Gratitude, Défis, Constantes, Minuteur, Rapport mensuel et Nouveautés s’ouvrent maintenant depuis une rangée de puces sur la page à laquelle ils appartiennent. Réaffiche n’importe lequel en onglet dans Moi → Organiser les onglets.
+105	Moins de symptômes
+106	Objectif de fibres (g)
+107	Les fibres en font partie aussi, et la plupart des gens n’en consomment pas assez.
+108	Remplir les repas vides
+109	Remplis la moitié de ton assiette de légumes ou de fruits. Ils ajoutent du volume pour peu de calories.
+110	Remplis À propos de toi pour planifier selon les calories et les protéines, ou ajoute des objectifs plus tard dans Moi.
+111	Remplis l’âge, la taille et le poids pour voir tes chiffres.
+112	Remplis les trois étapes ci-dessous. Ça prend environ {n} minutes, et l’appli s’en sert partout.
+113	Remplis ta carte d’urgence, au cas où.
+114	Remplir les repas jusqu’à
+115	Remplis ces champs.
+116	Remplir ces repas
+117	Rassasiant par calorie
+118	Remplit les repas vides avec des recettes adaptées à tes préférences.
+119	Remplit chaque repas vide de la semaine avec des recettes adaptées à tes préférences.
+120	Se remplit tous les {n} jours où tu atteins ton objectif d’eau. Tu en es à {x} jours.
+121	Trouver une recette
+122	Trouver des aliments
+123	Trouver des aliments riches en
+124	Trouver à proximité
+125	Trouver le juste milieu
+126	Trouve ton pourquoi
+127	Terminer un défi avec des amis
+128	Terminer une séance de méditation ou de respiration
+129	Terminer un événement de saison
+130	Termine une séance et les muscles que tu as travaillés s’allument ici.
+131	Terminer les quatre événements de saison
+132	Terminer une expérience dans le carnet de labo de Dewey
+133	Terminer une expérience dans le carnet de Dewey
+134	Terminer et enregistrer
+135	Terminer la journée ({x} repas laissé ouvert)
+136	Terminer la journée ({x} repas laissés ouverts)
+137	Finir de manger {n} heures avant le coucher
+138	Finir de manger {n} heures avant le coucher pendant {n} jours
+139	Terminer l’événement d’automne
+140	Atteins les objectifs de la saison pour faire pousser des décorations de saison.
+141	Terminer l’événement de printemps
+142	Terminer l’événement d’été
+143	Terminer l’événement d’hiver
+144	Termine ta journée
+145	Termine ta première séance
+146	Termine ton premier enchaînement de yoga
+147	Terminer {x} défis avec des amis
+148	Terminer {x} expériences
+149	Terminer {x} séances de méditation ou de respiration au total
+150	Terminer {x} séries au total
+151	Terminer {x} semaine du programme soin du dos
+152	Terminer {x} semaines du programme soin du dos
+153	Terminer {x} séances au total
+154	Terminer {x} séances un samedi ou un dimanche
+155	Terminer {x} enchaînements de yoga au total
+156	Tout finir pour ne pas gaspiller
+157	Première respiration
+158	Première séance de calme
+159	Premier défi
+160	Premier bilan de santé
+161	Première journée terminée
+162	Premier ami
+163	Premier verre d’eau de la journée. Bon début !
+164	Première note de gratitude
+165	Première moitié
+166	Première entrée de journal
+167	Première leçon
+168	Prénom ou surnom
+169	Première recette perso
+170	En premier :
+171	Première constante
+172	Premier tour de taille
+173	Première marche
+174	Première pesée
+175	Première séance
+176	Premier enchaînement de yoga
+177	D’abord, trouvons ton niveau. J’en ai proposé un d’après ton profil, mais c’est toi qui connais le mieux ton corps.
+178	D’abord, choisis le repas auquel tu ajoutes. J’ai deviné d’après l’heure.
+179	Poisson et fruits de mer, œufs et produits laitiers. Ni viande ni poulet.
+180	Tacos au poisson
+181	Aquarium
+182	Poisson, fruits de mer et œufs. Ni viande, ni poulet, ni produits laitiers.
+183	Import Fitbit
+184	Niveau de forme
+185	Rentre dans mes calories restantes aujourd’hui ({x} kcal)
+186	Petit cheeseburger Five Guys
+187	Cinq minutes douces pour te délier.
+188	Cinq minutes dehors le matin t’aident à mieux dormir ce soir.
+189	Cinq minutes, debout, pas besoin de tapis.
+190	Cinq fois fort
+191	Réparer des choses
+192	Corrigé : Dewey apparaissait un instant en bas à gauche avant de sauter à l’endroit où tu l’avais mis. Maintenant il apparaît directement là où tu l’as laissé.
+193	Corrigé : Centre › Défis pouvait ne plus s’ouvrir après le lancement d’un défi.
+194	Corrigé : les aliments ajoutés par code-barres s’affichent maintenant tout de suite dans le journal alimentaire.
+195	Corrigé : les aliments ajoutés par ajout rapide ou à la voix pendant que tu regardes un autre jour vont maintenant sur ce jour-là, et le panneau indique quel jour.
+196	Corrigé : en mode sombre, la petite astuce après un suivi d’humeur (comme « Peu d’énergie… Note de l’eau ») avait un texte clair sur une carte claire, donc seul le bouton se voyait. La même correction s’applique aux défis entre amis et aux questions de prévision.
+197	Corrigé : balayer une rangée de cartes (comme les mélanges tout faits) passait à un autre onglet au lieu de faire défiler la rangée.
+198	Corrigé : le bouton Je suis levé sur l’écran de réveil n’arrêtait pas l’alarme. Maintenant si, et Répéter est juste à côté.
+199	Corrections : données conservées au redémarrage
+200	Corrections : jardin et verrouillage de l’appli
+201	Allongé sur le banc, pieds bien ancrés, pousse les deux haltères vers le haut.
+202	Yaourt aromatisé
+203	Fil dentaire, petite brossette ou hydropulseur, une fois par jour.
+204	Tortilla de blé ({n} po)
+205	Enchaînement terminé. Beau travail.
+206	Enchaînement supprimé
+207	Nom de l’enchaînement, par ex. Mon étirement du soir
+208	Parterre de fleurs
+209	Vaccin contre la grippe
+210	Nourriture et eau
+211	La nourriture peut remplacer la compagnie. Envoyer un message à quelqu’un que tu apprécies vaut le coup d’essayer.
+212	Nombre d’aliments
+213	Envies de manger
+214	Données alimentaires
+215	Corrections pour la journée alimentaire, la liste de courses, le jardin et Dewey
+216	Aliment supprimé
+217	Aliments regroupés en petit-déjeuner, déjeuner, dîner, collations, dessert et boissons
+218	Aliments en espagnol
+219	Les étiquettes alimentaires ont l’air chargées, mais tu n’as besoin que de trois choses.
+220	Journal alimentaire
+221	Journal alimentaire par repas
+222	Maître du journal alimentaire
+223	Pro du journal alimentaire
+224	Ajout rapide dans le journal alimentaire : copie le petit-déjeuner, le déjeuner ou le dîner d’hier en une touche, et tes aliments habituels pour ce repas.
+225	Habitué du journal alimentaire
+226	Repas notés sur {x} jour
+227	Repas notés sur {x} jours
+228	Repas notés sur {x} jour{x}
+229	Repas notés {x} jours d’affilée
+230	Noteur de repas
+231	Recherches d’aliments
+232	Nom de l’aliment
+233	Aliments le
+234	Préférences alimentaires
+235	Préférences alimentaires et aliments que tu ne manges pas
+236	La recherche d’aliments n’affiche plus deux fois le même aliment. {n} doublons ont disparu, comme un second Big Mac ou à la fois « Feta cheese » et « Cheese, feta ». L’entrée la plus précise reste : l’étiquette d’une chaîne plutôt qu’une estimation.
+237	Repas ·
+238	Aliments, repas et recettes
+239	Les aliments ne peuvent pas être déplacés vers un jour futur
+240	Des aliments du monde entier
+241	Aliments riches en fibres ou en protéines
+242	Les aliments avec moins de calories par gramme remplissent l’estomac pour moins de calories. Ça ne dit rien sur quel aliment est meilleur.
+243	Aliments que tu manges déjà
+244	Aliments que tu manges déjà, les moins caloriques par gramme d’abord
+245	Les aliments que tu manges souvent apparaissent en premier dans la recherche, et les exercices de ton plan en premier dans la bibliothèque
+246	Les aliments déjà notés gardent leurs chiffres exacts.
+247	Pour les mouvements au poids du corps, ceci suit les répétitions de ta meilleure série.
+248	Pour les envies, le stress, une journée difficile ou une nuit blanche. Tu peux aussi écrire ton pourquoi.
+249	Par exemple : suivre le rythme de mes nièces, me sentir fort en randonnée
+250	Pour la plupart des personnes en bonne santé, la soif et boire normalement aux repas suffisent. La chaleur, le sport, la maladie et la grossesse augmentent les besoins.
+251	Pour la semaine prochaine, que dirais-tu de ceci : {x} ?
+252	Pour non binaire, Littlespring utilise la moyenne des formules de calories homme et femme. Choisis celle qui est la plus proche de ton corps si tu préfères.
+253	Pour les jours de courbatures ou de repos. Doux et lent.
+254	Pour les stats, le menu de la semaine et le récit de ta semaine
+255	Pour que l’alarme sonne à l’heure même si Android ferme l’appli, autorise « Alarmes et rappels ».
+256	Pour la salle après le travail, si les machines sont libres.
+257	Pour la salle du travail.
+258	Pour ton âge
+259	Avant-bras de chaque côté d’un encadrement de porte, coudes à hauteur d’épaules. Avance un pied jusqu’à ce que la poitrine s’ouvre.
+260	Avant-bras sur le banc, corps droit, serre les fessiers.
+261	Oiseaux de la forêt
+262	Matin en forêt
+263	Oublié ? Utilise le code de récupération
+264	Conseil technique
+265	La technique d’abord
+266	Trouvé dans ce dossier
+267	Quatre mouvements, sans matériel. Fais-le n’importe où.
+268	Quatre mouvements, deux séries. Mieux que de sauter la séance.
+269	Quatre courts cours : nutrition, exercice, esprit et sommeil. Chaque leçon est faite de quelques cartes avec de petites vérifications, et cite ses sources à la fin.
+270	Il y a quatre semaines
+271	Frites de Fred
+272	Sandwich French dip
+273	Frites
+274	Frites, grande
+275	Frites, petite
+276	Poulet rôti à la française
+277	Frites
+278	Muffin frais
+279	Ingrédients frais
+280	Nouveau départ
+281	Nouveaux départs, jours plus longs, beaucoup de marches.
+282	Poulet frit
+283	Riz frit
+284	Tes amis le voient sur ta carte et peuvent le rejoindre. Chaque téléphone suit sa propre progression.
+285	Les amis qui ajoutent cette carte voient tes mises à jour automatiquement.
+286	Les amis que tu as ajoutés par code QR ou par lien.
+287	Fleurs de l’amitié
+288	Les Sprig de tes amis visitent ton jardin, chaque ami reçoit une plante de l’amitié qui grandit à mesure que vous vous encouragez, et tu peux toucher un ami pour visiter son jardin.
+289	Cartes d’amis, encouragements et défis partagés
+290	Grenouilles et grillons
+291	Depuis Aide en ce moment : ta faim, ce que tu ressentais, les envies avant et après
+292	Tiré du menu {x} de Wonder. Wonder n’indique pas les valeurs nutritionnelles, ces chiffres sont donc des estimations.
+293	À quatre pattes, glisse un bras sous ta poitrine et pose cette épaule et ta joue au sol. Respire dans le haut du dos.
+294	À quatre pattes, avance les mains et descends la poitrine vers le sol, hanches au-dessus des genoux.
+295	À partir de midi, tu peux aussi noter ton énergie de l’après-midi. Ça aide à repérer ce qui cause les coups de mou.
+296	D’après le calculateur, environ
+297	D’après le 👍 😐 👎 pendant les séances
+298	D’après ton compte rendu d’analyses sanguines. Ajoute un résultat à la fois.
+299	D’après ton journal alimentaire et la tendance de ton poids, environ
+300	À partir de {x}
+301	Légumes mélangés surgelés
+302	Yaourt glacé
+303	Arbre fruitier
+304	Arbre fruitier avec des fruits
+305	Corps complet A
+306	Corps complet A (ton plan de départ)
+307	Corps complet B
+308	Corps complet C
+309	Corps complet D
+310	Étirement complet du corps
+311	Corps complet
+312	Liste complète
+313	Valeurs nutritionnelles complètes pour chaque aliment
+314	Routines complètes activées. Le plan Simple est dans Plan à tout moment
+315	Volume complet
+316	Volume complet tout de suite
+317	Bilan complet de la semaine
+318	Satiété et muscle
+319	Les noms rigolos des badges sont de retour
+320	GIF ajouté
+321	Prompt du GIF
+322	Prompt du GIF copié
+323	Prendre vraiment de la graisse aussi vite demanderait une énorme quantité de nourriture en plus.
+324	Lunch box Garden Delight
+325	Arche du jardin
+326	Zones du jardin
+327	Banc du jardin
+328	Les décorations du jardin que tu achètes sont conservées après le redémarrage de l’appli (elles étaient perdues à chaque redémarrage)
+329	Objets du jardin, historique des badges, objectifs avec dates
+330	Apparence du jardin
+331	Apparence et décorations du jardin
+332	Fête au jardin
+333	Boutique du jardin
+334	Météo du jardin
+335	Jardin, badges et objectifs
+336	Aïoli à l’ail
+337	Pain à l’ail
+338	Frites à l’ail
+339	Fais le plein de bonnes habitudes avant l’hiver.
+340	Genre et calories
+341	Le genre, l’âge, la taille et le poids sont nécessaires
+342	Poulet du Général Tso
+343	Crevettes du Général Tso
+344	Des conseils généraux, pas des conseils médicaux. Demande à ton médecin, ton dentiste ou ton ophtalmo pour tout ce qui t’inquiète.
+345	Généralement considéré comme sûr pour les personnes en bonne santé
+346	Généralement sûr, avec des bienfaits prometteurs mais modestes.
+347	Montée en douceur
+348	Le mouvement doux a tendance à soulager les courbatures pendant un moment. Ton corps s’adapte aussi : la même séance te donne moins de courbatures la fois suivante.
+349	Du mouvement doux pour soulager les raideurs.
+350	Le mouvement doux aide en général, mais arrête tout ce qui rend la douleur plus vive. Consulte un médecin ou un kinésithérapeute si la douleur est vive, s’accompagne de gonflement, d’engourdissement ou de fourmillements, ou dure plus de deux semaines.
+351	Des postures douces qui évitent de forcer sur ton
+352	Des postures debout douces pour réveiller le corps.
+353	Des étirements doux au rythme de ta respiration. Va seulement jusqu’où c’est agréable.
+354	Yoga doux
+355	Des matins plus doux, des sauvegardes plus sûres
+356	Obtiens une décoration ci-dessous et elle apparaît ici
+357	L’obtenir
+358	Prends-le en assiette (sans pain) avec un œuf en plus : environ {n} kcal, {n} g de glucides.
+359	Reçois des rappels de médicaments, de coucher, de pause mouvement et de séance sous forme de vraies notifications, sans calendrier.
+360	Commencer · {n} minutes
+361	Devenir plus fort
+362	Obtenir l’appli Android
+363	Obtenir {x} pour 🍃 {x} ?
+364	Obtenir {x} pour 🍃 {x} ? Il pousse dans {x}.
+365	Lève-toi, fais quelque chose de calme sous une lumière tamisée, et retourne au lit quand tu as sommeil
+366	Échauffe-toi et délie-toi d’abord. Chaque mouvement a un minuteur et passe au suivant tout seul.
+367	Bon rétablissement. Tes séries sont en pause, pas perdues, et les rappels de séance restent silencieux.
+368	Fait monter le cardio en ménageant le bas du dos.
+369	Avoir assez de protéines à chaque repas
+370	Se lancer
+371	Le fait que ça gêne la vie quotidienne est le signe clé.
+372	Pour commencer
+373	Pour commencer et Aide
+374	Pour commencer · {x} sur {x}
+375	Devenir plus fort
+376	Trouver du soutien
+377	Récupération de la dernière version…
+378	Guide de démarrage
+379	Guide de démarrage sur Accueil avec « Montre-moi »
+380	Tournesol géant
+381	Gists : Read and write
+382	GitHub n’a pas accepté ce jeton
+383	GitHub n’a pas accepté le jeton. Il a peut-être expiré : reconfigure la synchronisation avec un nouveau jeton.
+384	Céder vite pour en finir
+385	Donne un nom au repas
+386	Donne un nom à ce moment
+387	Abandonner
+388	Abandonner cette habitude
+389	Abandonner ce défi ?
+390	Abandonner
+391	Compteur de verres
+392	Verre de vin ({n} oz)
+393	Les verres d’eau et l’heure à laquelle tu les as bus
+394	Pont fessier
+395	Fessiers et tronc pour soutenir le dos
+396	Fessiers et hanches
+397	C’est parti
+398	Tout donner dès le premier jour
+399	Passe chaque repas en revue. Ajoute ce que tu as oublié, ou marque les repas que tu n’as pas pris.
+400	Te coucher et te lever à {n} minutes près de tes heures habituelles pendant {x} nuits

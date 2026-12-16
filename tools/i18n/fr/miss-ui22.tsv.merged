@@ -1,0 +1,239 @@
+0	{x} : {x} jour
+1	{x} : {x} jours
+2	{x} : {x} séries
+3	{x} : récupéré à {x} %
+4	Objectif {x}:{x}
+5	{x}Les exercices au sol, au mur et sur chaise sont toujours inclus.
+6	{x}Choisis un défi. Les jours se comptent automatiquement d’après ce que tu notes, et tu as un peu de marge pour les jours manqués.
+7	{x}Échauffement
+8	{x}{x} kcal · {x}{x} g de protéines
+9	{x}{x} · {x} kcal · {x} g de protéines
+10	Le Sprig de {x}
+11	Carte de {x} mise à jour
+12	Conseil du jour de {x}
+13	Point hebdomadaire de {x}
+14	~{x} min · couvre {x} repas
+15	~{x} min · couvre {x} repas
+16	~{x} min · couvre {x} repas{x}
+17	· touche un point pour corriger un jour
+18	· touche pour en mélanger autant que tu veux
+19	· {x} jour noté
+20	· {x} jours notés
+21	· {x} article · {x} kcal
+22	· {x} articles · {x} kcal
+23	« Mal », c’est vague. « Déçu », « seul » ou « débordé » montrent ce dont tu as besoin. Le journal d’humeur de Littlespring a des mots d’émotion pour ça.
+24	« Explique quelque chose sur cet écran »
+25	« Remplir les repas vides » planifie la semaine pour toi.
+26	« Trouver à proximité » ouvre ton appli de cartes. Littlespring n’envoie rien.
+27	« J’ai mangé un cookie, donc la journée est fichue. » Ça te parle ? Cette pensée a un nom.
+28	« Pas ça ? » sous chaque aliment dit à voix haute pour choisir une autre correspondance ou chercher
+29	« Associer au suivant » crée un superset.
+30	« C’est dur en ce moment. Beaucoup de gens ont du mal avec ça. Qu’est-ce qui m’aiderait ensuite ? »
+31	« Jusqu’au » doit être après « Du »
+32	« La semaine commence le » est maintenant dans Moi › Réglages › Apparence et disposition, juste sous Taille du texte.
+33	« {x} » dépasse {n} Mo.
+34	« ‹ Retour » dans un formulaire d’ajout rapide ouvert directement le ferme au lieu d’afficher le menu d’ajout rapide
+35	‹ Retour
+36	‹ Annuler
+37	↑ ↓ pour réordonner. « Déplacer vers » met un petit onglet sous un autre onglet du bas. 👁 le masque (tu peux le réafficher ici).
+38	→ littlespring-sync. Permissions → Repository →
+39	↻ Replanifier
+40	⇄ Superset avec celui du dessus : fais une série de chaque, puis repose-toi
+41	⇄ Superset avec {x}
+42	⇄ Échanger
+43	⇄ Échanger pour aujourd’hui
+44	− Retirer une série
+45	⏰ Rappel quotidien
+46	⏰ Tes propres rappels
+47	⏱ Lancer un minuteur de {x} s
+48	⏱ Minuteur de {x} s
+49	⏱️ Fenêtre alimentaire
+50	■ Arrêter et enregistrer
+51	▶ Lire
+52	▶ Commencer
+53	▶ Commencer ma routine du soir
+54	▶ Commencer cet enchaînement
+55	▶ Commencer la séance du jour
+56	▶ Commencer avec le GPS
+57	▶ Commencer {x}
+58	▶ Tester
+59	▶ Pause étirement de {n} minutes
+60	◌ marche
+61	● séance
+62	☀️ Lumière du jour et temps dehors
+63	☑️ Sélectionner
+64	☕ {x} mg de caféine après {x}. Ça peut rendre l’endormissement plus difficile.
+65	⚖️ Pesée
+66	⚙️ Choisir ce qui s’affiche
+67	⚙️ Réglages du programme
+68	⚠ Il manque environ {x} g de protéines. Ajoute {x}.
+69	⚠️ Ce code déverrouille tes données. Ne le montre qu’à tes propres appareils, et ne l’envoie pas dans un message.
+70	⚠️ {x}. Touche Enregistrer sur le téléphone maintenant.
+71	✅ Fait aujourd’hui. Bien joué !
+72	✅ Tes propres habitudes
+73	✓ Les {x} séries sont faites
+74	✓ Cocher
+75	✓ Série {x} terminée
+76	✓ Terminer la journée
+77	✓ Étape du guide terminée · +{x} 🍃 feuilles
+78	✓ Importé
+79	✓ Dans le jardin
+80	✓ Dans ton jardin
+81	✓ Dernière sauvegarde automatique : {x}
+82	✓ Noté
+83	✓ Phrase secrète définie{x}{x}
+84	✓ Enregistrer
+85	✓ Configuré
+86	✓ Sous ta limite
+87	✓ {x} fait
+88	✨ Remplir les repas vides
+89	❤️ Fréquence cardiaque
+90	⬇️ Mise à jour de l’appli prête
+91	⭐ Temps forts
+92	⭐ Temps forts · {x} moment clé
+93	⭐ Temps forts · {x} moments clés
+94	⭐ C’est un moment clé
+95	🆘 Carte d’urgence
+96	🌐 Langue · Language
+97	🌐 Chercher des aliments emballés en ligne{x}
+98	🌙 <b>Le mode nuit est activé</b>
+99	🌙 Détente du soir
+100	🌙 Terminer cette journée ›
+101	🌙 Terminer {x}
+102	🌙 Routine du soir
+103	🌙 Ton horaire de sommeil
+104	🌛 La nuit dernière
+105	🌛 Le mode nuit est activé
+106	🌛 Réveil intelligent et ronflements
+107	🌦️ Assortir à ma météo
+108	🌬️ Respiration rapide
+109	🌬️ Respiration {n}-{n}-{n}
+110	🌱 <b>Sprig et son jardin</b> grandissent à mesure que tu es présent, avec Dewey pour te faire visiter
+111	🌱 Score de santé
+112	🌱 La visite complète de Sprig
+113	🌱 Visite avec Sprig
+114	🌱 Essaie ça
+115	🌸 Suivi du cycle
+116	🌸 Commence par tes dernières règles
+117	🌸 Suivre ton cycle ?
+118	🍃 {x} feuilles · touche pour visiter
+119	🍕 Repas plaisir
+120	🍕 Repas plaisir
+121	🍩 Répartitions
+122	🍳 Jour de cuisine
+123	🍳 Que puis-je cuisiner ?
+124	🍷 Boissons
+125	🍽️ Repas : {x}
+126	🎉 Événement terminé !
+127	🎉 Événement terminé ! {x} {x} est dans ton jardin.
+128	🎉 Tu as atteint ton objectif
+129	🎤 Ou dis-le plutôt
+130	🎧 Sons pour dormir
+131	🎯 Date de l’objectif
+132	🎯 Objectif de poids avec une date
+133	🎲 Une autre
+134	🎲 Générateur de recettes
+135	🎲 Qu’est-ce que je mange ?
+136	🏆 Records récents
+137	🏆 Tu as terminé tous les cours !
+138	🏆 {x} nouveau record !
+139	🏆 {x} nouveaux records !
+140	🏆 {x} nouveau record{x} !
+141	🏋️ <b>Des séances courtes à la maison</b> qui s’adaptent quand quelque chose fait mal
+142	🏋️ Calculateur de disques
+143	🏋️ Disques
+144	🏠 Acheté : déplacer les articles cochés au garde-manger
+145	🏠 Garde-manger : ce que tu as à la maison ({x})
+146	🏠 Au garde-manger
+147	🏡 Jardin
+148	🐞 Débogage
+149	🐞 Le mode débogage est activé · Ouvrir
+150	👆 Explique quelque chose sur cet écran
+151	👆 Visite de cette page
+152	👣 Comptage des pas en arrière-plan
+153	👣 Le comptage des pas en arrière-plan est activé
+154	💊 Médicaments et compléments
+155	💚 Amis
+156	💚 Aide immédiate
+157	💡 Les analyses et suggestions apparaissent une fois que ce {x} a au moins {x} jour de données ({x} pour l’instant).
+158	💡 Les analyses et suggestions apparaissent une fois que ce {x} a au moins {x} jours de données ({x} pour l’instant).
+159	💪 Récupération musculaire
+160	💪 Muscles cette semaine
+161	📅 Ajouter les rappels à ton agenda
+162	📅 Ajout à
+163	📅 Ajout à <b>{x}</b>
+164	📅 Créer un fichier d’agenda
+165	📅 Chronologie
+166	📅 L’année en pixels
+167	📈 Ajuster mon objectif de calories chaque semaine
+168	📈 Force
+169	📉 <b>Des progrès</b> avec des points hebdomadaires et des ajustements de calories
+170	📊 Bilan mensuel
+171	📊 Ton bilan {x} est prêt
+172	📎 Ajouter des fichiers
+173	📏 Mensurations
+174	📏 Plus de mensurations
+175	📓 Le carnet de labo de Dewey
+176	📜 Crédits et sources de données
+177	📝 Journal
+178	📝 Lire la lettre de Sprig
+179	📝 Enregistrer comme note à corriger plus tard
+180	📝 Enregistrer ce que j’ai dit comme note à corriger plus tard
+181	📝 Envoyer un avis
+182	📝 Envoyer un avis ou signaler un problème
+183	📝 Notes de séance
+184	📤 Exporter
+185	📥 Importer depuis d’autres applis
+186	📱 Se faire passer pour un iPhone
+187	📷 Ajouter des captures d’écran ou des vidéos
+188	📷 Scanner un code QR
+189	📷 Scanner un code-barres
+190	📷 Scanne le code QR
+191	📷 Prendre une photo
+192	🔁 Autre routine
+193	🔄 Synchroniser avec tes autres appareils
+194	🔎 Symptômes
+195	🔐 Sauvegarde chiffrée automatique
+196	🔒 Choisis un code
+197	🔒 Prix de l’événement
+198	🔒 Verrouiller
+199	🔒 Verrouiller l’appli
+200	🔒 Dossiers médicaux
+201	🔒 Enregistre ton code de récupération
+202	🔒 Tes données et ta vie privée
+203	🔓 Dossiers médicaux
+204	🔔 Notifications
+205	🔔 Notifications du téléphone
+206	🔔 Me rappeler de prendre rendez-vous
+207	🔗 Liens
+208	🔥 Brûlé aujourd’hui :
+209	🔥 Brûlé aujourd’hui : <b>~{x} kcal</b>
+210	🗂️ Résumé du rendez-vous
+211	🗣️ Voix de décompte
+212	🙏 Journal de gratitude
+213	🚴 Autre cardio
+214	🚶 Suivre une marche
+215	🚶 Marcher à la place
+216	🛒 Ajouter le menu de la semaine
+217	🛒 Ajouter {x} portion à la liste de courses
+218	🛒 Ajouter {x} portions à la liste de courses
+219	🛒 Ajouter {x} portion{x} à la liste de courses
+220	🛒 Jour des courses
+221	🛒 Créer la liste de courses
+222	🛡️ Boucliers de série
+223	🥗 <b>Des menus</b> qui respectent tes calories, utilisent les restes et gardent les courses bon marché
+224	🥡 Manger dehors
+225	🦴 Programme soin du dos
+226	🧍 Pauses pour bouger
+227	🧘 <b>Yoga, respiration et journal</b> pour des journées plus calmes et un meilleur sommeil
+228	🧘 Yoga du coucher
+229	🧘 Étirement quotidien
+230	🧘 Méditer
+231	🧾 Courses ce mois-ci :
+232	🧾 Courses ce mois-ci : <b>{x}</b> depuis {x} ticket de caisse
+233	🧾 Courses ce mois-ci : <b>{x}</b> depuis {x} tickets de caisse
+234	🧾 Scanner un ticket de caisse
+235	🩸 Résultats d’analyses
+236	🩺 Bilans
+237	🩺 Compte rendu de consultation
+238	🩺 Comment va ton corps aujourd’hui ?

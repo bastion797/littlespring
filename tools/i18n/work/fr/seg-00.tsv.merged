@@ -1,0 +1,3379 @@
+0	porc
+1	frais
+2	carcasse
+3	cru
+4	lard dorsal
+5	poitrine
+6	cuisse (jambon)
+7	entier
+8	cuit
+9	rôti
+10	soupe
+11	légumes végétarienne
+12	en conserve
+13	préparée avec un volume égal d’eau
+14	bœuf et légumes
+15	bouillon de bœuf
+16	en poudre
+17	préparé avec de l’eau
+18	bouillon de bœuf
+19	en cubes
+20	bouillon de poulet
+21	sec
+22	bouillon de poulet en cubes
+23	crème de poulet
+24	préparation
+25	oignon
+26	dinde et légumes
+27	acérola
+28	(cerise des Antilles)
+29	jus d’acérola
+30	pommes
+31	sans peau
+32	bouilli
+33	micro-ondes
+34	sucré
+35	en tranches
+36	égoutté
+37	non chauffé
+38	chauffé
+39	déshydraté (faible humidité)
+40	soufré
+41	non cuit
+42	en compote
+43	séché
+44	sans sucre ajouté
+45	demi-culotte
+46	demi-jarret
+47	longe
+48	braisé
+49	grillé
+50	tomate
+51	poulet et nouilles
+52	bœuf et champignons
+53	poulet et champignons
+54	bisque de tomate
+55	abricots
+56	au naturel
+57	solides et liquides
+58	dans leur jus
+59	au sirop très léger
+60	au sirop léger
+61	au sirop épais
+62	avec sucre ajouté
+63	surgelé
+64	non sucré
+65	déshydraté (faible humidité)
+66	nectar d’abricot
+67	sans acide ascorbique ajouté
+68	palette (côtelettes ou rôtis)
+69	avec os
+70	palette (côtelettes)
+71	palette (rôtis)
+72	milieu de longe (côtelettes)
+73	commercial
+74	nouilles ramen
+75	tous parfums
+76	brocoli et fromage
+77	concentré
+78	gruau de maïs
+79	blanc
+80	normal et rapide
+81	cuit à l’eau
+82	semoule de blé
+83	avoine
+84	non enrichi
+85	avocats
+86	toutes variétés commerciales
+87	Californie
+88	Floride
+89	bananes
+90	déshydraté
+91	ou poudre de banane
+92	mûres
+93	jus de mûre
+94	cerises
+95	acidulé
+96	sirop épais
+97	myrtilles
+98	sauvage
+99	mûres de Boysen
+100	fruit à pain
+101	carambole
+102	(fruit étoile)
+103	carissa
+104	(prune du Natal)
+105	chérimole
+106	surlonge (côtelettes)
+107	surlonge (rôtis)
+108	filet
+109	contre-filet (côtelettes)
+110	désossé
+111	contre-filet (rôtis)
+112	sauce
+113	cacahuète
+114	à base de noix de coco
+115	eau
+116	sucre
+117	cacahuètes
+118	pesto
+119	prêt à servir
+120	réfrigéré
+121	longue conservation
+122	piment fort
+123	sriracha
+124	bouillon de légumes
+125	prêt à servir
+126	préparation pour sauce au fromage
+127	chaudrée de poulet et maïs
+128	avec morceaux
+129	marque unique
+130	chaudrée de poulet et champignons
+131	chaudrée de pommes de terre et jambon
+132	steak haché de surlonge aux légumes
+133	haricots au bacon
+134	bœuf aux légumes et à l’orge
+135	poulet aux pâtes en étoiles
+136	pois cassés au jambon et au bacon
+137	instantané
+138	enrichi
+139	nature
+140	à la cannelle et aux épices
+141	aux raisins secs et aux épices
+142	céréale chaude naturelle au blé complet
+143	jaune
+144	acide
+145	rouge
+146	doux
+147	dénoyauté
+148	au sirop très épais
+149	pommes sauvages
+150	canneberges
+151	sauce aux canneberges
+152	condiment canneberge-orange
+153	groseilles
+154	cassis
+155	rouges et blanches
+156	de Corinthe
+157	cœur-de-bœuf
+158	(cœur de bœuf)
+159	dattes
+160	deglet nour
+161	baies de sureau
+162	figues
+163	milieu de longe (rôtis)
+164	milieu de côtes (côtelettes ou rôtis)
+165	milieu de côtes (côtelettes)
+166	bœuf et légumes
+167	fromage
+168	pâtes
+169	spaghetti/marinara
+170	teneur réduite en sodium
+171	sauce brune
+172	brune instantanée
+173	bœuf instantanée
+174	dinde instantanée
+175	préparation alfredo
+176	poivrons
+177	piquant
+178	piment
+179	rouge mûr
+180	vert non mûr
+181	bouillon de poisson
+182	pauvre en sodium
+183	avec de l’eau
+184	pour micro-ondes
+185	groseilles à maquereau
+186	baies de goji
+187	pamplemousse
+188	rose, rouge et blanc
+189	toutes régions
+190	rose et rouge
+191	Californie et Arizona
+192	quartiers
+193	milieu de côtes (rôtis)
+194	surlonge (côtelettes ou rôtis)
+195	pois
+196	crème de champignons
+197	soupe de pommes de terre
+198	préparation sèche
+199	bouillon de poulet
+200	worcestershire
+201	légumes et poulet
+202	viande ou volaille
+203	préparé
+204	bœuf et champignons
+205	en morceaux
+206	bœuf stroganoff
+207	avec gros morceaux
+208	bouillon en cubes et granulés
+209	jus de pamplemousse
+210	en conserve ou en bouteille
+211	concentré surgelé
+212	non dilué
+213	rose ou rouge
+214	avec calcium ajouté
+215	raisins
+216	muscadine
+217	jus de raisin
+218	avec acide ascorbique ajouté
+219	type américain (peau glissante)
+220	rouge ou vert (type européen
+221	comme le Thompson sans pépins)
+222	Thompson sans pépins
+223	physalis
+224	(groseilles du Cap ou poha)
+225	goyaves
+226	commun
+227	fraise
+228	sauce de goyave
+229	jacquier
+230	jamblon
+231	(jambolan)
+232	jujube
+233	chinois
+234	kiwi
+235	vert
+236	kumquats
+237	salsa
+238	fait maison
+239	fin
+240	moyen
+241	épais
+242	poivre ou piquant
+243	fond
+244	bœuf
+245	préparé maison
+246	poulet
+247	poisson
+248	hoisin
+249	huître
+250	minestrone
+251	sodium réduit
+252	teriyaki
+253	saveur bœuf
+254	saveur poulet
+255	pain de viande barbecue
+256	saucisse à la bière
+257	salami à la bière
+258	porc et bœuf
+259	saucisse
+260	berliner
+261	boudin noir
+262	bockwurst
+263	veau
+264	bologne
+265	bœuf et porc
+266	citrons
+267	sans écorce
+268	jus de citron
+269	jus de citron à base de concentré
+270	pur jus
+271	zeste de citron
+272	citrons verts
+273	jus de citron vert
+274	litchis
+275	mûres de Logan
+276	longanes
+277	nèfles du Japon
+278	abricot des Antilles
+279	(mamey)
+280	mangues
+281	mangoustan
+282	au sirop
+283	mangue
+284	cantaloup
+285	melons
+286	casaba
+287	melon miel
+288	boules de melon
+289	mûres (du mûrier)
+290	crème d’asperges
+291	préparée avec un volume égal de lait
+292	poulet et légumes aux pommes de terre et au fromage
+293	crème de céleri
+294	légumes
+295	dinde
+296	bratwurst
+297	braunschweiger (saucisse de foie)
+298	brotwurst
+299	saucisse
+300	saucisse au fromage
+301	saucisse fumée au fromage
+302	pâte à tartiner au poulet
+303	chorizo
+304	pain de corned-beef
+305	en gelée
+306	pain de viande dutch brand
+307	saucisse de Francfort
+308	jambon
+309	haché
+310	non en conserve
+311	emballé (96 % sans gras
+312	eau ajoutée)
+313	normal (environ 11 % de gras)
+314	haché
+315	salade de jambon à tartiner
+316	pain ou roulé jambon-fromage
+317	pâte à tartiner jambon-fromage
+318	fromage de tête
+319	nectarines
+320	baies d’ohelo
+321	olives
+322	mûr
+323	en conserve (petites à très grosses)
+324	en conserve (jumbo à super colossales)
+325	mariné
+326	oranges
+327	valencia
+328	navel
+329	avec écorce
+330	jus d’orange
+331	réfrigéré
+332	y compris à base de concentré
+333	zeste d’orange
+334	jus d’orange et pamplemousse
+335	mandarines
+336	(mandarines)
+337	crème d’oignon
+338	ragoût d’huîtres
+339	knackwurst
+340	knockwurst
+341	bologne du Liban
+342	fromage de foie
+343	saucisse de foie
+344	saucisse de foie
+345	rosbif
+346	style traiteur
+347	préemballé
+348	viande de déjeuner
+349	blanc de dinde
+350	pauvre en sel
+351	préemballé ou à la coupe
+352	mortadelle
+353	pain de viande aux olives
+354	pastrami
+355	pâté
+356	foie de poulet
+357	foie d’oie
+358	fumé
+359	foie
+360	non précisé
+361	italien
+362	pain de viande poivré
+363	pepperoni
+364	pain de viande aux cornichons et piments
+365	saucisse polonaise
+366	pain de viande de luxe
+367	pain de viande maison
+368	pain de viande pique-nique
+369	saucisse de porc
+370	en chapelet/en galette
+371	poêlé
+372	jus de mandarine
+373	papayes
+374	papaye
+375	nectar de papaye
+376	fruit de la passion
+377	(grenadille)
+378	violet
+379	jus de fruit de la passion
+380	pêches
+381	sirop très léger
+382	épicé
+383	nectar de pêche
+384	crème de pommes de terre
+385	préparé selon la recette
+386	au beurre
+387	aigre-douce
+388	saucisse porc et bœuf
+389	salade de volaille à tartiner
+390	salami
+391	sec ou dur
+392	pâte à tartiner pour sandwich
+393	saucisse fumée en chapelet
+394	avec lait écrémé en poudre ajouté
+395	thuringer
+396	cervelas
+397	saucisse d’été
+398	viennoise
+399	saucisse roulée au miel
+400	saucisse de déjeuner
+401	saucisse new england brand
+402	poires
+403	nectar de poire
+404	kakis
+405	japonais
+406	indigène
+407	ananas
+408	toutes variétés
+409	morceaux
+410	jus d’ananas
+411	pitanga
+412	(cerise de Cayenne)
+413	bacon de dinde
+414	et saucisse de bœuf
+415	allégé en matières grasses
+416	et dinde
+417	sans matières grasses
+418	saucisse de foie à tartiner
+419	rosbif à tartiner
+420	moins de sodium
+421	saucisses
+422	polonais
+423	bœuf et poulet
+424	au cheddar
+425	d’été
+426	bâtonnets
+427	saucisses du petit-déjeuner
+428	doux
+429	swisswurst
+430	à l’emmental
+431	bâtonnets de bacon et bœuf
+432	bœuf et dinde
+433	allégé
+434	98 % sans gras
+435	barre lait et céréales
+436	barre de céréales riz et blé
+437	bananes plantain
+438	prunes
+439	grenades
+440	figues de Barbarie
+441	pruneaux
+442	séchées (pruneaux)
+443	jus de pruneau
+444	pomelo
+445	coings
+446	raisins secs
+447	dorés sans pépins
+448	sans pépins
+449	avec pépins
+450	ramboutan
+451	framboises
+452	préparée avec un volume égal de lait demi-écrémé (2 %)
+453	sans peau
+454	yachtwurst
+455	aux pistaches
+456	blanc de poulet
+457	sans matières grasses
+458	saveur mesquite
+459	rôti au four
+460	kielbasa
+461	dinde et bœuf
+462	roulé de blanc de poulet rôti au four
+463	porc et dinde
+464	miel
+465	pain de viande macaroni-fromage
+466	50 % de sodium en moins
+467	saveur truffe
+468	blanc
+469	saveur citron-poivre
+470	97 % sans gras
+471	rôti à la broche
+472	à la coupe
+473	viande
+474	scrapple
+475	incaparina
+476	préparation sèche (farines de maïs et de soja)
+477	rhubarbe
+478	avec sucre
+479	roselle
+480	pommes-roses
+481	sapotille
+482	sapote
+483	mamey
+484	corossol
+485	fraises
+486	pommes-cannelle
+487	(attes)
+488	tamarins
+489	pastèque
+490	cerises au marasquin
+491	feijoa
+492	asiatique
+493	cocktail de fruits
+494	sirop léger
+495	haricots noirs
+496	haricots au porc
+497	haricots aux saucisses
+498	bœuf et nouilles
+499	entièrement cuit
+500	au micro-ondes
+501	saucisse de bœuf
+502	précuit
+503	saucisse de dinde
+504	saucisse porc et dinde
+505	traiteur
+506	assaisonné rôtisserie
+507	viande et volaille
+508	grillé
+509	allégé en matières grasses
+510	jus de pomme
+511	compote de pommes
+512	rose
+513	bartlett
+514	anjou rouge
+515	bosc
+516	anjou vert
+517	medjool
+518	durian
+519	cru ou surgelé
+520	purée de pruneaux
+521	gombo au poulet
+522	poulet au riz
+523	chili au bœuf
+524	bouillon
+525	consommé
+526	boulettes de viande
+527	à l’italienne
+528	bacon
+529	poulet ou dinde
+530	moins salé
+531	extra-maigre
+532	et bœuf
+533	fruits confits
+534	abiyuch
+535	rowal
+536	variétés traditionnelles
+537	variété extra-sucrée
+538	clémentines
+539	nectar de corossol
+540	nectar de goyave
+541	nectar de mangue
+542	nectar de tamarin
+543	jus de grenade
+544	en bouteille
+545	jus
+546	mélange pomme et raisin
+547	frit
+548	nance
+549	sirop
+550	pulpe de naranjilla (lulo)
+551	melon à cornes (kiwano)
+552	champignons et orge
+553	pois cassés au jambon
+554	crème de crevettes
+555	tomate et riz
+556	dinde et nouilles
+557	érable et sucre roux
+558	mélange de jus d’orange et d’ananas
+559	red delicious
+560	golden delicious
+561	granny smith
+562	gala
+563	fuji
+564	au sucralose
+565	ensemble des morceaux de détail parés
+566	gigot (tranche)
+567	pané
+568	non pané
+569	côtes
+570	thé
+571	citron
+572	light
+573	aux herbes
+574	autre que camomille
+575	infusé
+576	préparation pour cacao
+577	à l’aspartame
+578	gazeux
+579	cola
+580	cola de fast-food
+581	boisson au jus de punch aux fruits
+582	boisson à l’orange
+583	type petit-déjeuner
+584	hypocalorique
+585	du robinet
+586	potable
+587	de puits
+588	liqueur
+589	café
+590	53 proof
+591	café à la crème
+592	34 proof
+593	haricots
+594	noirs
+595	canneberge (romains)
+596	verts
+597	great northern
+598	rouges
+599	tous types
+600	rouges de Californie
+601	rouges royaux
+602	blancs (navy)
+603	épaule
+604	entière (bras et palette)
+605	bras
+606	côtelette de palette
+607	palette
+608	surlonge
+609	en cubes pour ragoût (gigot et épaule)
+610	flanchet
+611	steak
+612	entrecôte
+613	petit bout (côtes 10 à 12)
+614	bas de surlonge
+615	rôti tri-tip
+616	ronde
+617	steak de tende de tranche
+618	boisson à l’orange
+619	avec jus et pulpe
+620	du réseau public
+621	cocktail de jus de canneberge
+622	boisson à l’orange du petit-déjeuner
+623	prêt à boire
+624	avec nutriments ajoutés
+625	pinto
+626	petits blancs
+627	fèves
+628	farine de caroube
+629	pois chiches
+630	pois du Bengale)
+631	chili aux haricots
+632	niébés
+633	catjang
+634	communs (cornille
+635	crowder
+636	du Sud)
+637	en conserve au porc
+638	haché
+639	australien
+640	rôti de côtes
+641	chèvre
+642	rôti de noix de macreuse
+643	rôti américain de bœuf
+644	plat de côtes
+645	hampe intérieure
+646	hampe extérieure
+647	Propel Zero
+648	aromatisé aux fruits
+649	non gazeux
+650	préparation pour whiskey sour
+651	avec potassium et sodium ajoutés
+652	whiskey sour
+653	distillé
+654	tous (gin
+655	rhum
+656	vodka
+657	whisky) 94 proof
+658	whisky) 100 proof
+659	63 proof
+660	vin
+661	de dessert
+662	limonade
+663	préparé avec de l’eau distillée
+664	camomille
+665	whisky) 86 proof
+666	whisky) 90 proof
+667	boisson gazeuse
+668	soda au chocolat
+669	sans alcool
+670	générique
+671	préparation chocolatée pour lait
+672	lentilles
+673	haricots de Lima
+674	gros
+675	à petites graines (baby)
+676	lupins
+677	haricots papillon
+678	doliques d’Égypte
+679	haricots mungo
+680	nouilles
+681	vermicelles de soja (haricots mungo)
+682	haricots urd
+683	pois
+684	cassés
+685	espagnol
+686	valencia
+687	paleron
+688	travers de bœuf
+689	bas de surlonge
+690	bière
+691	normal
+692	tous
+693	léger
+694	daiquiri
+695	piña colada
+696	lait d’amande
+697	saveur vanille
+698	tequila sunrise
+699	boisson énergisante
+700	agrumes
+701	whisky et préparation en poudre
+702	Powerade Zero ION4
+703	sans calories
+704	parfums variés
+705	de table
+706	merlot
+707	virginie
+708	farine d’arachide
+709	dégraissé
+710	pois d’Angole
+711	sans viande
+712	extenseur de viande
+713	graines de soja
+714	mûres cuites
+715	salé
+716	grillé à sec
+717	miso
+718	natto
+719	tempeh
+720	farine de soja
+721	entier
+722	allégé
+723	tourteau de soja
+724	boisson au soja
+725	nature et vanille
+726	non enrichi
+727	concentré de protéines de soja
+728	obtenu par extraction à l’alcool
+729	isolat de protéines de soja
+730	préparé à partir de l’article 14028
+731	crème de menthe
+732	72 proof
+733	whisky) 80 proof
+734	horchata
+735	marques variées
+736	toutes avec graines de morro
+737	boisson substitut de repas
+738	saveur cacahuète
+739	boisson au jus de fruits
+740	allégé en sucre
+741	avec vitamine E ajoutée
+742	boisson au riz
+743	sauce soja à base de soja et de blé (shoyu)
+744	sauce soja à base de soja (tamari)
+745	sauce soja à base de protéines végétales hydrolysées
+746	tofu
+747	séché-congelé (koyadofu)
+748	okara
+749	salé et fermenté (fuyu)
+750	haricots kilomètre
+751	haricots ailés
+752	houmous
+753	fait maison
+754	falafel
+755	vitamines A et D
+756	burgers végétariens ou burgers de soja
+757	pâte d’arachide à tartiner
+758	beurre de cacahuète
+759	onctueux
+760	enrichi en vitamines et minéraux
+761	agneau
+762	gin
+763	90 proof
+764	80 proof
+765	whisky
+766	86 proof
+767	chocolat
+768	boisson aux baies d’açaï
+769	isolat de protéines de lactosérum en poudre
+770	boisson énergisante à l’eau gazeuse et au sirop de maïs à haute teneur en fructose
+771	sans sucre
+772	chocolat en poudre
+773	sans sucre ajouté
+774	sans pulpe
+775	protéines en poudre à base de lactosérum
+776	protéines en poudre à base de soja
+777	boisson aromatisée aux fruits
+778	moins de 3 % de jus
+779	non enrichi en vitamine C
+780	hibiscus
+781	plus de 3 % de jus
+782	riche en vitamine C
+783	préparation pour shake nutritionnel
+784	riche en protéines
+785	anchois
+786	européen
+787	en conserve à l’huile
+788	bar
+789	d’eau douce
+790	espèces mélangées
+791	rayé
+792	tassergal
+793	lotte d’eau douce
+794	stromaté
+795	carpe
+796	à chaleur sèche
+797	poisson-chat
+798	barbue de rivière
+799	pané et frit
+800	caviar
+801	noir et rouge
+802	granuleux
+803	cisco
+804	cabillaud
+805	de l’Atlantique
+806	solides et liquide
+807	séché et salé
+808	du Pacifique
+809	cru (peut avoir été surgelé)
+810	farine de pois chiche (besan)
+811	extra-ferme
+812	préparé au nigari
+813	dur
+814	haricots frits
+815	végétarien
+816	frijoles rojos volteados (haricots frits
+817	en conserve)
+818	steak de filet
+819	steak de contre-filet
+820	sans le bord
+821	soda aux agrumes jaune-vert avec caféine
+822	malt au chocolat
+823	préparé avec du lait écrémé
+824	eau de coco
+825	cabernet sauvignon
+826	cabernet franc
+827	pinot noir
+828	syrah
+829	barbera
+830	zinfandel
+831	petite sirah
+832	clairet
+833	tambour
+834	brosme
+835	mahi-mahi
+836	tambour
+837	d’eau douce
+838	anguille
+839	bâtonnets de poisson
+840	poissons plats (plie et sole)
+841	gefilte fish
+842	recette sucrée
+843	mérou
+844	églefin
+845	flétan
+846	de l’Atlantique et du Pacifique
+847	du Groenland
+848	hareng
+849	boisson au soja (tous parfums)
+850	amélioré
+851	demi-écrémé
+852	écrémé
+853	haut de surlonge
+854	aloyau court
+855	steak porterhouse
+856	USDA Choice
+857	USDA Select
+858	lemberger
+859	sangiovese
+860	carignan
+861	pinot gris (grigio)
+862	chenin blanc
+863	fumé blanc
+864	boisson mélangée au jus de légumes et de fruits
+865	müller-thurgau
+866	eau gazeuse
+867	gewurztraminer
+868	vendanges tardives
+869	sémillon
+870	cream soda
+871	riesling
+872	sauvignon blanc
+873	ginger ale
+874	pinot blanc
+875	muscat
+876	soda au raisin
+877	autre que cola ou pepper
+878	sans caféine
+879	soda citron-citron vert
+880	sans caféine
+881	contient de la caféine et des édulcorants
+882	orange
+883	bourgogne
+884	type pepper
+885	contient de la caféine
+886	fumé (kippered)
+887	lingue
+888	morue-lingue
+889	maquereau
+890	chinchard
+891	roi
+892	du Pacifique et chinchard
+893	chanos
+894	lotte
+895	mulet
+896	sébaste
+897	tacaud
+898	océanique
+899	perche
+900	brochet
+901	du Nord
+902	doré jaune
+903	lieu
+904	d’Alaska
+905	steak T-bone
+906	pointe de ronde
+907	rôti
+908	root beer
+909	gamay
+910	mourvèdre
+911	chardonnay
+912	boisson au jus de kiwi et fraise
+913	boisson au chocolat
+914	à base de lait et de soja
+915	prêt à boire
+916	malt au chocolat en poudre
+917	préparé avec du lait à 1 %
+918	citronnade au citron vert
+919	riche en caféine
+920	préparation pour boisson à la caroube
+921	préparé avec du lait entier
+922	lait de coco
+923	enrichi en calcium
+924	vitamines A
+925	B12
+926	D2
+927	vanille
+928	à base de lait
+929	boisson légère au jus de fruits et limonade
+930	enrichi en vitamines E et C
+931	préparation pour boisson chocolatée
+932	eau tonique
+933	à chaleur sèche (peut avoir été surgelé)
+934	pompano
+935	sébaste
+936	œufs de poisson
+937	hoplostète
+938	morue charbonnière
+939	saumon
+940	chinook
+941	kéta
+942	en conserve avec arêtes
+943	coho
+944	à chaleur humide
+945	contenu total de la boîte
+946	rouge (sockeye)
+947	rincé à l’eau du robinet
+948	bouilli avec du sel
+949	bœuf haché
+950	70 % de viande maigre / 30 % de gras
+951	émietté
+952	doré à la poêle
+953	pain de viande
+954	cuit au four
+955	galette cuite
+956	grillé à la poêle
+957	galette
+958	steak de paleron
+959	poitrine
+960	demi-poitrine plate
+961	désossé cru
+962	mélange petit-déjeuner
+963	sirop de chocolat
+964	glacé
+965	moka
+966	oolong
+967	jus de palourde et tomate
+968	ginseng et miel
+969	enrichi en vitamine C
+970	préparé avec de l’eau du robinet
+971	décaféiné
+972	moitié moins de caféine
+973	sardine
+974	en conserve à l’huile avec arêtes
+975	en conserve à la sauce tomate avec arêtes
+976	spare
+977	bar
+978	truite de mer
+979	alose
+980	américain
+981	requin
+982	enrobé de pâte et frit
+983	sar
+984	éperlan
+985	arc-en-ciel
+986	vivaneau
+987	tambour croca
+988	esturgeon
+989	catostome
+990	crapet
+991	graine de courge
+992	surimi
+993	espadon
+994	tile
+995	grillé à l’huile
+996	grillé à sec
+997	rôti ou steak d’épaule à braiser
+998	boisson au jus d’aloe vera
+999	à la chicorée
+1000	chicorée
+1001	truite
+1002	thon
+1003	rouge
+1004	en conserve au naturel
+1005	listao
+1006	albacore
+1007	salade de thon
+1008	turbot
+1009	corégone
+1010	merlan
+1011	loup de mer
+1012	sériole
+1013	crabe
+1014	royal d’Alaska
+1015	bleu
+1016	galettes de crabe
+1017	recette maison
+1018	dormeur
+1019	des neiges
+1020	écrevisse
+1021	onctueux
+1022	beurre de cacahuète aux oméga-3
+1023	crémeux
+1024	traditionnel
+1025	sans sel ajouté
+1026	obtenu par lavage acide
+1027	type potassium
+1028	sauce soja
+1029	à base de protéines végétales hydrolysées
+1030	ferme
+1031	préparé au sulfate de calcium
+1032	substitut de café
+1033	boisson aux céréales
+1034	boisson au jus de canneberge et pomme
+1035	bière de malt
+1036	limonade alcoolisée
+1037	boisson au jus de canneberge et abricot
+1038	boisson au jus de canneberge et raisin
+1039	préparation saveur lait de poule
+1040	homard
+1041	crevette
+1042	langouste
+1043	ormeau
+1044	palourde
+1045	liquide
+1046	seiche
+1047	moule
+1048	poulpe
+1049	de l’Est
+1050	plus alcoolisé
+1051	boisson à la bière forte
+1052	rosé
+1053	boisson au jus d’agrumes
+1054	boisson punch aux fruits
+1055	sans nutriments ajoutés
+1056	coquille Saint-Jacques
+1057	calmar
+1058	bulot
+1059	non précisé
+1060	(lox)
+1061	solides avec arêtes et liquide
+1062	boisson au raisin
+1063	pêche
+1064	boisson au jus de raisin
+1065	boisson saveur limonade
+1066	préparation pour boisson maltée
+1067	nature
+1068	à base de produits laitiers.
+1069	avec vitamine C ajoutée
+1070	boisson maltée
+1071	y compris la bière sans alcool
+1072	d’élevage
+1073	conque
+1074	cuit au four ou grillé
+1075	boisson au jus d’orange et d’abricot
+1076	boisson au jus d’ananas et de pamplemousse
+1077	boisson au jus d’ananas et d’orange
+1078	préparation pour boisson à la fraise
+1079	sucré à la saccharine sodique
+1080	saveur citron
+1081	tilapia
+1082	sans peau ni arêtes
+1083	cru (jamais surgelé)
+1084	cuit (jamais surgelé)
+1085	de ruisseau
+1086	État de New York
+1087	adzuki
+1088	yokan
+1089	préparé avec des haricots adzuki et du sucre
+1090	nature ou végétarien
+1091	au bœuf
+1092	aux saucisses
+1093	au porc
+1094	au porc et sauce sucrée
+1095	au porc et sauce tomate
+1096	Nouvelle-Zélande
+1097	importé
+1098	jarret avant
+1099	tranche de gigot
+1100	côtelette de filet
+1101	carré partiellement manchonné
+1102	épaule coupe carrée
+1103	aux œufs
+1104	aux épinards
+1105	chow mein
+1106	soba
+1107	somen
+1108	sans sel ajouté
+1109	complet
+1110	spaghetti
+1111	farines de blé
+1112	pain
+1113	farine ou semoule d’orge
+1114	farine de malt d’orge
+1115	farine d’avoine
+1116	partiellement dégermée
+1117	nouilles de riz
+1118	quinoa
+1119	son d’avoine
+1120	grillé
+1121	flocons d’avoine
+1122	pita
+1123	protéiné (y compris gluten)
+1124	pumpernickel
+1125	aux raisins secs
+1126	allégé en calories
+1127	seigle
+1128	blé
+1129	son de riz
+1130	préparation pour muffins saveur myrtille artificielle
+1131	puddings
+1132	prêt à manger
+1133	préparé avec du lait demi-écrémé (2 %)
+1134	crèmes aux œufs
+1135	riz
+1136	tapioca
+1137	présure
+1138	épeautre
+1139	teff
+1140	avec sel ajouté
+1141	grain de maïs
+1142	farine de maïs
+1143	complet
+1144	bleu (harina de maíz morado)
+1145	masa
+1146	semoule de maïs
+1147	dégermé
+1148	avec levure incorporée
+1149	tamisé
+1150	avec farine de blé ajoutée
+1151	hominy
+1152	farine de blé
+1153	tout usage
+1154	enrichi en calcium
+1155	riz blanc
+1156	grain long
+1157	son de blé
+1158	préparé selon la recette
+1159	fait avec du lait écrémé en poudre
+1160	fait avec du lait demi-écrémé (2 %)
+1161	chapelure
+1162	râpé
+1163	gressins
+1164	farce au pain
+1165	pain de maïs
+1166	crackers
+1167	type sandwich fourré au fromage
+1168	gaufres
+1169	babeurre
+1170	prêt à réchauffer
+1171	gaufre
+1172	pâte à tarte
+1173	type biscuit
+1174	biscuit graham
+1175	fond de tarte prêt
+1176	bonbons
+1177	praliné
+1178	desserts glacés
+1179	type glace à l’eau
+1180	fruits
+1181	crème de coco
+1182	desserts
+1183	pastilles
+1184	glaçages
+1185	noix de coco et noix
+1186	saveur fromage à la crème
+1187	flan
+1188	crème caramel
+1189	étuvé
+1190	grain moyen
+1191	grain rond
+1192	semoule
+1193	enrichi en protéines
+1194	cuit (N x 6,25)
+1195	non blanchi
+1196	sec (N x 6,25)
+1197	cuit sans sel
+1198	gâteau
+1199	gâteau des anges
+1200	type pudding
+1201	carotte
+1202	cerise fondant avec glaçage au chocolat
+1203	préparé selon la recette sans glaçage
+1204	préparé selon la recette avec glaçage à la noix de coco
+1205	gâteau brioché
+1206	fourré à la crème avec glaçage au chocolat
+1207	à la cannelle avec crumble
+1208	chocolat allemand
+1209	à pâte épaisse
+1210	non cuit
+1211	fait avec de la farine enrichie
+1212	aux pépites de chocolat
+1213	coques à tostada
+1214	maïs
+1215	gâteau sucré au fromage salvadorien (quesadilla salvadoreña)
+1216	type quatre-quarts
+1217	pan de torta salvadorien
+1218	pan dulce
+1219	pain brioché
+1220	keikitos (muffins)
+1221	produit de boulangerie latino
+1222	pâtisserie
+1223	pastelitos de guayaba (feuilletés à la goyave)
+1224	pain à l’ail
+1225	préparé avec du beurre
+1226	moelleux
+1227	glaces
+1228	bâtonnets glacés aux fruits et jus
+1229	grains de café enrobés de chocolat noir
+1230	farine de millet
+1231	farine de sorgho
+1232	blé tendre
+1233	raffiné
+1234	complet
+1235	51 % de blé complet
+1236	le reste en semoule enrichie
+1237	pain d’épices
+1238	marbré
+1239	renversé à l’ananas
+1240	shortcake
+1241	type biscuit
+1242	petits gâteaux
+1243	fourré à la crème
+1244	chocolat avec glaçage
+1245	génoise
+1246	diététique (y compris saveur citron)
+1247	brioches à la cannelle
+1248	glacé (y compris brioches au miel)
+1249	crackers salés
+1250	complet (y compris multicéréales)
+1251	blé blanc
+1252	bagels
+1253	chou à la crème
+1254	éclair
+1255	fourré à la crème pâtissière ou à la crème
+1256	tortillas
+1257	prêt à cuire ou à frire
+1258	farine
+1259	pomme de terre
+1260	focaccia
+1261	pain plat italien
+1262	grains de café enrobés de chocolat au lait
+1263	citron vert
+1264	sucette
+1265	yaourts glacés
+1266	glace à l’italienne
+1267	beurres de fruits
+1268	pomme
+1269	confitures
+1270	gelées
+1271	fudge
+1272	guimauve au chocolat
+1273	aux noix
+1274	préparé selon la recette
+1275	marmelade
+1276	mélasse
+1277	pectine
+1278	cheesecake préparé à partir d’un mélange
+1279	sans cuisson
+1280	biscuits
+1281	brownies
+1282	type gâteau (y compris trolley cakes)
+1283	gaufrettes au chocolat
+1284	pâte réfrigérée
+1285	fait avec de la margarine
+1286	sandwich au chocolat
+1287	fourré à la crème
+1288	extra fourré à la crème
+1289	barres aux figues
+1290	de la fortune
+1291	garnitures pour tarte
+1292	cerise
+1293	banane
+1294	sucres
+1295	roux
+1296	en poudre
+1297	glace
+1298	érable
+1299	biscuits au gingembre
+1300	biscuits graham
+1301	nature ou au miel (y compris cannelle)
+1302	enrobé de chocolat
+1303	boudoirs
+1304	avec jus et zeste de citron
+1305	guimauve
+1306	enrobé de chocolat (y compris tartes à la guimauve)
+1307	aux raisins secs
+1308	sandwich au beurre de cacahuète
+1309	type moelleux
+1310	sirop de fruits
+1311	nid d’abeille
+1312	au beurre de cacahuète
+1313	aromatisé aux fruits
+1314	sirops
+1315	type fudge
+1316	foncé
+1317	riche en fructose
+1318	malt
+1319	sorgho
+1320	mélanges de table
+1321	pour crêpes
+1322	avec 2 % d’érable
+1323	canne et 15 % d’érable
+1324	de raffinerie
+1325	et sucre
+1326	nappages
+1327	caramel au beurre ou caramel
+1328	crème de guimauve
+1329	noix au sirop
+1330	préparé avec de la margarine
+1331	demi-poitrine plate
+1332	demi-pointe de poitrine
+1333	jarret (avant et arrière)
+1334	diététique
+1335	gaufrette sucrée
+1336	gaufrettes sucrées fourrées à la crème
+1337	sandwich vanille fourré à la crème
+1338	pâte feuilletée
+1339	prêt à cuire
+1340	gaufrettes à la vanille
+1341	moins gras
+1342	plus gras
+1343	type sandwich fourré au beurre de cacahuète
+1344	pain croustillant
+1345	glaçage
+1346	tire
+1347	caramel anglais
+1348	divinity
+1349	ananas-noix de coco
+1350	chips de banane
+1351	matsa
+1352	toasts Melba
+1353	seigle (y compris pumpernickel)
+1354	lait
+1355	biscottes
+1356	gaufrettes
+1357	assaisonné
+1358	crackers salés (y compris oyster
+1359	soda
+1360	soupe)
+1361	type apéritif standard
+1362	sandwich
+1363	fourré au fromage
+1364	fourré au beurre de cacahuète
+1365	chapelure de crackers
+1366	pâte à choux
+1367	croissants
+1368	beurre
+1369	caramel au beurre
+1370	caroube
+1371	caramels
+1372	rouleau saveur chocolat
+1373	chocolat pâtissier
+1374	carrés
+1375	enrobage pâtissier
+1376	yaourt
+1377	chocolat mi-sucré
+1378	chocolat sucré
+1379	fondant enrobé de chocolat sucré
+1380	snack
+1381	chips de pommes de terre
+1382	à base de pommes de terre déshydratées
+1383	allumettes de pommes de terre
+1384	galettes de maïs
+1385	chips de tortilla
+1386	cuit au four sans matières grasses
+1387	soufflés et torsades au fromage
+1388	à base de maïs
+1389	pop-corn
+1390	sirop de sucre/caramel
+1391	croûtons
+1392	viennoiserie danoise
+1393	cannelle
+1394	aux noix (y compris amande
+1395	raisins secs et noix
+1396	cannelle et noix)
+1397	beignets
+1398	type gâteau
+1399	nature (y compris non sucrés
+1400	à l’ancienne)
+1401	enrobé de chocolat ou glacé
+1402	sucré ou glacé
+1403	crullers français
+1404	glacé
+1405	à la levure
+1406	glacé (y compris brioches au miel)
+1407	fourré à la gelée
+1408	muffins anglais
+1409	avec propionate de calcium (y compris au levain)
+1410	chocolat blanc
+1411	riche
+1412	vanille française
+1413	sorbet
+1414	chips de taro
+1415	fait avec du beurre
+1416	avec huile ajoutée
+1417	potassium
+1418	sodium
+1419	sans sel ajouté
+1420	abricot
+1421	avec potassium ajouté
+1422	jarret
+1423	avant
+1424	arrière
+1425	maigre et gras séparables
+1426	85 % maigre / 15 % de gras
+1427	gras intermusculaire
+1428	gras sous-cutané
+1429	cervelle
+1430	trempé et frit
+1431	selle
+1432	rôti rapidement
+1433	multicéréales (y compris granola)
+1434	multicéréales
+1435	grillé (y compris granola)
+1436	raisins secs-cannelle (y compris pomme-cannelle)
+1437	raisins secs-cannelle
+1438	grillé (y compris pomme-cannelle)
+1439	pain perdu
+1440	hush puppies
+1441	cornets de glace
+1442	type gâteau ou gaufrette
+1443	type roulé
+1444	muffins
+1445	myrtille
+1446	pour grille-pain
+1447	fondant
+1448	vanille aux noix
+1449	boules de gomme
+1450	bonbons gélifiés à l’amidon
+1451	dragées à la gelée
+1452	dragées aux amandes
+1453	cacao
+1454	poudre sèche
+1455	riche en matières grasses ou petit-déjeuner
+1456	alcalinisé
+1457	carrés moelleux aux fruits et noix
+1458	flanchet
+1459	agneau haché
+1460	cœur
+1461	trempé et mijoté
+1462	ris
+1463	testicules
+1464	langue - coupe suisse
+1465	côtelettes d’épaule coupe carrée
+1466	frit rapidement
+1467	selle de filet
+1468	jarret arrière
+1469	côtelettes de collier
+1470	crêpes nature
+1471	prêt à réchauffer (y compris au babeurre)
+1472	crêpes
+1473	complet (y compris au babeurre)
+1474	complet
+1475	incomplet (y compris au babeurre)
+1476	incomplet
+1477	sarrasin
+1478	tarte
+1479	crème à la banane
+1480	préparé à partir d’un mélange
+1481	guimauves
+1482	halva
+1483	chocolat au lait
+1484	mexicain
+1485	pâte à tartiner chocolat-noisette
+1486	cacahuètes enrobées de chocolat au lait
+1487	raisins secs enrobés de chocolat au lait
+1488	pauvre en glucides
+1489	45 à 59 % de cacao
+1490	60 à 69 % de cacao
+1491	70 à 85 % de cacao
+1492	pour pâtisserie
+1493	contient du sucre et du sucralose
+1494	turbinado
+1495	substitut de sucre
+1496	barre croustillante fourrée au beurre de cacahuète
+1497	canadien
+1498	édulcorant
+1499	agave
+1500	épaule ficelée
+1501	roulé
+1502	carré entièrement manchonné
+1503	rôti lentement
+1504	mousse au chocolat
+1505	chaussons frits
+1506	citron meringué
+1507	fruits secs (mincemeat)
+1508	noix de pécan
+1509	citrouille
+1510	crème vanille
+1511	type standard
+1512	aux amandes
+1513	aux céréales de riz
+1514	truffes
+1515	extrait de feuille de stévia en poudre
+1516	bonbons aux fruits
+1517	riche en vitamine C
+1518	confitures
+1519	confitures
+1520	marmelades
+1521	sucré au jus de fruits
+1522	tamarin
+1523	barre à la noix de coco
+1524	sans enrobage chocolat
+1525	graines d’amarante
+1526	farine d’arrow-root
+1527	orge
+1528	décortiqué
+1529	gigot
+1530	tende de tranche
+1531	sans la calotte
+1532	escalope
+1533	côtelette
+1534	jarret avant
+1535	osso buco
+1536	gras externe uniquement
+1537	gras intermusculaire uniquement
+1538	pâte phyllo
+1539	popovers
+1540	petits pains
+1541	pour le dîner
+1542	à hamburger ou hot-dog
+1543	durs (y compris kaiser)
+1544	strudel
+1545	petits pains sucrés
+1546	pâte réfrigérée avec glaçage
+1547	coques à tacos
+1548	barre aux cacahuètes
+1549	nougatine aux cacahuètes
+1550	croquant au sésame
+1551	perlé
+1552	gruau de sarrasin
+1553	farine de sarrasin
+1554	grains entiers
+1555	boulgour
+1556	son de maïs
+1557	brut
+1558	fécule de maïs
+1559	couscous
+1560	millet
+1561	riz complet
+1562	gras externe
+1563	gras intermusculaire
+1564	feuilles à wonton (y compris feuilles à rouleaux impériaux)
+1565	sans raisins secs
+1566	protéiné
+1567	(y compris gluten)
+1568	germe de blé
+1569	pâtisseries pour grille-pain
+1570	sucre roux et cannelle
+1571	pour grille-pain aux raisins secs
+1572	crème aux œufs
+1573	desserts à la gélatine
+1574	allégé en calories
+1575	gélatines
+1576	mousse
+1577	chewing-gum
+1578	précuit ou instantané
+1579	gluant
+1580	farine de riz
+1581	grain de seigle
+1582	farine de seigle
+1583	grain de sorgho
+1584	perlé
+1585	triticale
+1586	farine de triticale
+1587	avec propionate de calcium (y compris oignon
+1588	pavot
+1589	sésame)
+1590	cannelle-raisins secs
+1591	biscuits
+1592	nature ou au babeurre
+1593	œuf et oignon
+1594	gaufrette à la vanille
+1595	prêt à réchauffer
+1596	préparation sèche (y compris préparation pour muffins au maïs)
+1597	sans jus ni zeste de citron
+1598	pauvre en sel (y compris oyster
+1599	dessus non salé (y compris oyster
+1600	crumble aux pommes
+1601	blé dur roux de printemps
+1602	blé dur roux d’hiver
+1603	blé tendre roux d’hiver
+1604	blé dur blanc
+1605	blé tendre blanc
+1606	blé dur
+1607	blanchi
+1608	préparation pour tortillas
+1609	germé
+1610	riz sauvage
+1611	sans gluten
+1612	frais réfrigéré
+1613	tel qu’acheté
+1614	fait avec des œufs
+1615	fait sans œufs
+1616	macaronis
+1617	multicéréales
+1618	pain brun de Boston
+1619	au blé concassé
+1620	français ou viennois (y compris au levain)
+1621	français ou viennois
+1622	grillé (y compris au levain)
+1623	pain irlandais au bicarbonate
+1624	multicéréales
+1625	grillé (y compris complet)
+1626	fruits (y compris pomme
+1627	fraise)
+1628	framboise
+1629	sans propionate de calcium (y compris au levain)
+1630	avec propionate de calcium (y compris au levain)
+1631	sans calcium ajouté
+1632	pauvre en sodium
+1633	tartelette du petit-déjeuner
+1634	haut de cuisse
+1635	de l’oiseau entier
+1636	avec solution ajoutée
+1637	morceaux du commerce
+1638	chair et peau
+1639	aile
+1640	pilon
+1641	barre dessert lactée
+1642	fait avec du lait demi-écrémé
+1643	complément nutritionnel pour personnes diabétiques
+1644	mélange mexicain
+1645	produit fromager
+1646	fondu pasteurisé
+1647	enrichi en vitamine D
+1648	sans vitamine D ajoutée
+1649	préparation fromagère
+1650	pasteurisé
+1651	grec
+1652	stabilisé
+1653	à teneur réduite en glucose
+1654	fromage à tartiner
+1655	à base de fromage américain ou cheddar
+1656	cheddar
+1657	glace
+1658	glace à l’italienne
+1659	bâtonnet glacé
+1660	bâtonnet ou bouchée
+1661	avec enrobage croustillant
+1662	écrémé ou 0 %
+1663	emmental
+1664	pâte à frire
+1665	viande brune
+1666	dos
+1667	haricots au jambon
+1668	bouillon de bœuf en conserve
+1669	queso cotija
+1670	affiné
+1671	mozzarella
+1672	à faible humidité
+1673	demi-écrémé
+1674	râpé
+1675	concentré non sucré
+1676	2 % de matières grasses
+1677	avec vitamines A et D ajoutées
+1678	lait entier
+1679	écrémé
+1680	à rôtir
+1681	chair, peau, abats et cou
+1682	bernache du Canada
+1683	viande de blanc
+1684	abats
+1685	mijoté
+1686	viande blanche
+1687	à ragoût
+1688	et abats et cou
+1689	poulet et nouilles avec morceaux
+1690	poulet et riz
+1691	poulet et légumes
+1692	poulet et légumes
+1693	chaudrée de palourdes
+1694	style Manhattan
+1695	Manhattan
+1696	parfums autres que chocolat
+1697	enrobé de chocolat et de noix
+1698	cornet de glace sundae
+1699	glace allégée
+1700	creamsicle
+1701	crème
+1702	crème légère (half and half)
+1703	quatre-épices
+1704	graines d’anis
+1705	basilic
+1706	feuille de laurier
+1707	graines de carvi
+1708	cardamome
+1709	graines de céleri
+1710	cerfeuil
+1711	piment en poudre
+1712	chapons
+1713	canard
+1714	domestique
+1715	oie
+1716	pintade
+1717	faisan
+1718	chair seule
+1719	caille
+1720	Nouvelle-Angleterre
+1721	bouillon et consommé de bœuf
+1722	lentilles au jambon
+1723	champignons au bouillon de bœuf
+1724	clous de girofle
+1725	feuilles de coriandre
+1726	graines de coriandre
+1727	graines de cumin
+1728	curry en poudre
+1729	graines d’aneth
+1730	aneth
+1731	graines de fenouil
+1732	graines de fenugrec
+1733	ail en poudre
+1734	gingembre
+1735	macis
+1736	marjolaine
+1737	graines de moutarde
+1738	muscade
+1739	oignon en poudre
+1740	origan
+1741	paprika
+1742	persil
+1743	poivre
+1744	rouge ou de Cayenne
+1745	graines de pavot
+1746	assaisonnement pour volaille
+1747	pigeonneau
+1748	(pigeon)
+1749	viande blanche sans peau
+1750	peau de l’oiseau entier
+1751	(blanc et brun)
+1752	peau de l’oiseau entier (blanc et brun)
+1753	gésier
+1754	toutes catégories
+1755	au jus
+1756	champignon
+1757	type non précisé
+1758	sofrito
+1759	barbecue
+1760	prune
+1761	pizza
+1762	sauge
+1763	sarriette
+1764	estragon
+1765	thym
+1766	curcuma
+1767	moutarde
+1768	épices pour tarte à la citrouille
+1769	romarin
+1770	safran
+1771	sel
+1772	vinaigre
+1773	cidre
+1774	extrait de vanille
+1775	câpres
+1776	raifort
+1777	menthe poivrée
+1778	menthe verte
+1779	vin rouge
+1780	balsamique
+1781	mélange d’assaisonnement
+1782	sazón
+1783	coriandre et rocou
+1784	tacos
+1785	original
+1786	gras
+1787	suif de bœuf
+1788	saindoux
+1789	dinde entière
+1790	cou
+1791	viande brune de l’oiseau entier
+1792	tomate, bœuf et nouilles
+1793	légumes avec morceaux
+1794	bœuf avec morceaux
+1795	légumes au bouillon de bœuf
+1796	crème de légumes
+1797	sauce pour salade
+1798	sauce russe
+1799	sauce aux graines de sésame
+1800	mille-îles
+1801	sauce French
+1802	sauce italienne
+1803	sauce mille-îles
+1804	mayonnaise
+1805	aux cornichons hachés
+1806	huiles non précisées
+1807	huile de soja
+1808	pour salade ou cuisson
+1809	(partiellement hydrogénée)
+1810	huile de son de riz
+1811	huile de germe de blé
+1812	huile d’arachide
+1813	huile de coco
+1814	huile d’olive
+1815	huile de palme
+1816	huile de sésame
+1817	huile de tournesol
+1818	linoléique (moins de 60 %)
+1819	margarine
+1820	soja (hydrogéné)
+1821	de l’oiseau entier
+1822	poulets à frire ou rôtir
+1823	dos de l’oiseau entier
+1824	jeune poule
+1825	peau seule
+1826	avec bouillon
+1827	pâté de foie gras
+1828	en conserve (pâté de foie d’oie)
+1829	en dés
+1830	viande blanche et brune
+1831	dinde en sauce
+1832	pré-arrosé
+1833	haut de cuisse de dinde
+1834	rôti de dinde
+1835	bâtonnets de dinde
+1836	enrobé de pâte
+1837	volaille
+1838	désossé mécaniquement
+1839	des dos et cous avec peau
+1840	huile de beurre
+1841	anhydre
+1842	brick
+1843	brie
+1844	camembert
+1845	carvi
+1846	cheshire
+1847	colby
+1848	cottage
+1849	crémeux
+1850	à gros ou petits grains
+1851	aux fruits
+1852	non crémeux
+1853	2 % de matières grasses
+1854	1 % de matières grasses
+1855	édam
+1856	feta
+1857	fontina
+1858	gjetost
+1859	gouda
+1860	gruyère
+1861	vinaigre et huile
+1862	coton
+1863	huile
+1864	huile de beurre de cacao
+1865	huile de coton
+1866	linoléique
+1867	(env. 65 %)
+1868	huile de carthame
+1869	(plus de 70 %)
+1870	huile végétale
+1871	palmiste
+1872	huile de pavot
+1873	huile de pépins de tomate
+1874	huile de graines de thé
+1875	huile de pépins de raisin
+1876	suif de mouton
+1877	huile de noix
+1878	huile d’amande
+1879	huile de noyau d’abricot
+1880	huile de lécithine de soja
+1881	huile de noisette
+1882	huile de babassu
+1883	huile de karité
+1884	sauce au bleu ou au roquefort
+1885	huile de cupuaçu
+1886	(partiellement hydrogénée) et coton
+1887	des dos et cous sans peau
+1888	de poules adultes
+1889	de carcasses de dinde
+1890	dinde hachée
+1891	coquelets de Cornouailles
+1892	sans bouillon
+1893	saveur barbecue
+1894	chauffé (micro-ondes)
+1895	galette de poulet
+1896	aiguillettes de poulet
+1897	limburger
+1898	monterey
+1899	lait partiellement écrémé
+1900	munster
+1901	neufchâtel
+1902	parmesan
+1903	port-salut
+1904	provolone
+1905	ricotta
+1906	romano
+1907	roquefort
+1908	tilsit
+1909	enrichi en vitamine D
+1910	piment doux
+1911	huile de beurre de muscade
+1912	huile de beurre d’ucuhuba
+1913	huile d’avocat
+1914	huile de colza
+1915	huile de moutarde
+1916	riche en acide oléique (70 % et plus)
+1917	type margarine
+1918	mélange margarine-beurre
+1919	huile de soja et beurre
+1920	huile d’avoine
+1921	huile de poisson
+1922	foie de morue
+1923	menhaden
+1924	entièrement hydrogéné
+1925	en bâtonnet
+1926	graisse de cuisson (saindoux
+1927	suif de mouton)
+1928	graisse animale
+1929	graisse de bacon
+1930	pattes
+1931	assaisonnement original
+1932	cold pack
+1933	légère (crème à café ou de table)
+1934	fleurette légère
+1935	crème entière à fouetter
+1936	fouetté
+1937	nappage à la crème
+1938	sous pression
+1939	fermenté
+1940	lait de poule
+1941	sauce aigre
+1942	sans matière grasse laitière
+1943	type crème reconstituée
+1944	reconstitué
+1945	avec mélange d’huiles végétales hydrogénées
+1946	avec huile à acide laurique
+1947	substitut de crème
+1948	avec huile à acide laurique et caséinate de sodium
+1949	nappage pour dessert
+1950	80 % de matières grasses
+1951	composite
+1952	en barquette
+1953	pâte à tartiner à l’huile végétale
+1954	60 % de matières grasses
+1955	bâtonnet/barquette/bouteille
+1956	margarine à tartiner
+1957	environ 48 % de matières grasses
+1958	20 % de matières grasses
+1959	sauce ranch
+1960	gélinotte huppée
+1961	1,5 once préparée avec 1/2 tasse de lait
+1962	semi-solide
+1963	substituts de lait
+1964	3,25 % de matières grasses
+1965	avec vitamine D ajoutée
+1966	du producteur
+1967	3,7 % de matières grasses
+1968	avec vitamines A et D ajoutées (0 % ou écrémé)
+1969	liquide
+1970	sans vitamines A et D ajoutées
+1971	appauvri en calcium
+1972	pâte à tartiner à l’huile végétale type margarine
+1973	67 à 70 % de matières grasses
+1974	boisson chocolatée
+1975	chocolat chaud
+1976	maternel
+1977	mature
+1978	bufflonne d’Inde
+1979	brebis
+1980	milk-shakes
+1981	épais au chocolat
+1982	épais à la vanille
+1983	lactosérum
+1984	acide
+1985	8 grammes de protéines pour 8 onces
+1986	12 grammes de protéines pour 8 onces
+1987	lait écrémé
+1988	13 grammes de protéines pour 8 onces
+1989	11 grammes de protéines pour 8 onces
+1990	9 grammes de protéines pour 8 onces
+1991	10 grammes de protéines pour 8 onces
+1992	sauce miel-moutarde
+1993	sauce en spray
+1994	miel-moutarde
+1995	graines de pavot
+1996	jaune d’œuf
+1997	sucré
+1998	dur
+1999	omelette
+2000	poché
+2001	brouillé
+2002	flocons
+2003	césar
+2004	sauce
+2005	huile de lin
+2006	contient des graines de lin ajoutées
+2007	à l’huile d’olive
+2008	type mayonnaise
+2009	émietté grillé à la poêle
+2010	galettes
+2011	93 % maigre
+2012	7 % de gras
+2013	85 % maigre
+2014	15 % de gras
+2015	peau (pilons et hauts de cuisse)
+2016	substitut d’œuf
+2017	sans vitamines A et D ajoutées (0 % ou écrémé)
+2018	avec vitamine A ajoutée
+2019	type pâte dure
+2020	type pâte demi-ferme
+2021	type pâte molle
+2022	substitut de fromage
+2023	sauce au fromage
+2024	queso añejo
+2025	queso asadero
+2026	queso chihuahua
+2027	cheddar ou colby
+2028	1 % de matières grasses
+2029	crème aigre
+2030	garniture au parmesan
+2031	lait écrémé
+2032	crème fouettée 0 % Reddi-wip
+2033	avec édulcorant hypocalorique
+2034	sec râpé
+2035	aromatisé
+2036	mélange
+2037	variété aux fruits
+2038	complément protéiné
+2039	Muscle Milk
+2040	Muscle Milk Light
+2041	dulce de leche
+2042	liquide ou surgelé
+2043	blanc sec
+2044	queso seco
+2045	poulets à griller ou à frire
+2046	queso fresco
+2047	queso blanco
+2048	barre ou bâtonnet
+2049	enrobé de chocolat
+2050	sandwich glacé
+2051	sandwich glacé aux biscuits
+2052	fait avec de la glace allégée
+2053	glace 0 %
+2054	cuit mijoté
+2055	peau
+2056	de morceaux du commerce
+2057	de viande brune
+2058	paleron
+2059	rôti de macreuse
+2060	steak d’épaule
+2061	95 % de viande maigre / 5 % de gras
+2062	90 % de viande maigre / 10 % de gras
+2063	85 % de viande maigre / 15 % de gras
+2064	80 % de viande maigre / 20 % de gras
+2065	macreuse
+2066	jumeau
+2067	médaillon
+2068	tranche grasse
+2069	côté pointe
+2070	steaks du haut et du centre de l’épaule
+2071	centre de pointe
+2072	gîte à la noix
+2073	semelle
+2074	nourri à l’herbe
+2075	wagyu
+2076	persillage australien 9
+2077	75 % de viande maigre / 25 % de gras
+2078	travers de noix de macreuse
+2079	steak de noix de macreuse
+2080	rôti d’épaule à braiser
+2081	steak de jumeau
+2082	paleron pour ragoût
+2083	steak de dessous de palette
+2084	rôti de dessous de palette à braiser
+2085	rôti de tende de tranche
+2086	rôti de rond de gîte
+2087	steak de rond de gîte
+2088	rôti de filet
+2089	rôti à braiser ou steak de dessous de palette
+2090	steak central de dessous de palette
+2091	coupe Denver
+2092	bretzels
+2093	mou
+2094	non salé
+2095	saveur normale (beurre)
+2096	fait avec de l’huile de palme
+2097	steak de plat de côtes
+2098	hampe intérieure
+2099	hampe extérieure
+2100	steak d’entrecôte
+2101	côtes levées de dos
+2102	paleron bolar
+2103	poitrine côté tendron
+2104	poitrine côté pointe
+2105	roulé de noix de macreuse
+2106	faux-filet
+2107	rond de gîte
+2108	plat
+2109	jarret arrière
+2110	intérieur
+2111	bœuf de transformation
+2112	paleron
+2113	côtes préparées
+2114	cœur de rumsteck
+2115	faux-filet
+2116	macaronis au fromage
+2117	plat en conserve
+2118	spaghetti à la sauce à la viande
+2119	plat surgelé
+2120	macaronis au bœuf à la sauce tomate
+2121	pâtes aux saucisses en tranches à la sauce tomate
+2122	tourte à la dinde
+2123	tourte au bœuf
+2124	raviolis
+2125	fourré au fromage
+2126	teneur en matières grasses non précisée
+2127	fourré à la viande
+2128	à la sauce tomate ou à la viande
+2129	chili con carne aux haricots
+2130	ragoût de bœuf
+2131	tourte au poulet
+2132	lasagnes
+2133	sans haricots
+2134	aux boulettes de viande à la sauce tomate
+2135	pâtes à la sauce tomate
+2136	sans viande
+2137	lasagnes à la viande et en sauce
+2138	burrito
+2139	bœuf et haricots
+2140	haricots et fromage
+2141	93 % de viande maigre / 7 % de gras
+2142	93 % de viande maigre / 7 % de gras
+2143	97 % de viande maigre / 3 % de gras
+2144	97 % de viande maigre / 3 % de gras
+2145	rouleaux impériaux
+2146	macaronis au fromage avec préparation de sauce sèche
+2147	en boîte
+2148	filet de haut de surlonge
+2149	petit rôti de haut de surlonge
+2150	Lean Pockets
+2151	boulettes de viande et mozzarella
+2152	bols pour micro-ondes
+2153	salade de pommes de terre aux œufs
+2154	porc effiloché sauce barbecue
+2155	corn dogs
+2156	nuggets
+2157	viande brune et blanche
+2158	précuit
+2159	non réchauffé
+2160	viande blanche
+2161	lasagnes à la sauce à la viande
+2162	aiguillettes de poulet
+2163	petit rôti/filet de haut de surlonge
+2164	petit rôti/filet d’entrecôte
+2165	steak de calotte d’entrecôte
+2166	filet d’entrecôte
+2167	mélange riz et vermicelles
+2168	préparé avec de la margarine à 80 %
+2169	petit rôti d’entrecôte
+2170	steak tri-tip
+2171	œufs
+2172	mélange surgelé
+2173	tourterelle
+2174	cuit (y compris pigeonneau)
+2175	style oriental
+2176	soja
+2177	fromage blanc
+2178	pommes de terre
+2179	salé
+2180	maigre et gras
+2181	mayonnaise et type mayonnaise
+2182	bacon et tomate
+2183	type jus
+2184	sans sodium ajouté
+2185	hypocalorique ou light
+2186	jus de tomate et de légumes
+2187	sans os
+2188	boisson saveur chocolat
+2189	à base de lactosérum et de lait
+2190	jus de canneberge
+2191	fanes de navet
+2192	viande blanche ou brune
+2193	sans peau ni os
+2194	cœurs de palmier
+2195	aux légumes
+2196	cheddar ou américain
+2197	avec colorant blanchissant
+2198	avec vitamine C ajoutée
+2199	pâte à tartiner à l’extrait de levure
+2200	jus à la crème
+2201	yaourt au tofu
+2202	riz (saké)
+2203	soufflé
+2204	méduse
+2205	petit pain
+2206	bolillo
+2207	biscuit
+2208	vanille au caramel
+2209	noix de coco
+2210	et enrobage au chocolat
+2211	pauvre en gras et en sodium
+2212	barre du petit-déjeuner
+2213	croûte de corn-flakes aux fruits
+2214	sauce mayonnaise
+2215	sans cholestérol
+2216	huile de maïs
+2217	et olive
+2218	de table
+2219	fructose
+2220	flocons de céleri
+2221	animal
+2222	avec glaçage
+2223	multicéréales
+2224	au beurre ou au sucre
+2225	avec glaçage ou fourrage au chocolat
+2226	avec glaçage ou enrobage
+2227	complet
+2228	sandwich à l’avoine
+2229	saveur chocolat
+2230	conserve maison
+2231	préparation pour cocktail
+2232	concentré
+2233	tous parfums sauf chocolat
+2234	gluten de blé
+2235	(de baie et de mer)
+2236	cuit à la vapeur
+2237	canne
+2238	escargot
+2239	nature ou au miel
+2240	au blé complet
+2241	rocher à la noix de coco
+2242	sablé
+2243	enrobé de chocolat
+2244	à hamburger ou hot-dog
+2245	blé/blé concassé
+2246	type sandwich
+2247	fourré au beurre de cacahuète
+2248	blanc complet
+2249	hamburger
+2250	toasts fins
+2251	biscuits à l’eau
+2252	sandwich aux pépites de chocolat
+2253	fait avec des céréales de riz
+2254	aux céréales de riz et pépites de chocolat
+2255	chips de riz complet
+2256	bretzel
+2257	enrobé de chocolat dur
+2258	barre aux fruits rouges
+2259	gaufrette au chocolat
+2260	gaufrette au citron
+2261	sandwich à la vanille
+2262	multigraines et multicéréales
+2263	en forme de poisson
+2264	bâtonnets de biscuit nappés de crème au chocolat
+2265	chips aux crevettes
+2266	crackers de riz
+2267	biscuit Marie
+2268	grenadine
+2269	boisson aromatisée aux fruits
+2270	préparation en poudre
+2271	jambon de dinde
+2272	préemballé ou tranché à la coupe
+2273	multicéréales (y compris complet)
+2274	biscuits animaux (y compris arrow-root
+2275	biscuits à thé)
+2276	dessert lacté
+2277	sans matière grasse laitière
+2278	nappage fouetté
+2279	sauce au poivre
+2280	allégé en calories ou light
+2281	sans cholestérol
+2282	barre granola
+2283	enrobé de chocolat au lait
+2284	pâte à tartiner huile végétale-beurre
+2285	saucisse dinde et porc
+2286	en vrac
+2287	galette ou saucisse
+2288	fait avec du tofu
+2289	verte
+2290	à base de tomate
+2291	tartare
+2292	cocktail
+2293	dip
+2294	salsa con queso
+2295	fromage et salsa - moyenne
+2296	galettes de pommes de terre
+2297	poêlé à l’huile de colza
+2298	patates douces
+2299	frites
+2300	coupe transversale
+2301	bouchées de patate douce
+2302	à chair jaune
+2303	sel ajouté à la fabrication
+2304	en quartiers
+2305	coupe transversale
+2306	racine de gingembre
+2307	avec édulcorant artificiel
+2308	mariné piquant
+2309	en purée
+2310	saveur riz pilaf
+2311	sucré sans sucre
+2312	saucisses de porc au riz
+2313	à dorer et servir
+2314	type mayonnaise
+2315	papad
+2316	galette de riz
+2317	cracker (y compris mini galettes de riz Hain)
+2318	sauce pour coleslaw
+2319	pressé à froid
+2320	à teneur réduite en lactose
+2321	à base de beurre de cacahuète
+2322	bœuf et orge
+2323	enchilada
+2324	wasabi
+2325	haricots
+2326	saveur originale
+2327	préparation en boîte avec sauce au fromage
+2328	taquitos
+2329	poulet et fromage
+2330	réchauffé au four
+2331	bœuf et fromage
+2332	préparation pour pâtes
+2333	macaronis cheeseburger classiques
+2334	bœuf classique
+2335	lasagnes à l’italienne
+2336	riz jaune assaisonné
+2337	préparation en sachet
+2338	rouleaux de pizza
+2339	gyoza ou wonton
+2340	porc et légumes
+2341	bâtonnet ou barquette
+2342	boisson au jus d’orange
+2343	gommes
+2344	gommes de graines (y compris caroube
+2345	guar)
+2346	huile de maïs et de colza
+2347	enrichi en calcium (0 % ou écrémé)
+2348	macaronis ou nouilles au fromage
+2349	fait à partir d’une préparation allégée
+2350	chausson
+2351	sauce à base de tomate
+2352	pour micro-ondes
+2353	lasagnes italiennes aux quatre fromages
+2354	préparation pour riz à l’espagnole
+2355	hauts de cuisse
+2356	réchauffé
+2357	préparation pour riz
+2358	saveur fromage
+2359	mélange beurre-margarine
+2360	sauce césar
+2361	coleslaw
+2362	green goddess
+2363	bleu ou roquefort
+2364	sans sucre (à la saccharine sodique)
+2365	tous parfums
+2366	caramel aux noix
+2367	raviolis
+2368	fourrés aux pommes de terre ou au fromage
+2369	fourré à l’œuf
+2370	viande et fromage
+2371	blanc et sauvage
+2372	steak Salisbury en sauce
+2373	biscuit du petit-déjeuner œuf et fromage
+2374	nougat
+2375	boules de gomme
+2376	sans sucre ou hypocalorique (sorbitol)
+2377	diététique ou hypocalorique (sorbitol)
+2378	pauvre en sucre ou hypocalorique
+2379	sans sucre
+2380	boisson
+2381	préparation pour milk-shake
+2382	pas au chocolat
+2383	barres du petit-déjeuner
+2384	noix de coco (y compris barre granola)
+2385	style ranch
+2386	vermicelles
+2387	à base de soja
+2388	jus de haricots rouges mijotés
+2389	tranches pour sandwich
+2390	filets végétariens
+2391	pain de viande ou galettes végétariens
+2392	radis
+2393	style hawaïen
+2394	chou
+2395	style japonais
+2396	aubergine
+2397	de cuisine
+2398	saccharine (saccharine sodique)
+2399	poudre pour petit-déjeuner instantané
+2400	non reconstitué
+2401	miettes de bacon
+2402	substitut de beurre
+2403	sans matières grasses
+2404	sauce tomate
+2405	substitut de crème fouettée
+2406	diététique
+2407	fait à partir d’une préparation en poudre
+2408	type glace
+2409	sundae
+2410	à base de fromage à la crème
+2411	partie comestible totale
+2412	tranche
+2413	grillé à la poêle
+2414	jambon dans son jus
+2415	tranché en spirale
+2416	culotte
+2417	produit jambon et eau
+2418	jambon -- eau ajoutée
+2419	mange-tout
+2420	conditionnement normal
+2421	verts (y compris types baby et Lesueur)
+2422	petits pois et carottes
+2423	petits pois et oignons
+2424	poivrons
+2425	sauté
+2426	steaks à sandwich
+2427	en flocons
+2428	reformé et tranché finement
+2429	tranches pour le petit-déjeuner
+2430	cru ou non chauffé
+2431	corned-beef
+2432	bœuf haché
+2433	pois d’Angole
+2434	immature cru
+2435	immature cuit
+2436	poi
+2437	pousses de phytolaque
+2438	(poke)
+2439	chair et peau
+2440	russet
+2441	chair
+2442	cuit avec la peau
+2443	cuit sans la peau
+2444	piment fort
+2445	sans les graines
+2446	travers
+2447	avec lait entier et margarine ajoutés
+2448	gratiné à la crème
+2449	préparé maison avec du beurre
+2450	au gratin
+2451	préparé maison selon la recette avec du beurre
+2452	flocons sans lait
+2453	forme sèche
+2454	granulés sans lait
+2455	granulés avec lait
+2456	avec la peau
+2457	peau avec sel
+2458	préparé maison selon la recette avec de la margarine
+2459	préparé maison avec de la margarine
+2460	rôti de bras à braiser
+2461	rôti de palette
+2462	gros bout (côtes 6 à 9)
+2463	steak de calotte de gigot
+2464	poitrine d’épaule
+2465	poêlé à l’huile de colza
+2466	sauce au beurre
+2467	O’Brien
+2468	bouchées de pommes de terre
+2469	précuit en friture
+2470	extrudé
+2471	fécule de pomme de terre
+2472	salade de pommes de terre
+2473	fleurs de citrouille
+2474	petit jumeau
+2475	petit jumeau d’épaule
+2476	rôti de pointe de surlonge de gigot
+2477	84 % maigre / 16 % de gras
+2478	96 % maigre / 4 % de gras
+2479	72 % maigre / 28 % de gras
+2480	longe de porc
+2481	côtes levées de dos
+2482	maigre uniquement
+2483	cuit-rôti
+2484	côtes à l’américaine
+2485	préparation pour tarte à la citrouille
+2486	pourpier
+2487	oriental
+2488	rutabagas
+2489	salsifis
+2490	(huître végétale)
+2491	choucroute
+2492	algues
+2493	agar-agar
+2494	mousse d’Irlande
+2495	varech
+2496	nori
+2497	fleur de sesbania
+2498	feuilles de citrouille
+2499	sauté au wok
+2500	tomates
+2501	dans du jus de tomate
+2502	jus de tomate
+2503	en conserve ajouté
+2504	grains entiers
+2505	(côtelettes)
+2506	pré-tranché
+2507	sodium réduit/faible
+2508	bacon canadien
+2509	graines de luzerne
+2510	feuilles d’amarante
+2511	sagittaire
+2512	haché ou en feuilles
+2513	courge
+2514	à col tors et à col droit
+2515	solide
+2516	courgette
+2517	avec la peau
+2518	d’hiver
+2519	poivrée
+2520	butternut
+2521	à la crème
+2522	sous vide
+2523	grains détachés de l’épi
+2524	grains sur l’épi
+2525	épaule picnic
+2526	(échine)
+2527	palette (steaks)
+2528	échine (steaks)
+2529	échine (rôtis)
+2530	artichauts
+2531	(globe ou français)
+2532	asperges
+2533	margose (courge amère)
+2534	extrémités feuillues
+2535	cosses
+2536	pousses de bambou
+2537	immature en conserve
+2538	immature surgelé
+2539	fordhook
+2540	baby
+2541	hubbard
+2542	ou cuit au four
+2543	succotash
+2544	(maïs et haricots de Lima)
+2545	avec maïs à la crème
+2546	liseron d’eau
+2547	(chou puant)
+2548	liseron d’eau (chou puant)
+2549	feuilles de patate douce
+2550	patate douce
+2551	cuit au four avec la peau
+2552	mange-tout
+2553	avec lait entier et beurre ajoutés
+2554	ketchup
+2555	cornichons
+2556	concombre
+2557	à l’aneth ou à l’aneth casher
+2558	exposé aux ultraviolets
+2559	champignons
+2560	portobello
+2561	sucré (y compris cornichons bread and butter)
+2562	relish de cornichons
+2563	hot-dog
+2564	aneth
+2565	lyophilisé
+2566	shellie
+2567	tous styles
+2568	égoutté sans sel
+2569	betteraves
+2570	fanes de betterave
+2571	feuilles de taro
+2572	pousses de taro
+2573	taro
+2574	tahitien
+2575	aux piments verts
+2576	produits à base de tomate
+2577	avec concentré ajouté
+2578	avec purée ajoutée
+2579	tomate en poudre
+2580	aux champignons
+2581	aux oignons
+2582	aux herbes et au fromage
+2583	poivrons verts
+2584	et céleri
+2585	avec morceaux de tomate
+2586	radicchio
+2587	tomatilles
+2588	séché au soleil
+2589	à l’huile
+2590	fenouil
+2591	bulbe
+2592	roquette
+2593	carottes
+2594	nopales
+2595	enoki
+2596	chou-fleur
+2597	brocoli
+2598	nappa
+2599	citronnelle
+2600	fèves
+2601	en cosse
+2602	feuilles de vigne
+2603	extra-maigre (environ 5 % de gras)
+2604	extra-maigre (environ 4 % de gras)
+2605	normal (environ 13 % de gras)
+2606	tranche centrale
+2607	à l’ancienne
+2608	fèves
+2609	pointes
+2610	brocoli-rave
+2611	choux de Bruxelles
+2612	racine de bardane
+2613	pétasite
+2614	(fuki)
+2615	fougère arborescente
+2616	navets
+2617	fanes de navet et navets
+2618	cocktail de jus de légumes
+2619	mélangé
+2620	baselle
+2621	(baselle)
+2622	châtaignes d’eau
+2623	(matai)
+2624	cresson
+2625	courge cireuse
+2626	(melon d’hiver chinois)
+2627	feuilles de haricot ailé
+2628	jalapeño
+2629	serrano
+2630	ancho
+2631	hongrois
+2632	pasilla
+2633	chow-chow
+2634	avec chou-fleur, oignon et moutarde
+2635	épazote
+2636	épilobe
+2637	feuilles
+2638	épinard de Malabar
+2639	champignons
+2640	oreilles-de-Judas
+2641	de paille
+2642	racine
+2643	yautia (malanga)
+2644	maitake
+2645	crosses de fougère
+2646	graines de fruit à pain
+2647	graines de noix-pain
+2648	graines de chia
+2649	farine de graines de coton
+2650	partiellement dégraissée (sans glandes)
+2651	allégée (sans glandes)
+2652	tourteau de coton
+2653	graines de chanvre
+2654	graines de lotus
+2655	petit salé
+2656	roulé de palette
+2657	de Milan
+2658	bok choy
+2659	pak-choï
+2660	kimchi
+2661	chinois (pé-tsaï)
+2662	cardon
+2663	manioc
+2664	tubercule de haricot ailé
+2665	igname
+2666	jicama
+2667	à la Harvard
+2668	bourrache
+2669	ciboulette
+2670	oseille
+2671	eppaw
+2672	gousses de moringa
+2673	chou kale
+2674	écossais
+2675	poireaux
+2676	(bulbe et partie inférieure des feuilles)
+2677	mungo
+2678	blanc glaçon
+2679	échalotes
+2680	graines de courge décortiquées
+2681	graines de carthame décortiquées
+2682	tourteau de carthame
+2683	partiellement dégraissé
+2684	graines de sésame
+2685	rôti et grillé
+2686	graines de sésame décortiquées
+2687	grillé ajouté (décortiqué)
+2688	farine de sésame
+2689	tourteau de sésame
+2690	graines de tournesol décortiquées
+2691	grillé à l’huile
+2692	beurre de graines de tournesol
+2693	farine de graines de tournesol
+2694	glands
+2695	farine de glands
+2696	entier
+2697	amandes
+2698	mondé
+2699	grillé à sec ajouté
+2700	grillé à l’huile ajouté
+2701	pâte d’amande
+2702	faînes
+2703	noix du Brésil
+2704	non mondé
+2705	noix cendrées
+2706	noix de cajou
+2707	extra-maigre et normal
+2708	céleri
+2709	laitue-asperge
+2710	blette
+2711	chayote
+2712	endive witloof
+2713	feuilles de chicorée
+2714	racines de chicorée
+2715	chou cavalier
+2716	coriandre
+2717	céleri-rave
+2718	à l’espagnole
+2719	jus de carotte
+2720	pudding de maïs
+2721	avec lait entier ajouté
+2722	soufflé aux épinards
+2723	confit
+2724	spiruline
+2725	wakamé
+2726	beurre de cajou
+2727	nature ajouté
+2728	châtaignes
+2729	bouilli et cuit à la vapeur
+2730	non pelé
+2731	pelé
+2732	chair de noix de coco
+2733	séchée (râpée)
+2734	non sucré
+2735	emballé
+2736	cru (liquide extrait de la chair râpée)
+2737	cru (liquide extrait de la chair râpée et d’eau)
+2738	en conserve (liquide extrait de la chair râpée et d’eau)
+2739	eau de coco (liquide des noix de coco)
+2740	noisettes
+2741	noix de ginkgo
+2742	noix de hickory
+2743	noix de macadamia
+2744	rincé à l’eau du robinet
+2745	maïs aux poivrons rouges et verts
+2746	mâche
+2747	niébés (cornille)
+2748	jeunes gousses avec graines
+2749	haricot kilomètre
+2750	cresson
+2751	alénois
+2752	galettes de pommes de terre
+2753	graines de radis
+2754	concassé
+2755	arrow-root
+2756	noix mélangées
+2757	avec cacahuètes
+2758	sans cacahuètes
+2759	noix de pécan
+2760	noix de pili
+2761	pignons de pin
+2762	pignon
+2763	pistaches
+2764	noix
+2765	communes
+2766	graines de coton décortiquées
+2767	grillées (sans glandes)
+2768	graines de courge
+2769	feuilles de pissenlit
+2770	edamame
+2771	endive
+2772	scarole
+2773	ail
+2774	gourde
+2775	à fleurs blanches (calebasse)
+2776	éponge végétale (luffa)
+2777	feuilles de moringa
+2778	doliques d’Égypte
+2779	topinambours
+2780	oreille-de-Judas
+2781	(pepeao)
+2782	pepeao
+2783	beurre de sésame
+2784	pâte
+2785	riche en matières grasses
+2786	graines de pastèque décortiquées
+2787	surgelé (liquide extrait de la chair râpée et d’eau)
+2788	graines de sisymbre
+2789	beurre d’amande
+2790	tahini
+2791	à partir de graines crues moulues à la meule
+2792	reconstitué
+2793	à base de blé
+2794	tous parfums sauf macadamia
+2795	séché (décortiqué)
+2796	grillé au miel
+2797	graines de lin
+2798	jute
+2799	potagère
+2800	kanpyo
+2801	(lanières de gourde séchées)
+2802	shiitake
+2803	girolle
+2804	morille
+2805	chou-rave
+2806	chénopode blanc
+2807	(bulbe et partie inférieure des feuilles)
+2808	laitue
+2809	pommée (y compris types boston et bibb)
+2810	laitue romaine
+2811	iceberg (y compris types croquants)
+2812	feuille de chêne verte
+2813	racine de lotus
+2814	bouquets
+2815	tiges
+2816	commun (danois
+2817	domestique
+2818	et types pointus)
+2819	conservé
+2820	légèrement salé
+2821	type de graines non précisé
+2822	avec cacahuètes
+2823	sans cacahuètes
+2824	steaks de faux-filet
+2825	graisse fondue
+2826	igname de montagne
+2827	Hawaï
+2828	ou crimini
+2829	feuilles de moutarde
+2830	feuille de chêne rouge
+2831	épinard moutarde
+2832	(tendergreen)
+2833	tétragone
+2834	gombo
+2835	jarrets de porc marinés
+2836	oignons
+2837	flocons déshydratés
+2838	oignons verts (cébettes) (tiges et bulbe)
+2839	jeune vert
+2840	tiges seules
+2841	ciboule
+2842	rondelles d’oignon
+2843	chauffé au four
+2844	panais
+2845	sans précision
+2846	demi-écrémé (2 %)
+2847	allégé (1 %)
+2848	écrémé
+2849	sans lactose
+2850	kéfir
+2851	lait de chèvre
+2852	reconstitué
+2853	teneur en matières grasses non précisée
+2854	boisson végétale
+2855	boisson au soja
+2856	boisson à l’avoine
+2857	type de lait ou parfum non précisé
+2858	type de lait non précisé
+2859	lait demi-écrémé
+2860	parfums autres que fruits
+2861	à l’avoine
+2862	yaourt en tube
+2863	dip chipotle
+2864	à base de yaourt
+2865	dip à l’oignon
+2866	dip ranch
+2867	dip aux épinards
+2868	tzatziki
+2869	dip aux légumes
+2870	parfait au yaourt
+2871	yaourt glacé
+2872	sandwich au yaourt glacé
+2873	bâtonnet de yaourt glacé
+2874	cornet de yaourt glacé
+2875	cornet gaufré
+2876	lait chocolaté
+2877	chocolat chaud / cacao
+2878	fait avec du lait entier ou demi-écrémé (2 %)
+2879	fait avec du lait allégé (1 %) ou écrémé
+2880	fait avec une boisson végétale
+2881	avec crème fouettée
+2882	Nesquik
+2883	fait avec de l’eau
+2884	lait à la fraise
+2885	écrémé
+2886	malté
+2887	milk-shake
+2888	milk-shake au malt
+2889	fast-food
+2890	licuado ou batido
+2891	smoothie aux fruits
+2892	avec fruits entiers et produits laitiers
+2893	avec protéines ajoutées
+2894	boisson smoothie au jus de fruits
+2895	avec produits laitiers
+2896	boisson lactée au chocolat
+2897	cacao en poudre
+2898	poudre pour boisson chocolatée
+2899	poudre pour boisson à la fraise
+2900	légère non précisé
+2901	épaisse
+2902	ou crème légère (half and half)
+2903	crème pour café
+2904	soja
+2905	imitation
+2906	avec ingrédients supplémentaires
+2907	gelato
+2908	enrobé de chocolat
+2909	barre glacée
+2910	cornet de glace
+2911	en boule
+2912	soda à la glace
+2913	sundae
+2914	nappage aux fruits
+2915	banana split
+2916	nappage chocolat chaud
+2917	nappage caramel
+2918	mélangé avec des bonbons ou des biscuits
+2919	de fast-food
+2920	sandwich glacé allégé
+2921	bâtonnet glacé allégé
+2922	fudgesicle
+2923	cornet de glace allégée
+2924	tous parfums
+2925	pudding
+2926	crème pâtissière
+2927	crème brûlée
+2928	firni
+2929	indian pudding
+2930	fait à partir d’une préparation sèche
+2931	pudding à la banane
+2932	barfi
+2933	dessert indien
+2934	trifle
+2935	tiramisu
+2936	sauce blanche
+2937	bleu ou roquefort
+2938	colby jack
+2939	gouda ou édam
+2940	partiellement écrémé
+2941	port-salut
+2942	paneer
+2943	fromage mexicain affiné
+2944	cottage cheese
+2945	fermier
+2946	caillé sec
+2947	fromage blanc portoricain
+2948	fromage à la crème
+2949	mélanges américain et suisse
+2950	préparation fromagère fondue
+2951	fondu
+2952	au vin
+2953	à base d’emmental
+2954	bombe
+2955	imitation de fromage
+2956	avec dessert à la gélatine
+2957	avec dessert à la gélatine et fruits
+2958	avec dessert à la gélatine et légumes
+2959	boule de fromage
+2960	dip aux artichauts
+2961	dip épinards et artichauts
+2962	dip aux fruits de mer
+2963	dip au fromage et au piment
+2964	dip au fromage
+2965	garniture de pizza au fromage
+2966	garniture de pizza aux légumes
+2967	garniture de pizza à la viande
+2968	garniture de pizza viande et légumes
+2969	fondue au fromage
+2970	soufflé au fromage
+2971	welsh rarebit
+2972	sandwich au fromage
+2973	fromage américain
+2974	sur pain blanc
+2975	sur pain de blé
+2976	cheddar
+2977	fromage allégé
+2978	croque-fromage
+2979	sauce alfredo
+2980	sauce alfredo aux légumes
+2981	sauce alfredo à la viande
+2982	sauce alfredo à la viande et aux légumes
+2983	sauce alfredo à la volaille
+2984	sauce alfredo à la volaille et aux légumes
+2985	sauce alfredo aux fruits de mer
+2986	sauce alfredo aux fruits de mer et aux légumes
+2987	bâtonnets de mozzarella
+2988	ou frit
+2989	mozzarella
+2990	et basilic
+2991	avec vinaigrette huile et vinaigre
+2992	type de viande non précisé
+2993	gras consommé non précisé
+2994	en cubes
+2995	entrecôte
+2996	maigre et gras consommés
+2997	maigre seul consommé
+2998	faux-filet
+2999	T-bone
+3000	pané et frit à l’américaine
+3001	queues de bœuf
+3002	os de cou
+3003	travers de bœuf
+3004	tête de vache
+3005	bœuf braisé
+3006	viande à ragoût
+3007	salé (corned)
+3008	steak à sandwich
+3009	en fines tranches
+3010	cuit dans la graisse
+3011	bœuf séché (jerky)
+3012	carnitas
+3013	porc séché (jerky)
+3014	enrobé
+3015	farci
+3016	prosciutto
+3017	bacon de porc
+3018	frais non précisé
+3019	fumé ou salé
+3020	bacon ou poitrine de porc
+3021	lard gras
+3022	côtes
+3023	grattons
+3024	oreilles
+3025	os
+3026	pieds de porc
+3027	jarrets de jambon
+3028	couennes de porc
+3029	morceau non précisé
+3030	faux pilons de poulet
+3031	lapin
+3032	cerf
+3033	cerf séché (jerky)
+3034	saucisse de cerf
+3035	élan
+3036	ours
+3037	caribou
+3038	bison
+3039	marmotte
+3040	opossum
+3041	écureuil
+3042	castor
+3043	raton laveur
+3044	tatou
+3045	sanglier
+3046	autruche
+3047	morceau et mode de cuisson non précisés
+3048	peau consommée non précisé
+3049	peau consommée
+3050	peau non consommée
+3051	morceau non précisé
+3052	ou rôti
+3053	grillé sans sauce
+3054	grillé avec sauce
+3055	peau / enrobage consommés
+3056	peau / enrobage non consommés
+3057	mode de cuisson non précisé
+3058	à partir de cru
+3059	à partir de précuit
+3060	de fast-food / restaurant
+3061	ou rôti avec marinade
+3062	préparé sans peau
+3063	enrobage consommé
+3064	cuisse de poulet
+3065	pilon et haut de cuisse
+3066	pilon de poulet
+3067	haut de cuisse de poulet
+3068	de restaurant
+3069	aile de poulet
+3070	« ailes » de poulet sauce piquante
+3071	« ailes » de poulet avec d’autres sauces ou assaisonnements
+3072	« ailes » de poulet
+3073	à partir de précuit
+3074	d’autres sources
+3075	sauce piquante
+3076	cou ou côtes
+3077	queue
+3078	peau de poulet
+3079	pattes de poulet
+3080	roulé de poulet
+3081	filet de poulet
+3082	nuggets de poulet
+3083	de cantine scolaire
+3084	à partir de surgelé
+3085	aiguillettes ou lanières de poulet
+3086	cuit au four ou frit
+3087	viande blanche ou brune de dinde
+3088	laqué
+3089	coquelet de Cornouailles
+3090	pâte ou pâté
+3091	ris
+3092	langue
+3093	langue braisée
+3094	à la portoricaine
+3095	tripes
+3096	andouilles
+3097	estomac de porc
+3098	saucisse de bœuf au fromage
+3099	au fromage
+3100	fromage de tête
+3101	faite avec n’importe quelle viande
+3102	saucisse italienne
+3103	faite avec n’importe quel type de viande
+3104	saucisse de dinde ou de poulet
+3105	saucisse dinde ou poulet et porc
+3106	saucisse de Vienne
+3107	saucisse marinée
+3108	jambon de sandwich
+3109	type pain de viande
+3110	Spam
+3111	pâte à tartiner à la viande ou rillettes
+3112	salade de poulet à tartiner
+3113	type non précisé
+3114	plie
+3115	sardines
+3116	cuisses de grenouille
+3117	calamars
+3118	tortue
+3119	fruits de mer
+3120	palourdes
+3121	cuit à la vapeur ou bouilli
+3122	à carapace molle
+3123	moules
+3124	huîtres
+3125	coquilles Saint-Jacques
+3126	escargots
+3127	viande barbecue
+3128	bœuf sauce tomate
+3129	bœuf bourguignon
+3130	guisada
+3131	chili à la viande
+3132	chili à la viande et aux haricots
+3133	sloppy joe
+3134	sans pain
+3135	bœuf en sauce
+3136	bœuf à la crème ou sauce blanche
+3137	bœuf séché à la crème
+3138	boulettes suédoises à la crème ou sauce blanche
+3139	bœuf sauce aux champignons
+3140	bœuf sauce soja
+3141	steak teriyaki
+3142	curry de bœuf
+3143	curry de bœuf avec riz
+3144	bœuf barbecue
+3145	avec sauce
+3146	sans sauce
+3147	bœuf sauce aigre-douce
+3148	bœuf haché assaisonné mijoté
+3149	à la mexicaine
+3150	steak tartare
+3151	bœuf séché mijoté
+3152	jambon ou porc en sauce
+3153	porc barbecue
+3154	porc aigre-doux
+3155	jambon stroganoff
+3156	jambon ou porc sauce aux champignons
+3157	jambon ou porc sauce tomate
+3158	saucisse sauce tomate
+3159	sauce à la saucisse
+3160	porc ou jambon sauce soja
+3161	hot-dog au chili
+3162	saucisses de Francfort ou hot-dogs sauce tomate
+3163	porc au piment et aux tomates
+3164	porc mijoté
+3165	agneau ou mouton en sauce
+3166	chèvre mijotée
+3167	escalopes de veau
+3168	veau au marsala
+3169	veau à la parmigiana
+3170	veau cordon bleu
+3171	cerf sauce tomate
+3172	cerf en sauce
+3173	poulet ou dinde cacciatore
+3174	sauce spaghetti à la volaille
+3175	sauce spaghetti à la volaille et aux légumes
+3176	poulet mijoté sauce tomate
+3177	chili au poulet et aux haricots
+3178	chili au poulet
+3179	poulet en sauce
+3180	fricassée de poulet ou de dinde
+3181	dinde en sauce
+3182	poulet ou dinde à la crème
+3183	poulet ou dinde sauce aux champignons
+3184	poulet ou dinde teriyaki
+3185	poulet barbecue
+3186	poulet ou dinde aigre-doux
+3187	sans légumes
+3188	curry de poulet
+3189	curry de poulet avec riz
+3190	poulet sauce mole
+3191	poulet ou dinde sauce au fromage
+3192	poulet ou dinde cordon bleu
+3193	poulet ou dinde à la parmigiana
+3194	poulet à l’orange
+3195	poulet au sésame
+3196	poulet à la Kiev
+3197	poulet farci
+3198	pilon ou blanc
+3199	poisson à la crème ou sauce blanche
+3200	ni thon ni homard
+3201	timbale ou mousse de poisson
+3202	cocktail de crevettes
+3203	thon à la crème ou sauce blanche
+3204	fruits de mer thermidor
+3205	sauce aux fruits de mer
+3206	sauce spaghetti aux fruits de mer
+3207	sauce spaghetti aux fruits de mer et aux légumes
+3208	crevettes sauce homard
+3209	crevettes aigres-douces
+3210	sauce de poisson
+3211	crevettes scampi
+3212	poisson sauce tomate
+3213	curry de poisson
+3214	curry de poisson avec riz
+3215	crevettes teriyaki
+3216	ceviche
+3217	crabes sauce tomate
+3218	crevettes sauce à l’ail
+3219	ragoût
+3220	pain de viande
+3221	viande sauce tomate
+3222	sauce spaghetti à la viande
+3223	sauce spaghetti à la viande et aux légumes
+3224	bœuf et porc hachés
+3225	viande en sauce
+3226	bœuf et pommes de terre
+3227	bœuf et pommes de terre à la crème
+3228	sauce blanche ou sauce aux champignons
+3229	hachis
+3230	hachis de corned-beef
+3231	bœuf et pommes de terre sauce au fromage
+3232	bœuf haché aux pommes de terre
+3233	bœuf et nouilles
+3234	bœuf et macaronis sauce au fromage
+3235	bœuf et nouilles sauce tomate
+3236	chili aux macaronis
+3237	bœuf et nouilles en sauce
+3238	bœuf et nouilles à la crème ou sauce blanche
+3239	bœuf stroganoff aux nouilles
+3240	bœuf et nouilles sauce aux champignons
+3241	bœuf et nouilles sauce soja
+3242	bœuf et riz
+3243	biryani à la viande
+3244	bœuf et riz sauce tomate
+3245	boulettes porc-épic sauce tomate
+3246	bœuf et riz en sauce
+3247	bœuf et riz à la crème
+3248	bœuf et riz sauce aux champignons
+3249	boulettes porc-épic sauce aux champignons
+3250	bœuf et riz sauce soja
+3251	bœuf et riz sauce au fromage
+3252	pain de viande au bœuf
+3253	sauce tomate
+3254	bœuf Wellington
+3255	galette de corned-beef
+3256	ragoût de bœuf aux pommes de terre
+3257	pain de viande au jambon
+3258	jambon et nouilles à la crème ou sauce blanche
+3259	jambon et riz sauce aux champignons
+3260	jambon ou porc avec farce
+3261	croquette de jambon
+3262	porc et riz sauce tomate
+3263	saucisse et riz sauce tomate
+3264	saucisse et riz sauce aux champignons
+3265	saucisse et riz sauce au fromage
+3266	saucisse et nouilles à la crème ou sauce blanche
+3267	jambon et nouilles
+3268	jambon ou porc et riz
+3269	jambon ou porc et pommes de terre en sauce
+3270	jambon ou porc et pommes de terre sauce au fromage
+3271	pieds de porc mijotés
+3272	aux pâtes
+3273	pain de viande d’agneau ou de mouton
+3274	agneau ou mouton et pommes de terre en sauce
+3275	agneau ou mouton et pommes de terre sauce tomate
+3276	agneau ou mouton et nouilles en sauce
+3277	pain de viande au cerf
+3278	cerf et nouilles à la crème ou sauce blanche
+3279	hachis de poulet ou de dinde
+3280	poulet ou dinde et pommes de terre en sauce
+3281	poulet ou dinde et nouilles
+3282	poulet ou dinde et nouilles en sauce
+3283	poulet ou dinde et nouilles sauce aux champignons
+3284	poulet ou dinde et nouilles à la crème ou sauce blanche
+3285	poulet ou dinde et nouilles sauce au fromage
+3286	poulet ou dinde tetrazzini
+3287	poulet ou dinde et nouilles sauce tomate
+3288	poulet ou dinde et nouilles sauce soja
+3289	poulet ou dinde et riz
+3290	biryani au poulet
+3291	poulet ou dinde et riz à la crème
+3292	poulet ou dinde et riz sauce aux champignons
+3293	poulet ou dinde et riz sauce tomate
+3294	poulet ou dinde et riz sauce soja
+3295	poulet ou dinde aux boulettes de pâte
+3296	poulet ou dinde avec farce
+3297	galette de poulet ou de dinde
+3298	ou croquette
+3299	soufflé de poulet ou de dinde
+3300	pain de viande au poulet ou à la dinde
+3301	galette
+3302	gefilte fish
+3303	galette de saumon
+3304	crevettes et nouilles
+3305	crevettes et nouilles en sauce
+3306	crevettes et nouilles sauce aux champignons
+3307	crevettes et nouilles à la crème ou sauce blanche
+3308	crevettes et nouilles sauce soja
+3309	crevettes et nouilles sauce au fromage
+3310	crevettes et nouilles sauce tomate
+3311	galette de thon
+3312	galette de palourdes
+3313	plie farcie au crabe
+3314	homard farci au pain
+3315	palourdes casino
+3316	crevettes farcies au crabe
+3317	toasts aux crevettes
+3318	surimi de crabe
+3319	soufflé aux fruits de mer
+3320	gratin de nouilles au thon à la crème ou sauce blanche
+3321	gratin de nouilles au thon sauce aux champignons
+3322	thon et riz sauce aux champignons
+3323	poisson et riz sauce tomate
+3324	poisson et riz à la crème
+3325	poisson et riz sauce aux champignons
+3326	poisson et nouilles sauce aux champignons
+3327	fruits de mer et nouilles sauce tomate
+3328	saumon mijoté
+3329	pané
+3330	en sauce
+3331	pain de viande bœuf et porc
+3332	veau et porc
+3333	saucisses de Vienne mijotées aux pommes de terre
+3334	bœuf et porc hachés aux pommes de terre
+3335	et légumes dont carottes
+3336	et/ou légumes-feuilles vert foncé ; sans sauce
+3337	et légumes
+3338	sauf carottes
+3339	et légumes-feuilles vert foncé ; sans sauce
+3340	et légumes sauf carottes
+3341	hachis parmentier
+3342	et/ou légumes-feuilles vert foncé ; en sauce
+3343	et légumes-feuilles vert foncé ; en sauce
+3344	et/ou légumes-feuilles vert foncé ; à la crème
+3345	sauce blanche
+3346	ou sauce aux champignons
+3347	et légumes-feuilles vert foncé ; à la crème
+3348	et/ou légumes-feuilles vert foncé ; sauce tomate
+3349	et légumes-feuilles vert foncé ; sauce tomate
+3350	et/ou légumes-feuilles vert foncé ; sauce au fromage
+3351	et légumes-feuilles vert foncé ; sauce au fromage
+3352	et/ou légumes-feuilles vert foncé ; sauce soja
+3353	et légumes-feuilles vert foncé ; sauce soja
+3354	chow mein ou chop suey de bœuf aux nouilles
+3355	et/ou légumes-feuilles vert foncé ; sauce aux champignons
+3356	et légumes-feuilles vert foncé ; sauce aux champignons
+3357	chou farci au bœuf et au riz
+3358	feuilles de vigne farcies au bœuf et au riz
+3359	tourte
+3360	boulettes de pâte
+3361	poivron vert farci
+3362	jambon ou porc
+3363	nouilles et légumes sauf carottes
+3364	chow mein ou chop suey de porc aux nouilles
+3365	porc aigre-doux avec riz
+3366	agneau ou mouton
+3367	et légumes dont carottes
+3368	feuilles de vigne farcies à l’agneau et au riz
+3369	lapin mijoté
+3370	cerf
+3371	et fromage
+3372	chow mein ou chop suey de poulet ou de dinde aux nouilles
+3373	farce
+3374	et légumes-feuilles vert foncé ; sans sauce
+3375	et/ou légumes-feuilles vert foncé ; en sauce
+3376	et légumes-feuilles vert foncé ; en sauce
+3377	fricassée de poulet
+3378	paella aux fruits de mer

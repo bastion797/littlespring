@@ -1,0 +1,614 @@
+0	Gratin du matin saucisse, poivron et épinards
+1	Poêlée saucisse de poulet et chou-fleur aux œufs
+2	Jambalaya cajun aux hauts de cuisse de poulet et riz de chou-fleur
+3	Poêlée façon chou farci à la dinde
+4	Porc salsa verde et riz de chou-fleur coriandre-citron vert
+5	Galettes de thon croustillantes et haricots verts à l’ail
+6	vinaigre de cidre
+7	épaule de porc désossée
+8	haricots verts surgelés
+9	Philly cheesesteak
+10	Fettuccine Alfredo
+11	Patty melts
+12	Bol Abondance d’hiver
+13	Salade de poulet gochujang-miel d’Esther Choi
+14	Bol Séoul d’Esther Choi
+15	Bol de nouilles Seoul-ba au thon d’Esther Choi
+16	Salade agrumes et bleu de Bobby Flay
+17	Salade fattouche de Maydan
+18	Salade bleu et noix de pécan
+19	Salade betterave et chèvre
+20	Salade croquante à la mandarine
+21	Salade thaïe aux cacahuètes
+22	Salade de sashimi de saumon épicé
+23	Salade Cobb
+24	Salade grecque
+25	Salade César royale
+26	Salade buffalo
+27	Bol de riz croustillant
+28	Bol d’automne
+29	Bol aux racines
+30	Bol pesto-parmesan
+31	Bol miso-avocat
+32	Compose le tien
+33	Aiguillettes de poulet enfant
+34	Mac and cheese enfant
+35	Tarte chocolat-pécan de Four & Twenty Blackbirds
+36	Crème aux épices à citrouille de Magnolia Bakery
+37	Cookie pépites de chocolat et sel de mer de Hungry Gnome
+38	Cookie chocolat noir et blanc au caramel de Hungry Gnome
+39	Cookie aux éclats de pâte de spéculoos de Hungry Gnome
+40	Brownie Killer chocolatier
+41	Brownie Killer brookie
+42	Crème à la banane et éclats de gaufrettes de Magnolia Bakery
+43	Crème vanille cookies and cream de Magnolia Bakery
+44	Mini-cupcakes de Baked by Melissa
+45	Seau de 4 morceaux de poulet frit classique
+46	Seau de 4 morceaux de poulet frit épicé façon Nashville
+47	Seau de 8 morceaux de poulet frit classique
+48	Seau de 8 morceaux de poulet frit épicé façon Nashville
+49	Sandwich au poulet épicé de Mr. D’s
+50	Sandwich au poulet de Mr. D’s
+51	Biscuits
+52	Frites de patate douce
+53	Pain de maïs
+54	Salade de pommes de terre
+55	Haricots sucrés-salés
+56	Coleslaw de Mr. D’s
+57	Aiguillettes de poulet de M’s
+58	Ailes buffalo
+59	Ailes aux épices Chica
+60	Ailes érable piquant
+61	Frites
+62	Frites Chica
+63	Rondelles d’oignon
+64	Mac and cheese au bacon
+65	Mac and cheese aux légumes verts et bacon
+66	Coleslaw classique
+67	Coleslaw Streetbird
+68	Sauce Streetbird
+69	Sauce buffalo
+70	Sauce Soulfire
+71	Sauce barbecue à la cassonade
+72	Sauce piment-érable piquante
+73	Sauce ranch au babeurre
+74	Sauce ranch à l’avocat
+75	Sauce miel-moutarde
+76	Aïoli à l’ail
+77	Burger Stack (sans fromage)
+78	Burger Stack, pain sans gluten
+79	Cheesesteak Shroomshire aux champignons
+80	Cheesesteak à la coréenne
+81	Sandwich à la dinde
+82	Frites de Fred’s
+83	Frites Old Bay
+84	Frites à l’ail
+85	Chips au sel de mer Deep River
+86	Cheeseburger Lil’ Fred’s
+87	3 nœuds à l’ail
+88	6 nœuds à l’ail
+89	Bâtonnets de mozzarella
+90	Burrata et tomates confites
+91	Salade maison
+92	Salade César
+93	Pizza au fromage
+94	Pizza pepperoni
+95	Pizza sauce vodka
+96	Pizza à la tomate
+97	Pizza bianca
+98	Pizza primavera
+99	Pizza à la roquette
+100	Pizza caprese
+101	Pizza champignons et truffe
+102	Pizza saucisse et miel piquant
+103	Pizza calabraise
+104	Pizza margherita
+105	Salade de betterave, yaourt au tahini
+106	Poulet JW sauce chimichurri
+107	Saumon rôti et chimichurri
+108	Bar rôti
+109	Plat de côte braisé
+110	Fettuccine aux crevettes et pesto de noisettes
+111	Orecchiette saucisse et champignons
+112	Fusilli sans gluten aux crevettes et pesto de noisettes
+113	Pommes de terre croustillantes au parmesan
+114	Choux de Bruxelles au bacon
+115	Broccolini grillé
+116	Rouleaux impériaux au porc
+117	Galette aux oignons verts
+118	Raviolis chinois au porc
+119	Ailes à l’huile pimentée croustillante
+120	Travers de porc char siu
+121	Soupe aigre-piquante
+122	Soupe aux œufs
+123	Riz sauté au porc
+124	Riz sauté au poulet
+125	Riz sauté aux crevettes
+126	Riz sauté aux légumes
+127	Lo mein au poulet
+128	Lo mein au porc
+129	Lo mein aux crevettes
+130	Lo mein aux légumes
+131	Poulet au sésame
+132	Poulet du général Tso
+133	Poulet aigre-doux
+134	Bœuf au brocoli
+135	Bœuf aux poivrons
+136	Crevettes du général Tso
+137	Crevettes aigres-douces
+138	Haricots verts à la chinoise
+139	Riz jasmin
+140	Pain à l’ail
+141	Boulettes du dimanche
+142	Salade de roquette
+143	Poulet parmesan sauce vodka
+144	Poulet parmesan
+145	Poulet parmesan et pâtes pomodoro
+146	Aubergines à la parmesane
+147	Demi-poulet sauce romesco
+148	Poulet milanaise
+149	Côtelette de porc sauce romesco
+150	Rigatoni alla vodka
+151	Rigatoni bolognaise
+152	Rigatoni pomodoro en accompagnement
+153	Fusilli sans gluten sauce vodka
+154	Fusilli sans gluten sauce bolognaise
+155	Fusilli sans gluten sauce pomodoro
+156	Double burger K-BBQ
+157	Burger K-BBQ
+158	Frites garnies K-Town
+159	Cheeseburger classique
+160	Double burger classique
+161	Burger classique
+162	Double cheeseburger au bacon
+163	Cheeseburger au bacon
+164	Taco smash burger
+165	Taco Cry Baby
+166	Hot-dog classique
+167	Hot-dog Cry Baby
+168	Hot-dog au fromage
+169	Frites classiques
+170	Frites barbecue
+171	Frites à la truffe
+172	Frites au fromage
+173	Mayo bulgogi
+174	Sauce Babe
+175	Mayo chipotle
+176	Sauce barbecue
+177	Queso blanco
+178	Ailes soja-ail classiques (6 pièces)
+179	Ailes désossées soja-ail (6 pièces)
+180	Pizza K-BBQ
+181	Bol croustillant au poulet harissa
+182	Bol souvlaki de poulet et avocat
+183	Bol souvlaki de steak et feta
+184	Salade grecque au souvlaki de poulet
+185	Bol falafels
+186	Bol carottes et brocoli au za’atar
+187	Wrap croustillant au poulet harissa
+188	Wrap souvlaki de poulet et avocat
+189	Wrap souvlaki de steak et feta
+190	Wrap falafels
+191	Wrap carottes et brocoli au za’atar
+192	Bol à composer
+193	Wrap à composer
+194	Frites méditerranéennes
+195	Falafels en accompagnement
+196	Poivron rouge et feta
+197	Tartinade d’aubergine
+198	Dip à la harissa
+199	Croque au fromage enfant
+200	Burger enfant
+201	Cheeseburger enfant
+202	Pâtes sauce tomate enfant
+203	Salade César enfant
+204	Bol poulet et riz enfant
+205	Frites enfant
+206	Bâtonnets de légumes et sauce ranch
+207	Brocoli vapeur
+208	Annie’s Organic Cheddar Bunnies
+209	Gourde de compote Buddy Fruits
+210	Poitrine de bœuf fumée
+211	Travers de porc
+212	Porc barbecue
+213	Sandwich classique à la poitrine de bœuf
+214	Sandwich au porc barbecue
+215	Sandwich au pastrami
+216	Sandwich classique à la poitrine de bœuf, pain sans gluten
+217	Sandwich au porc barbecue, pain sans gluten
+218	Sandwich à la dinde Tejas
+219	Soufflé de carotte
+220	Haricots au four façon Texas
+221	Queso et chips
+222	Queso et chips XL
+223	Sauce barbecue originale
+224	Sauce barbecue sucrée et collante
+225	Sauce barbecue Carolina Gold
+226	Duo de tartinades
+227	Salade fattouche
+228	Brochette de poulet
+229	Brochette de bœuf
+230	Shawarma d’agneau
+231	Shawarma de poulet
+232	Shawarma de légumes
+233	Pain plat
+234	Choux de Bruxelles
+235	Burrito à composer
+236	Bol burrito à composer
+237	Quesadilla à composer
+238	Salade à composer
+239	Tacos à composer
+240	Bol Essentials
+241	Bol Sabroso
+242	Bol Ranchero
+243	Bol Basics
+244	Bol Picante
+245	Bol fajita au riz blanc
+246	Bol fajita au riz complet
+247	Bol Campesino
+248	Chips et guacamole
+249	Chips et queso
+250	Chips et pico de gallo
+251	Chips et salsa au piment rouge
+252	Chips et salsa de tomatillos
+253	Chips et salsa de maïs
+254	Chips et guacamole XL
+255	Chips et queso XL
+256	Chips de tortilla
+257	Frites mexicaines
+258	Haricots noirs
+259	Haricots pinto
+260	Salade Cobb au piment vert
+261	Salade César kale et romaine
+262	Burrata caprese aux noisettes
+263	Poulet citron et câpres
+264	Côtelette de porc glacée au bourbon
+265	Loup de mer, sauce mojo à l’orange
+266	Chou-fleur au chimichurri rouge
+267	Frites au parmesan
+268	Purée truffe et champignons
+269	Haricots verts poêlés aux amandes
+270	Pomme de terre au four tex-mex
+271	Sauce à steak signature de Bobby
+272	Chimichurri rouge
+273	Aïoli chipotle
+274	Poke bowl saumon et thon
+275	Poke bowl au thon
+276	Poke bowl au saumon
+277	Poke bowl saumon et thon épicés
+278	Poke bowl au thon épicé
+279	Poke bowl au saumon épicé
+280	Bol de crevettes froides
+281	Poke bowl au tofu
+282	Poke bowl à composer – 2 protéines
+283	Edamame salés
+284	Salade de wakamé
+285	Riz blanc
+286	Petites boulettes
+287	Salade tomate-concombre
+288	Trio de tartinades
+289	Poivron piquant et feta
+290	Aubergine
+291	Souvlaki de falafels
+292	Souvlaki de poulet
+293	Souvlaki de bœuf
+294	Loup de mer simplement rôti
+295	Salade de pois chiches citronnée
+296	Chou-fleur rôti au zhug
+297	Pommes de terre au citron
+298	Salade iceberg en quartier
+299	Salade hachée de Marc
+300	Dip épinards-artichauts
+301	Pain plat BLT fumé
+302	Focaccia aux oignons caramélisés
+303	Poulet piccata
+304	Poulet rôti à la française
+305	Fettuccine champignons et truffe
+306	Saumon citron-origan
+307	Aloyau grillé
+308	Salade César en accompagnement
+309	Salade maison en accompagnement
+310	Cavatappi au fromage et bacon
+311	Brocoli grillé au piment
+312	Purée au beurre
+313	Pommes de terre grenaille garnies
+314	Haricots verts à l’ail
+315	Choux de Bruxelles citron-parmesan
+316	Frites parmesan et herbes
+317	Riz aux herbes maison
+318	Sauce ranch calabraise
+319	Sauce à steak classique
+320	Sauce chimichurri
+321	Sauce à steak Dijon-soja
+322	Romesco au poivron rouge
+323	Rémoulade au raifort
+324	6 ailes soja-ail
+325	12 ailes soja-ail
+326	6 ailes
+327	12 ailes
+328	24 ailes
+329	36 ailes
+330	Frites
+331	Frites au togarashi
+332	Bâtonnets de légumes
+333	Petite sauce ranch
+334	Petite sauce au bleu
+335	Petite sauce buffalo
+336	Pain à l’ail gratiné
+337	Aiguillettes de poulet Brick
+338	Ailes buffalo Brick
+339	Boulettes en sauce
+340	Salade César Brick
+341	Salade grecque Brick
+342	Salade maison Brick
+343	Pizza Red Top classique
+344	Pizza pepperoni épicée
+345	Pizza végétarienne
+346	Pizza aux viandes
+347	Pizza poulet buffalo
+348	Pizza poulet barbecue
+349	Pizza cheeseburger
+350	Pizza suprême Motor City
+351	Frites Brick
+352	Rondelles d’oignon Brick
+353	Mike’s Hot Honey
+354	Sauce ranch en accompagnement
+355	Sauce au bleu en accompagnement
+356	Sauce tomate en accompagnement
+357	Sauce bulgogi en accompagnement
+358	Salade antipasti
+359	Salade maison Di Fara
+360	Pizza carrée originale
+361	Pizza à composer
+362	Pizza classique
+363	Pizza carrée sauce vodka
+364	Pizza carrée pepperoni
+365	Pizza pepperoni, saucisse et boulettes
+366	Ailes de poulet sauce chili douce
+367	Rouleaux de printemps thaïs
+368	Soupe tom yum
+369	Salade thaïe aux légumes
+370	Raviolis au porc sauce chili douce
+371	Riz sauté thaï au poulet
+372	Riz sauté thaï aux crevettes
+373	Riz sauté thaï au bœuf
+374	Riz sauté thaï au tofu
+375	Riz sauté à l’ananas et au poulet
+376	Riz sauté à l’ananas et aux crevettes
+377	Riz sauté à l’ananas et au tofu
+378	Pad thaï au poulet
+379	Pad thaï aux crevettes
+380	Pad thaï au tofu
+381	Nouilles drunken au poulet
+382	Nouilles drunken aux crevettes
+383	Nouilles drunken au tofu
+384	Curry panang au poulet
+385	Curry panang aux crevettes
+386	Curry panang au bœuf
+387	Curry panang au tofu
+388	Curry vert au poulet
+389	Curry vert aux crevettes
+390	Curry vert au tofu
+391	Curry massaman au bœuf
+392	Riz au lait de coco
+393	Riz jasmin vapeur
+394	Bol de riz poulet et queso
+395	Bol de riz fajita au poulet
+396	Bol de riz fajita au steak
+397	Bol de riz carnitas au piment rouge
+398	Bol de riz végétarien
+399	Bol de riz à composer
+400	Chips + guacamole
+401	Chips + queso
+402	Chips + pico de gallo
+403	Chips + salsa au piment rouge
+404	Chips + salsa de tomatillos
+405	Chips + salsa de maïs
+406	Samoussas
+407	Pakoras
+408	Frites masala
+409	Ailes aux épices tandoori
+410	Roulé poulet tikka
+411	Roulé paneer tikka
+412	Roulé chou-fleur rôti tikka
+413	Naan grillé au poulet tandoori
+414	Naan grillé au paneer tandoori
+415	Naan grillé au chou-fleur rôti
+416	Poulet tikka masala
+417	Butter chicken
+418	Poulet vindaloo
+419	Poulet korma
+420	Agneau vindaloo
+421	Agneau korma
+422	Paneer tikka masala
+423	Chou-fleur tikka masala
+424	Paneer au beurre
+425	Chou-fleur vindaloo
+426	Korma de légumes
+427	Riz basmati
+428	Riz jeera au cumin
+429	Mayo tandoori
+430	Chutney de tamarin
+431	Chutney de coriandre
+432	Formule aiguillettes
+433	Formule ailes
+434	2 morceaux de blanc
+435	2 morceaux de cuisse
+436	4 morceaux mélangés
+437	Aile
+438	Pilon
+439	Blanc
+440	Aiguillette
+441	5 ailes buffalo
+442	10 ailes buffalo
+443	5 ailes barbecue sriracha
+444	10 ailes barbecue sriracha
+445	Tender dog classique
+446	Tender dog piquant et sucré
+447	Sandwich au poulet classique
+448	Sandwich au poulet piquant et sucré
+449	Smash burger
+450	Double smash burger
+451	Frites, petite portion
+452	Frites, grande portion
+453	Frites de patate douce, petite portion
+454	Frites de patate douce, grande portion
+455	Mac and cheese, petite portion
+456	Mac and cheese, grande portion
+457	Coleslaw, petite portion
+458	Coleslaw, grande portion
+459	Maïs de rue, petite portion
+460	Maïs de rue, grande portion
+461	Choux de Bruxelles, petite portion
+462	Choux de Bruxelles, grande portion
+463	Salade à la pomme verte
+464	Salade de pois chiches à l’italienne
+465	Pizza à composer
+466	Pizza jalapeño popper
+467	Pizza Sweet Sting
+468	Pizza Drunken Pig
+469	Pizza poulet barbecue
+470	Pizza deluxe
+471	Pizza Ranch Hand
+472	Pizza Aloha
+473	Pizza végétarienne au pesto
+474	Sauce green goddess
+475	Miel piquant
+476	Sandwich French dip
+477	Super coleslaw
+478	Chips allumettes
+479	Poivrons sucrés-piquants
+480	Aïoli au raifort
+481	Riz croustillant à l’avocat
+482	Riz croustillant au thon épicé
+483	Riz croustillant au thon épicé et avocat
+484	Raviolis au poulet
+485	Raviolis aux légumes
+486	Donburi karaage
+487	Poulet karaage
+488	Soupe miso
+489	Salade d’algues
+490	Maki California
+491	Maki sériole et jalapeño
+492	Maki saumon épicé
+493	Maki Everything
+494	Maki saumon
+495	Maki saumon-avocat
+496	Maki thon épicé
+497	Maki sériole et oignon vert
+498	Maki Saint-Jacques épicé
+499	Maki homard
+500	Maki crevette
+501	Maki anguille-concombre
+502	Maki concombre
+503	Maki concombre-avocat
+504	Maki avocat
+505	Nigiri saumon
+506	Nigiri thon
+507	Nigiri sériole
+508	Nigiri ventre de sériole
+509	Nigiri Saint-Jacques
+510	Nigiri crevette
+511	Nigiri anguille
+512	Assortiment de nigiris
+513	Gunkan Saint-Jacques épicé
+514	Gunkan crevette
+515	Gunkan ikura
+516	Donburi saumon
+517	Donburi thon
+518	Donburi anguille
+519	Bento riz croustillant
+520	Bento Happy Bite
+521	Bento Happy Life
+522	Bento Garden Delight
+523	Riz à sushi
+524	Riz vapeur
+525	Assortiment de sauces
+526	Mayo épicée signature
+527	Sauce anguille
+528	Gingembre mariné
+529	Sandwich à la poitrine de bœuf
+530	Sandwich au porc effiloché
+531	Sandwich Kick’n Chicken
+532	Sandwich au poulet croustillant épicé
+533	Sandwich au poulet croustillant barbecue
+534	Sandwich au poulet croustillant Carolina Gold
+535	Travers de porc
+536	Porc effiloché
+537	Saucisse
+538	Kick’n Chicken
+539	Ailes épicées
+540	Ailes barbecue
+541	Assortiment 2 viandes
+542	Assortiment 3 viandes
+543	Mac and cheese
+544	Haricots au four aux burnt ends
+545	Patates douces rôties et noix de pécan caramélisées
+546	Coleslaw
+547	Oignons rouges marinés
+548	Rondelles de cornichon à l’aneth
+549	Petit pain
+550	Supplément sauce barbecue
+551	Supplément sauce barbecue chipotle
+552	Supplément mayo chipotle
+553	Supplément sauce piment-citron vert
+554	Supplément sauce Carolina Gold
+555	Supplément sauce ranch
+556	Menu enfant
+557	Pudding de pain brioché à la cannelle
+558	Sandwich bagel à composer
+559	Bagel et tartinade
+560	Favori de la maison
+561	Club à la dinde
+562	Bagel pizza
+563	Sandwich à la salade de poulet
+564	Sandwich à la salade d’œufs
+565	Sandwich à la salade de thon
+566	Sandwich à la salade de poisson blanc
+567	Croissant
+568	Muffin frais
+569	Viennoiserie danoise
+570	Brioche à la cannelle
+571	Célèbre cookie noir et blanc
+572	Gâteau arc-en-ciel
+573	Parfait au yaourt
+574	Coupe de fruits
+575	Soda citron vert Jarritos
+576	Thé vert glacé non sucré Pure Leaf
+577	Thé noir glacé Pure Leaf (framboise)
+578	Boisson énergisante Celsius Tropical Vibe
+579	Cold brew noir La Colombe
+580	Latte draft vanille La Colombe
+581	Eau plate Open Water
+582	Eau pétillante Open Water
+583	Boisson au jus de pomme Honest Kids
+584	Lait demi-écrémé bio Horizon
+585	Lait Nesquik
+586	Jus d’orange Natalie’s
+587	Jus d’orange Tropicana
+588	Jus de pomme Tropicana
+589	Limonade Harney & Sons
+590	Café filtre
+591	Expresso
+592	Americano
+593	Cappuccino
+594	Latte
+595	Chai latte
+596	Matcha latte
+597	Moka
+598	Chocolat chaud
+599	Thé chaud
+600	Coca-Cola
+601	Coca-Cola light
+602	Sprite
+603	Sprite Zero
+604	Diet Dr Pepper
+605	Canada Dry Ginger Ale
+606	Poppi fraise-citron
+607	Sanpellegrino Aranciata
+608	Spindrift citron
+609	Spindrift pamplemousse
+610	Vitamin Water
+611	Snapple
+612	Gatorade
+613	Oreo

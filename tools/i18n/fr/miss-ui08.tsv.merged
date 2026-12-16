@@ -1,0 +1,309 @@
+0	Nouveau dans Moi : Tes données et ta vie privée. Ça montre tout ce que Littlespring stocke sur cet appareil, exactement ce qui en sort (et pourquoi), et te permet d’exporter ou de supprimer chaque type de données, avec Annuler l’action.
+1	Nouveau dans Esprit : Thérapie. Garde une liste de sujets à aborder la prochaine fois, et des notes de chaque séance de thérapie ou consultation psychiatrique. Tu peux masquer le texte des notes jusqu’à ce que tu le touches.
+2	Nouvelle limite {x} kcal{x}
+3	Nouveau look : le nom Littlespring, l’icône et Sprig la pousse
+4	Nouveau look du micro avec une animation d’écoute
+5	Nouveaux mélanges : Méditation aux bols et Bols pour dormir. Les bols sont aussi dans Méditer et le yoga.
+6	Nouveau dans Corps › Poids : Plus de mensurations. Note ta poitrine, tes hanches, ton bras, ta cuisse et ton % de masse grasse à côté du poids et du tour de taille, et vois l’évolution de chacun, avec un graphique.
+7	Nouveau dans le journal alimentaire : Qu’est-ce que je mange ? Touche-le pour une idée au hasard, soit une recette à cuisiner, soit quelque chose à commander ou à emporter.
+8	Nouveau code
+9	Les nouveaux venus commencent le plan Simple au niveau En route plutôt que Doux, sauf si leurs séances récentes disent le contraire.
+10	De nouvelles images dans toute l’app : les leçons de Dewey, De l’aide tout de suite, Qu’est-ce que je mange ?, le carnet de labo, les jours de repos, les notes de thérapie, la lettre de Sprig, le mode nuit, le maintien et les résultats d’analyses.
+11	De nouvelles images pour la visite guidée, les niveaux de forme, le plan Simple, le Soin de soi, le choix de la langue, le verrouillage de l’app et la lecture d’un dossier.
+12	Nouvelle recette
+13	De nouveaux coins dans le jardin
+14	Nouveau titre :
+15	Nouvelles façons de manger : peu de viande, sans viande rouge, pescétarien, ovo-pescétarien, lacto-végétarien et ovo-végétarien.
+16	Nouveau : le suivi du cycle, désactivé tant que tu ne l’actives pas dans Moi › Objectifs et calories. Il ajoute un onglet Cycle dans Corps : note les jours de règles, le flux et les symptômes sur un calendrier, et vois le jour de ton cycle, quand tes prochaines règles sont probables, une fenêtre de fertilité estimée et comment ton sommeil et ton humeur évoluent la semaine d’avant.
+17	Semaine suivante
+18	Entrée la plus récente :
+19	Prochain rendez-vous
+20	Jour suivant
+21	Leçon suivante
+22	Mois suivant
+23	Mouvement suivant
+24	Suivant
+25	Le prochain aujourd’hui
+26	Prochaines règles
+27	Posture suivante
+28	Séance suivante
+29	Prochain bouclier dans {x} semaine sur l’objectif.
+30	Prochain bouclier dans {x} semaines sur l’objectif.
+31	Prochain bouclier dans {x} semaine{x} sur l’objectif.
+32	La prochaine fois que tu notes ton humeur, choisis jusqu’à trois mots d’émotion.
+33	La prochaine fois que tu remarques « fichu » ou « toujours », écris une version plus équilibrée dans ton journal.
+34	La prochaine fois que tu commandes, utilise Qu’est-ce que je mange ? ou la liste Manger dehors pour d’abord vérifier les options.
+35	À suivre
+36	À suivre : <b>{x}</b>. {x}.
+37	Prochaine visite
+38	La semaine prochaine
+39	La semaine prochaine est une page blanche.
+40	La semaine prochaine :
+41	Prochaine séance
+42	L’année prochaine
+43	{x} suivant
+44	{x} suivant :
+45	Suivant ›
+46	Ensuite, tu vérifieras les aliments avant qu’ils soient ajoutés.
+47	Ensuite : vérifier l’aliment
+48	Ensuite : {x}
+49	Ensuite : {x}{x}
+50	Bien régulier.
+51	Bien régulier. Garder ces horaires le week-end aide aussi.
+52	Beau travail aujourd’hui.
+53	Beau travail aujourd’hui. Celle-ci est là quand tu veux.
+54	Beau travail.
+55	Beau travail. Chaque séance rend la suivante plus facile.
+56	Belle séance !
+57	Super !
+58	Super. Sois indulgent avec toi-même.
+59	Super. Faire le point régulièrement, c’est ce qui rend les progrès faciles à voir.
+60	Super. Chaque repas que tu enregistres rend ta semaine plus lisible.
+61	Bien écrit. Le sortir de ta tête, ça aide.
+62	Grillons nocturnes
+63	Nuit supprimée
+64	Mode nuit
+65	Mode nuit et extraits de ronflement
+66	Le mode nuit a son propre écran de ciel nocturne et une image de lever de soleil sur le compte rendu du matin.
+67	Le mode nuit dans l’app Android : pose ton téléphone sur le lit et une alarme intelligente te réveille en douceur en sommeil léger, dans une plage horaire que tu choisis. Elle peut aussi repérer les ronflements et enregistrer de courts extraits, conservés uniquement sur ton téléphone.
+68	Le mode nuit est activé
+69	Bonne nuit… à demain…
+70	Oiseau de nuit
+71	L’écran de nuit et l’alarme
+72	Sueurs nocturnes
+73	Le suivi de nuit nécessite la dernière app Android
+74	Train de nuit
+75	Nuit mise à jour
+76	Veilleur de nuit
+77	Fleurs qui s’ouvrent la nuit
+78	Les nuits hors de tes horaires habituels ne t’ont pas coûté d’énergie jusqu’ici.
+79	Les nuits hors de tes horaires habituels n’ont pas fait baisser ton humeur jusqu’ici.
+80	Nuits à tes horaires de sommeil habituels
+81	Nuits suivies par l’app Android avec le mode nuit activé.
+82	Nuits suivies avec l’alarme intelligente, extraits de ronflement enregistrés et ton propre son d’alarme
+83	Nuits avec du sommeil noté, par toi ou depuis Health Connect.
+84	Nuits de {n} heures ou plus.
+85	Nuits de {n} h et plus
+86	Nuits à moins de {n} minutes de ton heure de coucher et de lever habituelle, une fois que tu as quelques semaines de sommeil notées.
+87	Nuits, notes et interruptions
+88	Assortiment de nigiri
+89	Aucun accès n’a été donné. Tu peux réessayer quand tu veux.
+90	Sans alcool
+91	Pas encore de sauvegarde
+92	Pas de caféine après
+93	Pas de caféine après ton heure limite
+94	Aucun appareil photo trouvé. Tape plutôt le numéro sous le code-barres.
+95	Pas de changement
+96	Pas de changement net
+97	Pas encore de tendance claire. Continue à noter tes repas et ton sommeil.
+98	Aucun résultat proche.
+99	Pas encore de date
+100	Aucun effet
+101	Aucun effet du tout
+102	Aucun repas vide à remplir
+103	Sans équipement
+104	Sans équipement : tu auras des exercices au poids du corps qui ne demandent qu’une chaise, un mur et un peu de sol.
+105	Aucun exercice de ton plan n’a encore été marqué comme douloureux ici.
+106	Aucun exercice ne correspond.
+107	Sans guide
+108	Aucune donnée de santé trouvée dans ces fichiers. Choisis les fichiers CSV ou JSON de l’export (ou le zip).
+109	Aucune valeur d’analyse suivie par Littlespring trouvée (cholestérol, HbA1c, glycémie, vitamine D, thyroïde, fer, B12). Tu peux quand même garder le texte dans les notes de ce dossier.
+110	Aucun résultat. Ajoute-le avec tes propres chiffres ci-dessous.
+111	Aucun repas prévu cette semaine pour l’instant. Planifie-les et chaque jour de cuisine montre quoi préparer et en quelle quantité.
+112	Aucun repas prévu cette semaine. Touche ✨ Remplir les repas vides et l’app les planifie pour toi.
+113	Plus de flash bleu quand tu touches le jardin
+114	Fini les clignotements
+115	Pas encore de mesures du capteur de mouvement. Les pas risquent de ne pas être comptés sur ce téléphone.
+116	Pas encore de nuit notée
+117	Aucune nuit notée cette semaine.
+118	Pas encore de notes. Après ta prochaine séance, note comment ça s’est passé.
+119	Personne
+120	Aucune autre recette ne convient ici
+121	Pas de douleur
+122	Aucune douleur notée pendant les séances.
+123	Pas de douleur ? Passe cette étape.
+124	Pas de règles
+125	Pas de photos
+126	Pas encore de photos. Prends la première aujourd’hui : c’est celle que tu seras content d’avoir.
+127	Aucun prix trouvé. Essaie une photo droite et bien éclairée des seules lignes d’articles.
+128	Aucune recette ne correspond.
+129	Aucune recette ne correspond. Essaie « Peu importe » sur un critère.
+130	Pas encore de dossiers. Ajoute le prochain compte rendu de consultation ou résultat d’analyse que tu reçois, ou prends en photo un document papier.
+131	Sans viande rouge
+132	Pas de rappels pendant ton absence, et ta série de séances est en pause, pas perdue.
+133	Aucune série n’est encore cochée. Enregistrer quand même cette séance ?
+134	Aucun réglage ne correspond. Essaie un autre mot.
+135	Pas de menu de partage ici. Essaie Copier
+136	Aucun exercice similaire n’épargne cette zone. Vas-y plus léger, fais moins de répétitions, ou retire-le pour l’instant.
+137	Aucun exercice similaire à mettre à la place. Utilise plutôt Passer.
+138	Pas de petits onglets
+139	Aucun ronflement repéré.
+140	Sans son
+141	Sans son : le téléphone vibre jusqu’à ce que tu touches Je suis levé ou Répéter.
+142	Pas encore de liens marqués. Continue à noter et ça deviendra plus précis.
+143	Non merci
+144	Sans minuteur
+145	Pas encore de visite guidée pour cette page
+146	Sans vibration
+147	Pas d’échauffement du tout
+148	Pas besoin de poids : une chaise, un mur et un peu de place au sol.
+149	Pas encore de séances. Les séances terminées apparaissent ici.
+150	Non, au poids du corps
+151	Non, ils te déshydratent
+152	Personne, pas même le développeur de Littlespring, ne peut ouvrir tes dossiers sans ton code ou ce code.
+153	Bruits, sons binauraux et bols chantants Littlespring : créés par Littlespring.
+154	Rien d’enregistré
+155	Aucun, suivant ›
+156	Aucun : jamais planifié. Moins : planifié moins souvent. Plus : planifié plus souvent. Les recettes sont triées en conséquence.
+157	Les courbatures normales sont sourdes, dans le muscle, et disparaissent en quelques jours. Une douleur vive, une douleur dans une articulation, un gonflement ou une douleur qui s’aggrave sont des signes pour arrêter et consulter.
+158	Nez, gorge et respiration
+159	Pas du tout
+160	Indisponible sur {d}. Utilise <b>Partager la sauvegarde</b> ci-dessus et enregistre le fichier dans Fichiers ou iCloud Drive.
+161	Indisponible sur {d} : Apple ne permet pas aux apps web de vibrer.
+162	Inchangé
+163	Pas encore assez de feuilles
+164	Pas assez d’humeur, d’énergie ou de sommeil noté pour comparer.
+165	Toute envie de manger n’est pas de la faim. Apprenons à les distinguer.
+166	Pas motivé ? Une marche compte aussi.
+167	Pas d’humeur pour celle-ci aujourd’hui ?
+168	Pas pour moi
+169	Introuvable. Saisis les calories :
+170	Pas issu de tes données
+171	Pas encore en direction de ton objectif au rythme actuel.
+172	Pas dans la liste. Ajoute-le avec « Autre chose » ci-dessous.
+173	Pas dans la liste. Cherche en ligne, ou ajoute-le ci-dessous avec tes propres chiffres.
+174	Pas un avis médical. Parle à ton médecin de ce que tes chiffres signifient pour toi.
+175	Pas maintenant
+176	Pas sur ma liste / passer
+177	Pas tout à fait.
+178	Pas d’enregistrement : utilise Sauvegarde dans l’onglet Moi
+179	Non défini
+180	Pas sûr
+181	Tu ne sais pas par où commencer ? Ces six-là couvrent les dents, les yeux et la peau.
+182	Pas ça
+183	Finalement pas aujourd’hui
+184	Pas de suivi
+185	Pas d’entraînement aujourd’hui ?
+186	Pas d’entraînement aujourd’hui ? Marque un jour de repos, de maladie ou de blessure dans Sport › Aujourd’hui. Tes séries continuent et le rappel de séance reste silencieux.
+187	Pas encore
+188	Pas encore cette semaine :
+189	Noter un repas
+190	Note effacée
+191	Note supprimée
+192	Note enregistrée
+193	Note enregistrée pour {x}
+194	Notes (facultatif)
+195	Notes pour les secours
+196	Notes d’une consultation psychiatrique
+197	Notes d’une séance de thérapie
+198	Notes sur cette séance
+199	Notes que tu as enregistrées dans Esprit › Thérapie. Les notes restent privées, seul leur nombre est utilisé.
+200	Rien du tout
+201	Rien n’a changé
+202	Rien trouvé chez {x}. Essaie N’importe quel magasin.
+203	Rien trouvé pour « {x} ».
+204	Rien ici pour l’instant.
+205	Rien ici pour l’instant. Écris une note ci-dessus, ou ajoutes-en une après ta prochaine séance.
+206	Rien dans la séance du jour ne sollicite cette zone, tu peux donc y aller. Vas-y doucement quand même.
+207	Rien dans ton journal ne contient encore ceci.
+208	Rien dans ton plan ne travaille beaucoup ton {x}.
+209	Plus rien pour l’instant. Beau travail !
+210	Rien de noté cette année pour l’instant.
+211	Rien de noté ce jour-là.
+212	Rien de noté pour l’instant
+213	Rien de noté pour l’instant. Ajoute un aliment ci-dessus.
+214	Rien ne correspond à « {x} ». Essaie un autre mot, ou touche {x} et demande.
+215	Rien ne correspond encore. Ajoute quelques ingrédients de plus.
+216	Rien de nouveau à ajouter
+217	Rien d’enregistré pour l’instant. Note une séance, un repas, ton sommeil ou un point humeur, et tes stats apparaîtront ici.
+218	Rien de sélectionné
+219	Rien pour l’instant.
+220	Observe chaque zone sans chercher à la changer
+221	Remarque si ça a changé, même un peu.
+222	Remarque-le et reviens doucement
+223	Remarque l’envie et laisse-la passer avant de décider
+224	Remarque où tu la ressens dans ton corps. Respire lentement. Regarde-la monter, culminer et s’apaiser. Puis décide de ce que tu veux.
+225	Remarque où tu ressens l’envie dans ton corps.
+226	Repère les mots comme « toujours », « jamais », « parfait » et « fichu ». Puis demande-toi : quelle est une façon plus juste et plus nuancée de voir les choses ? Un repas, c’est un repas.
+227	Remarquer et revenir, c’est tout l’exercice.
+228	Savoir de laquelle il s’agit te donne le choix. De l’aide tout de suite propose un point faim quand tu n’es pas sûr.
+229	Autorisation des notifications :
+230	Notifications autorisées sur cet appareil
+231	Notifications et routine du soir
+232	Les notifications sont
+233	Les notifications sont bloquées dans les paramètres Android
+234	Les notifications sont bloquées dans ce navigateur
+235	Les notifications ne sont pas prises en charge ici
+236	Notifications non prises en charge
+237	Les notifications marchent 🌱
+238	Passons à la caféine. Elle dure plus longtemps que la plupart des gens ne le pensent.
+239	Passons aux graisses. Le type compte plus que la quantité.
+240	Unités : kg et cm
+241	Unités : lb et pouces
+242	Maintenant, la vitesse. La vitesse à laquelle tu manges change la quantité que tu manges.
+243	Engourdi ou à plat
+244	Objectifs nutritionnels
+245	Valeurs nutritionnelles
+246	Valeurs nutritionnelles des chaînes de restaurants et marques de magasin, issues des pages de marques publiques de FatSecret.
+247	Les valeurs nutritionnelles sont estimées. Les marques et les portions varient.
+248	Lait d’avoine
+249	Flocons d’avoine, classiques ou rapides, préparés au lait, sans matière grasse ajoutée
+250	Nuit océane
+251	Tempêtes océanes et brises de prairie
+252	Vagues de l’océan
+253	Curieusement, ton humeur est un peu plus basse après les longues nuits ({x} contre {x}).
+254	Décalé d’une heure ou plus
+255	Décalé de {n} à {n} min
+256	Copie hors ligne
+257	Oh regarde, c’est ton {x} ! Il est venu en visite.
+258	Oh, c’est ton badge « {x} » ! Tu l’as mérité.
+259	Oh, c’est ton {x} ! Il est superbe ici.
+260	Oh, le {x} ! Tu l’as gagné dans le {x}.
+261	D’accord ! Le bouton + est de retour. Réactive {x} dans l’Aide.
+262	Frites Old Bay
+263	Semaine précédente
+264	Huile d’olive
+265	Activé
+266	Sur Android (version de l’app {n}), l’alarme vibre, allume l’écran et ouvre l’écran de réveil par-dessus l’écran de verrouillage. Si Android le bloque, l’écran de nuit te demande de l’autoriser.
+267	Sur l’Accueil à la fin de ta semaine.
+268	Sur l’Accueil, et en bas du Jardin de Sprig.
+269	Sur l’Accueil, et dans Esprit → Leçons.
+270	Sur les téléphones Samsung, règle la batterie de Littlespring sur « Non restreinte » (Paramètres → Applications → Littlespring → Batterie) pour ne jamais rater de marches ni de pas.
+271	Sur ordinateur ou iPhone, Littlespring fonctionne comme une app web. Cette carte liste les quelques choses que seule l’app Android peut faire, comme l’alarme intelligente, les widgets et le comptage des pas.
+272	Sur ordinateur, ils s’affichent tant que Littlespring est ouvert dans un onglet. Sur ton téléphone, l’app Android les envoie même quand elle est fermée.
+273	Sur ordinateur, Échap fait la même chose
+274	Sur ordinateur : fais glisser pour réorganiser ton plan ou déplacer des repas d’un jour à l’autre, ? affiche les raccourcis clavier, des infobulles au survol des boutons-icônes, et la démo de l’exercice s’affiche à côté de tes séries
+275	Sur une lancée
+276	Avec une connexion lente, l’app n’attend plus internet pour s’ouvrir.
+277	Sur une fenêtre large (l’app web ou l’app PC), Aujourd’hui en un coup d’œil se place à droite : ce qui reste aujourd’hui, des boutons rapides, ta prochaine séance et l’astuce de Dewey.
+278	En moyenne, ton coucher tombe à {x} minutes de l’heure habituelle, ton lever à {x} minutes.
+279	En moyenne, combien de temps a-t-il fallu pour qu’une nouvelle habitude devienne automatique ?
+280	Le jour
+281	Les jours où tu manges sur une plage de {n} heures, tu consommes environ {x} calories de moins que les jours où tu manges sur une longue plage.
+282	Activé pour les personnes de sexe féminin et non binaires, sauf si tu le désactives. Modifie-le quand tu veux dans Moi › Objectifs et calories.
+283	À quatre pattes, tends le bras et la jambe opposés, garde les hanches à niveau.
+284	À quatre pattes, arrondis lentement le dos puis creuse-le doucement.
+285	Sur iPhone, les sons peuvent garder l’écran allumé pendant la lecture, et jouer même en mode silencieux (iOS récents).
+286	Activé sur cet {x}, via
+287	Activé sur cet {x}, via <b>{x}</b> sur GitHub (privé, chiffré). Les changements se synchronisent quelques secondes après que tu les fais, et quand tu ouvres ou quittes l’app.
+288	Dans les temps
+289	Le
+290	Les jours que tu as choisis, à l’heure de ta séance
+291	Sur l’appareil qui se synchronise déjà, va dans Moi → Synchronisation →
+292	Sur l’appareil qui se synchronise déjà, va dans Moi → Synchronisation → <b>Lier un autre appareil</b>. Puis scanne son code QR ou colle le code ici.
+293	Officiellement
+294	Sur le web, PC, Mac, Linux ou iPhone, l’Aide commence maintenant par une courte liste de ce que seule l’app Android peut faire.
+295	Ce jour-là
+296	Sur ce téléphone, tu peux installer l’app Android et garder tes données avec la synchronisation ou une sauvegarde.
+297	Sur la bonne voie
+298	Sur les fenêtres très larges, une scène peinte de la zone où tu te trouves remplit le côté gauche. Elle suit l’heure et la saison, avec des feuilles qui tombent, de la neige ou des lucioles.
+299	Sur le dos, croise une cheville sur le genou opposé et tire doucement la cuisse du dessous vers toi.
+300	Sur le dos, talons sur le banc, lève les hanches. Travaille l’arrière des jambes sans trop plier les genoux.
+301	Sur le dos, tiens l’extérieur de tes pieds, genoux écartés vers les aisselles. Balance-toi doucement d’un côté à l’autre.
+302	Sur le dos, ramène doucement un genou contre toi.
+303	Sur le dos, genoux pliés, pieds à plat. Pousse dans tes pieds et lève les hanches. Garde les côtes basses, sans cambrer.
+304	Sur le dos, genoux pliés, laisse les deux genoux tomber d’un côté. Bras écartés, épaules au sol.
+305	Sur le dos, genoux pliés, monte les hanches en serrant. Marque une pause en haut.
+306	Sur le dos, genoux pliés. Plaque doucement le bas du dos au sol, puis relâche. Petit et lent.
+307	Sur le dos, une jambe levée, tiens l’arrière de la cuisse.
+308	Sur le dos, plantes des pieds jointes et genoux qui s’ouvrent. Soutiens les genoux avec des coussins si besoin.

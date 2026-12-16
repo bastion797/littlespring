@@ -1,0 +1,239 @@
+7337	{x} : {x} jour
+7338	{x} : {x} jours
+7339	{x} : {x} séries
+7340	{x} : récupéré à {x} %
+7341	Objectif {x}:{x}
+7342	{x}Les exercices au sol, au mur et sur chaise sont toujours inclus.
+7343	{x}Choisis un défi. Les jours se comptent automatiquement d’après ce que tu notes, et tu as un peu de marge pour les jours manqués.
+7345	{x}Échauffement
+7348	{x}{x} kcal · {x}{x} g de protéines
+7349	{x}{x} · {x} kcal · {x} g de protéines
+7352	Le Sprig de {x}
+7353	Carte de {x} mise à jour
+7354	Conseil du jour de {x}
+7355	Point hebdomadaire de {x}
+7358	~{x} min · couvre {x} repas
+7359	~{x} min · couvre {x} repas
+7360	~{x} min · couvre {x} repas{x}
+7365	· touche un point pour corriger un jour
+7366	· touche pour en mélanger autant que tu veux
+7367	· {x} jour noté
+7368	· {x} jours notés
+7370	· {x} article · {x} kcal
+7371	· {x} articles · {x} kcal
+7373	« Mal », c’est vague. « Déçu », « seul » ou « débordé » montrent ce dont tu as besoin. Le journal d’humeur de Littlespring a des mots d’émotion pour ça.
+7374	« Explique quelque chose sur cet écran »
+7375	« Remplir les repas vides » planifie la semaine pour toi.
+7376	« Trouver à proximité » ouvre ton appli de cartes. Littlespring n’envoie rien.
+7377	« J’ai mangé un cookie, donc la journée est fichue. » Ça te parle ? Cette pensée a un nom.
+7378	« Pas ça ? » sous chaque aliment dit à voix haute pour choisir une autre correspondance ou chercher
+7379	« Associer au suivant » crée un superset.
+7380	« C’est dur en ce moment. Beaucoup de gens ont du mal avec ça. Qu’est-ce qui m’aiderait ensuite ? »
+7381	« Jusqu’au » doit être après « Du »
+7382	« La semaine commence le » est maintenant dans Moi › Réglages › Apparence et disposition, juste sous Taille du texte.
+7383	« {x} » dépasse {n} Mo.
+7384	« ‹ Retour » dans un formulaire d’ajout rapide ouvert directement le ferme au lieu d’afficher le menu d’ajout rapide
+7385	‹ Retour
+7386	‹ Annuler
+7387	↑ ↓ pour réordonner. « Déplacer vers » met un petit onglet sous un autre onglet du bas. 👁 le masque (tu peux le réafficher ici).
+7388	→ littlespring-sync. Permissions → Repository →
+7389	↻ Replanifier
+7390	⇄ Superset avec celui du dessus : fais une série de chaque, puis repose-toi
+7391	⇄ Superset avec {x}
+7392	⇄ Échanger
+7393	⇄ Échanger pour aujourd’hui
+7394	− Retirer une série
+7395	⏰ Rappel quotidien
+7396	⏰ Tes propres rappels
+7397	⏱ Lancer un minuteur de {x} s
+7398	⏱ Minuteur de {x} s
+7399	⏱️ Fenêtre alimentaire
+7400	■ Arrêter et enregistrer
+7401	▶ Lire
+7402	▶ Commencer
+7403	▶ Commencer ma routine du soir
+7404	▶ Commencer cet enchaînement
+7405	▶ Commencer la séance du jour
+7406	▶ Commencer avec le GPS
+7407	▶ Commencer {x}
+7408	▶ Tester
+7409	▶ Pause étirement de {n} minutes
+7410	◌ marche
+7411	● séance
+7412	☀️ Lumière du jour et temps dehors
+7413	☑️ Sélectionner
+7414	☕ {x} mg de caféine après {x}. Ça peut rendre l’endormissement plus difficile.
+7415	⚖️ Pesée
+7416	⚙️ Choisir ce qui s’affiche
+7417	⚙️ Réglages du programme
+7418	⚠ Il manque environ {x} g de protéines. Ajoute {x}.
+7419	⚠️ Ce code déverrouille tes données. Ne le montre qu’à tes propres appareils, et ne l’envoie pas dans un message.
+7420	⚠️ {x}. Touche Enregistrer sur le téléphone maintenant.
+7421	✅ Fait aujourd’hui. Bien joué !
+7422	✅ Tes propres habitudes
+7423	✓ Les {x} séries sont faites
+7424	✓ Cocher
+7425	✓ Série {x} terminée
+7426	✓ Terminer la journée
+7427	✓ Étape du guide terminée · +{x} 🍃 feuilles
+7428	✓ Importé
+7429	✓ Dans le jardin
+7430	✓ Dans ton jardin
+7431	✓ Dernière sauvegarde automatique : {x}
+7432	✓ Noté
+7433	✓ Phrase secrète définie{x}{x}
+7434	✓ Enregistrer
+7435	✓ Configuré
+7436	✓ Sous ta limite
+7437	✓ {x} fait
+7438	✨ Remplir les repas vides
+7440	❤️ Fréquence cardiaque
+7442	⬇️ Mise à jour de l’appli prête
+7443	⭐ Temps forts
+7444	⭐ Temps forts · {x} moment clé
+7445	⭐ Temps forts · {x} moments clés
+7447	⭐ C’est un moment clé
+7448	🆘 Carte d’urgence
+7449	🌐 Langue · Language
+7450	🌐 Chercher des aliments emballés en ligne{x}
+7451	🌙 <b>Le mode nuit est activé</b>
+7452	🌙 Détente du soir
+7453	🌙 Terminer cette journée ›
+7454	🌙 Terminer {x}
+7455	🌙 Routine du soir
+7456	🌙 Ton horaire de sommeil
+7457	🌛 La nuit dernière
+7458	🌛 Le mode nuit est activé
+7459	🌛 Réveil intelligent et ronflements
+7460	🌦️ Assortir à ma météo
+7461	🌬️ Respiration rapide
+7462	🌬️ Respiration {n}-{n}-{n}
+7463	🌱 <b>Sprig et son jardin</b> grandissent à mesure que tu es présent, avec Dewey pour te faire visiter
+7464	🌱 Score de santé
+7465	🌱 La visite complète de Sprig
+7466	🌱 Visite avec Sprig
+7467	🌱 Essaie ça
+7468	🌸 Suivi du cycle
+7469	🌸 Commence par tes dernières règles
+7470	🌸 Suivre ton cycle ?
+7471	🍃 {x} feuilles · touche pour visiter
+7472	🍕 Repas plaisir
+7473	🍕 Repas plaisir
+7474	🍩 Répartitions
+7475	🍳 Jour de cuisine
+7476	🍳 Que puis-je cuisiner ?
+7477	🍷 Boissons
+7478	🍽️ Repas : {x}
+7479	🎉 Événement terminé !
+7480	🎉 Événement terminé ! {x} {x} est dans ton jardin.
+7481	🎉 Tu as atteint ton objectif
+7482	🎤 Ou dis-le plutôt
+7483	🎧 Sons pour dormir
+7484	🎯 Date de l’objectif
+7486	🎯 Objectif de poids avec une date
+7487	🎲 Une autre
+7488	🎲 Générateur de recettes
+7489	🎲 Qu’est-ce que je mange ?
+7490	🏆 Records récents
+7491	🏆 Tu as terminé tous les cours !
+7492	🏆 {x} nouveau record !
+7493	🏆 {x} nouveaux records !
+7494	🏆 {x} nouveau record{x} !
+7495	🏋️ <b>Des séances courtes à la maison</b> qui s’adaptent quand quelque chose fait mal
+7496	🏋️ Calculateur de disques
+7497	🏋️ Disques
+7498	🏠 Acheté : déplacer les articles cochés au garde-manger
+7499	🏠 Garde-manger : ce que tu as à la maison ({x})
+7500	🏠 Au garde-manger
+7501	🏡 Jardin
+7502	🐞 Débogage
+7503	🐞 Le mode débogage est activé · Ouvrir
+7504	👆 Explique quelque chose sur cet écran
+7505	👆 Visite de cette page
+7506	👣 Comptage des pas en arrière-plan
+7507	👣 Le comptage des pas en arrière-plan est activé
+7508	💊 Médicaments et compléments
+7509	💚 Amis
+7510	💚 Aide immédiate
+7511	💡 Les analyses et suggestions apparaissent une fois que ce {x} a au moins {x} jour de données ({x} pour l’instant).
+7512	💡 Les analyses et suggestions apparaissent une fois que ce {x} a au moins {x} jours de données ({x} pour l’instant).
+7514	💪 Récupération musculaire
+7515	💪 Muscles cette semaine
+7516	📅 Ajouter les rappels à ton agenda
+7517	📅 Ajout à
+7518	📅 Ajout à <b>{x}</b>
+7519	📅 Créer un fichier d’agenda
+7520	📅 Chronologie
+7521	📅 L’année en pixels
+7522	📈 Ajuster mon objectif de calories chaque semaine
+7523	📈 Force
+7524	📉 <b>Des progrès</b> avec des points hebdomadaires et des ajustements de calories
+7525	📊 Bilan mensuel
+7526	📊 Ton bilan {x} est prêt
+7527	📎 Ajouter des fichiers
+7528	📏 Mensurations
+7529	📏 Plus de mensurations
+7530	📓 Le carnet de labo de Dewey
+7531	📜 Crédits et sources de données
+7532	📝 Journal
+7533	📝 Lire la lettre de Sprig
+7534	📝 Enregistrer comme note à corriger plus tard
+7535	📝 Enregistrer ce que j’ai dit comme note à corriger plus tard
+7536	📝 Envoyer un avis
+7537	📝 Envoyer un avis ou signaler un problème
+7538	📝 Notes de séance
+7539	📤 Exporter
+7540	📥 Importer depuis d’autres applis
+7541	📱 Se faire passer pour un iPhone
+7542	📷 Ajouter des captures d’écran ou des vidéos
+7543	📷 Scanner un code QR
+7544	📷 Scanner un code-barres
+7545	📷 Scanne le code QR
+7546	📷 Prendre une photo
+7547	🔁 Autre routine
+7548	🔄 Synchroniser avec tes autres appareils
+7549	🔎 Symptômes
+7550	🔐 Sauvegarde chiffrée automatique
+7551	🔒 Choisis un code
+7552	🔒 Prix de l’événement
+7553	🔒 Verrouiller
+7554	🔒 Verrouiller l’appli
+7555	🔒 Dossiers médicaux
+7556	🔒 Enregistre ton code de récupération
+7557	🔒 Tes données et ta vie privée
+7558	🔓 Dossiers médicaux
+7559	🔔 Notifications
+7560	🔔 Notifications du téléphone
+7561	🔔 Me rappeler de prendre rendez-vous
+7562	🔗 Liens
+7563	🔥 Brûlé aujourd’hui :
+7564	🔥 Brûlé aujourd’hui : <b>~{x} kcal</b>
+7565	🗂️ Résumé du rendez-vous
+7566	🗣️ Voix de décompte
+7568	🙏 Journal de gratitude
+7569	🚴 Autre cardio
+7570	🚶 Suivre une marche
+7571	🚶 Marcher à la place
+7572	🛒 Ajouter le menu de la semaine
+7573	🛒 Ajouter {x} portion à la liste de courses
+7574	🛒 Ajouter {x} portions à la liste de courses
+7575	🛒 Ajouter {x} portion{x} à la liste de courses
+7576	🛒 Jour des courses
+7577	🛒 Créer la liste de courses
+7578	🛡️ Boucliers de série
+7579	🥗 <b>Des menus</b> qui respectent tes calories, utilisent les restes et gardent les courses bon marché
+7580	🥡 Manger dehors
+7581	🦴 Programme soin du dos
+7582	🧍 Pauses pour bouger
+7583	🧘 <b>Yoga, respiration et journal</b> pour des journées plus calmes et un meilleur sommeil
+7584	🧘 Yoga du coucher
+7585	🧘 Étirement quotidien
+7586	🧘 Méditer
+7588	🧾 Courses ce mois-ci :
+7589	🧾 Courses ce mois-ci : <b>{x}</b> depuis {x} ticket de caisse
+7590	🧾 Courses ce mois-ci : <b>{x}</b> depuis {x} tickets de caisse
+7592	🧾 Scanner un ticket de caisse
+7593	🩸 Résultats d’analyses
+7594	🩺 Bilans
+7595	🩺 Compte rendu de consultation
+7596	🩺 Comment va ton corps aujourd’hui ?

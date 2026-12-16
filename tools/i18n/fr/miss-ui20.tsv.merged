@@ -1,0 +1,380 @@
+0	Voici la séance du jour de ton programme. Touche <b>Commencer la séance</b> et coche chaque série au fur et à mesure. Pas motivé ? <b>Marcher à la place</b>, ça compte aussi.
+1	Voici ton programme Simple : quelques mouvements faciles chaque jour, et une plus grosse journée par semaine.
+2	C’est « {x} ».
+3	Ça associe ton lit au sommeil, pas à la frustration.
+4	Ce type de fichier ne peut pas être affiché ici.
+5	Cette liste des changements, dans Moi → Nouveautés, et une carte sur l’Accueil après chaque mise à jour
+6	Ce repas est aussi prévu d’autres jours cette semaine. Le remplacer là aussi ?
+7	Ce mois-ci
+8	Ce téléphone
+9	Cet écran de saisie rapide te permet de noter et de continuer ta journée.
+10	Ça définit tes calories et tes protéines quotidiennes. Tu peux les changer à tout moment dans Moi.
+11	Cette mise à jour nécessite aussi la nouvelle appli Android (build {n}). La télécharger et l’installer maintenant ? Tes données restent.
+12	Cette semaine
+13	Cette semaine a été calme côté séances, et ce n’est pas grave. Le repos fait aussi partie de la croissance.
+14	Objectif de la semaine
+15	Ces répétitions ont été difficiles la dernière fois. Baisse un peu :
+16	Pensées, soucis ou victoires à aborder lors de ta prochaine séance.
+17	Le fil dans l’aiguille
+18	Trois bols, un à la fois
+19	Trois bonnes choses
+20	Trois bonnes choses d’aujourd’hui, grandes ou petites. Série :
+21	Trois bonnes choses d’aujourd’hui, grandes ou petites. Série : <b>{x} jour</b> · {x} entr{x}
+22	Trois bonnes choses d’aujourd’hui, grandes ou petites. Série : <b>{x} jours</b> · {x} entr{x}
+23	Trois mouvements du bas du corps en dix minutes.
+24	Trois minutes tranquilles pour te poser.
+25	Trois mouvements du haut du corps en dix minutes.
+26	Coche d’abord au moins un aliment
+27	Coche des aliments dans ton journal, puis déplace-les tous vers un autre repas ou supprime-les ensemble
+28	Coche les aliments ci-dessus, nomme le repas, puis enregistre.
+29	Coche d’abord « Je l’ai écrit »
+30	Nouveautés plus claires
+31	Quantités plus claires dans l’ajout rapide
+32	Appli plus soignée
+33	Des hanches et des ischio-jambiers raides favorisent souvent le mal de dos.
+34	Heure du repas
+35	C’est l’heure d’un verre d’eau. Touche +Eau sur l’Accueil.
+36	C’est l’heure de ta séance. Ouvre Littlespring :
+37	Heure du dernier repas chaque jour
+38	C’est le moment de refaire le point.
+39	C’est l’heure de manger
+40	C’est l’heure de te réveiller en douceur.
+41	C’est l’heure de te réveiller en douceur. Le bouton Répéter est dans la notification.
+42	Du temps bien utilisé
+43	Fuseau horaire
+44	Des mouvements chronométrés avant chaque séance, et un étirement facultatif à la fin.
+45	Durée de la chronologie
+46	Les sons du minuteur et de la méditation sont toujours joués. Ils suivent le volume multimédia de ton téléphone.
+47	Les heures restent celles réglées dans le rappel.
+48	Moments où tu cuisines
+49	Horaires dans Liens
+50	L’horaire, la régularité et la qualité comptent toutes.
+51	Fourmillements ou engourdissement
+52	Conseil du jour
+53	Astuce :
+54	Astuce : fais glisser un repas vers la gauche pour le retirer, ou vers la droite pour l’échanger
+55	Astuce : fais une capture d’écran et mets-la en fond d’écran de verrouillage, ou configure les Infos médicales dans les réglages Sécurité de ton téléphone, pour que les secours puissent la voir sans déverrouiller.
+56	Des conseils comme une chambre sombre et fraîche et pas de caféine tard sont bons. Mais les recommandations disent que l’hygiène du sommeil seule n’est pas un traitement efficace de l’insomnie chronique.
+57	Un corps fatigué réclame de l’énergie rapide. Un verre d’eau, un peu de lumière du jour ou un coucher plus tôt peuvent aider davantage.
+58	À
+59	Pour recevoir des rappels sur {d}, ajoute d’abord Littlespring à ton écran d’accueil. {add}
+60	Pour perdre du muscle volontairement
+61	Pour échanger un seul exercice, commence la séance et touche ⇄ Échanger dessus.
+62	Pour les utiliser,
+63	Aujourd’hui en tuiles, et formulaires et grands boutons gardés à une largeur confortable
+64	Aujourd’hui en un coup d’œil
+65	Aujourd’hui, c’est
+66	Aujourd’hui, c’est jour de plaisir
+67	Aujourd’hui, c’est jour de séance
+68	Anneaux du jour
+69	Aujourd’hui, tu pourrais {x}. Les petits pas s’additionnent !
+70	Aujourd’hui : environ {x} kcal brûlées, +{x} ajoutées à ta limite.
+71	Aujourd’hui : {x} · {x} jour restant pour finir
+72	Aujourd’hui : {x} · {x} jours restants pour finir
+73	Aujourd’hui : {x} · {x} jour{x} pour finir
+74	Aliments du jour
+75	Repas du jour
+76	Notes du jour
+77	Poids du jour
+78	Poids du jour en {x}
+79	Séance du jour
+80	La séance du jour est plus douce
+81	La séance du jour est plus douce pour cette zone :
+82	Tofu (extra-ferme)
+83	Poke bowl au tofu
+84	Tofu et soja
+85	Tofu ou tempeh
+86	Frites au togarashi
+87	Soupe tom yum
+88	Salade tomate et concombre
+89	Pizza à la tomate
+90	Il fera chaud demain. Les journées chaudes ont été plus dures pour toi, alors garde de l’eau à portée de main.
+91	Prévisions de demain :
+92	Trop chaud ou trop froid
+93	Trop d’essais. Attends {x} min et réessaie.
+94	{n} verre retiré
+95	Haut (systolique)
+96	Chiffre du haut dans le temps (objectif sous {n})
+97	Cholestérol total
+98	Lipides totaux
+99	Total des répétitions ou secondes par séance
+100	Total des pas
+101	Total d’eau
+102	Poids total ({x})
+103	Total {x}. De courts bips comptent les {n} dernières secondes de chaque partie.
+104	Visite avec Sprig
+105	Une visite avec Sprig ?
+106	Les visites et les explications de Dewey mettent maintenant en avant le bon élément à chaque étape et l’amènent au milieu de l’écran, loin de la bulle de Sprig, y compris sur les grands écrans et en espagnol.
+107	Des visites qui te montrent où regarder
+108	Suivre une nuit avec le mode nuit
+109	Suivre une marche
+110	Suivre une marche avec le GPS ou les pas
+111	Suis une marche avec le GPS.
+112	Suivre mon cycle
+113	Suivre mes règles
+114	Suivre le sommeil automatiquement
+115	Suivre {x} nuits avec le mode nuit
+116	Suivi par ton téléphone
+117	Suivi de ta nuit en cours.
+118	Trajet en train
+119	Sport → carte de Dewey → Changer ma routine.
+120	Sport → carte de Dewey → J’ai mal quelque part aujourd’hui.
+121	Sport → Exercices liste les routines et tous les exercices avec des GIF.
+122	Sport → Historique.
+123	Sport → Programme
+124	Sport → Programme. Échange, réordonne, retire, ajoute depuis la bibliothèque, ou associe deux exercices en superset.
+125	Sport → Progrès → Calculateur de disques.
+126	Sport → Progrès → Boucliers de série. Les boucliers protègent ta série lors d’une semaine manquée.
+127	Sport → Progrès → carte musculaire → Récupération.
+128	Sport → Progrès.
+129	Sport → Minuteur.
+130	Sport → Aujourd’hui → « Pas envie de celle-ci aujourd’hui ? »
+131	Sport → Aujourd’hui → « Pas de sport aujourd’hui ? » (s’affiche quand tu n’as pas encore fait ta séance).
+132	Sport → Aujourd’hui, en haut.
+133	Pneu d’entraînement
+134	Terrain d’entraînement
+135	Sport : la séance du jour, ton programme, les exercices, l’historique et les progrès.
+136	Repas plaisir
+137	Repas plaisir
+138	Plaisir gardé pour un autre jour
+139	Traite tes jours de séance comme des rendez-vous. Même {n} minutes, ça compte.
+140	Fruits à coque
+141	Posture de l’arbre (appui au mur)
+142	Coupe-toi les ongles
+143	Jus de pomme Tropicana
+144	Jus d’orange Tropicana
+145	Difficulté à se concentrer
+146	Difficulté à dormir
+147	Dépannage : clavier
+148	Purée truffe et champignons
+149	Frites à la truffe
+150	Fettuccine truffe et champignons
+151	Pizza truffe et champignons
+152	Essaie l’échauffement de Littlespring avant ta prochaine séance.
+153	Essaie une pause respiration de {n} minutes
+154	Essaie une pause respiration de {n} minutes, ou prépare une séance plus longue ci-dessous.
+155	Réessayer
+156	Essaie la respiration carrée : inspire {n} retiens {n} expire {n} retiens {n} Ça apaise.
+157	Essaie de fermer complètement l’appli puis de la rouvrir. Si ça continue, tu peux repartir de zéro puis restaurer une sauvegarde ou activer la synchronisation pour récupérer tes données.
+158	Essaie de finir le dîner {n} à {n} heures avant le coucher en semaine.
+159	Essaie un larb ou un curry vert sans riz.
+160	Essaie de noter tes repas sur {n} jours, même approximativement. Ça rend chaque suggestion plus juste.
+161	Essaie un changement pendant {n} jours, comme pas de caféine après ton heure limite, et Dewey compare ton humeur, ton énergie, ton sommeil et tes symptômes avec les {n} jours précédents. Tu le trouves dans Centre › Vue d’ensemble. Chaque expérience terminée fait pousser une fleur de découverte dans le jardin.
+162	Essaie un changement pendant {n} jours. Dewey compare l’humeur, l’énergie, le sommeil et les symptômes avec les {n} jours précédents.
+163	Essaie une minute de respiration carrée dans Esprit tout de suite.
+164	Essaie une pause respiration de {n} minutes dans Esprit un jour chargé.
+165	Essaie de dire ce que tu as mangé
+166	Essaie d’échanger
+167	Essaie le programme Simple
+168	Essaie la respiration carrée dans Aide immédiate la prochaine fois que tu te sens stressé.
+169	Essaie le minuteur d’intervalles
+170	Essaie le planificateur de repas
+171	Essaie cette phrase
+172	Essayer de chasser toutes ses pensées
+173	Essaie de prendre {n} minutes de lumière du jour aujourd’hui. Ça aide ton sommeil et ton humeur.
+174	Essaie de te réveiller à la même heure chaque jour cette semaine, même le week-end.
+175	Essaie {n} minutes de respiration {n}-{n}-{n}. Une longue expiration dit à ton corps qu’il est en sécurité.
+176	Essaie {x} routines différentes
+177	Essaie « Dis ce que tu as mangé », c’est rapide !
+178	Essaie « Que puis-je cuisiner ? » avec ce que tu as.
+179	Essaie « protéines », « squat », « synchronisation », « eau » ou « menu de la semaine ».
+180	Thon (au naturel, en conserve)
+181	Donburi au thon
+182	Nigiri au thon
+183	Poke bowl au thon
+184	Sandwich à la salade de thon
+185	Club à la dinde
+186	Sandwich à la dinde
+187	Bacon de dinde
+188	La version à la saucisse de dinde ajoute des protéines pour {n} kcal de plus.
+189	Transformer en entrées du journal alimentaire
+190	Active-le dans Moi → Réglages → Objectifs et calories, puis utilise Corps → Cycle.
+191	Désactiver
+192	Désactiver l’aide {x} de Dewey
+193	Désactiver le suivi du cycle
+194	Désactiver ici
+195	Désactiver la synchronisation sur cet appareil ? Tes données ici restent telles quelles.
+196	Désactive pour aller directement à l’appli. La musique de démarrage a son propre interrupteur ci-dessous.
+197	Activer
+198	Active l’aide coach sportif de Dewey (touche-le dans le coin), puis touche <b>Changer ma routine</b>. Réponds à quelques questions et il choisit la routine qui te convient.
+199	Active Assortir à ma météo dans le Jardin de Sprig.
+200	Active d’abord au moins un rappel
+201	Activer le suivi du cycle
+202	Active les notifications, puis choisis les rappels que tu veux. Ils sont tous facultatifs.
+203	Active la synchronisation (Moi › Synchronisation) pour utiliser ça. Sinon, envoie un nouveau lien quand tu veux que tes amis voient les changements.
+204	Les activer
+205	Active le comptage des pas depuis ton téléphone.
+206	Transforme le menu de la semaine en liste de courses.
+207	Deux schémas faciles à essayer.
+208	Deux types de faim
+209	Deux types de motivation
+210	Deux types de sommeil
+211	Encore deux minutes, juste avant de dormir.
+212	Deux mois de constance
+213	Deux jours ou plus par semaine, en travaillant les principaux groupes musculaires.
+214	Écris une habitude et touche <b>Ajouter</b>.
+215	Écris une habitude, comme « s’étirer » ou « lire {n} pages », et touche <b>Ajouter</b>. Coche-la chaque jour ici ou sur l’Accueil.
+216	Saisis un poids total.
+217	Saisis-la à nouveau
+218	Écris ou touche l’endroit, et obtiens des exercices plus doux pour cette zone.
+219	Saisis d’abord la phrase secrète de la sauvegarde
+220	Saisis la phrase secrète que tu as choisie en la créant.
+221	Saisis le dépôt sous la forme ton-nom/nom-du-depot
+222	Saisis le poids voulu et il montre quels disques mettre de chaque côté.
+223	Saisis le poids du jour ici et touche <b>Enregistrer</b>. Pèse-toi une ou deux fois par semaine, à la même heure. La courbe de tendance lisse les hauts et les bas quotidiens.
+224	Saisis ton anniversaire au format mois-jour, comme {n}-{n}
+225	Saisis ton poids et touche <b>Enregistrer</b>. Ton poids cible va ici aussi.
+226	Saisi
+227	Cible habituelle : {x} {x}
+228	Correction de saisie
+229	Correction de saisie, deuxième essai
+230	Corrections de saisie
+231	Donburi à l’anguille
+232	Nigiri à l’anguille
+233	Sous licence SIL Open Font License {n}
+234	Moins de {n}
+235	Moins de {n} h
+236	Moins de {n} kcal
+237	Rêve sous l’eau
+238	Défais une journée assise : poignets, haut du dos, hanches et chevilles.
+239	Annulation pour chaque changement
+240	Annule des habitudes et corrige les jours passés en touchant les points
+241	Annuler une pause
+242	Unités (lb/kg, °F/°C)
+243	Jusqu’au (dernier jour d’absence)
+244	Haut
+245	À jour
+246	Jusqu’à {n} Mo au total. Vérifie qu’ils ne montrent pas de détails de santé privés.
+247	Assistant de mise à jour
+248	Mettre à jour
+249	Mets à jour l’appli Android (Moi › À propos › Rechercher des mises à jour) pour utiliser le mode nuit.
+250	Mets à jour l’appli Android pour choisir comment l’alarme te réveille
+251	Mets à jour l’appli Android pour utiliser ton propre son d’alarme
+252	Mets à jour l’appli pour changer ça (build {n}).
+253	Mets à jour l’appli pour utiliser la voix (Moi → Réglages → À propos → Rechercher des mises à jour). En attendant, utilise le micro de ton clavier.
+254	Mettre à jour aujourd’hui
+255	Mis à jour vers
+256	Mis à jour vers la version
+257	Les mises à jour sont bien plus légères : les images déjà sur ton téléphone sont gardées, et la nouvelle version attend que tu touches Mettre à jour.
+258	Les mises à jour gardent les images déjà sur ton téléphone (étapes de Sprig, animations d’exercices), pour qu’elles n’aient pas à se recharger après chaque mise à jour.
+259	Envoyer tous les GIF
+260	Haut du corps
+261	Haut du corps express
+262	Haut du dos
+263	Haut du dos sur le banc, haltère sur les hanches, pousse vers le haut, côtes basses, menton rentré.
+264	Étirement du haut du dos
+265	Des variations de quelques {x} dues à l’eau et au sel sont normales.
+266	Les envies montent et redescendent
+267	Utiliser la voix d’Android
+268	Utiliser Aide immédiate une fois
+269	Utiliser Aide immédiate {x} fois
+270	Utiliser Littlespring sur ton ordinateur aussi ?
+271	Utilise Littlespring sur ton téléphone et ton PC avec les mêmes données. Tout est chiffré sur ton appareil avant d’en sortir, et gardé dans un dépôt GitHub privé dont toi seul es propriétaire.
+272	Utilise la synchronisation pour garder ceci et ton téléphone ensemble.
+273	Utilise un dentifrice au fluor et une brosse à poils souples.
+274	Commence par une marche basse si le banc est haut.
+275	Utiliser un repas plaisir aujourd’hui
+276	Utilise un poids que tu contrôles sur tout le mouvement. Si tu dois balancer, tourner ou te précipiter, c’est trop lourd pour l’instant.
+277	Utilise au moins {n} caractères
+278	Utilise au moins {n} caractères.
+279	Utilise la lumière exprès
+280	Utiliser mon propre son
+281	Utiliser mon code
+282	Utiliser la routine
+283	Utiliser le programme Simple
+284	Utiliser l’appli
+285	Utiliser l’appli quand même
+286	Utiliser l’alarme du téléphone
+287	Fais le test de la parole : pendant les mouvements soutenus, tu dois pouvoir parler, mais pas chanter.
+288	Utiliser la tendance
+289	Utiliser comme objectifs quotidiens
+290	Utiliser cette routine
+291	Utiliser {x} kcal comme objectif
+292	Utiliser « {x} » comme programme ? Les exercices de ton programme actuel seront remplacés. Enregistre-le d’abord dans Mes routines si tu veux le garder.
+293	Utilisé quand l’appli planifie tes repas. Tout est facultatif.
+294	Utilise la détection du sommeil intégrée d’Android. Nécessite l’autorisation Activité physique. Marche mieux si le téléphone est près de ton lit.
+295	Utilise la formule de Mifflin-St Jeor (dépense au repos {x} kcal) multipliée par ton niveau d’activité, plus {n} g de protéines par kg de poids corporel. C’est une estimation : si ta tendance de poids ne correspond pas à ton objectif après {n} à {n} semaines, ajuste de {n} à {n} kcal. Vérifie avec ton médecin si tu as un problème de santé.
+296	Avec poids
+297	Utilisation d’un cycle typique de {n} jours jusqu’à ce que tu aies noté deux règles.
+298	Heure de coucher habituelle
+299	Heure de réveil habituelle
+300	Illustration vacances
+301	Vacances annulées
+302	Mode vacances
+303	Le mode vacances montre maintenant Sprig et Dewey en vacances à la plage.
+304	Vacances prévues pour {x}{x}. Les rappels sont en pause pendant ce temps.
+305	Potager
+306	Raviolis aux légumes
+307	Riz frit aux légumes
+308	Korma aux légumes
+309	Lo mein aux légumes
+310	Shawarma aux légumes
+311	Pizza aux légumes et pesto
+312	Pizza aux légumes
+313	Bol de riz aux légumes
+314	Bâtonnets de légumes
+315	Bâtonnets de légumes et sauce ranch
+316	Burger végétarien
+317	Très actif : exercice intense la plupart des jours
+318	Inspirations très rapides
+319	Très élevée : consulte un médecin maintenant
+320	Très faim
+321	Très bas
+322	Très soif
+323	Le vibreur est réactivé, donc l’alarme te réveille quand même
+324	La vibration n’est pas prise en charge ici
+325	Les vibrations ne sont pas disponibles : Apple ne laisse pas les applis web vibrer.
+326	Effort intense
+327	Visiter le Jardin de Sprig
+328	Notes de consultation
+329	Résumé de consultation
+330	Signes vitaux
+331	Signes vitaux, soins, médicaments, bilans et une carte d’urgence
+332	Signes vitaux, médicaments, symptômes, notes de santé quotidiennes, bilans et ta carte d’urgence
+333	Vitamine B12
+334	Vitamine D
+335	Rêves intenses
+336	Poulet parmesan à la vodka
+337	Pizza à la vodka
+338	Pizza carrée sauce vodka
+339	Fusilli sans gluten sauce vodka
+340	Annonces vocales désactivées
+341	Annonces vocales activées
+342	Annonces vocales {x}
+343	La saisie vocale des repas utilise la dictée en ligne d’Apple, donc elle est désactivée sauf si tu autorises la voix en ligne dans Moi → Réglages. Tu peux toujours toucher le 🎤 de ton clavier à la place.
+344	La saisie vocale n’est pas disponible sur ce téléphone. Écris-le plutôt.
+345	La saisie vocale n’est pas prise en charge dans ce navigateur. Utilise plutôt le micro de ton clavier.
+346	Saisie vocale arrêtée
+347	Saisie vocale arrêtée.
+348	La voix est occupée. Réessaie dans un instant.
+349	La voix n’est pas disponible pour l’instant. Touche le 🎤 de ton clavier pour dicter à la place.
+350	Saisie vocale des repas corrigée
+351	La saisie vocale comprend aussi le portugais, comme « dois ovos mexidos e um café ».
+352	La voix a besoin d’une connexion pour l’instant.
+353	La voix a expiré. Réessaie.
+354	La voix est transformée en texte directement sur ton téléphone quand c’est possible, donc rien de ce que tu dis n’en sort. Littlespring n’enregistre ni ne sauvegarde jamais l’audio, seulement les aliments que tu ajoutes.
+355	Saisie vocale
+356	Volume de chaque son
+357	Gaufre (surgelée)
+358	Tour de taille ({x})
+359	Tour de taille supprimé
+360	Tour de taille dans le temps
+361	Salade de wakamé
+362	Me réveiller avant
+363	Réveils et interruptions
+364	Réveils pendant la nuit
+365	Marche et gainage
+366	Marcher après un repas
+367	Marche quelques minutes et remarque cinq choses que tu vois, quatre que tu entends et trois que tu ressens.
+368	Marcher à la place
+369	Marche notée. Chaque pas compte.
+370	Guide-moi
+371	Explique-moi mes stats
+372	Marche enregistrée : {x} min, {x} pas, {x}, ~{x} kcal
+373	Marche enregistrée : {x} min{x}, ~{x} kcal
+374	Marche commencée. Tu peux verrouiller ton téléphone.
+375	Suivi de marche arrêté :
+376	Marcher {n} miles (les pas comptent)
+377	Marcher {n} minutes
+378	Marcher {x} minutes
+379	Marcher {x} minutes au total
