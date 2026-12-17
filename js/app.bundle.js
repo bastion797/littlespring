@@ -4795,6 +4795,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.6','2026-12-17','Rice and fries get times too',['Steps like Cook the rice and Bake the fries now show their heat and time too (brown rice 40–45 min, white or jasmine 15–18 min).']],
  ['15.5','2026-12-17','Share recipes, with heat and times',['Every cooking step in the built-in recipes now shows its heat and time, like Medium heat · 5–6 min or Oven 400°F · 20 min.','Recipes with meat, fish or eggs show the safe inside temperature. °F or °C follows your setting.','Share any recipe by email, text, social apps, a link or a picture. Anyone can open the link, no app needed, and save it into Littlespring.']],
  ['15.4','2026-12-17','A note on your mood',['You can add a short note to your mood check-in. It shows in Mind › Mood under Recent check-ins.']],
  ['15.3','2026-12-17','Mood check-in: clear saving',['The mood check-in now has a Done button and says it’s saved as you tap.','Mind › Mood shows your recent check-ins, with the words you picked.']],
@@ -5660,7 +5661,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.5',APP_NOTE='Share recipes, with heat and times';
+var APP_VER='15.6',APP_NOTE='Rice and fries get times too';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -6158,7 +6159,9 @@ function ckTime(t){if(!t)return'';t=String(t);
  return(P[1]?P[0]+'–'+P[1]:P[0])+' min'+(side?' per side':'')}
 var CK_HEAT={h:'High heat',mh:'Medium-high heat',m:'Medium heat',ml:'Medium-low heat',l:'Low heat',broil:'Broiler',grill:'Grill, medium-high',mw:'Microwave',steam:'Steamer',sc:'Slow cooker',pc:'Pressure cooker, high',off:'Off the heat',toast:'Toaster',waffle:'Waffle iron',no:''};
 // [heat words, time words] for one step of a built-in recipe, or null
-function ckStep(r,s){if(!r||r.custom||!window.CK)return null;const e=CK[ckHash(s)];if(!e)return null;const [c,t,f]=e;
+// "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
+function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];
+ if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}
 var CK_ICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-4-3-6 0 4-4 7-4 12a7 7 0 0 0 7 7z"/></svg>';
