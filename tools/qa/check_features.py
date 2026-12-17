@@ -270,6 +270,10 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    # 15.1 emulator check: Android WebView before 123 ignores light-dark(), so pop-ups and the update bar were see-through
+    ld = ev("""(async()=>{const t=ldConv(await (await fetch('css/app.css')).text());const s=document.createElement('style');s.textContent=LD_SWITCH.replace(/:root/g,'#ldt')+'#ldt{background:'+ldConv('light-dark(#123456,#654321)')+'}';document.head.appendChild(s);
+      const d=document.createElement('div');d.id='ldt';document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();s.remove();return [t.includes('light-dark('),c]})()""")
+    R.check('older Android WebView: light-dark() colors are rewritten so pop-ups keep their backgrounds', ld and ld[0] is False and ld[1] == 'rgb(18, 52, 86)', ld)
     # 12.64 faster start: the big recipe file loads after the app appears, and every recipe still arrives
     R.check('start-up: the big recipe file is not loaded before the app appears', 'data/recipes2.js' not in (ROOT / 'index.html').read_text())
     nrx = ev("recipesFull&&allRecipes().length")

@@ -4789,6 +4789,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.2','2026-12-17','Pop-ups fixed on older Android phones',['On phones with an older Android web engine, pop-ups like the language picker and the Update bar were see-through. They have their backgrounds again.']],
  ['15.1','2026-12-16','Private feedback and usage counts',['Send privately now sends your report straight to the person who makes Littlespring, without opening your email app. It isn’t public. Add your email if you’d like a reply.','New, and off unless you turn it on: share anonymous usage counts, like how many people opened the app today. Never any health data or anything about you. Find it in Me › Your data and privacy.','The privacy policy explains both, in all seven languages.']],
  ['15.0','2026-12-16','The Android app works offline',['On Android, the whole app now lives inside the app itself, so it opens without internet and a bad update on the website can’t break it. Install the newest Android app once to get this.','Updates still come on their own: the Android app downloads only what changed, and only versions that passed our checks. If a new version ever fails to start, it goes back to the last one that worked.','The big grocery list, long soundscapes and photo reading still load from the internet the first time you use them, then work offline too.']],
  ['14.14','2026-12-16','Small fixes from the app review',['Vegan meal plans no longer include honey: the Korean tofu and tempeh bowls use maple syrup instead.','Vegan soups now say vegetable broth, so the grocery list won’t lead you to chicken broth.','Exercise form tips on Train › Plan now show in your language until you change them.','A few labels in Chinese and Japanese are now translated, and Sprig’s picture description follows your language.']],
@@ -5650,7 +5651,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.1',APP_NOTE='Private feedback and usage counts';
+var APP_VER='15.2',APP_NOTE='Pop-ups fixed on older Android phones';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
