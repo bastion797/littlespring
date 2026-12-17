@@ -1,7 +1,8 @@
 /* Littlespring · Meals, recipes, nutrition, costs, auto-fill, cook days, receipts. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v11: meals, recipes, grocery ---------- */
 const UNIT_SING={cups:'cup',cans:'can',cloves:'clove',slices:'slice',heads:'head',stalks:'stalk',lbs:'lb',bunches:'bunch'},UNIT_PL={cup:'cups',can:'cans',clove:'cloves',slice:'slices',head:'heads',stalk:'stalks',bunch:'bunches'};
-function parseQ(t){t=String(t||'').trim();if(!t)return null;let s=0;for(const p of t.split(/\s+/)){if(p.includes('/')){const [a,b]=p.split('/').map(Number);if(b)s+=a/b}else{const n=parseFloat(p);if(isFinite(n))s+=n}}return s||null}
+const UFR={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875};
+function parseQ(t){t=String(t||'').trim().replace(/(\d)\s*-\s*(\d+\/\d+)/,'$1 $2').replace(/(\d),(\d)/,'$1.$2').replace(/[¼½¾⅓⅔⅛⅜⅝⅞]/g,c=>' '+UFR[c]);if(!t)return null;let s=0;for(const p of t.split(/\s+/)){if(p.includes('/')){const [a,b]=p.split('/').map(Number);if(b)s+=a/b}else{const n=parseFloat(p);if(isFinite(n))s+=n}}return s||null}
 function parseIng(str){return str.split(';').map(x=>{const [qu,n,sec]=x.split('|');const m=(qu||'').trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)\s*(.*)$/);
  let u=m?m[2].trim():(qu||'').trim();const base=u.split(' ')[0].toLowerCase();if(UNIT_SING[base])u=u.replace(/^\S+/,UNIT_SING[base]);return{q:m?parseQ(m[1]):null,u,n:(n||'').trim(),sec:sec||'Other'}})}
 const xTags=t=>{t=[...(t||[])];if(t.includes('vegan'))['vegetarian','dairy-free'].forEach(x=>{if(!t.includes(x))t.push(x)});return t};
@@ -40,8 +41,15 @@ const SEC_KW=[['Frozen',['frozen']],['Meat & fish',['chicken','turkey','beef','p
  ['Grains & bread',['bread','tortilla','rice','quinoa','oat','pasta','spaghetti','granola','breadcrumb','bagel','bun','noodle','cereal','cracker']],
  ['Produce',['apple','banana','berr','spinach','lettuce','romaine','tomato','onion','garlic','pepper','carrot','celery','cucumber','broccoli','zucchini','squash','potato','lemon','lime','avocado','ginger','cilantro','parsley','kale','mushroom','green bean','grape','orange','pineapple','peach','tofu','pico','fruit','herb','salad','cabbage','corn on']]];
 function guessSec(n){{const f=FOODS.find(x=>x[0].toLowerCase()===String(n).toLowerCase().trim());if(f)return f[4]}n=' '+String(n).toLowerCase();if(/\b(canned|can of|jar)\b/.test(n))return 'Pantry';for(const [s,ks] of SEC_KW)if(ks.some(k=>n.includes(k)))return s;return 'Pantry'}
-function parseLine(l){const m=l.trim().match(/^([\d.\/]+(?:\s+[\d\/]+)?)?\s*(cups?|tbsp|tsp|oz|lbs?|g|kg|ml|cans?|cloves?|slices?|heads?|stalks?|bunch(?:es)?|pinch)?\b\.?\s*(.*)$/i);
- if(!m)return{q:null,u:'',n:l.trim(),sec:guessSec(l)};let u=(m[2]||'').toLowerCase();u=UNIT_SING[u]||u;const n=(m[3]||'').replace(/^of\s+/i,'').trim()||l.trim();return{q:parseQ(m[1]),u,n,sec:guessSec(n)}}
+// a typed or shared ingredient line → {q,u,n,sec}. Knows 1 1/4, 1¼, 1-1/4, 1,5, and unit words in every app language (15.9)
+const UQ_RE=/^(\d+(?:[.,]\d+)?(?:(?:\s+|\s*-\s*)\d+\/\d+|\s*[¼½¾⅓⅔⅛⅜⅝⅞])?|\d+\/\d+|[¼½¾⅓⅔⅛⅜⅝⅞])(?![\d\/])\s*/;
+function parseLine(l){l=String(l).trim();let q=null,u='',rest=l;const m=l.match(UQ_RE);
+ if(m){q=parseQ(m[1]);rest=l.slice(m[0].length)}
+ const h=typeof ucWord==='function'?ucWord(rest):null;
+ if(h&&m){u=h.u;rest=rest.slice(h.len)}
+ else if(h){const r2=rest.slice(h.len).replace(/^\.?\s*/,''),m2=r2.match(UQ_RE);if(m2){u=h.u;q=parseQ(m2[1]);rest=r2.slice(m2[0].length)}} // 大さじ1 醤油 (no number: "Can of tomatoes" stays as written)
+ rest=rest.replace(/^\.?\s*/,'');if(u)rest=rest.replace(/^(?:of|de|del|da|do|von|の)\s+/i,'').replace(/^d[’']\s*/i,'').replace(/^の/,'');
+ const n=rest.trim()||l;return{q,u,n,sec:guessSec(n)}}
 let gPanOpen=false,gEdit=null,mealMode='plan',mealWeek=null,mealRecipe=null,mealPick=null,recFilter='All',recQ='',recAll=false,recServ=null,recEdit=null;
 const RF=['All','♥ Favorites','Breakfast','Lunch','Dinner','Snack','High protein','Low carb','Low sugar','🍔 Comfort food','500+ kcal','Budget','Under 400 kcal','Vegetarian','Vegan','Gluten-free','Dairy-free','Quick','Meal prep','Mine','👎 Not for me'];
 const DIETS=[['','Everything'],['meatlight','Meat-light'],['noredmeat','No red meat'],['pescatarian','Pescatarian'],['ovo-pescatarian','Ovo-pescatarian'],['vegetarian','Vegetarian'],['lacto-vegetarian','Lacto-vegetarian'],['ovo-vegetarian','Ovo-vegetarian'],['vegan','Vegan'],['gluten-free','Gluten-free'],['dairy-free','Dairy-free']];
@@ -153,7 +161,7 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
  <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
-  <ul class="ing">${r.ing.map(i=>`<li>${esc(ingTxt(i,sc))}</li>`).join('')}</ul></div>
+  <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}</div>
  <div class="card"><h3>How to make it</h3>${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}<span class="stx">${esc(x)}</span></li>`).join('')}</ol></div>
  <div class="card"><h3>Plan it</h3><div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>

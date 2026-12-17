@@ -1659,3 +1659,15 @@ html.touring #view{padding-bottom:60vh}
 ol.steps .ck{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:fit-content;margin:0 0 3px;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;line-height:1.5;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink)}
 ol.steps .ck svg{color:var(--acc);flex:none}ol.steps .stx{display:block}
 .cksafe{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.cksafe ul{margin:4px 0 0;padding-left:1.2em}.cksafe li{margin:2px 0}
+/* change recipe units (15.9) */
+ul.ing .ingcv{all:unset;cursor:pointer;display:inline;line-height:1.5;padding:4px 0;text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;color:inherit}
+ul.ing .ingcv:hover{color:var(--acc)}ul.ing .ingcv:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.ucmode{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px}.ucmode .lab{margin-right:4px}.ucmode .chip{margin:0}
+#ucsheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:36;display:flex;align-items:flex-end;justify-content:center}
+#ucsheet[hidden]{display:none}
+#ucsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
+.uc-src{margin:6px 2px 4px;font-size:17px}.uc-h{margin:12px 2px 6px;font-size:14px;color:var(--mut);font-weight:600}
+.uc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.uc-t{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.uc-t b{font-size:18px}.uc-t small{color:var(--mut);font-size:12px;line-height:1.2}.uc-note{margin:10px 2px 0}
+@media (min-width:1000px){#ucsheet{align-items:center}#ucsheet .box{border-radius:20px}}

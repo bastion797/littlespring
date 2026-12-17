@@ -90,6 +90,7 @@ STEPS = [
     ('Ready for Google Play', 'check_features', 'play_ready', ()),
     ('Beta download page', 'check_features', 'beta_download', ()),
     ('Share recipes, heat and times', 'check_features', 'recipe_share_cook', ()),
+    ('Change recipe units', 'check_features', 'recipe_units', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

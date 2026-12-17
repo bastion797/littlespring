@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.9','2026-12-17','Change recipe units',['Tap an amount on any recipe to see it in grams, ounces, pounds, cups, spoons or ml. For example, 1¼ lb shrimp is 565 g, or about 3¾ cups.','Show amounts under the ingredients switches the whole list to grams and ml, or to ounces and cups. Cups worked out from a weight are marked as a guess.','Recipes you type or get from a link now understand amounts like 1¼ or 1 1/4, and unit words in every language.']],
  ['15.8','2026-12-17','Did you mean AM?',['If you start night mode with an alarm more than 14 hours away, the app asks if you meant AM or PM, so a 10:30 PM mix-up can’t make you miss a 10:30 AM wake-up.']],
  ['15.7','2026-12-17','Easier to end night mode',['Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.']],
  ['15.6','2026-12-17','Rice and fries get times too',['Steps like Cook the rice and Bake the fries now show their heat and time too (brown rice 40–45 min, white or jasmine 15–18 min).']],
