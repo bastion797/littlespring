@@ -1,0 +1,61 @@
+name: Android emulator check
+
+# Installs the Android app on a virtual phone, opens it fresh, offline and as an upgrade, and saves screenshots,
+# screen text and logs to the branch "claude/emu-results" (results/<run>/).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/android-emulator.yml', 'tools/qa/emu/**']
+  workflow_dispatch:
+    inputs:
+      new: {description: 'Release tag of the build to test', default: 'android-47'}
+      old: {description: 'Release tag of an older build to upgrade from', default: 'android-46'}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-emulator
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      NEW_TAG: ${{ inputs.new || 'android-47' }}
+      OLD_TAG: ${{ inputs.old || 'android-46' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Get the apps
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p apk
+          [ -f tools/qa/emu/new.apk ] && cp tools/qa/emu/new.apk apk/new.apk || gh release download "$NEW_TAG" -p Littlespring.apk -O apk/new.apk
+          gh release download "$OLD_TAG" -p Littlespring.apk -O apk/old.apk
+          ls -la apk
+          pip install websocket-client
+      - name: Run on a virtual phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 tools/qa/emu/drive.py out apk/new.apk apk/old.apk
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p out && cd out
+          git init -q && git checkout -q -b r
+          git config user.name 'github-actions' && git config user.email 'github-actions@users.noreply.github.com'
+          mkdir -p "results/${{ github.run_id }}" && find . -maxdepth 1 -type f -exec mv {} "results/${{ github.run_id }}/" \;
+          git add -A && git commit -qm "Emulator results ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:claude/emu-results
