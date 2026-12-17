@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 50
     env:
       NEW_TAG: ${{ inputs.new || 'android-47' }}
-      OLD_TAG: ${{ inputs.old || 'android-46' }}
+      OLD_TAG: ${{ inputs.old || 'android-44' }}
     steps:
       - uses: actions/checkout@v5
       - name: Enable KVM

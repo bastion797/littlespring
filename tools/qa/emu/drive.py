@@ -227,7 +227,7 @@ def main():
     time.sleep(5)
     adb('wait-for-device')
     # the emulator's home screen app keeps freezing ("isn't responding") and covers the screen: turn it off
-    sh('pm disable-user --user 0 com.google.android.apps.nexuslauncher')
+    sh('pm disable-user --user 0 com.google.android.apps.nexuslauncher'); time.sleep(5); adb('logcat', '-b', 'all', '-c')
     log(f'# Emulator check\nAndroid {sh("getprop ro.build.version.release").strip()}, WebView {re.findall(r"versionName=(\S+)", sh("dumpsys package com.google.android.webview"))[:1]}')
 
     log('\n## 1. Old build with data, then upgrade')
@@ -274,7 +274,12 @@ def main():
     log(adb('install', NEW, timeout=300).strip())
     launch(30)
     look('fresh-first-screen'); page_shot('fresh-first-screen')
+    js(STATUS2, 'update info fresh')
     crashes('fresh install')
+    sh('input keyevent KEYCODE_HOME'); time.sleep(3); stop(); launch(30)
+    page_shot('fresh-second-open')
+    js("JSON.stringify({ver:APP_VER,shim:document.querySelectorAll('style[data-ld]').length,card:(c=>c&&getComputedStyle(c).backgroundColor)(document.querySelector('.tourcard'))})", 'second open: version, color fix, picker background')
+    crashes('fresh second open')
 
 
 try:
