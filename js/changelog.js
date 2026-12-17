@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.4','2026-12-17','A note on your mood',['You can add a short note to your mood check-in. It shows in Mind › Mood under Recent check-ins.']],
  ['15.3','2026-12-17','Mood check-in: clear saving',['The mood check-in now has a Done button and says it’s saved as you tap.','Mind › Mood shows your recent check-ins, with the words you picked.']],
  ['15.2','2026-12-17','Pop-ups fixed on older Android phones',['On phones with an older Android web engine, pop-ups like the language picker and the Update bar were see-through. They have their backgrounds again.']],
  ['15.1','2026-12-16','Private feedback and usage counts',['Send privately now sends your report straight to the person who makes Littlespring, without opening your email app. It isn’t public. Add your email if you’d like a reply.','New, and off unless you turn it on: share anonymous usage counts, like how many people opened the app today. Never any health data or anything about you. Find it in Me › Your data and privacy.','The privacy policy explains both, in all seven languages.']],

@@ -31,3 +31,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=fw]')
  if(a==='fwsavor'){close();mindMode='grat';go('mind');return}},true);
 // clearing the mood clears its words
 {const _ms=moodSet;moodSet=function(k,v){const r=_ms.apply(this,arguments);try{const m=(st.moods||[]).find(x=>x.d===today());if(m&&k==='m'&&m.w&&FEELW[m.m]&&m.w.some(w=>!FEELW[m.m].includes(w)))m.w=m.w.filter(w=>FEELW[m.m].includes(w));if(m&&!m.m)delete m.w}catch(e){}return r}}
+// a short optional note on today's check-in (15.4), saved in moods[].x as you type
+{const _mc2=moodCardHTML;moodCardHTML=function(){const h=_mc2.apply(this,arguments);try{const m=(st.moods||[]).find(x=>x.d===today());if(!m)return h;
+ return h.replace(/<\/div>\s*$/,`<label class="lab" style="display:block;margin-top:10px" for="moodnote">A note about today <span style="opacity:.7">(optional)</span></label><textarea id="moodnote" data-moodnote rows="2" maxlength="500" placeholder="What’s behind this mood?" style="margin-top:4px">${esc(m.x||'')}</textarea></div>`)}catch(e){return h}}}
+let moodNoteT=null;
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t.matches||!t.matches('[data-moodnote]'))return;const m=(st.moods||[]).find(x=>x.d===today());if(!m)return;const v=t.value.trim();if(v)m.x=t.value.slice(0,500);else delete m.x;clearTimeout(moodNoteT);if(ev==='change')save();else moodNoteT=setTimeout(save,300)}));

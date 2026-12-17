@@ -1717,7 +1717,7 @@ function vMood(){const M=moods().slice().sort((a,b)=>a.d<b.d?-1:1),last=M.slice(
  $('#bodyc').innerHTML=moodCardHTML()+`<div class="card"><h3>Last 30 check-ins</h3>${last.length?`<div style="display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px">${last.map(m=>`<div title="${fmtD(m.d)}" style="flex:1;max-width:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%"><div style="height:${m.m*18}%;background:#ec4899;border-radius:3px 3px 0 0;opacity:.85"></div></div>`).join('')}</div><p class="lab" style="margin:6px 0 0">Average mood ${av(last.map(m=>m.m)).toFixed(1)} / 5${last.some(m=>m.e)?' · energy '+av(last.filter(m=>m.e).map(m=>m.e)).toFixed(1)+' / 5':''}</p>`:emptyArt('mood','Check in once a day above. After a couple of weeks you’ll see patterns here.')}</div>
  <div class="card"><h3>What lines up with a better mood</h3>${rows.length?`<table><tbody>${rows.map(r=>`<tr><td>Days with ${esc(r.yes)}</td><td class="r">${r.a.toFixed(1)}</td><td class="r mut">${r.na}×</td></tr><tr><td class="mut">vs ${esc(r.no)}</td><td class="r">${r.b.toFixed(1)}</td><td class="r mut">${r.nb}×</td></tr>`).join('')}</tbody></table>
   <p style="margin:8px 0 0">${top?esc(`Biggest link so far: your mood averages ${Math.max(top.a,top.b).toFixed(1)} on days with ${top.a>top.b?top.yes:top.no}, vs ${Math.min(top.a,top.b).toFixed(1)} otherwise.`):'No strong links yet.'}</p>`:'<p class="mut">Needs at least 3 check-ins on each side of a comparison. Keep logging and this fills in.</p>'}<p class="lab" style="margin:8px 0 0">Patterns, not proof.</p></div>`;
- try{const R=M.slice(-7).reverse();if(R.length)$('#bodyc').querySelector('.card:nth-child(2)').insertAdjacentHTML('afterend',`<div class="card" id="moodrecent"><h3>Recent check-ins</h3>${R.map(m=>`<div style="padding:6px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))"><div class="ex-top"><b>${m.d===today()?'Today':fmtD(m.d)}</b><span style="font-size:20px">${m.m?MOODE[m.m-1]:''}${m.e?' '+ENE[m.e-1]:''}${m.pe?' · '+ENE[m.pe-1]:''}</span></div>${(m.w||[]).length?`<span class="lab">${m.w.map(esc).join(', ')}</span>`:''}</div>`).join('')}</div>`)}catch(e){console.error(e)}}
+ try{const R=M.slice(-7).reverse();if(R.length)$('#bodyc').querySelector('.card:nth-child(2)').insertAdjacentHTML('afterend',`<div class="card" id="moodrecent"><h3>Recent check-ins</h3>${R.map(m=>`<div style="padding:6px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))"><div class="ex-top"><b>${m.d===today()?'Today':fmtD(m.d)}</b><span style="font-size:20px">${m.m?MOODE[m.m-1]:''}${m.e?' '+ENE[m.e-1]:''}${m.pe?' · '+ENE[m.pe-1]:''}</span></div>${(m.w||[]).length?`<span class="lab">${m.w.map(esc).join(', ')}</span>`:''}${m.x?`<p data-notr style="margin:4px 0 0;white-space:pre-wrap">${esc(m.x)}</p>`:''}</div>`).join('')}</div>`)}catch(e){console.error(e)}}
 
 /* ---------- free journal ---------- */
 var journal=()=>st.journal||(st.journal=[]);
@@ -1894,7 +1894,7 @@ function qaRender(){const b=$('#qabox');if(!b)return;const back=qaFromMenu?'<but
  else if(qaMode==='mood'){const mo=moodOn();b.innerHTML=hd('Mood')+moodCardHTML().replace(/^<div class="card">/,'<div>')+(mo?`<p class="lab" style="margin:12px 0 0;text-align:center">✓ Saved as you tap. You can change it any time today.</p><button class="pri wide" data-q="mooddone" style="margin-top:8px">Done</button>`:`<p class="lab" style="margin:12px 0 0;text-align:center">Tap a face to check in. It saves right away.</p>`)}
  else if(qaMode==='grat'){const td=grat().find(g=>g.d===today());b.innerHTML=hd('Gratitude')+`<form data-qf="grat">${[0,1,2].map(i=>`<input id="qg${i}" placeholder="${i+1}. Something good today" value="${esc(td&&td.t[i]||'')}" style="margin-top:${i?6:0}px">`).join('')}<button class="pri wide" style="margin-top:8px">Save</button></form>`}
  else if(qaMode==='note')b.innerHTML=hd('Note')+`<form data-qf="note"><textarea id="qan" rows="4" required placeholder="Anything on your mind"></textarea><button class="pri wide" style="margin-top:8px">Save note</button></form>`;
- setTimeout(()=>{const f=b.querySelector('input:not([type=checkbox]),textarea');if(f&&qaMode!=='menu'&&qaMode!=='voice')f.focus()},60)}
+ setTimeout(()=>{const f=b.querySelector('input:not([type=checkbox]),textarea');if(f&&qaMode!=='menu'&&qaMode!=='voice'&&qaMode!=='mood')f.focus()},60)}
 function qaSetup(){const fab=document.createElement('button');fab.id='fab';fab.type='button';fab.textContent='+';fab.setAttribute('aria-label','Quick add');document.body.appendChild(fab);fab.addEventListener('click',()=>qaOpen('menu'));
  const q=document.createElement('div');q.id='qa';q.hidden=true;q.innerHTML='<div class="box" id="qabox" role="dialog" aria-label="Quick add"></div>';document.body.appendChild(q);
  q.addEventListener('click',e=>{if(e.target===q){qaClose();return}const b=e.target.closest('[data-q],[data-act=moodset]');if(!b)return;
@@ -4791,6 +4791,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.4','2026-12-17','A note on your mood',['You can add a short note to your mood check-in. It shows in Mind › Mood under Recent check-ins.']],
  ['15.3','2026-12-17','Mood check-in: clear saving',['The mood check-in now has a Done button and says it’s saved as you tap.','Mind › Mood shows your recent check-ins, with the words you picked.']],
  ['15.2','2026-12-17','Pop-ups fixed on older Android phones',['On phones with an older Android web engine, pop-ups like the language picker and the Update bar were see-through. They have their backgrounds again.']],
  ['15.1','2026-12-16','Private feedback and usage counts',['Send privately now sends your report straight to the person who makes Littlespring, without opening your email app. It isn’t public. Add your email if you’d like a reply.','New, and off unless you turn it on: share anonymous usage counts, like how many people opened the app today. Never any health data or anything about you. Find it in Me › Your data and privacy.','The privacy policy explains both, in all seven languages.']],
@@ -5654,7 +5655,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.3',APP_NOTE='Mood check-in: clear saving';
+var APP_VER='15.4',APP_NOTE='A note on your mood';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8360,6 +8361,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=fw]')
  if(a==='fwsavor'){close();mindMode='grat';go('mind');return}},true);
 // clearing the mood clears its words
 {const _ms=moodSet;moodSet=function(k,v){const r=_ms.apply(this,arguments);try{const m=(st.moods||[]).find(x=>x.d===today());if(m&&k==='m'&&m.w&&FEELW[m.m]&&m.w.some(w=>!FEELW[m.m].includes(w)))m.w=m.w.filter(w=>FEELW[m.m].includes(w));if(m&&!m.m)delete m.w}catch(e){}return r}}
+// a short optional note on today's check-in (15.4), saved in moods[].x as you type
+{const _mc2=moodCardHTML;moodCardHTML=function(){const h=_mc2.apply(this,arguments);try{const m=(st.moods||[]).find(x=>x.d===today());if(!m)return h;
+ return h.replace(/<\/div>\s*$/,`<label class="lab" style="display:block;margin-top:10px" for="moodnote">A note about today <span style="opacity:.7">(optional)</span></label><textarea id="moodnote" data-moodnote rows="2" maxlength="500" placeholder="What’s behind this mood?" style="margin-top:4px">${esc(m.x||'')}</textarea></div>`)}catch(e){return h}}}
+var moodNoteT=null;
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t.matches||!t.matches('[data-moodnote]'))return;const m=(st.moods||[]).find(x=>x.d===today());if(!m)return;const v=t.value.trim();if(v)m.x=t.value.slice(0,500);else delete m.x;clearTimeout(moodNoteT);if(ev==='change')save();else moodNoteT=setTimeout(save,300)}));
 
 ;
 
