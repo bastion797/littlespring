@@ -4795,6 +4795,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.7','2026-12-17','Easier to end night mode',['Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.']],
  ['15.6','2026-12-17','Rice and fries get times too',['Steps like Cook the rice and Bake the fries now show their heat and time too (brown rice 40–45 min, white or jasmine 15–18 min).']],
  ['15.5','2026-12-17','Share recipes, with heat and times',['Every cooking step in the built-in recipes now shows its heat and time, like Medium heat · 5–6 min or Oven 400°F · 20 min.','Recipes with meat, fish or eggs show the safe inside temperature. °F or °C follows your setting.','Share any recipe by email, text, social apps, a link or a picture. Anyone can open the link, no app needed, and save it into Littlespring.']],
  ['15.4','2026-12-17','A note on your mood',['You can add a short note to your mood check-in. It shows in Mind › Mood under Recent check-ins.']],
@@ -5661,7 +5662,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.6',APP_NOTE='Rice and fries get times too';
+var APP_VER='15.7',APP_NOTE='Easier to end night mode';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -11287,9 +11288,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ns]'
  if(k==='perm'){if(nightSt&&nightSt.fsi===false){try{await nat('LSExtras','fsiPermission',{})}catch(x){}}else{try{await natAskNotif()}catch(x){}}setTimeout(()=>nightPoll().then(nightScrShow),1500);return}
  if(k==='rq'){const x=st.sleep.find(s=>s.id===b.dataset.id);if(x){x.q=+b.dataset.v;x.rated=1;save()}document.querySelectorAll('#nightrep [data-ns=rq]').forEach(c=>c.setAttribute('aria-pressed',c===b));return}
  if(k==='repclose'||k==='repsleep'){const o=document.getElementById('nightrep');if(o)o.remove();nsRepId=null;if(k==='repsleep'){bodyMode='sleep';go('body');scrollTo(0,0)}else render();return}});
-// hold for 1.5 seconds so a bump in the night doesn't stop it
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('#nightscr [data-ns=hold]');if(!b)return;b.classList.add('holding');nsHold=setTimeout(()=>{b.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}nsStop()},1500)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(!nsHold)return;clearTimeout(nsHold);nsHold=0;document.querySelectorAll('#nightscr .holding').forEach(b=>b.classList.remove('holding'))},true));
+// hold for 1.5 seconds so a bump in the night doesn't stop it.
+// 15.7: on Android a long press selected the button's words and opened Copy/Translate, which cancelled the hold.
+// Now the night and wake-up screens can't be selected, the press menu is blocked, and only lifting your finger
+// (or sliding it off the button itself) cancels the hold.
+var nsHoldB=null;
+var nsHoldEnd=()=>{if(!nsHold)return;clearTimeout(nsHold);nsHold=0;nsHoldB=null;document.querySelectorAll('#nightscr .holding').forEach(b=>b.classList.remove('holding'))};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#nightscr [data-ns=hold]');if(!b||e.button>0)return;nsHoldEnd();nsHoldB=b;b.classList.add('holding');try{b.setPointerCapture(e.pointerId)}catch(x){}
+ nsHold=setTimeout(()=>{nsHold=0;nsHoldB=null;b.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}nsStop()},1500)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,nsHoldEnd,true));
+document.addEventListener('pointerleave',e=>{if(nsHold&&e.target===nsHoldB)nsHoldEnd()},true);
+['contextmenu','selectstart'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#nightscr,#wakeov')&&!e.target.closest('input,select,textarea'))e.preventDefault()},true));
 
 /* ---------- the morning report ---------- */
 function nsReport(id){const n=nights().find(x=>x.id===id);if(!n)return;nsRepId=id;let o=document.getElementById('nightrep');if(!o){o=document.createElement('div');o.id='nightrep';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your night');document.body.appendChild(o)}

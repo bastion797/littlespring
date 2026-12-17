@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.7','2026-12-17','Easier to end night mode',['Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.']],
  ['15.6','2026-12-17','Rice and fries get times too',['Steps like Cook the rice and Bake the fries now show their heat and time too (brown rice 40–45 min, white or jasmine 15–18 min).']],
  ['15.5','2026-12-17','Share recipes, with heat and times',['Every cooking step in the built-in recipes now shows its heat and time, like Medium heat · 5–6 min or Oven 400°F · 20 min.','Recipes with meat, fish or eggs show the safe inside temperature. °F or °C follows your setting.','Share any recipe by email, text, social apps, a link or a picture. Anyone can open the link, no app needed, and save it into Littlespring.']],
  ['15.4','2026-12-17','A note on your mood',['You can add a short note to your mood check-in. It shows in Mind › Mood under Recent check-ins.']],

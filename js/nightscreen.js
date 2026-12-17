@@ -58,9 +58,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ns]'
  if(k==='perm'){if(nightSt&&nightSt.fsi===false){try{await nat('LSExtras','fsiPermission',{})}catch(x){}}else{try{await natAskNotif()}catch(x){}}setTimeout(()=>nightPoll().then(nightScrShow),1500);return}
  if(k==='rq'){const x=st.sleep.find(s=>s.id===b.dataset.id);if(x){x.q=+b.dataset.v;x.rated=1;save()}document.querySelectorAll('#nightrep [data-ns=rq]').forEach(c=>c.setAttribute('aria-pressed',c===b));return}
  if(k==='repclose'||k==='repsleep'){const o=document.getElementById('nightrep');if(o)o.remove();nsRepId=null;if(k==='repsleep'){bodyMode='sleep';go('body');scrollTo(0,0)}else render();return}});
-// hold for 1.5 seconds so a bump in the night doesn't stop it
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('#nightscr [data-ns=hold]');if(!b)return;b.classList.add('holding');nsHold=setTimeout(()=>{b.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}nsStop()},1500)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(!nsHold)return;clearTimeout(nsHold);nsHold=0;document.querySelectorAll('#nightscr .holding').forEach(b=>b.classList.remove('holding'))},true));
+// hold for 1.5 seconds so a bump in the night doesn't stop it.
+// 15.7: on Android a long press selected the button's words and opened Copy/Translate, which cancelled the hold.
+// Now the night and wake-up screens can't be selected, the press menu is blocked, and only lifting your finger
+// (or sliding it off the button itself) cancels the hold.
+let nsHoldB=null;
+const nsHoldEnd=()=>{if(!nsHold)return;clearTimeout(nsHold);nsHold=0;nsHoldB=null;document.querySelectorAll('#nightscr .holding').forEach(b=>b.classList.remove('holding'))};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#nightscr [data-ns=hold]');if(!b||e.button>0)return;nsHoldEnd();nsHoldB=b;b.classList.add('holding');try{b.setPointerCapture(e.pointerId)}catch(x){}
+ nsHold=setTimeout(()=>{nsHold=0;nsHoldB=null;b.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}nsStop()},1500)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,nsHoldEnd,true));
+document.addEventListener('pointerleave',e=>{if(nsHold&&e.target===nsHoldB)nsHoldEnd()},true);
+['contextmenu','selectstart'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#nightscr,#wakeov')&&!e.target.closest('input,select,textarea'))e.preventDefault()},true));
 
 /* ---------- the morning report ---------- */
 function nsReport(id){const n=nights().find(x=>x.id===id);if(!n)return;nsRepId=id;let o=document.getElementById('nightrep');if(!o){o=document.createElement('div');o.id='nightrep';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your night');document.body.appendChild(o)}

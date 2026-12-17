@@ -1452,7 +1452,7 @@ body.quickonly #qa{background:var(--page);align-items:center}
 #qabox .scrow input[type=number]{flex:none;min-height:40px}
 body.qlmenu #qabox>*:not(#qlonlyhead):not(.qagrid){display:none!important}
 /* arrange Home by dragging */
-.hdrag{-webkit-touch-callout:none;transition:box-shadow .15s}
+.hdrag{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:box-shadow .15s}
 .hd-lift{position:relative;z-index:15;transition:none;box-shadow:0 14px 36px rgba(0,0,0,.28);border-radius:18px;scale:1.02}
 body.hd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .hsec{display:block}
@@ -1473,7 +1473,8 @@ body.hd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
 #nightscr button{background:#ffffff1c;color:#f3ecff;border-color:#ffffff33}
 #nightscr button.ghost{background:none;color:#cfc2f5}
 .ns-btns{display:grid;gap:6px;width:100%;margin-top:10px}
-.ns-hold{position:relative;overflow:hidden;min-height:52px;font-weight:700}
+#nightscr,#wakeov{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ns-hold{position:relative;overflow:hidden;min-height:52px;font-weight:700;touch-action:none}
 .ns-hold .ns-fill{position:absolute;inset:0;width:0;background:#ffffff33}
 .ns-hold.holding .ns-fill{width:100%;transition:width 1.5s linear}
 .ns-hold .ns-lab{position:relative}
