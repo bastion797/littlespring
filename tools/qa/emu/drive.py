@@ -153,54 +153,166 @@ def page_status(tag):
     return v
 
 
+def anr_ok():
+    for _ in range(3):
+        n = ui()
+        if any("isn't responding" in t for t, *_ in n):
+            tap_text(r'^Wait$')
+            time.sleep(2)
+        else:
+            return
+
+
+ANIM_JS = """JSON.stringify({rm:matchMedia('(prefers-reduced-motion: reduce)').matches,
+ card:(c=>c?getComputedStyle(c).opacity:null)(document.querySelector('.tourcard')),
+ anims:document.getAnimations().slice(0,8).map(a=>a.animationName+':'+a.playState+':'+Math.round(a.currentTime||0))})"""
+
+
+def look2(name, note=''):
+    anr_ok()
+    t = look(name, note)
+    log('Animations: ' + str(cdp_eval(ANIM_JS)))
+    return t
+
+
+def js(expr, tag=''):
+    v = cdp_eval(expr)
+    log(f'JS {tag}: {v}')
+    return v
+
+
+def uid():
+    return sh(f'stat -c %u /data/data/{PKG}').strip()
+
+
+SEED = """(()=>{st.settings.welcomed=true;st.settings.langSet=1;st.settings.name='Emu Tester';
+ st.weights=(st.weights||[]).concat([{d:'2026-12-10',w:150.5}]);save();return JSON.stringify({n:st.settings.name,w:st.weights.length})})()"""
+CHECK = """JSON.stringify({name:st.settings.name,weights:(st.weights||[]).map(w=>w.d+'='+w.w),welcomed:st.settings.welcomed,lang:st.settings.lang||null,ver:APP_VER})"""
+
+STATUS2 = """(async()=>{try{return JSON.stringify(await Capacitor.Plugins.LSWeb.info())}catch(e){return 'err '+e}})()"""
+
+
 def main():
     adb('root')
     time.sleep(5)
     adb('wait-for-device')
     log(f'# Emulator check\nAndroid {sh("getprop ro.build.version.release").strip()}, WebView {re.findall(r"versionName=(\S+)", sh("dumpsys package com.google.android.webview"))[:1]}')
-    log(f'New APK: {NEW}  Old APK: {OLD}')
+    log('Animation scale: ' + sh('settings get global animator_duration_scale').strip())
 
-    # 1. fresh install
-    log('\n## 1. Fresh install of the new app')
-    adb('uninstall', PKG)
-    log(adb('install', NEW, timeout=300).strip())
-    launch(30)
-    log(f'Running: {bool(alive())}')
-    look('fresh-first-screen')
-    crashes('fresh install')
-    page_status('fresh')
-    log('Update prefs: ' + prefs())
-    log('Debug socket found: ' + str(CDP['ok']))
-
-    # 2. offline start
-    log('\n## 2. Opening with airplane mode on')
-    sh('cmd connectivity airplane-mode enable')
-    time.sleep(3)
-    stop()
-    launch(25)
-    log(f'Running: {bool(alive())}')
-    look('offline-start')
-    crashes('offline start')
-    page_status('offline')
-    sh('cmd connectivity airplane-mode disable')
-    time.sleep(8)
-
-    # 3. upgrade from the old build
-    log('\n## 3. Upgrade from the old build')
-    stop()
+    # 1. upgrade from the old build, with some data in it
+    log('\n## 1. Old build with data, then upgrade')
     adb('uninstall', PKG)
     log(adb('install', OLD, timeout=300).strip())
     launch(40)
-    look('old-first-screen')
-    crashes('old build start')
-    page_status('old')
+    look2('old-first-screen')
+    js(SEED, 'seed data on old build')
+    stop(); launch(25)
+    js(CHECK, 'old build after restart')
+    look2('old-with-data')
+    crashes('old build')
     stop()
     log(adb('install', '-r', NEW, timeout=300).strip())
-    launch(30)
-    look('after-upgrade')
+    launch(35)
+    look2('after-upgrade')
+    js(CHECK, 'data after upgrade')
+    js(STATUS2, 'update info after upgrade')
     crashes('upgrade')
-    page_status('after upgrade')
     log('Update prefs: ' + prefs())
+    stop(); launch(30)
+    look2('after-upgrade-second-open')
+    js(CHECK, 'data after second open')
+    js(STATUS2, 'update info second open')
+    log('Update prefs: ' + prefs())
+
+    # 2. offline
+    log('\n## 2. Opening with airplane mode on')
+    sh('cmd connectivity airplane-mode enable'); time.sleep(3)
+    stop(); launch(25)
+    log(f'Running: {bool(alive())}')
+    look2('offline-start')
+    js(CHECK, 'data offline')
+    crashes('offline start')
+    sh('cmd connectivity airplane-mode disable'); time.sleep(8)
+
+    # 3. a broken update gets rolled back
+    log('\n## 3. A broken update is rolled back')
+    stop()
+    d = f'/data/data/{PKG}/files/web'
+    log('Saved versions: ' + sh(f'ls {d}').strip())
+    good = re.search(r'name="active">([0-9a-f]{40})<', prefs())
+    good = good.group(1) if good else (sh(f'ls {d}').split() or [''])[0]
+    bad = 'bad0' * 10
+    if good:
+        sh(f'cp -r {d}/{good} {d}/{bad}')
+        raw = adb('exec-out', f'cat {d}/{bad}/web-files.json')
+        j = json.loads(raw)
+        j['sha'] = bad; j['time'] = int(j.get('time', 0)) + 100; j['ver'] = 'BROKEN'
+        j['files']['index.html'] = 'deadbeef' * 5
+        open('/tmp/wf.json', 'w').write(json.dumps(j))
+        open('/tmp/index.html', 'w').write('<!doctype html><title>broken</title><body><h1>BROKEN VERSION</h1></body>')
+        adb('push', '/tmp/wf.json', f'{d}/{bad}/web-files.json')
+        adb('push', '/tmp/index.html', f'{d}/{bad}/index.html')
+        x = adb('exec-out', f'cat /data/data/{PKG}/shared_prefs/ls_web.xml')
+        x = re.sub(r'<string name="pending">[^<]*</string>|<string name="pending" />', '', x)
+        x = x.replace('</map>', f'    <string name="pending">{bad}</string>\n</map>')
+        open('/tmp/ls_web.xml', 'w').write(x)
+        adb('push', '/tmp/ls_web.xml', f'/data/data/{PKG}/shared_prefs/ls_web.xml')
+        u = uid()
+        sh(f'chown -R {u}:{u} {d}/{bad} /data/data/{PKG}/shared_prefs/ls_web.xml; restorecon -R {d} /data/data/{PKG}/shared_prefs')
+        log('Prefs with broken update waiting: ' + prefs())
+        launch(8)
+        look2('broken-version-showing')
+        time.sleep(45)
+        look2('after-rollback')
+        js(CHECK, 'data after rollback')
+        js(STATUS2, 'update info after rollback')
+        log('Prefs after rollback: ' + prefs())
+        crashes('rollback')
+        stop(); launch(25)
+        look2('open-after-rollback')
+        js(STATUS2, 'update info, next open')
+
+    # 4. another language: Android's own texts
+    log('\n## 4. Spanish: notifications and Android texts')
+    sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+    sh(f'pm grant {PKG} android.permission.ACTIVITY_RECOGNITION')
+    js("(async()=>{st.settings.lang='es';save();setTimeout(()=>location.reload(),300);return 'ok'})()", 'set Spanish')
+    time.sleep(20)
+    look2('spanish-home')
+    js(CHECK, 'data in Spanish')
+    log('App language in Android: ' + sh(f'cmd locale get-app-locales {PKG}').strip())
+    js("(async()=>{try{return JSON.stringify(await nat('LSExtras','nightStart',{alarm:Date.now()+3*3600e3,window:0,snore:false}))}catch(e){return 'err '+e}})()", 'start night mode')
+    time.sleep(5)
+    sh('cmd statusbar expand-notifications'); time.sleep(3)
+    look('spanish-notifications')
+    nt = sh('dumpsys notification --noredact')
+    log('Notification texts: ' + ' | '.join(sorted(set(re.findall(r'android\.(?:title|text)=String \(([^)]*)\)', nt)))))
+    sh('cmd statusbar collapse')
+    js("(async()=>{try{return JSON.stringify(await nat('LSExtras','nightStop',{}))}catch(e){return 'err '+e}})()", 'stop night mode')
+    js("(async()=>{try{const P='LocalNotifications';await Capacitor.nativePromise(P,'schedule',{notifications:[{id:990002,title:'Prueba',body:'Hola 🌱',schedule:{at:new Date(Date.now()+2000)}}]});return 'ok'}catch(e){return 'err '+e}})()", 'test reminder')
+    time.sleep(5)
+    log('Shortcuts: ' + ' | '.join(re.findall(r'shortLabel=([^,]+)', sh(f'dumpsys shortcut {PKG}')))[:600])
+    crashes('spanish')
+
+    # 5. Google sign-in button with no setup
+    log('\n## 5. Google Drive sign-in (not set up yet)')
+    js("(async()=>{try{return JSON.stringify(await Promise.race([Capacitor.Plugins.LSDrive.token({interactive:true}),new Promise(r=>setTimeout(()=>r('no answer in 20 s'),20000))]))}catch(e){return 'err '+(e.message||e)}})()", 'Drive sign-in')
+    time.sleep(5)
+    log(f'Running: {bool(alive())}')
+    look2('after-drive-signin')
+    crashes('drive sign-in')
+
+    # 6. fresh install
+    log('\n## 6. Fresh install')
+    adb('uninstall', PKG)
+    log(adb('install', NEW, timeout=300).strip())
+    launch(30)
+    look2('fresh-first-screen')
+    time.sleep(10)
+    look2('fresh-10s-later')
+    js(STATUS2, 'update info fresh')
+    log('Update prefs: ' + prefs())
+    crashes('fresh install')
 
 
 
