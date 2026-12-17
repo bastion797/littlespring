@@ -150,10 +150,11 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
  <div class="card"><div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
  ${nutFacts(r)}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
- <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+ <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
+ <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
  <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
   <ul class="ing">${r.ing.map(i=>`<li>${esc(ingTxt(i,sc))}</li>`).join('')}</ul></div>
- <div class="card"><h3>Steps</h3><ol class="steps">${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+ <div class="card"><h3>How to make it</h3>${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}<span class="stx">${esc(x)}</span></li>`).join('')}</ol></div>
  <div class="card"><h3>Plan it</h3><div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
  <button class="pri wide" data-act="radd" style="margin-top:10px">Add to meal plan</button>
@@ -162,6 +163,7 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  <p class="lab">Nutrition is an estimate. Brands and portions vary.</p>`}
 function vRecForm(){const r=recEdit||{};
  $('#mealc').innerHTML=`<button class="ghost" data-act="rcancel" style="padding:0 4px">‹ Cancel</button>
+ ${r.id?'':rlinkHTML()}
  <form id="rf" class="card"><h3>${r.id?'Edit recipe':'New recipe'}</h3>
  <label class="f"><span>Name</span><input id="rn" required value="${esc(r.name||'')}"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Meal</span><select id="rm">${MEALS.map(([s,l])=>`<option value="${s}" ${s===(r.meal||'d')?'selected':''}>${l}</option>`).join('')}</select></label><label class="f" style="margin:0"><span>Minutes</span><input id="rt" inputmode="numeric" value="${esc(r.mins??20)}"></label></div>

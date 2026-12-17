@@ -434,6 +434,32 @@
             "art": "reuses: existing Dewey art and emoji"
         },
         {
+            "name": "Share a recipe",
+            "files": [
+                "js/rshare.js"
+            ],
+            "help": [
+                "Share a recipe"
+            ],
+            "badges": "none: sharing is optional and private, so it isn't rewarded",
+            "privacy": "none: nothing is saved; a shared recipe goes only where the person sends it, inside the link itself",
+            "feeds": "none: sharing isn't a health activity",
+            "art": "reuses: Sprig cheer poster on the picture card, Sprig wave on the recipe page, line icons (no emoji)"
+        },
+        {
+            "name": "Heat, times and temperatures on recipes",
+            "files": [
+                "js/cooktemp.js"
+            ],
+            "help": [
+                "Cooking heat, times and temperatures"
+            ],
+            "badges": "none: recipe information, not an activity",
+            "privacy": "none: nothing is saved; labels come from the built-in recipe data (data/cook.js)",
+            "feeds": "none: recipe information only",
+            "art": "reuses: a line flame icon (no emoji)"
+        },
+        {
             "name": "Calmer first run",
             "files": [
                 "js/firstrun.js"

@@ -1642,3 +1642,19 @@ html.touring #view{padding-bottom:60vh}
 .frlist .frrow{opacity:1}
 .frlist .frrow:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}
 .frmore .chip{margin:0;white-space:normal;text-align:left;height:auto;max-width:100%}
+/* share a recipe (15.5) */
+.rsh-open{display:inline-flex;align-items:center;gap:8px}
+#rshsheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:36;display:flex;align-items:flex-end;justify-content:center}
+#rshsheet[hidden]{display:none}
+#rshsheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
+.rsh-g{display:grid;gap:6px}
+.rsh-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.rsh-b>span:last-child{display:flex;flex-direction:column;min-width:0}.rsh-b small{color:var(--mut);font-size:13px;font-weight:400}
+.rsh-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.rsh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.rsh-row .rsh-b{flex-direction:column;gap:4px;justify-content:center;text-align:center;padding:8px 4px}
+.rsh-row .rsh-b>span:last-child{align-items:center}
+@media (min-width:1000px){#rshsheet{align-items:center}#rshsheet .box{border-radius:20px}}
+/* heat, times and temperatures on recipe steps (15.5) */
+ol.steps .ck{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:fit-content;margin:0 0 3px;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;line-height:1.5;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink)}
+ol.steps .ck svg{color:var(--acc);flex:none}ol.steps .stx{display:block}
+.cksafe{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.cksafe ul{margin:4px 0 0;padding-left:1.2em}.cksafe li{margin:2px 0}
