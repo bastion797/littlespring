@@ -999,6 +999,32 @@ def more_timing(R, browser, base):
     R.check('no errors', not errs, errs); ctx.close()
 
 
+def mood_done(R, browser, base):
+    """Fixed bugs stay fixed: the Home mood check-in had no Done step, so it looked like nowhere saved it (15.3)."""
+    R.sec('Fixed bugs stay fixed: saving the Home mood check-in (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev("st.moods=(st.moods||[]).filter(m=>m.d!==today());save()")
+    show(pg, "go('home')", 400); ev("qaOpen('mood')"); pg.wait_for_timeout(200)
+    R.check('the mood sheet opens from Home', ev("!document.getElementById('qa').hidden"))
+    ev("document.querySelector('#qa [data-act=moodset][data-k=m][data-v=\"2\"]').click()")
+    pg.wait_for_timeout(150)
+    ev("document.querySelector('#qa [data-act=fwword][data-w=Stressed]').click()")
+    pg.wait_for_timeout(150)
+    R.check('the mood sheet has a Done button once you pick a face', ev("!!document.querySelector('#qa [data-q=mooddone]')"))
+    R.check('…and says your check-in is saved', ev("/saved/i.test(document.querySelector('#qabox').textContent)"))
+    pg.screenshot(path=str(OUT / 'mood-done.png'))
+    ev("document.querySelector('#qa [data-q=mooddone]')&&document.querySelector('#qa [data-q=mooddone]').click()")
+    pg.wait_for_timeout(200)
+    R.check('tapping Done closes the sheet', ev("document.getElementById('qa').hidden"))
+    pg.reload(); pg.wait_for_timeout(1200)
+    R.check('the mood and words are still there after reopening the app', ev("(()=>{const m=(st.moods||[]).find(x=>x.d===today());return !!m&&m.m===2&&(m.w||[]).includes('Stressed')})()"))
+    show(pg, "mindMode='mood';go('mind')", 500)
+    R.check('Mind › Mood lists recent check-ins with their words', ev("(()=>{const c=document.getElementById('moodrecent');return !!c&&/Today/.test(c.textContent)&&/Stressed/.test(c.textContent)})()"))
+    pg.screenshot(path=str(OUT / 'mood-recent.png'))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
 def lab_weather(R, browser, base):
     """Experiments, weather in Connections, tomorrow's forecast and the symptom detective (12.67)."""
     R.sec('Experiments and weather (phone)')

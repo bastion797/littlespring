@@ -40,6 +40,7 @@ STEPS = [
     ('Checkups and medical records', 'check_features', 'care_records', ()),
     ('Timing and Connections', 'check_features', 'timing', ()),
     ('More timing connections', 'check_features', 'more_timing', ()),
+    ('Saving the Home mood check-in', 'check_features', 'mood_done', ()),
     ('Experiments and weather', 'check_features', 'lab_weather', ()),
     ('Listening to your body', 'check_features', 'body_listen', ()),
     ('Seeing your progress', 'check_features', 'progress_more', ()),
