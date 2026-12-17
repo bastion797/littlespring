@@ -36,7 +36,12 @@ function lastNightHTML(){const n=nights().slice(-1)[0];if(!n||n.d<addD(today(),-
 {const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc');if(c&&!c.querySelector('#nightcard')){const f=c.querySelector('#sf');const h=lastNightHTML()+nightCardHTML();if(f)f.insertAdjacentHTML('afterend',h);else c.insertAdjacentHTML('afterbegin',h)}}catch(e){console.error(e)}return r}}
 V0.addEventListener('change',e=>{const S=st.settings,id=e.target.id;if(id==='nightwake'){S.nightWake=e.target.value;save0()}if(id==='nightwin'){S.nightWin=+e.target.value;save0()}if(id==='nightsnore'){S.nightSnore=e.target.checked;save0()}if(id==='nightnoalarm'){S.nightNoAlarm=e.target.checked;save0()}});
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night],[data-act^=clip]');if(!b)return;const a=b.dataset.act,S=st.settings;
- if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()}
+ if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()
+   // 15.8: an alarm 14+ hours away is usually AM and PM mixed up, so ask before starting
+   if(alarm-Date.now()>14*36e5){const hh=(h+12)%24,alt=String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0'),T=(k,...v)=>{let x=typeof window.t==='function'?window.t(k):k;v.forEach(y=>{x=x.replace('{x}',y)});return x},
+    hrs=Math.round((alarm-Date.now())/36e5),A=fmtHM(alt),B=fmtHM(m2hm(h*60+m));
+    if(await ask(T('Your alarm is set for {x}, about {x} hours from now. Did you mean {x}?',B,hrs,A),T('Use {x}',A),T('Keep {x}',B))){
+     S.nightWake=alt;save0();const w=$('#nightwake');if(w)w.value=alt;const u=new Date();u.setHours(hh,m,0,0);if(u.getTime()<Date.now()+30*6e4)u.setDate(u.getDate()+1);alarm=u.getTime()}}}
   try{const r=await nat('LSExtras','nightStart',{alarm,window:S.nightNoAlarm?0:(S.nightWin==null?30:+S.nightWin),snore:!!S.nightSnore});S.nightExact=r&&r.exact!==false;save0();if(S.nightSnore&&r&&!r.mic)toast('Microphone is off, so only movement is tracked');
    await nightPoll();render();toast(alarm?'Good night! Night mode is on.':'Good night! Tracking your night.')}catch(x){toast('Couldn’t start night mode')}return}
  if(a==='nightstop'){try{await nat('LSExtras','nightStop',{})}catch(x){}setTimeout(async()=>{await nightPoll();render()},800);return}

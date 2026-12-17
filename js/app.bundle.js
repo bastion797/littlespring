@@ -4795,6 +4795,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.8','2026-12-17','Did you mean AM?',['If you start night mode with an alarm more than 14 hours away, the app asks if you meant AM or PM, so a 10:30 PM mix-up can’t make you miss a 10:30 AM wake-up.']],
  ['15.7','2026-12-17','Easier to end night mode',['Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.']],
  ['15.6','2026-12-17','Rice and fries get times too',['Steps like Cook the rice and Bake the fries now show their heat and time too (brown rice 40–45 min, white or jasmine 15–18 min).']],
  ['15.5','2026-12-17','Share recipes, with heat and times',['Every cooking step in the built-in recipes now shows its heat and time, like Medium heat · 5–6 min or Oven 400°F · 20 min.','Recipes with meat, fish or eggs show the safe inside temperature. °F or °C follows your setting.','Share any recipe by email, text, social apps, a link or a picture. Anyone can open the link, no app needed, and save it into Littlespring.']],
@@ -5662,7 +5663,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.7',APP_NOTE='Easier to end night mode';
+var APP_VER='15.8',APP_NOTE='Did you mean AM?';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8928,7 +8929,12 @@ function lastNightHTML(){const n=nights().slice(-1)[0];if(!n||n.d<addD(today(),-
 {const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc');if(c&&!c.querySelector('#nightcard')){const f=c.querySelector('#sf');const h=lastNightHTML()+nightCardHTML();if(f)f.insertAdjacentHTML('afterend',h);else c.insertAdjacentHTML('afterbegin',h)}}catch(e){console.error(e)}return r}}
 V0.addEventListener('change',e=>{const S=st.settings,id=e.target.id;if(id==='nightwake'){S.nightWake=e.target.value;save0()}if(id==='nightwin'){S.nightWin=+e.target.value;save0()}if(id==='nightsnore'){S.nightSnore=e.target.checked;save0()}if(id==='nightnoalarm'){S.nightNoAlarm=e.target.checked;save0()}});
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night],[data-act^=clip]');if(!b)return;const a=b.dataset.act,S=st.settings;
- if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()}
+ if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()
+   // 15.8: an alarm 14+ hours away is usually AM and PM mixed up, so ask before starting
+   if(alarm-Date.now()>14*36e5){const hh=(h+12)%24,alt=String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0'),T=(k,...v)=>{let x=typeof window.t==='function'?window.t(k):k;v.forEach(y=>{x=x.replace('{x}',y)});return x},
+    hrs=Math.round((alarm-Date.now())/36e5),A=fmtHM(alt),B=fmtHM(m2hm(h*60+m));
+    if(await ask(T('Your alarm is set for {x}, about {x} hours from now. Did you mean {x}?',B,hrs,A),T('Use {x}',A),T('Keep {x}',B))){
+     S.nightWake=alt;save0();const w=$('#nightwake');if(w)w.value=alt;const u=new Date();u.setHours(hh,m,0,0);if(u.getTime()<Date.now()+30*6e4)u.setDate(u.getDate()+1);alarm=u.getTime()}}}
   try{const r=await nat('LSExtras','nightStart',{alarm,window:S.nightNoAlarm?0:(S.nightWin==null?30:+S.nightWin),snore:!!S.nightSnore});S.nightExact=r&&r.exact!==false;save0();if(S.nightSnore&&r&&!r.mic)toast('Microphone is off, so only movement is tracked');
    await nightPoll();render();toast(alarm?'Good night! Night mode is on.':'Good night! Tracking your night.')}catch(x){toast('Couldn’t start night mode')}return}
  if(a==='nightstop'){try{await nat('LSExtras','nightStop',{})}catch(x){}setTimeout(async()=>{await nightPoll();render()},800);return}

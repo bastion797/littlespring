@@ -1872,6 +1872,17 @@ def night_screen(R, browser, base):
     r = ev("""(()=>{const keep=slSched,h=new Date().getHours();if(h>=14)return 'skip';slSched=()=>({ub:23*60,uw:(h+2)*60});const d=today(),wk=m2hm(Math.max(0,h*60-30));
       const sv=st.sleep;st.sleep=st.sleep.filter(x=>x.d!==d);st.nights=[];const asleep=lsNight();st.sleep.push({id:'qa-wake',d,bed:'23:00',wake:wk,h:8});const up=!lsNight();st.sleep=sv;slSched=keep;return [asleep,up]})()""")
     R.check('Sprig and Dewey wake up once today’s sleep is logged, even before the usual wake-up time', r == 'skip' or r == [True, True], r)
+    # 15.8: Sebastian set 10:30 PM instead of 10:30 AM; an alarm 14+ hours away now asks "Did you mean …?"
+    ev("""(()=>{window.__nargs=[];Capacitor.nativePromise=async(p,m,o)=>{__nargs.push([m,o]);return{}};document.getElementById('nsq')?.remove();
+      const hm=h=>{const d=new Date(Date.now()+h*36e5);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+      st.settings.nightNoAlarm=false;window.__hm=hm;V0.insertAdjacentHTML('afterbegin',`<div id="nsq"><input type="time" id="nightwake" value="${hm(16)}"><button data-act="nightgo">go</button></div>`)})()""")
+    ev("document.querySelector('#nsq [data-act=nightgo]').click()"); pg.wait_for_timeout(400)
+    R.check('starting night mode with an alarm 16 hours away asks if you meant the other AM/PM time', ev("!document.getElementById('modal').hidden&&/Did you mean/.test(document.getElementById('mmsg').textContent)&&!__nargs.some(a=>a[0]==='nightStart')"), ev("document.getElementById('mmsg').textContent"))
+    ev("document.getElementById('mok').click()"); pg.wait_for_timeout(400)
+    R.check('…and choosing the other time starts the alarm about 4 hours from now and remembers it', ev("(()=>{const a=__nargs.find(a=>a[0]==='nightStart');const h=a&&(a[1].alarm-Date.now())/36e5;return h>3.8&&h<4.2&&st.settings.nightWake===__hm(4)})()"), ev("__nargs"))
+    ev("__nargs=[];document.getElementById('nsq')?.remove();V0.insertAdjacentHTML('afterbegin',`<div id=\"nsq\"><input type=\"time\" id=\"nightwake\" value=\"${__hm(8)}\"><button data-act=\"nightgo\">go</button></div>`);document.querySelector('#nsq [data-act=nightgo]').click()"); pg.wait_for_timeout(400)
+    R.check('an alarm 8 hours away starts right away without asking', ev("document.getElementById('modal').hidden&&__nargs.some(a=>a[0]==='nightStart')"))
+    ev("document.getElementById('nsq')?.remove()")
     R.check('no errors', not errs, errs)
     ctx.close()
 
