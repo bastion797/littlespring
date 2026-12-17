@@ -6277,7 +6277,7 @@ var ucCur=null;
 function ucOpen(k){const r=recipeById(mealRecipe);if(!r||!r.ing[k])return;const i=r.ing[k],sv=recServ??r.serv,sc=sv/r.serv;ucCur={i,q:i.q*sc,line:ingTxt(i,sc)};ucDraw()}
 function ucClose(){ucCur=null;const o=document.getElementById('ucsheet');if(o)o.hidden=true}
 function ucDraw(){let o=document.getElementById('ucsheet');if(!o){o=document.createElement('div');o.id='ucsheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','ucT');document.body.appendChild(o)}
- const c=ucCur;if(!c)return;const A=ucAll(c.q,c.i.u,c.i.n);if(!A)return;const nm=typeof foodName==='function'?foodName(c.i.n):c.i.n;
+ const c=ucCur;if(!c)return;const A=ucAll(c.q,c.i.u,c.i.n);if(!A)return;let nm=typeof foodName==='function'?foodName(c.i.n):c.i.n;if((typeof I18L==='undefined'||I18L!=='de')&&/^\p{Lu}\p{Ll}/u.test(nm))nm=nm.charAt(0).toLowerCase()+nm.slice(1); // “Las tazas de camarón”, not “de Camarón” (German keeps its capital nouns)
  const tile=x=>`<div class="uc-t${x.est?' est':''}">${x.est?`<small>${t('about')}</small>`:''}<b>${esc(x.txt)}</b></div>`;
  const W=A.rows.filter(x=>UCKIND(x.u)==='w'),V=A.rows.filter(x=>UCKIND(x.u)==='v');
  const grp=(h,L)=>L.length?`<h4 class="uc-h">${h}</h4><div class="uc-g">${L.map(tile).join('')}</div>`:'';
