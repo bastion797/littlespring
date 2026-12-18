@@ -9,35 +9,35 @@
    "cells": [
     {
      "pic": "fp-cheeseburger",
-     "n": 161
+     "n": 109
     },
     {
      "pic": "fp-burger-double",
-     "n": 79
+     "n": 52
     },
     {
      "pic": "fp-burger-bacon",
-     "n": 73
+     "n": 65
     },
     {
      "pic": "fp-hot-dog",
-     "n": 53
+     "n": 45
     },
     {
      "pic": "fp-burger-veggie",
-     "n": 16
+     "n": 15
     },
     {
      "pic": "fp-chicken-sandwich-crispy",
-     "n": 136
+     "n": 124
     },
     {
      "pic": "fp-grilled-chicken",
-     "n": 94
+     "n": 91
     },
     {
      "pic": "fp-wings-boneless",
-     "n": 90
+     "n": 67
     }
    ]
   },
@@ -46,35 +46,35 @@
    "cells": [
     {
      "pic": "fp-wings",
-     "n": 87
+     "n": 85
     },
     {
      "pic": "fp-chicken-tenders",
-     "n": 72
+     "n": 61
     },
     {
      "pic": "fp-fried-chicken",
-     "n": 58
+     "n": 48
     },
     {
      "pic": "fp-pizza-pepperoni",
-     "n": 152
+     "n": 128
     },
     {
      "pic": "fp-pasta-red",
-     "n": 108
+     "n": 104
     },
     {
      "pic": "fp-pizza-cheese",
-     "n": 106
+     "n": 96
     },
     {
      "pic": "fp-pasta-alfredo",
-     "n": 58
+     "n": 50
     },
     {
      "pic": "fp-pizza-chicken",
-     "n": 34
+     "n": 27
     }
    ]
   },
@@ -83,11 +83,11 @@
    "cells": [
     {
      "pic": "fp-breadsticks",
-     "n": 31
+     "n": 24
     },
     {
      "pic": "fp-mozzarella-sticks",
-     "n": 26
+     "n": 21
     },
     {
      "pic": "fp-chicken-parm",
@@ -99,7 +99,7 @@
     },
     {
      "pic": "fp-pizza-veggie",
-     "n": 9
+     "n": 7
     },
     {
      "pic": "fp-calzone",
@@ -107,11 +107,11 @@
     },
     {
      "pic": "fp-tacos",
-     "n": 71
+     "n": 66
     },
     {
      "pic": "fp-burrito",
-     "n": 66
+     "n": 58
     }
    ]
   },
@@ -140,7 +140,7 @@
     },
     {
      "pic": "fp-sushi",
-     "n": 51
+     "n": 47
     },
     {
      "pic": "fp-lo-mein",
@@ -148,7 +148,7 @@
     },
     {
      "pic": "fp-orange-chicken",
-     "n": 33
+     "n": 29
     }
    ]
   },
@@ -202,11 +202,11 @@
     },
     {
      "pic": "fp-falafel",
-     "n": 11
+     "n": 4
     },
     {
      "pic": "fp-gyro",
-     "n": 8
+     "n": 7
     },
     {
      "pic": "fp-kebab",
@@ -218,11 +218,11 @@
     },
     {
      "pic": "fp-sub",
-     "n": 154
+     "n": 141
     },
     {
      "pic": "fp-wrap",
-     "n": 111
+     "n": 97
     }
    ]
   },
@@ -239,11 +239,11 @@
     },
     {
      "pic": "fp-steak",
-     "n": 96
+     "n": 95
     },
     {
      "pic": "fp-shrimp",
-     "n": 87
+     "n": 86
     },
     {
      "pic": "fp-salmon",
@@ -251,7 +251,7 @@
     },
     {
      "pic": "fp-fried-fish",
-     "n": 20
+     "n": 19
     },
     {
      "pic": "fp-ribs",
@@ -259,7 +259,7 @@
     },
     {
      "pic": "fp-beef-generic",
-     "n": 18
+     "n": 14
     }
    ]
   },
@@ -272,7 +272,7 @@
     },
     {
      "pic": "fp-salad",
-     "n": 148
+     "n": 147
     },
     {
      "pic": "fp-salad-cobb",
@@ -280,7 +280,7 @@
     },
     {
      "pic": "fp-soup",
-     "n": 61
+     "n": 60
     },
     {
      "pic": "fp-salad-greek",
@@ -309,7 +309,7 @@
     },
     {
      "pic": "fp-fries",
-     "n": 134
+     "n": 112
     },
     {
      "pic": "fp-chips",
@@ -317,23 +317,23 @@
     },
     {
      "pic": "fp-green-beans",
-     "n": 59
+     "n": 57
     },
     {
      "pic": "fp-roll",
-     "n": 42
+     "n": 41
     },
     {
      "pic": "fp-mac-cheese",
-     "n": 38
+     "n": 36
     },
     {
      "pic": "fp-fries-loaded",
-     "n": 35
+     "n": 30
     },
     {
      "pic": "fp-onion-rings",
-     "n": 22
+     "n": 21
     }
    ]
   },
@@ -342,7 +342,7 @@
    "cells": [
     {
      "pic": "fp-mashed-potatoes",
-     "n": 22
+     "n": 21
     },
     {
      "pic": "fp-baked-potato",
@@ -350,11 +350,11 @@
     },
     {
      "pic": "fp-corn",
-     "n": 17
+     "n": 16
     },
     {
      "pic": "fp-pretzel",
-     "n": 11
+     "n": 10
     },
     {
      "pic": "fp-snack-box",
@@ -370,7 +370,7 @@
     },
     {
      "pic": "fp-popcorn",
-     "n": 2
+     "n": 0
     }
    ]
   },
@@ -379,15 +379,15 @@
    "cells": [
     {
      "pic": "fp-breakfast-sandwich",
-     "n": 174
+     "n": 170
     },
     {
      "pic": "fp-omelet",
-     "n": 69
+     "n": 65
     },
     {
      "pic": "fp-breakfast-burrito",
-     "n": 62
+     "n": 52
     },
     {
      "pic": "fp-yogurt-parfait",
@@ -395,7 +395,7 @@
     },
     {
      "pic": "fp-hash-browns",
-     "n": 45
+     "n": 43
     },
     {
      "pic": "fp-pancakes",
@@ -403,7 +403,7 @@
     },
     {
      "pic": "fp-breakfast-platter",
-     "n": 23
+     "n": 22
     },
     {
      "pic": "fp-bagel",
@@ -420,7 +420,7 @@
     },
     {
      "pic": "fp-biscuit",
-     "n": 17
+     "n": 15
     },
     {
      "pic": "fp-fruit",
@@ -440,11 +440,11 @@
     },
     {
      "pic": "fp-ice-cream-cone",
-     "n": 171
+     "n": 131
     },
     {
      "pic": "fp-ice-cream-blizzard",
-     "n": 104
+     "n": 83
     }
    ]
   },
@@ -453,7 +453,7 @@
    "cells": [
     {
      "pic": "fp-cookie",
-     "n": 85
+     "n": 83
     },
     {
      "pic": "fp-ice-cream-sundae",
@@ -461,11 +461,11 @@
     },
     {
      "pic": "fp-donut",
-     "n": 53
+     "n": 39
     },
     {
      "pic": "fp-cake",
-     "n": 42
+     "n": 37
     },
     {
      "pic": "fp-pastry",
@@ -473,11 +473,11 @@
     },
     {
      "pic": "fp-cinnamon-roll",
-     "n": 30
+     "n": 16
     },
     {
      "pic": "fp-candy",
-     "n": 29
+     "n": 26
     },
     {
      "pic": "fp-brownie",
@@ -494,15 +494,15 @@
     },
     {
      "pic": "fp-pie",
-     "n": 20
+     "n": 15
     },
     {
      "pic": "fp-chocolate-cake",
-     "n": 13
+     "n": 12
     },
     {
      "pic": "fp-churros",
-     "n": 4
+     "n": 1
     },
     {
      "pic": "fp-pudding",
@@ -514,11 +514,11 @@
     },
     {
      "pic": "fp-latte",
-     "n": 176
+     "n": 172
     },
     {
      "pic": "fp-iced-latte",
-     "n": 172
+     "n": 171
     }
    ]
   },
@@ -527,11 +527,11 @@
    "cells": [
     {
      "pic": "fp-coffee",
-     "n": 107
+     "n": 104
     },
     {
      "pic": "fp-frappe",
-     "n": 79
+     "n": 71
     },
     {
      "pic": "fp-hot-tea",
@@ -543,11 +543,11 @@
     },
     {
      "pic": "fp-cola",
-     "n": 515
+     "n": 510
     },
     {
      "pic": "fp-lemonade",
-     "n": 420
+     "n": 411
     },
     {
      "pic": "fp-cocktail",
@@ -580,7 +580,7 @@
     },
     {
      "pic": "fp-slush",
-     "n": 60
+     "n": 57
     },
     {
      "pic": "fp-smoothie-tropical",
@@ -629,7 +629,7 @@
     },
     {
      "pic": "fp-toppings",
-     "n": 266
+     "n": 261
     }
    ]
   },
@@ -646,7 +646,7 @@
     },
     {
      "pic": "fp-ranch",
-     "n": 109
+     "n": 107
     },
     {
      "pic": "fp-dip-cup",
@@ -662,11 +662,11 @@
     },
     {
      "pic": "fp-queso",
-     "n": 32
+     "n": 29
     },
     {
      "pic": "fp-cheese-slice",
-     "n": 30
+     "n": 29
     }
    ]
   },
@@ -733,6 +733,522 @@
     {
      "pic": "fp-kids-meal",
      "n": 6
+    }
+   ]
+  },
+  {
+   "file": "food-21.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-big-mac",
+     "n": 1
+    },
+    {
+     "pic": "sig-quarter-pounder",
+     "n": 5
+    },
+    {
+     "pic": "sig-mcnuggets",
+     "n": 8
+    },
+    {
+     "pic": "sig-egg-mcmuffin",
+     "n": 1
+    },
+    {
+     "pic": "sig-mcflurry",
+     "n": 6
+    },
+    {
+     "pic": "sig-filet-o-fish",
+     "n": 1
+    },
+    {
+     "pic": "sig-mcchicken",
+     "n": 1
+    },
+    {
+     "pic": "sig-mcd-hash-brown",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "file": "food-22.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-mcd-apple-pie",
+     "n": 1
+    },
+    {
+     "pic": "sig-mcgriddle",
+     "n": 3
+    },
+    {
+     "pic": "sig-whopper",
+     "n": 2
+    },
+    {
+     "pic": "sig-whopper-jr",
+     "n": 2
+    },
+    {
+     "pic": "sig-chicken-fries",
+     "n": 3
+    },
+    {
+     "pic": "sig-frosty",
+     "n": 1
+    },
+    {
+     "pic": "sig-frosty-vanilla",
+     "n": 5
+    },
+    {
+     "pic": "sig-daves",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "file": "food-23.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-baconator",
+     "n": 4
+    },
+    {
+     "pic": "sig-crunchwrap",
+     "n": 8
+    },
+    {
+     "pic": "sig-doritos-taco",
+     "n": 2
+    },
+    {
+     "pic": "sig-chalupa",
+     "n": 4
+    },
+    {
+     "pic": "sig-cinnamon-twists",
+     "n": 2
+    },
+    {
+     "pic": "sig-baja-blast",
+     "n": 8
+    },
+    {
+     "pic": "sig-gordita-crunch",
+     "n": 1
+    },
+    {
+     "pic": "sig-nacho-fries",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "file": "food-24.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-cfa-sandwich",
+     "n": 1
+    },
+    {
+     "pic": "sig-cfa-nuggets",
+     "n": 3
+    },
+    {
+     "pic": "sig-waffle-fries",
+     "n": 3
+    },
+    {
+     "pic": "sig-frosted-lemonade",
+     "n": 3
+    },
+    {
+     "pic": "sig-cfa-biscuit",
+     "n": 2
+    },
+    {
+     "pic": "sig-caramel-frappuccino",
+     "n": 2
+    },
+    {
+     "pic": "sig-pumpkin-spice",
+     "n": 1
+    },
+    {
+     "pic": "sig-caramel-macchiato",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "file": "food-25.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-egg-bites",
+     "n": 4
+    },
+    {
+     "pic": "sig-iced-matcha",
+     "n": 1
+    },
+    {
+     "pic": "sig-strawberry-refresher",
+     "n": 2
+    },
+    {
+     "pic": "sig-munchkins",
+     "n": 1
+    },
+    {
+     "pic": "sig-boston-kreme",
+     "n": 1
+    },
+    {
+     "pic": "sig-coolatta",
+     "n": 3
+    },
+    {
+     "pic": "sig-wake-up-wrap",
+     "n": 9
+    },
+    {
+     "pic": "sig-dunkin-hash-browns",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "file": "food-26.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-kk-glazed",
+     "n": 8
+    },
+    {
+     "pic": "sig-kk-choc-glazed",
+     "n": 4
+    },
+    {
+     "pic": "sig-bmt",
+     "n": 2
+    },
+    {
+     "pic": "sig-meatball-marinara",
+     "n": 4
+    },
+    {
+     "pic": "sig-five-guys-burger",
+     "n": 2
+    },
+    {
+     "pic": "sig-five-guys-fries",
+     "n": 6
+    },
+    {
+     "pic": "sig-shackburger",
+     "n": 6
+    },
+    {
+     "pic": "sig-shack-fries",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "file": "food-27.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-shroom-burger",
+     "n": 1
+    },
+    {
+     "pic": "sig-double-double",
+     "n": 4
+    },
+    {
+     "pic": "sig-protein-style",
+     "n": 2
+    },
+    {
+     "pic": "sig-canes-box",
+     "n": 4
+    },
+    {
+     "pic": "sig-famous-bowl",
+     "n": 1
+    },
+    {
+     "pic": "sig-pot-pie",
+     "n": 3
+    },
+    {
+     "pic": "sig-stuffed-cheesy-bread",
+     "n": 4
+    },
+    {
+     "pic": "sig-bread-bites",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "file": "food-28.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-lava-cake",
+     "n": 1
+    },
+    {
+     "pic": "sig-pan-pizza",
+     "n": 15
+    },
+    {
+     "pic": "sig-stuffed-crust",
+     "n": 6
+    },
+    {
+     "pic": "sig-ph-melt",
+     "n": 3
+    },
+    {
+     "pic": "sig-crazy-bread",
+     "n": 2
+    },
+    {
+     "pic": "sig-detroit-deep-dish",
+     "n": 12
+    },
+    {
+     "pic": "sig-honey-walnut-shrimp",
+     "n": 2
+    },
+    {
+     "pic": "sig-beijing-beef",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "file": "food-29.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-arbys-roast-beef",
+     "n": 2
+    },
+    {
+     "pic": "sig-curly-fries",
+     "n": 10
+    },
+    {
+     "pic": "sig-beef-n-cheddar",
+     "n": 4
+    },
+    {
+     "pic": "sig-dilly-bar",
+     "n": 1
+    },
+    {
+     "pic": "sig-dipped-cone",
+     "n": 9
+    },
+    {
+     "pic": "sig-cherry-limeade",
+     "n": 4
+    },
+    {
+     "pic": "sig-corn-dog",
+     "n": 1
+    },
+    {
+     "pic": "sig-jack-tacos",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "file": "food-30.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-sourdough-jack",
+     "n": 1
+    },
+    {
+     "pic": "sig-wc-slider",
+     "n": 45
+    },
+    {
+     "pic": "sig-whataburger",
+     "n": 3
+    },
+    {
+     "pic": "sig-honey-butter-chicken-biscuit",
+     "n": 1
+    },
+    {
+     "pic": "sig-butterburger",
+     "n": 14
+    },
+    {
+     "pic": "sig-cheese-curds",
+     "n": 5
+    },
+    {
+     "pic": "sig-iced-capp",
+     "n": 6
+    },
+    {
+     "pic": "sig-cinnabon-roll",
+     "n": 8
+    }
+   ]
+  },
+  {
+   "file": "food-31.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-minibon",
+     "n": 5
+    },
+    {
+     "pic": "sig-bonbites",
+     "n": 5
+    },
+    {
+     "pic": "sig-pretzel-dog",
+     "n": 7
+    },
+    {
+     "pic": "sig-cinnamon-pretzel",
+     "n": 4
+    },
+    {
+     "pic": "sig-pretzel-nuggets",
+     "n": 8
+    },
+    {
+     "pic": "sig-tour-of-italy",
+     "n": 1
+    },
+    {
+     "pic": "sig-skillet-queso",
+     "n": 2
+    },
+    {
+     "pic": "sig-bloomin-onion",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "file": "food-32.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-cheddar-bay",
+     "n": 1
+    },
+    {
+     "pic": "sig-halal-platter",
+     "n": 8
+    },
+    {
+     "pic": "sig-mikes-way",
+     "n": 4
+    },
+    {
+     "pic": "sig-jm-cheesesteak",
+     "n": 7
+    },
+    {
+     "pic": "sig-hook-ladder",
+     "n": 2
+    },
+    {
+     "pic": "sig-bread-bowl",
+     "n": 2
+    },
+    {
+     "pic": "sig-coldstone-creation",
+     "n": 50
+    },
+    {
+     "pic": "sig-elpollo-chicken",
+     "n": 18
+    }
+   ]
+  },
+  {
+   "file": "food-33.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-cajun-filet-biscuit",
+     "n": 1
+    },
+    {
+     "pic": "sig-noodles-mac",
+     "n": 10
+    },
+    {
+     "pic": "sig-lettuce-wraps",
+     "n": 6
+    },
+    {
+     "pic": "sig-dynamite-shrimp",
+     "n": 1
+    },
+    {
+     "pic": "sig-ny-slice",
+     "n": 14
+    },
+    {
+     "pic": "sig-cfa-grilled-nuggets",
+     "n": 4
+    },
+    {
+     "pic": "sig-kfc-original",
+     "n": 5
+    },
+    {
+     "pic": "sig-chicken-littles",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "file": "food-34.png",
+   "added": "2026-12-18",
+   "cells": [
+    {
+     "pic": "sig-gnocchi-soup",
+     "n": 1
+    },
+    {
+     "pic": "sig-alice-springs",
+     "n": 3
+    },
+    {
+     "pic": "sig-honey-cruller",
+     "n": 1
+    },
+    {
+     "pic": "sig-triple-triple",
+     "n": 1
     }
    ]
   }

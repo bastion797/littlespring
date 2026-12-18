@@ -3,22 +3,23 @@
    Append-only like recipe_prompts.js: sheets already listed in food-sheets.json never move; new photo keys go on new sheets
    at the end. Run: node tools/art/food_prompts.js */
 global.window=global;const fs=require('fs'),path=require('path');process.chdir(path.join(__dirname,'../..'));
-const {FP_RULES,fpKey}=require('../../js/foodpics.js');
+const {FP_SIG,FP_RULES,fpKey}=require('../../js/foodpics.js');
 require('../../data/brands.js');
 const src=fs.readFileSync('js/takeout2.js','utf8'),T=eval(src.match(/const TKO_DISHES=(\[[\s\S]*?\]\]);/)[1]);
 const names=(window.THRIVE_FOODS4||[]).map(f=>f.n||f.name||f[0]).concat(T.map(d=>d[0]));
 const used={};for(const n of names){const k=fpKey(n);if(k)(used[k]=used[k]||[]).push(n)}
 const desc={},sec={};for(const [k,s,,d] of FP_RULES)if(d&&!desc[k]){desc[k]=d;sec[k]=s}
+const SIGI={};FP_SIG.forEach(([k,,,d],i)=>{if(!desc[k]){desc[k]=d;sec[k]='Famous menu items';SIGI[k]=i}});
 const miss=Object.keys(used).filter(k=>!desc[k]);if(miss.length)throw 'no photo description for '+miss;
-const ORDER=['Burgers and hot dogs','Chicken','Pizza and Italian','Mexican','Asian','Mediterranean','Sandwiches and wraps','Steak, BBQ and seafood','Soups and salads','Sides','Breakfast','Desserts','Coffee and tea','Drinks','Sauces and extras','Kids'];
+const ORDER=['Burgers and hot dogs','Chicken','Pizza and Italian','Mexican','Asian','Mediterranean','Sandwiches and wraps','Steak, BBQ and seafood','Soups and salads','Sides','Breakfast','Desserts','Coffee and tea','Drinks','Sauces and extras','Kids','Famous menu items'];
 const PLAN='tools/art/food-sheets.json';const old=fs.existsSync(PLAN)?JSON.parse(fs.readFileSync(PLAN,'utf8')).sheets:[];
 const placed=new Set(old.flatMap(s=>s.cells.map(c=>c.pic)));
-const fresh=Object.keys(used).filter(k=>!placed.has(k)).sort((a,b)=>ORDER.indexOf(sec[a])-ORDER.indexOf(sec[b])||used[b].length-used[a].length);
+const fresh=Object.keys(used).filter(k=>!placed.has(k)).sort((a,b)=>ORDER.indexOf(sec[a])-ORDER.indexOf(sec[b])||(SIGI[a]!=null?SIGI[a]-SIGI[b]:used[b].length-used[a].length));
 const sheets=old.map(s=>({file:s.file,added:s.added,cells:s.cells.map(c=>c.pic)})),firstNew=sheets.length;
 const today=new Date().toISOString().slice(0,10);
 for(let i=0;i<fresh.length;i+=8)sheets.push({file:'food-'+String(sheets.length+1).padStart(2,'0')+'.png',added:old.length?today:undefined,cells:fresh.slice(i,i+8)});
 const STYLE=n=>(n===1?'One image of a single square food photo,':n===8?'One image made of 8 separate square food photos in a 4 by 2 grid,':n<=4?`One image made of ${n} separate square food photo${n>1?'s':''} side by side in one row,`:`One image made of ${n} separate square food photos in a 4 by 2 grid (leave the last ${8-n} spot${8-n>1?'s':''} plain white),`)+' with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one typical restaurant or takeout food, ready to eat: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels.';
-const prompt=s=>`${STYLE(s.cells.length)} Foods in order, top row left to right, then the bottom row: ${s.cells.map((k,j)=>`${j+1}) ${desc[k]}`).join('; ')}.`;
+const prompt=s=>`${STYLE(s.cells.length)} Foods in order, ${s.cells.length>4?"top row left to right, then the bottom row":"left to right"}: ${s.cells.map((k,j)=>`${j+1}) ${desc[k]}`).join('; ')}.`;
 const total=names.length;
 let md=`# Littlespring art pack 20: eating-out food photos
 
