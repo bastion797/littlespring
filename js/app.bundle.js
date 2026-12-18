@@ -1732,6 +1732,15 @@ if(typeof module!=='undefined')module.exports={FP_SIG,FP_RULES,fpKey,fpGen,fpCle
 
 ;
 
+/* ---- js/photoview.js ---- */
+// 15.13 tap a dish photo (recipe page, "What should I eat?") to see the whole picture, not the cropped banner
+function pvOpen(src){pvClose();const o=document.createElement('div');o.id='pview';o.setAttribute('role','dialog');o.setAttribute('aria-label','Photo');
+ o.innerHTML=`<img src="${esc(src)}" alt=""><button class="pvx" type="button" aria-label="Close">✕</button>`;o.addEventListener('click',pvClose);document.body.appendChild(o);o.querySelector('.pvx').focus()}
+function pvClose(){const o=document.getElementById('pview');if(o){o.remove();return true}return false}
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('img.rxhero,img.pkpic');if(!i||i.closest('#pview'))return;e.preventDefault();e.stopPropagation();pvOpen(i.getAttribute('src'))},true);
+
+;
+
 /* ---- js/wellbeing.js ---- */
 /* Littlespring · Goal date, eating out, fasting, photos, reminders, meditation, treats, gratitude, grocery. Loaded in order by index.html; all files share one global scope. */
 /* ---------- v4.2: goal date, eating out, fasting, photos, reminders ---------- */
@@ -5223,6 +5232,7 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
 /* ---------- Back (phone button, or Esc on a computer): close whatever is open inside the tab first ---------- */
 var INNER_CLOSE=['[data-act=fecancel]','[data-act=fdx]','[data-act=mpickx]','[data-act=mback]','[data-act=rcancel]','[data-act=cancelswap]','[data-act=syclose]','[data-act=pulsex]','[data-act=ecx]','[data-act=mdx]','[data-act=exclose]','[data-act=finclose]','[data-act=sumx]'];
 function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&&getComputedStyle(el).position==='fixed'&&!el.hidden&&getComputedStyle(el).display!=='none');
+ if(typeof pvClose==='function'&&pvClose())return true;
  if(document.getElementById('gscoach')){gsClear();return true}
  if(typeof EXON!=='undefined'&&EXON){explainStop();return true}
  const qa=document.getElementById('qa');if(qa&&!qa.hidden){if(typeof qaMode!=='undefined'&&qaMode!=='menu'&&qaFromMenu){qaMode='menu';qaFood=null;qaRender()}else qaClose();return true}
@@ -5253,6 +5263,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.14','2026-12-18','Tap a dish photo to see all of it',['On a recipe, and in What should I eat?, tap the photo to see the whole picture. Tap again or press Back to close it.']],
  ['15.13','2026-12-18','Tidier amount editor',['When you change how much of a food you ate, the words next to the + and − buttons no longer get squeezed into a thin column']],
  ['15.12','2026-12-18','Food photos for eating out',['Restaurant and takeout foods now show a photo, in Eating out, food search, your food log and What should I eat?']],
  ['15.11','2026-12-18','Timings on every recipe step',['Every cooking step in Dewey’s meal-plan recipes now shows its heat and time, like the last toss of a stir-fry, adding shrimp to a soup or warming the pasta with its sauce.','Steps that go in the fridge show how long, like chilling a cake 4 hours.']],
@@ -6126,7 +6137,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.13',APP_NOTE='Tidier amount editor';
+var APP_VER='15.14',APP_NOTE='Tap a dish photo to see all of it';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

@@ -116,6 +116,7 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
 /* ---------- Back (phone button, or Esc on a computer): close whatever is open inside the tab first ---------- */
 const INNER_CLOSE=['[data-act=fecancel]','[data-act=fdx]','[data-act=mpickx]','[data-act=mback]','[data-act=rcancel]','[data-act=cancelswap]','[data-act=syclose]','[data-act=pulsex]','[data-act=ecx]','[data-act=mdx]','[data-act=exclose]','[data-act=finclose]','[data-act=sumx]'];
 function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&&getComputedStyle(el).position==='fixed'&&!el.hidden&&getComputedStyle(el).display!=='none');
+ if(typeof pvClose==='function'&&pvClose())return true;
  if(document.getElementById('gscoach')){gsClear();return true}
  if(typeof EXON!=='undefined'&&EXON){explainStop();return true}
  const qa=document.getElementById('qa');if(qa&&!qa.hidden){if(typeof qaMode!=='undefined'&&qaMode!=='menu'&&qaFromMenu){qaMode='menu';qaFood=null;qaRender()}else qaClose();return true}

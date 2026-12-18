@@ -1679,6 +1679,10 @@ ul.ing .ingcv:hover{color:var(--acc)}ul.ing .ingcv:focus-visible{outline:2px sol
 .rxthumb.sm{width:60px;height:60px;border-radius:12px}
 .fpthumb{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--bg);margin-right:10px}
 .frow .fpthumb{width:36px;height:36px;margin:0;border-radius:8px}
+.rxhero,.pkpic{cursor:zoom-in}
+#pview{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#pview img{width:min(94vw,82vh,640px);height:auto;aspect-ratio:1;border-radius:14px;object-fit:contain}
+#pview .pvx{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px}
 .pkpic{display:block;width:160px;height:160px;margin:8px auto 4px;border-radius:18px;object-fit:cover;background:var(--bg)}
 .rxhero{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:240px;margin:0 auto 10px;border-radius:18px;object-fit:cover;background:var(--bg)}
 /* 15.13: amount editor: the + / − box keeps its own size so the unit or “× the amount you logged” gets the rest of the row */

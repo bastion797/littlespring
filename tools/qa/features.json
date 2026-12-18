@@ -789,7 +789,8 @@
         {
             "name": "Photos of restaurant and takeout foods",
             "files": [
-                "js/foodpics.js"
+                "js/foodpics.js",
+                "js/photoview.js"
             ],
             "help": [
                 "Photos of restaurant and takeout foods"
