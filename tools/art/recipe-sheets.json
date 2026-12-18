@@ -6,6 +6,7 @@
  "sheets": [
   {
    "file": "recipes-01.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "greek-yogurt-bowl",
@@ -59,6 +60,7 @@
   },
   {
    "file": "recipes-02.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "avocado-egg-toast",
@@ -112,6 +114,7 @@
   },
   {
    "file": "recipes-03.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "apple-cinnamon-oatmeal",
@@ -165,6 +168,7 @@
   },
   {
    "file": "recipes-04.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "almond-flour-pancakes",
@@ -218,6 +222,7 @@
   },
   {
    "file": "recipes-05.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "peanut-butter-oatmeal",
@@ -271,6 +276,7 @@
   },
   {
    "file": "recipes-06.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "classic-french-toast",
@@ -389,6 +395,7 @@
   },
   {
    "file": "recipes-07.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "g-smoothie-pbbanana",
@@ -466,6 +473,7 @@
   },
   {
    "file": "recipes-08.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "g-egg-omelet",
@@ -552,6 +560,7 @@
   },
   {
    "file": "recipes-09.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "g-toast-hummuscuke",
@@ -605,6 +614,7 @@
   },
   {
    "file": "recipes-10.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "g-parfait-tropical",
@@ -658,6 +668,7 @@
   },
   {
    "file": "recipes-11.png",
+   "meal": "b",
    "cells": [
     {
      "pic": "g-comfort-breakfast",
@@ -669,6 +680,7 @@
   },
   {
    "file": "recipes-12.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "chicken-quinoa-bowls",
@@ -722,6 +734,7 @@
   },
   {
    "file": "recipes-13.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "med-tuna-white-bean-salad",
@@ -775,6 +788,7 @@
   },
   {
    "file": "recipes-14.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "chicken-pesto-pasta-salad",
@@ -828,6 +842,7 @@
   },
   {
    "file": "recipes-15.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "tuna-avocado-salad",
@@ -881,6 +896,7 @@
   },
   {
    "file": "recipes-16.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "tomato-basil-soup",
@@ -934,6 +950,7 @@
   },
   {
    "file": "recipes-17.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "philly-cheesesteak",
@@ -1004,6 +1021,7 @@
   },
   {
    "file": "recipes-18.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "g-bowl-peanut",
@@ -1122,6 +1140,7 @@
   },
   {
    "file": "recipes-19.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "g-salad-southwest",
@@ -1232,6 +1251,7 @@
   },
   {
    "file": "recipes-20.png",
+   "meal": "l",
    "cells": [
     {
      "pic": "g-wrap-lettuce",
@@ -1260,6 +1280,7 @@
   },
   {
    "file": "recipes-21.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "sheet-pan-salmon",
@@ -1313,6 +1334,7 @@
   },
   {
    "file": "recipes-22.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "greek-chicken-bowls",
@@ -1366,6 +1388,7 @@
   },
   {
    "file": "recipes-23.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "pork-tenderloin-apples",
@@ -1419,6 +1442,7 @@
   },
   {
    "file": "recipes-24.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "tofu-stir-fry",
@@ -1472,6 +1496,7 @@
   },
   {
    "file": "recipes-25.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "steak-chimichurri",
@@ -1525,6 +1550,7 @@
   },
   {
    "file": "recipes-26.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "sausage-peppers-skillet",
@@ -1578,6 +1604,7 @@
   },
   {
    "file": "recipes-27.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "taco-lettuce-wraps",
@@ -1631,6 +1658,7 @@
   },
   {
    "file": "recipes-28.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "shrimp-scampi-zoodles",
@@ -1684,6 +1712,7 @@
   },
   {
    "file": "recipes-29.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "cauliflower-mac-cheese",
@@ -1737,6 +1766,7 @@
   },
   {
    "file": "recipes-30.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "greek-turkey-burgers",
@@ -1790,6 +1820,7 @@
   },
   {
    "file": "recipes-31.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "spaghetti-carbonara",
@@ -1843,6 +1874,7 @@
   },
   {
    "file": "recipes-32.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "unstuffed-cabbage-turkey-skillet",
@@ -1937,6 +1969,7 @@
   },
   {
    "file": "recipes-33.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-bowl-lemonherb",
@@ -2065,6 +2098,7 @@
   },
   {
    "file": "recipes-34.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-taco-kimchi",
@@ -2166,6 +2200,7 @@
   },
   {
    "file": "recipes-35.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-pasta-puttanesca",
@@ -2266,6 +2301,7 @@
   },
   {
    "file": "recipes-36.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-sheet-zucchini",
@@ -2373,6 +2409,7 @@
   },
   {
    "file": "recipes-37.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-stir-gingerscallion",
@@ -2467,6 +2504,7 @@
   },
   {
    "file": "recipes-38.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-soup-lemonorzo",
@@ -2527,6 +2565,7 @@
   },
   {
    "file": "recipes-39.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-pizza-meatlovers",
@@ -2580,6 +2619,7 @@
   },
   {
    "file": "recipes-40.png",
+   "meal": "d",
    "cells": [
     {
      "pic": "g-comfort-fried",
@@ -2627,6 +2667,7 @@
   },
   {
    "file": "recipes-41.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "apple-peanut-butter",
@@ -2680,6 +2721,7 @@
   },
   {
    "file": "recipes-42.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "energy-bites",
@@ -2733,6 +2775,7 @@
   },
   {
    "file": "recipes-43.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "mixed-nuts",
@@ -2786,6 +2829,7 @@
   },
   {
    "file": "recipes-44.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "apple-nachos",
@@ -2839,6 +2883,7 @@
   },
   {
    "file": "recipes-45.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "chocolate-chip-cookies",
@@ -2892,6 +2937,7 @@
   },
   {
    "file": "recipes-46.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "loaded-potato-skins",
@@ -2945,6 +2991,7 @@
   },
   {
    "file": "recipes-47.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-bites-pbj",
@@ -2998,6 +3045,7 @@
   },
   {
    "file": "recipes-48.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-hummus-sundried",
@@ -3051,6 +3099,7 @@
   },
   {
    "file": "recipes-49.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-snack-pear",
@@ -3104,6 +3153,7 @@
   },
   {
    "file": "recipes-50.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-snack-roasted",
@@ -3157,6 +3207,7 @@
   },
   {
    "file": "recipes-51.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-cookie-sugar",
@@ -3210,6 +3261,7 @@
   },
   {
    "file": "recipes-52.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-muffin-pumpkin",
@@ -3263,6 +3315,7 @@
   },
   {
    "file": "recipes-53.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-shake-caramel",
@@ -3316,6 +3369,7 @@
   },
   {
    "file": "recipes-54.png",
+   "meal": "s",
    "cells": [
     {
      "pic": "g-dessert-strawberry",
@@ -3357,6 +3411,7 @@
   },
   {
    "file": "recipes-55.png",
+   "meal": "x",
    "cells": [
     {
      "pic": "g-parfait-berry-chia",
@@ -3410,6 +3465,7 @@
   },
   {
    "file": "recipes-56.png",
+   "meal": "x",
    "cells": [
     {
      "pic": "g-comfort-chicken-pot-pie",
