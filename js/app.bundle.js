@@ -5263,6 +5263,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.15','2026-12-18','Famous menu items get their own photo',['About 100 well-known items, like the Big Mac, Whopper, Crunchwrap and Frosty, now show their own photo.']],
  ['15.14','2026-12-18','Tap a dish photo to see all of it',['On a recipe, and in What should I eat?, tap the photo to see the whole picture. Tap again or press Back to close it.']],
  ['15.13','2026-12-18','Tidier amount editor',['When you change how much of a food you ate, the words next to the + and − buttons no longer get squeezed into a thin column']],
  ['15.12','2026-12-18','Food photos for eating out',['Restaurant and takeout foods now show a photo, in Eating out, food search, your food log and What should I eat?']],
@@ -6137,7 +6138,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.14',APP_NOTE='Tap a dish photo to see all of it';
+var APP_VER='15.15',APP_NOTE='Famous menu items get their own photo';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
