@@ -5253,6 +5253,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.13','2026-12-18','Tidier amount editor',['When you change how much of a food you ate, the words next to the + and − buttons no longer get squeezed into a thin column']],
  ['15.12','2026-12-18','Food photos for eating out',['Restaurant and takeout foods now show a photo, in Eating out, food search, your food log and What should I eat?']],
  ['15.11','2026-12-18','Timings on every recipe step',['Every cooking step in Dewey’s meal-plan recipes now shows its heat and time, like the last toss of a stir-fry, adding shrimp to a soup or warming the pasta with its sauce.','Steps that go in the fridge show how long, like chilling a cake 4 hours.']],
  ['15.10','2026-12-18','Recipe photos',['Recipes now show a photo of the finished dish, on the recipe list, the recipe page and when you share a recipe.']],
@@ -6125,7 +6126,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.12',APP_NOTE='Food photos for eating out';
+var APP_VER='15.13',APP_NOTE='Tidier amount editor';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

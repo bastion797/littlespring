@@ -907,6 +907,8 @@ def timing(R, browser, base):
     fid = ev("(()=>{const f=st.food.find(x=>x.d===today());fdOpen[f.ml]=true;render();return f.id})()")
     ev(f"document.querySelector(\"[data-act=fedit][data-id='{fid}']\").click()"); pg.wait_for_timeout(250)
     R.check('a food’s details have a “Time eaten” box', ev("!!document.querySelector('#feat')"))
+    R.check('Fixed bugs stay fixed: the amount editor’s “× the amount you logged” sits beside the + / − box without being squeezed to one word a line or running off the card (15.13)', ev(
+        "(()=>{const b=document.querySelector('.fedbox'),l=b&&b.querySelector('.row .lab'),s=b&&b.querySelector('.uxstp');if(!l||!s)return 0;const B=b.getBoundingClientRect(),L=l.getBoundingClientRect(),lh=parseFloat(getComputedStyle(l).lineHeight)||20;return L.right<=B.right+1&&L.width>=90&&L.height<=lh*2.2})()"))
     pg.evaluate("document.querySelector('#feat').scrollIntoView({block:'center'})"); pg.screenshot(path=str(OUT / 'timing-food.png'))
     ev("document.querySelector('#feat').value='07:15'"); ev("document.querySelector('[data-act=fesave]').click()"); pg.wait_for_timeout(200)
     R.check('…and saving it keeps that time', ev(f"st.food.find(f=>f.id==='{fid}').at") == '07:15')
