@@ -13,11 +13,18 @@ function ckTime(t){if(!t)return'';t=String(t);
  if(P[0]<1&&!P[1])return ckNum(P[0])+(side?' per side':'');
  if(P[0]>=90&&!P[1])return(Math.round(P[0]/6)/10)+' h';
  return(P[1]?P[0]+'–'+P[1]:P[0])+' min'+(side?' per side':'')}
-const CK_HEAT={h:'High heat',mh:'Medium-high heat',m:'Medium heat',ml:'Medium-low heat',l:'Low heat',broil:'Broiler',grill:'Grill, medium-high',mw:'Microwave',steam:'Steamer',sc:'Slow cooker',pc:'Pressure cooker, high',off:'Off the heat',toast:'Toaster',waffle:'Waffle iron',no:''};
+const CK_HEAT={h:'High heat',mh:'Medium-high heat',m:'Medium heat',ml:'Medium-low heat',l:'Low heat',broil:'Broiler',grill:'Grill, medium-high',mw:'Microwave',steam:'Steamer',sc:'Slow cooker',pc:'Pressure cooker, high',off:'Off the heat',toast:'Toaster',fridge:'Fridge',waffle:'Waffle iron',no:''};
+// 15.11: steps the meal-plan recipe generator writes in many versions (one per protein, pasta or soup), matched by pattern
+const CK_RULES=[[/^Return the .+, add the sauce and toss 1 to 2 minutes/,['mh','1-2']],[/^Toss the .+ with the sauce, loosening with pasta water/,['l','1-2']],
+ [/^Add the .+ with the broth\.$/,['ml',0]],[/^Add the .+ in the last (\d+) minutes/,m=>['ml',m[1]]],[/^Add the filling to one half, fold/,['ml','1']],
+ [/^Add the pork, vegetables, soy sauce and eggs and toss/,['h','2-3']],[/^Build on toasted buns/,['m','1-2']],
+ [/^Roll into \d+ balls and chill (\d+) minutes/,m=>['fridge',m[1]]],[/^Chill (\d+) hours/,m=>['fridge',String(m[1]*60)]],[/^Stir in the chocolate and chill/,['fridge','120']],
+ [/^Add the .+ for \d+ minutes?\b/,(m,s)=>['m',String([...s.matchAll(/for (\d+) minutes?/g)].reduce((a,x)=>a+ +x[1],0))]],[/in the last minute\./,['m','1']],[/\bchill (\d+) minutes/i,m=>['fridge',m[1]]]];
+function ckRule(s){for(const [re,v] of CK_RULES){const m=re.exec(s);if(m)return typeof v==='function'?v(m,s):v}return null}
 // [heat words, time words] for one step of a built-in recipe, or null
 // "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
 function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];
- if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)return null;const [c,t,f]=e;
+ if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)e=ckRule(s);if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}
 const CK_ICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-4-3-6 0 4-4 7-4 12a7 7 0 0 0 7 7z"/></svg>';

@@ -2785,6 +2785,11 @@ def recipe_share_cook(R, browser, base):
     R.check('°C setting shows Celsius (74°C)', '74°C' in c and '°F' not in c, c[:200])
     none = pg.evaluate("(()=>{mealRecipe='greek-yogurt-bowl';render();return document.querySelectorAll('#mealc .ck,#mealc .cksafe').length})()")
     R.check('no-cook recipes have no labels', none == 0, none)
+    gen = pg.evaluate(r"""loadAllRecipes().then(()=>{const re=/\b(cook|bake|roast|simmer|boil|fry|fried|sear|melt|toast|toasted|broil|grill|steam|brown|char|chill|minutes?|hours?)\b/i;
+      const G=allRecipes().filter(r=>/^g-/.test(r.id)),miss=[];G.forEach(r=>r.steps.forEach(s=>{if(re.test(s.replace(/Keeps .*$|Freezes well\.?/,''))&&!ckStep(r,s))miss.push(r.id+': '+s)}));return [G.length,miss.slice(0,5),miss.length]})""")
+    R.check('every cooking step of the meal-plan generated recipes has heat or time (15.11)', gen[0] > 700 and gen[2] == 0, gen)
+    ex = pg.evaluate("(()=>{const r=allRecipes().find(r=>r.id==='g-stir-garlic-chicken');const s=r.steps.find(s=>/^Return the/.test(s));const d=allRecipes().find(r=>r.id==='g-dessert-tres-leches');return [ckStep(r,s),ckStep(d,d.steps.find(s=>/^Chill/.test(s)))]})()")
+    R.check('generated stir-fry and chill steps get labels', ex[0] == ['Medium-high heat', '1–2 min'] and ex[1] == ['Fridge', '4 h'], ex)
     R.sec('Share a recipe')
     pg.evaluate("mealRecipe='chicken-quinoa-bowls';render()")
     pg.click('[data-act=rshare]'); pg.wait_for_timeout(500)
