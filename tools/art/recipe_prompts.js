@@ -1,0 +1,40 @@
+// Writes brand/littlespring-art-pack-19.md (ChatGPT prompts for recipe pictures, 8 dishes per sheet) and
+// tools/art/recipe-sheets.json (which recipe goes in which cell). Recipes made from one template (g-bowl-teriyaki-*) share a picture.
+// Run: node tools/art/recipe_prompts.js
+const fs=require('fs');global.window={};
+require('../../data/recipes.js');require('../../data/recipes2.js');require('./recipe_dish.js');
+const RX=window.THRIVE_RX;
+const {families}=require('./recipe_fam.js');const FAM=families(RX,window.rxPicDish);
+const clean=n=>String(n).toLowerCase().replace(/\(.*?\)/g,'').replace(/\b(\d+% lean|\d+\/\d+|boneless|skinless|low-sodium|low-fat|nonfat|light|lighter|extra-firm|raw|peeled|precooked|cooked|medium|large|small|whole-wheat|whole-grain|high-fiber|plain|unsweetened|frozen|fresh|dry|shredded|chopped|diced|sliced|crumbled|grated|baby|mini|ripe|fillets?)\b/g,'').replace(/,.*$/,'').replace(/\s+/g,' ').trim();
+const VIS=/chicken|turkey|beef|steak|pork|salmon|cod|tilapia|shrimp|tuna|tofu|tempeh|egg|bean|chickpea|lentil|rice|quinoa|farro|noodle|pasta|spaghetti|penne|orzo|rotini|fusilli|farfalle|rigatoni|linguine|tortilla|bread|toast|bagel|pita|oat|yogurt|cottage|feta|cheese|mozzarella|parmesan|avocado|tomato|spinach|kale|lettuce|romaine|greens|arugula|broccoli|cauliflower|carrot|cucumber|pepper|onion|corn|zucchini|mushroom|sweet potato|potato|squash|asparagus|green bean|peas|edamame|cabbage|slaw|bok choy|berr|strawberr|blueberr|raspberr|banana|apple|mango|pineapple|peach|pear|cherr|lemon|lime|almond|walnut|pecan|peanut|cashew|granola|chia|sesame|cilantro|basil|parsley|hummus|salsa|pesto|olive|kimchi|chocolate|cinnamon|honey|bacon|sausage|ham|croutons/;
+const HOW={bowl:'in a round bowl',soup:'in a soup bowl, a little steam',glass:'in a tall glass with a straw',jar:'in a glass jar',pan:'in a skillet',tray:'on a sheet pan or in a baking dish',taco:'tacos on a small plate',wrap:'cut in half on a plate, showing the filling',burger:'on a small plate',sandwich:'cut in half on a plate',toast:'on a small plate',stack:'a stack on a plate',muffin:'two or three on a small plate',cookie:'a few on a small plate',pie:'a slice or loaf on a small plate',pizza:'whole pizza, top view, one slice pulled out',pasta:'in a shallow pasta bowl',snack:'on a small plate',scoop:'scoops in a small bowl',plate:'on a plate'};
+function desc(x){const name=x[1],ing=x[8].split(';').map(s=>clean(s.split('|')[1]||'')).filter(Boolean);
+ const nm=name.toLowerCase();const seen=new Set();const extra=[];
+ for(const i of ing){if(/salt and pepper|black pepper|cracked pepper|pepper flakes/.test(i)||/egg white/.test(i)&&[...seen].some(w=>/eggs?$/.test(w))||!VIS.test(i)||/oil|sauce|seasoning|powder|broth|juice|vinegar|stock|spray|flour|extract|paste|syrup|zest/.test(i))continue;const w=i.split(' ').slice(-1)[0];if(nm.includes(w)||seen.has(w))continue;seen.add(w);extra.push(i);if(extra.length>=4)break}
+ const d=window.rxPicDish({id:x[0],name,meal:x[2],ing:x[8].split(';').map(s=>({n:s.split('|')[1]||''}))});
+ return `${name.replace(/^Lighter /,'').replace(/\blighter\b/i,'')}${extra.length?', with '+extra.join(', '):''}, ${HOW[d]||'on a plate'}`}
+const MEAL={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks and sweets',x:'A few extra dishes'};
+const items=[...FAM.entries()].map(([f,v])=>({key:f,ids:v.ids,meal:v.first[2],d:desc(v.first),n:v.first[1],count:v.ids.length}));
+const sheets=[];['b','l','d','s'].forEach(m=>{const I=items.filter(i=>i.meal===m);for(let k=0;k<I.length;k+=8)sheets.push({meal:m,items:I.slice(k,k+8)})});
+// recipes that couldn't share their template's photo (a different kind of dish) get sheets of their own at the end, so sheets 1–54 never move
+{const byId=Object.fromEntries(RX.map(x=>[x[0],x]));const X=[...FAM.values()].flatMap(v=>v.left).map(id=>({key:id,ids:[id],meal:'x',d:desc(byId[id]),n:byId[id][1],count:1}));for(let k=0;k<X.length;k+=8)sheets.push({meal:'x',items:X.slice(k,k+8)})}
+const STYLE='One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one finished home-cooked dish, ready to eat: true-to-life colors and textures, soft natural daylight, shot from slightly above, the dish centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table with a plain light napkin at most. Serve each dish the way the list says, in plain white or neutral dishes. No people, no hands, no text, no labels, no logos, no extra dishes in the frame. 1536 × 1024 pixels.';
+let md=`# Littlespring art pack 19: recipe photos
+
+Every recipe in Eat › Recipes gets a realistic photo of the finished dish. **${sheets.length} sheets of 8 dishes** cover all ${RX.length} recipes: recipes that only swap the protein (like the teriyaki bowls with chicken, tofu or salmon) share one picture. The app shows each picture as soon as its sheet is in place, so you can do a few sheets at a time, in any order.
+
+## How to do it
+1. Open a new ChatGPT chat.
+2. Copy one sheet's prompt (the grey box) and send it. Keep using the same chat so the look stays the same.
+3. If a dish looks wrong, ask ChatGPT to redo just that one, in the same spot.
+4. Save each picture with its sheet name, like **recipes-01.png**.
+5. When you have a few, send them to me here (attach them in the thread, or zip them). I cut out each photo and put it in the app.
+
+**The look is already described inside every prompt**, so you only copy one box per sheet.
+
+`;
+let cur='';sheets.forEach((s,i)=>{const no=String(i+1).padStart(2,'0');if(s.meal!==cur){cur=s.meal;md+=`## ${MEAL[cur]}\n\n`}
+ md+=`### Sheet ${i+1} · save as recipes-${no}.png\n\n\`\`\`\n${STYLE} Dishes in order, top row left to right, then the bottom row: ${s.items.map((it,k)=>`${k+1}) ${it.d}`).join('; ')}.\n\`\`\`\n\n`});
+fs.writeFileSync('brand/littlespring-art-pack-19.md',md);
+fs.writeFileSync('tools/art/recipe-sheets.json',JSON.stringify({grid:[4,2],sheets:sheets.map((s,i)=>({file:'recipes-'+String(i+1).padStart(2,'0')+'.png',cells:s.items.map(it=>({pic:it.key,ids:it.ids}))}))},null,1)+'\n');
+console.log(sheets.length,'sheets',sheets.reduce((a,s)=>a+s.items.length,0),'pictures');

@@ -53,7 +53,8 @@ async function show(){const m=/^#r=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)r
  const facts=[o.t?(+o.t|0)+' min':'',o.k?(+o.k|0)+' kcal':'',o.p?(+o.p|0)+' '+T.prot:''].filter(Boolean).join(' · ');
  const tags=A(o.g).map(g=>g==='vegan'?T.vegan:g==='vegetarian'?T.veg:'').filter(Boolean);
  document.title=o.n+' · Littlespring';
- $('#rx').innerHTML=`<h1>${esc(o.n)}</h1><p class="facts">${esc(facts)}${facts?' '+esc(T.per)+' · ':''}${esc(T.serv[n===1?0:1].replace('{n}',n))}</p>
+ const pk=o.id&&window.RX_PICS&&window.RX_PICS[o.id];
+ $('#rx').innerHTML=`${pk?`<img class="rxpic" src="img/rx/${esc(pk)}.webp" alt="" width="320" height="320">`:''}<h1>${esc(o.n)}</h1><p class="facts">${esc(facts)}${facts?' '+esc(T.per)+' · ':''}${esc(T.serv[n===1?0:1].replace('{n}',n))}</p>
  ${tags.length?`<div>${tags.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`:''}
  <div class="acts"><a class="btn" id="save" href="./#rx=${m[1]}">${esc(T.save)}</a><button class="btn btn2" id="copy">${esc(T.copy)}</button><button class="btn btn2" id="print">${esc(T.print)}</button></div>
  <section><h2>${esc(T.ing)}</h2><ul>${A(o.i).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>

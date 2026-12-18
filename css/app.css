@@ -1671,3 +1671,10 @@ ul.ing .ingcv:hover{color:var(--acc)}ul.ing .ingcv:focus-visible{outline:2px sol
 .uc-t{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .uc-t b{font-size:18px}.uc-t small{color:var(--mut);font-size:12px;line-height:1.2}.uc-note{margin:10px 2px 0}
 @media (min-width:1000px){#ucsheet{align-items:center}#ucsheet .box{border-radius:20px}}
+
+/* 15.10 recipe photos (img/rx, made by tools/art/build_recipe_photos.py) */
+.rcard.hp{display:flex;gap:12px;align-items:center}
+.rcard .rcb{display:block;min-width:0;flex:1}
+.rxthumb{flex:none;width:76px;height:76px;border-radius:14px;object-fit:cover;background:var(--bg)}
+.rxthumb.sm{width:60px;height:60px;border-radius:12px}
+.rxhero{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:240px;margin:0 auto 10px;border-radius:18px;object-fit:cover;background:var(--bg)}

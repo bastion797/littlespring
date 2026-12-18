@@ -67,9 +67,11 @@ async function rshCard(o){const W=1080,H=1350,cv=document.createElement('canvas'
  x.fillStyle='#FFFBF6';x.fillRect(0,0,W,H);x.fillStyle='#D2461C';x.fillRect(0,0,W,120);
  const logo=await rshImg('logo-64.png'),sprig=await rshImg('img/art/anim-cheer-poster.webp');
  if(logo)x.drawImage(logo,60,28,64,64);x.fillStyle='#fff';x.font='700 44px '+F;x.textBaseline='middle';x.fillText('Littlespring',logo?140:60,62);
- x.textBaseline='alphabetic';let y=210;x.fillStyle='#2A1E17';x.font='800 70px '+F;const TL=rshWrap(x,o.n,W-120).slice(0,3);TL.forEach(l=>{x.fillText(l,60,y);y+=82});
- x.fillStyle='#7A675B';x.font='500 36px '+F;rshWrap(x,rshFacts(o),W-120).slice(0,2).forEach(l=>{x.fillText(l,60,y);y+=46});
- x.fillText(rshMakes(o.s),60,y);y+=74;
+ x.textBaseline='alphabetic';let y=210;const ph=o.id&&rxPhoto({id:o.id})?await rshImg(rxPhoto({id:o.id})):null,PW=ph?300:0,TW=W-120-(PW?PW+24:0); // 15.10 the dish photo, top right
+ if(ph){x.save();x.beginPath();if(x.roundRect)x.roundRect(W-60-PW,150,PW,PW,28);else x.rect(W-60-PW,150,PW,PW);x.clip();x.drawImage(ph,W-60-PW,150,PW,PW);x.restore()}
+ x.fillStyle='#2A1E17';x.font='800 70px '+F;const TL=rshWrap(x,o.n,TW).slice(0,3);TL.forEach(l=>{x.fillText(l,60,y);y+=82});
+ x.fillStyle='#7A675B';x.font='500 36px '+F;rshWrap(x,rshFacts(o),TW).slice(0,2).forEach(l=>{x.fillText(l,60,y);y+=46});
+ x.fillText(rshMakes(o.s),60,y);y+=74;if(ph)y=Math.max(y,150+PW+70);
  x.fillStyle='#D2461C';x.font='700 40px '+F;x.fillText(t('Ingredients'),60,y);y+=58;
  x.fillStyle='#2A1E17';x.font='400 34px '+F;const maxY=H-200;let shown=0;
  for(const it of o.i){const L=rshWrap(x,it,W-170);if(y+L.length*44>maxY)break;x.fillStyle='#D2461C';x.beginPath();x.arc(74,y-11,7,0,7);x.fill();x.fillStyle='#2A1E17';L.forEach(l=>{x.fillText(l,98,y);y+=44});y+=6;shown++}

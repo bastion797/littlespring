@@ -2873,3 +2873,36 @@ def recipe_units(R, browser, base):
     pg.evaluate("delete st.settings.recUnits;delete st.settings.lang;save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+def recipe_photos(R, browser, base):
+    """15.10: recipe photos (img/rx, from ChatGPT sheets cut by tools/art/build_recipe_photos.py) on cards, the recipe page, the share picture and the shared recipe page."""
+    R.sec('Recipe photos (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    m = pg.evaluate("(()=>{const M=window.RX_PICS||{};return [Object.keys(M).length,M['greek-yogurt-bowl'],M['g-bowl-teriyaki-tofu']===M['g-bowl-teriyaki-chicken']]})()")
+    R.check('recipes know their photo; recipes that only swap the protein share one', m[0] > 100 and m[1] == 'greek-yogurt-bowl' and m[2], m)
+    show(pg, "go('meals');mealMode='recipes';mealRecipe=null;recFilter='All';recQ=''", 900)
+    th = pg.evaluate("(()=>{const L=[...document.querySelectorAll('#reclist .rcard')].slice(0,3);return L.map(c=>{const i=c.querySelector('.rxthumb');return i?[i.complete&&i.naturalWidth>0,i.getAttribute('loading')]:null})})()")
+    R.check('recipe cards show the photo (loaded only when scrolled to)', th and all(x and x[0] and x[1] == 'lazy' for x in th), th)
+    clean(pg); pg.screenshot(path=str(OUT / 'recipe-photos-list.png'))
+    show(pg, "mealRecipe='chicken-quinoa-bowls';recServ=null", 700)
+    hero = pg.evaluate("(()=>{const i=document.querySelector('#mealc .rxhero');return i?[i.complete&&i.naturalWidth>0,Math.round(i.getBoundingClientRect().width)]:null})()")
+    R.check('the recipe page shows a big photo at the top', hero and hero[0] and hero[1] >= 250, hero)
+    clean(pg); pg.screenshot(path=str(OUT / 'recipe-photos-page.png'))
+    pg.evaluate("st.recipes.push({id:'my-ph',custom:true,name:'My soup',meal:'d',serv:2,mins:15,k:300,p:30,tags:[],ing:['1 cup broth'].map(parseLine),steps:['Cook it.']});save();mealRecipe='my-ph';render()")
+    R.check('my own recipes simply have no photo (no broken image)', pg.evaluate("!document.querySelector('#mealc .rxhero')"))
+    pg.evaluate("mealRecipe='chicken-quinoa-bowls';render()")
+    pg.click('[data-act=rshare]'); pg.wait_for_timeout(500)
+    card = pg.evaluate("rshCard(rshCur.o).then(c=>{const d=c.getContext('2d').getImageData(c.width-210,300,1,1).data;return [d[0],d[1],d[2]]})")
+    R.check('the share picture has the dish photo on it', card != [255, 251, 246], card)
+    frag = pg.evaluate("rshCur.link").split('#', 1)[1]
+    pg.evaluate("rshClose()")
+    p2 = ctx.new_page(); e2 = []
+    p2.on('pageerror', lambda e: e2.append(str(e)))
+    p2.goto(base.rstrip('/') + '/recipe.html#' + frag); p2.wait_for_timeout(900)
+    R.check('the shared recipe page shows the photo', p2.evaluate("(()=>{const i=document.querySelector('#rx .rxpic');return !!(i&&i.complete&&i.naturalWidth>0)})()"))
+    p2.screenshot(path=str(OUT / 'recipe-photos-shared.png'))
+    R.check('the recipe page has no errors', not e2, e2[:3])
+    p2.close()
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()

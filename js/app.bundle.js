@@ -1060,6 +1060,8 @@ function loadAllRecipes(){if(recipesP)return recipesP;const had=new Set(RECIPES.
  recipesP=new Promise(ok=>{const sc=document.createElement('script');sc.src='data/recipes2.js';sc.onload=()=>{add();ok(true)};sc.onerror=()=>{recipesP=null;ok(false)};document.head.appendChild(sc)});return recipesP}
 var allRecipes=()=>[...RECIPES,...st.recipes.map(r=>r.dairy===undefined?nutr(r):r)];
 var recipeById=id=>allRecipes().find(r=>r.id===id);
+// 15.10: a photo of the finished dish (img/rx, see data/rxpics.js); recipes that only swap the protein share one
+var rxPhoto=r=>{const k=r&&!r.custom&&(window.RX_PICS||{})[r.id];return k?'img/rx/'+k+'.webp':null};
 function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
  const fr=[[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾']];for(const [v,s] of fr)if(Math.abs(f-v)<.06)return (w||'')+s;return String(Math.round(q*10)/10)}
 function ingTxt(i,sc){const q=i.q!=null?i.q*sc:null;let u=i.u||'';const b=u.split(' ')[0];if(q!=null&&q>1&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=i.n;if(q!=null&&q>1&&!u&&!/(s|i|sh|ch|x)$/i.test(n)&&!/[()]/.test(n))n+=/o$/i.test(n)?'es':'s';return [q!=null?fmtQ(q):'',u,n].filter(Boolean).join(' ')}
@@ -1127,7 +1129,7 @@ function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();{con
   else if(f==='Quick')L=L.filter(r=>r.mins<=15);else if(f==='Meal prep')L=L.filter(r=>r.serv>=4);else if(f==='Mine')L=L.filter(r=>r.custom)}
  if(q){const qf=typeof fold==='function'?fold(q):q,tx=r=>{const s=r.name+' '+r.ing.map(i=>i.n).join(' ');return typeof foodAlt==='function'&&FOODL?s+' '+foodAlt(r.name)+' '+r.ing.map(i=>foodAlt(i.n)).join(' '):s};L=L.filter(r=>{const s=tx(r).toLowerCase();return s.includes(q)||s.includes(qf)})};return L}
 function recTags(r){const t=[],x=xTags(r.tags);if(x.includes('treat'))t.push('Comfort food');if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(!r.dairy&&!x.includes('vegan'))t.push('Dairy-free');if(r.c!=null&&r.c<=LOWC)t.push('Low carb');if(r.sg!=null&&r.sg<=LOWS)t.push('Low sugar');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');if(isNope(r))t.unshift('👎 Not for me');const dl=hasDislike(r),mo=hasMore(r);if(dl)t.push((hasNone(r)?'⛔ Has ':'Has ')+dl);else if(mo)t.push('★ Has '+mo);return t}
-function recListHTML(L,act){return (L.length?L.map(r=>`<button class="rcard" data-act="${act}" data-id="${esc(r.id)}"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${isFav(r)?'<span style="color:#e0457b">♥</span> ':''}${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} · ~${esc(money(recCost(r)))} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></button>`).join(''):'<p class="mut">No recipes match.</p>')}
+function recListHTML(L,act){return (L.length?L.map(r=>`<button class="rcard hp" data-act="${act}" data-id="${esc(r.id)}">${rxPhoto(r)?`<img class="rxthumb" src="${rxPhoto(r)}" alt="" width="76" height="76" loading="lazy" decoding="async">`:''}<span class="rcb"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${isFav(r)?'<span style="color:#e0457b">♥</span> ':''}${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} · ~${esc(money(recCost(r)))} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></span></button>`).join(''):'<p class="mut">No recipes match.</p>')}
 function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
  $('#view').innerHTML=`<div class="wrap"><h1>${mealRecipe?'Recipe':{plan:'Meal plan',cook:'Cook days',recipes:'Recipes',grocery:'Grocery list'}[mealMode]||'Meal plan'}</h1><div id="mealc"></div></div>`;
  if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,cook:vCook,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
@@ -1183,7 +1185,7 @@ function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin
 function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
- <div class="card"><div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
+ <div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
  ${nutFacts(r)}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
@@ -3343,7 +3345,7 @@ function cookHTML(){const{H,L,left}=cookOpen?cookMatches():{H:[],L:[]};
  ${sprigPose('chef',64)}<p class="lab" style="margin:4px 0 8px">Recipes you can make mostly from what you have: your pantry list plus anything you add here, like leftovers.</p>
  <form id="havef" class="row" style="gap:6px;flex-wrap:nowrap"><input id="haven" placeholder="e.g. chicken, rice, spinach" style="flex:1" autocomplete="off"><button>Add</button></form>
  <div style="margin-top:6px">${haveList().map((h,i)=>`<button class="chip" data-act="havedel" data-i="${i}" aria-label="Remove ${esc(h)}">${esc(h)} ✕</button>`).join('')}${pantry().length?`<span class="lab"> + ${pantry().length} pantry item${pantry().length>1?'s':''}</span>`:''}</div>
- ${cookOpen?(L.length?`${left!=null?`<p class="lab" style="margin:8px 0 0">${Math.max(0,Math.round(left)).toLocaleString()} kcal left today. ✓ means it fits.</p>`:''}${L.map(x=>`<button class="rcard" data-act="mopen" data-id="${esc(x.r.id)}" style="margin-top:8px;text-align:left;width:100%"><b style="display:block">${esc(x.r.name)} ${x.fits?'<span style="color:var(--ok)">✓</span>':''}</b><span class="lab">You have ${x.have} of ${x.n} · ${x.r.k} kcal · ${x.r.p} g protein${x.miss.length?' · need: '+esc(x.miss.slice(0,3).map(i=>i.n).join(', ')):''}</span></button>`).join('')}`
+ ${cookOpen?(L.length?`${left!=null?`<p class="lab" style="margin:8px 0 0">${Math.max(0,Math.round(left)).toLocaleString()} kcal left today. ✓ means it fits.</p>`:''}${L.map(x=>`<button class="rcard hp" data-act="mopen" data-id="${esc(x.r.id)}" style="margin-top:8px;text-align:left;width:100%">${rxPhoto(x.r)?`<img class="rxthumb sm" src="${rxPhoto(x.r)}" alt="" width="60" height="60" loading="lazy" decoding="async">`:''}<span class="rcb"><b style="display:block">${esc(x.r.name)} ${x.fits?'<span style="color:var(--ok)">✓</span>':''}</b><span class="lab">You have ${x.have} of ${x.n} · ${x.r.k} kcal · ${x.r.p} g protein${x.miss.length?' · need: '+esc(x.miss.slice(0,3).map(i=>i.n).join(', ')):''}</span></span></button>`).join('')}`
   :`<p class="lab" style="margin:8px 0 0">${H.length?'Nothing matches yet. Add a few more ingredients.':'Add ingredients you have to see ideas.'}</p>`):''}
  ${haveList().length?'<button class="ghost lab" data-act="haveclr" style="margin-top:6px">Clear my list</button>':''}</details>`}
 document.addEventListener('toggle',ev=>{const t=ev.target;if(t.hasAttribute&&t.hasAttribute('data-cook')&&t.open!==cookOpen){cookOpen=t.open;if(cookOpen)render()}},true);
@@ -4804,6 +4806,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.10','2026-12-18','Recipe photos',['Recipes now show a photo of the finished dish, on the recipe list, the recipe page and when you share a recipe.']],
  ['15.9','2026-12-17','Change recipe units',['Tap an amount on any recipe to see it in grams, ounces, pounds, cups, spoons or ml. For example, 1¼ lb shrimp is 565 g, or about 3¾ cups.','Show amounts under the ingredients switches the whole list to grams and ml, or to ounces and cups. Cups worked out from a weight are marked as a guess.','Recipes you type or get from a link now understand amounts like 1¼ or 1 1/4, and unit words in every language.']],
  ['15.8','2026-12-17','Did you mean AM?',['If you start night mode with an alarm more than 14 hours away, the app asks if you meant AM or PM, so a 10:30 PM mix-up can’t make you miss a 10:30 AM wake-up.']],
  ['15.7','2026-12-17','Easier to end night mode',['Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.']],
@@ -5673,7 +5676,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.9',APP_NOTE='Change recipe units';
+var APP_VER='15.10',APP_NOTE='Recipe photos';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -6091,9 +6094,11 @@ async function rshCard(o){const W=1080,H=1350,cv=document.createElement('canvas'
  x.fillStyle='#FFFBF6';x.fillRect(0,0,W,H);x.fillStyle='#D2461C';x.fillRect(0,0,W,120);
  const logo=await rshImg('logo-64.png'),sprig=await rshImg('img/art/anim-cheer-poster.webp');
  if(logo)x.drawImage(logo,60,28,64,64);x.fillStyle='#fff';x.font='700 44px '+F;x.textBaseline='middle';x.fillText('Littlespring',logo?140:60,62);
- x.textBaseline='alphabetic';let y=210;x.fillStyle='#2A1E17';x.font='800 70px '+F;const TL=rshWrap(x,o.n,W-120).slice(0,3);TL.forEach(l=>{x.fillText(l,60,y);y+=82});
- x.fillStyle='#7A675B';x.font='500 36px '+F;rshWrap(x,rshFacts(o),W-120).slice(0,2).forEach(l=>{x.fillText(l,60,y);y+=46});
- x.fillText(rshMakes(o.s),60,y);y+=74;
+ x.textBaseline='alphabetic';let y=210;const ph=o.id&&rxPhoto({id:o.id})?await rshImg(rxPhoto({id:o.id})):null,PW=ph?300:0,TW=W-120-(PW?PW+24:0); // 15.10 the dish photo, top right
+ if(ph){x.save();x.beginPath();if(x.roundRect)x.roundRect(W-60-PW,150,PW,PW,28);else x.rect(W-60-PW,150,PW,PW);x.clip();x.drawImage(ph,W-60-PW,150,PW,PW);x.restore()}
+ x.fillStyle='#2A1E17';x.font='800 70px '+F;const TL=rshWrap(x,o.n,TW).slice(0,3);TL.forEach(l=>{x.fillText(l,60,y);y+=82});
+ x.fillStyle='#7A675B';x.font='500 36px '+F;rshWrap(x,rshFacts(o),TW).slice(0,2).forEach(l=>{x.fillText(l,60,y);y+=46});
+ x.fillText(rshMakes(o.s),60,y);y+=74;if(ph)y=Math.max(y,150+PW+70);
  x.fillStyle='#D2461C';x.font='700 40px '+F;x.fillText(t('Ingredients'),60,y);y+=58;
  x.fillStyle='#2A1E17';x.font='400 34px '+F;const maxY=H-200;let shown=0;
  for(const it of o.i){const L=rshWrap(x,it,W-170);if(y+L.length*44>maxY)break;x.fillStyle='#D2461C';x.beginPath();x.arc(74,y-11,7,0,7);x.fill();x.fillStyle='#2A1E17';L.forEach(l=>{x.fillText(l,98,y);y+=44});y+=6;shown++}
