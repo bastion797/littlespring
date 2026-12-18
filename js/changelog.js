@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.18','2026-12-18','More everyday food photos',['Fruit, vegetables, beans, dairy, bread and more now show their photo in food search and your food log.']],
  ['15.17','2026-12-18','Photos for everyday foods',['Everyday foods and store products in food search and your food log can now show a photo too. Look-alike foods share one photo, so you see the kind of food, never a brand. More photos appear as they are made.']],
  ['15.16','2026-12-18','Home tab goes to the top',['Tapping Home while you’re already on Home now scrolls back to the top, like the other tabs']],
  ['15.15','2026-12-18','Famous menu items get their own photo',['About 100 well-known items, like the Big Mac, Whopper, Crunchwrap and Frosty, now show their own photo.']],
