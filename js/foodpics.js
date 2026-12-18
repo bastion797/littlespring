@@ -433,8 +433,8 @@ const FP_SAUCE=FP_RULES.map(r=>r[1]==='Sauces and extras');
 function fpKey(name){const raw=String(name||'').replace(/’|‘/g,"'");return fpSig(raw)||fpGen(raw)}
 function fpGen(name){const raw=String(name||'').replace(/’|‘/g,"'");const c=fpClean(raw),h=fpHead(c);if(h)return h;for(const n of [c,raw.replace(/\s*\([^()]*\)\s*$/,'').toLowerCase().trim()])for(let i=0;i<FP_RULES.length;i++)if(FP_RE[i].test(FP_SAUCE[i]?n.replace(/\s+(with|w\/|in|on) .*$/,''):n))return FP_RULES[i][0];return null}
 // the photo for a food, or null (photos that exist are listed in data/foodpics.js)
-function fpPhoto(name){const P=window.FOOD_PICS;if(!P)return null;const t=window.FP_OWN&&window.FP_OWN[name];let k=t||fpKey(name);if(k&&!t&&!P.includes(k))k=fpGen(name);return k&&P.includes(k)?'img/fp/'+k+'.webp':null}
-// a small square photo for an eating-out food, or '' (sz: pixels)
+function fpPhoto(name){const P=window.FOOD_PICS;if(!P)return null;const t=window.FP_OWN&&window.FP_OWN[name];const out=fpIsOut(name);let k=t||(out?fpKey(name):typeof gpKey==='function'?gpKey(name):null);if(k&&!t&&out&&!P.includes(k))k=fpGen(name);return k&&P.includes(k)?'img/fp/'+k+'.webp':null}
+// a small square photo for a food (eating out, everyday foods, store products), or '' (sz: pixels)
 function fpThumb(name,sz){const u=fpPhoto(name);return u?`<img class="fpthumb" src="${u}" alt="" width="${sz||44}" height="${sz||44}" loading="lazy" decoding="async">`:''}
 // chain restaurant items are in the big food list; only those (and the Eating out list) get photos, never plain foods like "Banana"
 // (chain items end in "(Chain name)"; data/foodpics.js lists the chains so this works before the big food list loads)

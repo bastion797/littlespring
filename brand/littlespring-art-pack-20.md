@@ -1,6 +1,6 @@
 # Littlespring art pack 20: eating-out food photos
 
-Every takeout dish and chain restaurant item in the food log gets a realistic photo. Look-alike foods share one picture (all the colas share one, all pepperoni pizzas share one, and so on), so **34 sheets** (265 photos) cover all 8,836 foods. The app shows each picture as soon as its sheet is in place, so you can do a few sheets at a time, in any order.
+Every takeout dish, chain restaurant item, everyday food and US store product in the food log gets a realistic photo. Look-alike foods share one picture (all the colas share one, all pepperoni pizzas share one, and so on), so **64 sheets** (502 photos) cover all 8,836 eating-out foods, plus 364,217 everyday foods and store products. The app shows each picture as soon as its sheet is in place, so you can do a few sheets at a time, in any order.
 
 ## How to do it
 1. Open a new ChatGPT chat.
@@ -247,5 +247,215 @@ Famous menu items
 
 ```
 One image made of 4 separate square food photos side by side in one row, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one typical restaurant or takeout food, ready to eat: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, left to right: 1) a creamy soup with chicken, soft potato gnocchi, carrots and spinach; 2) a grilled chicken breast topped with sautéed mushrooms, bacon, melted cheese and honey mustard; 3) ridged, twisted ring-shaped cruller donuts with a thin honey glaze; 4) a tall burger with three thin patties and three slices of melted cheese, lettuce, tomato, onion and spread, half wrapped in plain white paper.
+```
+
+### Sheet 35 · save as food-35.png (added 2026-12-18)
+Fruit
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a glass of mixed fruit juice next to a few fresh fruits; 2) a small bowl of mixed fruit cocktail in light syrup; 3) a small bowl of mixed dried fruit: apricots, figs, dates and mango; 4) fresh peaches and apricots, one cut in half; 5) a bowl of fresh strawberries; 6) a bowl of fresh dark red cherries; 7) a few fresh red and green apples, one sliced; 8) a small bowl of smooth applesauce.
+```
+
+### Sheet 36 · save as food-36.png (added 2026-12-18)
+Fruit
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) fresh mango cut into cubes; 2) fresh oranges, one cut in half; 3) fresh pineapple chunks on a plate next to a pineapple; 4) a small bowl of raisins; 5) a bowl of fresh raspberries and blackberries; 6) fresh lemons and limes, one sliced; 7) a bowl of mixed fresh berries; 8) a glass of golden apple juice.
+```
+
+### Sheet 37 · save as food-37.png (added 2026-12-18)
+Fruit
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) fruity gummy fruit snacks in a small bowl; 2) a cracked coconut and a small bowl of shredded coconut; 3) a bowl of fresh blueberries; 4) a few fresh pears, one sliced; 5) cranberry sauce on a small plate and a few fresh cranberries; 6) slices of watermelon and cantaloupe; 7) a bunch of ripe bananas; 8) a small bowl of dried cranberries.
+```
+
+### Sheet 38 · save as food-38.png (added 2026-12-18)
+Fruit
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bunch of green and red grapes; 2) a glass of red tomato juice with a celery stick; 3) a pomegranate cut open next to persimmons; 4) a glass of dark purple grape juice; 5) kiwis cut in half; 6) an avocado cut in half with the pit; 7) a grapefruit cut in half; 8) fresh purple plums, one cut in half.
+```
+
+### Sheet 39 · save as food-39.png (added 2026-12-18)
+Fruit, Vegetables
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a glass of red cranberry juice; 2) fresh corn on the cob and a bowl of corn kernels; 3) a small bowl of green and black olives; 4) raw potatoes: russet and red, one cut in half; 5) a small plate of dill pickle spears and chips; 6) a bowl of diced tomatoes in their juice; 7) mixed vegetables: corn, peas, carrots and green beans; 8) colorful bell peppers: red, yellow and green.
+```
+
+### Sheet 40 · save as food-40.png (added 2026-12-18)
+Vegetables
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) fresh white and brown mushrooms, some sliced; 2) fresh green peas and a few pea pods; 3) fresh red tomatoes, one sliced, and cherry tomatoes; 4) fresh carrots with green tops and a few baby carrots; 5) fresh herbs: basil, parsley, cilantro and rosemary; 6) fresh green beans; 7) fresh broccoli florets; 8) fresh jalapeños and red chili peppers.
+```
+
+### Sheet 41 · save as food-41.png (added 2026-12-18)
+Vegetables
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a head of fresh green lettuce and a few leaves; 2) fresh yellow and red onions, one cut in half; 3) a bunch of fresh kale and collard greens; 4) a bowl of fresh spinach leaves; 5) garlic bulbs and peeled cloves; 6) fresh cauliflower florets; 7) a fresh artichoke next to marinated artichoke hearts; 8) fresh beets, one sliced showing deep red rings.
+```
+
+### Sheet 42 · save as food-42.png (added 2026-12-18)
+Vegetables
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) sweet potatoes, one cut open showing the orange inside; 2) a butternut squash and an acorn squash, one cut open; 3) a piece of fresh ginger root, partly sliced; 4) a small bowl of sauerkraut; 5) fresh eggplants and okra; 6) a head of green cabbage cut in half; 7) a bunch of fresh asparagus spears; 8) a bowl of chopped salad with dressing and crunchy toppings.
+```
+
+### Sheet 43 · save as food-43.png (added 2026-12-18)
+Vegetables, Beans, nuts and seeds
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) fresh Brussels sprouts, some cut in half; 2) fresh radishes and turnips; 3) fresh zucchini and yellow squash, one sliced; 4) dried nori sheets and seaweed snacks; 5) fresh cucumbers, one sliced; 6) a bunch of celery stalks; 7) fresh bean sprouts and microgreens; 8) a bowl of whole almonds.
+```
+
+### Sheet 44 · save as food-44.png (added 2026-12-18)
+Beans, nuts and seeds
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of cooked kidney and pinto beans; 2) a bowl of roasted peanuts; 3) a bowl of mixed nuts; 4) a bowl of trail mix with nuts, raisins and chocolate candies; 5) a bowl of roasted cashews; 6) a bowl of walnut and pecan halves; 7) small bowls of sunflower, pumpkin and chia seeds; 8) a small bowl of creamy peanut butter with a spoon.
+```
+
+### Sheet 45 · save as food-45.png (added 2026-12-18)
+Beans, nuts and seeds
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a small bowl of almond butter with a spoon; 2) a bowl of pistachios in their shells; 3) a bowl of cooked black beans; 4) a bowl of cooked lentils; 5) a bowl of baked beans in sauce; 6) a bowl of cooked chickpeas; 7) a bowl of refried beans topped with a little cheese; 8) blocks of tofu, one cut into cubes.
+```
+
+### Sheet 46 · save as food-46.png (added 2026-12-18)
+Beans, nuts and seeds, Eggs and dairy
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a small bowl of chocolate hazelnut spread with a knife; 2) a block of cheddar cheese with a few slices cut off and a wedge of Swiss; 3) a bowl of plain yogurt; 4) a stick of butter on a dish with a knife; 5) a bowl of shredded cheese next to a small pile of grated parmesan; 6) a stack of cheese slices; 7) a bowl of thick Greek yogurt with a spoon; 8) a small bowl of soft spreadable cheese with crackers.
+```
+
+### Sheet 47 · save as food-47.png (added 2026-12-18)
+Eggs and dairy
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) raw brown and white eggs in a bowl, one cracked; 2) a glass of oat milk next to a few oats and almonds; 3) a small pitcher of coffee creamer next to a cup of coffee; 4) crumbled feta and a log of soft goat cheese; 5) a small pitcher of cream; 6) fresh mozzarella balls and slices with a basil leaf; 7) a cup of creamy strawberry yogurt with a few berries; 8) a bowl of cottage cheese.
+```
+
+### Sheet 48 · save as food-48.png (added 2026-12-18)
+Eggs and dairy
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) string cheese sticks, one peeled; 2) a bowl of whipped cream; 3) a small bowl of thick sweetened condensed milk; 4) a glass of chocolate milk; 5) a plate of fluffy scrambled eggs; 6) a wedge of brie and a wedge of blue cheese on a board; 7) a glass of liquid egg whites and a cracked egg; 8) a glass of eggnog with nutmeg.
+```
+
+### Sheet 49 · save as food-49.png (added 2026-12-18)
+Eggs and dairy, Meat and fish
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) deviled eggs and egg salad on a plate; 2) peeled hard-boiled eggs, one cut in half; 3) two sunny-side-up fried eggs on a plate; 4) grilled sausages and kielbasa on a board; 5) crispy breaded chicken nuggets and strips; 6) pieces of cooked chicken on a plate; 7) a raw white fish fillet with lemon slices; 8) a grilled pork chop on a plate.
+```
+
+### Sheet 50 · save as food-50.png (added 2026-12-18)
+Meat and fish
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) pieces of beef jerky and a few meat sticks; 2) crispy cooked bacon strips on a plate; 3) cooked pink shrimp on a plate; 4) a sliced roast beef on a board; 5) slices of ham on a plate; 6) a grilled chicken breast, sliced, on a board; 7) sliced pepperoni and salami on a board; 8) a raw salmon fillet and a few slices of smoked salmon.
+```
+
+### Sheet 51 · save as food-51.png (added 2026-12-18)
+Meat and fish
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) plain hot dogs without buns on a plate; 2) a grilled sliced steak on a board; 3) thin slices of deli turkey folded on a plate; 4) raw ground beef and two raw burger patties; 5) canned tuna flaked in a small bowl; 6) cooked breakfast sausage links and patties; 7) sliced roast turkey on a plate; 8) steamed clams and mussels in a bowl.
+```
+
+### Sheet 52 · save as food-52.png (added 2026-12-18)
+Meat and fish
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) cooked meatballs in a bowl; 2) a cooked crab and a lobster tail; 3) thin slices of deli meats: bologna, roast beef and pastrami; 4) a roasted rack of lamb, sliced; 5) crispy baked chicken wings; 6) roasted chicken thighs and drumsticks; 7) raw ground turkey on a plate; 8) crispy breaded fish sticks.
+```
+
+### Sheet 53 · save as food-53.png (added 2026-12-18)
+Meat and fish, Bread, grains and baking
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a whole roasted chicken; 2) uncooked dry pasta: spaghetti, penne and rotini; 3) a mixing bowl of cake batter with a whisk; 4) a bowl of breakfast cereal with milk; 5) a loaf of bread with a few slices cut; 6) soft dinner rolls in a basket; 7) soft flour tortillas and pita bread; 8) a bowl of fluffy cooked white rice.
+```
+
+### Sheet 54 · save as food-54.png (added 2026-12-18)
+Bread, grains and baking
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of colorful sweetened breakfast cereal with milk; 2) a bowl of white flour with a scoop; 3) soft hamburger and hot dog buns; 4) cheese ravioli in tomato sauce; 5) a bowl of crunchy granola with nuts; 6) a bowl of cooked quinoa; 7) a bowl of white sugar and a bowl of brown sugar; 8) a bowl of golden honey with a wooden dipper.
+```
+
+### Sheet 55 · save as food-55.png (added 2026-12-18)
+Bread, grains and baking
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of chocolate and vanilla frosting with sprinkles; 2) blueberry and chocolate chip muffins; 3) ready-to-bake raw cookie dough balls on a tray; 4) plain and everything bagels, one cut in half; 5) a loaf of sliced white bread; 6) a bowl of croutons and a little pile of breadcrumbs; 7) a loaf of sliced whole wheat bread; 8) small bowls of chocolate chips, baking soda and vanilla extract.
+```
+
+### Sheet 56 · save as food-56.png (added 2026-12-18)
+Bread, grains and baking
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of dry rolled oats; 2) a bowl of cooked brown and wild rice; 3) a crusty sourdough loaf and a baguette; 4) a bowl of seasoned yellow rice pilaf; 5) a plain baked pizza crust; 6) toasted English muffins; 7) slices of cinnamon raisin bread; 8) a bowl of cooked spaghetti with a little olive oil and parsley.
+```
+
+### Sheet 57 · save as food-57.png (added 2026-12-18)
+Bread, grains and baking, Snacks
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of ramen noodles in broth; 2) crunchy corn taco shells; 3) a loaf of sliced dark rye bread; 4) a few chewy granola bars, unwrapped; 5) a plate of assorted crackers; 6) a bowl of crunchy pretzel twists and sticks; 7) a few protein bars, one unwrapped and cut in half, no wrappers shown; 8) a bowl of tortilla chips.
+```
+
+### Sheet 58 · save as food-58.png (added 2026-12-18)
+Snacks, Sweets
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) bright fruit ice pops on a plate; 2) a bowl of orange cheese puffs; 3) plain puffed rice cakes; 4) two scoops of ice cream in a bowl: chocolate and vanilla; 5) a plate of assorted cookies: chocolate chip, oatmeal and sugar; 6) a dark and milk chocolate bar broken into pieces; 7) assorted chocolate candies: truffles, peanut butter cups and caramels; 8) colorful hard candies and lollipops.
+```
+
+### Sheet 59 · save as food-59.png (added 2026-12-18)
+Sweets
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) colorful gummy bears, gummy worms and jelly beans; 2) soft wrapped caramel squares and a small bowl of caramel sauce; 3) frosted cupcakes and small snack cakes; 4) chocolate-dipped ice cream bars and an ice cream sandwich; 5) a stack of chocolate sandwich cookies with cream filling; 6) a bowl of fluffy white marshmallows; 7) a few pieces of chewing gum; 8) frosted toaster pastries.
+```
+
+### Sheet 60 · save as food-60.png (added 2026-12-18)
+Sweets, Sauces and spreads
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) bright red gelatin dessert cubes in a bowl; 2) a cup of soft frozen yogurt with berries; 3) a small pitcher of chocolate fudge sauce; 4) a small bowl of golden olive oil; 5) a bowl of red marinara sauce with basil; 6) a small bowl of strawberry jam with a spoon and toast; 7) a bowl of creamy French onion dip with chips; 8) a small bowl of red hot sauce next to a few chili peppers.
+```
+
+### Sheet 61 · save as food-61.png (added 2026-12-18)
+Sauces and spreads, Seasonings and baking
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a bowl of clear golden chicken broth; 2) small cruets of balsamic and apple cider vinegar; 3) a small bowl of dark marinade with a brush; 4) small bowls of soy sauce and dark teriyaki glaze; 5) a bowl of orange curry sauce; 6) a bowl of creamy white Alfredo sauce; 7) a small bowl of green basil pesto; 8) small bowls of colorful spices: paprika, turmeric, cinnamon and black pepper.
+```
+
+### Sheet 62 · save as food-62.png (added 2026-12-18)
+Seasonings and baking, Drinks at home
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a small bowl of dry seasoning mix; 2) a small bowl of coarse sea salt; 3) a glass of red fruit punch with ice; 4) a cup of hot tea with a tea bag; 5) a glass of sparkling water with ice and a lime wedge; 6) a tall glass of chocolate protein shake next to a scoop of protein powder; 7) a glass of bright red fruit-flavored drink; 8) a can-shaped glass of fizzy golden energy drink, no label.
+```
+
+### Sheet 63 · save as food-63.png (added 2026-12-18)
+Drinks at home, Ready meals and more
+
+```
+One image made of 8 separate square food photos in a 4 by 2 grid, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, top row left to right, then the bottom row: 1) a glass of coconut water next to a cut green coconut; 2) a glass of fizzy kombucha; 3) a small bowl of savory brown sauce with a spoon; 4) a plate of a ready meal: sliced chicken, rice and vegetables; 5) a bowl of creamy potato salad; 6) a serving of baked meat and noodle casserole on a plate; 7) small bowls of smooth fruit and vegetable purees for babies; 8) a few vitamin capsules and tablets in a small dish.
+```
+
+### Sheet 64 · save as food-64.png (added 2026-12-18)
+Ready meals and more
+
+```
+One image made of 4 separate square food photos side by side in one row, with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one everyday food or grocery item, the way it looks at home, out of its package: true-to-life colors and textures, soft natural daylight, shot from slightly above, the food centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table. Serve it the way the list says, in plain white or neutral dishes, plain paper, or plain unbranded cups and boxes. Never show a package, jar, can, bottle or wrapper with a label. No people, no hands, no text, no labels, no logos, no brand names, no branded packaging or cups, no extra food in the frame. 1536 × 1024 pixels. Foods in order, left to right: 1) a golden stuffed pastry pocket cut open showing cheese and ham; 2) a scoop of tuna salad on lettuce; 3) a slice of quiche with spinach and cheese; 4) a baby bottle of milk formula.
 ```
 

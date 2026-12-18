@@ -799,6 +799,19 @@
             "privacy": "none: nothing is saved; photos are part of the app",
             "feeds": "none: pictures only",
             "art": "brand/littlespring-art-pack-20.md#How to do it"
+        },
+        {
+            "name": "Photos of everyday foods and store products",
+            "files": [
+                "js/grocpics.js"
+            ],
+            "help": [
+                "Photos of everyday foods"
+            ],
+            "badges": "none: pictures only, not an activity",
+            "privacy": "none: nothing is saved; photos are part of the app",
+            "feeds": "none: pictures only",
+            "art": "brand/littlespring-art-pack-20.md#How to do it"
         }
     ],
     "base": [
