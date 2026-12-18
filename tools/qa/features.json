@@ -785,6 +785,19 @@
             "privacy": "none: only the Show amounts choice is saved, inside settings (exported and deleted with them)",
             "feeds": "none: it only changes how amounts are shown",
             "art": "reuses: no art, plain chips and a sheet"
+        },
+        {
+            "name": "Photos of restaurant and takeout foods",
+            "files": [
+                "js/foodpics.js"
+            ],
+            "help": [
+                "Photos of restaurant and takeout foods"
+            ],
+            "badges": "none: pictures only, not an activity",
+            "privacy": "none: nothing is saved; photos are part of the app",
+            "feeds": "none: pictures only",
+            "art": "brand/littlespring-art-pack-20.md#How to do it"
         }
     ],
     "base": [

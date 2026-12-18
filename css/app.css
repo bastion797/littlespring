@@ -1677,4 +1677,7 @@ ul.ing .ingcv:hover{color:var(--acc)}ul.ing .ingcv:focus-visible{outline:2px sol
 .rcard .rcb{display:block;min-width:0;flex:1}
 .rxthumb{flex:none;width:76px;height:76px;border-radius:14px;object-fit:cover;background:var(--bg)}
 .rxthumb.sm{width:60px;height:60px;border-radius:12px}
+.fpthumb{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--bg);margin-right:10px}
+.frow .fpthumb{width:36px;height:36px;margin:0;border-radius:8px}
+.pkpic{display:block;width:160px;height:160px;margin:8px auto 4px;border-radius:18px;object-fit:cover;background:var(--bg)}
 .rxhero{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:240px;margin:0 auto 10px;border-radius:18px;object-fit:cover;background:var(--bg)}

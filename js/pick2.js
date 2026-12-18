@@ -68,6 +68,7 @@ function pkHTML(){const c=pkCfg(),left=pkLeft(),x=pkRes,n=pkPool().length;
  const seg=(L,cur,act)=>`<div class="seg" style="margin:6px 0">${L.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
  const chips=(L,sel,act)=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0">${L.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${sel.includes(k)}">${l}</button>`).join('')}</div>`;
  const res=x?`<div class="card pkres" aria-live="polite" style="text-align:center"><div class="lab">${x.kind==='cook'?'🍳 Make this':'🥡 Order in or pick up'}</div>
+   ${x.kind==='cook'?(rxPhoto({id:x.id})?`<img class="pkpic" src="${rxPhoto({id:x.id})}" alt="" width="160" height="160">`:''):(fpPhoto(x.name)?`<img class="pkpic" src="${fpPhoto(x.name)}" alt="" width="160" height="160">`:'')}
    <h2 class="pkname" style="margin:6px 0">${esc(typeof foodName==='function'?foodName(x.name):x.name)}</h2>
    <p class="lab" style="margin:0 0 6px">${x.kind==='cook'?(x.mins?`${x.mins} min · `:''):esc(x.cu)+' · '}about ${x.k} kcal · ${x.p} g protein${x.kind==='order'&&!x.chain?' (a rough guess for one restaurant portion)':''}</p>
    <div>${pkWhy(x)}</div>

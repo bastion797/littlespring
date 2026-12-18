@@ -2880,6 +2880,27 @@ def recipe_units(R, browser, base):
     ctx.close()
 
 
+def food_photos(R, browser, base):
+    """15.12: photos of eating-out foods (img/fp, ChatGPT sheets cut by tools/art/build_food_photos.py). Look-alike
+    takeout dishes and chain items share one photo (js/foodpics.js); plain foods never get one."""
+    R.sec('Eating-out food photos (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    k = pg.evaluate("['Big Mac (McDonald\\'s)','Pepperoni Pizza (takeout)','Diet Coke - Large (Wendy\\'s)','Rigatoni alla Vodka (takeout)','Bourbon Street Mushroom Swiss Burger (Applebee\\'s)','Extra Crispy Chicken Drumstick (KFC)'].map(fpKey)")
+    R.check('look-alike foods share a photo, and the last words decide the dish', k == ['fp-burger-double', 'fp-pizza-pepperoni', 'fp-cola', 'fp-pasta-red', 'fp-cheeseburger', 'fp-fried-chicken'], k)
+    R.check('plain foods never get a restaurant photo', pg.evaluate("!fpIsOut('Banana, raw')&&fpIsOut('Big Mac (McDonald\\'s)')&&fpIsOut('Pad Thai with Chicken (takeout)')"))
+    have = pg.evaluate("(window.FOOD_PICS||[]).length")
+    show(pg, "go('food');outQ='pepperoni'", 700)
+    pg.evaluate("const d=document.getElementById('outdet');if(d)d.open=true")
+    th = pg.evaluate("[...document.querySelectorAll('#outres .fpthumb')].slice(0,3).map(i=>[i.complete&&i.naturalWidth>0,i.getAttribute('loading')])")
+    if have:
+        R.check('the Eating out list shows the photos (loaded only when scrolled to)', th and all(x[0] and x[1] == 'lazy' for x in th), th)
+    else:
+        R.check('before any photos are in, the lists show no picture boxes', th == [], th)
+    clean(pg); pg.screenshot(path=str(OUT / 'food-photos-out.png'))
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()
+
+
 def recipe_photos(R, browser, base):
     """15.10: recipe photos (img/rx, from ChatGPT sheets cut by tools/art/build_recipe_photos.py) on cards, the recipe page, the share picture and the shared recipe page."""
     R.sec('Recipe photos (phone)')

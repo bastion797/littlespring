@@ -92,6 +92,7 @@ STEPS = [
     ('Share recipes, heat and times', 'check_features', 'recipe_share_cook', ()),
     ('Change recipe units', 'check_features', 'recipe_units', ()),
     ('Recipe photos', 'check_features', 'recipe_photos', ()),
+    ('Eating-out food photos', 'check_features', 'food_photos', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),
