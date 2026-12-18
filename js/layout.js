@@ -15,7 +15,7 @@ function curGroup(){for(const g of NAVG){const hit=subsOf(g,true).find(x=>subAct
 function applySub(x){if(x.mm){mealMode=x.mm;mealRecipe=null;mealPick=null;recEdit=null}if(x.bm)bodyMode=x.bm;if(x.nm)mindMode=x.nm;if(x.hm)hubMode=x.hm;go(x.p);scrollTo(0,0)}
 function applyNavOrder(){const nav=document.querySelector('nav.tabs');if(!nav)return;navOrder().forEach(g=>{const a=nav.querySelector(`a[data-t="${g}"]`);if(a)nav.appendChild(a)})}
 /* tapping a bottom tab opens the last small tab you used there (or its first one) */
-document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length)return;
+document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length){const h=(a.getAttribute('href')||'').slice(1);if(!h)return;ev.preventDefault();go(h);scrollTo(0,0);return}
  const x=S.find(y=>y.id===lastSub[g])||S[0];ev.preventDefault();applySub(x)},true);
 let layEdit=false;
 function layoutHTML(){if(!layEdit)return`${typeof soundSetHTML==='function'?soundSetHTML():''}<div class="card"><b>Arrange tabs</b><p class="lab" style="margin:4px 0 8px">Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.</p><button data-act="layon">Arrange tabs</button></div>`;

@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.16','2026-12-18','Home tab goes to the top',['Tapping Home while you’re already on Home now scrolls back to the top, like the other tabs']],
  ['15.15','2026-12-18','Famous menu items get their own photo',['About 100 well-known items, like the Big Mac, Whopper, Crunchwrap and Frosty, now show their own photo.']],
  ['15.14','2026-12-18','Tap a dish photo to see all of it',['On a recipe, and in What should I eat?, tap the photo to see the whole picture. Tap again or press Back to close it.']],
  ['15.13','2026-12-18','Tidier amount editor',['When you change how much of a food you ate, the words next to the + and − buttons no longer get squeezed into a thin column']],

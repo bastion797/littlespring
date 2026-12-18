@@ -270,6 +270,10 @@ def phone(R, browser, base, quick=False):
     ev("draft=null;lsSet(LSD,null)")
 
     R.sec('Fixed bugs stay fixed (phone)')
+    # 15.16: tapping Home while already on Home and scrolled down did nothing (other tabs went back to the top)
+    show(pg, "go('home')"); ev("scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(200)
+    y0 = ev("scrollY"); pg.click("nav.tabs a[data-t=home]"); pg.wait_for_timeout(400)
+    R.check('tapping Home while scrolled down on Home goes back to the top, like the other tabs', y0 > 200 and ev("scrollY") < 5, [y0, ev("scrollY")])
     # 15.1 emulator check: Android WebView before 123 ignores light-dark(), so pop-ups and the update bar were see-through
     ld = ev("""(async()=>{const t=ldConv(await (await fetch('css/app.css')).text());const s=document.createElement('style');s.textContent=LD_SWITCH.replace(/:root/g,'#ldt')+'#ldt{background:'+ldConv('light-dark(#123456,#654321)')+'}';document.head.appendChild(s);
       const d=document.createElement('div');d.id='ldt';document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();s.remove();return [t.includes('light-dark('),c]})()""")

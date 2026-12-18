@@ -3571,7 +3571,7 @@ function curGroup(){for(const g of NAVG){const hit=subsOf(g,true).find(x=>subAct
 function applySub(x){if(x.mm){mealMode=x.mm;mealRecipe=null;mealPick=null;recEdit=null}if(x.bm)bodyMode=x.bm;if(x.nm)mindMode=x.nm;if(x.hm)hubMode=x.hm;go(x.p);scrollTo(0,0)}
 function applyNavOrder(){const nav=document.querySelector('nav.tabs');if(!nav)return;navOrder().forEach(g=>{const a=nav.querySelector(`a[data-t="${g}"]`);if(a)nav.appendChild(a)})}
 /* tapping a bottom tab opens the last small tab you used there (or its first one) */
-document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length)return;
+document.querySelector('nav.tabs')?.addEventListener('click',ev=>{const a=ev.target.closest('a[data-t]');if(!a)return;const g=a.dataset.t,S=subsOf(g);if(!S.length){const h=(a.getAttribute('href')||'').slice(1);if(!h)return;ev.preventDefault();go(h);scrollTo(0,0);return}
  const x=S.find(y=>y.id===lastSub[g])||S[0];ev.preventDefault();applySub(x)},true);
 var layEdit=false;
 function layoutHTML(){if(!layEdit)return`${typeof soundSetHTML==='function'?soundSetHTML():''}<div class="card"><b>Arrange tabs</b><p class="lab" style="margin:4px 0 8px">Reorder the bottom tabs, and move, reorder or hide the small tabs inside them.</p><button data-act="layon">Arrange tabs</button></div>`;
@@ -5263,6 +5263,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.16','2026-12-18','Home tab goes to the top',['Tapping Home while you’re already on Home now scrolls back to the top, like the other tabs']],
  ['15.15','2026-12-18','Famous menu items get their own photo',['About 100 well-known items, like the Big Mac, Whopper, Crunchwrap and Frosty, now show their own photo.']],
  ['15.14','2026-12-18','Tap a dish photo to see all of it',['On a recipe, and in What should I eat?, tap the photo to see the whole picture. Tap again or press Back to close it.']],
  ['15.13','2026-12-18','Tidier amount editor',['When you change how much of a food you ate, the words next to the + and − buttons no longer get squeezed into a thin column']],
@@ -6138,7 +6139,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.15',APP_NOTE='Famous menu items get their own photo';
+var APP_VER='15.16',APP_NOTE='Home tab goes to the top';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
