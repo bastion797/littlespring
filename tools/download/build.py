@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the beta download page: download.html (English) and download-es.html (Spanish).
-All text is in this file (TEXT below). Change it here, then run: python3 tools/download/build.py
+"""Builds the beta download page: download.html (English) and download-<lang>.html (es, pt, fr, de, zh, ja).
+English and Spanish text is in this file (TEXT below); the other five are in text_more.py with the same keys.
+Change the text there, then run: python3 tools/download/build.py
 APK_URL and SUPPORT_EMAIL are set once at the top; an empty SUPPORT_EMAIL points people to Send feedback › Send privately."""
-import os, html
+import os, html, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP_URL = 'https://bastion797.github.io/littlespring/'
@@ -154,6 +155,18 @@ TEXT = {
 }
 
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from text_more import MORE  # pt, fr, de, zh, ja
+TEXT.update(MORE)
+# On the English page, people whose browser prefers another of these languages get a link to their version.
+HINT = {'es': 'Ver esta página en español', 'pt': 'Ver esta página em português', 'fr': 'Voir cette page en français',
+        'de': 'Diese Seite auf Deutsch ansehen', 'zh': '查看中文版', 'ja': '日本語で見る'}
+HINT_JS = ("(function(){var H=%s;var l=(navigator.languages||[navigator.language||''])[0]||'';l=l.toLowerCase().split('-')[0];"
+           "var h=H[l];if(!h)return;var p=document.getElementById('langhint'),a=document.createElement('a');a.href=h[0];a.textContent=h[1];a.lang=l;"
+           "p.textContent='🌐 ';p.appendChild(a);p.hidden=false;})();")
+
+
 def build(code):
     T = TEXT[code]
     fill = lambda s: s.replace('{app}', APP_URL).replace('{app_short}', 'bastion797.github.io/littlespring')
@@ -163,6 +176,8 @@ def build(code):
                      for c, L in TEXT.items())
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s">' % (L['lang'], L['file']) for L in TEXT.values())
     email = (T['email'].replace('{email}', html.escape(SUPPORT_EMAIL)) if SUPPORT_EMAIL else T['email_soon'])
+    hint = '<p class="note" id="langhint" hidden></p>\n' if code == 'en' else ''
+    hjs = ('<script>' + HINT_JS % json.dumps({c: [TEXT[c]['file'], t] for c, t in HINT.items()}, ensure_ascii=False) + '</script>\n') if code == 'en' else ''
     picks = ''.join('<a href="#%s">%s</a>' % (i, html.escape(n)) for i, n in T['picks'])
     return f'''<!DOCTYPE html>
 <!-- Built by tools/download/build.py. Edit that, not this file. -->
@@ -171,7 +186,7 @@ def build(code):
 <link rel="icon" href="icon-192.png">{alts}<style>{CSS}</style></head>
 <body>
 <p class="langs">{langs}</p>
-<div class="top"><img src="img/art/sprig-wave.webp" alt="" width="96" height="147"><div><h1>{html.escape(T['title'])} <span class="beta">{T['beta']}</span></h1></div></div>
+{hint}<div class="top"><img src="img/art/sprig-wave.webp" alt="" width="96" height="147"><div><h1>{html.escape(T['title'])} <span class="beta">{T['beta']}</span></h1></div></div>
 <p>{T['intro']}</p>
 <h2>{T['pick']}</h2>
 <nav class="picks">{picks}</nav>
@@ -201,7 +216,7 @@ def build(code):
 <p>{email}</p>
 <footer>{''.join('<p>%s</p>' % x for x in T['footer'])}</footer>
 <script>{JS}</script>
-</body></html>
+{hjs}</body></html>
 '''
 
 

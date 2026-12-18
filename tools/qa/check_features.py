@@ -2546,18 +2546,25 @@ def play_ready(R, browser, base):
 
 
 def beta_download(R, browser, base):
-    """14.13: the beta download page (download.html, download-es.html, built by tools/download/build.py) and, in
+    """14.13: the beta download page (download.html + download-<lang>.html in all 7 languages since 15.13, built by tools/download/build.py) and, in
     Fixed bugs stay fixed, opening another page on the site (privacy, download) no longer replaces the app's offline copy."""
     R.sec('Beta download page (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     b = base.rstrip('/') + '/'
-    for f, more in (('download.html', 'Not a medical device'), ('download-es.html', 'No es un dispositivo médico')):
+    pages = [('download.html', 'Not a medical device', 'Add to Home Screen'), ('download-es.html', 'No es un dispositivo médico', 'Agregar a pantalla de inicio'),
+             ('download-pt.html', 'Não é um dispositivo médico', 'Adicionar à Tela de Início'), ('download-fr.html', 'Ce n’est pas un dispositif médical', 'Sur l’écran d’accueil'),
+             ('download-de.html', 'Kein Medizinprodukt', 'Zum Home-Bildschirm'), ('download-zh.html', '不是医疗器械', '添加到主屏幕'), ('download-ja.html', '医療機器ではありません', 'ホーム画面に追加')]
+    for f, more, home in pages:
         r = pg.request.get(b + f)
         t = r.text() if r.ok else ''
-        need = ['releases/latest/download/Littlespring.apk', 'Add to Home Screen' if f == 'download.html' else 'Agregar a pantalla de inicio',
-                'known-issues', more, 'download-es.html' if f == 'download.html' else 'download.html']
-        R.check(f'{f} exists with the APK link, iPhone steps, known issues, the not-a-medical-device line and the other language',
+        need = ['releases/latest/download/Littlespring.apk', home, 'known-issues', more] + [o for o, _, _ in pages if o != f]
+        R.check(f'{f} exists with the APK link, iPhone steps, known issues, the not-a-medical-device line and links to the other 6 languages',
                 all(n in t for n in need), [n for n in need if n not in t])
+    # 15.13: the English page offers the visitor's own language
+    c2 = browser.new_context(locale='pt-BR'); p2 = c2.new_page(); p2.goto(b + 'download.html')
+    hint = p2.evaluate("(()=>{const p=document.getElementById('langhint');return p&&!p.hidden?p.querySelector('a').getAttribute('href'):''})()")
+    R.check('the English download page offers a Portuguese speaker the Portuguese page', hint == 'download-pt.html', hint)
+    c2.close()
     R.sec('Fixed bugs stay fixed: other pages on the site')
     try:
         pg.evaluate("navigator.serviceWorker.ready")
