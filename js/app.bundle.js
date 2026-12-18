@@ -5599,6 +5599,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.19','2026-12-18','All everyday food photos are in',['Meat, fish, eggs, grains, snacks, sweets, sauces, drinks and more now have photos too, so nearly every food you can search shows one.']],
  ['15.18','2026-12-18','More everyday food photos',['Fruit, vegetables, beans, dairy, bread and more now show their photo in food search and your food log.']],
  ['15.17','2026-12-18','Photos for everyday foods',['Everyday foods and store products in food search and your food log can now show a photo too. Look-alike foods share one photo, so you see the kind of food, never a brand. More photos appear as they are made.']],
  ['15.16','2026-12-18','Home tab goes to the top',['Tapping Home while you’re already on Home now scrolls back to the top, like the other tabs']],
@@ -6477,7 +6478,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.18',APP_NOTE='More everyday food photos';
+var APP_VER='15.19',APP_NOTE='All everyday food photos are in';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
