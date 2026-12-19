@@ -67,7 +67,7 @@ document.addEventListener('click',e=>{if(mnPending&&e.target.closest('#qabox [da
 /* ---------- Bedtime (from the widget) and Sprig ---------- */
 let wgSprig=false;
 function wgRoute(){const h=location.hash.slice(1);
- if(h==='bedtime'){bodyMode='sleep';go('body');setTimeout(()=>{const b=document.querySelector('[data-act=nightgo]');if(b){b.scrollIntoView({block:'center'});b.click()}else toast(wgT('Night tracking needs the newest Android app'))},900)}
+ if(h==='bedtime'){if(typeof bedGo==='function'){history.replaceState(null,'',location.pathname+location.search+'#body');bedGo()}else{bodyMode='sleep';go('body');setTimeout(()=>{const b=document.querySelector('[data-act=nightgo]');if(b){b.scrollIntoView({block:'center'});b.click()}else toast(wgT('Night tracking needs the newest Android app'))},900)}}
  if(h==='sprig'){wgSprig=true;setTimeout(()=>{try{history.replaceState(null,'','#'+(typeof tab!=='undefined'&&tab?tab:'home'));qaOpen('menu');const x=document.querySelector('#qabox [data-q=say]');x&&x.click()}catch(e){}},450)}}
 addEventListener('hashchange',wgRoute);setTimeout(wgRoute,0);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&wgSprig&&typeof XOK==='function'&&XOK()){wgSprig=false;nat('LSExtras','sprigWink').catch(()=>{})}});

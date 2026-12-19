@@ -3780,7 +3780,7 @@ async function natReminders(force){if(!NATIVE)return;try{const P=await nat('Loca
   const L=natOn()&&NS.notif==='granted'?natPlan():[];
   // 12.93: reminders go on a channel Android keeps off the lock screen, so a medicine or habit name isn't shown to anyone
   // who picks up the locked phone; they appear as usual once it's unlocked
-  if(st.settings.notifHide!==false&&L.length){try{await nat('LocalNotifications','createChannel',{id:'ls-private',name:typeof t==='function'?t('Reminders'):'Reminders',description:typeof t==='function'?t('Littlespring reminders. Kept off the lock screen.'):'Littlespring reminders. Kept off the lock screen.',importance:3,visibility:-1})}catch(e){}L.forEach(n=>{n.channelId='ls-private'})}
+  if(st.settings.notifHide!==false&&L.length){try{await nat('LocalNotifications','createChannel',{id:'ls-private',name:typeof t==='function'?t('Reminders'):'Reminders',description:typeof t==='function'?t('Littlespring reminders. Kept off the lock screen.'):'Littlespring reminders. Kept off the lock screen.',importance:3,visibility:-1})}catch(e){}L.forEach(n=>{if(!n.channelId)n.channelId='ls-private'})}
   const sig=JSON.stringify(L);if(!force&&sig===natSig)return;natSig=sig;
   if(ids.length)await nat('LocalNotifications','cancel',{notifications:ids});if(L.length)await nat('LocalNotifications','schedule',{notifications:L});NS.nCount=L.length}catch(e){NS.notif='error'}}
 async function natAskNotif(){try{const r=await nat('LocalNotifications','requestPermissions');NS.notif=r&&r.display;st.settings.natNotif=true;save();await natReminders(true);render();toast(NS.notif==='granted'?'Phone notifications on':'Notifications are blocked in Android settings')}catch(e){toast('Couldn’t turn on notifications')}}
@@ -5071,6 +5071,7 @@ var HELP=[
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
   ['Cycle tracking','Turn it on in Me → Settings → Goals and calories, then use Body → Cycle.',{p:'me',sel:'text:Goals and calories',say:'Tick <b>Track my cycle</b>. A Cycle tab appears in Body.'}],
   ['Yoga','Body → Yoga.',{p:'body',m:{bodyMode:'yoga'},sel:'text:Yoga',say:'Pick a short routine, or tell me what’s sore.'}],
+  ['Bedtime alerts with a Start night mode button (Android app)','Body → Sleep → Smart alarm and snoring → Bedtime alerts.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Turn on <b>Bedtime alerts</b>, set your bedtime and how early to get a heads-up. At bedtime, tap <b>Start night mode</b> in the notification and the night screen opens.'}],
   ['Night screen and the alarm','Body → Sleep → Start night mode.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'While night mode is on, the app shows a dark night screen. Hold <b>End night mode</b> at the bottom to end it early. Sleep sounds can be played and changed right there. When the alarm rings, tap <b>I’m up</b> or <b>Snooze</b>, then see your morning report.'}],
   ['Sleep sounds','Body → Sleep → Sleep sounds.',{p:'body',m:{bodyMode:'sounds'},say:'Pick a ready-made mix or build your own, then set a timer that slowly fades out while you fall asleep.'}],
   ['Self-care routines','Body → Self-care.',{p:'body',m:{bodyMode:'self'},sel:'#sctoday',say:'Pick routines for your eyes, teeth, skin and hair, then check them off. Tap <b>Add a simple starter routine</b> if you’re not sure where to begin.'}],
@@ -5599,6 +5600,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.20','2026-12-19','Bedtime alerts',['New on Android: turn on Bedtime alerts in Body › Sleep › Smart alarm. You get a heads-up to get ready, then a bedtime alert with a Start night mode button. Tap it and the night screen opens, no digging through the app.']],
  ['15.19','2026-12-18','All everyday food photos are in',['Meat, fish, eggs, grains, snacks, sweets, sauces, drinks and more now have photos too, so nearly every food you can search shows one.']],
  ['15.18','2026-12-18','More everyday food photos',['Fruit, vegetables, beans, dairy, bread and more now show their photo in food search and your food log.']],
  ['15.17','2026-12-18','Photos for everyday foods',['Everyday foods and store products in food search and your food log can now show a photo too. Look-alike foods share one photo, so you see the kind of food, never a brand. More photos appear as they are made.']],
@@ -6478,7 +6480,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.19',APP_NOTE='All everyday food photos are in';
+var APP_VER='15.20',APP_NOTE='Bedtime alerts';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -12309,6 +12311,60 @@ V0.addEventListener('click',async e=>{if(!e.target.closest('[data-act=nightgo]')
 
 ;
 
+/* ---- js/bedalert.js ---- */
+/* Littlespring · Bedtime alerts with a Start night mode button (15.20, Android app).
+   In Body › Sleep › Smart alarm, turn on Bedtime alerts: a "get ready for bed" alert some minutes before bed
+   (the wind-down reminder) and a bedtime alert with a Start night mode button right in the notification.
+   Tapping the button opens Littlespring straight into night mode, with the night screen showing.
+   Uses the reminders that already exist (wind-down = id 200, bedtime = id 210, both on st.settings), so the
+   Notifications card in Me and this card stay in sync. */
+var BA_T=(k,...v)=>{let x=typeof t==='function'?t(k):k;v.forEach(y=>{x=x.replace('{x}',y)});return x};
+var baPrep=()=>st.settings.windOn!==false?(+st.settings.windMin||45):0;
+function bedAlertHTML(){const S=st.settings,on=nfOn('bed'),bt=bedT(),p=baPrep();
+ let line='';if(on&&!S.nightNoAlarm){const w=S.nightWake||'07:00',[bh,bm]=bt.split(':').map(Number),[wh,wm]=w.split(':').map(Number),m=((wh*60+wm)-(bh*60+bm)+1440)%1440;
+  line=BA_T('That’s {x} in bed before your {x} alarm.',(m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'').trim(),fmtHM(w))}
+ return`<div id="bedal" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.08))">
+ <label class="row" style="gap:10px;flex-wrap:nowrap"><input type="checkbox" id="bedalon" ${on?'checked':''} style="width:22px;min-height:22px"><span><b>Bedtime alerts</b><br><span class="lab">A heads-up to get ready, then a bedtime alert with a <b>Start night mode</b> button. Tap it and the night screen opens.</span></span></label>
+ ${on?`<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><label class="f" style="margin:0;flex:1 1 9em"><span>Bedtime</span><input type="time" id="bedalt" value="${esc(bt)}"></label>
+ <label class="f" style="margin:0;flex:1 1 9em"><span>Get ready</span><select id="bedalprep">${[[0,'No heads-up'],[15,'15 min before'],[30,'30 min before'],[45,'45 min before'],[60,'60 min before'],[90,'90 min before']].map(([v,l])=>`<option value="${v}" ${p===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+ ${line?`<p class="lab" style="margin:6px 0 0">${esc(line)}</p>`:''}
+ ${NS.notif&&NS.notif!=='granted'?`<p class="lab" style="margin:6px 0 0">Notifications are off for Littlespring. <button class="ghost" data-act="natnon">Turn on</button></p>`:''}`:''}</div>`}
+{const _n=nightCardHTML;nightCardHTML=function(){const h=_n.apply(this,arguments);if(!nightOK()||(nightSt&&nightSt.on)||!/<\/div>\s*$/.test(h))return h;return h.replace(/<\/div>\s*$/,bedAlertHTML()+'</div>')}}
+V0.addEventListener('change',e=>{const x=e.target,S=st.settings;if(!['bedalon','bedalt','bedalprep'].includes(x.id))return;
+ if(x.id==='bedalon'){nfSet('bed',x.checked);if(x.checked&&S.windOn===false&&!S.baSeen){S.windOn=true;S.windMin=S.windMin||30}S.baSeen=1}
+ if(x.id==='bedalt'&&/^\d\d:\d\d$/.test(x.value))S.bedT=x.value;
+ if(x.id==='bedalprep'){const v=+x.value;if(v){S.windOn=true;S.windMin=v}else S.windOn=false}
+ save();if(typeof natReminders==='function')natReminders(true).then(()=>render()).catch(()=>{});render();
+ if(x.id==='bedalon'&&x.checked){if(NS.notif!=='granted'||st.settings.natNotif===false)natAskNotif();else toast(BA_T('Bedtime alert set for {x}',fmtHM(bedT())))}});
+
+/* the bedtime alert gets the button; it shows on the lock screen too (it only says it's bedtime) */
+{const _p=natPlan;natPlan=function(){const L=_p.apply(this,arguments)||[];if(!nightOK())return L;
+ L.forEach(x=>{const k=typeof rpKey==='function'?rpKey(x):(x.id===210?'bed':x.id===200?'wind':null);
+  if(k==='bed'){x.actionTypeId='ls-bed';x.channelId='ls-bed';x.body=BA_T('Tap Start night mode when you lie down. I’ll keep the night screen dim.');x.extra={bed:1}}
+  else if(k==='wind'){x.channelId='ls-bed';x.body=BA_T('Bed at {x}. Time to get ready: teeth, charger, lights down.',fmtHM(bedT()))}});
+ return L}}
+// don't ring "bedtime" tonight when night mode is already on
+if(typeof SMART!=='undefined')SMART.bed=()=>typeof nightSt!=='undefined'&&!!nightSt&&!!nightSt.on;
+var baReady=false;
+{const _r=natReminders;natReminders=async function(){if(!baReady&&NATIVE&&nightOK()){try{
+  await nat('LocalNotifications','registerActionTypes',{types:[{id:'ls-bed',actions:[{id:'night',title:BA_T('Start night mode')}]}]});
+  await nat('LocalNotifications','createChannel',{id:'ls-bed',name:BA_T('Bedtime'),description:BA_T('Get-ready and bedtime alerts, with a Start night mode button.'),importance:4,visibility:1});baReady=true}catch(e){}}
+ return _r.apply(this,arguments)}}
+
+/* tapping it: the button starts night mode, the alert itself opens Sleep */
+async function bedGo(n){n=n||0;try{if(!n&&typeof nightPoll==='function')await nightPoll()}catch(e){}
+ if(typeof nightSt!=='undefined'&&nightSt&&nightSt.on){nsHide=false;nightScrShow();return}
+ bodyMode='sleep';if(tab!=='body')go('body');else render();
+ setTimeout(()=>{if(nightSt&&nightSt.on){nsHide=false;nightScrShow();return}const b=document.querySelector('[data-act=nightgo]');if(b){b.scrollIntoView({block:'center'});b.click()}else if(n<6)bedGo(n+1);else toast(BA_T('Night tracking needs the newest Android app'))},n?700:900)}
+if(typeof NATIVE!=='undefined'&&NATIVE){try{const h=e=>{const x=e&&e.notification;if(!x||!x.extra||!x.extra.bed)return;
+  if(e.actionId==='night')setTimeout(()=>bedGo(),500);else setTimeout(()=>{bodyMode='sleep';go('body')},400)};
+ const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;if(P&&P.addListener)P.addListener('localNotificationActionPerformed',h);else if(Capacitor.addListener)Capacitor.addListener('LocalNotifications','localNotificationActionPerformed',h)}catch(e){}}
+// after night mode starts or stops, reschedule so tonight's bedtime alert is skipped (or comes back)
+V0.addEventListener('click',e=>{if(e.target.closest('[data-act=nightgo],[data-act=nightstop]'))setTimeout(()=>{try{natReminders(true)}catch(x){}},4000)});
+{const _s=nsStop;nsStop=async function(){const r=await _s.apply(this,arguments);setTimeout(()=>{try{natReminders(true)}catch(x){}},4000);return r}}
+
+;
+
 /* ---- js/sleeplog.js ---- */
 /* 12.97: the list of nights fits the screen, shows one week at a time (‹ › to page, a month picker to jump),
    and has headings for each column. Every night is still kept. */
@@ -12403,7 +12459,7 @@ document.addEventListener('click',e=>{if(mnPending&&e.target.closest('#qabox [da
 /* ---------- Bedtime (from the widget) and Sprig ---------- */
 var wgSprig=false;
 function wgRoute(){const h=location.hash.slice(1);
- if(h==='bedtime'){bodyMode='sleep';go('body');setTimeout(()=>{const b=document.querySelector('[data-act=nightgo]');if(b){b.scrollIntoView({block:'center'});b.click()}else toast(wgT('Night tracking needs the newest Android app'))},900)}
+ if(h==='bedtime'){if(typeof bedGo==='function'){history.replaceState(null,'',location.pathname+location.search+'#body');bedGo()}else{bodyMode='sleep';go('body');setTimeout(()=>{const b=document.querySelector('[data-act=nightgo]');if(b){b.scrollIntoView({block:'center'});b.click()}else toast(wgT('Night tracking needs the newest Android app'))},900)}}
  if(h==='sprig'){wgSprig=true;setTimeout(()=>{try{history.replaceState(null,'','#'+(typeof tab!=='undefined'&&tab?tab:'home'));qaOpen('menu');const x=document.querySelector('#qabox [data-q=say]');x&&x.click()}catch(e){}},450)}}
 addEventListener('hashchange',wgRoute);setTimeout(wgRoute,0);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&wgSprig&&typeof XOK==='function'&&XOK()){wgSprig=false;nat('LSExtras','sprigWink').catch(()=>{})}});

@@ -812,6 +812,19 @@
             "privacy": "none: nothing is saved; photos are part of the app",
             "feeds": "none: pictures only",
             "art": "brand/littlespring-art-pack-20.md#How to do it"
+        },
+        {
+            "name": "Bedtime alerts that start night mode",
+            "files": [
+                "js/bedalert.js"
+            ],
+            "help": [
+                "Bedtime alerts with a Start night mode button (Android app)"
+            ],
+            "badges": "none: a reminder, not an activity",
+            "privacy": "none: uses the bedtime and wind-down settings already listed in Privacy",
+            "feeds": "none: a reminder only",
+            "art": "reuses: no new art, a notification button"
         }
     ],
     "base": [

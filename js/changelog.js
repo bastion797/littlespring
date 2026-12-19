@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.20','2026-12-19','Bedtime alerts',['New on Android: turn on Bedtime alerts in Body › Sleep › Smart alarm. You get a heads-up to get ready, then a bedtime alert with a Start night mode button. Tap it and the night screen opens, no digging through the app.']],
  ['15.19','2026-12-18','All everyday food photos are in',['Meat, fish, eggs, grains, snacks, sweets, sauces, drinks and more now have photos too, so nearly every food you can search shows one.']],
  ['15.18','2026-12-18','More everyday food photos',['Fruit, vegetables, beans, dairy, bread and more now show their photo in food search and your food log.']],
  ['15.17','2026-12-18','Photos for everyday foods',['Everyday foods and store products in food search and your food log can now show a photo too. Look-alike foods share one photo, so you see the kind of food, never a brand. More photos appear as they are made.']],

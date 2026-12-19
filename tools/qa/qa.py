@@ -93,6 +93,7 @@ STEPS = [
     ('Change recipe units', 'check_features', 'recipe_units', ()),
     ('Recipe photos', 'check_features', 'recipe_photos', ()),
     ('Eating-out food photos', 'check_features', 'food_photos', ()),
+    ('Bedtime alerts that start night mode', 'check_features', 'bedtime_alerts', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

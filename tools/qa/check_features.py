@@ -2956,3 +2956,52 @@ def recipe_photos(R, browser, base):
     p2.close()
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+BED_MOCK = """window.__bc=[];window.__bn={on:false};window.__lh=[];window.Capacitor={isNativePlatform:()=>true,isPluginAvailable:()=>true,
+ Plugins:{LocalNotifications:{addListener(n,f){if(n==='localNotificationActionPerformed')__lh.push(f);return{remove(){}}}}},addListener(){},
+ nativePromise(p,m,o){__bc.push([p,m,o]);
+  if(p==='App'&&m==='getInfo')return Promise.resolve({build:'99',version:'1'});
+  if(p==='LocalNotifications'&&(m==='checkPermissions'||m==='requestPermissions'))return Promise.resolve({display:'granted'});
+  if(p==='LocalNotifications'&&m==='getPending')return Promise.resolve({notifications:[]});
+  if(p==='LSExtras'&&m==='nightStatus')return Promise.resolve(__bn);
+  if(p==='LSExtras'&&m==='nightStart'){__bn={on:true,alarm:o.alarm};return Promise.resolve({exact:true,mic:true})}
+  if(p==='LSExtras'&&m==='nightResult')return Promise.resolve({});
+  if(p==='LSExtras'&&m==='getLock')return Promise.resolve({on:false,available:true,locked:false,grace:30000});
+  return Promise.resolve({})}};"""
+
+
+def bedtime_alerts(R, browser, base):
+    """15.20: Sebastian asked for a get-ready alert and a bedtime alert whose button starts night mode (night screen opens)."""
+    R.sec('Bedtime alerts that start night mode (simulated phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base, init=BED_MOCK)
+    ev = pg.evaluate
+    pg.wait_for_timeout(2500)
+    ev("st.settings.natNotif=true;st.settings.nightWake='07:00';st.settings.nightNoAlarm=false;NS.info=NS.info||{};NS.info.build=99;NS.notif='granted';bodyMode='sleep';go('body')"); pg.wait_for_timeout(600)
+    R.check('the smart alarm card has a Bedtime alerts switch', ev("!!document.querySelector('#nightcard #bedalon')"))
+    ev("const c=document.getElementById('bedalon');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(600)
+    R.check('turning it on shows bedtime and how early to get ready', ev("!!document.getElementById('bedalt')&&!!document.getElementById('bedalprep')&&nfOn('bed')"))
+    ev("const a=document.getElementById('bedalt');a.value='22:45';a.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(400)
+    ev("const s=document.getElementById('bedalprep');s.value='30';s.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(400)
+    R.check('it saves the bedtime and a heads-up 30 minutes before', ev("st.settings.bedT==='22:45'&&st.settings.windOn!==false&&+st.settings.windMin===30"))
+    R.check('it says how long you’ll be in bed before the alarm', ev("/8 h 15 min/.test(document.getElementById('bedal').textContent)"), ev("document.getElementById('bedal').textContent"))
+    ev("document.getElementById('bedal').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
+    pg.screenshot(path=str(OUT / 'bedtime-alerts-card.png'))
+    pl = ev("JSON.parse(JSON.stringify(natPlan()))")
+    bed = [x for x in pl if x.get('actionTypeId') == 'ls-bed']
+    wind = [x for x in pl if x.get('channelId') == 'ls-bed' and not x.get('actionTypeId')]
+    R.check('the bedtime alert has the Start night mode button and rings at bedtime', bool(bed) and all(x.get('body') and 'night mode' in x['body'] for x in bed), bed[:1])
+    R.check('the get-ready alert is scheduled too', bool(wind), [x.get('title') for x in pl][:12])
+    ev("natReminders(true)"); pg.wait_for_timeout(800)
+    R.check('the phone is told about the Start night mode button', ev("__bc.some(c=>c[1]==='registerActionTypes'&&c[2].types[0].actions[0].id==='night')"))
+    R.check('the bedtime alerts show on the lock screen, other reminders stay private', ev("(()=>{const s=__bc.filter(c=>c[1]==='schedule').pop();const L=s?s[2].notifications:[];return L.some(n=>n.channelId==='ls-bed')&&L.filter(n=>n.channelId!=='ls-bed').every(n=>n.channelId==='ls-private')})()"))
+    ev("go('home')"); pg.wait_for_timeout(400)
+    ev("(()=>{const d=new Date(Date.now()+8*36e5);st.settings.nightWake=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')})()")   # 8 h away, so it doesn't ask about AM/PM
+    ev("__lh.forEach(f=>f({actionId:'night',notification:{id:8400,extra:{bed:1}}}))"); pg.wait_for_timeout(4000)
+    R.check('tapping Start night mode in the alert starts night mode', ev("__bc.some(c=>c[1]==='nightStart')"), ev("[__lh.length,NATIVE,nightOK(),tab,bodyMode,!!document.querySelector('[data-act=nightgo]'),document.getElementById('modal').hidden,(document.getElementById('mmsg')||{}).textContent,JSON.stringify(nightSt)]"))
+    R.check('…and the night screen opens', ev("!!document.getElementById('nightscr')"))
+    pg.screenshot(path=str(OUT / 'bedtime-night-screen.png'))
+    ev("nightPoll()"); pg.wait_for_timeout(300)
+    R.check('tonight’s bedtime alert is skipped once night mode is on', ev("(()=>{const D=new Date();D.setHours(23,59,0,0);return !natPlan().some(x=>x.actionTypeId==='ls-bed'&&x.schedule.at&&new Date(x.schedule.at)<=D)})()"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
