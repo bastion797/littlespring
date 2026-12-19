@@ -5612,6 +5612,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.22','2026-12-19','No doubled-up bedtime reminders',['Bedtime alerts now list any other reminder that rings near bedtime, like one you made yourself, with a Turn off button so you don’t get two at once.']],
  ['15.21','2026-12-19','Limit marks on food bars',['The calorie bar now shows a mark for your faster-loss target and your limit, with the numbers under it. Once you pass one, the mark turns solid and the bar changes color after it: orange past the faster-loss target, red past the limit.','Protein, fiber, sodium and caffeine bars mark their goal or limit too, and run past the mark when you go over.']],
  ['15.20','2026-12-19','Bedtime alerts',['New on Android: turn on Bedtime alerts in Body › Sleep › Smart alarm. You get a heads-up to get ready, then a bedtime alert with a Start night mode button. Tap it and the night screen opens, no digging through the app.']],
  ['15.19','2026-12-18','All everyday food photos are in',['Meat, fish, eggs, grains, snacks, sweets, sauces, drinks and more now have photos too, so nearly every food you can search shows one.']],
@@ -6493,7 +6494,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.21',APP_NOTE='Limit marks on food bars';
+var APP_VER='15.22',APP_NOTE='No doubled-up bedtime reminders';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -12375,6 +12376,26 @@ if(typeof NATIVE!=='undefined'&&NATIVE){try{const h=e=>{const x=e&&e.notificatio
 // after night mode starts or stops, reschedule so tonight's bedtime alert is skipped (or comes back)
 V0.addEventListener('click',e=>{if(e.target.closest('[data-act=nightgo],[data-act=nightstop]'))setTimeout(()=>{try{natReminders(true)}catch(x){}},4000)});
 {const _s=nsStop;nsStop=async function(){const r=await _s.apply(this,arguments);setTimeout(()=>{try{natReminders(true)}catch(x){}},4000);return r}}
+
+/* 15.21: Sebastian had made his own bedtime reminders before; show any reminder that would ring close to the
+   bedtime or get-ready alert (or is a bed/sleep reminder of his own in the evening), with a Turn off button. */
+function bedOverlaps(){const bt=toM(bedT()),p=baPrep(),T=[bt].concat(p?[(bt-p+1440)%1440]:[]),out=[],seen=new Set();
+ const near=m=>T.some(x=>{const d=Math.abs(m-x)%1440;return Math.min(d,1440-d)<=20}),eve=m=>m>=18*60||m<4*60;
+ const sleepy=/bed|sleep|night|wind|tired|lights|dormir|cama|noche|sueño/i;
+ custRem().forEach((r,i)=>{if(r.on===false||!r.t)return;const m=toM(r.t);if(near(m)||(sleepy.test(r.n)&&eve(m))){seen.add('c:'+r.id);out.push({k:'c:'+r.id,n:'⏰ '+r.n,t:r.t})}});
+ let L=[];try{L=natPlan()}catch(e){}
+ L.forEach(x=>{const k=typeof rpKey==='function'?rpKey(x):x.key;if(!k||k==='bed'||k==='wind'||seen.has(k))return;
+  const o=x.schedule&&x.schedule.on,a=x.schedule&&x.schedule.at&&new Date(x.schedule.at),m=o?o.hour*60+o.minute:a?a.getHours()*60+a.getMinutes():null;
+  if(m==null||!near(m))return;seen.add(k);out.push({k,n:x.title,t:hhmm(m)})});
+ return out}
+function bedOverlapHTML(){const L=bedOverlaps();
+ if(!L.length)return`<p class="lab" style="margin:6px 0 0">✓ ${esc(BA_T('No other reminders ring near bedtime.'))}</p>`;
+ return`<div id="bedover" style="margin-top:8px"><p class="lab" style="margin:0 0 4px">${esc(BA_T('These reminders also ring around bedtime. Turn off any you don’t need:'))}</p>
+ ${L.map(o=>`<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center;padding:4px 0"><span style="flex:1;min-width:0">${esc(o.n)} · ${esc(fmtHM(o.t))}</span><button class="chip" data-act="bedoff" data-k="${esc(o.k)}">${esc(BA_T('Turn off'))}</button></div>`).join('')}</div>`}
+{const _b=bedAlertHTML;bedAlertHTML=function(){const h=_b.apply(this,arguments);if(!nfOn('bed'))return h;return h.replace(/<\/div>\s*$/,bedOverlapHTML()+'</div>')}}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=bedoff]');if(!b)return;const k=b.dataset.k;
+ if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);if(r)r.on=false}else if(NDEF.some(x=>x[0]===k))nfSet(k,false);else return;
+ save();try{natReminders(true)}catch(x){}render();toast(BA_T('Reminder turned off'))});
 
 ;
 

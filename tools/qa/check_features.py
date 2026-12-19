@@ -3014,6 +3014,14 @@ def bedtime_alerts(R, browser, base):
     R.check('it says how long you’ll be in bed before the alarm', ev("/8 h 15 min/.test(document.getElementById('bedal').textContent)"), ev("document.getElementById('bedal').textContent"))
     ev("document.getElementById('bedal').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
     pg.screenshot(path=str(OUT / 'bedtime-alerts-card.png'))
+    R.check('with nothing else near bedtime, it says so', ev("/No other reminders ring near bedtime/.test(document.getElementById('bedal').textContent)"), ev("bedOverlaps()"))
+    # 15.21: Sebastian had made his own bedtime reminders; they're listed with Turn off so they don't double up
+    ev("st.settings.custRem=[{id:'qa1',n:'Go to bed',t:'22:30',days:[],on:true},{id:'qa2',n:'Vitamins',t:'08:00',days:[],on:true}];nfSet('grat',true);nf('grat').t='22:20';save();render()"); pg.wait_for_timeout(400)
+    R.check('his own bed reminder and other reminders near bedtime are listed, morning ones are not', ev("(()=>{const x=document.getElementById('bedover');return !!x&&/Go to bed/.test(x.textContent)&&x.querySelectorAll('[data-act=bedoff]').length===2&&!/Vitamins/.test(x.textContent)})()"), ev("bedOverlaps()"))
+    ev("document.querySelector('#bedover [data-act=bedoff][data-k=\"c:qa1\"]').click()"); pg.wait_for_timeout(300)
+    ev("document.querySelector('#bedover [data-act=bedoff]').click()"); pg.wait_for_timeout(300)
+    R.check('Turn off switches them off, and the bedtime alert itself stays on', ev("st.settings.custRem[0].on===false&&!nfOn('grat')&&nfOn('bed')&&!document.getElementById('bedover')"))
+    ev("st.settings.custRem=[];save()")
     pl = ev("JSON.parse(JSON.stringify(natPlan()))")
     bed = [x for x in pl if x.get('actionTypeId') == 'ls-bed']
     wind = [x for x in pl if x.get('channelId') == 'ls-bed' and not x.get('actionTypeId')]

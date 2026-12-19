@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.22','2026-12-19','No doubled-up bedtime reminders',['Bedtime alerts now list any other reminder that rings near bedtime, like one you made yourself, with a Turn off button so you don’t get two at once.']],
  ['15.21','2026-12-19','Limit marks on food bars',['The calorie bar now shows a mark for your faster-loss target and your limit, with the numbers under it. Once you pass one, the mark turns solid and the bar changes color after it: orange past the faster-loss target, red past the limit.','Protein, fiber, sodium and caffeine bars mark their goal or limit too, and run past the mark when you go over.']],
  ['15.20','2026-12-19','Bedtime alerts',['New on Android: turn on Bedtime alerts in Body › Sleep › Smart alarm. You get a heads-up to get ready, then a bedtime alert with a Start night mode button. Tap it and the night screen opens, no digging through the app.']],
  ['15.19','2026-12-18','All everyday food photos are in',['Meat, fish, eggs, grains, snacks, sweets, sauces, drinks and more now have photos too, so nearly every food you can search shows one.']],
