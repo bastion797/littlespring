@@ -1046,6 +1046,33 @@ def mood_done(R, browser, base):
     R.check('no errors', not errs, errs); ctx.close()
 
 
+def limit_marks(R, browser, base):
+    """Food log bars show where the faster-loss target, calorie limit and nutrient limits sit, and change once you pass them (15.21)."""
+    R.sec('Limit marks on the Food log bars (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    def setup(kcal, na):
+        ev(f"""(()=>{{const S=st.settings;S.kcalT=2330;S.kcalLo=2080;S.protT=120;S.naT=2300;const d=today();st.food=st.food.filter(f=>f.d!==d);
+          st.food.push({{id:'qa1',d,n:'QA lunch',k:{kcal},p:130,c:50,sg:5,ft:20,fb:10,na:{na},cf:0,t:Date.now()}});save()}})()""")
+        show(pg, "go('food')", 500)
+    setup(950, 1200)
+    cal = "document.querySelector('#bodyc .card .limb')"
+    R.check('the calorie bar has a mark for the faster-loss target and the limit', ev(f"{cal}&&{cal}.querySelectorAll('.limt').length===2"))
+    R.check('…with their numbers under the bar', ev(f"/2,?080/.test({cal}.textContent)&&/2,?330/.test({cal}.textContent)"))
+    R.check('…and neither is marked as reached at 950 kcal', ev(f"{cal}.querySelectorAll('.limt.hit').length===0"))
+    R.check('protein past its goal shows the goal mark as reached', ev("[...document.querySelectorAll('#bodyc .card .limb.sm .limt.hit')].length>=1"))
+    pg.screenshot(path=str(OUT / 'limits-under.png'))
+    setup(2200, 2600)
+    R.check('between the two, the faster-loss mark is reached and the bar turns a second colour past it', ev(f"{cal}.querySelectorAll('.limt.hit').length===1&&{cal}.querySelectorAll('.limtr i').length===2"))
+    pg.screenshot(path=str(OUT / 'limits-between.png'))
+    setup(2700, 2600)
+    R.check('over the limit, both marks are reached and the bar runs past the limit mark', ev(f"{cal}.querySelectorAll('.limt.hit').length===2&&{cal}.querySelectorAll('.limtr i').length===3&&parseFloat({cal}.querySelectorAll('.limt')[1].style.left.replace('calc(',''))<95"))
+    R.check('sodium over its limit runs past its mark', ev("[...document.querySelectorAll('.nutgrid .limb')].some(b=>b.querySelector('.limt.hit')&&b.querySelectorAll('.limtr i').length===2)"))
+    R.check('the bars describe the marks for screen readers', ev(f"/Limit 2,?330 passed/.test({cal}.getAttribute('aria-label'))"))
+    pg.screenshot(path=str(OUT / 'limits-over.png'))
+    R.check('no errors', not errs, errs); ctx.close()
+
+
 def lab_weather(R, browser, base):
     """Experiments, weather in Connections, tomorrow's forecast and the symptom detective (12.67)."""
     R.sec('Experiments and weather (phone)')

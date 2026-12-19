@@ -41,6 +41,7 @@ STEPS = [
     ('Timing and Connections', 'check_features', 'timing', ()),
     ('More timing connections', 'check_features', 'more_timing', ()),
     ('Saving the Home mood check-in', 'check_features', 'mood_done', ()),
+    ('Limit marks on the Food log bars', 'check_features', 'limit_marks', ()),
     ('Experiments and weather', 'check_features', 'lab_weather', ()),
     ('Listening to your body', 'check_features', 'body_listen', ()),
     ('Seeing your progress', 'check_features', 'progress_more', ()),
