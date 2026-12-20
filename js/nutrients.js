@@ -27,7 +27,8 @@ function limBar(v,M,base,small){v=Math.max(0,+v||0);M=M.filter(m=>+m[0]>0).sort(
  const tp=at=>{const p=pc(at);return p>=99.5?'calc(100% - 3px)':p<=.5?'0':`calc(${p}% - 1.5px)`};
  const ticks=M.map(([at,k,l])=>`<b class="limt${v>=at?' hit':''}" style="left:${tp(at)}"></b>`).join('');
  const L=M.length,lft=(i,p)=>p<15||(i===L-1&&p<=90),labs=small?'':M.filter((m,i)=>{const n=M[i+1];return!n||lft(i+1,pc(n[0]))||pc(n[0])-pc(m[0])>=10}).map(([at])=>{const i=M.findIndex(m=>m[0]===at),p=pc(at);return`<span class="limlab${v>=at?' hit':''}" style="left:${p}%;transform:translateX(${lft(i,p)?'0':'-100%'})">${Math.round(at).toLocaleString()}</span>`}).join('');
- const say=M.map(([at,k,l])=>(l||(k==='goal'?'Goal':'Limit'))+' '+Math.round(at).toLocaleString()+(v>at&&k!=='goal'?' passed':v>=at?' reached':'')).join(', ');
+ const W={lo:['Faster-loss target {n}','Faster-loss target {n}, reached','Faster-loss target {n}, passed'],hi:['Limit {n}','Limit {n}, reached','Limit {n}, passed'],goal:['Goal {n}','Goal {n}, reached','Goal {n}, reached']},T=typeof t==='function'?t:(x=>x);
+ const say=M.map(([at,k])=>T(W[k][v>at?2:v>=at?1:0].replace('{n}',Math.round(at).toLocaleString()))).join('; ');
  return`<div class="limb${small?' sm':''}${labs?' haslab':''}" role="img" aria-label="${esc(say)}"><div class="limtr">${segs}</div>${ticks}${labs?`<div class="limls">${labs}</div>`:''}</div>`}
 const fmtN=(k,v)=>k==='na'||k==='cf'?Math.round(v).toLocaleString():String(Math.round(v));
 function nutMetersHTML(d){const{o,has,n}=dayNut(d);if(!n)return'';

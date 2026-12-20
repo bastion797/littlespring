@@ -1068,8 +1068,11 @@ def limit_marks(R, browser, base):
     setup(2700, 2600)
     R.check('over the limit, both marks are reached and the bar runs past the limit mark', ev(f"{cal}.querySelectorAll('.limt.hit').length===2&&{cal}.querySelectorAll('.limtr i').length===3&&parseFloat({cal}.querySelectorAll('.limt')[1].style.left.replace('calc(',''))<95"))
     R.check('sodium over its limit runs past its mark', ev("[...document.querySelectorAll('.nutgrid .limb')].some(b=>b.querySelector('.limt.hit')&&b.querySelectorAll('.limtr i').length===2)"))
-    R.check('the bars describe the marks for screen readers', ev(f"/Limit 2,?330 passed/.test({cal}.getAttribute('aria-label'))"))
+    R.check('the bars describe the marks for screen readers', ev(f"/Limit 2,?330, passed/.test({cal}.getAttribute('aria-label'))"))
     pg.screenshot(path=str(OUT / 'limits-over.png'))
+    show(pg, "go('me')", 400); pg.select_option('#langsel', 'es'); pg.wait_for_timeout(1500)
+    show(pg, "go('food')", 500)
+    R.check('in Spanish, the bar’s description for screen readers is in Spanish', ev(f"/Límite 2.?330, superado/.test({cal}.getAttribute('aria-label'))&&!/Limit /.test({cal}.getAttribute('aria-label'))"), ev(f"{cal}.getAttribute('aria-label')"))
     R.check('no errors', not errs, errs); ctx.close()
 
 
