@@ -710,3 +710,435 @@ Sources:
 Sources:
 - [Kansas State University Extension: Measuring ingredients](https://bookstore.ksre.ksu.edu/pubs/mf3518.pdf)
 - [USDA FoodData Central (oil calories)](https://fdc.nal.usda.gov/)
+
+## 🛒 Grocery shopping on a budget
+
+Planning, prices and a pantry that makes cooking easy.
+
+### 1. 📝 Plan first, then make a list
+
+- **Dewey:** The cheapest grocery trip starts at home, before you leave.
+- **Plan a few meals:** Pick a few meals for the week. Check what you already have in the fridge, freezer and cupboard, and build meals around it. You don’t need a plan for every meal, just enough to know what to buy.
+- **Write a list and stick to it:** A list keeps you from buying things you already have, and from forgetting the one thing a recipe needs. It also makes it easier to walk past things you didn’t plan to buy.
+- **Question:** What’s the best first step for a cheaper grocery trip? Go when you’re hungry / **Check what you have and plan a few meals** ✓ / Buy whatever is on the end of the aisle — Planning around what you have means less waste and fewer extra buys.
+- **Dewey:** Two more simple habits help a lot.
+- **Plan for leftovers:** Cook once, eat twice. A big pot of soup, chili or grains can be lunch the next day, which saves both money and time.
+- **Shop after eating:** Shopping hungry makes snacks and ready-made food look much more tempting. A meal or snack before you go makes the list easier to follow.
+- **Question:** Why plan meals that make leftovers? They cost more / **One cooking session covers two meals** ✓ / Leftovers never keep — Cooking once for two meals saves money and time.
+- **Try this:** Before your next trip, plan three meals using what you already have, and put the rest on the grocery list in Eat.
+
+Sources:
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+- [MyPlate: Eat healthy on a budget (tip sheet)](https://www.myplate.gov/tip-sheet/eat-healthy-budget)
+
+### 2. 🏷️ Unit prices
+
+- **Dewey:** The bigger box isn’t always the better deal. The shelf tag tells you the truth.
+- **What a unit price is:** The unit price is the cost per ounce, pound, liter or item. Most stores print it in small type on the shelf tag, next to the regular price.
+- **Why it helps:** Packages come in many sizes, so the regular price can’t be compared directly. The unit price can. It quickly shows which size or brand costs less for the same amount of food.
+- **Question:** A 16 oz jar costs $4 and a 24 oz jar costs $5. Which is cheaper per ounce? The 16 oz jar / **The 24 oz jar** ✓ / They cost the same — $4 ÷ 16 is 25 cents an ounce. $5 ÷ 24 is about 21 cents an ounce.
+- **Dewey:** A couple of things to watch for.
+- **Check the units match:** Sometimes one tag shows price per ounce and the next shows price per item or per pound. Make sure you’re comparing the same unit.
+- **Cheaper only if you use it:** A big bag is only a deal if you eat it before it goes bad. For fresh food, the smaller size can be the better buy.
+- **Question:** When is the bigger package NOT a better deal? When the unit price is lower / **When you’ll throw half of it away** ✓ / When it’s canned — Food you throw away is money lost, whatever the unit price.
+- **Try this:** On your next trip, compare the unit prices of two sizes of something you buy often.
+
+Sources:
+- [NIST: Unit pricing guide](https://www.nist.gov/publications/unit-pricing-guide-best-practice-approach-unit-pricing-1)
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+
+### 3. 🧊 Frozen and canned count too
+
+- **Dewey:** Fresh isn’t the only way to eat fruit and vegetables. Frozen and canned can be just as good, and often cheaper.
+- **Frozen keeps nutrients:** Frozen fruit and vegetables are usually frozen soon after picking. A two-year study compared fresh, fresh stored in the fridge for days, and frozen produce. For vitamins like C and folate, the differences were mostly small.
+- **Less waste:** Frozen produce doesn’t go bad in the drawer. You use what you need and put the rest back.
+- **Question:** How did frozen produce compare with fresh in that study? Frozen had almost no vitamins / **They were mostly about the same** ✓ / Fresh always had twice as much — Nutrient levels were mostly similar, so frozen is a good choice.
+- **Dewey:** Canned food is handy too. Just watch the salt and sugar.
+- **Canned tips:** Look for “no salt added” or “low sodium” vegetables and beans, and fruit packed in water or juice instead of syrup. Draining and rinsing canned beans removes about 40% of their sodium.
+- **Mix and match:** Fresh for things you’ll eat in a few days, frozen and canned for later in the week. That way you always have something on hand.
+- **Question:** How can you cut the salt in canned beans? **Drain and rinse them** ✓ / Heat them longer / Add sugar — Draining and rinsing removes about 40% of the sodium.
+- **Try this:** Add one bag of frozen vegetables or fruit to your next grocery list.
+
+Sources:
+- [Li et al., Nutrients in fresh, fresh-stored and frozen produce (J Food Compos Anal 2017), summary by Columbia’s Tisch Center](https://www.tc.columbia.edu/tisch/blog/news/2023/fresh-refrigerated-or-frozen-does-it-really-matter-/)
+- [Tufts Health & Nutrition Letter: Rinsing canned beans cuts sodium](https://www.nutritionletter.tufts.edu/?p=379)
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+
+### 4. 🫘 Protein for less
+
+- **Dewey:** Protein is often the most expensive part of a meal. Some sources cost far less than others.
+- **The budget stars:** Dry or canned beans, lentils, eggs, peanut butter, plain yogurt, canned tuna or salmon, tofu and frozen chicken are some of the cheapest ways to get protein.
+- **Beans and lentils:** Dry beans and lentils cost very little per serving, keep for months, and bring fiber too. Lentils cook in about 20 minutes with no soaking.
+- **Question:** Which is usually one of the cheapest protein sources? Steak / **Dry lentils** ✓ / Fresh salmon fillets — Dry lentils cost very little per serving and keep for months.
+- **Dewey:** You don’t have to give up meat to save money. Just use it a little differently.
+- **Stretch the meat:** Mix half ground meat with beans or lentils in tacos, chili or pasta sauce. Cheaper cuts like chicken thighs or a whole chicken often cost less than breasts or boneless cuts.
+- **Compare per serving:** Compare the cost of one serving, not the package. A pound of dry beans makes many more servings than a pound of meat.
+- **Question:** What’s an easy way to make ground meat go further? **Mix it with beans or lentils** ✓ / Cook it longer / Buy it pre-seasoned — Beans or lentils add protein and fiber and stretch the meat.
+- **Try this:** This week, try one meal where beans, lentils or eggs are the main protein.
+
+Sources:
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+- [MyPlate: Eat healthy on a budget (tip sheet)](https://www.myplate.gov/tip-sheet/eat-healthy-budget)
+
+### 5. 📅 What date labels mean
+
+- **Dewey:** Lots of good food gets thrown out because of a date on the package. Most of those dates are about quality, not safety.
+- **Best if used by:** This is when the food tastes best. It isn’t a safety date. Food can still be fine after it, if it was stored properly.
+- **Sell by and use by:** A sell-by date tells the store how long to display it. A use-by date is the last day for best quality. Neither is a safety date, except on baby formula, which should not be used after its date.
+- **Question:** What does “Best if used by” mean? The food becomes unsafe the next day / **The food is at its best quality until then** ✓ / The store must throw it out — It’s about taste and quality, not safety.
+- **Dewey:** So how do you know if food has gone bad?
+- **Use your senses and storage:** Spoiled food often smells off, looks slimy or moldy, or has an odd texture. If in doubt, throw it out. But a date passing on its own isn’t a reason to toss food that was stored well.
+- **Leftovers are different:** For food you cooked at home, go by days in the fridge, not package dates. Most leftovers keep 3 to 4 days.
+- **Question:** Which product should not be used after its date? Crackers / **Baby formula** ✓ / Canned soup — Baby formula is the one product where the use-by date matters for safety and nutrition.
+- **Try this:** Look in your cupboard for anything past its “best by” date. Check how it looks and smells before deciding to toss it.
+
+Sources:
+- [USDA FSIS: Food product dating](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating)
+
+### 6. ♻️ Waste less food
+
+- **Dewey:** Food you throw away is money in the trash. In the US, an estimated 30 to 40% of the food supply goes to waste.
+- **Oldest in front:** When you unpack groceries, move older food to the front of the fridge and cupboard and put new food behind it. Stores do this too. It’s called first in, first out.
+- **Freeze before it’s too late:** Bread, ripe bananas, cooked grains, meat and leftovers all freeze well. Freeze them while they’re still good instead of waiting until they’re about to go bad.
+- **Question:** What does “first in, first out” mean? Eat the newest food first / **Use older food before newer food** ✓ / Shop first thing in the morning — Putting older food in front means it gets eaten before it spoils.
+- **Dewey:** A little planning stops the “sad vegetable drawer.”
+- **Use it up:** Wilting vegetables work in soups, stir-fries, omelets and sauces. Overripe fruit is great in smoothies or oatmeal.
+- **Buy what you’ll eat:** Buy fresh produce for the next few days, and fill the rest with frozen, canned and dry foods that keep.
+- **Question:** You have soft, wrinkly vegetables. What’s a good use? Throw them away / **Put them in a soup or stir-fry** ✓ / Leave them another week — Soups and stir-fries are perfect for vegetables past their best.
+- **Try this:** Before your next shop, take a quick look in the fridge and plan one meal around what needs using up.
+
+Sources:
+- [USDA: Food waste FAQs](https://www.usda.gov/foodwaste/faqs)
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+
+### 7. 🍓 Seasons and sales
+
+- **Dewey:** The same food can cost very different amounts depending on the time of year and the week.
+- **In season costs less:** Fruit and vegetables in season are usually cheaper and taste better. Think berries and corn in summer, apples and squash in fall, citrus in winter.
+- **Plan around sales:** Look at the store’s weekly flyer or app before you plan meals. If chicken or broccoli is on sale, build a meal or two around it.
+- **Question:** When are strawberries usually cheapest? **In their growing season** ✓ / In the middle of winter / Price never changes — In-season produce is plentiful, so it usually costs less.
+- **Dewey:** Not every sale is a good deal, though.
+- **Sale traps:** A “buy 2, get 1 free” deal only saves money if you’d use all three. And a big sign doesn’t always mean a low price, so check the unit price.
+- **Stock up on what keeps:** When things you use all the time go on sale, like canned tomatoes, rice, oats or frozen vegetables, buying a few extra makes sense.
+- **Question:** When is stocking up on a sale a good idea? **For food that keeps and you use often** ✓ / For anything with a sale sign / For fresh herbs — Long-keeping staples are safe bets. Fresh food may spoil first.
+- **Try this:** Check this week’s flyer or store app and plan one meal around something on sale.
+
+Sources:
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+- [MyPlate: Eat healthy on a budget (tip sheet)](https://www.myplate.gov/tip-sheet/eat-healthy-budget)
+
+### 8. 🛒 Store brands and buying in bulk
+
+- **Dewey:** Two of the easiest ways to save money: skip the big brand names, and buy in bulk wisely.
+- **Store brands:** Store brands are often made to the same standards as name brands and usually cost less. Try them for basics like oats, rice, canned beans, frozen vegetables and spices.
+- **Compare the labels:** Look at the ingredients and the Nutrition Facts side by side. Often they’re nearly the same.
+- **Question:** What’s a good way to check if a store brand matches a name brand? **Compare the ingredients and Nutrition Facts** ✓ / Pick the prettier box / Choose the more expensive one — If the labels match, you’re paying extra for the name.
+- **Dewey:** Bulk buying can save a lot, if you choose well.
+- **What to buy in bulk:** Things that keep: rice, oats, dry beans, pasta, frozen foods and spices. Check the unit price to be sure the bulk size really is cheaper.
+- **What to skip:** Fresh produce, oils and nuts can spoil or go stale before you finish them. Buy those in amounts you’ll use up.
+- **Question:** Which is a good food to buy in bulk? Fresh spinach / **Dry rice** ✓ / Fresh berries — Dry rice keeps for a long time, so the bulk savings are real.
+- **Try this:** Swap one name-brand item on your list for the store brand next time.
+
+Sources:
+- [MyPlate: Eat healthy on a budget (tip sheet)](https://www.myplate.gov/tip-sheet/eat-healthy-budget)
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+
+### 9. 🥫 A basic pantry
+
+- **Dewey:** A well-stocked cupboard means a meal is always possible, even when the fridge looks empty.
+- **Grains and starches:** Rice, oats, pasta, whole-grain bread or tortillas (in the freezer), and potatoes. These are the base of many cheap, filling meals.
+- **Proteins that keep:** Canned or dry beans, lentils, canned tuna or salmon, peanut butter, eggs, and frozen chicken or fish.
+- **Question:** Which of these keeps well in a pantry? Fresh fish / **Canned beans** ✓ / Bagged salad — Canned beans keep for a long time and make quick meals.
+- **Dewey:** Add a few things for flavor and color.
+- **Vegetables and fruit:** Canned tomatoes, frozen vegetables, frozen fruit, onions and garlic. With these you can make soups, sauces, stir-fries and smoothies.
+- **Flavor:** Oil, vinegar, a few dried spices, salt and pepper, and maybe soy sauce or salsa. They turn plain ingredients into a real meal.
+- **Question:** With rice, canned beans, frozen vegetables and spices, what can you make? Nothing without fresh food / **A quick rice and bean bowl** ✓ / Only dessert — Pantry staples together make a full, filling meal.
+- **Try this:** Check your pantry against this list and add one or two missing staples to your grocery list.
+
+Sources:
+- [MyPlate: Healthy eating on a budget](https://www.myplate.gov/eat-healthy/healthy-eating-budget)
+- [Penn State Extension: Eating healthy on a budget](https://extension.psu.edu/eating-healthy-on-a-budget)
+
+## 🩹 First aid basics
+
+What to do for everyday injuries, and when to call for help.
+
+### 1. 🚑 When to call for help
+
+- **Dewey:** First aid starts with one big question: is this an emergency? When in doubt, call your local emergency number (911 in the US).
+- **Call right away for:** Chest pain or pressure, trouble breathing, someone who won’t wake up or respond, heavy bleeding that won’t stop, a severe allergic reaction, a seizure, or signs of a stroke.
+- **Stroke: think F.A.S.T.:** Face: does one side droop when they smile? Arms: does one arm drift down when both are raised? Speech: is it slurred or strange? Time: call 911 right away and note when it started. Fast treatment saves brain.
+- **Question:** Someone’s face droops on one side and their speech is slurred. What should you do? Let them rest and check later / **Call 911 right away** ✓ / Give them water — These are stroke signs. Every minute counts, so call right away.
+- **Dewey:** A few tips make the call go smoothly.
+- **On the phone:** Say where you are first, then what happened. Stay on the line and follow the dispatcher’s instructions. If others are around, ask one person by name to call while you help.
+- **Keep yourself safe:** Before you help, check the scene. Traffic, fire, electricity or smoke can hurt you too. You can’t help anyone if you get hurt.
+- **Question:** What should you tell the dispatcher first? Your full medical history / **Where you are** ✓ / What you had for lunch — Your location lets help start on the way, even if the call drops.
+- **Try this:** Learn the F.A.S.T. signs by heart, and make sure everyone at home knows the address to give in an emergency.
+
+Sources:
+- [CDC: Signs and symptoms of stroke](https://www.cdc.gov/stroke/signs-symptoms/)
+- [MedlinePlus: Recognizing medical emergencies](https://medlineplus.gov/ency/article/001927.htm)
+
+### 2. 🩹 Cuts and scrapes
+
+- **Dewey:** Small cuts happen to everyone, especially in the kitchen. Here’s how to care for them.
+- **1. Stop the bleeding:** Wash your hands if you can. Press gently on the cut with a clean cloth or bandage, and raise it if possible. Most small cuts stop bleeding in a few minutes.
+- **2. Clean it:** Rinse the cut under clean running water. Wash the skin around it with soap, but keep soap out of the wound. Don’t use hydrogen peroxide or iodine: they can irritate it.
+- **Question:** What’s the best way to clean a small cut? Hydrogen peroxide / **Clean running water** ✓ / Rubbing it with a dry towel — Running water rinses out dirt without irritating the wound.
+- **Dewey:** Then protect it while it heals.
+- **3. Cover it:** A thin layer of petroleum jelly or antibiotic ointment helps keep it moist. Cover it with a bandage, and change it at least once a day or when it gets wet or dirty.
+- **When to get care:** Get medical help if bleeding won’t stop, the cut is deep or gaping, there’s dirt you can’t remove, or you see signs of infection like growing redness, warmth, swelling or pus. A deep or dirty wound may also need a tetanus shot.
+- **Question:** Which is a sign a cut may be infected? It itches a little as it heals / **Redness and warmth that keep spreading** ✓ / A small scab — Spreading redness, warmth, swelling or pus mean it’s time to see a doctor.
+- **Try this:** Check your bandages at home. If you’re out, add them to your shopping list.
+
+Sources:
+- [Mayo Clinic: Cuts and scrapes, first aid](https://www.mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056711)
+
+### 3. 🔥 Burns
+
+- **Dewey:** A hot pan or a splash of boiling water: kitchen burns are common. What you do in the first minutes matters.
+- **Cool it with water:** Hold a minor burn under cool, not cold, running water for about 10 minutes. This cools the skin and eases the pain.
+- **Skip the home remedies:** Don’t put ice, butter, oil or toothpaste on a burn. They can trap heat or damage the skin. Take off rings or tight items near the burn before it swells.
+- **Question:** You burn your hand on a pan. What’s the first thing to do? Put butter on it / **Run cool water over it for about 10 minutes** ✓ / Hold ice on it — Cool running water is the best first step for a minor burn.
+- **Dewey:** After cooling, protect the skin.
+- **Cover and leave blisters:** Cover the burn loosely with a clean bandage. Don’t pop blisters: they protect the skin underneath. Once healing, a gentle lotion like aloe vera can help.
+- **When it’s serious:** Get emergency care for burns that are larger than about 3 inches (8 cm), look white, brown, black or leathery, or are on the face, hands, feet, groin or a major joint. Electrical and chemical burns always need emergency care.
+- **Question:** Should you pop a burn blister? Yes, to let it drain / **No, it protects the skin** ✓ / Only if it hurts — Blisters protect the skin from infection, so leave them alone.
+- **Try this:** Next time you cook, notice where your pan handles point. Turning them inward helps prevent burns and spills.
+
+Sources:
+- [Mayo Clinic: Burns, first aid](https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649)
+
+### 4. 🫁 Choking
+
+- **Dewey:** Choking is scary, but knowing a few steps can save a life.
+- **Signs of choking:** The person may grab their throat, can’t speak, cry or cough well, makes a high squeaky sound or none at all, or their skin turns pale or blue.
+- **If they can cough:** If they can cough forcefully or speak, encourage them to keep coughing. Stay with them and be ready to act if it gets worse.
+- **Question:** An adult is coughing hard but can talk. What should you do? Start back blows right away / **Encourage them to keep coughing and stay close** ✓ / Give them water — A strong cough is the best way to clear the airway. Stay ready in case it changes.
+- **Dewey:** If they can’t cough, speak or breathe, act fast. Have someone call 911.
+- **Back blows and abdominal thrusts:** Stand behind them and slightly to the side, bend them forward, and give 5 firm blows between the shoulder blades with the heel of your hand. Then give 5 abdominal thrusts: a fist just above the belly button, other hand over it, pull in and up. Repeat 5 and 5 until the object comes out or they can breathe, cough or speak.
+- **If they stop responding:** Lower them gently to the floor, make sure 911 has been called, and start CPR. For pregnant people or anyone you can’t get your arms around, use chest thrusts instead of abdominal thrusts.
+- **Question:** What’s the Red Cross pattern for a choking adult who can’t breathe? **5 back blows, then 5 abdominal thrusts, repeated** ✓ / One big slap on the back / Wait for it to pass — 5 and 5, repeated until the airway clears or they stop responding.
+- **Try this:** Look up a first aid class near you. Practicing these steps with an instructor makes them stick.
+
+Sources:
+- [American Red Cross: Adult and child choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking)
+
+### 5. ❤️ Hands-only CPR
+
+- **Dewey:** When someone’s heart stops, their chances depend on the people nearby. Hands-only CPR is simple, and you don’t need training to start.
+- **When to use it:** If an adult suddenly collapses, doesn’t respond and isn’t breathing normally, call 911 (or have someone call) and start CPR right away.
+- **Push hard and fast:** Kneel beside them. Put the heel of one hand in the center of their chest, your other hand on top. Push straight down at least 2 inches (5 cm), 100 to 120 times a minute, letting the chest come back up each time. Keep going until help arrives.
+- **Question:** How fast should you push during CPR? 10 to 20 times a minute / **100 to 120 times a minute** ✓ / As slowly as possible — 100 to 120 pushes a minute keeps blood moving to the brain.
+- **Dewey:** People often worry about doing it wrong. Doing something is far better than doing nothing.
+- **Use an AED if there is one:** An AED is a portable device found in many public places. Turn it on and it talks you through every step. Anyone can use one.
+- **Take a class:** A short CPR class lets you practice on a manikin and feel how hard to push. Many are offered by the American Heart Association and the Red Cross.
+- **Question:** Do you need training to use an AED? Yes, always / **No, it talks you through the steps** ✓ / Only doctors can use one — AEDs give spoken instructions, so anyone can use one.
+- **Try this:** Next time you’re at work, the gym or a store, look for the AED sign so you know where one is.
+
+Sources:
+- [American Heart Association: What is CPR?](https://cpr.heart.org/en/resources/what-is-cpr)
+
+### 6. 🦶 Sprains and strains
+
+- **Dewey:** A twisted ankle or sore wrist is common, especially when you’re getting more active. Here’s what helps.
+- **R.I.C.E.:** Rest: avoid putting weight on it for a day or two. Ice: a cold pack wrapped in a thin cloth, 15 to 20 minutes at a time, several times a day for the first 2 days. Compress: an elastic bandage to limit swelling. Elevate: raise it above your heart when you can.
+- **Ice the right way:** Never put ice straight on the skin, and don’t leave it on longer than 20 minutes at a time.
+- **Question:** How long should you ice a sprain at one time? 2 minutes / **15 to 20 minutes** ✓ / All night — 15 to 20 minutes, with a cloth between the ice and your skin.
+- **Dewey:** Most sprains get better on their own. Some need a doctor.
+- **When to get checked:** Get care right away if you can’t put any weight on it, the joint feels unstable or numb, or the pain is right on the bone. See a doctor if it isn’t better after 2 to 3 days.
+- **Easing back in:** As pain eases, gentle movement helps healing. Build back up slowly before returning to full workouts.
+- **Question:** Which sign means a sprain should be checked right away? It’s a little sore / **You can’t put any weight on it** ✓ / It feels better after a day — Not being able to bear weight can mean a more serious injury.
+- **Try this:** Check if you have a cold pack and an elastic bandage at home. They’re handy to keep in the freezer and first aid kit.
+
+Sources:
+- [Mayo Clinic: Sprain, first aid](https://www.mayoclinic.org/first-aid/first-aid-sprain/basics/art-20056622)
+
+### 7. 👃 Nosebleeds
+
+- **Dewey:** Nosebleeds look dramatic but are usually easy to stop. Most people learned the wrong way to handle them.
+- **Lean forward, not back:** Sit up and lean forward. Tilting your head back sends blood down your throat, which can make you cough or feel sick.
+- **Pinch and wait:** Pinch the soft part of your nose shut and breathe through your mouth for 10 to 15 minutes without letting go to check. If it’s still bleeding, pinch again for up to 15 more minutes.
+- **Question:** What’s the right way to sit during a nosebleed? Lean your head back / **Sit up and lean forward** ✓ / Lie flat — Leaning forward keeps blood out of your throat.
+- **Dewey:** Some nosebleeds need a doctor.
+- **When to get help:** Get emergency care if bleeding lasts longer than 30 minutes, you feel faint, or it started after a fall or a hit to the head or face.
+- **Prevent the next one:** Dry air is a common cause. A humidifier or a little saline spray can help, especially in winter.
+- **Question:** How long should you pinch your nose before checking? About 30 seconds / **10 to 15 minutes** ✓ / Just until you sneeze — Pinching for 10 to 15 minutes gives the blood time to clot.
+- **Try this:** Share the “lean forward, pinch 10 minutes” rule with someone at home. Most people were taught to lean back.
+
+Sources:
+- [Mayo Clinic: Nosebleeds, first aid](https://www.mayoclinic.org/first-aid/first-aid-nosebleeds/basics/art-20056683)
+
+### 8. ☀️ Too much heat
+
+- **Dewey:** Hot days, hard workouts and stuffy rooms can overheat your body. Knowing the signs keeps you and others safe.
+- **Heat exhaustion:** Heavy sweating, cold, pale, clammy skin, a fast weak pulse, nausea, cramps, tiredness, dizziness or a headache. Move to a cool place, loosen clothes, use cool wet cloths, and sip water.
+- **When it gets worse:** Get medical help right away if the person is throwing up, gets worse, or doesn’t improve within an hour.
+- **Question:** Someone is sweating heavily and feels dizzy on a hot day. What helps first? Keep exercising to sweat it out / **Move to a cool place and sip water** ✓ / Drink a strong coffee — Cooling down and sipping water are the first steps for heat exhaustion.
+- **Dewey:** Heat stroke is an emergency.
+- **Heat stroke:** A body temperature of 103°F (39.4°C) or higher, hot red skin, a fast strong pulse, confusion or passing out. Call 911, move them somewhere cool, and cool them with wet cloths or a cool bath. Don’t give them anything to drink.
+- **Prevent it:** Drink water through the day, wear light clothes, take breaks in the shade, and move workouts to cooler times of day.
+- **Question:** Which sign points to heat stroke, not just heat exhaustion? Heavy sweating / **Confusion and very hot skin** ✓ / Feeling thirsty — Confusion and a very high temperature mean heat stroke. Call 911.
+- **Try this:** On the next hot day, plan your walk or workout for the morning or evening.
+
+Sources:
+- [CDC: Heat-related illness](https://cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf)
+
+### 9. 🧰 A home first aid kit
+
+- **Dewey:** A good kit means you’re not hunting for a bandage while someone bleeds. Here’s what to keep in it.
+- **The basics:** Adhesive bandages in a few sizes, gauze pads, roller bandage, adhesive tape, an elastic bandage, antiseptic wipes, antibiotic ointment, tweezers, scissors, a cold pack, disposable gloves and a thermometer.
+- **Add your own:** Pain relievers you use, any personal medicines, and a list of emergency phone numbers and allergies. Keep medicines out of reach of children.
+- **Question:** Which of these belongs in a basic first aid kit? **Disposable gloves** ✓ / Butter for burns / A hair dryer — Gloves protect you and the person you’re helping.
+- **Dewey:** A kit only helps if it’s ready.
+- **Keep it ready:** Store it somewhere easy to reach that everyone knows. Check it a couple of times a year, refill what you used, and replace anything expired.
+- **One for the car:** A small kit in the car or a bag helps on trips and outings too.
+- **Question:** How often should you check your first aid kit? Never / **A couple of times a year** ✓ / Only after an emergency — Regular checks keep it stocked and in date.
+- **Try this:** Find your first aid kit (or start one) and check it against this list.
+
+Sources:
+- [American Red Cross: Anatomy of a first aid kit](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/anatomy-of-a-first-aid-kit)
+- [Mayo Clinic: First-aid kits](https://www.mayoclinic.org/first-aid/first-aid-kits/basics/art-20056673)
+
+## 🩺 Your health numbers
+
+Blood pressure, cholesterol, blood sugar and more, in plain words.
+
+### 1. 📋 What checkups measure
+
+- **Dewey:** A few simple numbers tell you and your doctor a lot about how your body is doing. This course explains them in plain words.
+- **The usual numbers:** At a checkup, the common ones are blood pressure, cholesterol, blood sugar, heart rate and weight. Many problems they catch, like high blood pressure, cause no symptoms at all, so checking is the only way to know.
+- **How often:** Blood pressure is checked at most visits. Adults usually get cholesterol checked about every 5 years, and more often with age or other risk factors. Your doctor will suggest what fits you.
+- **Question:** Why check numbers like blood pressure if you feel fine? You don’t need to / **Many problems have no symptoms early on** ✓ / Only to fill in forms — High blood pressure and high cholesterol usually can’t be felt, so numbers are the way to catch them early.
+- **Dewey:** One more thing before we start: a number is information, not a grade.
+- **Not a judgment:** Numbers outside the usual range are common and often improve with sleep, movement, food and, if needed, medicine. Knowing them early gives you more choices.
+- **This isn’t medical advice:** These lessons explain what numbers usually mean. Your doctor knows your whole picture, so talk with them about your own results.
+- **Question:** Your result is outside the usual range. What’s the most helpful way to see it? As a failure / **As useful information to talk over with your doctor** ✓ / As something to ignore — Early information means more options and smaller changes.
+- **Try this:** Find the date of your last checkup. If it’s been more than a year, consider booking one.
+
+Sources:
+- [MedlinePlus: Cholesterol levels](https://medlineplus.gov/lab-tests/cholesterol-levels)
+- [American Heart Association: Understanding blood pressure readings](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
+
+### 2. 🩺 Blood pressure basics
+
+- **Dewey:** Blood pressure is the push of blood against the walls of your arteries. It’s written as two numbers, like 118 over 76.
+- **Two numbers:** The top number (systolic) is the pressure when your heart beats. The bottom number (diastolic) is the pressure between beats. Both are measured in mmHg.
+- **The ranges:** According to the American Heart Association: under 120 over under 80 is normal. 120 to 129 over under 80 is elevated. 130 to 139, or 80 to 89 on the bottom, is stage 1 high blood pressure. 140 or more, or 90 or more on the bottom, is stage 2.
+- **Question:** Which reading is in the normal range? **115/75** ✓ / 135/85 / 145/95 — Under 120 on top and under 80 on the bottom is normal.
+- **Dewey:** Why does this matter so much? High blood pressure quietly strains your heart and blood vessels over the years.
+- **What helps:** Moving more, eating less salt and more vegetables, fruit and whole grains, limiting alcohol, sleeping well and managing stress can all lower blood pressure. Some people also need medicine, and that’s okay.
+- **Very high readings:** If a reading is above 180 on top or 120 on the bottom, wait a minute and check again. If it’s still that high, contact your doctor. If you also have chest pain, shortness of breath, weakness, vision changes or trouble speaking, call 911.
+- **Question:** What does the top number measure? **Pressure when the heart beats** ✓ / Pressure between beats / Your heart rate — The top (systolic) number is the pressure during a heartbeat.
+- **Try this:** If you know your last blood pressure reading, see which range it falls in.
+
+Sources:
+- [American Heart Association: Understanding blood pressure readings](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
+
+### 3. 🏠 Measuring blood pressure at home
+
+- **Dewey:** Home readings can be more useful than one reading at the doctor’s office, if you take them the right way.
+- **Before you measure:** Skip caffeine, exercise and smoking for 30 minutes before. Use the bathroom first. Sit quietly for 5 minutes with your back supported and feet flat on the floor.
+- **During the reading:** Rest your arm on a table at heart level, with the cuff on bare skin. Don’t talk. Take two or three readings a minute apart, and write them all down.
+- **Question:** How long should you sit quietly before measuring? No time at all / **About 5 minutes** ✓ / An hour — Five quiet minutes lets your blood pressure settle to its true resting level.
+- **Dewey:** Small things can change a reading a lot.
+- **Common mistakes:** A cuff that’s too small, crossed legs, an arm hanging down, or talking during the reading can all push the numbers up.
+- **Make it a routine:** Measure at the same times each day, like morning and evening, and bring your log to your doctor. A week of readings tells far more than one.
+- **Question:** Which of these can make a reading too high? Sitting with your back supported / **Talking during the reading** ✓ / Resting your arm on a table — Talking, crossed legs and a hanging arm can all raise the numbers.
+- **Try this:** If you have a blood pressure monitor, try one careful reading this week using these steps and log it in Hub › Vitals.
+
+Sources:
+- [American Heart Association: Monitoring your blood pressure at home](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home)
+- [CDC: Measuring your blood pressure](https://www.cdc.gov/high-blood-pressure/measure/index.html)
+
+### 4. 🧈 Cholesterol
+
+- **Dewey:** Cholesterol is a waxy substance your body needs, but too much of the wrong kind can build up in your arteries.
+- **LDL and HDL:** LDL is often called the “bad” cholesterol: too much can build up in artery walls. HDL is the “good” kind: it helps carry cholesterol away. Triglycerides are another kind of fat in the blood.
+- **Usual targets:** For most adults: total cholesterol under 200 mg/dL, LDL under 100, and HDL of 60 or higher is best. HDL below 40 for men or below 50 for women is considered low.
+- **Question:** Which is often called the “good” cholesterol? LDL / **HDL** ✓ / Triglycerides — HDL helps carry cholesterol away from your arteries.
+- **Dewey:** The test is a simple blood draw.
+- **Getting tested:** Your doctor may ask you to fast for 9 to 12 hours before. Adults usually test about every 5 years, more often after middle age or with risk factors like diabetes, high blood pressure or family history.
+- **What helps:** Eating more fiber and unsaturated fats, less saturated fat, moving more and not smoking can improve your numbers. Some people also need medicine.
+- **Question:** For most adults, LDL is best kept… **Under 100 mg/dL** ✓ / Over 200 mg/dL / Exactly 150 mg/dL — Lower LDL means less buildup in the arteries.
+- **Try this:** If you have a recent cholesterol result, add it in Body › Care › Lab results so you can see changes over time.
+
+Sources:
+- [MedlinePlus: Cholesterol levels](https://medlineplus.gov/lab-tests/cholesterol-levels)
+
+### 5. 🩸 Blood sugar and A1C
+
+- **Dewey:** Blood sugar is the sugar in your blood that fuels your body. Keeping it in a steady range matters for your long-term health.
+- **The A1C test:** A1C shows your average blood sugar over about the past 3 months. It doesn’t need fasting, which makes it a common screening test.
+- **The ranges:** According to the CDC: below 5.7% is in the usual range. 5.7% to 6.4% is the range called prediabetes. 6.5% or higher is in the range for diabetes. Your doctor confirms any diagnosis.
+- **Question:** What does an A1C test show? Your blood sugar right now / **Your average blood sugar over about 3 months** ✓ / Your cholesterol — A1C reflects the past few months, so one meal doesn’t change it.
+- **Dewey:** Prediabetes is very common, and it’s a chance to act early.
+- **Small steps help:** For many people with prediabetes, regular activity, more fiber, fewer sugary drinks and a little weight loss if needed can bring numbers back into the usual range.
+- **Talk to your doctor:** If your A1C is above the usual range, your doctor can explain what it means for you and how often to recheck.
+- **Question:** An A1C of 5.9% is in which range? Usual range / **Prediabetes range** ✓ / Diabetes range — 5.7% to 6.4% is the prediabetes range.
+- **Try this:** Try a 10-minute walk after your biggest meal today. Walking after meals helps your body use blood sugar.
+
+Sources:
+- [CDC: A1C test for diabetes and prediabetes](https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html)
+
+### 6. 💓 Resting heart rate
+
+- **Dewey:** Your resting heart rate is how many times your heart beats in a minute while you’re calm and still.
+- **The usual range:** For most adults, a resting heart rate is between 60 and 100 beats per minute. Fit people, like regular runners, often have lower rates, sometimes in the 40s or 50s.
+- **How to check:** Measure in the morning before getting up, or after sitting quietly for a few minutes. Place two fingers lightly on the inside of your wrist and count the beats for a full minute, or use a watch or phone.
+- **Question:** What’s the usual resting heart rate range for adults? 20 to 40 / **60 to 100** ✓ / 120 to 160 — 60 to 100 beats per minute is typical at rest.
+- **Dewey:** Your heart rate changes all day, and that’s normal.
+- **What changes it:** Stress, caffeine, heat, illness, poor sleep, some medicines and standing up all raise it. Regular exercise tends to lower your resting rate over time.
+- **When to check in:** Talk with a doctor if your resting rate is often above 100, or below 60 and you aren’t very fit, especially with dizziness, fainting or shortness of breath.
+- **Question:** What tends to lower resting heart rate over time? **Regular exercise** ✓ / More caffeine / Less sleep — A fitter heart pumps more with each beat, so it needs fewer beats.
+- **Try this:** Tomorrow morning, check your resting heart rate before you get up.
+
+Sources:
+- [American Heart Association: All about heart rate](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse)
+
+### 7. 📏 BMI and waist size
+
+- **Dewey:** BMI is a number many doctors use, but it has real limits. Let’s look at what it can and can’t tell you.
+- **What BMI is:** BMI is your weight compared with your height. It’s a quick screening tool, not a measure of health or body fat on its own.
+- **Its limits:** BMI doesn’t know how much of your weight is muscle, where you carry fat, or your age, sex or background. A muscular person can have a high BMI and be very fit.
+- **Question:** What does BMI measure? Body fat directly / **Weight compared with height** ✓ / Fitness — BMI is only weight compared with height, so it’s a rough screening number.
+- **Dewey:** Where your body carries weight matters too.
+- **Waist size:** Fat around the belly is linked to more health risk than fat elsewhere. US health guidelines note higher risk with a waist over 40 inches (102 cm) for men or 35 inches (88 cm) for women. Measure just above your hip bones, after breathing out.
+- **The bigger picture:** Blood pressure, blood sugar, cholesterol, fitness, sleep and how you feel all matter as much as any single number on the scale.
+- **Question:** Why can a very muscular person have a high BMI? **BMI can’t tell muscle from fat** ✓ / Muscle is unhealthy / BMI counts muscle twice — BMI only uses weight and height, so it can’t see what the weight is made of.
+- **Try this:** If you’re curious, measure your waist with a soft tape and log it next to your weight in Body › Weight.
+
+Sources:
+- [CDC: About body mass index (BMI)](https://www.cdc.gov/bmi/about/index.html)
+- [NHLBI: Assessing your weight and health risk](https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm)
+
+### 8. 📈 Numbers go up and down
+
+- **Dewey:** No number stays perfectly still. Knowing why helps you not worry about one odd reading.
+- **Normal ups and downs:** Blood pressure, heart rate, blood sugar and weight all change through the day. Food, water, sleep, stress, exercise and even talking can shift them.
+- **White coat effect:** Some people’s blood pressure is higher at the doctor’s office just from nerves. Home readings can help show what’s typical for you.
+- **Question:** Your blood pressure is high at the doctor but normal at home. What might explain it? **The white coat effect** ✓ / Your monitor is magic / You have two hearts — Nerves at the office can raise blood pressure. Share your home log with your doctor.
+- **Dewey:** So how do you read your numbers well?
+- **Look at the trend:** Several readings over days or weeks tell you much more than one. That’s why Littlespring shows averages and charts instead of focusing on single days.
+- **Same conditions:** Measure at the same time and in the same way each time, like weighing in the morning after the bathroom, so readings are fair to compare.
+- **Question:** What tells you the most about your health numbers? One reading / **The trend over several readings** ✓ / The highest reading ever — Trends smooth out the normal day-to-day noise.
+- **Try this:** Pick one number you track and look at its chart over the last month instead of today’s value.
+
+Sources:
+- [American Heart Association: Monitoring your blood pressure at home](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home)
+- [CDC: Measuring your blood pressure](https://www.cdc.gov/high-blood-pressure/measure/index.html)
+
+### 9. 💬 Talking with your doctor
+
+- **Dewey:** Appointments are short. A little preparation helps you get the most out of them.
+- **Before you go:** Write down your questions, your symptoms and when they started, and every medicine and supplement you take. Bring your blood pressure log or other numbers you track.
+- **Start with what matters most:** Ask your most important question first, in case time runs short.
+- **Question:** What’s a good thing to bring to an appointment? **A list of your medicines and questions** ✓ / Nothing, the doctor knows everything / Only your insurance card — A written list makes sure nothing important gets forgotten.
+- **Dewey:** During the visit, it’s okay to ask until you understand.
+- **Good questions:** What does this result mean for me? What are my choices? What happens next, and when should I hear back? Is there anything I can do at home?
+- **Repeat it back:** Saying the plan back in your own words, or asking for it in writing, helps you remember. Bringing a friend or family member can help too.
+- **Question:** You don’t understand a test result the doctor explained. What should you do? Nod and look it up later / **Ask them to explain it again in plain words** ✓ / Ignore it — Doctors want you to understand. Asking again is completely normal.
+- **Try this:** Before your next appointment, write down your top three questions. Littlespring’s appointment summary can also put your recent numbers on one page to share.
+
+Sources:
+- [AHRQ: Questions to ask before your appointment](https://www.ahrq.gov/patients-consumers/patient-involvement/ask-your-doctor/questions-before-appointment.html)

@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.24','2026-12-20','Three more courses',['Dewey has three new courses: Grocery shopping on a budget, First aid basics, and Your health numbers. That’s 27 more short lessons, each with quick checks and sources.']],
  ['15.23','2026-12-20','Cooking lessons',['Dewey has a new course: Cooking basics. Nine short lessons on knife skills, kitchen food safety, cooking meat to the right temperature, roasting, keeping vitamins in vegetables, rice and beans, flavor with less salt, leftovers, and reading a recipe.','Lessons can now show a picture for each lesson. The pictures are on the way.']],
  ['15.22','2026-12-19','No doubled-up bedtime reminders',['Bedtime alerts now list any other reminder that rings near bedtime, like one you made yourself, with a Turn off button so you don’t get two at once.']],
  ['15.21','2026-12-19','Limit marks on food bars',['The calorie bar now shows a mark for your faster-loss target and your limit, with the numbers under it. Once you pass one, the mark turns solid and the bar changes color after it: orange past the faster-loss target, red past the limit.','Protein, fiber, sodium and caffeine bars mark their goal or limit too, and run past the mark when you go over.']],

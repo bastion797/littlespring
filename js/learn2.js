@@ -1,4 +1,4 @@
-/* Littlespring · Dewey's courses (12.82). Five courses (Nutrition, Exercise science, Mind and psychology, Sleep and meditation, Cooking basics),
+/* Littlespring · Dewey's courses (12.82). Eight courses (Nutrition, Exercise science, Mind and psychology, Sleep and meditation, Cooking basics, Grocery shopping, First aid, Health numbers),
    9 lessons each, from data/courses.js (built by tools/lessons/build.py). A lesson is a run of short steps: Dewey's message on top
    of a reading card, check questions along the way, a "try this", then the sources. Home suggests the next lesson (one course
    after another); Mind › Lessons lists every course. Saved in st.learn {done:{lessonId:date}, ans:{"lessonId:card":choice},

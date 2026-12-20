@@ -13,6 +13,7 @@ def add(en, es):
     pairs[en] = es
 for c in COURSES:
     cid, _, name, blurb, lessons = c
+    if cid not in ES: continue  # newer courses: Spanish added straight to done.json
     es = ES[cid]; assert len(es) == len(lessons), cid
     add(name, NAMES[name])
     for l, (t, cards) in zip(lessons, es):
