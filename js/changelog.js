@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.25','2026-12-20','Lesson pictures',['Every one of Dewey’s 72 lessons now has its own picture, at the start of the lesson, in the lesson list and on Home.']],
  ['15.24','2026-12-20','Three more courses',['Dewey has three new courses: Grocery shopping on a budget, First aid basics, and Your health numbers. That’s 27 more short lessons, each with quick checks and sources.']],
  ['15.23','2026-12-20','Cooking lessons',['Dewey has a new course: Cooking basics. Nine short lessons on knife skills, kitchen food safety, cooking meat to the right temperature, roasting, keeping vitamins in vegetables, rice and beans, flavor with less salt, leftovers, and reading a recipe.','Lessons can now show a picture for each lesson. The pictures are on the way.']],
  ['15.22','2026-12-19','No doubled-up bedtime reminders',['Bedtime alerts now list any other reminder that rings near bedtime, like one you made yourself, with a Turn off button so you don’t get two at once.']],
