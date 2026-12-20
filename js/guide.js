@@ -168,6 +168,7 @@ const HELP=[
   ['Journal','Mind → Journal.',{p:'mind',m:{mindMode:'notes'},say:'A private place for notes.'}]]],
  ['Stats and health data',[
   ['All your stats and reports','Hub → Stats & reports.',{p:'hub',m:{hubMode:'stats'},say:'Charts for everything you track.'}],
+  ['Deep connections: everything you track, compared','Hub → Stats & reports → Connections, or tap the Connections card on Home.',{p:'hub',m:{hubMode:'stats'},sel:'[data-act=stv][data-v=conn]',say:'Tap <b>Connections</b>. Every finding opens to show how it was found, with a chart and the numbers.'}],
   ['Connections: what affects your mood, sleep and energy','Me → Monthly report, and the Connections card on Home.',{p:'report',say:'Patterns from your own logs, like sleep schedule, meal timing, caffeine, weather and your cycle.'}],
   ['Experiments (Dewey’s lab notebook)','Hub → Overview → Dewey’s lab notebook.',{p:'hub',m:{hubMode:'over'},sel:'#labcard',say:'Try one change for 14 days. Dewey compares mood, energy, sleep and symptoms with the 14 days before.'}],
   ['Weather in Connections','Turn on Match my weather in Sprig’s garden.',{p:'garden',say:'With <b>Match my weather</b> on, Connections also compares hot days, rain and air pressure.'}],

@@ -68,6 +68,7 @@ STEPS = [
     ('Quick log', 'check_features', 'quicklog', ()),
     ('Arrange Home', 'check_features', 'home_drag', ()),
     ('Night screen', 'check_features', 'night_screen', ()),
+    ('Deep connections', 'check_features', 'deep_connections', ()),
     ('Soft panels', 'check_features', 'soft_panels', ()),
     ('First run and Spanish', 'check_features', 'first_run', ()),
     ('Read a record, more symptoms', 'check_features', 'records_read', ()),

@@ -3044,3 +3044,61 @@ def bedtime_alerts(R, browser, base):
     R.check('tonight’s bedtime alert is skipped once night mode is on', ev("(()=>{const D=new Date();D.setHours(23,59,0,0);return !natPlan().some(x=>x.actionTypeId==='ls-bed'&&x.schedule.at&&new Date(x.schedule.at)<=D)})()"))
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+SEED_DEEP = """(()=>{const D=[];for(let i=89;i>=1;i--)D.push(addD(today(),-i));
+ // a seeded random so the pattern is the same every run
+ let s=7;const rnd=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+ st.sleep=[];st.moods=[];st.walks=[];st.habits={};st.vitals=(st.vitals||[]).filter(v=>v.t!=='hr');
+ D.forEach((d,i)=>{const dr=rnd()<.3,wk=rnd()*40;
+  st.habits[d]={dr:dr?2:0};
+  // drinks the night before → shorter sleep (sleep is saved on the morning it ends)
+  const prevDr=i>0&&st.habits[D[i-1]].dr>0,h=Math.round((7.6-(prevDr?1.3:0)+(rnd()-.5)*.8)*10)/10;
+  st.sleep.push({id:'ds'+i,d,h,bed:'23:00',wake:'07:00',q:Math.max(1,Math.min(5,Math.round(h-3+rnd()*.8)))});
+  st.walks.push({id:'dw'+i,d,m:Math.round(wk)});
+  // more sleep → better mood; Mondays a bit lower; walking → more energy
+  const mon=new Date(d+'T12:00').getDay()===1;
+  st.moods.push({d,m:Math.max(1,Math.min(5,Math.round(h-3.6+(mon?-1:0)+rnd()*.9))),e:Math.max(1,Math.min(5,Math.round(2+wk/14+rnd()*.8)))});
+  // resting heart rate slowly drops over 3 months
+  st.vitals.push({id:'dv'+i,t:'hr',d,v:Math.round(70-i/12+rnd()*2)})});
+ save()})()"""
+
+
+def deep_connections(R, browser, base):
+    """Deep connections (15.26): Stats & reports › Connections compares everything with everything, with explanations."""
+    R.sec('Deep connections (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    ev(SEED_DEEP)
+    S = ev("dcData().R.map(t=>dcSentence(t))")
+    has = lambda *w: any(all(x in s for x in w) for s in S)
+    R.check('it finds that more sleep goes with a better mood', has('more sleep', 'your mood is better'), S[:10])
+    R.check('it finds that drinks go with shorter sleep that night', has('After days with drinks', 'your sleep is shorter that night'), S[:10])
+    R.check('it finds that more walking goes with more energy', has('more walking', 'your energy is higher'), S[:10])
+    R.check('weekly rhythm: mood is lowest on Mondays', ev("dcData().WK.some(t=>t.s.k==='mood'&&t.w===1&&t.a<t.b)"), ev("dcData().WK.map(t=>[t.s.k,t.w])"))
+    R.check('trends: resting heart rate going down over 3 months', ev("dcData().TR.some(t=>t.s.k==='rhr'&&t.B<t.A)"), ev("dcData().TR.map(t=>t.s.k)"))
+    R.check('best days: best-mood days had more sleep the night before', ev("dcData().B.some(b=>b.Y.k==='mood'&&b.L.some(x=>x.X.k==='sleep'&&x.a>x.b))"))
+    R.check('random noise isn’t reported: nothing links rain-free data like blood pressure that wasn’t logged', ev("dcData().R.every(t=>t.Y.k!=='bps'&&t.X.k!=='bps')"))
+    R.check('a planted non-link (walking and sleep) isn’t reported', not has('walking', 'sleep is'), S)
+    # the page
+    show(pg, "stView='nums';hubMode='stats';go('hub')", 600)
+    R.check('Stats & reports has Numbers and Connections tabs', ev("!!document.querySelector('[data-act=stv][data-v=conn]')&&!!document.querySelector('[data-act=stv][data-v=nums]')"))
+    ev("document.querySelector('[data-act=stv][data-v=conn]').click()"); pg.wait_for_timeout(400)
+    R.check('the Connections tab lists what goes together, best days, weekly rhythm, trends and Explore', ev("(()=>{const t=document.getElementById('view').textContent;return /What goes together/.test(t)&&/best days/.test(t)&&/weekly rhythm/.test(t)&&/What’s changing/.test(t)&&!!document.getElementById('dcexp')})()"))
+    ev("document.querySelector('.dcitem summary').click()"); pg.wait_for_timeout(200)
+    R.check('tapping a finding explains how it was found, with a chart, strength and coincidence chance', ev("(()=>{const d=document.querySelector('.dcitem[open]');return !!d&&/How we found this/.test(d.textContent)&&/Link strength/.test(d.textContent)&&/coincidence/.test(d.textContent)&&!!d.querySelector('svg,.bar')})()"))
+    pg.screenshot(path=str(OUT / 'deep-connections.png'), full_page=True)
+    ev("(()=>{const s=document.getElementById('dcx');s.value='walk';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(300)
+    ev("(()=>{const s=document.getElementById('dcy');s.value='energy';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(300)
+    R.check('Explore any two: walking and energy shows a chart and a plain sentence', ev("(()=>{const e=document.getElementById('dcexp');return !!e.querySelector('svg')&&/energy is higher/.test(e.textContent)})()"), ev("document.getElementById('dcexp').textContent.slice(0,300)"))
+    ev("document.querySelector('[data-act=dcl][data-l=next]').click()"); pg.wait_for_timeout(300)
+    R.check('…and can switch to the next day', ev("dcL==='next'&&!!document.getElementById('dcexp')"))
+    R.check('the shared report includes the connections', 'Connections (last 3 months)' in ev("(stView='nums',stP='month',stO=0,stReportText())"))
+    # Home card opens the tab
+    show(pg, "st.settings.homeHide=[];go('home')", 600)
+    btn = ev("!!document.querySelector('#inscard [data-act=dcopen]')")
+    R.check('the Home Connections card has “See all connections”', btn)
+    if btn:
+        ev("document.querySelector('#inscard [data-act=dcopen]').click()"); pg.wait_for_timeout(600)
+        R.check('…which opens Stats & reports › Connections', ev("location.hash==='#hub'&&hubMode==='stats'&&stView==='conn'&&!!document.querySelector('.dcitem')"))
+    R.check('no errors', not errs, errs); ctx.close()

@@ -825,6 +825,23 @@
             "privacy": "none: uses the bedtime and wind-down settings already listed in Privacy",
             "feeds": "none: a reminder only",
             "art": "reuses: no new art, a notification button"
+        },
+        {
+            "name": "Deep connections (Stats & reports › Connections)",
+            "files": [
+                "js/deep.js"
+            ],
+            "help": [
+                "Deep connections: everything you track, compared"
+            ],
+            "badges": "none: reading your own patterns, not an activity to reward",
+            "privacy": "none: saves nothing new, only reads data already listed in Privacy",
+            "feeds": [
+                "stats",
+                "report",
+                "connections"
+            ],
+            "art": "reuses: existing emoji art (link, leaf, calendar, trend-up, search, star, alarm, report, warning)"
         }
     ],
     "base": [
