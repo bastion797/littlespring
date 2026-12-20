@@ -5614,6 +5614,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.28','2026-12-20','Unlock more insights',['New side goal: Unlock more insights. It shows how many more days of logging each kind of insight needs, in Stats & reports › Connections and on Hub › Overview.','You get a note when you unlock a new kind of insight.']],
  ['15.27','2026-12-20','Clearer best days',['Your best days vs your hardest (Stats & reports › Connections) now labels the two columns and says in plain words what each row means.','Days with only a little food logged are left out of food comparisons, so a half-logged day doesn’t look like a low-sugar or low-calorie day.']],
  ['15.26','2026-12-20','Deeper connections',['Stats & reports has a new Connections tab. It compares everything you track with everything else: the same day, the next day, and over a few days in a row.','Tap any finding to see how it was found, with a chart, the numbers, and how likely it is to be a coincidence.','Also new there: your best days vs your hardest, your weekly rhythm, what’s changing over 3 months, and Explore any two.','The Connections card on Home now opens the full list.']],
  ['15.25','2026-12-20','Lesson pictures',['Every one of Dewey’s 72 lessons now has its own picture, at the start of the lesson, in the lesson list and on Home.']],
@@ -6501,7 +6502,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.27',APP_NOTE='Clearer best days';
+var APP_VER='15.28',APP_NOTE='Unlock more insights';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -12910,6 +12911,31 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');
   t+='\nPatterns in my own logs, not proof of cause.';
   if(navigator.share)navigator.share({title:'Littlespring connections',text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('Connections copied')).catch(()=>toast('Couldn’t copy'));return}});
 document.addEventListener('change',ev=>{if(ev.target.id==='dcx'){dcX=ev.target.value;render();const e=document.getElementById('dcexp');if(e)e.scrollIntoView({block:'nearest'})}else if(ev.target.id==='dcy'){dcY=ev.target.value;render();const e=document.getElementById('dcexp');if(e)e.scrollIntoView({block:'nearest'})}});
+
+/* ---------- side goal: unlock more insights (15.28) ----------
+   Not a main goal: a small progress card in Connections and on Hub › Overview showing how much more logging
+   each kind of insight needs. Counts days in the last 90; a toast when a level is reached the first time. */
+function dcLevels(){const D=dcDays(90),has=(L,d)=>L.some(x=>x.d===d),M=st.moods||[];
+ const mood=D.filter(d=>M.some(x=>x.d===d&&x.m)).length,both=D.filter(d=>M.some(x=>x.d===d&&x.m)&&has(st.sleep,d)).length,
+  food=D.filter(d=>{const F=st.food.filter(f=>f.d===d);return new Set(F.map(f=>f.ml)).size>=2}).length;
+ return[['first','🔗','First connections','Days with a mood check-in and sleep logged',both,21],
+  ['best','🌟','Best vs hardest days','Days with a mood check-in',mood,21],
+  ['food','🥗','Food connections','Days with 2 or more meals logged',food,21],
+  ['solid','📈','Solid connections, weekly rhythm and trends','Days with a mood check-in and sleep logged',both,56]].map(([k,i,t,what,n,need])=>({k,i,t,what,n:Math.min(n,need),need,done:n>=need}))}
+function dcGoalHTML(small){const L=dcLevels(),left=L.filter(x=>!x.done);if(small&&!left.length)return'';
+ const next=left[0];
+ return`<div class="card" id="dcgoal"><div class="ex-top"><h3 style="margin:0">🎯 Unlock more insights</h3><span class="lab">side goal</span></div>
+ <p class="lab" style="margin:4px 0 6px">${left.length?'The more days you log, the more Littlespring can find. Each bar fills as you log (last 3 months).':'All unlocked. Keep logging so your insights stay fresh.'}</p>
+ ${L.filter(x=>!small||!x.done).map(x=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:2px 8px"><span style="min-width:0">${x.i} ${esc(x.t)}</span><span class="lab">${x.done?'✓ Unlocked':`${x.n} of ${x.need} days`}</span></div>
+  <div class="g2bar" role="progressbar" aria-label="${esc(x.t)}" aria-valuemin="0" aria-valuemax="${x.need}" aria-valuenow="${x.n}"><i style="width:${Math.round(x.n/x.need*100)}%;background:${x.done?'var(--ok)':'var(--acc)'}"></i></div>${x.done?'':`<span class="lab">${esc(x.what)}</span>`}</div>`).join('')}
+ ${next?`<p style="margin:8px 0 0"><span>Next: ${esc(next.t)}, ${next.need-next.n} more day${next.need-next.n===1?'':'s'}.</span> <span>${next.k==='food'?'Log at least 2 meals today.':'A quick mood check-in today counts.'}</span></p>`:''}</div>`}
+// a level reached for the first time gets a toast
+function dcGoalCheck(){try{const S=st.settings,got=S.insLv||(S.insLv=[]),L=dcLevels().filter(x=>x.done&&!got.includes(x.k));if(!L.length)return;
+ L.forEach(x=>got.push(x.k));save0();setTimeout(()=>toast(`🎯 New insights unlocked: ${L[L.length-1].t}`),600)}catch(e){}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{
+ if(tab==='hub'&&hubMode==='over'&&!document.getElementById('dcgoal')){const g=document.querySelector('#view .gcard');const h=dcGoalHTML(true);if(g&&h)g.insertAdjacentHTML('afterend',h)}
+ if(tab==='hub'&&hubMode==='stats'&&stView==='conn'&&!document.getElementById('dcgoal')){const c=document.querySelector('#bodyc .card');if(c)c.insertAdjacentHTML('afterend',dcGoalHTML(false))}
+ if(tab==='home')dcGoalCheck()}catch(e){}return r}}
 
 ;
 window.__lsBundling=0;route();

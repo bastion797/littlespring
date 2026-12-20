@@ -827,7 +827,7 @@
             "art": "reuses: no new art, a notification button"
         },
         {
-            "name": "Deep connections (Stats & reports › Connections)",
+            "name": "Deep connections (Stats & reports › Connections) and the Unlock more insights side goal",
             "files": [
                 "js/deep.js"
             ],
@@ -835,7 +835,7 @@
                 "Deep connections: everything you track, compared"
             ],
             "badges": "none: reading your own patterns, not an activity to reward",
-            "privacy": "none: saves nothing new, only reads data already listed in Privacy",
+            "privacy": "none: saves only which insight levels you've unlocked (settings.insLv), part of Settings in Privacy",
             "feeds": [
                 "stats",
                 "report",
