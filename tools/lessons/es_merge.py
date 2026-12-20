@@ -2,11 +2,11 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from build import COURSES
-from nut_es import NUT_ES; from move_es import MOVE_ES; from mind_es import MIND_ES; from sleep_es import SLEEP_ES
+from nut_es import NUT_ES; from move_es import MOVE_ES; from mind_es import MIND_ES; from sleep_es import SLEEP_ES; from cook_es import COOK_ES
 HEAD = {'nut': ('Nutrición', 'Qué hay en la comida, cuánto necesitas y cómo comer en la vida real.'),
         'move': None, 'mind': None, 'sleep': None}
-ES = {'nut': NUT_ES, 'move': MOVE_ES, 'mind': MIND_ES, 'sleep': SLEEP_ES}
-NAMES = {'Nutrition': 'Nutrición', 'Exercise science': 'Ciencia del ejercicio', 'Mind and psychology': 'Mente y psicología', 'Sleep and meditation': 'Sueño y meditación'}
+ES = {'nut': NUT_ES, 'move': MOVE_ES, 'mind': MIND_ES, 'sleep': SLEEP_ES, 'cook': COOK_ES}
+NAMES = {'Nutrition': 'Nutrición', 'Exercise science': 'Ciencia del ejercicio', 'Mind and psychology': 'Mente y psicología', 'Sleep and meditation': 'Sueño y meditación', 'Cooking basics': 'Cocina básica'}
 pairs = {}
 def add(en, es):
     if en in pairs and pairs[en] != es: print('different Spanish for one English string:', en[:60])

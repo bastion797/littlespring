@@ -158,7 +158,7 @@ const HELP=[
   ['Meditate or do a quick breathing break','Mind → Meditate.',{p:'mind',m:{mindMode:'med'},sel:'text:Quick breathing',say:'Try a 1-minute breathing break, or set up a longer session below.'}],
   ['Mood check-in','Mind → Mood, or on Home.',{p:'mind',m:{mindMode:'mood'},sel:'text:How are you today',say:'Tap the face that fits today.'}],
   ['Help right now','Mind → Mood → Help right now.',{p:'mind',m:{mindMode:'mood'},sel:'#sosbtn',say:'For cravings, stress, a rough day or a sleepless night. You can also write down your why.'}],
-  ['Dewey’s lessons','On Home, and in Mind → Lessons.',{p:'mind',m:{mindMode:'learn'},sel:'#lessoncard',say:'Four short courses: nutrition, exercise, mind and sleep. Each lesson is a few cards with quick checks, and lists its sources at the end.'}],
+  ['Dewey’s lessons','On Home, and in Mind → Lessons.',{p:'mind',m:{mindMode:'learn'},sel:'#lessoncard',say:'Five short courses: nutrition, exercise, mind, sleep and cooking. Each lesson is a few cards with quick checks, and lists its sources at the end.'}],
   ['Emotion words and one-minute tools','Mind → Mood: tap your mood, then pick a word that fits.',{p:'mind',m:{mindMode:'mood'},say:'After your mood, pick a word like <b>anxious</b> or <b>proud</b> and try the short tool that appears.'}],
   ['Afternoon energy check-in','Mind → Mood, from noon.',{p:'mind',m:{mindMode:'mood'},say:'From noon you can also rate your afternoon energy. It helps spot what causes slumps.'}],
   ['Therapy and psychiatry notes','Mind → Therapy.',{p:'mind',m:{mindMode:'therapy'},sel:'#tnbring',say:'Add things to <b>bring up next time</b>, and save notes after each session or visit. They stay private.'}],

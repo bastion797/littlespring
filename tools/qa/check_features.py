@@ -1617,7 +1617,8 @@ def courses(R, browser, base):
     R.sec('Dewey’s courses (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     ev = pg.evaluate
-    R.check('four courses of nine lessons', ev("COURSES().length===4&&COURSES().every(c=>c[4].length===9)"))
+    R.check('five courses of nine lessons, cooking included', ev("COURSES().length===5&&COURSES().every(c=>c[4].length===9)&&COURSES()[4][0]==='cook'"))
+    R.check('lesson pictures show only once their sheet is cut in', ev("lsnPic('zz','')===''&&(()=>{const a=window.LS_LSNART;window.LS_LSNART=['zz'];const h=lsnPic('zz','');window.LS_LSNART=a;return h.includes('img/lsn/zz.webp')})()"))
     R.check('every lesson has Dewey messages, 2+ questions, a try-this and sources', ev("allLessons().every(({l})=>l[3].some(c=>c[0]==='d')&&l[3].filter(c=>c[0]==='q').length>=2&&l[3].some(c=>c[0]==='t')&&l[4].length>0&&l[4].every(s=>/^https:\\/\\//.test(s[1])))"))
     ev("location.hash='#home'"); pg.wait_for_timeout(400)
     R.check('Home suggests the first lesson', ev("(document.getElementById('lessoncard')||{}).textContent.includes('Energy in, energy out')"))
@@ -1640,7 +1641,7 @@ def courses(R, browser, base):
     ev("document.querySelector('#lsnsheet [data-act=lsnx]').click()"); pg.wait_for_timeout(300)
     R.check('a half-read lesson shows Continue on Home', ev("/Continue/.test(document.getElementById('lessoncard').textContent)"))
     ev("mindMode='learn';location.hash='#mind'"); pg.wait_for_timeout(400)
-    R.check('Mind › Lessons lists all four courses with progress', ev("document.querySelectorAll('#bodyc .lsnrow').length===36&&/1 of 9/.test(document.getElementById('bodyc').textContent)"))
+    R.check('Mind › Lessons lists all five courses with progress', ev("document.querySelectorAll('#bodyc .lsnrow').length===45&&/1 of 9/.test(document.getElementById('bodyc').textContent)"))
     R.check('old one-question lessons still count for badges', ev("(()=>{learnSt().done.l3='2026-12-01';return progress().badges.some(b=>b.id==='learn1'&&b.ok)})()"))
     R.check('no errors', not errs, errs); ctx.close()
 

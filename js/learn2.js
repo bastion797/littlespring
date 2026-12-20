@@ -1,4 +1,4 @@
-/* Littlespring · Dewey's courses (12.82). Four courses (Nutrition, Exercise science, Mind and psychology, Sleep and meditation),
+/* Littlespring · Dewey's courses (12.82). Five courses (Nutrition, Exercise science, Mind and psychology, Sleep and meditation, Cooking basics),
    9 lessons each, from data/courses.js (built by tools/lessons/build.py). A lesson is a run of short steps: Dewey's message on top
    of a reading card, check questions along the way, a "try this", then the sources. Home suggests the next lesson (one course
    after another); Mind › Lessons lists every course. Saved in st.learn {done:{lessonId:date}, ans:{"lessonId:card":choice},
@@ -6,6 +6,8 @@
 const COURSES=()=>window.LS_COURSES||[];
 const allLessons=()=>COURSES().flatMap(c=>c[4].map((l,i)=>({c,l,i})));
 const lsnFind=id=>allLessons().find(x=>x.l[0]===id);
+// lesson pictures (img/lsn/<id>.webp), listed in data/courses.js once their sheet is cut in
+const lsnPic=(id,st_)=>(window.LS_LSNART||[]).includes(id)?`<img class="lsn-pic" src="img/lsn/${id}.webp" alt="" loading="lazy" style="${st_}">`:'';
 const learnSt=()=>{let L=st.learn;if(!L||typeof L!=='object')L=st.learn={};['done','ans','at'].forEach(k=>{if(!L[k]||typeof L[k]!=='object'||Array.isArray(L[k]))L[k]={}});return L};
 // suggested order: lesson 1 of each course, then lesson 2 of each, and so on
 function lsnOrder(){const C=COURSES(),O=[];for(let i=0;i<9;i++)C.forEach(c=>{if(c[4][i])O.push(c[4][i][0])});return O}
@@ -17,7 +19,7 @@ function lsnSteps(l){const S=[];let pend=[];l[3].forEach((c,k)=>{if(c[0]==='d'){
 let lessonOpen=null;
 function lessonCardHTML(){const T=lessonToday();if(!T.id)return`<div class="card lessoncard" id="lessoncard"><div class="lab">Dewey’s lessons</div><b>🏆 You finished every course!</b><p class="lab" style="margin:4px 0 0">Read any lesson again in Mind › Lessons.</p></div>`;
  const x=lsnFind(T.id),l=x.l,steps=lsnSteps(l).length,at=learnSt().at[l[0]]||0;
- return`<div class="card lessoncard" id="lessoncard"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><div class="lab">Dewey’s lesson · ${esc(x.c[2])} · ${x.i+1} of ${x.c[4].length}</div><b>${l[1]} ${esc(l[2])}</b></div>
+ return`<div class="card lessoncard" id="lessoncard"><div class="row" style="justify-content:space-between;align-items:center;gap:8px">${lsnPic(l[0],'width:64px;height:64px;object-fit:contain;flex:none')}<div style="flex:1;min-width:0"><div class="lab">Dewey’s lesson · ${esc(x.c[2])} · ${x.i+1} of ${x.c[4].length}</div><b>${l[1]} ${esc(l[2])}</b></div>
   <button ${T.read&&!T.going?'class="ghost"':'class="pri"'} data-act="lsnopen" data-id="${l[0]}">${at>0?'Continue':T.read?'Keep going':'Start'}</button></div>${T.read&&!T.going?`<p class="lab" style="margin:6px 0 0">Nice work today. This one’s here whenever you want it.</p>`:''}${at>0?`<div class="lsnbar" aria-hidden="true"><i style="width:${Math.round(at/steps*100)}%"></i></div>`:''}</div>`}
 function lsnCardHTML(id,s){const c=s.card;if(!c)return'';const A=learnSt().ans,key=id+':'+s.k;
  if(c[0]==='p')return`<div class="card lsn-read"><h3 style="margin:0 0 6px">${esc(c[1])}</h3><p style="margin:0;font-size:1.05em;line-height:1.55">${esc(c[2])}</p></div>`;
@@ -29,11 +31,12 @@ function lessonHTML(id){const x=lsnFind(id);if(!x)return'';const l=x.l,L=learnSt
  const head=`<div class="row" style="justify-content:space-between;align-items:center"><span class="lab">${esc(x.c[1]+' '+x.c[2])} · Lesson ${x.i+1} of ${x.c[4].length}</span><button class="ghost" data-act="lsnx" aria-label="Close">✕</button></div>
   <h2 style="margin:4px 0 8px">${l[1]} ${esc(l[2])}</h2><div class="lsnbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${at}" aria-label="Lesson progress"><i style="width:${Math.round(at/n*100)}%"></i></div>`;
  if(at>=n){const nx=lessonToday().id;
-  return`<div class="lsn-in" style="max-width:640px;margin:0 auto">${head}<div class="lsn-done card" style="text-align:center"><b style="font-size:1.15em">Lesson done!</b><p class="lab" style="margin:4px 0 0">${Object.keys(L.done).filter(k=>lsnFind(k)).length} of ${allLessons().length} lessons read</p></div>
+  return`<div class="lsn-in" style="max-width:640px;margin:0 auto">${head}<div class="lsn-done card" style="text-align:center">${lsnPic(id,'display:block;margin:0 auto 6px;max-width:140px;max-height:140px;object-fit:contain')}<b style="font-size:1.15em">Lesson done!</b><p class="lab" style="margin:4px 0 0">${Object.keys(L.done).filter(k=>lsnFind(k)).length} of ${allLessons().length} lessons read</p></div>
    <div class="card"><h3 style="margin:0 0 6px">Sources</h3><p class="lab" style="margin:0 0 6px">Where this lesson’s facts come from.</p>${l[4].map(s=>`<p style="margin:6px 0"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></p>`).join('')}</div>
    <div class="row" style="gap:8px;margin-top:10px">${nx&&nx!==id?`<button class="pri" style="flex:1" data-act="lsnopen" data-id="${nx}">Next lesson</button>`:''}<button class="ghost" style="flex:1" data-act="lsnx">Done</button></div></div>`}
  const s=S[at],c=s.card,q=c&&c[0]==='q',answered=!q||L.ans[id+':'+s.k]!=null;
  return`<div class="lsn-in" style="max-width:640px;margin:0 auto">${head}
+  ${at===0?lsnPic(id,'display:block;margin:4px auto 8px;width:min(240px,60%);max-height:200px;object-fit:contain'):''}
   ${s.say.map(t=>`<div class="lsn-say"><img src="${typeof buddyArt==='function'?buddyArt('talk'):'img/art/buddy-idle-poster.webp'}" alt="" class="lsn-dew"><p>${esc(t)}</p></div>`).join('')}
   ${lsnCardHTML(id,s)}
   <div class="row" style="gap:8px;margin-top:12px">${at>0?`<button class="ghost" data-act="lsnback">‹ Back</button>`:''}<button class="pri" style="flex:1" data-act="lsnnext" ${answered?'':'disabled'}>${at===n-1?'Finish':'Next'}</button></div>
