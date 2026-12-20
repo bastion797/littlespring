@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.27','2026-12-20','Clearer best days',['Your best days vs your hardest (Stats & reports › Connections) now labels the two columns and says in plain words what each row means.','Days with only a little food logged are left out of food comparisons, so a half-logged day doesn’t look like a low-sugar or low-calorie day.']],
  ['15.26','2026-12-20','Deeper connections',['Stats & reports has a new Connections tab. It compares everything you track with everything else: the same day, the next day, and over a few days in a row.','Tap any finding to see how it was found, with a chart, the numbers, and how likely it is to be a coincidence.','Also new there: your best days vs your hardest, your weekly rhythm, what’s changing over 3 months, and Explore any two.','The Connections card on Home now opens the full list.']],
  ['15.25','2026-12-20','Lesson pictures',['Every one of Dewey’s 72 lessons now has its own picture, at the start of the lesson, in the lesson list and on Home.']],
  ['15.24','2026-12-20','Three more courses',['Dewey has three new courses: Grocery shopping on a budget, First aid basics, and Your health numbers. That’s 27 more short lessons, each with quick checks and sources.']],

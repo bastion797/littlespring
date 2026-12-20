@@ -53,7 +53,10 @@ function dcBH(T,q){const s=T.slice().sort((a,b)=>a.p-b.p),m=s.length;let cut=-1;
 function dcData(){const key=(typeof ins3Gen!=='undefined'?ins3Gen:0)+'|'+today()+'|'+st.food.length+'|'+st.sleep.length+'|'+(st.moods||[]).length;if(dcC&&dcC.key===key)return dcC;
  const D=dcDays(92),S=dcSeries(),idx=Object.fromEntries(D.map((d,i)=>[d,i]));
  const logged=D.map(d=>st.food.some(f=>f.d===d)||st.sleep.some(x=>x.d===d)||(st.moods||[]).some(x=>x.d===d)||sessions().some(s=>s.date===d)||!!(st.habits||{})[d]||st.walks.some(w=>w.d===d));
- S.forEach(s=>{let v=D.map(d=>{try{const x=s.f(d);return x!=null&&isFinite(x)?+x:null}catch(e){return null}});if(s.ev){const f=v.findIndex(x=>x!=null);v=v.map((x,i)=>x!=null?x:f>=0&&i>=f&&logged[i]?0:null)}s.v=v;s.cnt=v.filter(x=>x!=null).length;s.nz=v.filter(x=>x).length});
+ // days with only a little food logged (under half your usual day, or one meal) would make food numbers look low: leave them out of food comparisons
+ const kd=D.map(d=>{const F=st.food.filter(f=>f.d===d);return F.length?{k:F.reduce((a,f)=>a+(+f.k||0),0),m:new Set(F.map(f=>f.ml)).size}:null}),ks=kd.filter(Boolean).map(x=>x.k).sort((a,b)=>a-b),kmed=ks.length?ks[Math.floor(ks.length/2)]:0;
+ const full=kd.map(x=>!!x&&x.m>=2&&x.k>=kmed*.5);
+ S.forEach(s=>{let v=D.map((d,i)=>{if(s.cat==='Food'&&!full[i])return null;try{const x=s.f(d);return x!=null&&isFinite(x)?+x:null}catch(e){return null}});if(s.ev){const f=v.findIndex(x=>x!=null);v=v.map((x,i)=>x!=null?x:f>=0&&i>=f&&logged[i]?0:null)}s.v=v;s.cnt=v.filter(x=>x!=null).length;s.nz=v.filter(x=>x).length});
  const live=S.filter(s=>s.cnt>=8&&(!s.ev||s.nz>=3)&&new Set(s.v.filter(x=>x!=null)).size>1);
  dcC={key,D,idx,S:live,all:S};dcC.R=dcFind(dcC);dcC.B=dcBest(dcC);dcC.WK=dcWeek(dcC);dcC.TR=dcTrend(dcC);return dcC}
 
@@ -111,6 +114,7 @@ const DCLAG={same:'the same day',next:'the next day',build:'a few days in a row'
 function dcHow(t){const X=t.X,Y=t.Y,L=[];
  L.push(`We looked at ${t.n} days where you have both ${X.yn} and ${Y.yn}.`);
  const how=t.lag==='next'?(Y.night?'We matched each day with the night that followed.':'We matched each day with the day after.'):t.lag==='build'?(X.night&&!Y.night?'We used the average of the 3 nights before each day.':'We used the average of each 3-day stretch and the day after it.'):X.night&&!Y.night?'We matched each night with the day after it.':'';if(how)L.push(how);
+ if(X.cat==='Food'||Y.cat==='Food')L.push('Days with little food logged (one meal, or under half your usual day) are left out.');
  if(t.bin)L.push(`On the ${t.nh} days with ${X.n}, your ${Y.yn} averaged ${dcFmt(Y,t.a)}. On the ${t.nl} days without, it averaged ${dcFmt(Y,t.b)}.`);
  else L.push(`On your ${t.nh} days with the most ${X.yn} (${dcFmt(X,t.cutHi)} or more), your ${Y.yn} averaged ${dcFmt(Y,t.a)}. On your ${t.nl} days with the least (${dcFmt(X,t.cutLo)} or less), it averaged ${dcFmt(Y,t.b)}.`);
  return L}
@@ -133,7 +137,7 @@ function dcBars(rows,Y){const mx=Math.max(...rows.map(r=>Math.abs(r[1])),0)||1,l
  return`<div style="margin:8px 0">${rows.map(([l,v,c])=>`<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center;margin:4px 0"><span class="lab" style="width:38%;flex:none">${esc(l)}</span><div class="bar" style="flex:1;height:10px;margin:0"><i style="width:${Math.max(3,Math.round((v-lo)/(mx-lo||1)*100))}%;background:${c||'var(--acc)'}"></i></div><b style="min-width:72px;text-align:right;font-size:14px">${esc(Y?dcFmt(Y,v):String(v))}</b></div>`).join('')}</div>`}
 
 /* ---------- your best days vs your hardest ---------- */
-function dcBest(C){const out=[];['mood','energy','slq'].forEach(k=>{const Y=C.S.find(s=>s.k===k);if(!Y)return;const I=Y.v.map((v,i)=>[v,i]).filter(x=>x[0]!=null);if(I.length<14)return;
+function dcBest(C){const out=[];['mood','energy','slq'].forEach(k=>{const Y=C.S.find(s=>s.k===k);if(!Y)return;const I=Y.v.map((v,i)=>[v,i]).filter(x=>x[0]!=null);if(I.length<21)return;
   const s=I.slice().sort((a,b)=>b[0]-a[0]),q=Math.max(4,Math.floor(I.length/3)),top=s.slice(0,q),bot=s.slice(-q);if(dcMean(top.map(x=>x[0]))-dcMean(bot.map(x=>x[0]))<.5)return;
   const L=[];C.S.forEach(X=>{if(X.fam===Y.fam||X.k===k)return;
    const A=top.map(x=>X.v[x[1]]).filter(v=>v!=null),B=bot.map(x=>X.v[x[1]]).filter(v=>v!=null);if(A.length<4||B.length<4)return;
@@ -167,10 +171,13 @@ function dcItem(t,i){const g=dcGood(t),H=dcHow(t),pct=Math.round(Math.abs(t.r)*1
  <p style="margin:6px 0"><b>Link strength:</b> <span>${pct} out of 100</span> <span class="lab">(0 means no link, 100 means they always move together)</span></p>
  <p style="margin:6px 0"><b>Chance it’s a coincidence:</b> <span>${esc(dcOdds(t.p))}</span></p>
  <p class="lab" style="margin:6px 0">This shows two things moving together in your own logs. It doesn’t prove one causes the other: something else, like a busy week or feeling unwell, can affect both. To test it, try one change for two weeks in Dewey’s lab notebook (Hub › Overview).</p></div></details>`}
-function dcBestHTML(C){if(!C.B.length)return'';
- return`<div class="card"><h3>🌟 Your best days vs your hardest</h3><p class="lab" style="margin:4px 0">What was different on the days you felt best.</p>${C.B.map(b=>`<details style="border-top:1px solid var(--line);padding:8px 0" open><summary style="cursor:pointer;list-style:none;min-height:40px"><b>Your best ${esc(b.Y.yn)} days</b> <span class="lab">(${b.n} best vs ${b.n} hardest, ${esc(dcFmt(b.Y,b.top))} vs ${esc(dcFmt(b.Y,b.bot))})</span></summary>
- ${b.L.map(x=>`<div class="row" style="gap:8px;flex-wrap:nowrap;justify-content:space-between;margin:6px 0"><span style="flex:1">${esc(x.X.yn.charAt(0).toUpperCase()+x.X.yn.slice(1))}</span><b style="white-space:nowrap">${esc(dcFmt(x.X,x.a))}</b><span class="lab">vs</span><span style="white-space:nowrap">${esc(dcFmt(x.X,x.b))}</span></div>`).join('')}
- <details style="margin-top:4px"><summary class="lab" style="cursor:pointer">How we found this</summary><p class="lab" style="margin:6px 0">We took your ${b.n} days with the highest ${esc(b.Y.yn)} and your ${b.n} with the lowest from the last 3 months, and compared everything else you logged on those days. The first number is your best days, the second your hardest. Only differences that are big and unlikely to be chance are listed (sleep is the night before).</p></details></details>`).join('')}</div>`}
+function dcBestLine(x){const up=x.a>x.b,w=x.X.u==='clock'?(up?'later':'earlier'):up?'higher':'lower';return`On your best days, your ${x.X.yn} was ${w}.`}
+function dcBestHTML(C){if(!C.B.length)return'';const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ return`<div class="card"><h3>🌟 Your best days vs your hardest</h3><p class="lab" style="margin:4px 0">What was different on the days you felt best.</p>${C.B.map(b=>`<details style="border-top:1px solid var(--line);padding:8px 0" open><summary style="cursor:pointer;list-style:none;min-height:40px"><b>Your best ${esc(b.Y.yn)} days</b></summary><p class="lab" style="margin:2px 0 0">Your ${b.n} best days (${esc(dcFmt(b.Y,b.top))} on average) compared with your ${b.n} hardest (${esc(dcFmt(b.Y,b.bot))}).</p>
+ <div class="row lab" style="gap:8px;flex-wrap:nowrap;justify-content:flex-end;margin:8px 0 0;font-size:13px"><span style="flex:1"></span><span style="width:92px;text-align:right">Best days</span><span style="width:92px;text-align:right">Hardest days</span></div>
+ ${b.L.map(x=>`<div style="border-top:1px solid var(--line);padding:6px 0"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:baseline"><span style="flex:1;min-width:0">${esc(cap(x.X.yn))}</span><b style="width:92px;flex:none;text-align:right">${esc(dcFmt(x.X,x.a))}</b><span style="width:92px;flex:none;text-align:right">${esc(dcFmt(x.X,x.b))}</span></div><span class="lab" style="display:block">${esc(dcBestLine(x))}</span></div>`).join('')}
+ ${b.L.some(x=>x.X.cat==='Food')?`<p class="lab" style="margin:6px 0 0">Food numbers only count days with your meals logged; days with little food logged are left out.</p>`:''}
+ <details style="margin-top:4px"><summary class="lab" style="cursor:pointer">How we found this</summary><p class="lab" style="margin:6px 0">We took your ${b.n} days with the highest ${esc(b.Y.yn)} and your ${b.n} with the lowest from the last 3 months, and compared everything else you logged on those days. Only differences that are big and unlikely to be chance are listed (sleep is the night before). It shows what went along with your best days, not what caused them.</p></details></details>`).join('')}</div>`}
 function dcWeekHTML(C){if(!C.WK.length)return'';
  return`<div class="card"><h3>📅 Your weekly rhythm</h3>${C.WK.map(t=>{const up=t.a>t.b,g=t.s.dir==null?null:up===!!t.s.dir;return`<p style="margin:8px 0">${g===true?'🌿':g===false?'⚠️':'📅'} Your ${esc(t.s.yn)} is ${up?'highest':'lowest'} on ${esc(dcDay(t.w))} (${esc(t.s.u==='clock'?dcFmt(t.s,t.a):dcFmt(Object.assign({},t.s,{u:t.s.bin?'none':''}),t.a))} vs ${esc(dcFmt(t.s.bin?Object.assign({},t.s,{u:'none'}):t.s,t.b))} on other days).</p>`}).join('')}
  <details><summary class="lab" style="cursor:pointer">How we found this</summary><p class="lab" style="margin:6px 0">For each thing you track, we compared each day of the week with all the other days over the last 3 months. A day is listed only when it stands out clearly, after allowing for how many days and things we checked.</p></details></div>`}

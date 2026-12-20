@@ -3080,12 +3080,16 @@ def deep_connections(R, browser, base):
     R.check('best days: best-mood days had more sleep the night before', ev("dcData().B.some(b=>b.Y.k==='mood'&&b.L.some(x=>x.X.k==='sleep'&&x.a>x.b))"))
     R.check('random noise isn’t reported: nothing links rain-free data like blood pressure that wasn’t logged', ev("dcData().R.every(t=>t.Y.k!=='bps'&&t.X.k!=='bps')"))
     R.check('a planted non-link (walking and sleep) isn’t reported', not has('walking', 'sleep is'), S)
+    R.check('Fixed bugs stay fixed: days with only a little food logged are left out of food comparisons, so they don’t look like “less sugar on hard days” (15.27)', ev("""(()=>{const d1=addD(today(),-3),d2=addD(today(),-4),i=x=>dcData().D.indexOf(x);st.food=st.food.filter(f=>f.d!==d1&&f.d!==d2);
+      st.food.push({id:'df1',d:d1,ml:'breakfast',k:600,p:30},{id:'df2',d:d1,ml:'lunch',k:700,p:30},{id:'df3',d:d1,ml:'dinner',k:800,p:40},{id:'df4',d:d2,ml:'snack',k:150,p:2});save();dcC=null;
+      const K=dcData().all.find(s=>s.k==='kcal');return K.v[i(d1)]===2100&&K.v[i(d2)]===null})()"""))
     # the page
     show(pg, "stView='nums';hubMode='stats';go('hub')", 600)
     R.check('Stats & reports has Numbers and Connections tabs', ev("!!document.querySelector('[data-act=stv][data-v=conn]')&&!!document.querySelector('[data-act=stv][data-v=nums]')"))
     ev("document.querySelector('[data-act=stv][data-v=conn]').click()"); pg.wait_for_timeout(400)
     R.check('the Connections tab lists what goes together, best days, weekly rhythm, trends and Explore', ev("(()=>{const t=document.getElementById('view').textContent;return /What goes together/.test(t)&&/best days/.test(t)&&/weekly rhythm/.test(t)&&/What’s changing/.test(t)&&!!document.getElementById('dcexp')})()"))
     ev("document.querySelector('.dcitem summary').click()"); pg.wait_for_timeout(200)
+    R.check('best vs hardest days label the two columns and say what each row means', ev("(()=>{const t=document.getElementById('view').textContent;return /Best days/.test(t)&&/Hardest days/.test(t)&&/On your best days, your/.test(t)})()"))
     R.check('tapping a finding explains how it was found, with a chart, strength and coincidence chance', ev("(()=>{const d=document.querySelector('.dcitem[open]');return !!d&&/How we found this/.test(d.textContent)&&/Link strength/.test(d.textContent)&&/coincidence/.test(d.textContent)&&!!d.querySelector('svg,.bar')})()"))
     pg.screenshot(path=str(OUT / 'deep-connections.png'), full_page=True)
     ev("(()=>{const s=document.getElementById('dcx');s.value='walk';s.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(300)
