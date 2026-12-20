@@ -1,0 +1,35 @@
+61	, set your bedtime and how early to get a heads-up. At bedtime, tap
+88	<b>Bedtime alerts</b>
+235	A heads-up to get ready, then a bedtime alert with a
+236	A heads-up to get ready, then a bedtime alert with a <b>Start night mode</b> button. Tap it and the night screen opens.
+770	Bed at {x}. Time to get ready: teeth, charger, lights down.
+772	Bedtime alert set for {x}
+773	Bedtime alerts
+774	Bedtime alerts now list any other reminder that rings near bedtime, like one you made yourself, with a Turn off button so you don’t get two at once.
+775	Bedtime alerts with a Start night mode button (Android app)
+874	Body → Sleep → Smart alarm and snoring → Bedtime alerts.
+1578	Did you mean AM?
+1706	Easier to end night mode
+2249	Get ready
+2258	Get-ready and bedtime alerts, with a Start night mode button.
+2516	Holding “Hold to end night mode” no longer selects its words or pops up Copy and Translate on Android. Just hold until it fills.
+2667	If you start night mode with an alarm more than {n} hours away, the app asks if you meant AM or PM, so a {n}:{n} PM mix-up can’t make you miss a {n}:{n} AM wake-up.
+2820	Keep {x}
+2993	Limit marks on food bars
+3540	New beta download page with install steps for Android, iPhone, iPad and computers, in English and Spanish.
+3558	New on Android: turn on Bedtime alerts in Body › Sleep › Smart alarm. You get a heads-up to get ready, then a bedtime alert with a Start night mode button. Tap it and the night screen opens, no digging through the app.
+3658	No doubled-up bedtime reminders
+3796	Notifications are off for Littlespring.
+3860	On phones with an older Android web engine, pop-ups like the language picker and the Update bar were see-through. They have their backgrounds again.
+3967	Opening the privacy policy or another page on the website no longer replaces the app’s offline copy.
+4219	Pop-ups fixed on older Android phones
+4291	Protein, fiber, sodium and caffeine bars mark their goal or limit too, and run past the mark when you go over.
+4444	Reminder turned off
+5466	Tap Start night mode when you lie down. I’ll keep the night screen dim.
+5602	That’s {x} in bed before your {x} alarm.
+5634	The calorie bar now shows a mark for your faster-loss target and your limit, with the numbers under it. Once you pass one, the mark turns solid and the bar changes color after it: orange past the faster-loss target, red past the limit.
+5977	Turn on <b>Bedtime alerts</b>, set your bedtime and how early to get a heads-up. At bedtime, tap <b>Start night mode</b> in the notification and the night screen opens.
+6053	Updates arrive again
+6096	Use {x}
+6650	Your alarm is set for {x}, about {x} hours from now. Did you mean {x}?
+7244	button. Tap it and the night screen opens.

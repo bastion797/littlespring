@@ -25,10 +25,10 @@ window.THRIVE_PRICES=[
 ['spinach',.8,'cup'],['kale',.6,'cup'],['mixed greens',.8,'cup'],['romaine',2.5,'ea',{n:6}],['butter lettuce',3,'ea'],['lettuce',.5,'cup'],
 ['coleslaw',2.5,'can'],['cabbage',.5,'cup'],['broccoli florets',1.2,'cup'],['broccoli',2.5,'ea',{n:4}],['cauliflower',3.5,'ea',{n:4}],
 ['green beans',2.5,'lb',{c:.25}],['asparagus',3.5,'lb'],['brussels',3,'lb'],['mushroom',1.2,'cup'],
-['berr',2,'cup'],['raspberr',2.5,'cup'],['blueberr',2,'cup'],['cilantro',1,'ea',{n:2}],['parsley',1,'ea',{n:2}],['herbs',1.5,'cup'],['basil',3,'ea'],
+['berr',2,'cup'],['raspberr',2.5,'cup'],['blueberr',2,'cup'],['cilantro',1,'ea',{n:2}],['parsley',1,'ea',{n:2}],['herbs',1.5,'cup'],['mint',2,'ea',{n:2}],['basil',3,'ea'],
 ['chili',.25,'ea'],['pico de gallo',2.5,'cup'],['salsa',.2,'tbsp'],['hummus',.25,'tbsp'],
 // frozen
-['riced cauliflower',1,'cup'],['frozen mixed berr',1.3,'cup'],['frozen berr',1.3,'cup'],['frozen peas',.6,'cup'],['frozen corn',.6,'cup'],
+['riced cauliflower',1,'cup'],['frozen cauliflower',2.5,'lb'],['frozen mixed berr',1.3,'cup'],['frozen berr',1.3,'cup'],['frozen peas',.6,'cup'],['frozen corn',.6,'cup'],
 ['stir-fry vegetables',.8,'cup'],['edamame',1,'cup'],['frozen banana',.3,'ea'],
 // grains & bread
 ['bread',.3,'ea'],['bagel',.6,'ea'],['tortilla',.35,'ea'],['pita',.6,'ea'],['bun',.6,'ea'],['rice cakes',.2,'ea'],

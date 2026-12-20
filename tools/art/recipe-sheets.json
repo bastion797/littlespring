@@ -3480,6 +3480,49 @@
      ]
     }
    ]
+  },
+  {
+   "file": "recipes-57.png",
+   "meal": "n",
+   "added": "2026-12-20",
+   "cells": [
+    {
+     "pic": "salsa-verde-baked-eggs-pork",
+     "ids": [
+      "salsa-verde-baked-eggs-pork"
+     ]
+    },
+    {
+     "pic": "turkey-zucchini-patties-eggs",
+     "ids": [
+      "turkey-zucchini-patties-eggs"
+     ]
+    },
+    {
+     "pic": "chicken-thigh-cacciatore-cauli",
+     "ids": [
+      "chicken-thigh-cacciatore-cauli"
+     ]
+    },
+    {
+     "pic": "turkey-picadillo-cauli-rice",
+     "ids": [
+      "turkey-picadillo-cauli-rice"
+     ]
+    },
+    {
+     "pic": "thai-pork-larb-cabbage",
+     "ids": [
+      "thai-pork-larb-cabbage"
+     ]
+    },
+    {
+     "pic": "pork-egg-foo-young",
+     "ids": [
+      "pork-egg-foo-young"
+     ]
+    }
+   ]
   }
  ]
 }
