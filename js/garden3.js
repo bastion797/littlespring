@@ -67,7 +67,7 @@ const GGO={trail:['Track a walk','startwalk'],orchard:['Log food','food'],greenh
 function gPoke(el){el.classList.remove('gpoke');void el.offsetWidth;el.classList.add('gpoke');el.addEventListener('animationend',()=>el.classList.remove('gpoke'),{once:true});try{buzz(8)}catch(e){}}
 
 /* ---------- Dewey in the garden ---------- */
-const DEWG=['Hi! Look how much your garden has grown!','I’m reading about rare flowers. Sprig really wants a sunflower.','Every leaf in this garden came from something you did.','Tap anything you’ve earned and I’ll tell you about it.','This branch is my favorite reading spot.','Sprig and I love it here. Thanks for growing it!'];
+const DEWG=['Hi! Look how much your garden has grown!','I’m reading about rare flowers. Sprig really wants a sunflower.','Every leaf in this garden came from something you did.','Tap anything you’ve earned and I’ll tell you about it.','Sprig’s roof is my favorite reading spot.','Sprig and I love it here. Thanks for growing it!'];
 const DEWN=['Mmm… five more minutes…','Zzz… is it morning yet?','*yawn* The stars are pretty tonight…','Sprig’s asleep too. Shh…'];
 let dewT=null;
 function dewTap(el,x,y){const night=typeof buddyNight==='function'&&buddyNight(),moves=night?['talk-sleepy']:['wave','cheer','talk-garden','think'],m=moves[Math.floor(Math.random()*moves.length)];

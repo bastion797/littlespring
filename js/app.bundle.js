@@ -5349,7 +5349,7 @@ recapCardHTML=function(){return checkinHTML()+goalCardHTML()};
 /* ---------- garden visits ---------- */
 var gvT=0;
 function gardenVisitAdd(){if(tab!=='garden'||typeof gArea==='undefined'||gArea!=='main')return;clearTimeout(gvT);gvT=setTimeout(()=>{const P=document.querySelector('#gscroll .gpanel[data-area=main]');if(!P||P.querySelector('.gbonus,.gdewey'))return;
- P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="${buddyArt(buddyNight()?'sleep':'read')}" alt="${esc(BUDDY)} ${buddyNight()?'asleep':'reading'}" style="left:23.33%;top:16.44%;width:8.33%">`);
+ P.insertAdjacentHTML('beforeend',`<img class="gdewey" src="${buddyArt(buddyNight()?'sleep':'read')}" alt="${esc(BUDDY)} ${buddyNight()?'asleep':'reading'}" style="left:46%;top:11.11%;width:8.33%">`);
  const S=st.settings;if(S.gLeafDay===today())return;let r=S.gLeafRoll;if(!r||r.d!==today()){r={d:today(),y:Math.random()<.6};S.gLeafRoll=r;save()}if(!r.y)return;
  const x=12+Math.random()*70,y=18+Math.random()*40;P.insertAdjacentHTML('beforeend',`<button class="gbonus" data-act="gleaf" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="A bonus leaf! Tap to catch it">🍃</button>`)},500)}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=gleaf]');if(!b)return;const S=st.settings;if(S.gLeafDay===today())return;const n=3+Math.floor(Math.random()*6);S.gLeafDay=today();const G=GD();G.bonus=(+G.bonus||0)+n;save();
@@ -5427,7 +5427,7 @@ var GGO={trail:['Track a walk','startwalk'],orchard:['Log food','food'],greenhou
 function gPoke(el){el.classList.remove('gpoke');void el.offsetWidth;el.classList.add('gpoke');el.addEventListener('animationend',()=>el.classList.remove('gpoke'),{once:true});try{buzz(8)}catch(e){}}
 
 /* ---------- Dewey in the garden ---------- */
-var DEWG=['Hi! Look how much your garden has grown!','I’m reading about rare flowers. Sprig really wants a sunflower.','Every leaf in this garden came from something you did.','Tap anything you’ve earned and I’ll tell you about it.','This branch is my favorite reading spot.','Sprig and I love it here. Thanks for growing it!'];
+var DEWG=['Hi! Look how much your garden has grown!','I’m reading about rare flowers. Sprig really wants a sunflower.','Every leaf in this garden came from something you did.','Tap anything you’ve earned and I’ll tell you about it.','Sprig’s roof is my favorite reading spot.','Sprig and I love it here. Thanks for growing it!'];
 var DEWN=['Mmm… five more minutes…','Zzz… is it morning yet?','*yawn* The stars are pretty tonight…','Sprig’s asleep too. Shh…'];
 var dewT=null;
 function dewTap(el,x,y){const night=typeof buddyNight==='function'&&buddyNight(),moves=night?['talk-sleepy']:['wave','cheer','talk-garden','think'],m=moves[Math.floor(Math.random()*moves.length)];
@@ -5614,6 +5614,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.29','2026-12-20','Dewey has a new reading spot',['In Sprig’s garden, Dewey now reads on top of Sprig’s house, so he no longer covers the decorations on the big tree.']],
  ['15.28','2026-12-20','Unlock more insights',['New side goal: Unlock more insights. It shows how many more days of logging each kind of insight needs, in Stats & reports › Connections and on Hub › Overview.','You get a note when you unlock a new kind of insight.']],
  ['15.27','2026-12-20','Clearer best days',['Your best days vs your hardest (Stats & reports › Connections) now labels the two columns and says in plain words what each row means.','Days with only a little food logged are left out of food comparisons, so a half-logged day doesn’t look like a low-sugar or low-calorie day.']],
  ['15.26','2026-12-20','Deeper connections',['Stats & reports has a new Connections tab. It compares everything you track with everything else: the same day, the next day, and over a few days in a row.','Tap any finding to see how it was found, with a chart, the numbers, and how likely it is to be a coincidence.','Also new there: your best days vs your hardest, your weekly rhythm, what’s changing over 3 months, and Explore any two.','The Connections card on Home now opens the full list.']],
@@ -6502,7 +6503,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.28',APP_NOTE='Unlock more insights';
+var APP_VER='15.29',APP_NOTE='Dewey has a new reading spot';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
