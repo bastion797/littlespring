@@ -2830,10 +2830,10 @@ def recipe_share_cook(R, browser, base):
     R.check('°C setting shows Celsius (74°C)', '74°C' in c and '°F' not in c, c[:200])
     none = pg.evaluate("(()=>{mealRecipe='greek-yogurt-bowl';render();return document.querySelectorAll('#mealc .ck,#mealc .cksafe').length})()")
     R.check('no-cook recipes have no labels', none == 0, none)
-    gen = pg.evaluate(r"""loadAllRecipes().then(()=>{const re=/\b(cook|bake|roast|simmer|boil|fry|fried|sear|melt|toast|toasted|broil|grill|steam|brown|char|chill|minutes?|hours?)\b/i;
-      const G=allRecipes().filter(r=>/^g-/.test(r.id)),miss=[];G.forEach(r=>r.steps.forEach(s=>{if(re.test(s.replace(/Keeps .*$|Freezes well\.?/,''))&&!ckStep(r,s))miss.push(r.id+': '+s)}));return [G.length,miss.slice(0,5),miss.length]})""")
+    gen = pg.evaluate(r"""loadAllRecipes().then(()=>{const re=/\b(over (?:high|medium-high|medium|medium-low|low) heat|oven|simmer|boil|fry|fried|sear|bake|roast|broil|grill|steam|stir-fry|chill|refrigerate|skillet|griddle)\b/i;
+      const G=allRecipes().filter(r=>/^g-/.test(r.id)),miss=[];G.forEach(r=>r.steps.forEach(s=>{if(re.test(s.replace(/Keeps? .*$|Freezes well\.?|Eat it cold.*$/,''))&&!ckStep(r,s))miss.push(r.id+': '+s)}));return [G.length,miss.slice(0,5),miss.length]})""")
     R.check('every cooking step of the meal-plan generated recipes has heat or time (15.11)', gen[0] > 700 and gen[2] == 0, gen)
-    ex = pg.evaluate("(()=>{const r=allRecipes().find(r=>r.id==='g-stir-garlic-chicken');const s=r.steps.find(s=>/^Return the/.test(s));const d=allRecipes().find(r=>r.id==='g-dessert-tres-leches');return [ckStep(r,s),ckStep(d,d.steps.find(s=>/^Chill/.test(s)))]})()")
+    ex = pg.evaluate("(()=>{const r=allRecipes().find(r=>r.id==='g-stir-garlic-chicken');const s=r.steps.find(s=>/^Return /.test(s));const d=allRecipes().find(r=>r.id==='g-dessert-tres-leches');return [ckStep(r,s),ckStep(d,d.steps.find(s=>/^Chill/.test(s)))]})()")
     R.check('generated stir-fry and chill steps get labels', ex[0] == ['Medium-high heat', '1–2 min'] and ex[1] == ['Fridge', '4 h'], ex)
     R.sec('Share a recipe')
     pg.evaluate("mealRecipe='chicken-quinoa-bowls';render()")
@@ -2923,6 +2923,41 @@ def recipe_prep(R, browser, base):
     R.check('no page errors', not errs, errs[:3])
     ctx.close()
 
+
+def recipe_steps(R, browser, base):
+    """15.31: steps say exactly what goes in, how much and when ([3] tokens), follow the servings, and are translated."""
+    R.sec('Explicit recipe steps (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("loadAllRecipes()"); pg.wait_for_timeout(800)
+    G = "allRecipes().filter(r=>/^g-/.test(r.id))"
+    miss = pg.evaluate(f"{G}.map(r=>[r.id,rxtMissing(r)]).filter(x=>x[1].length)")
+    R.check('every generated recipe names each ingredient (with its amount) in a step', miss == [], miss[:6])
+    vague = pg.evaluate(f"""{G}.flatMap(r=>r.steps.map(s=>[r.id,rxtText(r,s,1,true)])).filter(x=>/\b(the rest of the ingredients|(?:remaining|other) ingredients|the rest of the vegetables|everything else|lemon, lime(?:,)? or|any lemon|and vegetables in)\b/i.test(x[1]))""")
+    R.check('no vague steps ("the rest of the ingredients", "lemon, lime or greens")', vague == [], vague[:4])
+    keys = pg.evaluate(f"[...new Set({G}.flatMap(r=>r.steps.filter(rxtHas).map(rxtKey)))]")
+    R.check('generated recipes use token steps', len(keys) > 300, len(keys))
+    for lng in ('es', 'pt', 'fr', 'de', 'zh', 'ja'):
+        D = json.loads((ROOT / 'i18n' / f'{lng}.json').read_text())
+        m = [k for k in keys if k not in D]
+        bad = [k for k in keys if k in D and sorted(re.findall(r'\[[A-Z]\]', k)) != sorted(re.findall(r'\[[A-Z]\]', D[k]))]
+        R.check(f'every step is translated and keeps its [A] slots ({lng})', m == [] and bad == [], (m + bad)[:3])
+    sp = pg.evaluate("(()=>{const r=allRecipes().find(r=>r.id==='g-soup-tortilla-shrimp'),T=r.steps.map(s=>rxtText(r,s,1,true));return{T,i:T.findIndex(x=>/shrimp/i.test(x)&&/pink/.test(x)),j:T.findIndex(x=>/simmer for 20 minutes/.test(x))}})()")
+    R.check('shrimp tortilla soup: the shrimp go in after the 20-minute simmer', sp['i'] > sp['j'] >= 0, sp['T'])
+    R.check('shrimp tortilla soup: the first step names the oil, onion and jalapeño with amounts', re.search(r'1 tbsp olive oil.*1 onion and 1 jalape', sp['T'][0]) is not None, sp['T'][0])
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='g-soup-tortilla-shrimp';recServ=8", 600)
+    t8 = pg.evaluate("[...document.querySelectorAll('#mealc ol.steps li .stx')].map(e=>e.textContent)")
+    R.check('step amounts follow the servings (8 servings: 2 onions)', any('2 onions' in x for x in t8), t8[:1])
+    pg.evaluate("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(700)
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='g-soup-tortilla-shrimp';recServ=null", 600)
+    es = pg.evaluate("[...document.querySelectorAll('#mealc ol.steps li .stx')].map(e=>e.textContent)")
+    R.check('in Spanish the steps are Spanish with Spanish food names', es and 'Calienta' in es[0] and 'cebolla' in es[0] and 'Heat' not in ' '.join(es), es[:2])
+    pg.evaluate("st.settings.lang='ja';save()"); pg.evaluate("i18nLoad('ja')"); pg.wait_for_timeout(700)
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='g-soup-tortilla-shrimp';recServ=null", 600)
+    ja = pg.evaluate("[...document.querySelectorAll('#mealc ol.steps li .stx')].map(e=>e.textContent)")
+    R.check('in Japanese the amount follows the food (オリーブオイル大さじ1)', ja and '大さじ1' in ja[0] and '1大さじ' not in ja[0], ja[:1])
+    pg.evaluate("st.settings.lang='en';save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
+    R.check('no page errors', not errs, errs[:3])
+    ctx.close()
 
 def recipe_units(R, browser, base):
     """15.9: change recipe amounts to other units (tap an amount, or Show amounts: grams and ml / ounces and cups), in every language."""

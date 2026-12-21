@@ -54,7 +54,7 @@ try{const vm=require('vm');const ctx={window:{}};vm.createContext(ctx);['data/re
  const EF=JSON.parse(L.rd('i18n/es-food.json')),RX=ctx.window.THRIVE_RX||[],miss=[];
  const has=x=>!!(EF.full[x]||es[x]);
  RX.forEach(r=>{if(!has(r[1]))miss.push('name: '+r[1]);String(r[8]||'').split(';').forEach(i=>{const nm=(i.split('|')[1]||'').trim();if(nm&&!has(nm)&&!EF.full[nm.toLowerCase()])miss.push('ingredient: '+nm)});
-  String(r[9]||'').split('|').map(x=>x.trim()).filter(Boolean).forEach(st=>{if(!EF.steps[st])miss.push('step: '+st.slice(0,50))})});
+  String(r[9]||'').split('|').map(x=>x.trim()).filter(Boolean).forEach(st=>{const k=/\[\d+(?:n|\*\d+\/\d+)?\]/.test(st)?require('../../js/rxsteps.js').rxtKey(st):null;if(k?!es[k]:!(EF.steps[st]||es[st]))miss.push('step: '+st.slice(0,50))})});
  const u=[...new Set(miss)];ck('every recipe has Spanish (name, ingredients, steps): add lines to tools/i18n/food/es/text-*.tsv, then run food_build.py es',!u.length,u.slice(0,10).join('; ')+(u.length>10?` … and ${u.length-10} more`:''))}
 catch(e){ck('recipe Spanish check runs',false,String(e).slice(0,200))}
 console.log(JSON.stringify(out));

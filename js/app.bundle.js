@@ -1191,7 +1191,7 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
  <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
   <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}</div>
- ${prepHTML(r)}<div class="card"><h3>How to make it</h3>${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}<span class="stx">${esc(x)}</span></li>`).join('')}</ol></div>
+ ${prepHTML(r)}<div class="card"><h3>How to make it</h3>${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}${rxtItem(r,x,sc)}</li>`).join('')}</ol></div>
  <div class="card"><h3>Plan it</h3><div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
  <button class="pri wide" data-act="radd" style="margin-top:10px">Add to meal plan</button>
@@ -5615,6 +5615,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.31','2026-12-21','Step-by-step recipes',['Recipe steps now say exactly what goes in, how much, and when. No more “the rest of the ingredients”.','Ingredients go in at the right time, like shrimp in the last few minutes of a soup.','Amounts in the steps change with the servings, in every language.']],
  ['15.30','2026-12-21','Get it ready: prep for every recipe',['Every recipe now has a Get it ready list before the steps. It says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on.','Shared recipes and the recipe page show it too, in all seven languages.']],
  ['15.29','2026-12-20','Dewey has a new reading spot',['In Sprig’s garden, Dewey now reads on top of Sprig’s house, so he no longer covers the decorations on the big tree.']],
  ['15.28','2026-12-20','Unlock more insights',['New side goal: Unlock more insights. It shows how many more days of logging each kind of insight needs, in Stats & reports › Connections and on Hub › Overview.','You get a note when you unlock a new kind of insight.']],
@@ -6505,7 +6506,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.30',APP_NOTE='Get it ready: prep for every recipe';
+var APP_VER='15.31',APP_NOTE='Step-by-step recipes';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -6877,7 +6878,7 @@ async function rshUnpack(s){s=String(s||'');const p=s[0],B=atob(s.slice(1).repla
 function rshPayload(r){const V=document.getElementById('view'),txt=el=>(el.innerText||el.textContent||'').trim();
  const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing li')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
  const sv=recServ??r.serv,sc=sv/r.serv;
- const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.slice(),l:typeof I18L!=='undefined'?I18L:'en'};
+ const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
  if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
  o.n=o.n.slice(0,120);o.i=o.i.slice(0,60).map(x=>String(x).slice(0,160));o.x=o.x.slice(0,40).map(x=>String(x).slice(0,600));return o}
 
@@ -7160,7 +7161,7 @@ var CK_RULES=[[/^Return the .+, add the sauce and toss 1 to 2 minutes/,['mh','1-
 function ckRule(s){for(const [re,v] of CK_RULES){const m=re.exec(s);if(m)return typeof v==='function'?v(m,s):v}return null}
 // [heat words, time words] for one step of a built-in recipe, or null
 // "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
-function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];
+function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
  if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)e=ckRule(s);if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}
@@ -7337,11 +7338,11 @@ function prepCue(P,txt){if(!P[3])return'';const re=new RegExp(P[3].source,'gi');
 var PREP_VEG=/^(?:onion|redonion|bellpep|carrot|celery|zucchini|cucumber|tomato|mushroom|broccoli|cauliflower|eggplant|sweetpot|potato|asparagus|greenbeans)$/;
 function prepPick(P,c){const cuts=P[4];if(!c)return'';if(cuts[c])return c;for(const n of PREP_NEAR[c]||[])if(cuts[n])return n;return''}
 /* [[label, instruction], …] for a built-in recipe; a recipe someone shared keeps the lines it came with (r.prep, already in their language) */
-function rxPrep(r){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||{};
+function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
  r.ing.forEach(i=>{const n=String(i.n||'').trim().toLowerCase();const P=PREP_ALL.find(p=>p[1].test(n));if(!P||seen.has(P[0]))return;
   let c=fix[P[0]];if(c===null)return;
   if(/\bslices?\b/.test(i.u||'')&&/^(?:mozz|freshmozz|cheddarblk|cheesesl|parm|ham)$/.test(P[0]))return;
-  if(c&&!P[4][c])return out.push([P[2],c]),seen.add(P[0]);// a written-out instruction
+  if(c&&!P[4][c])return out.push(keys?[P[0],c]:[P[2],c]),seen.add(P[0]);// a written-out instruction
   if(!c)c=prepPick(P,(PREP_WORDS.find(([w])=>w.test(n.replace(/^(?:sliced|diced|chopped|shredded|grated|crumbled|cubed) /,'')))||[])[1]);
   if(!c&&/^(?:sweetpot|potato)$/.test(P[0])&&/\b(?:bake|microwave|roast)(?: or (?:roast|bake|microwave))? the (?:sweet )?potato(?:es)?(?: at| for| until| \d)/i.test(steps))c='whole';
   if(!c&&P[0]==='potato'&&/\bmash(?:ed)? (?:the )?potato|potato(?:es)? and mash|mashed potato/i.test(steps))c='chunks';
@@ -7351,13 +7352,67 @@ function rxPrep(r){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.pre
   if(!c&&PREP_VEG.test(P[0]))c=prepPick(P,prepCue([0,0,0,/\b(?:vegetables|veggies)\b/],steps));
   if(!c&&P[5]===''&&!P[6][dish])return;// only when the recipe asks for it
   if(!c)c=P[6][dish]||P[5];
-  if(!P[4][c])return;seen.add(P[0]);out.push([P[2],P[4][c]])});
+  if(!P[4][c])return;seen.add(P[0]);out.push(keys?[P[0],c]:[P[2],P[4][c]])});
  return out}
 /* every built-in ingredient must be known: in PREP_NONE or a PREP food (QA) */
 function prepKnown(n){n=String(n||'').trim().toLowerCase();return PREP_NONE.test(n)||PREP_ALL.some(p=>p[1].test(n))}
 function prepHTML(r){const L=rxPrep(r);if(!L.length)return'';
  return`<div class="card rxprep"><h3>Get it ready</h3><p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul></div>`}
 if(typeof module!=='undefined')module.exports={rxPrep,prepKnown,prepDish,PREP_ALL,PREP_NONE};
+
+;
+
+/* ---- js/rxsteps.js ---- */
+/* Littlespring · Steps that say exactly what goes in, how much and when (15.31).
+   A built-in recipe step can name its ingredients with tokens: [3] = ingredient 3 with its amount ("1 onion"),
+   [3*1/2] = half of that amount, [3n] = the name only ("onion"). Amounts follow the servings buttons and the
+   "Show amounts" units, and the names follow the app's language.
+   Translations are looked up by the step's key, where each run of tokens ("[2], [3] and [5]") becomes one slot
+   [A], [B]…: "Add [A] and simmer over medium-low heat for 15 minutes." Translators keep the slots and may move them. */
+
+var RXT_ONE=/\[(\d+)(n|\*(\d+)\/(\d+))?\]/;
+var RXT_RUN=/\[\d+(?:n|\*\d+\/\d+)?\](?:(?:, and |, | and )\[\d+(?:n|\*\d+\/\d+)?\])*/g;
+var RXT_AND={en:' and ',es:' y ',pt:' e ',fr:' et ',de:' und ',zh:'和',ja:'と'};
+var rxtHas=s=>RXT_ONE.test(String(s||''));
+// the translation key: each run of tokens becomes [A], [B]…
+function rxtKey(s){let n=0;return String(s).replace(RXT_RUN,()=>'['+String.fromCharCode(65+n++)+']')}
+// one token as text; en = English names (for sharing, prep and labels)
+function rxtTok(r,tok,sc,en){const m=RXT_ONE.exec(tok);if(!m)return tok;let i=(r.ing||[])[+m[1]];if(!i)return'';
+ const loc=!en&&typeof FOODL!=='undefined'&&FOODL;
+ if(m[2]==='n')return loc&&typeof foodName==='function'?foodName(i.n):i.n;
+ const f=m[3]?(+m[3])/(+m[4]):1,q=i.q!=null&&!/^(?:oil for|to taste|for )/i.test(i.u||'');
+ if(!q)return loc&&typeof foodName==='function'?foodName(i.n):i.n;
+ // part of a count ("half of 2 limes" = 1 lime): use the singular name
+ if(f<1&&!i.u&&i.q*sc*f<=1){const one=String(i.n).replace(/(tomato|potato)es$/i,'$1').replace(/([^s])s$/i,'$1');if(one!==i.n&&(!loc||FOODL.full[one]!=null))i={...i,n:one}}
+ if(en){const was=typeof FOODL!=='undefined'?FOODL:null;try{if(was)FOODL=null;return typeof ucLine==='function'?ucLine(i,sc*f):ingTxt(i,sc*f)}finally{if(was)FOODL=was}}
+ let s=typeof ucLine==='function'?ucLine(i,sc*f):ingTxt(i,sc*f);
+ // German: an adjective in front of the food is lowercase mid-sentence ("6 Tassen salzarme Brühe")
+ if(loc&&typeof I18L!=='undefined'&&I18L==='de'&&typeof foodName==='function'){const nm=foodName(i.n),lo=nm.replace(/^\p{Lu}\p{Ll}+(?:e|er|es|en|em)(?=\s\p{Lu})/u,w=>w.toLowerCase());if(lo!==nm)s=s.replace(nm,lo)}
+ const L=loc&&typeof I18L!=='undefined'?I18L:'';if(L!=='ja'&&L!=='zh')return s;const nm=typeof foodName==='function'?foodName(i.n):i.n;return L==='ja'?rxtJa(s,nm):rxtZh(s,nm)}
+// Chinese counts take a measure word: 1 个胡萝卜
+function rxtZh(s,nm){if(!nm||!s.endsWith(nm))return s;const a=s.slice(0,-nm.length).trim();return/^[\d¼½¾⅓⅔⅛⅜⅝⅞.\/\s]+$/.test(a)?a.replace(/\s+/g,'')+' 个'+nm:s}
+// Japanese puts the amount after the food, with 大さじ/小さじ before the number: オリーブオイル大さじ1, 卵8個
+function rxtJa(s,nm){if(!nm||!s.endsWith(nm))return s;let a=s.slice(0,-nm.length).trim();if(!a)return s;
+ const m=/^(.+?)\s*(大さじ|小さじ)$/.exec(a);if(m)a=m[2]+m[1].trim();else if(/^[\d¼½¾⅓⅔⅛⅜⅝⅞.\/\s]+$/.test(a))a=a.replace(/\s+/g,'')+'個';return nm+a}
+function rxtRun(r,run,sc,lang){const X=run.match(new RegExp(RXT_ONE.source,'g')),nm=X.map(x=>/n\]$/.test(x));
+ // English: a name without its amount reads "the onion"; a run of names only gets one "the"
+ let T=X.map((x,j)=>{const v=rxtTok(r,x,sc,lang==='en');return v&&lang==='en'&&nm[j]&&!nm.every(Boolean)?'the '+v:v}).filter(Boolean);
+ if(lang==='en'&&nm.every(Boolean)&&T.length)T[0]='the '+T[0];
+ if(T.length<2)return T[0]||'';const and=RXT_AND[lang]||RXT_AND.en,sep=/^(?:zh|ja)$/.test(lang)?'、':', ';
+ return T.slice(0,-1).join(sep)+(lang==='en'&&T.length>2?',':'')+and+T[T.length-1]}
+// the step as the cook reads it, in the app's language when a translation of its key exists
+function rxtText(r,s,sc,forceEn){s=String(s);if(!rxtHas(s))return s;sc=sc||1;
+ const lang=!forceEn&&typeof I18L!=='undefined'&&I18L!=='en'&&typeof I18N!=='undefined'&&I18N?I18L:'en';
+ if(lang!=='en'){const tr=I18N[rxtKey(s)];if(tr){const runs=s.match(RXT_RUN)||[];return tr.replace(/\[([A-Z])\]/g,(x,c)=>{const run=runs[c.charCodeAt(0)-65];return run?rxtRun(r,run,sc,lang):''})}}
+ return s.replace(RXT_RUN,run=>rxtRun(r,run,sc,'en'))}
+// plain English with names only, for the prep list and heat labels to read
+function rxtPlain(r,s){return String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{const i=(r.ing||[])[+k];return i?'the '+i.n:''})}
+// the steps card list items
+function rxtItem(r,s,sc){if(!rxtHas(s))return`<span class="stx">${esc(s)}</span>`;return`<span class="stx" data-notr>${esc(rxtText(r,s,sc))}</span>`}
+// every ingredient that has an amount is named in some step (QA and the recipe tasks use this)
+function rxtMissing(r){const used=new Set();(r.steps||[]).forEach(s=>String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{used.add(+k);return x}));
+ return(r.ing||[]).map((i,k)=>[i,k]).filter(([i,k])=>!used.has(k)).map(([i])=>i.n)}
+if(typeof module!=='undefined')module.exports={rxtKey,rxtText,rxtPlain,rxtHas,rxtMissing};
 
 ;
 

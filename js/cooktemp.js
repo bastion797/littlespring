@@ -23,7 +23,7 @@ const CK_RULES=[[/^Return the .+, add the sauce and toss 1 to 2 minutes/,['mh','
 function ckRule(s){for(const [re,v] of CK_RULES){const m=re.exec(s);if(m)return typeof v==='function'?v(m,s):v}return null}
 // [heat words, time words] for one step of a built-in recipe, or null
 // "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
-function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];
+function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
  if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)e=ckRule(s);if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}

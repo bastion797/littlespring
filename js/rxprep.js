@@ -157,11 +157,11 @@ function prepCue(P,txt){if(!P[3])return'';const re=new RegExp(P[3].source,'gi');
 const PREP_VEG=/^(?:onion|redonion|bellpep|carrot|celery|zucchini|cucumber|tomato|mushroom|broccoli|cauliflower|eggplant|sweetpot|potato|asparagus|greenbeans)$/;
 function prepPick(P,c){const cuts=P[4];if(!c)return'';if(cuts[c])return c;for(const n of PREP_NEAR[c]||[])if(cuts[n])return n;return''}
 /* [[label, instruction], …] for a built-in recipe; a recipe someone shared keeps the lines it came with (r.prep, already in their language) */
-function rxPrep(r){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||{};
+function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
  r.ing.forEach(i=>{const n=String(i.n||'').trim().toLowerCase();const P=PREP_ALL.find(p=>p[1].test(n));if(!P||seen.has(P[0]))return;
   let c=fix[P[0]];if(c===null)return;
   if(/\bslices?\b/.test(i.u||'')&&/^(?:mozz|freshmozz|cheddarblk|cheesesl|parm|ham)$/.test(P[0]))return;
-  if(c&&!P[4][c])return out.push([P[2],c]),seen.add(P[0]);// a written-out instruction
+  if(c&&!P[4][c])return out.push(keys?[P[0],c]:[P[2],c]),seen.add(P[0]);// a written-out instruction
   if(!c)c=prepPick(P,(PREP_WORDS.find(([w])=>w.test(n.replace(/^(?:sliced|diced|chopped|shredded|grated|crumbled|cubed) /,'')))||[])[1]);
   if(!c&&/^(?:sweetpot|potato)$/.test(P[0])&&/\b(?:bake|microwave|roast)(?: or (?:roast|bake|microwave))? the (?:sweet )?potato(?:es)?(?: at| for| until| \d)/i.test(steps))c='whole';
   if(!c&&P[0]==='potato'&&/\bmash(?:ed)? (?:the )?potato|potato(?:es)? and mash|mashed potato/i.test(steps))c='chunks';
@@ -171,7 +171,7 @@ function rxPrep(r){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.pre
   if(!c&&PREP_VEG.test(P[0]))c=prepPick(P,prepCue([0,0,0,/\b(?:vegetables|veggies)\b/],steps));
   if(!c&&P[5]===''&&!P[6][dish])return;// only when the recipe asks for it
   if(!c)c=P[6][dish]||P[5];
-  if(!P[4][c])return;seen.add(P[0]);out.push([P[2],P[4][c]])});
+  if(!P[4][c])return;seen.add(P[0]);out.push(keys?[P[0],c]:[P[2],P[4][c]])});
  return out}
 /* every built-in ingredient must be known: in PREP_NONE or a PREP food (QA) */
 function prepKnown(n){n=String(n||'').trim().toLowerCase();return PREP_NONE.test(n)||PREP_ALL.some(p=>p[1].test(n))}

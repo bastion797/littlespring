@@ -462,7 +462,8 @@
         {
             "name": "Get it ready (recipe prep)",
             "files": [
-                "js/rxprep.js"
+                "js/rxprep.js",
+                "js/rxsteps.js"
             ],
             "help": [
                 "Getting ingredients ready"

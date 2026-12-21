@@ -94,6 +94,7 @@ STEPS = [
     ('Share recipes, heat and times', 'check_features', 'recipe_share_cook', ()),
     ('Change recipe units', 'check_features', 'recipe_units', ()),
     ('Recipe prep (Get it ready)', 'check_features', 'recipe_prep', ()),
+    ('Explicit recipe steps', 'check_features', 'recipe_steps', ()),
     ('Recipe photos', 'check_features', 'recipe_photos', ()),
     ('Eating-out food photos', 'check_features', 'food_photos', ()),
     ('Bedtime alerts that start night mode', 'check_features', 'bedtime_alerts', ()),

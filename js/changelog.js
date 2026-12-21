@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.31','2026-12-21','Step-by-step recipes',['Recipe steps now say exactly what goes in, how much, and when. No more “the rest of the ingredients”.','Ingredients go in at the right time, like shrimp in the last few minutes of a soup.','Amounts in the steps change with the servings, in every language.']],
  ['15.30','2026-12-21','Get it ready: prep for every recipe',['Every recipe now has a Get it ready list before the steps. It says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on.','Shared recipes and the recipe page show it too, in all seven languages.']],
  ['15.29','2026-12-20','Dewey has a new reading spot',['In Sprig’s garden, Dewey now reads on top of Sprig’s house, so he no longer covers the decorations on the big tree.']],
  ['15.28','2026-12-20','Unlock more insights',['New side goal: Unlock more insights. It shows how many more days of logging each kind of insight needs, in Stats & reports › Connections and on Hub › Overview.','You get a note when you unlock a new kind of insight.']],
