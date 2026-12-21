@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.30','2026-12-21','Get it ready: prep for every recipe',['Every recipe now has a Get it ready list before the steps. It says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on.','Shared recipes and the recipe page show it too, in all seven languages.']],
  ['15.29','2026-12-20','Dewey has a new reading spot',['In Sprig’s garden, Dewey now reads on top of Sprig’s house, so he no longer covers the decorations on the big tree.']],
  ['15.28','2026-12-20','Unlock more insights',['New side goal: Unlock more insights. It shows how many more days of logging each kind of insight needs, in Stats & reports › Connections and on Hub › Overview.','You get a note when you unlock a new kind of insight.']],
  ['15.27','2026-12-20','Clearer best days',['Your best days vs your hardest (Stats & reports › Connections) now labels the two columns and says in plain words what each row means.','Days with only a little food logged are left out of food comparisons, so a half-logged day doesn’t look like a low-sugar or low-calorie day.']],

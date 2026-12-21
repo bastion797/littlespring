@@ -1,5 +1,6 @@
 """Feature checks on a phone and a PC, plus one check for every bug that was fixed (so it can't quietly come back).
 To add a check: write a few lines in the right section with R.check('what should be true', condition)."""
+import re
 import json
 from lib import OUT, ROOT, open_app, show, clean, PAGES
 from pathlib import Path as _P
@@ -2873,6 +2874,53 @@ def recipe_share_cook(R, browser, base):
     pg.wait_for_timeout(1500)
     R.check('a shared built-in recipe just opens it', pg.evaluate("mealRecipe") == 'shakshuka' and pg.evaluate("st.recipes.length") == n1)
     R.check('no errors', not errs, errs[:3])
+    ctx.close()
+
+
+def recipe_prep(R, browser, base):
+    """15.30: every built-in recipe says how to cut and prepare each ingredient (Get it ready) before the steps, in every language."""
+    R.sec('Get it ready: recipe prep (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("loadAllRecipes()"); pg.wait_for_timeout(800)
+    unk = pg.evaluate("[...new Set(allRecipes().filter(r=>!r.custom).flatMap(r=>r.ing.map(i=>i.n)).filter(n=>!prepKnown(n)))]")
+    R.check('every built-in recipe ingredient is known to the prep list (a new one needs a line in js/rxprep.js: PREP_NONE or a PREP food)', unk == [], unk[:12])
+    cut = pg.evaluate(r"""(()=>{const re=/\b(chopped|diced|sliced|minced|cubed|grated|halved|julienned|crumbled)\s+(?:the\s+)?(onions?|garlic|peppers?|carrots?|celery|zucchini|cucumbers?|tomato(?:es)?|avocados?|mushrooms|chicken|steak|beef|pork|tofu|tempeh|apples?|bananas?|strawberries|cilantro|parsley|basil|feta|potato(?:es)?)\b/i,miss=[];
+      allRecipes().filter(r=>!r.custom).forEach(r=>{const L=rxPrep(r);r.steps.forEach(s=>{const m=s.match(re);if(m&&!L.length)miss.push(r.id+': '+m[0])})});return miss})()""")
+    R.check('recipes whose steps say chopped, diced or sliced have a Get it ready list', cut == [], cut[:8])
+    n = pg.evaluate("allRecipes().filter(r=>!r.custom&&rxPrep(r).length).length")
+    R.check('most built-in recipes have prep lines', n > 850, n)
+    ex = pg.evaluate("Object.fromEntries(['chicken-fajitas','beef-broccoli','chicken-quinoa-bowls','lentil-soup','tuna-cucumber-bites','dark-chocolate-strawberries'].map(id=>[id,rxPrep(allRecipes().find(r=>r.id===id)).map(x=>x.join(': '))]))")
+    R.check('fajitas: chicken and peppers in strips, onion in half-moons', any('Chicken breast: Pat it dry and slice it into thin strips' in x for x in ex['chicken-fajitas']) and any(x.startswith('Bell pepper:') and 'strips' in x for x in ex['chicken-fajitas']) and any(x.startswith('Onion:') and 'half-moons' in x for x in ex['chicken-fajitas']), ex['chicken-fajitas'])
+    R.check('beef and broccoli: steak thinly across the grain', any(x.startswith('Steak:') and 'across the grain' in x for x in ex['beef-broccoli']), ex['beef-broccoli'])
+    R.check('chicken that is sliced after cooking is prepped whole (not cut raw)', any(x.startswith('Chicken breast: Pat it dry with paper towels') for x in ex['chicken-quinoa-bowls']), ex['chicken-quinoa-bowls'])
+    R.check('soup vegetables are diced, lentils rinsed', any(x.startswith('Onion:') and 'dice' in x for x in ex['lentil-soup']) and any(x.startswith('Lentils:') for x in ex['lentil-soup']), ex['lentil-soup'])
+    R.check('"thick rounds" and dipping strawberries are followed', any('thick rounds' in x for x in ex['tuna-cucumber-bites']) and any('tops on' in x for x in ex['dark-chocolate-strawberries']), [ex['tuna-cucumber-bites'], ex['dark-chocolate-strawberries']])
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='chicken-fajitas';recServ=null", 600)
+    order = pg.evaluate("[...document.querySelectorAll('#mealc .card h3')].map(e=>e.textContent)")
+    R.check('the recipe page shows Get it ready between Ingredients and How to make it', 'Get it ready' in order and order.index('Get it ready') == order.index('Ingredients') + 1 and order.index('How to make it') == order.index('Get it ready') + 1, order)
+    clean(pg); pg.evaluate("document.querySelector('#mealc .rxprep').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'recipe-prep.png'))
+    pg.click('[data-act=rshare]'); pg.wait_for_timeout(500)
+    cur = pg.evaluate("({pp:rshCur.o.pp||[],text:rshCur.text,link:rshCur.link})")
+    R.check('a shared recipe carries the prep lines (link and text)', len(cur['pp']) >= 3 and 'Get it ready' in cur['text'] and 'Onion:' in cur['text'], cur['pp'][:3])
+    pg.evaluate("rshClose()")
+    p2 = ctx.new_page(); p2.goto(base.rstrip('/') + '/recipe.html#' + cur['link'].split('#', 1)[1]); p2.wait_for_timeout(800)
+    t2 = p2.inner_text('body')
+    R.check('the shared recipe page shows Get it ready', 'Get it ready' in t2 and 'half-moons' in t2, t2[:300])
+    p2.close()
+    # every prep label and instruction is translated in all six languages
+    allp = pg.evaluate("[...new Set(allRecipes().filter(r=>!r.custom).flatMap(r=>rxPrep(r).flat()).concat(PREP_ALL.flatMap(p=>[p[2],...Object.values(p[4])])))]")
+    norm = lambda x: re.sub(r'(?<![{\w])\d[\d,.]*', '{n}', x)
+    for lng in ('es', 'pt', 'fr', 'de', 'zh', 'ja'):
+        D = json.loads((ROOT / 'i18n' / f'{lng}.json').read_text())
+        miss = [x for x in allp + ['Get it ready', 'How to cut and prepare each ingredient before you start.'] if x not in D and norm(x) not in D]
+        R.check(f'prep lines are translated ({lng})', miss == [], miss[:6])
+    ev = lambda js: pg.evaluate(js)
+    ev("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='lentil-soup';recServ=null", 600)
+    es = pg.evaluate("(document.querySelector('#mealc .rxprep')||{}).innerText||''")
+    R.check('in Spanish the prep card is in Spanish', 'Get it ready' not in es and 'Onion' not in es and len(es) > 40, es[:200])
+    ev("st.settings.lang='en';save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
+    R.check('no page errors', not errs, errs[:3])
     ctx.close()
 
 

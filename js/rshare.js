@@ -22,13 +22,13 @@ function rshPayload(r){const V=document.getElementById('view'),txt=el=>(el.inner
  const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing li')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
  const sv=recServ??r.serv,sc=sv/r.serv;
  const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.slice(),l:typeof I18L!=='undefined'?I18L:'en'};
- if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
+ if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
  o.n=o.n.slice(0,120);o.i=o.i.slice(0,60).map(x=>String(x).slice(0,160));o.x=o.x.slice(0,40).map(x=>String(x).slice(0,600));return o}
 
 const rshMakes=n=>t(n===1?'Makes 1 serving':'Makes {n} servings'.replace('{n}',n));
 function rshFacts(o){const P=[];if(o.t)P.push(o.t+' min');if(o.k)P.push(o.k+' kcal');if(o.p)P.push(o.p+' '+t('g protein'));
  return P.join(' · ')+(P.length?' '+t('per serving'):'')}
-function rshText(o,link){const L=[o.n,rshFacts(o),rshMakes(o.s),'',t('Ingredients'),...o.i.map(x=>'• '+x),'',t('How to make it'),...o.x.map((x,i)=>(i+1)+'. '+x),...(o.sf&&o.sf.length?['',t('Safe inside temperature'),...o.sf.map(x=>'• '+x)]:[])];
+function rshText(o,link){const L=[o.n,rshFacts(o),rshMakes(o.s),'',t('Ingredients'),...o.i.map(x=>'• '+x),...(o.pp&&o.pp.length?['',t('Get it ready'),...o.pp.map(x=>'• '+x)]:[]),'',t('How to make it'),...o.x.map((x,i)=>(i+1)+'. '+x),...(o.sf&&o.sf.length?['',t('Safe inside temperature'),...o.sf.map(x=>'• '+x)]:[])];
  if(link)L.push('',t('Open the recipe:'),link);L.push('',t('Shared from Littlespring'));return L.join('\n')}
 
 async function rshOpen(){const r=recipeById(mealRecipe);if(!r)return;const o=rshPayload(r);
@@ -120,6 +120,7 @@ async function rshTake(){if(rshBusy||typeof st==='undefined'||!st||!st.settings|
   if(!await ask(t('Someone shared a recipe with you: “{x}”. Add it to your recipes?').replace('{x}',name),t('Add recipe'),t('Not now')))return;
   const n=v=>Math.max(0,Math.round(+v||0)),r={id:'my-'+nid(),custom:true,shared:true,name,meal:['b','l','d','s'].includes(o.m)?o.m:'d',mins:Math.max(1,n(o.t)||20),serv:Math.max(1,Math.min(24,n(o.s)||1)),k:n(o.k),p:n(o.p),
    tags:Array.isArray(o.g)?o.g.filter(g=>g==='vegetarian'||g==='vegan'):[],ing:ing.map(parseLine),steps};
+  if(Array.isArray(o.pp)&&o.pp.length)r.prep=o.pp.map(x=>String(x).slice(0,300)).filter(Boolean).slice(0,40);
   const U=snap();st.recipes.push(r);mealRecipe=r.id;recServ=null;mealMode='recipes';save();go('meals');setTimeout(()=>{render();scrollTo(0,0)},60);U(t('Recipe added'))}
  catch(e){toast(e&&e.message==='old'?t('This browser is too old to open shared recipes'):t('That recipe link looks broken'))}finally{rshBusy=false}}
 addEventListener('load',()=>setTimeout(rshTake,1200));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(rshTake,300)});
