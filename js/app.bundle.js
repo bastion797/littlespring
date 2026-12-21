@@ -4301,7 +4301,7 @@ function rgHTML(){const o=(m,v)=>Object.entries(m).map(([k,x])=>`<option value="
  ${sel('rgpro','Protein',`<option value="">Any</option>${o(RG_PRO,RG.pro)}`)}${sel('rgkc','Calories',`<option value="">Any</option>${o({300:'Up to 300',400:'Up to 400',500:'Up to 500',600:'Up to 600',800:'Up to 800'},RG.kc)}`)}
  ${sel('rgpr','Protein amount',`<option value="">Any</option>${o({15:'15 g+',25:'25 g+',35:'35 g+',45:'45 g+'},RG.pr)}`)}${sel('rgtreat','Comfort food',o({any:'Include',no:'Leave out',only:'Only comfort food'},RG.treat))}</div>
  <button class="pri" data-act="rggo" style="width:100%;margin-top:10px" ${n?'':'disabled'}>${n?`🎲 Generate (${n} match${n===1?'':'es'})`:'No recipes match. Try Any on something.'}</button>
- ${r?`<div class="card" style="margin:10px 0 0;background:var(--bg2,#fff6ee)"><div class="lab">${esc(MEALN[r.meal]||'')}${xTags(r.tags).includes('treat')?' · Comfort food':''}</div><h3 style="margin:2px 0 6px">${esc(r.name)}</h3>
+ ${r?`<div class="card" style="margin:10px 0 0;background:var(--soft)"><div class="lab">${esc(MEALN[r.meal]||'')}${xTags(r.tags).includes('treat')?' · Comfort food':''}</div><h3 style="margin:2px 0 6px">${esc(r.name)}</h3>
   <div class="lab" style="margin-bottom:8px"><b>${r.k} kcal</b> · ${r.p} g protein${r.c!=null?` · ${r.c} g carbs`:''}${r.f!=null?` · ${r.f} g fat`:''} · ${r.mins} min</div>
   <div class="row"><button class="pri" data-act="mopen" data-id="${esc(r.id)}">Open recipe</button><button data-act="rggo">Another one</button></div></div>`:''}</details>`}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rg]');if(!s)return;RG[s.dataset.rg]=s.value;RG.pick=null;RG.seen=[];const b=$('#rgbox');if(b)b.outerHTML=rgHTML()});
@@ -5615,6 +5615,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.33','2026-12-21','Readable recipe generator',['The recipe the generator picks for you is easy to read again in dark mode.']],
  ['15.32','2026-12-21','Clearer steps for every recipe',['The 230 hand-made recipes now say exactly what goes in, how much and when, like the generated ones.','Lists like "tomato and avocado, sliced" now read clearly in every language.']],
  ['15.31','2026-12-21','Step-by-step recipes',['Recipe steps now say exactly what goes in, how much, and when. No more “the rest of the ingredients”.','Ingredients go in at the right time, like shrimp in the last few minutes of a soup.','Amounts in the steps change with the servings, in every language.']],
  ['15.30','2026-12-21','Get it ready: prep for every recipe',['Every recipe now has a Get it ready list before the steps. It says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on.','Shared recipes and the recipe page show it too, in all seven languages.']],
@@ -6507,7 +6508,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.32',APP_NOTE='Clearer steps for every recipe';
+var APP_VER='15.33',APP_NOTE='Readable recipe generator';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

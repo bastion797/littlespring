@@ -1934,6 +1934,10 @@ def soft_panels(R, browser, base):
     r = ev("""(()=>{const t=document.querySelector('.feeltool');if(!t)return null;const L=c=>{const v=c.match(/[\\d.]+/g).map(Number).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
       const a=L(getComputedStyle(t).backgroundColor),b=L(getComputedStyle(t).color);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})()""")
     R.check('the mood tip (Low on fuel… Log water) is readable in dark mode', r is not None and r >= 4.5, r)
+    ev("RG.open=true;RG.pick='lentil-soup';go('meals');mealMode='recipes';mealRecipe=null;render()"); pg.wait_for_timeout(600)
+    r2 = ev("""(()=>{const t=document.querySelector('#rgbox h3');if(!t)return null;let c=t.closest('.card');const L=c=>{const v=c.match(/[\\d.]+/g).map(Number).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+      const a=L(getComputedStyle(c).backgroundColor),b=L(getComputedStyle(t).color);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})()""")
+    R.check('Fixed bugs stay fixed: the recipe generator’s picked recipe name is readable in dark mode (it was cream on cream)', r2 is not None and r2 >= 4.5, r2)
     R.check('--soft is defined for both themes', ev("getComputedStyle(document.documentElement).getPropertyValue('--soft').trim()!==''"))
     R.check('no errors', not errs, errs)
     ctx.close()

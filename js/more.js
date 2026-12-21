@@ -194,7 +194,7 @@ function rgHTML(){const o=(m,v)=>Object.entries(m).map(([k,x])=>`<option value="
  ${sel('rgpro','Protein',`<option value="">Any</option>${o(RG_PRO,RG.pro)}`)}${sel('rgkc','Calories',`<option value="">Any</option>${o({300:'Up to 300',400:'Up to 400',500:'Up to 500',600:'Up to 600',800:'Up to 800'},RG.kc)}`)}
  ${sel('rgpr','Protein amount',`<option value="">Any</option>${o({15:'15 g+',25:'25 g+',35:'35 g+',45:'45 g+'},RG.pr)}`)}${sel('rgtreat','Comfort food',o({any:'Include',no:'Leave out',only:'Only comfort food'},RG.treat))}</div>
  <button class="pri" data-act="rggo" style="width:100%;margin-top:10px" ${n?'':'disabled'}>${n?`🎲 Generate (${n} match${n===1?'':'es'})`:'No recipes match. Try Any on something.'}</button>
- ${r?`<div class="card" style="margin:10px 0 0;background:var(--bg2,#fff6ee)"><div class="lab">${esc(MEALN[r.meal]||'')}${xTags(r.tags).includes('treat')?' · Comfort food':''}</div><h3 style="margin:2px 0 6px">${esc(r.name)}</h3>
+ ${r?`<div class="card" style="margin:10px 0 0;background:var(--soft)"><div class="lab">${esc(MEALN[r.meal]||'')}${xTags(r.tags).includes('treat')?' · Comfort food':''}</div><h3 style="margin:2px 0 6px">${esc(r.name)}</h3>
   <div class="lab" style="margin-bottom:8px"><b>${r.k} kcal</b> · ${r.p} g protein${r.c!=null?` · ${r.c} g carbs`:''}${r.f!=null?` · ${r.f} g fat`:''} · ${r.mins} min</div>
   <div class="row"><button class="pri" data-act="mopen" data-id="${esc(r.id)}">Open recipe</button><button data-act="rggo">Another one</button></div></div>`:''}</details>`}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rg]');if(!s)return;RG[s.dataset.rg]=s.value;RG.pick=null;RG.seen=[];const b=$('#rgbox');if(b)b.outerHTML=rgHTML()});
