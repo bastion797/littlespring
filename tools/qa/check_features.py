@@ -130,8 +130,8 @@ def phone(R, browser, base, quick=False):
       name:foodName('Bananas, raw'),unit:fU('2 large'),s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults('frijoles negros');return d.textContent})()}})()""")
     R.check('Spanish voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['b'] == ['Al pastor-style pork tacos×3', 'Soft drink, cola×1']
             and r['c'][0].startswith('Brown rice') and r['d'][0].startswith('Pupusa, cheese'), r)
-    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0]),ingTxt({q:2,u:'',n:'banana'},1)]})()")
-    R.check('recipe ingredients and steps read in Spanish', r2 == ['1 taza de espinaca baby', 'Corta el pimiento en cubitos y suavízalo en el aceite a fuego medio, 2 a 3 minutos.', '2 plátanos'], r2)
+    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),rxtText(R,R.steps[0]),ingTxt({q:2,u:'',n:'banana'},1)]})()")
+    R.check('recipe ingredients and steps read in Spanish', r2 == ['1 taza de espinaca baby', 'Calienta 1 cdta de aceite de oliva en una sartén antiadherente a fuego medio. Agrega ½ pimiento, en cubitos, y cocina de 2 a 3 minutos, hasta que se ablande.', '2 plátanos'], r2)
     R.check('food names, amounts and search work in Spanish', r['name'] == 'Plátanos, crudos' and r['unit'] == '2 grandes' and 'Black beans' in r['s'], r)
     pg.select_option('#langsel', 'en'); pg.wait_for_timeout(2500); clean(pg)
     R.check('back to English after switching back', ev("document.querySelector('nav.tabs').textContent.includes('Home')"))
@@ -2535,8 +2535,8 @@ def lang_check(R, browser, base, code):
       s:(()=>{const d=document.createElement('div');d.innerHTML=foodResults(b);return d.textContent})()}})""" + f"({voice!r},{cup!r},{beans!r})")
     R.check(f'{sec} voice logging finds the foods you say', r['a'] == ['Egg, whole, cooked, scrambled×2', 'Banana×1', 'Coffee (black)×1'] and r['c'] and r['c'][0].startswith('Brown rice'), r)
     R.check(f'food names, amounts and search work in {sec}', r['name'] != 'Bananas, raw' and r['ing'] != '2 banana' and 'Black beans' in r['s'], r)
-    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),t(R.steps[0])]})()")
-    R.check(f'recipe ingredients and steps read in {sec}', r2[0].startswith(cupp) and r2[1] != ev("recipeById('veggie-egg-scramble').steps[0]"), r2)
+    r2 = ev("(()=>{const R=recipeById('veggie-egg-scramble');return [ingTxt(R.ing[2],1),rxtText(R,R.steps[0]),rxtText(R,R.steps[0],1,true)]})()")
+    R.check(f'recipe ingredients and steps read in {sec}', r2[0].startswith(cupp) and r2[1] != r2[2] and '[' not in r2[1], r2)
     # 14.1: built-in routine names show in the language everywhere, but are still saved in English
     ev("setPlanByName('Push Day');st.settings.days=['SU','MO','TU','WE','TH','FR','SA'];Object.keys(st.logs).forEach(k=>{if(k===today())delete st.logs[k]});save()")
     show(pg, "go('home')", 600); hm = ev("document.getElementById('view').textContent")
@@ -2842,7 +2842,7 @@ def recipe_share_cook(R, browser, base):
     R.check('Share recipe opens a sheet with copy link, email, picture and copy text', all(k in sheet for k in ['link', 'mail', 'pic', 'text']), sheet)
     cur = pg.evaluate("({link:rshCur.link,text:rshCur.text})")
     R.check('the link points at the recipe page and carries the recipe', cur['link'].startswith('https://bastion797.github.io/littlespring/recipe.html#r='), cur['link'][:80])
-    R.check('the shared text has ingredients, steps with heat and time, and the link', 'Ingredients' in cur['text'] and 'Medium' in cur['text'] and 'recipe.html#r=' in cur['text'], cur['text'][:300])
+    R.check('the shared text has ingredients, steps with heat and time, and the link', 'Ingredients' in cur['text'] and 'Oven 425°F · 20–25 min' in cur['text'] and 'recipe.html#r=' in cur['text'], cur['text'][:300])
     card = pg.evaluate("rshCard(rshCur.o).then(c=>[c.width,c.height,c.toDataURL('image/png').length])")
     R.check('the picture card is 1080×1350', card[0] == 1080 and card[1] == 1350 and card[2] > 20000, card)
     frag = cur['link'].split('#', 1)[1]
@@ -2929,13 +2929,19 @@ def recipe_steps(R, browser, base):
     R.sec('Explicit recipe steps (phone)')
     ctx, pg, errs = open_app(browser, 'phone', base)
     pg.evaluate("loadAllRecipes()"); pg.wait_for_timeout(800)
-    G = "allRecipes().filter(r=>/^g-/.test(r.id))"
+    G = "allRecipes().filter(r=>!r.custom)"
     miss = pg.evaluate(f"{G}.map(r=>[r.id,rxtMissing(r)]).filter(x=>x[1].length)")
-    R.check('every generated recipe names each ingredient (with its amount) in a step', miss == [], miss[:6])
+    R.check('every built-in recipe names each ingredient (with its amount) in a step', miss == [], miss[:6])
     vague = pg.evaluate(f"""{G}.flatMap(r=>r.steps.map(s=>[r.id,rxtText(r,s,1,true)])).filter(x=>/\b(the rest of the ingredients|(?:remaining|other) ingredients|the rest of the vegetables|everything else|lemon, lime(?:,)? or|any lemon|and vegetables in)\b/i.test(x[1]))""")
     R.check('no vague steps ("the rest of the ingredients", "lemon, lime or greens")', vague == [], vague[:4])
     keys = pg.evaluate(f"[...new Set({G}.flatMap(r=>r.steps.filter(rxtHas).map(rxtKey)))]")
-    R.check('generated recipes use token steps', len(keys) > 300, len(keys))
+    R.check('built-in recipes use token steps', len(keys) > 1000, len(keys))
+    plain = pg.evaluate(f"{G}.filter(r=>!r.steps.some(rxtHas)).map(r=>r.id)")
+    R.check('every built-in recipe has token steps', plain == [], plain[:6])
+    # "[1], [2] and [3], sliced" merges into one slot, so Chinese and Japanese
+    # put "sliced" in front of all three; name the cut food first or say "both/all".
+    runcut = pg.evaluate(f"""{G}.flatMap(r=>r.steps.filter(s=>[...s.matchAll(/\\[\\d+(?:n|\\*\\d+\\/\\d+)?\\](?:(?:, and |, | and )\\[\\d+(?:n|\\*\\d+\\/\\d+)?\\])+, ((?:both |all )?(?:thinly |thickly |finely )?(?:sliced|diced|minced|chopped|grated|halved|crushed|drained|rinsed|melted|shredded|torn|cubed|mashed|beaten|softened))\\b/g)].some(m=>!/^(?:both|all) /.test(m[1]))).map(s=>r.id+': '+s))""")
+    R.check('a cut word after a list of foods says "both" or "all"', runcut == [], runcut[:4])
     for lng in ('es', 'pt', 'fr', 'de', 'zh', 'ja'):
         D = json.loads((ROOT / 'i18n' / f'{lng}.json').read_text())
         m = [k for k in keys if k not in D]

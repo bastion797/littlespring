@@ -5615,6 +5615,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.32','2026-12-21','Clearer steps for every recipe',['The 230 hand-made recipes now say exactly what goes in, how much and when, like the generated ones.','Lists like "tomato and avocado, sliced" now read clearly in every language.']],
  ['15.31','2026-12-21','Step-by-step recipes',['Recipe steps now say exactly what goes in, how much, and when. No more “the rest of the ingredients”.','Ingredients go in at the right time, like shrimp in the last few minutes of a soup.','Amounts in the steps change with the servings, in every language.']],
  ['15.30','2026-12-21','Get it ready: prep for every recipe',['Every recipe now has a Get it ready list before the steps. It says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on.','Shared recipes and the recipe page show it too, in all seven languages.']],
  ['15.29','2026-12-20','Dewey has a new reading spot',['In Sprig’s garden, Dewey now reads on top of Sprig’s house, so he no longer covers the decorations on the big tree.']],
@@ -6506,7 +6507,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.31',APP_NOTE='Step-by-step recipes';
+var APP_VER='15.32',APP_NOTE='Clearer steps for every recipe';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
