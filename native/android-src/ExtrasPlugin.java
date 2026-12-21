@@ -52,6 +52,19 @@ public class ExtrasPlugin extends Plugin {
         new Thread(() -> LsSec.sealOldClips(getContext())).start();
     }
 
+    // ---------- Share with Storybound (js/sblink.js) ----------
+    /** Hands the small "Share with Storybound" note to the Storybound app, if it is installed. Explicit broadcast, no app switch. */
+    @PluginMethod
+    public void sendStorybound(PluginCall call) {
+        String note = call.getString("note", "");
+        if (note == null || note.length() > 50000) { call.reject("bad note"); return; }
+        Intent i = new Intent("app.storybound.LITTLESPRING_NOTE");
+        i.setPackage("app.storybound");
+        i.putExtra("note", note);
+        try { getContext().sendBroadcast(i); } catch (Exception ignored) {}
+        call.resolve();
+    }
+
     // ---------- sleep ----------
     @PluginMethod
     public void getSleep(PluginCall call) {

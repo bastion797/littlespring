@@ -47,6 +47,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  ${meSec('look','🎨 Appearance and layout')}${lookHTML()}${layoutHTML()}${meSec('prog','🏅 Progress')}
  <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
  ${meSec('data','💾 Your data')}
+ ${typeof sbLinkHTML==='function'?sbLinkHTML():''}
  <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.</p>${typeof atRestNote==='function'?atRestNote():''}
  <div class="row"><button class="pri" data-act="share">Share backup</button><button data-act="download">Download</button><button data-act="copy">Copy</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
  <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
@@ -175,7 +176,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-const APP_VER='15.33',APP_NOTE='Readable recipe generator';
+const APP_VER='15.34',APP_NOTE='Share with Storybound';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

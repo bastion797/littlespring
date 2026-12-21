@@ -159,7 +159,7 @@ function normalize(o){const n=normalize0(o),src=o&&typeof o==='object'&&!Array.i
  return n}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
+function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}if(typeof sbShare==='function')sbShare()}
 function toast(t){const e=$('#toast'),u=$('#undo');if(u&&!u.hidden)u.hidden=true;e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
 const sessions=()=>Object.values(st.logs).flat().sort((a,b)=>b.t-a.t);
 
