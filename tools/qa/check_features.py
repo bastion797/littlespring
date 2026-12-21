@@ -3202,3 +3202,29 @@ def deep_connections(R, browser, base):
         ev("document.querySelector('#inscard [data-act=dcopen]').click()"); pg.wait_for_timeout(600)
         R.check('…which opens Stats & reports › Connections', ev("location.hash==='#hub'&&hubMode==='stats'&&stView==='conn'&&!!document.querySelector('.dcitem')"))
     R.check('no errors', not errs, errs); ctx.close()
+
+
+def storybound_share(R, browser, base):
+    """15.34: Sebastian wants workouts, sleep and cooking in Littlespring to tick linked tasks in his Storybound app. Optional, off by default."""
+    R.sec('Share with Storybound')
+    ctx, pg, errs = open_app(browser, 'desktop', base)
+    ev = pg.evaluate
+    pg.wait_for_timeout(2500)
+    R.check('off by default: no note for Storybound', ev("!st.settings.sbShare&&!localStorage.getItem(SB_KEY)"))
+    ev("const d=today();(st.logs[d.slice(0,7)]=st.logs[d.slice(0,7)]||[]).push({id:'sbq1',t:Date.now(),date:d,routine:'Push day',dur:42,effort:null,note:'',ex:[],pain:null,back:null,cardio:null});save()")
+    pg.wait_for_timeout(1600)
+    R.check('saving while off still writes nothing', ev("!localStorage.getItem(SB_KEY)"))
+    ev("meSecOpen.data=1;go('me')"); pg.wait_for_timeout(600)
+    R.check('Me › Your data has the Share with Storybound switch', ev("!!document.querySelector('#sbcard #sbshare')"))
+    ev("const c=document.getElementById('sbshare');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(600)
+    note = ev("JSON.parse(localStorage.getItem(SB_KEY)||'null')")
+    R.check('turning it on writes today’s workout to the note', bool(note) and note.get('v') == 1 and any(w.get('n') == 'Push day' and w.get('m') == 42 for d in note['days'].values() for w in d['workout']), note)
+    R.check('the note holds only workouts, sleep and cooking', bool(note) and all(set(d.keys()) == {'workout', 'sleep', 'cook'} for d in note['days'].values()), note)
+    ev("document.querySelectorAll('#modal,.modal').forEach(m=>m.hidden=true);document.getElementById('sbcard').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
+    pg.screenshot(path=str(OUT / 'storybound-share.png'))
+    ev("st.sleep=st.sleep.filter(x=>x.d!==today());st.sleep.push({id:'sbs1',d:today(),bed:'23:10',wake:'06:40',h:7.5});save()"); pg.wait_for_timeout(1600)
+    R.check('a new sleep log updates the note a moment after saving', ev("(()=>{const n=JSON.parse(localStorage.getItem(SB_KEY));return n.days[today()].sleep&&n.days[today()].sleep.bed==='23:10'})()"))
+    ev("const c=document.getElementById('sbshare');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}))"); pg.wait_for_timeout(400)
+    R.check('turning it off removes the note', ev("!st.settings.sbShare&&!localStorage.getItem(SB_KEY)"))
+    R.check('no errors', not errs, errs)
+    ctx.close()

@@ -25,6 +25,9 @@ perms.push('android.permission.FOREGROUND_SERVICE_MICROPHONE', 'android.permissi
 for (const p of perms) if (!m.includes(p)) m = m.replace('</manifest>', `    <uses-permission android:name="${p}" />\n</manifest>`);
 // Package visibility: let the app find Android's speech-to-text dialog (voice food logging)
 if (!m.includes('android.speech.action.RECOGNIZE_SPEECH')) { if (m.includes('<queries>')) m = m.replace('<queries>', '<queries>\n        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>'); else m = m.replace('<application', '<queries>\n        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>\n    </queries>\n    <application'); }
+// Package visibility: let "Share with Storybound" reach the Storybound app (a separate app, app.storybound)
+if (!m.includes('<package android:name="app.storybound"')) m = m.replace('<queries>', '<queries>\n        <package android:name="app.storybound" />');
+must(m.includes('<package android:name="app.storybound"'), 'could not add Storybound to <queries>');
 if (!m.includes('android:name=".LsApp"')) m = m.replace('<application', '<application\n        android:name=".LsApp"');
 // health data stays on the phone: no automatic Android/Google cloud copy of the app's storage (Littlespring has its own encrypted backup and sync)
 m = m.replace(/android:allowBackup="true"/, 'android:allowBackup="false"'); if (!m.includes('android:allowBackup')) m = m.replace('<application', '<application\n        android:allowBackup="false"');

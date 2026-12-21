@@ -164,7 +164,7 @@ function normalize(o){const n=normalize0(o),src=o&&typeof o==='object'&&!Array.i
  return n}
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function lsSet(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}}
+function save(){if(!lsSet(LS,st)){storageOK=false;$('#sync').textContent='Not saving: use Backup on the Me tab'}if(typeof sbShare==='function')sbShare()}
 function toast(t){const e=$('#toast'),u=$('#undo');if(u&&!u.hidden)u.hidden=true;e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2400)}
 var sessions=()=>Object.values(st.logs).flat().sort((a,b)=>b.t-a.t);
 
@@ -5130,6 +5130,7 @@ var HELP=[
   ['Seasonal events','On Home, and at the bottom of Sprig’s garden.',{p:'garden',sel:'.evcard',say:'Finish the season’s goals to grow seasonal decorations.'}]]],
  ['Settings and your data',[
   ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Sign in with Google</b> (or <b>Set up sync</b>), then choose a passphrase. Your data is encrypted before it leaves this device.'}],
+  ['Share with Storybound','Me → Settings → Your data → Share with Storybound.',{p:'me',art:'sync',sel:'text:Your data',say:'Turn it on so workouts, sleep and recipes you cook here can tick linked quests and potions in the Storybound app. Turn on the Littlespring link in Storybound too.'}],
   ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],
   ['Sounds, loading animation and app lock','Me → Settings → Appearance and layout.',{p:'me',sel:'text:Opening the app',say:'Turn the loading animation, song, and app lock on or off here.'}],
@@ -5615,6 +5616,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.34','2026-12-21','Share with Storybound',['New in Me › Your data: Share with Storybound. If you also use the Storybound app, turn it on and your workouts, sleep and cooked recipes can tick linked quests and potions there. It’s off unless you turn it on, and Storybound sees only those few facts.']],
  ['15.33','2026-12-21','Readable recipe generator',['The recipe the generator picks for you is easy to read again in dark mode.']],
  ['15.32','2026-12-21','Clearer steps for every recipe',['The 230 hand-made recipes now say exactly what goes in, how much and when, like the generated ones.','Lists like "tomato and avocado, sliced" now read clearly in every language.']],
  ['15.31','2026-12-21','Step-by-step recipes',['Recipe steps now say exactly what goes in, how much, and when. No more “the rest of the ingredients”.','Ingredients go in at the right time, like shrimp in the last few minutes of a soup.','Amounts in the steps change with the servings, in every language.']],
@@ -6071,6 +6073,41 @@ V0.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='syform'&&f.id
 
 ;
 
+/* ---- js/sblink.js ---- */
+/* Littlespring · Share with Storybound (optional, off by default).
+   Storybound is Sebastian's separate quest/habit game. With this switch on, every save also writes a small,
+   UNENCRYPTED note with only these facts for the last 3 days: workouts done (name and minutes), sleep (hours,
+   bed and wake time) and names of recipes cooked. Nothing else from Littlespring goes in it.
+     Web and PC: both apps live on bastion797.github.io, so the note sits in shared localStorage (SB_KEY).
+     Android: the apps have separate storage, so LSExtras.sendStorybound hands the note to Storybound's
+              app (an explicit broadcast to app.storybound; nothing happens if Storybound isn't installed).
+   Turning the switch off removes the note. Storybound has its own switch and does nothing unless that is on too. */
+var SB_KEY='littlespring.storybound.v1';
+var sbLastNote='',sbTimer=0;
+var sbOn=()=>!!(st&&st.settings&&st.settings.sbShare);
+function sbFacts(d){
+ const w=sessions().filter(s=>s.date===d).slice(0,12).map(s=>({id:String(s.id),n:String(s.routine||(s.cardio&&s.cardio.kind)||'Workout').slice(0,60),m:Math.round(+s.dur||(s.cardio&&+s.cardio.min)||0)}));
+ const z=st.sleep.filter(x=>x.d===d).pop(),sl=z?{h:+z.h||0,bed:z.bed||'',wake:z.wake||''}:null;
+ const ck=[...new Set(st.food.filter(f=>f.d===d&&f.rx).map(f=>String(f.bn||f.n).slice(0,60)))].slice(0,12);
+ return{workout:w,sleep:sl,cook:ck}}
+function sbNote(){const days={},n=new Date();for(let i=0;i<3;i++){const d=iso(new Date(n.getTime()-i*864e5));days[d]=sbFacts(d)}return{v:1,at:Date.now(),days}}
+function sbShareNow(){
+ if(!sbOn())return;
+ let note;try{note=sbNote()}catch(e){return}
+ const body=JSON.stringify(note.days);if(body===sbLastNote)return;sbLastNote=body;
+ const json=JSON.stringify(note);
+ try{localStorage.setItem(SB_KEY,json)}catch(e){}
+ if(typeof NATIVE!=='undefined'&&NATIVE)nat('LSExtras','sendStorybound',{note:json}).catch(()=>{})}
+function sbShare(){clearTimeout(sbTimer);sbTimer=setTimeout(sbShareNow,1200)}
+function sbSet(on){st.settings.sbShare=!!on;sbLastNote='';if(on)sbShareNow();else{try{localStorage.removeItem(SB_KEY)}catch(e){}if(typeof NATIVE!=='undefined'&&NATIVE)nat('LSExtras','sendStorybound',{note:'{"v":1,"at":'+Date.now()+',"days":{}}'}).catch(()=>{})}save()}
+function sbLinkHTML(){return`<div class="card" id="sbcard"><h3>🔗 Share with Storybound</h3>
+ <label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="sbshare" ${sbOn()?'checked':''} style="width:22px;min-height:22px"><span>Let Storybound tick its linked quests and potions when you work out, log sleep or cook a recipe here</span></label>
+ <p class="lab" style="margin:6px 0 0">${sbOn()?'On. Storybound sees only your workouts (name and minutes), your sleep times and the names of recipes you cooked, for the last 3 days, on this device. Turn on the Littlespring link in Storybound’s Settings too.':'Off. Storybound can’t see anything from Littlespring. Only for people who also use the Storybound app.'}</p></div>`}
+document.addEventListener('change',ev=>{const t=ev.target;if(t&&t.id==='sbshare'){sbSet(t.checked);render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&sbOn())sbShareNow()});
+
+;
+
 /* ---- js/hc.js ---- */
 /* Littlespring · Health Connect (Android app only): read steps, weight, sleep, heart rate, blood pressure
    and walks/runs that Samsung Health, your watch or other apps save there. Read-only, stays on the phone. */
@@ -6380,6 +6417,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
  ${meSec('look','🎨 Appearance and layout')}${lookHTML()}${layoutHTML()}${meSec('prog','🏅 Progress')}
  <details class="card" ${meOpen==='badges'?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Level ${progress().level} · badges</b><span class="mut">▾</span></summary>${badgesHTML()}</details>
  ${meSec('data','💾 Your data')}
+ ${typeof sbLinkHTML==='function'?sbLinkHTML():''}
  <div class="card" id="backup"><h3>Backup</h3><p class="mut" style="font-size:14px">Your data is saved on this phone only. Uninstalling the app or clearing Chrome’s data erases it, so share a backup each week (Google Drive works well). It also moves your data to another phone.</p>${typeof atRestNote==='function'?atRestNote():''}
  <div class="row"><button class="pri" data-act="share">Share backup</button><button data-act="download">Download</button><button data-act="copy">Copy</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="imp" accept=".json,.txt,application/json" hidden></label></div>
  <p class="lab" style="margin-top:8px">${st.settings.lastBackup?'Last backup: '+fmtD(iso(new Date(st.settings.lastBackup))):'No backup yet'}</p>
@@ -6508,7 +6546,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.33',APP_NOTE='Readable recipe generator';
+var APP_VER='15.34',APP_NOTE='Share with Storybound';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

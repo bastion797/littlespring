@@ -856,6 +856,19 @@
                 "connections"
             ],
             "art": "reuses: existing emoji art (link, leaf, calendar, trend-up, search, star, alarm, report, warning)"
+        },
+        {
+            "name": "Share with Storybound (Me › Your data): an optional note that lets the Storybound app tick its linked quests and potions",
+            "files": [
+                "js/sblink.js"
+            ],
+            "help": [
+                "Share with Storybound"
+            ],
+            "badges": "none: a connection to another app, not an activity to reward",
+            "privacy": "none: saves only the on/off switch (settings.sbShare), part of Settings in Privacy; the shared note lives outside your data and is removed when the switch goes off",
+            "feeds": "none: sends a few daily facts out to the Storybound app and feeds nothing inside Littlespring",
+            "art": "reuses: the link emoji"
         }
     ],
     "base": [
