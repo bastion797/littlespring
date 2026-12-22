@@ -1,10 +1,13 @@
 /* Dewey, the floating helper: hold and drag him anywhere on screen and he stays there.
    He starts at the top right, just under the header. His speech bubble opens toward the middle of the screen. */
 const DW={on:false,id:null,t:null,sx:0,sy:0,bx:0,by:0,just:0};
+// on a computer the tabs are a column on the left, not a bar at the bottom: this is its width, or 0
+function dwSide(){const n=document.querySelector('nav.tabs');if(!n||getComputedStyle(n).display==='none')return 0;const r=n.getBoundingClientRect();return r.height>r.width?r.right:0}
 function dwBounds(){const h=document.getElementById('sprighelper'),b=h&&h.querySelector('.sh-sprig');if(!b)return null;
  const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,hd=document.querySelector('header.top'),nav=document.querySelector('nav.tabs');
- const bw=b.offsetWidth||74,bh=b.offsetHeight||74,top=(hd?hd.offsetHeight:56)+6,navH=nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0;
- return{W,H,bw,bh,x0:8,x1:Math.max(8,W-bw-8),y0:8,y1:Math.max(8,H-navH-bh-10),top}}
+ const bw=b.offsetWidth||74,bh=b.offsetHeight||74,top=(hd?hd.offsetHeight:56)+6,side=dwSide(),navH=!side&&nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0,
+  R=W-(parseFloat(getComputedStyle(document.body).paddingRight)||0),x0=side+8,y0=side?top:8; // R: where the Today panel starts on a wide window
+ return{W,H,bw,bh,R,x0,x1:Math.max(x0,R-bw-8),y0,y1:Math.max(y0,H-navH-bh-10),top}}
 // put Dewey's picture at (x, y); without numbers, use the saved spot or the default
 function dwPlace(x,y){const h=document.getElementById('sprighelper');if(!h||h.hidden)return;const B=dwBounds();if(!B)return;
  const btn=h.querySelector('.sh-sprig');if(btn.classList.contains('sprig-hold'))btn.classList.remove('sprig-hold'); // holding him now moves him
@@ -47,8 +50,8 @@ setTimeout(()=>{const h=document.getElementById('sprighelper');if(h)h.classList.
 
 // his speech bubble always fits on screen: flip it above/below if needed, and nudge it sideways
 function dwBubbleFit(){const h=document.getElementById('sprighelper'),q=h&&h.querySelector('.sh-bubble');if(!q||q.hidden)return;q.style.setProperty('--bx','0px');
- const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,nav=document.querySelector('nav.tabs'),nb=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().top:H;
+ const H=window.visualViewport?visualViewport.height:innerHeight,B=dwBounds(),nav=document.querySelector('nav.tabs'),nb=!dwSide()&&nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().top:H;
  let r=q.getBoundingClientRect();
  if(r.bottom>nb-6||r.top<6){h.classList.toggle('dw-top');const s=h.style;if(h.classList.contains('dw-top')){s.top=DW.by+'px';s.bottom='auto'}else{s.top='auto';s.bottom=(H-DW.by-(h.querySelector('.sh-sprig').offsetHeight||74))+'px'}r=q.getBoundingClientRect()}
- let dx=0;if(r.left<8)dx=8-r.left;else if(r.right>W-8)dx=W-8-r.right;q.style.setProperty('--bx',Math.round(dx)+'px')}
+ let dx=0;if(r.left<B.x0)dx=B.x0-r.left;else if(r.right>B.R-8)dx=B.R-8-r.right;q.style.setProperty('--bx',Math.round(dx)+'px')}
 {const _s=helperSay;helperSay=function(){const x=_s.apply(this,arguments);requestAnimationFrame(()=>{try{dwBubbleFit()}catch(e){}});return x}}

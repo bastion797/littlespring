@@ -1,5 +1,7 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
+ ['15.35','2026-12-22','Sprig’s speech bubble shows',['On wide windows, tap Sprig in the Today panel and you can read everything he says. The whole panel sits a little lower to make room for his speech bubble.']],
  ['15.34','2026-12-21','Share with Storybound',['New in Me › Your data: Share with Storybound. If you also use the Storybound app, turn it on and your workouts, sleep and cooked recipes can tick linked quests and potions there. It’s off unless you turn it on, and Storybound sees only those few facts.']],
  ['15.33','2026-12-21','Readable recipe generator',['The recipe the generator picks for you is easy to read again in dark mode.']],
  ['15.32','2026-12-21','Clearer steps for every recipe',['The 230 hand-made recipes now say exactly what goes in, how much and when, like the generated ones.','Lists like "tomato and avocado, sliced" now read clearly in every language.']],
