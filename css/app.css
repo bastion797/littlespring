@@ -720,7 +720,7 @@ label.row:has(> input[type=checkbox]) > span,label.row:has(> input[type=radio]) 
 #sprighelper{position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
 #sprighelper[hidden],body.wz #sprighelper{display:none}
 #sprighelper>*{pointer-events:auto}
-.sh-sprig{width:74px;height:74px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;animation:shhover 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(40,20,8,.28));-webkit-tap-highlight-color:transparent}
+.sh-sprig{width:74px;height:74px;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;animation:shhover 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(40,20,8,.28));-webkit-tap-highlight-color:transparent}
 .sh-sprig img{width:100%;height:100%;object-fit:contain;display:block}
 .sh-sprig::after{content:'';position:absolute;left:18%;right:18%;bottom:-6px;height:7px;border-radius:50%;background:rgba(40,20,8,.18);animation:shshadow 3.4s ease-in-out infinite;z-index:-1}
 .sh-sprig{position:relative}
@@ -976,6 +976,8 @@ header.top #sync{text-wrap:balance;line-height:1.25;max-width:9.5em}
 
 /* Dewey can be held and dragged anywhere; his bubble opens toward the middle of the screen */
 #sprighelper .sh-sprig{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* he holds still under the mouse, so he's easy to click */
+@media (hover:hover){#sprighelper .sh-sprig:hover,#sprighelper .sh-sprig:hover::after,#sprighelper .sh-sprig:hover img{animation-play-state:paused}}
 #sprighelper.dw-right{align-items:flex-end}
 #sprighelper.dw-top{flex-direction:column-reverse}
 #sprighelper.dw-right .sh-bubble{margin:0 22px -4px 0;border-radius:16px 16px 4px 16px}

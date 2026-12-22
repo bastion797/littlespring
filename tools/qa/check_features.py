@@ -2483,6 +2483,17 @@ def big_screens(R, browser, base):
     R.check('Dewey is in view on every window size, never behind the side columns or over the top bar', not any(bad), [b for b in bad if b])
     pg.locator('#sprighelper .sh-sprig').click(force=True); pg.wait_for_timeout(400)
     pg.click('#ambqa'); pg.wait_for_timeout(300)
+    ev("ambOn(false)")
+    miss = []
+    for fx, fy in ((.13, .5), (.5, .25), (.88, .5), (.3, .88), (.85, .85)):
+        for hold, move in ((40, 0), (450, 0), (450, 5)):
+            ev("qaClose();DW.just=0;dwPlace()"); bb = pg.locator('#sprighelper .sh-sprig').bounding_box(); x, y = bb['x'] + fx * bb['width'], bb['y'] + fy * bb['height']
+            pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(hold)
+            if move: pg.mouse.move(x - move, y)
+            pg.mouse.up(); pg.wait_for_timeout(60)
+            if ev("document.getElementById('qa').hidden||!!st.settings.dwPos"): miss.append([fx, fy, hold, move])
+    R.check('a click anywhere on Dewey opens his menu, even a slow or slightly shaky one', not miss, miss)
+    pg.click('#ambqa'); pg.wait_for_timeout(300)
     R.check('Dewey’s menu turns the music on, and the top-bar button agrees', ev("AMB.on&&document.getElementById('ambqa').getAttribute('aria-checked')==='true'&&document.getElementById('ambbtn').getAttribute('aria-pressed')==='true'&&!document.getElementById('qa').hidden"))
     pg.click('#ambqa'); pg.wait_for_timeout(300)
     R.check('…and off again', ev("!AMB.on&&st.settings.amb===false&&document.getElementById('ambqa').getAttribute('aria-checked')==='false'"))

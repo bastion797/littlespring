@@ -5617,6 +5617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
  ['15.37','2026-12-22','Guided easy moves',['The Simple plan now guides you through its moves, at every level. Tap Guide me through it and take them one at a time, with a demo, a timer or a rep count, and voice.','After each round, go again, march for the minutes you have left, or finish. Your day is logged for you.','On Simple plan days, Home and the Today panel start your easy moves instead of a full routine.']],
  ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
  ['15.35','2026-12-22','Sprig’s speech bubble shows',['On wide windows, tap Sprig in the Today panel and you can read everything he says. The whole panel sits a little lower to make room for his speech bubble.']],
@@ -6629,7 +6630,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.37',APP_NOTE='Guided easy moves';
+var APP_VER='15.38',APP_NOTE='Dewey is easier to click';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8162,15 +8163,19 @@ function dwPlace(x,y){const h=document.getElementById('sprighelper');if(!h||h.hi
  h.classList.toggle('dw-right',right);h.classList.toggle('dw-top',topH);
  s.left=right?'auto':x+'px';s.right=right?(B.W-x-B.bw)+'px':'auto';s.top=topH?y+'px':'auto';s.bottom=topH?'auto':(B.H-y-B.bh)+'px';h.classList.add('dw-ok')}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('#sprighelper .sh-sprig');if(!b||e.button>0)return;
- DW.id=e.pointerId;DW.sx=e.clientX;DW.sy=e.clientY;DW.ox=DW.bx;DW.oy=DW.by;DW.on=false;clearTimeout(DW.t);
+ DW.id=e.pointerId;DW.sx=e.clientX;DW.sy=e.clientY;DW.ox=DW.bx;DW.oy=DW.by;DW.on=false;DW.far=false;clearTimeout(DW.t);
  DW.t=setTimeout(()=>dwStart(b),280)},true);
 function dwStart(b){if(DW.on||DW.id==null)return;DW.on=true;clearTimeout(DW.t);try{clearTimeout(spH)}catch(e){}try{b.setPointerCapture(DW.id)}catch(e){}
  document.getElementById('sprighelper').classList.add('dw-drag');try{buzz(15)}catch(e){}try{helperSay(null)}catch(e){}}
 document.addEventListener('pointermove',e=>{if(DW.id!==e.pointerId)return;const dx=e.clientX-DW.sx,dy=e.clientY-DW.sy;
- if(!DW.on){if(Math.abs(dx)+Math.abs(dy)>8)dwStart(document.querySelector('#sprighelper .sh-sprig'));else return}
+ if(Math.abs(dx)+Math.abs(dy)>12)DW.far=true;
+ if(!DW.on){if(DW.far)dwStart(document.querySelector('#sprighelper .sh-sprig'));else return}
  e.preventDefault();dwPlace(DW.ox+dx,DW.oy+dy)},{passive:false});
 function dwEnd(e){if(DW.id!==e.pointerId)return;clearTimeout(DW.t);DW.id=null;if(!DW.on)return;DW.on=false;DW.just=Date.now();
- document.getElementById('sprighelper').classList.remove('dw-drag');const B=dwBounds();
+ document.getElementById('sprighelper').classList.remove('dw-drag');
+ // a slow press that didn't go anywhere is still a tap: put him back and open his menu
+ if(!DW.far){dwPlace(DW.ox,DW.oy);if(e.type==='pointerup'){helperSay(null);sprigHelpOpen()}return}
+ const B=dwBounds();
  if(B){st.settings.dwPos={fx:B.x1>B.x0?(DW.bx-B.x0)/(B.x1-B.x0):0,fy:B.y1>B.y0?(DW.by-B.y0)/(B.y1-B.y0):0};save();try{localStorage.setItem('ls_dwpos',JSON.stringify(st.settings.dwPos))}catch(e){}}}
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,dwEnd,true));
 // a drag isn't a tap
