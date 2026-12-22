@@ -21,7 +21,11 @@ const ambBg=()=>ambCanBg()&&st.settings.ambBg!==false;
 const AMBTAB={seen:0,other:0,at:0,ch:null};
 try{AMBTAB.ch=new BroadcastChannel('ls_amb');AMBTAB.ch.onmessage=e=>{AMBTAB.other=+e.data||0;AMBTAB.at=Date.now()}}catch(e){}
 const ambElsewhere=()=>document.hidden&&AMBTAB.other>AMBTAB.seen&&Date.now()-AMBTAB.at<5000;
-const ambSleep=()=>(typeof SX!=='undefined'&&SX.run)||(typeof MP!=='undefined'&&MP.slPaused);
+// sleep sounds paused from the lock screen keep the music quiet only during the night or while the app is away
+const ambNight=()=>typeof nightSt!=='undefined'&&!!nightSt&&!!nightSt.on;
+const ambSleep=()=>(typeof SX!=='undefined'&&SX.run)||(typeof MP!=='undefined'&&MP.slPaused&&(document.hidden||ambNight()));
+// what the switches show: music paused from the phone's controls counts as off, so one tap brings it back
+const ambShown=()=>AMB.on&&!AMB.user;
 function ambBusy(){try{return AMB.user||(document.hidden&&!ambBg())||ambElsewhere()||ambSleep()||!!document.getElementById('nightscr')||(typeof MD!=='undefined'&&(MD.run||(MD.nodes&&MD.nodes.length)))}catch(e){return false}}
 
 function ambStart(){if(AMB.started)return;const c=typeof mctx==='function'?mctx():null;if(!c)return;AMB.ctx=c;AMB.started=true;
@@ -46,33 +50,35 @@ function ambMelLoop(){if(!AMB.on)return;const m=AMB.mood,gap=(1.8+Math.random()*
 function ambBedSet(){const name=AMB.mood.bed;if(name===AMB.bedName)return;AMB.bedName=name;const c=AMB.ctx,old=AMB.bed;
  if(old){try{old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
  if(typeof sndGet!=='function')return;sndGet(name).then(b=>{if(!AMB.on||AMB.bedName!==name)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(AMB.master);s.start();g.gain.linearRampToValueAtTime(.16,c.currentTime+4);AMB.bed={s,g}}).catch(()=>{})}
-function ambOn(on){AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
+function ambOn(on){if(on&&AMB.on){st.settings.amb=true;save();ambPause(false);return}AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
  if(on){if(!AMB.started)ambStart();else{AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();AMB.bedName='';ambBedSet();ambFade(true)}}
  else{AMB.tmr.forEach(clearTimeout);AMB.tmr=[];ambFade(false);if(AMB.bed){const b=AMB.bed;setTimeout(()=>{try{b.s.stop()}catch(e){}},1600);AMB.bed=null;AMB.bedName=''}}}
 // follow the season and time of day; step aside for other sounds
-function ambTick(){if(!document.hidden)AMBTAB.seen=Date.now();if(!AMB.on||!AMB.started)return;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
+function ambTick(){if(!document.hidden)AMBTAB.seen=Date.now();if(!AMB.on||!AMB.started)return;if(!document.hidden&&!ambNight()&&typeof MP!=='undefined')MP.slPaused=false;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
  const m=ambMood();if(m.s!==AMB.mood.s||m.t!==AMB.mood.t){AMB.mood=m;ambBedSet()}
  if(!AMB.paused&&AMBTAB.ch)AMBTAB.ch.postMessage(AMBTAB.seen)}
 setInterval(ambTick,2000);
 document.addEventListener('visibilitychange',()=>{AMBTAB.seen=Date.now();ambTick()});
 // pause and play from the phone's media controls
-function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();if(p)setTimeout(()=>{if(AMB.user&&(document.hidden||typeof BG!=='undefined')&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
+function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();ambBtnSync();if(p)setTimeout(()=>{if(AMB.user&&(document.hidden||typeof BG!=='undefined')&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
 // browsers only allow sound after a tap or key press
 function ambArm(){if(st.settings.amb!==true||AMB.on)return;const go=()=>{removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(st.settings.amb===true&&!AMB.on)ambOn(true)};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
 setTimeout(ambArm,800);
+// a phone's browser may refuse sound until a finger lifts, and a call can stop it: any tap wakes it again
+['pointerup','click','keydown'].forEach(k=>addEventListener(k,()=>{if(AMB.on&&!AMB.paused&&AMB.ctx&&AMB.ctx.state!=='running')mctx()},true));
 
 /* ---------- the top-bar button (big screens) and the setting ---------- */
 const AMBI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(!!AMB.on));b.title=AMB.on?'Ambient music on':'Ambient music off'}
- const q=document.getElementById('ambqa');if(q)q.setAttribute('aria-checked',String(!!AMB.on));const c=document.querySelector('#bigset [data-act=ambset]');if(c)c.checked=!!AMB.on}
+function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(ambShown()));b.title=ambShown()?'Ambient music on':'Ambient music off'}
+ const q=document.getElementById('ambqa');if(q)q.setAttribute('aria-checked',String(ambShown()));const c=document.querySelector('#bigset [data-act=ambset]');if(c)c.checked=ambShown()}
 function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.querySelector('header.top .wrap');if(!h)return;const s=h.querySelector('#gsearch,.gsearch,[data-act=uxsearch],button[aria-label*="Search"]');
- const b=document.createElement('button');b.id='ambbtn';b.className='ambbtn';b.type='button';b.setAttribute('aria-label','Ambient music');b.innerHTML=AMBI;b.addEventListener('click',()=>ambOn(!AMB.on));
+ const b=document.createElement('button');b.id='ambbtn';b.className='ambbtn';b.type='button';b.setAttribute('aria-label','Ambient music');b.innerHTML=AMBI;b.addEventListener('click',()=>ambOn(!ambShown()));
  s&&s.parentNode?s.parentNode.insertBefore(b,s):h.appendChild(b);ambBtnSync()}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{ambBtn()}catch(e){}return r}}
 // the same switch in Dewey's menu (and the + menu), on phones too
 {const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
- if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!AMB.on));ambBtnSync()}}}catch(e){}return r}}
-function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
+ if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!ambShown()));ambBtnSync()}}}catch(e){}return r}}
+function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true&&!AMB.user?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>${ambCanBg()?`
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" data-act="ambbgset" ${st.settings.ambBg!==false?'checked':''} style="width:22px;min-height:22px"><span><b>Background play</b><br><span class="lab">Music keeps playing when you switch tabs or leave the app. On Android, pause it from the notification or lock screen.</span></span></label>`:iosNote(IOS_SND)}`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}
