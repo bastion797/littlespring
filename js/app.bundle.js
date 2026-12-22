@@ -5617,7 +5617,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
- ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Your data, tap Turn on sync, then Link another device and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
+ ['15.40','2026-12-22','Join a sync',['If both devices already have sync on, tap I have a link code on one of them and type the other one’s code (or scan its QR code). They join one sync, and nothing you logged on either is lost.']],
+ ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Settings, find Sync with your other devices just under Your goals. Tap Turn on sync, then Link another device, and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
  ['15.37','2026-12-22','Guided easy moves',['The Simple plan now guides you through its moves, at every level. Tap Guide me through it and take them one at a time, with a demo, a timer or a rep count, and voice.','After each round, go again, march for the minutes you have left, or finish. Your day is logged for you.','On Simple plan days, Home and the Today panel start your easy moves instead of a full routine.']],
  ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
@@ -5866,7 +5867,7 @@ function gdAuthClick(){if(gdNative())return gdToken(true);
  return gdPrep().then(go)}
 function gdMsg(code){return({gdneed:'Sync is paused. Tap “Sync now” to carry on.',gdcancel:'Google sign-in was closed before it finished.',gdpopup:'Your browser blocked Google’s sign-in window. Allow pop-ups for Littlespring, then tap again.',
  gdscope:'Littlespring needs the “its own app data” box ticked on Google’s screen to sync. Try again and leave it ticked.',gdsetup:'Google sign-in isn’t ready in this version of the app yet. Use GitHub sync for now.',
- gdnet:'Couldn’t reach Google. Check your connection and try again.',gd403:'Google Drive said no. Sign in again from Me › Sync.',gd507:'Your Google Drive is full. Free up some space, then sync again.',gdfull:'Your Google Drive is full. Free up some space, then sync again.'})[code]||'Couldn’t reach Google Drive right now. It will try again.'}
+ gdnet:'Couldn’t reach Google. Check your connection and try again.',gd403:'Google Drive said no. Sign in again from Me › Settings.',gd507:'Your Google Drive is full. Free up some space, then sync again.',gdfull:'Your Google Drive is full. Free up some space, then sync again.'})[code]||'Couldn’t reach Google Drive right now. It will try again.'}
 
 async function gdApi(url,opt={}){const t=await gdToken(false);let r;try{r=await fetch(url,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+t,...(opt.headers||{})}})}catch(e){throw new Error('gdnet')}
  if(r.status===401){gdForget();throw new Error('gdneed')}
@@ -6012,7 +6013,7 @@ async function syncNow(manual){let c=syCfg();if(!c||SY.busy||!navigator.onLine)r
    const put=syLS(c)?await lssPut(c,await seal(merged),rem&&rem.sha):syGD(c)?await gdPut(await seal(merged),rem&&rem.sha,rem&&rem.id):await ghPut(await seal(merged),rem&&rem.sha);if(put.conflict){c.rv=null;lsSet(SYK,c);continue}rv=put.sha;
    if(rem&&rem.extra)for(const x of rem.extra)await gdDel(x.id);
    await baseSet(merged);break}
-  SY.need=false;const c2=syCfg();if(c2){c2.last=Date.now();if(syLS(c2))c2.rv=rv;lsSet(SYK,c2)}if(manual&&!SY.moved)toast('Synced ✓')}
+  SY.need=false;const c2=syCfg();if(c2&&c2.id===c.id&&c2.repo===c.repo){c2.last=Date.now();if(syLS(c2))c2.rv=rv;lsSet(SYK,c2)}if(manual&&!SY.moved)toast('Synced ✓')}
  catch(e){const m=e.message||'';
   if(m==='gdneed'){SY.need=true;if(manual)toast(gdMsg(m))}
   else{SY.err=/^ls/.test(m)?lssMsg(m):/^gd/.test(m)?gdMsg(m):/gh401|gh403/.test(m)?'GitHub didn’t accept the token. It may have expired: set up sync again with a new token.':/gh404/.test(m)?'Can’t find the repository. Check the name, and that the token can use it.':e.name==='OperationError'?'Couldn’t unlock the synced data: the passphrase or link code doesn’t match.':'Couldn’t sync right now. It will try again.';if(manual)toast(SY.err)}}
@@ -6071,7 +6072,7 @@ function ago(t){if(!t)return'never';const s=(Date.now()-t)/1e3;return s<60?'just
 
 var syOpen=null;   // null | 'setup' (GitHub) | 'link' | 'code' | 'gdpass'
 var syMsgP=()=>'<p id="symsg" class="lab" role="status"></p>';
-function syCodeForm(){return`<form id="sycform" class="syform"><p style="margin:0 0 8px">On the device that already syncs, go to Me → Sync → <b>Link another device</b>. Then scan its QR code or type the code here.</p>
+function syCodeForm(on){return`<form id="sycform" class="syform"><p style="margin:0 0 8px">On the device that already syncs, go to Me → Settings → <b>Link another device</b>. Then scan its QR code or type the code here.</p>${on?'<p class="lab" style="margin:0 0 8px">This device then joins the other device’s sync instead of its own. Everything you logged here is kept and added in. Where a setting differs, the other device’s setting is used.</p>':''}
    <button type="button" data-act="syscan">📷 Scan the QR code</button><video id="syv" playsinline muted hidden style="width:100%;border-radius:12px;margin-top:8px"></video>
    <label class="f"><span>Or type the link code</span><textarea id="sycode" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKLM"></textarea></label>
    <div class="row" style="gap:8px"><button class="pri" id="sycgo">Link this device</button><button type="button" class="ghost" data-act="syclose">Cancel</button></div>${syMsgP()}</form>`}
@@ -6091,7 +6092,7 @@ function syGDPassForm(){const S=SY.gdSetup||{};return`<form id="sygform" class="
    <label class="f"><span>${S.has?'Passphrase':'Passphrase (at least 8 characters)'}</span><input id="sygpass" type="password" autocomplete="${S.has?'current-password':'new-password'}"></label>
    ${S.has?'':'<p class="lab" style="margin:4px 0 8px">Write it down somewhere safe. If you forget it, the synced copy can’t be opened (your data on each device is still fine).</p>'}
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" id="syggo">${S.has?'Unlock and sync':'Turn on sync'}</button>${S.has?'<button type="button" data-act="sycodeopen">Use a link code instead</button>':''}<button type="button" class="ghost" data-act="syclose">Cancel</button></div>${syMsgP()}</form>`}
-function syLinkLS(){const L=SY.lcode;return`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Sync → <i>I have a link code</i>, then type this code or scan the QR code.
+function syLinkLS(){const L=SY.lcode;return`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Settings → <i>I have a link code</i>, then type this code or scan the QR code.
   <p class="sybig" aria-live="polite" style="font:700 26px/1.3 ui-monospace,monospace;letter-spacing:.06em;margin:10px 0 4px">${L&&L.code?esc(lssShow(L.code)):L&&L.err?'':'…'}</p>
   ${L&&L.err?`<p class="lab" style="margin:0 0 6px">${esc(L.err)} The QR code still works.</p>`:`<p class="lab" style="margin:0 0 6px">Works once, for 10 minutes.</p>`}
   <button data-act="synewcode">New code</button><p class="lab" style="margin:8px 0 0">⚠️ This code unlocks your data. Only use it on your own devices, and don’t send it in a message.</p></div></div>`}
@@ -6108,9 +6109,10 @@ function syncCardHTML(){const c=syCfg(),G=gdReady(),L=lssReady();
    :'<b>Easier sync, no tokens</b><p class="lab" style="margin:4px 0 8px">Move to Littlespring’s own sync service. It keeps the same lock on your data and never asks you to sign in. Your other devices follow by themselves.</p>'}<button class="pri" data-act="symovels">Move to the new sync</button></div>`
   :!gd&&G?`<div class="symove" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px">${SY.moved?'<b>Your other device moved sync to Google Drive</b><p class="lab" style="margin:4px 0 8px">Move this one too to keep them in step. Sign in with the same Google account. Your passphrase stays the same.</p>'
    :'<b>Easier sync with Google Drive</b><p class="lab" style="margin:4px 0 8px">No tokens that expire. Sign in with Google once and your data moves over, still encrypted with the same passphrase. Do it on each device.</p>'}<button class="pri" data-act="symove">Move to Google Drive</button></div>`:''}
-  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="${!ls&&(L||!gd&&G)?'':'pri'}" data-act="synow" ${SY.busy?'disabled':''}>Sync now</button><button data-act="sylink">${syOpen==='link'?'Hide link code':'Link another device'}</button><button class="ghost" data-act="syoff">Turn off here</button></div>
-  ${syOpen==='link'&&ls?syLinkLS()
-  :syOpen==='link'?`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Sync → <i>I have a link code</i>, then scan this code or paste it.${gd?'<p class="lab" style="margin:6px 0 0">It will ask you to sign in with the same Google account.</p>':''}<textarea readonly class="sycode" aria-label="Link code">${esc(syLinkCode())}</textarea><button data-act="sycopy">Copy code</button><p class="lab" style="margin:8px 0 0">⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.</p></div></div>`:''}</div>`}
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="${!ls&&(L||!gd&&G)?'':'pri'}" data-act="synow" ${SY.busy?'disabled':''}>Sync now</button><button data-act="sylink">${syOpen==='link'?'Hide link code':'Link another device'}</button><button data-act="sycodeopen">I have a link code</button><button class="ghost" data-act="syoff">Turn off here</button></div>
+  ${syOpen==='code'?syCodeForm(true)
+  :syOpen==='link'&&ls?syLinkLS()
+  :syOpen==='link'?`<div class="sylink"><div id="syqr" class="syqr" aria-label="QR code for linking"></div><div style="flex:1;min-width:200px"><b>On your other device:</b> open Littlespring → Me → Settings → <i>I have a link code</i>, then scan this code or paste it.${gd?'<p class="lab" style="margin:6px 0 0">It will ask you to sign in with the same Google account.</p>':''}<textarea readonly class="sycode" aria-label="Link code">${esc(syLinkCode())}</textarea><button data-act="sycopy">Copy code</button><p class="lab" style="margin:8px 0 0">⚠️ This code unlocks your data. Only show it to your own devices, and don’t send it in a message.</p></div></div>`:''}</div>`}
  return`<div class="card wide sycard" id="sycard"><h3>🔄 Sync with your other devices</h3>
   <p class="lab" style="margin:4px 0 10px">${L?'Use Littlespring on your phone and your computer with the same data. No account or sign-in: your data is locked on this device with a key only your devices have, then kept on Littlespring’s sync service, which can’t read it.'
    :G?'Use Littlespring on your phone and your computer with the same data. Everything is locked with your passphrase before it leaves this device, then kept in a hidden folder in your own Google Drive. Google can’t read it.'
@@ -6153,8 +6155,9 @@ V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(
   if(gd&&tok&&await ask('Also delete the encrypted copy from your Google Drive? Only do this if none of your other devices sync with it any more.','Delete it')){try{await gdDelAll();toast('The synced copy is deleted from your Google Drive.')}catch(x){toast('Couldn’t delete it right now. You can also remove it in Google Drive › Settings › Manage apps.')}}gdForget();return}
  if(a==='syscan'){syScan();return}});
 V0.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='syform'&&f.id!=='sycform'&&f.id!=='sygform')return;e.preventDefault();const msg=document.getElementById('symsg'),btn=f.querySelector('.pri');btn.disabled=true;msg.textContent='Connecting…';
- try{if(f.id==='syform')await syConnect($('#syrepo').value,$('#sytok').value,$('#sypass').value,devName());else if(f.id==='sygform')await syConnectGD($('#sygpass').value,devName());else{syStop();const v=$('#sycode').value;if(/LS[123]\./.test(v))await syUseCode(v,devName());else{if(!lssReady())throw new Error('That isn’t a Littlespring link code');await lssUseShort(v,devName())}}syOpen=null;syPaint();toast('Sync is on ✓')}
- catch(x){msg.textContent=/^ls/.test(x.message)?lssMsg(x.message):x.message||'Couldn’t connect';btn.disabled=false}});
+ const prev=f.id==='sycform'?localStorage.getItem(SYK):null;   // joining another sync while this one is on: put it back if the code fails
+ try{if(prev)localStorage.removeItem('ls_sync_edit');if(f.id==='syform')await syConnect($('#syrepo').value,$('#sytok').value,$('#sypass').value,devName());else if(f.id==='sygform')await syConnectGD($('#sygpass').value,devName());else{syStop();const v=$('#sycode').value;if(/LS[123]\./.test(v))await syUseCode(v,devName());else{if(!lssReady())throw new Error('That isn’t a Littlespring link code');await lssUseShort(v,devName())}}syOpen=null;syPaint();toast('Sync is on ✓')}
+ catch(x){if(prev&&!localStorage.getItem(SYK))localStorage.setItem(SYK,prev);msg.textContent=/^ls/.test(x.message)?lssMsg(x.message):x.message||'Couldn’t connect';btn.disabled=false}});
 
 ;
 
@@ -6631,7 +6634,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.39',APP_NOTE='Easy sync';
+var APP_VER='15.40',APP_NOTE='Join a sync';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -10183,7 +10186,7 @@ function fMyCardHTML(){const S=fMe(),sh=S.fshare,o=[['g','Sprig and garden'],['s
  return`<details style="margin-top:12px;border-top:1px solid var(--line);padding-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><b style="flex:1">What my card shares</b></summary>
  <label class="f" style="margin:4px 0"><span>Name on my card</span><input id="fname" maxlength="24" value="${esc(S.fname||'')}" placeholder="First name or nickname"></label>
  ${o.map(([k,l])=>`<label class="row" style="gap:10px;flex-wrap:nowrap;padding:4px 0"><input type="checkbox" data-fsh="${k}" ${sh[k]?'checked':''} style="width:22px;min-height:22px"><span>${l}</span></label>`).join('')}
- <label class="row" style="gap:10px;flex-wrap:nowrap;padding:8px 0 0;border-top:1px solid var(--line);margin-top:6px"><input type="checkbox" id="fauto" ${S.fauto?'checked':''} ${typeof syCfg==='function'&&syCfg()&&syCfg().token?'':'disabled'} style="width:22px;min-height:22px"><span><b>Keep my card up to date for friends</b><br><span class="lab">${typeof syCfg==='function'&&syCfg()&&syCfg().token?'Stores your card, encrypted, in a secret GitHub gist using your sync token. Friends who add you after this see your updates automatically.':(typeof syCfg==='function'&&syCfg()?'This needs sync through GitHub (Me › Sync). Without it, send a new link when you want friends to see changes.':'Turn on sync (Me › Sync) to use this. Without it, send a new link when you want friends to see changes.')}</span></span></label>
+ <label class="row" style="gap:10px;flex-wrap:nowrap;padding:8px 0 0;border-top:1px solid var(--line);margin-top:6px"><input type="checkbox" id="fauto" ${S.fauto?'checked':''} ${typeof syCfg==='function'&&syCfg()&&syCfg().token?'':'disabled'} style="width:22px;min-height:22px"><span><b>Keep my card up to date for friends</b><br><span class="lab">${typeof syCfg==='function'&&syCfg()&&syCfg().token?'Stores your card, encrypted, in a secret GitHub gist using your sync token. Friends who add you after this see your updates automatically.':(typeof syCfg==='function'&&syCfg()?'This needs sync through GitHub (Me › Settings). Without it, send a new link when you want friends to see changes.':'Turn on sync (Me › Settings) to use this. Without it, send a new link when you want friends to see changes.')}</span></span></label>
  ${S.fauto&&fPubErr==='perm'?`<p style="margin:6px 0 0;color:var(--warn)">Your sync token needs one more permission: <b>Gists: Read and write</b>. Add it on GitHub (Settings › Developer settings › Fine-grained tokens), then come back.</p>`:''}
  <p class="lab" style="margin:6px 0 0">Only what’s ticked is shared, and only with people you send it to.</p></details>`}
 function fChalHTML(){const mine=fchal().filter(c=>c.end>=addD(today(),-7)),offers=[];friends().forEach(f=>((f.card&&f.card.ch)||[]).forEach(c=>{if(c.end>=today()&&!fchal().some(x=>x.code===c.code)&&!offers.some(o=>o.c.code===c.code))offers.push({f,c})}));

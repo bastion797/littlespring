@@ -32,7 +32,7 @@ function gdAuthClick(){if(gdNative())return gdToken(true);
  return gdPrep().then(go)}
 function gdMsg(code){return({gdneed:'Sync is paused. Tap “Sync now” to carry on.',gdcancel:'Google sign-in was closed before it finished.',gdpopup:'Your browser blocked Google’s sign-in window. Allow pop-ups for Littlespring, then tap again.',
  gdscope:'Littlespring needs the “its own app data” box ticked on Google’s screen to sync. Try again and leave it ticked.',gdsetup:'Google sign-in isn’t ready in this version of the app yet. Use GitHub sync for now.',
- gdnet:'Couldn’t reach Google. Check your connection and try again.',gd403:'Google Drive said no. Sign in again from Me › Sync.',gd507:'Your Google Drive is full. Free up some space, then sync again.',gdfull:'Your Google Drive is full. Free up some space, then sync again.'})[code]||'Couldn’t reach Google Drive right now. It will try again.'}
+ gdnet:'Couldn’t reach Google. Check your connection and try again.',gd403:'Google Drive said no. Sign in again from Me › Settings.',gd507:'Your Google Drive is full. Free up some space, then sync again.',gdfull:'Your Google Drive is full. Free up some space, then sync again.'})[code]||'Couldn’t reach Google Drive right now. It will try again.'}
 
 async function gdApi(url,opt={}){const t=await gdToken(false);let r;try{r=await fetch(url,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+t,...(opt.headers||{})}})}catch(e){throw new Error('gdnet')}
  if(r.status===401){gdForget();throw new Error('gdneed')}

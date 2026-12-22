@@ -3420,3 +3420,24 @@ def lss_sync(R, browser, base):
     R.check('the phone still on GitHub follows by itself and keeps syncing', e2("syCfg().mode==='ls'&&syCfg().id") == ev("syCfg().id") and e2("st.food.some(f=>f.n==='QA GitHub Kiwi')"))
     R.check('no errors (moving from GitHub)', not errs and not errs2, errs + errs2)
     ctx.close(); ctx2.close()
+    # 15.39 fix: both devices turned sync on by themselves; one joins the other's while its own is on
+    ctx, pg, errs = dev('pc'); ev = pg.evaluate
+    ctx2, pg2, errs2 = dev('phone'); e2 = pg2.evaluate
+    for p_, e_, food in ((pg, ev, 'QA Own PC Plum'), (pg2, e2, 'QA Own Phone Pear')):
+        show(p_, me, 300); e_("LSS.url=%r;syPaint()" % URL); e_("st.food.push({id:nid(),d:today(),n:%r,k:50});save()" % food)
+        e_("document.querySelector('#sycard [data-act=syls]').click()"); p_.wait_for_timeout(2000)
+    R.check('two devices that each turned sync on have two different syncs', ev("syCfg().id") != e2("syCfg().id"))
+    ev("document.querySelector('#sycard [data-act=sylink]').click()"); pg.wait_for_timeout(1500)
+    code = ev("SY.lcode&&SY.lcode.code") or ''
+    old = e2("syCfg().id")
+    R.check('with sync on, the card still has “I have a link code”', e2("!!document.querySelector('#sycard [data-act=sycodeopen]')"))
+    e2("document.querySelector('#sycard [data-act=sycodeopen]').click()"); pg2.wait_for_timeout(300)
+    R.check('…which opens the code form with the QR scan button and says what joining does', e2("!!document.querySelector('#sycform [data-act=syscan]')&&document.getElementById('sycform').textContent.includes('is kept and added in')"))
+    pg2.fill('#sycode', 'ZZZZZZZZZZZZ'); pg2.click('#sycgo'); pg2.wait_for_timeout(1200)
+    R.check('a wrong code leaves this device’s own sync on', e2("syCfg()&&syCfg().id") == old)
+    pg2.fill('#sycode', code); pg2.click('#sycgo'); pg2.wait_for_timeout(2500)
+    R.check('a right code switches it to the other device’s sync and keeps both devices’ data', e2("syCfg().id") == ev("syCfg().id") and e2("st.food.some(f=>f.n==='QA Own PC Plum')&&st.food.some(f=>f.n==='QA Own Phone Pear')"))
+    ev("syncNow(true)"); pg.wait_for_timeout(1500)
+    R.check('…and the other device gets this one’s data', ev("st.food.some(f=>f.n==='QA Own Phone Pear')"))
+    R.check('no errors (joining while on)', not errs and not errs2, errs + errs2)
+    ctx.close(); ctx2.close()
