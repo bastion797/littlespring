@@ -1,0 +1,61 @@
+# Puts Littlespring's sync service (server/sync) on Cloudflare's free plan: a Worker plus a D1 database.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, D1: Edit) and CLOUDFLARE_ACCOUNT_ID.
+# Safe to run again: it reuses the database and only updates the code.
+name: Sync service
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['server/sync/**', '.github/workflows/sync-service.yml']
+permissions:
+  contents: read
+concurrency: sync-service
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: server/sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets first (Settings › Secrets and variables › Actions)."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - name: Database
+        if: env.SKIP != '1'
+        run: |
+          npm i -g wrangler@4 >/dev/null
+          ID=$(wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const d=j.find(x=>x.name==="littlespring-sync");console.log(d?d.uuid:"")})')
+          if [ -z "$ID" ]; then
+            wrangler d1 create littlespring-sync >/dev/null
+            ID=$(wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{console.log(JSON.parse(s).find(x=>x.name==="littlespring-sync").uuid)})')
+          fi
+          sed -i "s/DATABASE_ID/$ID/" wrangler.toml
+          wrangler d1 execute littlespring-sync --remote --file schema.sql -y
+      - name: workers.dev address
+        if: env.SKIP != '1'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).result.subdomain||"")}catch(e){console.log("")}})')
+          if [ -z "$SUB" ]; then
+            SUB="littlespring-$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+            curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"subdomain\":\"$SUB\"}" "$API" >/dev/null
+          fi
+          echo "SUB=$SUB" >> "$GITHUB_ENV"
+      - name: Deploy
+        if: env.SKIP != '1'
+        run: |
+          wrangler deploy
+          URL="https://littlespring-sync.$SUB.workers.dev"
+          for i in 1 2 3 4 5 6; do curl -sf "$URL/" && break; sleep 10; done
+          echo "SYNC_URL=$URL"
+          echo "Sync service: $URL" >> "$GITHUB_STEP_SUMMARY"

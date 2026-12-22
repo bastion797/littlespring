@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://api.met.no https://world.openfoodfacts.org https://search.openfoodfacts.org https://api.github.com https://www.googleapis.com https://accounts.google.com/gsi/ https://abacus.jasoncameron.dev https://formsubmit.co; frame-src https://accounts.google.com/gsi/; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://api.met.no https://world.openfoodfacts.org https://search.openfoodfacts.org https://api.github.com https://www.googleapis.com https://*.workers.dev https://accounts.google.com/gsi/ https://abacus.jasoncameron.dev https://formsubmit.co; frame-src https://accounts.google.com/gsi/; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#C2401C">
 <link rel="manifest" href="manifest.webmanifest">
@@ -67,6 +67,7 @@
 <script src="js/notify.js"></script>
 <script src="js/changelog.js"></script>
 <script src="js/gdrive.js"></script>
+<script src="js/lssync.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/sblink.js"></script>
 <script src="js/hc.js"></script>

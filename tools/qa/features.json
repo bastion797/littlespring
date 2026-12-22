@@ -762,9 +762,10 @@
             "art": "reuses: the heart and coffee emoji"
         },
         {
-            "name": "Sync through Google Drive",
+            "name": "Sync (Littlespring service, Google Drive)",
             "files": [
-                "js/gdrive.js"
+                "js/gdrive.js",
+                "js/lssync.js"
             ],
             "help": [
                 "Sync with your computer or another phone"

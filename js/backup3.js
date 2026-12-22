@@ -34,5 +34,5 @@ V0.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act=bklo
  const salt=crypto.getRandomValues(new Uint8Array(16)),k=await bkDerive(p,salt,KDF_IT);lsSet('ls_bk_key',{salt:b64(salt),it:KDF_IT,k:b64(await crypto.subtle.exportKey('raw',k))});toast('Backups are locked now');render()});
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='me'){const c=document.getElementById('backup');if(c&&!document.getElementById('bklock')){const n=c.querySelector('#atnote')||c.querySelector('p');if(n)n.insertAdjacentHTML('afterend',bkLockHTML())}}}catch(e){}return r}}
 // the monthly reminder (replaces the weekly one): skipped when Sync or automatic backups keep a copy
-function bkCovered(){const S=st.settings,c=typeof syCfg==='function'?syCfg():null;return !!(c&&c.k&&(c.token||c.mode==='gd'))||(typeof autoBkOn==='function'&&autoBkOn())||(!!S.autoBk&&Date.now()-(+S.lastAutoBk||0)<9*864e5)}
+function bkCovered(){const S=st.settings,c=typeof syCfg==='function'?syCfg():null;return !!(c&&c.k&&(c.token||c.mode==='gd'||c.mode==='ls'))||(typeof autoBkOn==='function'&&autoBkOn())||(!!S.autoBk&&Date.now()-(+S.lastAutoBk||0)<9*864e5)}
 function bkDue(){const lb=+st.settings.lastBackup;return !bkCovered()&&(sessions().length||st.weights.length||st.food.length)&&(!lb||Date.now()-lb>30*864e5)}

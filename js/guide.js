@@ -187,7 +187,7 @@ const HELP=[
   ['Challenges with friends','Me → Sprig’s garden → Friends → Challenges.',{p:'garden',sel:'[data-act=fchopen]',say:'Start a 7-day challenge. Friends see it on your card and can join.'}],
   ['Seasonal events','On Home, and at the bottom of Sprig’s garden.',{p:'garden',sel:'.evcard',say:'Finish the season’s goals to grow seasonal decorations.'}]]],
  ['Settings and your data',[
-  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Sign in with Google</b> (or <b>Set up sync</b>), then choose a passphrase. Your data is encrypted before it leaves this device.'}],
+  ['Sync with your computer or another phone','Me → Settings → Sync with your other devices.',{p:'me',art:'sync',sel:'text:Sync with your other devices',say:'Tap <b>Turn on sync</b> here, then <b>Link another device</b>, and type the short code on your other device. Your data is locked before it leaves this device.'}],
   ['Share with Storybound','Me → Settings → Your data → Share with Storybound.',{p:'me',art:'sync',sel:'text:Your data',say:'Turn it on so workouts, sleep and recipes you cook here can tick linked quests and potions in the Storybound app. Turn on the Littlespring link in Storybound too.'}],
   ['Back up or restore','Me → Settings → Your data.',{p:'me',art:'sync',sel:'text:Your data',say:'Make a backup, or restore one from a file.'}],
   ['Reminders','Me → Settings → Reminders.',{p:'me',sel:'text:Reminders',say:'Turn on the reminders you want.'}],

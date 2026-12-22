@@ -3228,3 +3228,100 @@ def storybound_share(R, browser, base):
     R.check('turning it off removes the note', ev("!st.settings.sbShare&&!localStorage.getItem(SB_KEY)"))
     R.check('no errors', not errs, errs)
     ctx.close()
+
+
+def _lss_mock(store):
+    """Littlespring's sync service (server/sync/worker.js) in miniature, for the browser checks."""
+    import hashlib as _h
+    H = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'content-type': 'application/json'}
+    V, P = store.setdefault('v', {}), store.setdefault('p', {})
+    def h(route):
+        rq = route.request; m = rq.method; path = '/' + rq.url.split('/', 3)[3].split('?')[0]
+        if m == 'OPTIONS': return route.fulfill(status=204, headers=H)
+        store.setdefault('calls', []).append(m + ' ' + path)
+        kind, _, key = path[1:].partition('/')
+        if kind == 'p':
+            if m == 'POST':
+                if key in P: return route.fulfill(status=409, headers=H, body='{}')
+                P[key] = rq.post_data; return route.fulfill(headers=H, body='{"ok":true}')
+            if key not in P: return route.fulfill(status=404, headers=H, body='{}')
+            return route.fulfill(headers=H, body=P.pop(key))
+        auth = (rq.headers.get('authorization') or '')[7:]
+        ah = _h.sha256(auth.encode()).hexdigest(); row = V.get(key)
+        if row and row['auth'] != ah: return route.fulfill(status=403, headers=H, body='{}')
+        if m == 'GET':
+            if not row: return route.fulfill(status=404, headers=H, body='{}')
+            if rq.headers.get('if-none-match') == str(row['ver']): store['n304'] = store.get('n304', 0) + 1; return route.fulfill(status=304, headers=H)
+            return route.fulfill(headers=H, body=json.dumps({'ver': row['ver'], 'at': 1, 'doc': row['doc']}))
+        if m == 'DELETE': V.pop(key, None); return route.fulfill(headers=H, body='{}')
+        b = json.loads(rq.post_data); cur = row['ver'] if row else 0
+        if b['ver'] != cur: return route.fulfill(status=409, headers=H, body='{}')
+        V[key] = {'auth': ah, 'ver': cur + 1, 'doc': b['doc']}
+        return route.fulfill(headers=H, body=json.dumps({'ver': cur + 1}))
+    return h
+
+
+def lss_sync(R, browser, base):
+    """15.37: Littlespring's own sync service: turn on with one tap, link with a short code, follow a move from GitHub."""
+    R.sec('Littlespring sync service')
+    S, ghs = {}, {}
+    URL = 'https://qa-sync.example.workers.dev'
+    def dev(kind):
+        ctx, pg, errs = open_app(browser, kind, base)
+        pg.route(URL + '/**', _lss_mock(S)); pg.route('https://api.github.com/**', _gh_mock(ghs))
+        return ctx, pg, errs
+    me = "go('me');meSecOpen&&(meSecOpen.data=true);render()"
+    ctx, pg, errs = dev('pc'); ev = pg.evaluate
+    R.check('the page may talk to the sync service (Content-Security-Policy)', ev("document.querySelector('meta[http-equiv=Content-Security-Policy]').content.includes('https://*.workers.dev')"))
+    show(pg, me, 400)
+    R.check('until the service address is set, sync looks as before', ev("!lssReady()&&!document.querySelector('#sycard [data-act=syls]')"))
+    ev("LSS.url=%r;syPaint()" % URL)
+    R.check('with the service, the first button is “Turn on sync”, with GitHub as another way', ev("!!document.querySelector('#sycard .pri[data-act=syls]')&&!!document.querySelector('#sycard [data-act=sysetup]')"))
+    ev("st.food.push({id:nid(),d:today(),n:'QA Service Fig',k:40});save()")
+    ev("document.querySelector('#sycard [data-act=syls]').click()"); pg.wait_for_timeout(2000)
+    c = ev("syCfg()") or {}
+    R.check('one tap turns sync on: no account, no passphrase', c.get('mode') == 'ls' and len(S['v']) == 1 and 'pass' not in json.dumps(c))
+    body = json.dumps(next(iter(S['v'].values()))['doc'])
+    R.check('the service only gets scrambled data (no food names, not the key)', 'AES-GCM' in body and 'QA Service Fig' not in body and c.get('k', 'x') not in body)
+    R.check('the service is never sent the key itself, only an access key made from it', c.get('k') not in json.dumps(S.get('calls')) and c.get('auth') != c.get('k'))
+    ev("document.querySelector('#sycard [data-act=sylink]').click()"); pg.wait_for_timeout(1500)
+    code = ev("SY.lcode&&SY.lcode.code") or ''
+    R.check('Link another device shows a short code and a QR code', len(code) == 12 and len(S['p']) == 1 and ev("!!document.querySelector('#syqr svg')&&document.getElementById('sycard').textContent.includes(lssShow(SY.lcode.code))"), code)
+    R.check('the short code’s parcel at the service is locked too', c.get('k') not in next(iter(S['p'].values())))
+    ctx2, pg2, errs2 = dev('phone'); e2 = pg2.evaluate
+    show(pg2, me, 300); e2("LSS.url=%r;syPaint()" % URL)
+    e2("document.querySelector('#sycard [data-act=sycodeopen]').click()"); pg2.wait_for_timeout(300)
+    e2("st.food.push({id:nid(),d:today(),n:'QA Phone Date',k:60});save()")
+    pg2.fill('#sycode', code[:4].lower() + '-' + code[4:8].lower() + ' ' + code[8:]); pg2.click('#sycgo'); pg2.wait_for_timeout(2500)
+    R.check('typing the short code on the phone (any case, dashes or spaces) links it and brings the PC’s data', e2("syCfg()&&syCfg().mode==='ls'&&st.food.some(f=>f.n==='QA Service Fig')&&st.food.some(f=>f.n==='QA Phone Date')"))
+    R.check('the short code works only once', len(S['p']) == 0)
+    ev("syncNow(true)"); pg.wait_for_timeout(1500)
+    R.check('the phone’s food reaches the PC', ev("st.food.some(f=>f.n==='QA Phone Date')"))
+    n0 = S.get('n304', 0); ev("syncNow(false)"); pg.wait_for_timeout(1200)
+    R.check('when nothing changed, a sync round doesn’t download the file again', S.get('n304', 0) > n0)
+    ctx3, pg3, errs3 = dev('phone'); e3 = pg3.evaluate
+    show(pg3, me, 300); e3("LSS.url=%r;syPaint()" % URL); e3("document.querySelector('#sycard [data-act=sycodeopen]').click()"); pg3.wait_for_timeout(300)
+    pg3.fill('#sycode', code); pg3.click('#sycgo'); pg3.wait_for_timeout(1200)
+    R.check('a used code says it ran out', 'run out' in (e3("document.getElementById('symsg').textContent") or ''))
+    lc = ev("syLinkCode()")
+    e3("(async c=>{await syUseCode(c,'Phone browser')})(%s)" % json.dumps(lc)); pg3.wait_for_timeout(2000)
+    R.check('the QR code’s long code links a device too', lc.startswith('LS3.') and e3("st.food.some(f=>f.n==='QA Phone Date')"))
+    show(pg3, me, 300); e3("ask=async()=>true;document.querySelector('#sycard [data-act=syoff]').click()"); pg3.wait_for_timeout(1500)
+    R.check('turning off can also delete the copy at the service', not e3("syCfg()") and any(x.startswith('DELETE /v/') for x in S.get('calls', [])))
+    R.check('no errors (sync service)', not errs and not errs2 and not errs3, errs + errs2 + errs3)
+    for x in (ctx, ctx2, ctx3): x.close()
+    # moving from GitHub: one tap on one device, the others follow by themselves
+    ctx, pg, errs = dev('pc'); ev = pg.evaluate
+    ev("st.food.push({id:nid(),d:today(),n:'QA GitHub Kiwi',k:30});save()")
+    ev("(async()=>{await syConnect('someone/sync','gh-token','old passphrase','PC browser')})()"); pg.wait_for_timeout(2500)
+    gcode = ev("syLinkCode()")
+    ctx2, pg2, errs2 = dev('phone'); e2 = pg2.evaluate
+    e2("(async c=>{await syUseCode(c,'Phone browser')})(%s)" % json.dumps(gcode)); pg2.wait_for_timeout(2000)
+    show(pg, me, 300); ev("LSS.url=%r;syPaint()" % URL)
+    R.check('GitHub users are offered “Move to the new sync”', ev("!!document.querySelector('#sycard [data-act=symovels]')"))
+    ev("document.querySelector('#sycard [data-act=symovels]').click()"); pg.wait_for_timeout(3000)
+    R.check('moving keeps the key and puts the data at the service', ev("syCfg().mode==='ls'") and ev("syCfg().id") in S['v'] and '"moved":"ls"' in ghs.get('doc', ''))
+    e2("LSS.url=%r;syncNow(false)" % URL); pg2.wait_for_timeout(3000)
+    R.check('the phone still on GitHub follows by itself and keeps syncing', e2("syCfg().mode==='ls'&&syCfg().id") == ev("syCfg().id") and e2("st.food.some(f=>f.n==='QA GitHub Kiwi')"))
+    R.check('no errors (moving from GitHub)', not errs and not errs2, errs + errs2)
+    ctx.close(); ctx2.close()
