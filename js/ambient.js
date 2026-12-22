@@ -1,7 +1,7 @@
 /* Littlespring · Ambient music (13.00). One gentle soundtrack for the whole app, the same on every tab.
    It's made live from soft chords and a slow, wandering melody over a quiet nature bed (birds, a stream, crickets, wind),
    using the app's own sounds, so there are no music files. The season picks the key and the feel; the time of day picks
-   the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar or Me › Settings.
+   the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar, Dewey's menu or Me › Settings.
    It steps aside for meditation, sleep sounds and night mode, and pauses when the window is hidden. */
 const AMB={on:false,ctx:null,master:null,wet:null,dry:null,bed:null,bedName:'',tmr:[],mood:null,paused:false,started:false};
 // key notes (MIDI) and four chords per season
@@ -50,11 +50,15 @@ setTimeout(ambArm,800);
 
 /* ---------- the top-bar button (big screens) and the setting ---------- */
 const AMBI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(!!AMB.on));b.title=AMB.on?'Ambient music on':'Ambient music off'}}
+function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(!!AMB.on));b.title=AMB.on?'Ambient music on':'Ambient music off'}
+ const q=document.getElementById('ambqa');if(q)q.setAttribute('aria-checked',String(!!AMB.on));const c=document.querySelector('#bigset [data-act=ambset]');if(c)c.checked=!!AMB.on}
 function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.querySelector('header.top .wrap');if(!h)return;const s=h.querySelector('#gsearch,.gsearch,[data-act=uxsearch],button[aria-label*="Search"]');
  const b=document.createElement('button');b.id='ambbtn';b.className='ambbtn';b.type='button';b.setAttribute('aria-label','Ambient music');b.innerHTML=AMBI;b.addEventListener('click',()=>ambOn(!AMB.on));
  s&&s.parentNode?s.parentNode.insertBefore(b,s):h.appendChild(b);ambBtnSync()}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{ambBtn()}catch(e){}return r}}
+// the same switch in Dewey's menu (and the + menu), on phones too
+{const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
+ if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!AMB.on));ambBtnSync()}}}catch(e){}return r}}
 function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}

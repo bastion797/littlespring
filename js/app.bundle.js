@@ -5146,7 +5146,7 @@ var HELP=[
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
   ['Units (lb/kg, °F/°C)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.'}],
   ['Is my data encrypted?','Me → Settings → Your data.',{p:'me',sel:'text:Your data',say:'In the Android app, everything Littlespring saves on your phone is encrypted with a key kept in the phone’s secure hardware. Sync and backups are encrypted with your passphrase, and medical records with their own passcode.'}],
-  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, or the music button in the top bar on a computer.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode.'}],
+  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, the music button in the top bar on a computer, or tap Dewey.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode.'}],
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
@@ -5616,6 +5616,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
  ['15.35','2026-12-22','Sprig’s speech bubble shows',['On wide windows, tap Sprig in the Today panel and you can read everything he says. The whole panel sits a little lower to make room for his speech bubble.']],
  ['15.34','2026-12-21','Share with Storybound',['New in Me › Your data: Share with Storybound. If you also use the Storybound app, turn it on and your workouts, sleep and cooked recipes can tick linked quests and potions there. It’s off unless you turn it on, and Storybound sees only those few facts.']],
  ['15.33','2026-12-21','Readable recipe generator',['The recipe the generator picks for you is easy to read again in dark mode.']],
@@ -6547,7 +6548,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.35',APP_NOTE='Sprig’s speech bubble shows';
+var APP_VER='15.36',APP_NOTE='Dewey is back on big screens';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8064,10 +8065,13 @@ if(IOS){document.documentElement.classList.add('ios');
 /* Dewey, the floating helper: hold and drag him anywhere on screen and he stays there.
    He starts at the top right, just under the header. His speech bubble opens toward the middle of the screen. */
 var DW={on:false,id:null,t:null,sx:0,sy:0,bx:0,by:0,just:0};
+// on a computer the tabs are a column on the left, not a bar at the bottom: this is its width, or 0
+function dwSide(){const n=document.querySelector('nav.tabs');if(!n||getComputedStyle(n).display==='none')return 0;const r=n.getBoundingClientRect();return r.height>r.width?r.right:0}
 function dwBounds(){const h=document.getElementById('sprighelper'),b=h&&h.querySelector('.sh-sprig');if(!b)return null;
  const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,hd=document.querySelector('header.top'),nav=document.querySelector('nav.tabs');
- const bw=b.offsetWidth||74,bh=b.offsetHeight||74,top=(hd?hd.offsetHeight:56)+6,navH=nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0;
- return{W,H,bw,bh,x0:8,x1:Math.max(8,W-bw-8),y0:8,y1:Math.max(8,H-navH-bh-10),top}}
+ const bw=b.offsetWidth||74,bh=b.offsetHeight||74,top=(hd?hd.offsetHeight:56)+6,side=dwSide(),navH=!side&&nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0,
+  R=W-(parseFloat(getComputedStyle(document.body).paddingRight)||0),x0=side+8,y0=side?top:8; // R: where the Today panel starts on a wide window
+ return{W,H,bw,bh,R,x0,x1:Math.max(x0,R-bw-8),y0,y1:Math.max(y0,H-navH-bh-10),top}}
 // put Dewey's picture at (x, y); without numbers, use the saved spot or the default
 function dwPlace(x,y){const h=document.getElementById('sprighelper');if(!h||h.hidden)return;const B=dwBounds();if(!B)return;
  const btn=h.querySelector('.sh-sprig');if(btn.classList.contains('sprig-hold'))btn.classList.remove('sprig-hold'); // holding him now moves him
@@ -8110,10 +8114,10 @@ setTimeout(()=>{const h=document.getElementById('sprighelper');if(h)h.classList.
 
 // his speech bubble always fits on screen: flip it above/below if needed, and nudge it sideways
 function dwBubbleFit(){const h=document.getElementById('sprighelper'),q=h&&h.querySelector('.sh-bubble');if(!q||q.hidden)return;q.style.setProperty('--bx','0px');
- const W=document.documentElement.clientWidth,H=window.visualViewport?visualViewport.height:innerHeight,nav=document.querySelector('nav.tabs'),nb=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().top:H;
+ const H=window.visualViewport?visualViewport.height:innerHeight,B=dwBounds(),nav=document.querySelector('nav.tabs'),nb=!dwSide()&&nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().top:H;
  let r=q.getBoundingClientRect();
  if(r.bottom>nb-6||r.top<6){h.classList.toggle('dw-top');const s=h.style;if(h.classList.contains('dw-top')){s.top=DW.by+'px';s.bottom='auto'}else{s.top='auto';s.bottom=(H-DW.by-(h.querySelector('.sh-sprig').offsetHeight||74))+'px'}r=q.getBoundingClientRect()}
- let dx=0;if(r.left<8)dx=8-r.left;else if(r.right>W-8)dx=W-8-r.right;q.style.setProperty('--bx',Math.round(dx)+'px')}
+ let dx=0;if(r.left<B.x0)dx=B.x0-r.left;else if(r.right>B.R-8)dx=B.R-8-r.right;q.style.setProperty('--bx',Math.round(dx)+'px')}
 {const _s=helperSay;helperSay=function(){const x=_s.apply(this,arguments);requestAnimationFrame(()=>{try{dwBubbleFit()}catch(e){}});return x}}
 
 ;
@@ -12871,7 +12875,7 @@ V0.addEventListener('change',e=>{if(!e.target.matches('[data-act=compactset]'))r
 /* Littlespring · Ambient music (13.00). One gentle soundtrack for the whole app, the same on every tab.
    It's made live from soft chords and a slow, wandering melody over a quiet nature bed (birds, a stream, crickets, wind),
    using the app's own sounds, so there are no music files. The season picks the key and the feel; the time of day picks
-   the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar or Me › Settings.
+   the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar, Dewey's menu or Me › Settings.
    It steps aside for meditation, sleep sounds and night mode, and pauses when the window is hidden. */
 var AMB={on:false,ctx:null,master:null,wet:null,dry:null,bed:null,bedName:'',tmr:[],mood:null,paused:false,started:false};
 // key notes (MIDI) and four chords per season
@@ -12920,11 +12924,15 @@ setTimeout(ambArm,800);
 
 /* ---------- the top-bar button (big screens) and the setting ---------- */
 var AMBI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(!!AMB.on));b.title=AMB.on?'Ambient music on':'Ambient music off'}}
+function ambBtnSync(){const b=document.getElementById('ambbtn');if(b){b.setAttribute('aria-pressed',String(!!AMB.on));b.title=AMB.on?'Ambient music on':'Ambient music off'}
+ const q=document.getElementById('ambqa');if(q)q.setAttribute('aria-checked',String(!!AMB.on));const c=document.querySelector('#bigset [data-act=ambset]');if(c)c.checked=!!AMB.on}
 function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.querySelector('header.top .wrap');if(!h)return;const s=h.querySelector('#gsearch,.gsearch,[data-act=uxsearch],button[aria-label*="Search"]');
  const b=document.createElement('button');b.id='ambbtn';b.className='ambbtn';b.type='button';b.setAttribute('aria-label','Ambient music');b.innerHTML=AMBI;b.addEventListener('click',()=>ambOn(!AMB.on));
  s&&s.parentNode?s.parentNode.insertBefore(b,s):h.appendChild(b);ambBtnSync()}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{ambBtn()}catch(e){}return r}}
+// the same switch in Dewey's menu (and the + menu), on phones too
+{const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
+ if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!AMB.on));ambBtnSync()}}}catch(e){}return r}}
 function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}

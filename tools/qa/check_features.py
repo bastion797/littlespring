@@ -2423,6 +2423,22 @@ def big_screens(R, browser, base):
     R.check('it steps aside during meditation', ev("AMB.paused") is True)
     ev("MD.run=false;document.getElementById('ambbtn').click()"); pg.wait_for_timeout(300)
     R.check('the top-bar button turns it off', ev("AMB.on") is False and ev("st.settings.amb") is False)
+    ev("st.settings.noHelper=0;delete st.settings.dwPos;save()")
+    seen = """(()=>{const r=document.querySelector('#sprighelper .sh-sprig').getBoundingClientRect(),n=document.querySelector('nav.tabs').getBoundingClientRect(),h=document.querySelector('header.top').offsetHeight,
+     at=(x,y)=>{const t=document.elementFromPoint(x,y);return !!t&&!!t.closest('#sprighelper')};return at(r.x+r.width/2,r.y+r.height/2)&&at(r.right-20,r.y+r.height/2)&&r.x>=n.right&&r.y>=h-6?'':JSON.stringify([innerWidth,r.x,r.y])})()"""
+    bad = []
+    for w in (2560, 1700, 1280):
+        pg.set_viewport_size({'width': w, 'height': 1000}); pg.wait_for_timeout(400); show(pg, "go('home')", 700)
+        bad.append(ev(seen))
+        for fx, fy in ((0, 1), (1, 1), (0, 0)):
+            ev(f"st.settings.dwPos={{fx:{fx},fy:{fy}}};dwPlace()"); pg.wait_for_timeout(100); bad.append(ev(seen))
+        ev("delete st.settings.dwPos;dwPlace()")
+    R.check('Dewey is in view on every window size, never behind the side columns or over the top bar', not any(bad), [b for b in bad if b])
+    pg.locator('#sprighelper .sh-sprig').click(force=True); pg.wait_for_timeout(400)
+    pg.click('#ambqa'); pg.wait_for_timeout(300)
+    R.check('Dewey’s menu turns the music on, and the top-bar button agrees', ev("AMB.on&&document.getElementById('ambqa').getAttribute('aria-checked')==='true'&&document.getElementById('ambbtn').getAttribute('aria-pressed')==='true'&&!document.getElementById('qa').hidden"))
+    pg.click('#ambqa'); pg.wait_for_timeout(300)
+    R.check('…and off again', ev("!AMB.on&&st.settings.amb===false&&document.getElementById('ambqa').getAttribute('aria-checked')==='false'"))
     R.check('no errors', not errs, errs)
     ctx.close()
 
