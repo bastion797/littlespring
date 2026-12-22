@@ -3418,6 +3418,8 @@ def lss_sync(R, browser, base):
     R.check('the service only gets scrambled data (no food names, not the key)', 'AES-GCM' in body and 'QA Service Fig' not in body and c.get('k', 'x') not in body)
     R.check('the service is never sent the key itself, only an access key made from it', c.get('k') not in json.dumps(S.get('calls')) and c.get('auth') != c.get('k'))
     ev("document.querySelector('#sycard [data-act=sylink]').click()"); pg.wait_for_timeout(1500)
+    try: pg.wait_for_function("SY.lcode&&SY.lcode.code&&document.querySelector('#syqr svg')&&document.getElementById('sycard').textContent.includes(lssShow(SY.lcode.code))", timeout=15000)   # slow computers need longer
+    except Exception: pass
     code = ev("SY.lcode&&SY.lcode.code") or ''
     R.check('Link another device shows a short code and a QR code', len(code) == 12 and len(S['p']) == 1 and ev("!!document.querySelector('#syqr svg')&&document.getElementById('sycard').textContent.includes(lssShow(SY.lcode.code))"), code)
     R.check('the short code’s parcel at the service is locked too', c.get('k') not in next(iter(S['p'].values())))

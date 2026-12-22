@@ -6142,7 +6142,8 @@ function syncCardHTML(){const c=syCfg(),G=gdReady(),L=lssReady();
 function syPill(){let p=document.getElementById('sypill');const c=syCfg(),on=!!(c&&syGD(c)&&SY.need&&!gdNative()&&!document.getElementById('sycard'));
  if(!on){if(p)p.remove();return}if(p)return;p=document.createElement('button');p.id='sypill';p.className='sypill';p.type='button';p.textContent='🔄 Sync paused · Tap to sync';
  p.addEventListener('click',async()=>{p.disabled=true;try{await gdToken(true);SY.need=false;p.remove();syncNow(true)}catch(x){p.disabled=false;toast(gdMsg(x.message))}});document.body.appendChild(p)}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{syPill()}catch(e){}return r}}
+// a page redraw while the link code is open needs its QR code drawn again
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{syPill();const q=document.getElementById('syqr');if(q&&!q.firstChild)syQR().catch(()=>{})}catch(e){}return r}}
 function syPaint(){syPill();const el=document.getElementById('sycard');if(!el)return;const f=document.activeElement&&el.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(f)return;el.outerHTML=syncCardHTML();syQR()}
 function loadQR(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='vendor/qrcode.js';sc.onload=()=>res(window.qrcode);sc.onerror=rej;document.head.appendChild(sc)})}
 async function syQR(){const el=document.getElementById('syqr');if(!el)return;const q=await loadQR(),g=q(0,'M');g.addData(syLinkCode());g.make();el.innerHTML=g.createSvgTag({cellSize:4,margin:2,scalable:true})}
