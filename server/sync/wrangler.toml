@@ -8,3 +8,22 @@ workers_dev = true
 binding = "DB"
 database_name = "littlespring-sync"
 database_id = "DATABASE_ID"
+
+# Per-address limits so one person can't use up the free plan for everyone (namespace ids are any numbers unique in the account)
+[[ratelimits]]
+name = "RL_WRITE"
+namespace_id = "7101"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "RL_NEW"
+namespace_id = "7102"
+simple = { limit = 10, period = 60 }
+
+# Daily clean-up of expired link codes and long-unused syncs
+[triggers]
+crons = ["17 4 * * *"]
+
+# No request logs or analytics are kept
+[observability]
+enabled = false

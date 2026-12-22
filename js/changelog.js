@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.41','2026-12-22','Each device keeps its own settings',['Music, sounds, voice, theme, layout, language, reminders and backup settings now stay separate on each synced device. Everything you log, your goals and your plans still sync.','The sync service now has fair-use limits, so nobody can use it up for everyone else.']],
  ['15.40','2026-12-22','Join a sync',['If both devices already have sync on, tap I have a link code on one of them and type the other one’s code (or scan its QR code). They join one sync, and nothing you logged on either is lost.']],
  ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Settings, find Sync with your other devices just under Your goals. Tap Turn on sync, then Link another device, and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],

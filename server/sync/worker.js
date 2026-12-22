@@ -7,11 +7,16 @@
    DELETE /v/<id>   delete it
    POST   /p/<code> leave a linking parcel   (already locked with the short link code; kept 10 minutes)
    GET    /p/<code> pick it up (once)
-   An id's access key is fixed by whoever saves it first; the service stores only a hash of it. */
+   An id's access key is fixed by whoever saves it first; the service stores only a hash of it.
+
+   Abuse limits (one person must not use up the free plan for everyone): per-address rate limits on writes and on
+   new syncs/link codes, a size cap, and a daily clean-up of expired link codes and syncs nobody has used for 400 days.
+   Nothing is logged: no request logs or analytics are turned on, and nothing here writes addresses down. */
 
 const PART = 900000;              // characters per stored piece (D1 keeps up to 2 MB a value)
 const MAX_DOC = 24 * 1024 * 1024; // biggest sync file accepted
 const MAX_PAIR = 8192, PAIR_TTL = 10 * 60e3;
+const IDLE = 400 * 864e5;         // a sync nobody has opened for this long is removed (devices still have the data and upload it again)
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, If-None-Match', 'Access-Control-Expose-Headers': 'ETag', 'Access-Control-Max-Age': '86400' };
 const out = (status, body, h = {}) => new Response(body == null ? null : typeof body === 'string' ? body : JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h } });
 const okId = s => /^[A-Za-z0-9_-]{16,64}$/.test(s);
@@ -19,11 +24,20 @@ async function sha(s) { const b = new Uint8Array(await crypto.subtle.digest('SHA
 function same(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 const bearer = req => ((req.headers.get('Authorization') || '').match(/^Bearer ([A-Za-z0-9_-]{20,200})$/) || [])[1] || '';
 
+// per-address limits (Workers rate limiting; missing bindings, e.g. in local tests, mean no limit)
+async function slow(env, name, req) {
+  const rl = env[name]; if (!rl) return false;
+  try { const { success } = await rl.limit({ key: req.headers.get('CF-Connecting-IP') || 'none' }); return !success; } catch (e) { return false; }
+}
+const busy = () => out(429, { error: 'busy' }, { 'Retry-After': '60' });
+
 async function vault(req, env, id) {
   const db = env.DB, key = bearer(req);
   if (!key) return out(401, { error: 'no key' });
+  if (req.method !== 'GET' && await slow(env, 'RL_WRITE', req)) return busy();
   const row = await db.prepare('SELECT auth, ver, tag, at FROM vault WHERE id = ?').bind(id).first();
   if (row && !same(row.auth, await sha(key))) return out(403, { error: 'wrong key' });
+  if (!row && req.method === 'PUT' && await slow(env, 'RL_NEW', req)) return busy();
   if (req.method === 'GET') {
     if (!row) return out(404, { error: 'none' });
     if (req.headers.get('If-None-Match') === String(row.ver)) return out(304, null, { ETag: String(row.ver) });
@@ -64,11 +78,13 @@ async function pair(req, env, code) {
   if (req.method === 'POST') {
     const text = await req.text();
     if (!text || text.length > MAX_PAIR) return out(413, { error: 'size' });
-    await db.prepare('DELETE FROM pair WHERE exp < ?').bind(now).run();
+    if (!/^[A-Za-z0-9+/=_-]{8,40}\.[A-Za-z0-9+/=_-]{16,}$/.test(text)) return out(400, { error: 'bad' });
+    if (await slow(env, 'RL_NEW', req)) return busy();
     const r = await db.prepare('INSERT OR IGNORE INTO pair (code, data, exp) VALUES (?, ?, ?)').bind(code, text, now + PAIR_TTL).run();
     return r.meta.changes ? out(200, { ok: true, exp: now + PAIR_TTL }) : out(409, { error: 'taken' });
   }
   if (req.method === 'GET') {
+    if (await slow(env, 'RL_WRITE', req)) return busy();
     const row = await db.prepare('DELETE FROM pair WHERE code = ? RETURNING data, exp').bind(code).first();
     if (!row || row.exp < now) return out(404, { error: 'none' });
     return out(200, row.data);
@@ -87,5 +103,14 @@ export default {
     } catch (e) {
       return out(500, { error: 'server' });
     }
+  },
+  // daily clean-up (cron in wrangler.toml)
+  async scheduled(ev, env) {
+    const db = env.DB, now = Date.now();
+    await db.batch([
+      db.prepare('DELETE FROM pair WHERE exp < ?').bind(now),
+      db.prepare('DELETE FROM part WHERE id IN (SELECT id FROM vault WHERE at < ?)').bind(now - IDLE),
+      db.prepare('DELETE FROM vault WHERE at < ?').bind(now - IDLE),
+    ]);
   },
 };

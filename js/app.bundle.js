@@ -5617,6 +5617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.41','2026-12-22','Each device keeps its own settings',['Music, sounds, voice, theme, layout, language, reminders and backup settings now stay separate on each synced device. Everything you log, your goals and your plans still sync.','The sync service now has fair-use limits, so nobody can use it up for everyone else.']],
  ['15.40','2026-12-22','Join a sync',['If both devices already have sync on, tap I have a link code on one of them and type the other one’s code (or scan its QR code). They join one sync, and nothing you logged on either is lost.']],
  ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Settings, find Sync with your other devices just under Your goals. Tap Turn on sync, then Link another device, and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
@@ -5999,20 +6000,32 @@ async function open_(doc,key){key=key||await syKey();let pt=new Uint8Array(await
 
 /* ---------- one sync round ---------- */
 async function remGet(c,base){if(syLS(c))return lssGet(c,!!base);if(!syGD(c))return ghGet();const r=await gdGet();if(r&&r.extra&&r.extra.length){let d=await open_(r.doc);for(const x of r.extra){try{d=merge3(undefined,d,await open_(x.doc),true)}catch(e){}}r.mergedExtra=d}return r}
+/* 15.41: settings that belong to one device (sound, look, reminders, phone features, backups) never sync.
+   Merging ignores them, each device keeps its own, and the uploaded copy carries the values the shared copy already had,
+   so devices on an older version don't see them change. */
+var SY_LOCAL=['amb','ambVol','ambBg','mix','mixVol','mixName','mixAwake','mixTimer','medSnd','medVol','medBell','medMixName','yogaSnd','appSnd','startSnd','noBuzz','wgNoBuzz','voice','voiceCloud','countVoice','noMic','alarmName',
+ 'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','dwPos','noHelper','showSplash','lang',
+ 'webNotif','natNotif','notifHide','remSt','smartRem','natStretch','custRem','chkRem','remCheckin','deskOn','deskStart','deskEnd','brkEvery','brkWkd','windOn','windMin',
+ 'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint',
+ 'autoBk','lastAutoBk','bkDir','bkWhere','bkErr','lastBackup','encBk','bkPhotos'];
+function syStrip(d){if(!d||typeof d!=='object'||!d.settings)return d;const s={...d.settings};for(const k of SY_LOCAL)delete s[k];return{...d,settings:s}}
+function syPickLocal(d){const o={},s=d&&d.settings||{};for(const k of SY_LOCAL)if(k in s)o[k]=s[k];return o}
+function syKeepLocal(m){return{...m,settings:{...(m.settings||{}),...syPickLocal(st)}}}
+function syUpDoc(m,Rraw){return{...m,settings:{...(m.settings||{}),...syPickLocal(Rraw||st)}}}
 async function syncNow(manual){let c=syCfg();if(!c||SY.busy||!navigator.onLine)return;if(syGD(c)&&!gdReady())return;if(!syGD(c)&&SY.moved&&!manual)return;SY.busy=true;SY.err=null;syPaint();
  let rv=null;try{for(let tries=0;tries<5;tries++){
-   const base=await baseGet();const rem=await remGet(c,base);const local=clone(st);let merged=local;
+   const baseRaw=await baseGet(),base=syStrip(baseRaw);const rem=await remGet(c,base);const local=syStrip(clone(st));let merged=local,Rraw=null;
    // another device moved sync to Littlespring's service: follow it (same key), no tap needed
    if(rem&&rem.doc&&!syGD(c)&&!syLS(c)&&rem.doc.moved==='ls'&&rem.doc.to&&lssReady()){lsSet(SYK,{...c,mode:'ls',id:rem.doc.to,auth:await lssAuth(c.k),ghWas:c.repo});c=syCfg();SY.moved=false;continue}
    if(rem&&rem.doc&&!syGD(c)&&!syLS(c)&&rem.doc.moved){SY.moved=rem.doc.moved;break}   // another device moved sync elsewhere: stop writing here
-   if(rem){const R=rem.same?base:(rem.mergedExtra||await open_(rem.doc));const localNewer=(+lsGet('ls_sync_edit')||0)>(+(rem.doc&&rem.doc.at)||0);merged=base?merge3(base,local,R,localNewer):merge3(undefined,local,R,localNewer);
+   if(rem){Rraw=rem.same?baseRaw:(rem.mergedExtra||await open_(rem.doc));const R=rem.same?base:syStrip(Rraw);const localNewer=(+lsGet('ls_sync_edit')||0)>(+(rem.doc&&rem.doc.at)||0);merged=base?merge3(base,local,R,localNewer):merge3(undefined,local,R,localNewer);
     if(!base){/* first sync of this device: keep everything from both sides */}}
-   const remoteSame=rem&&base&&(rem.same?eq(merged,base):!rem.mergedExtra&&eq(merged,await open_(rem.doc)));if(rem)rv=rem.sha;
-   if(!eq(merged,local)){st=normalize(merged);SY.applying=true;try{save()}finally{SY.applying=false}if(typeof render==='function'&&!document.querySelector('input:focus,textarea:focus'))render()}
-   if(remoteSame){await baseSet(merged);break}
-   const put=syLS(c)?await lssPut(c,await seal(merged),rem&&rem.sha):syGD(c)?await gdPut(await seal(merged),rem&&rem.sha,rem&&rem.id):await ghPut(await seal(merged),rem&&rem.sha);if(put.conflict){c.rv=null;lsSet(SYK,c);continue}rv=put.sha;
+   const remoteSame=rem&&base&&(rem.same?eq(merged,base):!rem.mergedExtra&&eq(merged,syStrip(Rraw)));if(rem)rv=rem.sha;
+   if(!eq(merged,local)){st=normalize(syKeepLocal(merged));SY.applying=true;try{save()}finally{SY.applying=false}if(typeof render==='function'&&!document.querySelector('input:focus,textarea:focus'))render()}
+   if(remoteSame){await baseSet(syUpDoc(merged,Rraw));break}
+   const up=syUpDoc(merged,Rraw);const put=syLS(c)?await lssPut(c,await seal(up),rem&&rem.sha):syGD(c)?await gdPut(await seal(up),rem&&rem.sha,rem&&rem.id):await ghPut(await seal(up),rem&&rem.sha);if(put.conflict){c.rv=null;lsSet(SYK,c);continue}rv=put.sha;
    if(rem&&rem.extra)for(const x of rem.extra)await gdDel(x.id);
-   await baseSet(merged);break}
+   await baseSet(up);break}
   SY.need=false;const c2=syCfg();if(c2&&c2.id===c.id&&c2.repo===c.repo){c2.last=Date.now();if(syLS(c2))c2.rv=rv;lsSet(SYK,c2)}if(manual&&!SY.moved)toast('Synced ✓')}
  catch(e){const m=e.message||'';
   if(m==='gdneed'){SY.need=true;if(manual)toast(gdMsg(m))}
@@ -6634,7 +6647,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.40',APP_NOTE='Join a sync';
+var APP_VER='15.41',APP_NOTE='Each device keeps its own settings';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
