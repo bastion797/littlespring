@@ -34,6 +34,5 @@ setTimeout(async()=>{if(!(typeof NATIVE!=='undefined'&&NATIVE))return;let r;try{
  if(!r.running||SX.run||AMB.on)return;
  if(b.k==='amb'&&st.settings.amb===true){ambOn(true);if(!r.playing)ambPause(true)}
  else if(b.k==='mix'&&r.playing){scPlay();SX.end=+b.end||0}
- else if(b.k==='mix')MP.slPaused=true;
  else nat('LSExtras','mediaHide').catch(()=>{});
  mpSync()},1500);

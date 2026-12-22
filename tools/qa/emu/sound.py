@@ -34,17 +34,21 @@ def swipe():
     d=sh('dumpsys activity activities');t=re.findall(r'Task\{\w+ #(\d+)[^\n]*'+re.escape(PKG),d)
     log('tasks '+str(t[:2])+' '+sh(f'am stack remove {t[0]}'));time.sleep(6)
 def main():
-    adb('root');time.sleep(4);adb('wait-for-device');adb('logcat','-c');sh('svc power stayon true;input keyevent KEYCODE_WAKEUP;wm dismiss-keyguard;settings put system screen_off_timeout 1800000;pm disable-user --user 0 com.google.android.apps.nexuslauncher');log(adb('install','-g',APK))
+    adb('root');time.sleep(4);adb('wait-for-device');adb('logcat','-c');sh('svc power stayon true;input keyevent KEYCODE_WAKEUP;wm dismiss-keyguard;settings put system screen_off_timeout 1800000');log(adb('install','-g',APK))
     launch(35);log(js("st.settings.welcomed=true;st.settings.langSet=1;st.settings.noHelper=0;save();APP_VER"));time.sleep(3)
-    home();sh(f'am force-stop {PKG}');sh(f'pm revoke {PKG} android.permission.RECORD_AUDIO');launch(10);sh('input keyevent KEYCODE_BACK');launch(6)
-    launch(6);js("ambOn(false);st.settings.ambBg=true;st.settings.mix={brown:.5};save();1");time.sleep(5)
-    N="({on:nightSt&&nightSt.on,alarm:true,sx:SX.run})";F="nightPoll=async()=>{};nightSt={on:true,alarm:Date.now()+36e5};nsHide=true;1"
-    js(F);time.sleep(4);r=js(N);ck('night: player waiting, paused',svc(),[r,sess()])
-    home();key('play');r=js(N);ck('night: play from controls',r['sx'] and r['on'],[r,sess()])
-    key('pause');r=js(N);ck('night: pause keeps night mode and alarm',not r['sx'] and r['on'] and r['alarm'],[r,sess()])
-    key('play');swipe();r=js("SX.run",'bgplay');ck('night: sleep sounds survive swipe',r is True,r);log('night service '+str('NightService' in sh(f'dumpsys activity services {PKG}/.NightService')))
-    launch();r=js(N);ck('app takes over sleep sounds',isinstance(r,dict) and r['sx'],r)
-    js("scStop()");time.sleep(5);js("mindMode='med';medBegin()");time.sleep(5);ck('meditation player',svc(),sess());swipe();ck('meditation ends on swipe',not svc())
+    TOP="topResumedActivity[^\\n]*"
+    def top(): return ' '.join(re.findall(TOP,sh('dumpsys activity activities')))[:120]
+    def front():
+        for _ in range(4):
+            if 'MainActivity' in top(): return
+            sh('input keyevent KEYCODE_BACK');time.sleep(1);launch(4)
+    front();log(top());r=js(A);log('before: '+str(r))
+    js("ambOn(true)");time.sleep(5);r=js(A);ck('plays, app in front',r['on'] and not r['paused'] and r['gain']>0 and not r['hidden'],[r,top()])
+    home();r=js(A);log('away: '+str(r));launch(6);front();r=js(A);ck('plays after coming back',not r['paused'] and r['gain']>0 and not r['hidden'],[r,top()])
+    js("st.settings.mix={brown:.5};save();scPlay()");time.sleep(4);home();key('pause');log(sess());launch(6);front();r=js(A);ck('sleep sounds paused outside, app opened: music plays',not r['paused'] and r['gain']>0,[r,sess()])
+    js("scPlay()");time.sleep(4);home();key('pause');swipe();launch(18);front();sh('input tap 540 1200');time.sleep(6);r=js(A);ck('same after swiping away',r['on'] and not r['paused'] and r['gain']>0,[r,sess()])
+    key('pause');r=js("[ambShown(),AMB.paused]");ck('paused from controls shows off',r==[False,True],r);js("ambOn(!ambShown())");time.sleep(5);r=js(A);ck('one tap plays',not r['paused'] and r['gain']>0,r)
+    js("st.settings.ambBg=false;save()");home();time.sleep(3);launch(6);front();time.sleep(5);r=js(A);ck('Background play off: plays in the app',not r['paused'] and r['gain']>0,r)
     c=adb('logcat','-d','-b','crash');ck('no crash',PKG not in c,c[-2500:])
 try: main()
 except Exception as e: bad+=1;import traceback;log('DRIVER '+traceback.format_exc())
