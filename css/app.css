@@ -1597,9 +1597,10 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
 @media (min-width:1600px){
  body:not(.wz){padding-right:320px}
  body:not(.wz) #wpanel{display:flex}
- #wpanel{position:fixed;top:0;right:0;bottom:0;width:320px;flex-direction:column;gap:14px;padding:20px 18px 28px;background:var(--card);border-left:1px solid var(--line);overflow-y:auto;z-index:30;box-shadow:-4px 0 24px rgba(60,20,8,.06)}
+ #wpanel{position:fixed;top:0;right:0;bottom:0;width:320px;flex-direction:column;gap:14px;padding:76px 18px 28px;background:var(--card);border-left:1px solid var(--line);overflow-y:auto;z-index:30;box-shadow:-4px 0 24px rgba(60,20,8,.06)}
  body:not(.wz) #fab{right:352px!important}body:not(.wz) #micfab{right:352px!important}
  body:not(.wz) #view>.todaycard{display:none}
+ #wpanel .sprig-say{max-width:264px} /* the space above Sprig is for his speech bubble */
  .wphead{display:flex;align-items:center;gap:12px}.wphead b{font-size:22px}
  .wpsec{background:var(--bg);border-radius:18px;padding:12px 14px;margin:0}
  .wpbar+.wpbar{margin-top:8px}.wpbar .tdbar{display:block;margin-top:4px}

@@ -5461,7 +5461,7 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=sprigtap]');
 
 /* keep a speech bubble on screen: slide it sideways (its tail stays pointing at the speaker) */
 function bubbleFit(q){if(!q)return;q.style.setProperty('--dx','0px');const r=q.getBoundingClientRect(),W=document.documentElement.clientWidth;
- let lo=8,hi=W-8;const box=q.closest('.hero,.card,.gscroll');if(box&&getComputedStyle(box).overflow!=='visible'){const b=box.getBoundingClientRect();lo=Math.max(lo,b.left+6);hi=Math.min(hi,b.right-6)}
+ let lo=8,hi=W-8;const box=q.closest('.hero,.card,.gscroll,#wpanel');if(box&&getComputedStyle(box).overflow!=='visible'){const b=box.getBoundingClientRect();lo=Math.max(lo,b.left+6);hi=Math.min(hi,b.right-6)}
  let dx=0;if(r.left<lo)dx=lo-r.left;else if(r.right>hi)dx=hi-r.right;q.style.setProperty('--dx',Math.round(dx)+'px')}
 
 ;
@@ -5616,6 +5616,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.35','2026-12-22','Sprig’s speech bubble shows',['On wide windows, tap Sprig in the Today panel and you can read everything he says. The whole panel sits a little lower to make room for his speech bubble.']],
  ['15.34','2026-12-21','Share with Storybound',['New in Me › Your data: Share with Storybound. If you also use the Storybound app, turn it on and your workouts, sleep and cooked recipes can tick linked quests and potions there. It’s off unless you turn it on, and Storybound sees only those few facts.']],
  ['15.33','2026-12-21','Readable recipe generator',['The recipe the generator picks for you is easy to read again in dark mode.']],
  ['15.32','2026-12-21','Clearer steps for every recipe',['The 230 hand-made recipes now say exactly what goes in, how much and when, like the generated ones.','Lists like "tomato and avocado, sliced" now read clearly in every language.']],
@@ -6546,7 +6547,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.34',APP_NOTE='Share with Storybound';
+var APP_VER='15.35',APP_NOTE='Sprig’s speech bubble shows';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

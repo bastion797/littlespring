@@ -1047,6 +1047,26 @@ def mood_done(R, browser, base):
     R.check('no errors', not errs, errs); ctx.close()
 
 
+def panel_sprig(R, browser, base):
+    """Fixed bug: on wide windows, Sprig's speech bubble in the Today panel was cut off at the top and left when tapped (15.35)."""
+    R.sec('Sprig’s speech bubble in the Today panel (wide PC window)')
+    ctx, pg, errs = open_app(browser, 'pc', base)
+    show(pg, "go('me')", 500)
+    # tap Sprig, then try every phrase he can say here, in every language, and return the ones that don't fit inside the panel
+    CUT = """()=>{const p=document.getElementById('wpanel'),b=p.querySelector('.sprig-av');b.click();const q=b.querySelector('.sprig-say');q.style.transition='none';
+      const P=p.getBoundingClientRect(),bad=[];for(const s of [...SPRIG_SAY,...SPRIGN]){q.textContent=window.t?window.t(s):s;bubbleFit(q);const r=q.getBoundingClientRect();
+      if(r.top<P.top+2||r.left<P.left+2||r.right>P.right-2)bad.push([q.textContent,Math.round(r.top-P.top),Math.round(r.left-P.left)])}return bad}"""
+    for w, h in ((1600, 900), (2492, 1300)):
+        pg.set_viewport_size({'width': w, 'height': h}); show(pg, "go('me')", 400)
+        bad = pg.evaluate(CUT)
+        R.check(f'every phrase fits inside the panel at {w} px wide', not bad, bad)
+    for lang in ('es', 'pt', 'fr', 'de', 'zh', 'ja'):
+        pg.select_option('#langsel', lang); pg.wait_for_timeout(1500); show(pg, "go('me')", 400)
+        bad = pg.evaluate(CUT)
+        R.check(f'…and in {lang}', not bad, bad)
+    R.check('no errors', not errs, errs); ctx.close()
+
+
 def limit_marks(R, browser, base):
     """Food log bars show where the faster-loss target, calorie limit and nutrient limits sit, and change once you pass them (15.21)."""
     R.sec('Limit marks on the Food log bars (phone)')
@@ -3149,9 +3169,9 @@ SEED_DEEP = """(()=>{const D=[];for(let i=89;i>=1;i--)D.push(addD(today(),-i));
   const prevDr=i>0&&st.habits[D[i-1]].dr>0,h=Math.round((7.6-(prevDr?1.3:0)+(rnd()-.5)*.8)*10)/10;
   st.sleep.push({id:'ds'+i,d,h,bed:'23:00',wake:'07:00',q:Math.max(1,Math.min(5,Math.round(h-3+rnd()*.8)))});
   st.walks.push({id:'dw'+i,d,m:Math.round(wk)});
-  // more sleep → better mood; Mondays a bit lower; walking → more energy
+  // more sleep → better mood; Mondays clearly lower (so it shows whatever weekday the checks run on); walking → more energy
   const mon=new Date(d+'T12:00').getDay()===1;
-  st.moods.push({d,m:Math.max(1,Math.min(5,Math.round(h-3.6+(mon?-1:0)+rnd()*.9))),e:Math.max(1,Math.min(5,Math.round(2+wk/14+rnd()*.8)))});
+  st.moods.push({d,m:Math.max(1,Math.min(5,Math.round(h-3.6+(mon?-1.6:0)+rnd()*.9))),e:Math.max(1,Math.min(5,Math.round(2+wk/14+rnd()*.8)))});
   // resting heart rate slowly drops over 3 months
   st.vitals.push({id:'dv'+i,t:'hr',d,v:Math.round(70-i/12+rnd()*2)})});
  save()})()"""
