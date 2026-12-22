@@ -171,6 +171,7 @@ public class MainActivity extends BridgeActivity {
     public void onDestroy() {
         if (self == this) self = null;
         super.onDestroy();
+        if (!isChangingConfigurations()) SoundService.appGone();   // music carries on without the page
     }
 
     @Override

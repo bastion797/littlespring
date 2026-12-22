@@ -2,7 +2,8 @@
    It's made live from soft chords and a slow, wandering melody over a quiet nature bed (birds, a stream, crickets, wind),
    using the app's own sounds, so there are no music files. The season picks the key and the feel; the time of day picks
    the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar, Dewey's menu or Me › Settings.
-   It steps aside for meditation, sleep sounds and night mode, and pauses when the window is hidden. */
+   It steps aside for meditation, sleep sounds and night mode. Background play (st.settings.ambBg, on unless false) keeps it
+   going when you switch tabs or leave the app; on Android it then has media controls (js/media2.js). iPhones can't do that. */
 const AMB={on:false,ctx:null,master:null,wet:null,dry:null,bed:null,bedName:'',tmr:[],mood:null,paused:false,started:false};
 // key notes (MIDI) and four chords per season
 const AMBSEASON={
@@ -14,7 +15,14 @@ const AMBTIME={morning:{tempo:1,bright:2600,bed:'forest',mel:.75},day:{tempo:1.1
 const ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?'wind':(AMBTIME[t]||AMBTIME.day).bed}};
 const hz=m=>440*Math.pow(2,(m-69)/12);
 const ambVol=()=>{const v=+st.settings.ambVol;return isFinite(v)&&v>=0&&v<=1?v:.4};
-function ambBusy(){try{return document.hidden||!!document.getElementById('nightscr')||(typeof MD!=='undefined'&&(MD.run||(MD.nodes&&MD.nodes.length)))}catch(e){return false}}
+const ambCanBg=()=>!(typeof IOS!=='undefined'&&IOS);
+const ambBg=()=>ambCanBg()&&st.settings.ambBg!==false;
+// two Littlespring tabs open: only the one looked at last plays
+const AMBTAB={seen:0,other:0,at:0,ch:null};
+try{AMBTAB.ch=new BroadcastChannel('ls_amb');AMBTAB.ch.onmessage=e=>{AMBTAB.other=+e.data||0;AMBTAB.at=Date.now()}}catch(e){}
+const ambElsewhere=()=>document.hidden&&AMBTAB.other>AMBTAB.seen&&Date.now()-AMBTAB.at<5000;
+const ambSleep=()=>(typeof SX!=='undefined'&&SX.run)||(typeof MP!=='undefined'&&MP.slPaused);
+function ambBusy(){try{return AMB.user||(document.hidden&&!ambBg())||ambElsewhere()||ambSleep()||!!document.getElementById('nightscr')||(typeof MD!=='undefined'&&(MD.run||(MD.nodes&&MD.nodes.length)))}catch(e){return false}}
 
 function ambStart(){if(AMB.started)return;const c=typeof mctx==='function'?mctx():null;if(!c)return;AMB.ctx=c;AMB.started=true;
  AMB.master=c.createGain();AMB.master.gain.value=0;const comp=c.createDynamicsCompressor();AMB.master.connect(comp);comp.connect(c.destination);
@@ -38,12 +46,17 @@ function ambMelLoop(){if(!AMB.on)return;const m=AMB.mood,gap=(1.8+Math.random()*
 function ambBedSet(){const name=AMB.mood.bed;if(name===AMB.bedName)return;AMB.bedName=name;const c=AMB.ctx,old=AMB.bed;
  if(old){try{old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
  if(typeof sndGet!=='function')return;sndGet(name).then(b=>{if(!AMB.on||AMB.bedName!==name)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(AMB.master);s.start();g.gain.linearRampToValueAtTime(.16,c.currentTime+4);AMB.bed={s,g}}).catch(()=>{})}
-function ambOn(on){AMB.on=on;st.settings.amb=on;save();ambBtnSync();
+function ambOn(on){AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
  if(on){if(!AMB.started)ambStart();else{AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();AMB.bedName='';ambBedSet();ambFade(true)}}
  else{AMB.tmr.forEach(clearTimeout);AMB.tmr=[];ambFade(false);if(AMB.bed){const b=AMB.bed;setTimeout(()=>{try{b.s.stop()}catch(e){}},1600);AMB.bed=null;AMB.bedName=''}}}
 // follow the season and time of day; step aside for other sounds
-setInterval(()=>{if(!AMB.on||!AMB.started)return;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
- const m=ambMood();if(m.s!==AMB.mood.s||m.t!==AMB.mood.t){AMB.mood=m;ambBedSet()}},2000);
+function ambTick(){if(!document.hidden)AMBTAB.seen=Date.now();if(!AMB.on||!AMB.started)return;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
+ const m=ambMood();if(m.s!==AMB.mood.s||m.t!==AMB.mood.t){AMB.mood=m;ambBedSet()}
+ if(!AMB.paused&&AMBTAB.ch)AMBTAB.ch.postMessage(AMBTAB.seen)}
+setInterval(ambTick,2000);
+document.addEventListener('visibilitychange',()=>{AMBTAB.seen=Date.now();ambTick()});
+// pause and play from the phone's media controls
+function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();if(p)setTimeout(()=>{if(AMB.user&&(document.hidden||typeof BG!=='undefined')&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
 // browsers only allow sound after a tap or key press
 function ambArm(){if(st.settings.amb!==true||AMB.on)return;const go=()=>{removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(st.settings.amb===true&&!AMB.on)ambOn(true)};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
 setTimeout(ambArm,800);
@@ -60,7 +73,8 @@ function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.q
 {const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
  if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!AMB.on));ambBtnSync()}}}catch(e){}return r}}
 function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
- <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>`}
+ <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>${ambCanBg()?`
+ <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" data-act="ambbgset" ${st.settings.ambBg!==false?'checked':''} style="width:22px;min-height:22px"><span><b>Background play</b><br><span class="lab">Music keeps playing when you switch tabs or leave the app. On Android, pause it from the notification or lock screen.</span></span></label>`:iosNote(IOS_SND)}`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}
-V0.addEventListener('change',e=>{const t2=e.target;if(t2.matches('[data-act=ambset]'))ambOn(t2.checked)});
+V0.addEventListener('change',e=>{const t2=e.target;if(t2.matches('[data-act=ambset]'))ambOn(t2.checked);else if(t2.matches('[data-act=ambbgset]')){st.settings.ambBg=t2.checked;save()}});
 V0.addEventListener('input',e=>{const t2=e.target;if(!t2.matches('[data-act=ambvol]'))return;st.settings.ambVol=(+t2.value||0)/100;save();if(AMB.on&&!AMB.paused)ambFade(true)});

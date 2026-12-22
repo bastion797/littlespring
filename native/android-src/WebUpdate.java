@@ -428,6 +428,20 @@ public class WebUpdate {
         }
     }
 
+    /** One of the app's files for bgplay.html (SoundService), from the same three places as {@link Client}. Never the network
+     *  for anything else: that page only needs the app's own scripts and sounds. */
+    static WebResourceResponse file(WebResourceRequest req) {
+        try {
+            Uri u = req.getUrl();
+            Ver b = bundled, v = active != null ? active : b;
+            String p = u.getPath() == null ? "" : u.getPath().replaceFirst("^/+", "");
+            if (b == null || !HOST.equalsIgnoreCase(u.getHost()) || p.isEmpty() || p.contains("..") || !v.files.containsKey(p)) return missing(404);
+            if (live || v.isOnline(p)) return online(p, null, req.getRequestHeaders());
+            if (v.dir != null) { File f = new File(v.dir, p); if (f.isFile()) return respond(p, readBytes(new FileInputStream(f), 256 << 20), req.getRequestHeaders()); }
+            return respond(p, readBytes(app.getAssets().open("public/" + p), 256 << 20), req.getRequestHeaders());
+        } catch (Exception e) { return missing(404); }
+    }
+
     /** Keep the saved website files under 300 MB (Android may also clear them when space runs low). */
     static void trimCache() {
         File[] L = cacheRoot().listFiles();
