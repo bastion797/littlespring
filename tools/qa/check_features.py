@@ -1742,6 +1742,53 @@ def calm_first_run(R, browser, base):
     ctx.close()
 
 
+def simple_guide(R, browser, base):
+    """15.37: the Simple plan walks you through its moves one at a time."""
+    R.sec('Simple plan: guided moves (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    ev = pg.evaluate
+    # any day but the bigger one, a fresh day with nothing logged, on a day of the week you train
+    ev("""st.settings.trainMode='simple';st.settings.fitLevel='gentle';st.settings.bigDay=(new Date().getDay()+3)%7;st.moves={};
+      st.settings.days=['SU','MO','TU','WE','TH','FR','SA'];st.logs={};draft=null;save();
+      todayMoves=()=>['Seated marching','Chair squat','Seated hamstring stretch'].map(n=>LIB.find(x=>x.name===n));go('workout');render()""")
+    pg.wait_for_timeout(400)
+    R.check('the Simple plan offers to guide you, and still has I did it', ev("!!document.querySelector('#simplecard [data-act=smgo]')&&!!document.querySelector('#simplecard [data-act=movesdone]')"))
+    R.check('stretches say seconds, not a bare number', ev("repTxt(LIB.find(x=>x.name==='Seated hamstring stretch'))==='30 sec per side'"))
+    R.check('Still to do starts today’s easy moves, not the full routine', ev("(todayItems().find(x=>x.k==='workout')||{}).act.includes('smgo')"))
+    ev("go('home')"); pg.wait_for_timeout(300)
+    R.check('Home’s Next up card shows the easy moves too', ev("/Today’s easy moves/.test($('#view .card.next').textContent)&&!!$('#view .card.next [data-act=smgo]')"))
+    pg.screenshot(path=str(OUT / 'simple-guide-home.png'), full_page=True)
+    pg.click('#view .card.next [data-act=smgo]'); pg.wait_for_timeout(600)
+    R.check('starting from Home opens the guide on Train', ev("tab==='workout'&&!!$('#smplay')"))
+    R.check('the clock and buttons fit on the screen without scrolling', ev("(()=>{const r=$('#smplay [data-act=smpause]').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return r.top>0&&r.bottom<=(n.top>r.top?n.top:innerHeight)})()"))
+    R.check('a timed move shows its name, how-to and a clock', ev("/Seated marching/.test($('#smplay').textContent)&&/Sit tall/.test($('#smplay').textContent)&&!!$('#smclock')"))
+    R.check('you get a few seconds to get into place first', ev("smClock().prep"))
+    pg.screenshot(path=str(OUT / 'simple-guide-timed.png'))
+    pg.click('#smplay [data-act=smpause]'); a = ev("smLeft()"); pg.wait_for_timeout(700)
+    R.check('Pause holds the clock', ev("smLeft()") == a and ev("SG.paused>0"))
+    pg.click('#smplay [data-act=smpause]'); ev("SG.end=Date.now()+100"); pg.wait_for_timeout(700)
+    R.check('a timed move goes on to the next by itself', ev("SG.i===1&&/Chair squat/.test($('#smplay').textContent)"))
+    R.check('a counted move waits for Done at your own pace', ev("!$('#smclock')&&/10 times/.test($('#smplay').textContent)"))
+    pg.screenshot(path=str(OUT / 'simple-guide-counted.png'))
+    pg.click('#smplay .pri[data-act=smnext]'); pg.wait_for_timeout(200)
+    R.check('a stretch is timed on each side', ev("SG.steps[SG.i].side==='Right side'&&SG.steps[SG.i+1].side==='Left side'&&!!$('#smclock')"))
+    pg.click('#smplay [data-act=smnext][aria-label]'); pg.click('#smplay [data-act=smnext][aria-label]'); pg.wait_for_timeout(200)
+    R.check('after a round you choose: again, march or finish', ev("['smagain','smmarch','smfin'].every(a=>document.querySelector('#smplay [data-act='+a+']'))"))
+    pg.screenshot(path=str(OUT / 'simple-guide-round.png'))
+    pg.click('#smplay [data-act=smagain]'); pg.wait_for_timeout(200)
+    R.check('Once more starts round 2', ev("SG.round===2&&SG.i===0"))
+    ev("smStep(SG.steps.length)"); pg.click('#smplay [data-act=smmarch]'); pg.wait_for_timeout(200)
+    R.check('the Gentle level marches seated', ev("SG.last&&/Seated marching/.test($('#smplay').textContent)"))
+    ev("SG.end=Date.now()+100"); pg.wait_for_timeout(700)
+    R.check('finishing logs today by itself', ev("!SG&&movesLog()[today()].min>=1&&!!document.querySelector('#simplecard .simpledone')"))
+    R.check('and Still to do no longer asks for a workout', ev("!todayItems().some(x=>x.k==='workout')"))
+    ev("st.moves={};save();render()"); pg.click('#simplecard [data-act=smgo]'); pg.wait_for_timeout(200); ev("backInside()"); pg.wait_for_timeout(200)
+    R.check('leaving in the first round logs nothing and goes back to the plan', ev("!SG&&!movesLog()[today()]&&!!document.querySelector('#simplecard')"))
+    R.check('every level can be guided', ev("Object.values(FITMOVES).every(L=>smSteps(L.map(n=>LIB.find(x=>x.name===n))).every(s=>s.sec>=0&&s.x.name&&(s.sec||s.x.reps)))"))
+    R.check('no errors while being guided', not errs, errs[:2])
+    ctx.close()
+
+
 def coaches(R, browser, base):
     """12.84: Dewey's coaches on each tab, the Simple plan with fitness levels, and Self-care."""
     R.sec('Dewey’s coaches, Simple plan and Self-care (phone)')

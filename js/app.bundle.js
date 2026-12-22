@@ -213,7 +213,7 @@ function vHome(){
  const needBk=typeof bkDue==='function'?bkDue():(S.length||W.length)&&(!lb||Date.now()-lb>30*864e5);
  const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()],wday=(st.settings.days||[]).includes(DY)&&!S.some(x=>x.date===today());
  const mins=Math.max(10,Math.round(P.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5));
- const SEC={sprig:sprigHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
+ const SEC={sprig:sprigHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>`,
   phase:phaseCard(),treat:st.settings.treatOff?'':treatHTML(),meals:mealsTodayHTML(),stats:`<div class="grid">
@@ -443,7 +443,7 @@ function vPlan(){
 /* ---------- actions ---------- */
 function ask(msg,ok='Delete',no='Cancel'){return new Promise(res=>{$('#mmsg').textContent=msg;$('#mok').textContent=ok;$('#mno').textContent=no;$('#modal').hidden=false;
  const done=v=>{$('#modal').hidden=true;res(v)};$('#mok').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
-function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}{const sc=document.getElementById('scan');if(sc&&!sc.hidden){try{stopScan()}catch(e){}sc.hidden=true}['uxpick','uxsearch','uxkeys'].forEach(id=>{const o=document.getElementById(id);if(o)o.hidden=true});const pl=document.getElementById('plates');if(pl)pl.remove()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='winddown'){st.settings.wdOpen=today();mindMode='habits';h='mind';setTimeout(()=>{const r=document.getElementById('wdroutine');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}if(/^qa(water|weight|food|mood|walk|voice)$/.test(h)){const m=h.slice(2);h='home';setTimeout(()=>{try{qaOpen(m)}catch(e){}},350)}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub','garden','progress','help','changes'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
+function route(){if(typeof prevStop==='function'&&MD.prev)prevStop();{const q=document.getElementById('qa');if(q&&!q.hidden)qaClose()}{const sc=document.getElementById('scan');if(sc&&!sc.hidden){try{stopScan()}catch(e){}sc.hidden=true}['uxpick','uxsearch','uxkeys'].forEach(id=>{const o=document.getElementById(id);if(o)o.hidden=true});const pl=document.getElementById('plates');if(pl)pl.remove()}keepAwake(!!((typeof YG!=='undefined'&&YG)||(typeof WU!=='undefined'&&WU)||(typeof SG!=='undefined'&&SG)||MD.run));{const u=document.getElementById('undo');if(u)u.hidden=true}let h=location.hash.slice(1);if(h==='weight')bodyMode='weight';if(h==='yoga'){bodyMode='yoga';h='body'}if(h==='breathe'){mindMode='med';h='mind'}if(h==='stats'||h==='vitals'){hubMode=h;h='hub'}if(h==='challenges'){hubMode='chal';h='hub'}if(h==='pain'){bodyMode='back';h='body'}if(h==='care'||h==='sleep'){bodyMode=h;h='body'}if(h==='habits'){mindMode='habits';h='mind'}if(h==='winddown'){st.settings.wdOpen=today();mindMode='habits';h='mind';setTimeout(()=>{const r=document.getElementById('wdroutine');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}if(/^qa(water|weight|food|mood|walk|voice)$/.test(h)){const m=h.slice(2);h='home';setTimeout(()=>{try{qaOpen(m)}catch(e){}},350)}if(h==='logfood'){h='food';setTimeout(()=>{try{qaOpen('voice')}catch(e){}},300)}if(h==='startwalk'){hubMode='over';h='hub';setTimeout(()=>{try{if(!WALK.on)walkStart(true)}catch(e){}},400)}tab=['home','workout','library','meals','history','body','timer','plan','food','me','mind','report','hub','garden','progress','help','changes'].includes(h)?h:h==='weight'?'body':'home';if(tab!=='library')swapIdx=null;render();scrollTo(0,0)}
 function go(t){if(location.hash==='#'+t)route();else location.hash=t}
 function markBackup(){st.settings.lastBackup=Date.now();save()}
 async function restore(obj){
@@ -5024,7 +5024,7 @@ function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();con
 /* ---------- Help: where to find things ---------- */
 var HELP=[
  ['Workouts',[
-  ['Simple plan and your fitness level','Train → Today, at the top.',{p:'workout',sel:'#simplecard,[data-act=start]',say:'A few easy moves a day and one bigger day a week. Tap <b>Change level</b> any time as you get stronger, or switch to the full routines.'}],
+  ['Simple plan and your fitness level','Train → Today, at the top.',{p:'workout',sel:'#simplecard,[data-act=start]',say:'A few easy moves a day and one bigger day a week. Tap <b>Guide me through it</b> to do them one at a time, with a demo, a timer and voice. Tap <b>Change level</b> any time as you get stronger, or switch to the full routines.'}],
   ['Start today’s workout','Train → Today → Start workout. Check off sets as you go; rest timers start by themselves.',{p:'workout',sel:'[data-act=start]',say:'Tap <b>Start workout</b>. Check off each set as you finish it.'}],
   ['Swap today’s workout for a walk or other cardio','Train → Today → “Not feeling this one today?”',{p:'workout',sel:'text:Not feeling this one',say:'Pick <b>Walk instead</b>, other cardio, or a different routine just for today.'}],
   ['Change your plan or swap an exercise','Train → Plan. Swap, reorder, remove, add from the library, or pair two as a superset.',{p:'plan',sel:'[data-act=swap]',say:'Tap <b>Swap</b> to replace an exercise, or use the arrows to reorder. <b>Pair with next</b> makes a superset.'}],
@@ -5599,6 +5599,7 @@ function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&
  if(typeof yBuild!=='undefined'&&yBuild){yBuild=null;render();return true}
  if(typeof YG!=='undefined'&&YG){ask('End this yoga session?','End','Keep going').then(ok=>{if(ok){try{yStop()}catch(e){}YG=null;render()}});return true}
  if(typeof WU!=='undefined'&&WU){const b=document.querySelector('#view [data-act=wuend],#view [data-act=wuskip]');if(b){b.click();return true}}
+ if(typeof SG!=='undefined'&&SG&&tab==='workout'){smEnd();return true}
  if(typeof MD!=='undefined'&&MD.run&&tab==='mind'){ask('End this session?','End','Keep going').then(ok=>{if(ok)try{medEnd(false)}catch(e){}});return true}
  if(!st.settings.welcomed&&typeof wzStep!=='undefined'){if(wzStep>(st.settings.wzAgain?1:0)){wzStep--;render()}else if(st.settings.wzAgain){delete st.settings.wzAgain;st.settings.welcomed=true;save();render()}return true}
  const fb=document.getElementById('fselbar');if(fb&&!fb.hidden){document.querySelectorAll('#view .mchk:checked').forEach(c=>c.checked=false);fselBar();return true}
@@ -5616,6 +5617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.37','2026-12-22','Guided easy moves',['The Simple plan now guides you through its moves, at every level. Tap Guide me through it and take them one at a time, with a demo, a timer or a rep count, and voice.','After each round, go again, march for the minutes you have left, or finish. Your day is logged for you.','On Simple plan days, Home and the Today panel start your easy moves instead of a full routine.']],
  ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
  ['15.35','2026-12-22','Sprig’s speech bubble shows',['On wide windows, tap Sprig in the Today panel and you can read everything he says. The whole panel sits a little lower to make room for his speech bubble.']],
  ['15.34','2026-12-21','Share with Storybound',['New in Me › Your data: Share with Storybound. If you also use the Storybound app, turn it on and your workouts, sleep and cooked recipes can tick linked quests and potions there. It’s off unless you turn it on, and Storybound sees only those few facts.']],
@@ -6627,7 +6629,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.36',APP_NOTE='Dewey is back on big screens';
+var APP_VER='15.37',APP_NOTE='Guided easy moves';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8650,7 +8652,7 @@ function todayItems(){const d=today(),h=new Date().getHours(),F=st.food.filter(f
  [['breakfast','🍳','Log breakfast',7],['lunch','🥪','Log lunch',12],['dinner','🍽️','Log dinner',18]].forEach(([k,e,l,at])=>{if(h>=at&&!ml(k))I.push({k:'meal-'+k,e,l,btn:'Log',act:`data-act="tdmeal" data-m="${k}"`})});
  try{const w=waterOn(d),g=waterGoal();if(g&&w<g)I.push({k:'water',e:'💧',l:`Water ${w} of ${g}`,btn:'+1',act:'data-act="tdwater"',p:w/g})}catch(e){}
  try{const x=typeof slNeedsRating==='function'&&slNeedsRating();if(x)I.push({k:'sleep',e:'😴',l:`Rate last night (${x.h.toFixed(1)} h)`,btn:'Rate',act:'data-act="tdsleep"'})}catch(e){}
- try{const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()];if((st.settings.days||[]).includes(DY)&&!sessions().some(s=>s.date===d))I.push({k:'workout',e:'🏋️',l:`Workout: ${st.plan.name||'today'}`,btn:'Start',act:'data-act="go"'})}catch(e){}
+ try{const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()];if((st.settings.days||[]).includes(DY)&&!sessions().some(s=>s.date===d))if(simpleToday()){if(!movesLog()[d])I.push({k:'workout',e:'🏋️',l:'Today’s easy moves',btn:'Start',act:'data-act="smgo"'})}else I.push({k:'workout',e:'🏋️',l:`Workout: ${st.plan.name||'today'}`,btn:'Start',act:'data-act="go"'})}catch(e){}
  try{const w=nf('weigh'),wd={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6}[w.wd];if(nfOn('weigh')&&new Date().getDay()===wd&&!st.weights.some(x=>x.d===d))I.push({k:'weigh',e:'⚖️',l:'Weigh-in day',btn:'Log',act:'data-act="tdweigh"'})}catch(e){}
  try{if(h>=17&&!moodOn())I.push({k:'mood',e:'🙂',l:'How was today?',btn:'Log',act:'data-act="tdmood"'})}catch(e){}
  try{const HL=st.habitList||[],HD=(st.habits||{})[d]||{};const left=HL.filter(x=>!HD[x.id||x.k||x]);if(HL.length&&left.length)I.push({k:'habits',e:'✅',l:`Habits: ${HL.length-left.length} of ${HL.length} done`,btn:'Open',act:'data-act="tdhab"'})}catch(e){}
@@ -11868,7 +11870,8 @@ if(typeof PRIV!=='undefined'&&!PRIV.some(x=>x[0]==='selfcare'))PRIV.push(['selfc
 /* Littlespring · Fitness levels and the Simple plan.
    The Simple plan is the easiest way to keep moving: a few easy moves every day, and one bigger day a week.
    Pick your level (Littlespring suggests one from your age, height, weight and recent workouts), change it any time,
-   and switch to the full routines whenever you like. New people start on the Simple plan. */
+   and switch to the full routines whenever you like. New people start on the Simple plan.
+   “Guide me through it” walks through the day's moves one at a time, like the full routines do. */
 
 // [id, name, who it's for, daily minutes, picture]
 var FITLV=[['gentle','Gentle','Seated and standing moves. Good if you’re coming back after a break, working around pain, or want to start very easy.',10,'still-level-gentle'],
@@ -11889,6 +11892,9 @@ var isBigDay=(d=today())=>new Date(d+'T12:00').getDay()===bigDayN();
 var movesLog=()=>st.moves&&typeof st.moves==='object'&&!Array.isArray(st.moves)?st.moves:(st.moves={});
 var WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
+// a regular day on the Simple plan: today's workout is the easy moves, not the full routine
+var simpleToday=()=>simpleOn()&&!!fitLv()&&!isBigDay()&&!(typeof draft!=='undefined'&&draft);
+
 /* a suggested level from age, height, weight and recent workouts (sex doesn't change where to start) */
 function fitSuggest(){const P=prof(),age=+P.age||0,cm=+P.hcm||0,w=+P.w||0,kg=st.settings.unit==='kg'?w:w*0.4536,bmi=cm&&kg?kg/((cm/100)**2):0;
  const since=new Date();since.setDate(since.getDate()-60);const s0=iso(since),n=sessions().filter(s=>s.date>=s0).length+st.walks.filter(x=>x.d>=s0).length/2;
@@ -11899,7 +11905,7 @@ function fitSuggest(){const P=prof(),age=+P.age||0,cm=+P.hcm||0,w=+P.w||0,kg=st.
 
 function todayMoves(lv){const L=(FITMOVES[lv]||FITMOVES['1']).map(n=>LIB.find(x=>x.name===n)).filter(Boolean);const k=Math.floor(new Date(today()+'T12:00')/864e5);
  return[0,1,2].map(i=>L[(k*3+i)%L.length]).filter((x,i,a)=>a.indexOf(x)===i)}
-var repTxt=x=>x.unit==='min'?`${x.reps} min`:x.unit==='sec'?`${x.reps} sec`:x.unit==='per side'?`${x.reps} per side`:`${x.reps} times`;
+var repTxt=x=>x.unit==='min'?`${x.reps} min`:x.unit==='sec'?`${x.reps} sec`:x.unit==='per side'?(x.cat==='Stretch'?`${x.reps} sec per side`:`${x.reps} per side`):`${x.reps} times`;
 function wkDays(){const d=new Date(today()+'T12:00'),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return iso(x)})}
 var movedOn=d=>!!movesLog()[d]||sessOn(d).length>0||st.walks.some(w=>w.d===d&&(+w.m||0)>=10);
 function levelUpReady(){const lv=st.settings.fitLevel;if(!lv||lv==='4')return false;const D=[...Array(14)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()-i);return iso(x)});
@@ -11912,7 +11918,7 @@ function simpleCardHTML(){const L=fitLv();
  const d=today(),done=movesLog()[d],big=isBigDay(),M=todayMoves(L[0]),W=wkDays(),n=W.filter(movedOn).length;
  return`<div class="card simplecard" id="simplecard"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><img src="img/art/${L[4]}.webp" alt="" class="lvimg"><div style="flex:1;min-width:0"><div class="lab">Simple plan · ${esc(L[1])}</div><h3 style="margin:2px 0 0">${big?'Today is your bigger day':`Today: ${M.length} easy moves, about ${L[3]} minutes`}</h3></div><button class="ghost" data-act="lvopen">Change level</button></div>
  ${big?`<p style="margin:8px 0">Your one bigger day this week. Do the workout below, or take a ${L[0]==='gentle'||L[0]==='1'?20:30}-minute walk. Both count.</p>`:`<ol class="simplemoves">${M.map(x=>`<li><b>${esc(x.name)}</b><span class="tgt">${esc(repTxt(x))}</span><span class="lab">${esc(x.cue)}</span></li>`).join('')}</ol><p class="lab" style="margin:4px 0 8px">Do them once or twice through, then add a few minutes of walking or marching to reach about ${L[3]} minutes. Any amount counts.</p>`}
- ${big?'':done?`<p class="simpledone">✅ Done today. Nice work!</p>`:`<button class="pri wide" data-act="movesdone">I did it</button>`}
+ ${big?'':done?`<p class="simpledone">✅ Done today. Nice work!</p><button class="wide" data-act="smgo">▶ Do them again</button>`:`<button class="pri wide" data-act="smgo">▶ Guide me through it</button><button class="wide" data-act="movesdone" style="margin-top:8px">I did it</button>`}
  <div class="weekdots" aria-label="Days you moved this week: ${n} of 7">${W.map(x=>`<span class="${movedOn(x)?'on':''}${x===d?' now':''}${isBigDay(x)?' big':''}" title="${x}">${(appLang()==='es'?'LMMJVSD':'MTWTFSS')[W.indexOf(x)]}</span>`).join('')}</div>
  <p class="lab" style="margin:4px 0 0">${n} of 7 days this week. The bigger dot is your bigger day.</p>
  ${levelUpReady()?`<div class="lvup-hint"><p style="margin:0 0 6px">You’ve moved on 10 of the last 14 days. Ready for a little more?</p><button data-act="lvnext">Try ${esc(FITLV.find(x=>x[0]===nextLv(L[0]))[1])}</button> <button class="ghost" data-act="lvstay">Stay here for now</button></div>`:''}
@@ -11921,6 +11927,59 @@ function lvPickHTML(S){S=S||fitSuggest();const cur=st.settings.fitLevel;
  return`<div class="lvlist" role="radiogroup" aria-label="Fitness level">${FITLV.map(([k,n,d,m,img])=>`<button class="lvrow" role="radio" aria-checked="${cur===k}" data-act="lvset" data-lv="${k}"><img src="img/art/${img}.webp" alt=""><span><b>${esc(n)}</b>${k===S.lv?` <span class="lvsug">Suggested</span>`:''}<span class="lab"><span>${esc(d)}</span> <span>About ${m} minutes a day.</span></span></span></button>`).join('')}</div>
  <p class="lab" style="margin:8px 0 0"><span>${esc(S.why)}.</span> <span>It’s only a starting point: pick what feels right.</span></p>
  <label class="f" style="margin-top:10px"><span>Your bigger day each week</span><select id="bigday">${WDAYS.map((w,i)=>`<option value="${i}" ${bigDayN()===i?'selected':''}>${w}</option>`).join('')}</select></label>`}
+/* ---------- the guided session: one move at a time ----------
+   Timed moves count down and move on by themselves; counted moves wait for Done, so nobody is rushed.
+   After each round you choose: go again, march for the minutes that are left, or finish. */
+var SM_PREP=5000; // time to get into place before a timed move starts counting
+var SG=null,smIv=null;
+var smSteps=M=>M.flatMap(x=>{const sec=x.unit==='min'?x.reps*60:x.unit==='sec'||(x.unit==='per side'&&x.cat==='Stretch')?+x.reps:0;
+ return sec&&x.unit==='per side'?[{x,sec,side:'Right side'},{x,sec,side:'Left side'}]:[{x,sec,side:''}]});
+var smLeft=()=>SG.paused||Math.max(0,SG.end-Date.now());
+// minutes still to go to reach the level's daily minutes (never more than 10 in one go)
+var smMore=()=>{const L=fitLv();return Math.max(2,Math.min(10,Math.round((L?L[3]:10)-(Date.now()-SG.t0)/6e4)))};
+function smStart(){const L=fitLv();if(!L||draft)return;mctx();SG={d:today(),t0:Date.now(),round:1,steps:smSteps(todayMoves(L[0])),i:0,rest:false,end:0,paused:0};
+ keepAwake(true);clearInterval(smIv);smIv=setInterval(smTick,250);if(tab!=='workout')go('workout');smStep(0)}
+// the move, its clock and its buttons should all be on screen without scrolling
+function smSee(){const c=document.getElementById('smplay');if(c)c.scrollIntoView({block:'start'});else scrollTo(0,0)}
+function smShow(){if(tab==='workout'){render();smSee()}}
+// opening Train while being guided (from Home, or coming back) goes to the move too, after the page's own scroll to the top
+addEventListener('hashchange',()=>{if(SG)setTimeout(()=>{if(SG&&tab==='workout')smSee()},80)});
+function smStep(i){if(i>=SG.steps.length)return SG.last?smFinish():smRest();SG.i=Math.max(0,i);SG.rest=false;SG.paused=0;SG.tick=0;const s=SG.steps[SG.i];
+ SG.end=s.sec?Date.now()+s.sec*1000+SM_PREP:0;
+ if(MD.ctx)sfx('sfx-go',.6,()=>bell(MD.ctx,MD.ctx.currentTime+.05,440,.12,3));
+ say([s.x.name,s.side,s.sec?(s.sec>=120?`${s.sec/60} minutes`:`${s.sec} seconds`):repTxt(s.x),(s.x.cue||'').split('.')[0]].filter(Boolean).join('. ')+'.');smShow()}
+function smRest(){SG.rest=true;SG.end=0;SG.paused=0;SG.more=smMore();if(MD.ctx)sfx('sfx-rest',.6,()=>bell(MD.ctx,MD.ctx.currentTime+.05,330,.12,4));
+ say('Nice work! Want to keep going?');smShow()}
+function smClock(){const s=SG.steps[SG.i],left=smLeft(),prep=left>s.sec*1000;return{prep,txt:prep?String(Math.ceil((left-s.sec*1000)/1000)):fmtClock(left),pct:prep?0:Math.min(100,(1-left/(s.sec*1000))*100)}}
+function smTick(){if(!SG)return clearInterval(smIv);if(typeof draft!=='undefined'&&draft)return smStop();if(SG.rest||SG.paused||!SG.end)return;const left=smLeft();if(left<=0)return smStep(SG.i+1);
+ const k=smClock(),c=$('#smclock'),b=$('#smbar'),g=$('#smprep');if(c)c.textContent=k.txt;if(b)b.style.width=k.pct+'%';if(g)g.style.visibility=k.prep?'visible':'hidden';
+ const n=Math.ceil(left/1000);if(n<=3&&SG.tick!==n){SG.tick=n;if(MD.ctx)sfx('sfx-tick',.5,()=>bell(MD.ctx,MD.ctx.currentTime+.02,660,.06,1))}}
+function smStop(){clearInterval(smIv);SG=null;keepAwake(false);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function smFinish(){const d=SG.d,min=Math.max(1,Math.min(60,Math.round((Date.now()-SG.t0)/6e4))),old=movesLog()[d];smStop();movesLog()[d]={min:Math.max(min,(old&&+old.min)||0)};save();
+ if(MD.ctx)sfx('sfx-workout',.7,()=>bell(MD.ctx,MD.ctx.currentTime+.1,330,.25,5));say('Done today. Nice work!');smShow();toast('Moves logged 💪')}
+// leaving early: a finished round still counts
+function smEnd(){if(SG.rest||SG.round>1||SG.last)return smFinish();smStop();smShow();toast('Stopped. Your moves are here when you want them.')}
+function smPlayHTML(){const L=fitLv(),top=l=>`<div class="ex-top"><span class="lab">${l}</span><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="vbtn" data-act="voice" aria-pressed="${!!st.settings.voice}" aria-label="Voice cues ${st.settings.voice?'on':'off'}">${st.settings.voice?'🔊':'🔇'}</button><button class="ghost" data-act="smend" aria-label="End">✕</button></div></div>`;
+ if(SG.rest)return`<div class="card smplay" id="smplay">${top('Simple plan · '+esc(L?L[1]:''))}<img src="img/art/${L?L[4]:'still-simple-day'}.webp" alt="" class="smart">
+  <h2 style="margin:8px 0 2px">${SG.round>1?'Another round done. Great job!':'That’s one round. Nice work!'}</h2><p class="mut" style="margin:4px 0 12px">Want to keep going? Any amount counts.</p>
+  <button class="wide ${SG.round>1?'':'pri'}" data-act="smagain">Go through them once more</button><button class="wide ${SG.round>1?'pri':''}" data-act="smmarch" style="margin-top:8px">March for ${SG.more} more minutes</button><button class="wide ghost" data-act="smfin" style="margin-top:8px">Finish here</button></div>`;
+ const S=SG.steps,s=S[SG.i],nx=S[SG.i+1],k=s.sec?smClock():null;
+ return`<div class="card smplay" id="smplay">${top(SG.last?'Last part':`Round ${SG.round} · move ${SG.i+1} of ${S.length}`)}
+ <div class="bar" style="margin:6px 0 10px"><i style="width:${SG.i/S.length*100}%;background:var(--ok)"></i></div>
+ ${picHTML(s.x.name)||`<img src="img/art/${L?L[4]:'still-simple-day'}.webp" alt="" class="smart">`}
+ <h2 style="margin:8px 0 2px">${esc(s.x.name)}</h2>${s.side?`<div class="pill" style="font-size:14px">${s.side}</div>`:''}<p class="mut" style="margin:8px 0">${esc(s.x.cue||'')}</p>
+ ${k?`<div class="lab" id="smprep" style="visibility:${k.prep?'visible':'hidden'}">Get into place</div><div class="big" id="smclock" style="margin:2px 0 6px">${k.txt}</div><div class="bar"><i id="smbar" style="width:${k.pct}%;background:var(--acc)"></i></div>`:`<div class="big" style="margin:6px 0">${esc(repTxt(s.x))}</div><p class="lab" style="margin:0">Go at your own pace, then tap Done.</p>`}
+ <div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button data-act="smprev" ${SG.i?'':'disabled'} aria-label="Previous move">⏮</button>${k?`<button class="pri" data-act="smpause">${SG.paused?'▶ Resume':'⏸ Pause'}</button>`:`<button class="pri" data-act="smnext">✓ Done</button>`}<button data-act="smnext" aria-label="Next move">⏭</button></div>
+ ${nx?`<p class="lab" style="margin:12px 0 0"><span>Next:</span> <span>${esc(nx.x.name)}</span>${nx.side?` · <span>${nx.side}</span>`:''}</p>`:''}</div>`}
+function smAct(a){if(a==='smgo'){if(draft){go('workout');return true}if(!SG)smStart();else go('workout');return true}
+ if(!SG)return false;
+ if(a==='smnext')smStep(SG.i+1);else if(a==='smprev')smStep(SG.i-1);
+ else if(a==='smpause'){if(SG.paused){SG.end=Date.now()+SG.paused;SG.paused=0}else SG.paused=Math.max(1,smLeft());render()}
+ else if(a==='smagain'){SG.round++;smStep(0)}
+ else if(a==='smmarch'){const lv=(fitLv()||[])[0],x=LIB.find(e=>e.name===(lv==='gentle'?'Seated marching':'March in place'));SG.last=true;SG.steps=[{x,sec:SG.more*60,side:''}];smStep(0)}
+ else if(a==='smfin')smFinish();else if(a==='smend')smEnd();else return false;return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=sm]');if(b&&/^sm(go|next|prev|pause|again|march|fin|end)$/.test(b.dataset.act)&&smAct(b.dataset.act)){e.stopPropagation();e.preventDefault()}},true);
+
 var lvOpen=false;
 function lvShow(){let o=document.getElementById('lvsheet');if(!lvOpen){if(o)o.hidden=true;return}if(!o){o=document.createElement('div');o.id='lvsheet';o.className='tourask';o.setAttribute('role','dialog');o.setAttribute('aria-label','Your fitness level');document.body.appendChild(o)}
  o.hidden=false;o.innerHTML=`<div class="tourcard"><div class="ex-top"><h2 style="margin:0">Your fitness level</h2><button class="ghost" data-act="lvclose" aria-label="Close">✕</button></div><p class="lab" style="margin:4px 0 10px">Everyone starts somewhere. Change this any time.</p>${lvPickHTML()}</div>`}
@@ -11936,8 +11995,14 @@ function fitAct(b){const a=b.dataset.act,S=st.settings;
 document.addEventListener('click',e=>{const b=e.target.closest('#lvsheet [data-act],#simplecard [data-act],[data-act=trainsimple]');if(b&&fitAct(b)){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('change',e=>{if(e.target.id==='bigday'){st.settings.bigDay=+e.target.value;save();if(!document.getElementById('lvsheet')||document.getElementById('lvsheet').hidden)render()}});
 
+// Home › Next up on those days
+function simpleNextHTML(){const L=fitLv(),done=movesLog()[today()];return`<div class="card next"><div class="lab">Simple plan · ${esc(L[1])}</div><div class="ex-top"><h2>Today’s easy moves</h2><span class="mut" style="white-space:nowrap">~${L[3]} min</span></div>
+ <ol class="nlist">${todayMoves(L[0]).map(x=>`<li><span>${esc(x.name)}</span><span class="mut" style="white-space:nowrap">${esc(repTxt(x))}</span></li>`).join('')}</ol>
+ ${done?'<p class="simpledone">✅ Done today. Nice work!</p>':''}<button class="${done?'':'pri '}wide" data-act="smgo">▶ ${done?'Do them again':'Guide me through it'}</button></div>`}
+
 /* the Train › Today page: the Simple plan on top; on regular days the full workout folds away below */
 {const _v=vWorkout;vWorkout=function(){const r=_v.apply(this,arguments);try{if(!simpleOn()||(typeof draft!=='undefined'&&draft))return r;const w=document.querySelector('#view .wrap');if(!w)return r;
+ if(SG){w.innerHTML=smPlayHTML();return r}
  const kids=[...w.children];w.insertAdjacentHTML('afterbegin',simpleCardHTML());
  if(fitLv()&&!isBigDay()){const d=document.createElement('details');d.className='card simplefull';d.innerHTML='<summary><b>Want a full workout anyway?</b></summary>';kids.forEach(k=>d.appendChild(k));w.appendChild(d)}}catch(e){console.warn(e)}return r}}
 /* Plan page: a way back to the Simple plan */
@@ -12914,13 +12979,13 @@ function wPanelHTML(){
   w=typeof waterOn==='function'?waterOn(d):0,W=typeof waterGoal==='function'?waterGoal():8;
  const bar=(l,n,of,u)=>`<div class="wpbar"><div class="row" style="justify-content:space-between;gap:6px"><span class="lab">${l}</span><span class="lab"><b>${n.toLocaleString()}</b>${of?' / '+of.toLocaleString():''}${u?' '+u:''}</span></div><i class="tdbar"><i style="width:${of?Math.min(100,Math.round(n/of*100)):0}%"></i></i></div>`;
  let tip='';try{tip=typeof deweyTip==='function'?deweyTip().short||'':''}catch(e){}
- const nextW=st.plan&&st.plan.name?st.plan.name:'';
+ const easy=simpleToday(),nextW=easy?(movesLog()[d]?'':'Today’s easy moves'):st.plan&&st.plan.name?st.plan.name:'';
  return`<aside id="wpanel" aria-label="Today at a glance">
  <div class="wphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(58):''}<div><div class="lab">${esc(wHello())}</div><b>Today</b></div></div>
  <div class="wpsec">${K?bar('Calories',k,K,''):''}${P?bar('Protein',p,P,'g'):''}${bar('Water',w,W,'glasses')}</div>
  <div class="wpquick"><button data-act="tdwater">+1 water</button><button data-act="tdmood">Mood</button><button data-act="tdmeal" data-m="${esc(typeof mealByTime==='function'?mealByTime():'snack')}">Log food</button></div>
  ${I.length?`<div class="wpsec"><div class="lab" style="margin-bottom:6px">Still to do</div>${I.slice(0,5).map(x=>`<div class="wprow"><span class="tde" aria-hidden="true">${x.e}</span><span class="tdl">${esc(x.l)}</span><button class="chip" ${x.act}>${esc(x.btn)}</button></div>`).join('')}</div>`:`<p class="lab wpsec">All done for now. Nice work 🌱</p>`}
- ${nextW&&tab!=='workout'?`<div class="wpsec wpnext"><div class="lab">Next workout</div><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nextW)}</b><button class="chip" data-act="go">Start</button></div></div>`:''}
+ ${nextW&&tab!=='workout'?`<div class="wpsec wpnext"><div class="lab">Next workout</div><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nextW)}</b><button class="chip" data-act="${easy?'smgo':'go'}">Start</button></div></div>`:''}
  ${tip?`<div class="wpsec wptip"><img src="img/art/buddy-idle-poster.webp" alt="" class="wpdewey"><p style="margin:0">${tip}</p></div>`:''}
  </aside>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const v=document.getElementById('view');if(v&&!document.getElementById('wpanel')&&!document.body.classList.contains('wz'))v.insertAdjacentHTML('beforeend',wPanelHTML());wScene()}catch(e){}return r}}

@@ -18,13 +18,13 @@ function wPanelHTML(){
   w=typeof waterOn==='function'?waterOn(d):0,W=typeof waterGoal==='function'?waterGoal():8;
  const bar=(l,n,of,u)=>`<div class="wpbar"><div class="row" style="justify-content:space-between;gap:6px"><span class="lab">${l}</span><span class="lab"><b>${n.toLocaleString()}</b>${of?' / '+of.toLocaleString():''}${u?' '+u:''}</span></div><i class="tdbar"><i style="width:${of?Math.min(100,Math.round(n/of*100)):0}%"></i></i></div>`;
  let tip='';try{tip=typeof deweyTip==='function'?deweyTip().short||'':''}catch(e){}
- const nextW=st.plan&&st.plan.name?st.plan.name:'';
+ const easy=simpleToday(),nextW=easy?(movesLog()[d]?'':'Today’s easy moves'):st.plan&&st.plan.name?st.plan.name:'';
  return`<aside id="wpanel" aria-label="Today at a glance">
  <div class="wphead">${typeof sprigAvatarHTML==='function'?sprigAvatarHTML(58):''}<div><div class="lab">${esc(wHello())}</div><b>Today</b></div></div>
  <div class="wpsec">${K?bar('Calories',k,K,''):''}${P?bar('Protein',p,P,'g'):''}${bar('Water',w,W,'glasses')}</div>
  <div class="wpquick"><button data-act="tdwater">+1 water</button><button data-act="tdmood">Mood</button><button data-act="tdmeal" data-m="${esc(typeof mealByTime==='function'?mealByTime():'snack')}">Log food</button></div>
  ${I.length?`<div class="wpsec"><div class="lab" style="margin-bottom:6px">Still to do</div>${I.slice(0,5).map(x=>`<div class="wprow"><span class="tde" aria-hidden="true">${x.e}</span><span class="tdl">${esc(x.l)}</span><button class="chip" ${x.act}>${esc(x.btn)}</button></div>`).join('')}</div>`:`<p class="lab wpsec">All done for now. Nice work 🌱</p>`}
- ${nextW&&tab!=='workout'?`<div class="wpsec wpnext"><div class="lab">Next workout</div><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nextW)}</b><button class="chip" data-act="go">Start</button></div></div>`:''}
+ ${nextW&&tab!=='workout'?`<div class="wpsec wpnext"><div class="lab">Next workout</div><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nextW)}</b><button class="chip" data-act="${easy?'smgo':'go'}">Start</button></div></div>`:''}
  ${tip?`<div class="wpsec wptip"><img src="img/art/buddy-idle-poster.webp" alt="" class="wpdewey"><p style="margin:0">${tip}</p></div>`:''}
  </aside>`}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{const v=document.getElementById('view');if(v&&!document.getElementById('wpanel')&&!document.body.classList.contains('wz'))v.insertAdjacentHTML('beforeend',wPanelHTML());wScene()}catch(e){}return r}}

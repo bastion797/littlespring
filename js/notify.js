@@ -130,6 +130,7 @@ function backInside(){const vis=el=>el&&!el.hidden&&el.offsetParent!==null||(el&
  if(typeof yBuild!=='undefined'&&yBuild){yBuild=null;render();return true}
  if(typeof YG!=='undefined'&&YG){ask('End this yoga session?','End','Keep going').then(ok=>{if(ok){try{yStop()}catch(e){}YG=null;render()}});return true}
  if(typeof WU!=='undefined'&&WU){const b=document.querySelector('#view [data-act=wuend],#view [data-act=wuskip]');if(b){b.click();return true}}
+ if(typeof SG!=='undefined'&&SG&&tab==='workout'){smEnd();return true}
  if(typeof MD!=='undefined'&&MD.run&&tab==='mind'){ask('End this session?','End','Keep going').then(ok=>{if(ok)try{medEnd(false)}catch(e){}});return true}
  if(!st.settings.welcomed&&typeof wzStep!=='undefined'){if(wzStep>(st.settings.wzAgain?1:0)){wzStep--;render()}else if(st.settings.wzAgain){delete st.settings.wzAgain;st.settings.welcomed=true;save();render()}return true}
  const fb=document.getElementById('fselbar');if(fb&&!fb.hidden){document.querySelectorAll('#view .mchk:checked').forEach(c=>c.checked=false);fselBar();return true}

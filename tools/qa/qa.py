@@ -67,6 +67,7 @@ STEPS = [
     ('Sprig’s tour', 'check_features', 'tour_interests', ()),
     ('Calmer first run', 'check_features', 'calm_first_run', ()),
     ('Dewey’s coaches', 'check_features', 'coaches', ()),
+    ('Simple plan guide', 'check_features', 'simple_guide', ()),
     ('Quick log', 'check_features', 'quicklog', ()),
     ('Arrange Home', 'check_features', 'home_drag', ()),
     ('Night screen', 'check_features', 'night_screen', ()),

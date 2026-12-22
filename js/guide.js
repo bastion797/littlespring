@@ -82,7 +82,7 @@ function guideCardHTML(){const S=st.settings;if(S.gsHide)return'';gsReward();con
 /* ---------- Help: where to find things ---------- */
 const HELP=[
  ['Workouts',[
-  ['Simple plan and your fitness level','Train → Today, at the top.',{p:'workout',sel:'#simplecard,[data-act=start]',say:'A few easy moves a day and one bigger day a week. Tap <b>Change level</b> any time as you get stronger, or switch to the full routines.'}],
+  ['Simple plan and your fitness level','Train → Today, at the top.',{p:'workout',sel:'#simplecard,[data-act=start]',say:'A few easy moves a day and one bigger day a week. Tap <b>Guide me through it</b> to do them one at a time, with a demo, a timer and voice. Tap <b>Change level</b> any time as you get stronger, or switch to the full routines.'}],
   ['Start today’s workout','Train → Today → Start workout. Check off sets as you go; rest timers start by themselves.',{p:'workout',sel:'[data-act=start]',say:'Tap <b>Start workout</b>. Check off each set as you finish it.'}],
   ['Swap today’s workout for a walk or other cardio','Train → Today → “Not feeling this one today?”',{p:'workout',sel:'text:Not feeling this one',say:'Pick <b>Walk instead</b>, other cardio, or a different routine just for today.'}],
   ['Change your plan or swap an exercise','Train → Plan. Swap, reorder, remove, add from the library, or pair two as a superset.',{p:'plan',sel:'[data-act=swap]',say:'Tap <b>Swap</b> to replace an exercise, or use the arrows to reorder. <b>Pair with next</b> makes a superset.'}],

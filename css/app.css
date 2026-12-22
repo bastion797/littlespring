@@ -1410,6 +1410,7 @@ nav.tabs a[hidden]{display:none!important}
 /* Simple plan and fitness levels */
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .lvimg{width:64px;height:64px;object-fit:contain;flex:none}
+.smplay{text-align:center;max-width:560px;margin-left:auto;margin-right:auto}#smplay{width:100%;grid-column:1/-1!important;scroll-margin-top:76px;margin-left:auto;margin-right:auto}@media(min-width:900px){#smplay{margin-bottom:45vh}}.smplay~*{display:none!important}.smplay :is(img,video,svg.pic){max-height:min(230px,28vh);width:auto;margin-left:auto;margin-right:auto}.smplay .smart{width:150px;height:150px;object-fit:contain;display:block;margin:8px auto}
 .simplemoves{margin:10px 0 4px;padding-left:22px}
 .simplemoves li{margin:0 0 8px}.simplemoves li b{display:inline}.simplemoves .tgt{margin-left:8px}.simplemoves .lab{display:block}
 .simpledone{margin:8px 0;font-weight:600}
