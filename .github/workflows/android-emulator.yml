@@ -32,14 +32,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Get the apps
-        env: {GH_TOKEN: '${{ github.token }}'}
+      - uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: 21}
+      - name: Build a test app
         run: |
-          mkdir -p apk
-          [ -f tools/qa/emu/new.apk ] && cp tools/qa/emu/new.apk apk/new.apk || gh release download "$NEW_TAG" -p Littlespring.apk -O apk/new.apk
-          gh release download "$OLD_TAG" -p Littlespring.apk -O apk/old.apk
-          ls -la apk
           pip install websocket-client
+          cd native && python3 ../tools/webfiles.py copy web && npm install --no-audit --no-fund && npx cap add android
+          node apply-native.js 9999 test && npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+          mkdir -p ../../apk && cp app/build/outputs/apk/debug/app-debug.apk ../../apk/new.apk
       - name: Run on a virtual phone
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -49,7 +52,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 tools/qa/emu/drive.py out apk/new.apk apk/old.apk
+          script: python3 tools/qa/emu/sound.py out apk/new.apk
       - name: Save results
         if: always()
         run: |
