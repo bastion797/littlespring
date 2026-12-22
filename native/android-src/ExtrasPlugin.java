@@ -532,13 +532,25 @@ public class ExtrasPlugin extends Plugin {
     // ---------- the media player in the notification shade and on the lock screen ----------
     @PluginMethod
     public void mediaShow(PluginCall call) {
-        Intent i = new Intent(getContext(), SoundService.class).putExtra("title", call.getString("title", "Sleep sounds")).putExtra("text", call.getString("text", "")).putExtra("playing", call.getBoolean("playing", true));
+        Intent i = new Intent(getContext(), SoundService.class).putExtra("title", call.getString("title", "Sleep sounds")).putExtra("text", call.getString("text", "")).putExtra("playing", call.getBoolean("playing", true)).putExtra("bg", call.getString("bg", ""));
         try {
             if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i); else getContext().startService(i);
             call.resolve();
         } catch (Exception e) {
             call.reject("Couldn't show the player: " + e.getMessage());
         }
+    }
+
+    /** What the sound service is doing, for a page that has just started (js/media2.js). */
+    @PluginMethod
+    public void mediaState(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("running", SoundService.running);
+        r.put("playing", SoundService.playing);
+        r.put("bg", SoundService.bg);
+        r.put("stopped", SoundService.stopped);
+        SoundService.stopped = "";
+        call.resolve(r);
     }
 
     @PluginMethod

@@ -5146,7 +5146,7 @@ var HELP=[
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
   ['Units (lb/kg, °F/°C)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.'}],
   ['Is my data encrypted?','Me → Settings → Your data.',{p:'me',sel:'text:Your data',say:'In the Android app, everything Littlespring saves on your phone is encrypted with a key kept in the phone’s secure hardware. Sync and backups are encrypted with your passphrase, and medical records with their own passcode.'}],
-  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, the music button in the top bar on a computer, or tap Dewey.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode.'}],
+  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, the music button in the top bar on a computer, or tap Dewey.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode. <b>Background play</b> keeps the music going when you switch tabs or leave the app; untick it to stop that.'}],
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
@@ -5617,6 +5617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.41','2026-12-22','Music plays in the background',['Ambient music now keeps playing when you switch to another tab or leave the app. On Android it has media controls in the notification shade and on the lock screen.','In night mode, sleep sounds have the same controls, so you can play and pause them from the lock screen. Pausing never touches your alarm.','With the newest Android app, music also carries on after you swipe the app away.','Rather have it stop? Turn off Background play in Me › Settings › Appearance and layout.']],
  ['15.40','2026-12-22','Join a sync',['If both devices already have sync on, tap I have a link code on one of them and type the other one’s code (or scan its QR code). They join one sync, and nothing you logged on either is lost.']],
  ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Settings, find Sync with your other devices just under Your goals. Tap Turn on sync, then Link another device, and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
@@ -6634,7 +6635,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.40',APP_NOTE='Join a sync';
+var APP_VER='15.41',APP_NOTE='Music plays in the background';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8895,22 +8896,39 @@ document.addEventListener('change',e=>{if(e.target.id==='cvon'){st.settings.coun
 var MP={on:false,sig:''};
 // 14.7: the player in the notification shade speaks the app's language
 var mpT=x=>typeof t==='function'?t(x):x;
-function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:mpT('Sleep sounds'),text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run}}
+function mpWhat(){if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:mpT('Sleep sounds'),text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:!!SX.run,bg:JSON.stringify({k:'mix',mix:scMix(),vol:scMaster(),end:SX.run?SX.end:0})}}
  if(typeof YG!=='undefined'&&YG){const s=YG.steps[YG.i];return{title:mpT('Yoga')+' · '+mpT((YG.f&&YG.f.name)||'Flow'),text:s?mpT(s.n)+(s.side?' · '+mpT(s.side):''):'',playing:!YG.paused}}
- if(typeof MD!=='undefined'&&MD.run)return{title:mpT('Meditation · {n} min').replace('{n}',MD.len),text:mpT(MD.paused?'Paused':'Breathe and relax'),playing:!MD.paused};return null}
+ if(typeof MD!=='undefined'&&MD.run)return{title:mpT('Meditation · {n} min').replace('{n}',MD.len),text:mpT(MD.paused?'Paused':'Breathe and relax'),playing:!MD.paused};
+ // night mode with a mix picked: the player waits, paused, so you can press play without opening the app
+ if(mpNight()){const n=Object.keys(scMix()).filter(k=>scMix()[k]>0).map(scName);return{title:mpT('Sleep sounds'),text:n.slice(0,3).join(', ')+(n.length>3?' +'+(n.length-3):''),playing:false,bg:JSON.stringify({k:'mix',mix:scMix(),vol:scMaster(),end:0})}}
+ if(typeof AMB!=='undefined'&&AMB.on&&ambBg()&&!document.getElementById('nightscr'))return{title:mpT('Ambient music'),text:'',playing:!AMB.user,bg:JSON.stringify({k:'amb',vol:ambVol()})};return null}
+function mpNight(){const on=typeof nightSt!=='undefined'&&nightSt&&nightSt.on;if(!on)MP.nightOff=false;return!!on&&!nightSt.ringing&&!MP.nightOff&&Object.values(scMix()).some(v=>v>0)}
 function mpSync(){if(!(typeof NATIVE!=='undefined'&&NATIVE))return;const w=mpWhat(),sig=JSON.stringify(w);if(sig===MP.sig)return;MP.sig=sig;
  if(w){MP.on=true;nat('LSExtras','mediaShow',w).catch(e=>{if(typeof dbgAdd==='function')dbgAdd('warn','Media player needs the newest Android app: '+(e&&e.message||e))})}
  else if(MP.on){MP.on=false;nat('LSExtras','mediaHide').catch(()=>{})}}
 setInterval(mpSync,1500);
+var mpIdle=()=>!(typeof SX!=='undefined'&&(SX.run||MP.slPaused))&&!(typeof YG!=='undefined'&&YG)&&!(typeof MD!=='undefined'&&MD.run);
 // taps in the notification or on the lock screen come back here
-window.lsMedia=a=>{try{
- if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){MP.media=1;try{if(a==='pause'){scStop(.6);MP.slPaused=true}else if(a==='stop'){MP.slPaused=false;scStop(.6)}else if(a==='play'){MP.slPaused=false;scPlay()}}finally{MP.media=0}}
+window.lsMedia=a=>{try{const idle=mpIdle();
+ if(typeof SX!=='undefined'&&(SX.run||MP.slPaused)){MP.media=1;try{if(a==='pause'){scStop(.6);MP.slPaused=true}else if(a==='stop'){MP.slPaused=false;MP.nightOff=true;scStop(.6)}else if(a==='play'){MP.slPaused=false;scPlay()}}finally{MP.media=0}}
  else if(typeof YG!=='undefined'&&YG){if(a==='stop')yFinish();else if((a==='pause')!==!!YG.paused){const b=document.querySelector('[data-act=ypause]');if(b)b.click();else{if(YG.paused){YG.end=Date.now()+YG.paused;YG.paused=0;soundStart(st.settings.yogaSnd||'drone')}else{YG.paused=Math.max(1,YG.end-Date.now());soundStop()}}}}
  else if(typeof MD!=='undefined'&&MD.run){if(a==='stop')medEnd(false);else if((a==='pause')!==!!MD.paused){const b=document.querySelector('[data-act=mpause]');if(b)b.click();else if(MD.paused){MD.end=Date.now()+MD.paused;MD.start=MD.end-MD.len*6e4;MD.paused=0;soundStart(MD.ov?MD.ov.snd:st.settings.medSnd||'medmix')}else{MD.paused=MD.end-Date.now();soundStop()}}}
+ if(idle){if(mpNight()){if(a==='play')scPlay();else if(a==='stop')MP.nightOff=true}else if(typeof AMB!=='undefined'&&AMB.on){if(a==='stop')ambOn(false);else ambPause(a==='pause')}}
+ try{nightScrShow()}catch(e){}
  MP.sig='';setTimeout(mpSync,300);if(typeof render==='function'&&['mind','body'].includes(tab))render()}catch(e){if(typeof dbgAdd==='function')dbgAdd('error','Media button: '+(e&&e.message||e))}};
 // pausing from the lock screen keeps the player there so Play can start the mix again
 {const _p=scPlay;scPlay=function(){const r=_p.apply(this,arguments);setTimeout(mpSync,200);return r}}
 {const _s=scStop;scStop=function(){if(!MP.media)MP.slPaused=false;const r=_s.apply(this,arguments);setTimeout(mpSync,200);return r}}
+// the music kept playing after the app was swiped away (SoundService's own small page, bgplay.html): take over from it
+setTimeout(async()=>{if(!(typeof NATIVE!=='undefined'&&NATIVE))return;let r;try{r=await nat('LSExtras','mediaState')}catch(e){return}
+ if(!r)return;let b={};try{b=JSON.parse(r.bg||'{}')}catch(e){}
+ if(r.stopped==='amb'&&!AMB.on){st.settings.amb=false;save();return}
+ if(!r.running||SX.run||AMB.on)return;
+ if(b.k==='amb'&&st.settings.amb===true){ambOn(true);if(!r.playing)ambPause(true)}
+ else if(b.k==='mix'&&r.playing){scPlay();SX.end=+b.end||0}
+ else if(b.k==='mix')MP.slPaused=true;
+ else nat('LSExtras','mediaHide').catch(()=>{});
+ mpSync()},1500);
 
 ;
 
@@ -13029,7 +13047,8 @@ V0.addEventListener('change',e=>{if(!e.target.matches('[data-act=compactset]'))r
    It's made live from soft chords and a slow, wandering melody over a quiet nature bed (birds, a stream, crickets, wind),
    using the app's own sounds, so there are no music files. The season picks the key and the feel; the time of day picks
    the tempo, the brightness and the nature sounds. Off by default; turned on from the top bar, Dewey's menu or Me › Settings.
-   It steps aside for meditation, sleep sounds and night mode, and pauses when the window is hidden. */
+   It steps aside for meditation, sleep sounds and night mode. Background play (st.settings.ambBg, on unless false) keeps it
+   going when you switch tabs or leave the app; on Android it then has media controls (js/media2.js). iPhones can't do that. */
 var AMB={on:false,ctx:null,master:null,wet:null,dry:null,bed:null,bedName:'',tmr:[],mood:null,paused:false,started:false};
 // key notes (MIDI) and four chords per season
 var AMBSEASON={
@@ -13041,7 +13060,14 @@ var AMBTIME={morning:{tempo:1,bright:2600,bed:'forest',mel:.75},day:{tempo:1.1,b
 var ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?'wind':(AMBTIME[t]||AMBTIME.day).bed}};
 var hz=m=>440*Math.pow(2,(m-69)/12);
 var ambVol=()=>{const v=+st.settings.ambVol;return isFinite(v)&&v>=0&&v<=1?v:.4};
-function ambBusy(){try{return document.hidden||!!document.getElementById('nightscr')||(typeof MD!=='undefined'&&(MD.run||(MD.nodes&&MD.nodes.length)))}catch(e){return false}}
+var ambCanBg=()=>!(typeof IOS!=='undefined'&&IOS);
+var ambBg=()=>ambCanBg()&&st.settings.ambBg!==false;
+// two Littlespring tabs open: only the one looked at last plays
+var AMBTAB={seen:0,other:0,at:0,ch:null};
+try{AMBTAB.ch=new BroadcastChannel('ls_amb');AMBTAB.ch.onmessage=e=>{AMBTAB.other=+e.data||0;AMBTAB.at=Date.now()}}catch(e){}
+var ambElsewhere=()=>document.hidden&&AMBTAB.other>AMBTAB.seen&&Date.now()-AMBTAB.at<5000;
+var ambSleep=()=>(typeof SX!=='undefined'&&SX.run)||(typeof MP!=='undefined'&&MP.slPaused);
+function ambBusy(){try{return AMB.user||(document.hidden&&!ambBg())||ambElsewhere()||ambSleep()||!!document.getElementById('nightscr')||(typeof MD!=='undefined'&&(MD.run||(MD.nodes&&MD.nodes.length)))}catch(e){return false}}
 
 function ambStart(){if(AMB.started)return;const c=typeof mctx==='function'?mctx():null;if(!c)return;AMB.ctx=c;AMB.started=true;
  AMB.master=c.createGain();AMB.master.gain.value=0;const comp=c.createDynamicsCompressor();AMB.master.connect(comp);comp.connect(c.destination);
@@ -13065,12 +13091,17 @@ function ambMelLoop(){if(!AMB.on)return;const m=AMB.mood,gap=(1.8+Math.random()*
 function ambBedSet(){const name=AMB.mood.bed;if(name===AMB.bedName)return;AMB.bedName=name;const c=AMB.ctx,old=AMB.bed;
  if(old){try{old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
  if(typeof sndGet!=='function')return;sndGet(name).then(b=>{if(!AMB.on||AMB.bedName!==name)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(AMB.master);s.start();g.gain.linearRampToValueAtTime(.16,c.currentTime+4);AMB.bed={s,g}}).catch(()=>{})}
-function ambOn(on){AMB.on=on;st.settings.amb=on;save();ambBtnSync();
+function ambOn(on){AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
  if(on){if(!AMB.started)ambStart();else{AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();AMB.bedName='';ambBedSet();ambFade(true)}}
  else{AMB.tmr.forEach(clearTimeout);AMB.tmr=[];ambFade(false);if(AMB.bed){const b=AMB.bed;setTimeout(()=>{try{b.s.stop()}catch(e){}},1600);AMB.bed=null;AMB.bedName=''}}}
 // follow the season and time of day; step aside for other sounds
-setInterval(()=>{if(!AMB.on||!AMB.started)return;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
- const m=ambMood();if(m.s!==AMB.mood.s||m.t!==AMB.mood.t){AMB.mood=m;ambBedSet()}},2000);
+function ambTick(){if(!document.hidden)AMBTAB.seen=Date.now();if(!AMB.on||!AMB.started)return;const busy=ambBusy();if(busy&&!AMB.paused){AMB.paused=true;ambFade(false)}else if(!busy&&AMB.paused){AMB.paused=false;ambFade(true)}
+ const m=ambMood();if(m.s!==AMB.mood.s||m.t!==AMB.mood.t){AMB.mood=m;ambBedSet()}
+ if(!AMB.paused&&AMBTAB.ch)AMBTAB.ch.postMessage(AMBTAB.seen)}
+setInterval(ambTick,2000);
+document.addEventListener('visibilitychange',()=>{AMBTAB.seen=Date.now();ambTick()});
+// pause and play from the phone's media controls
+function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();if(p)setTimeout(()=>{if(AMB.user&&document.hidden&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
 // browsers only allow sound after a tap or key press
 function ambArm(){if(st.settings.amb!==true||AMB.on)return;const go=()=>{removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(st.settings.amb===true&&!AMB.on)ambOn(true)};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
 setTimeout(ambArm,800);
@@ -13087,9 +13118,10 @@ function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.q
 {const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
  if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!AMB.on));ambBtnSync()}}}catch(e){}return r}}
 function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
- <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>`}
+ <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>${ambCanBg()?`
+ <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" data-act="ambbgset" ${st.settings.ambBg!==false?'checked':''} style="width:22px;min-height:22px"><span><b>Background play</b><br><span class="lab">Music keeps playing when you switch tabs or leave the app. On Android, pause it from the notification or lock screen.</span></span></label>`:iosNote(IOS_SND)}`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}
-V0.addEventListener('change',e=>{const t2=e.target;if(t2.matches('[data-act=ambset]'))ambOn(t2.checked)});
+V0.addEventListener('change',e=>{const t2=e.target;if(t2.matches('[data-act=ambset]'))ambOn(t2.checked);else if(t2.matches('[data-act=ambbgset]')){st.settings.ambBg=t2.checked;save()}});
 V0.addEventListener('input',e=>{const t2=e.target;if(!t2.matches('[data-act=ambvol]'))return;st.settings.ambVol=(+t2.value||0)/100;save();if(AMB.on&&!AMB.paused)ambFade(true)});
 
 ;

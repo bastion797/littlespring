@@ -86,3 +86,10 @@ Found something? Send a screenshot and one sentence about what you expected. It 
 - [ ] **Big things online.** Still in airplane mode, search a store-brand grocery item or start a long soundscape: it may say it needs internet. Turn the internet back on, try again, then go offline: now it works offline too.
 - [ ] **Updates.** With internet on, wait for a newer version of the website (or check Me › About › Check for updates). The Update bar shows; tap it, and the app reloads on the new version with its What's new.
 - [ ] **Links and sharing.** Privacy policy, Help and share links open as before.
+
+## New in 15.41 (build 48 or later): Background play
+
+- [ ] **Leave the app.** Turn on Ambient music (tap Dewey), then go to the home screen and lock the phone. The music goes on, and the notification shade and lock screen show a player. Pause and play work there.
+- [ ] **Swipe it away.** With music playing, swipe Littlespring out of Recents. After a second the music carries on; pause, play and stop still work. Open the app: the music goes on without a double.
+- [ ] **Turn it off.** Me › Settings › Appearance and layout › untick Background play. Leaving the app now stops the music.
+- [ ] **Night mode.** Pick a sleep sound mix, then Start night mode. The lock screen shows the sleep sounds player. Pausing it leaves night mode and the alarm on.
