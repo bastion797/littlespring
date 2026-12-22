@@ -56,7 +56,7 @@ function ambTick(){if(!document.hidden)AMBTAB.seen=Date.now();if(!AMB.on||!AMB.s
 setInterval(ambTick,2000);
 document.addEventListener('visibilitychange',()=>{AMBTAB.seen=Date.now();ambTick()});
 // pause and play from the phone's media controls
-function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();if(p)setTimeout(()=>{if(AMB.user&&document.hidden&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
+function ambPause(p){AMB.user=p;if(!p)mctx();ambTick();if(p)setTimeout(()=>{if(AMB.user&&(document.hidden||typeof BG!=='undefined')&&!ambSleep()&&!MD.run)try{AMB.ctx.suspend()}catch(e){}},2500)}
 // browsers only allow sound after a tap or key press
 function ambArm(){if(st.settings.amb!==true||AMB.on)return;const go=()=>{removeEventListener('pointerdown',go,true);removeEventListener('keydown',go,true);if(st.settings.amb===true&&!AMB.on)ambOn(true)};addEventListener('pointerdown',go,true);addEventListener('keydown',go,true)}
 setTimeout(ambArm,800);
