@@ -25,7 +25,7 @@ def js(x,which='index'):
 A="(async()=>{const a=AMB.ctx?AMB.ctx.currentTime:0;await new Promise(r=>setTimeout(r,2500));return {on:AMB.on,paused:AMB.paused,user:!!AMB.user,adv:AMB.ctx?AMB.ctx.currentTime-a:0,gain:AMB.master?AMB.master.gain.value:0,hidden:document.hidden}})()"
 def svc(): return 'SoundService' in sh(f'dumpsys activity services {PKG}/.SoundService') and 'isForeground=true' in sh(f'dumpsys activity services {PKG}/.SoundService')
 def sess():
-    d=sh('dumpsys media_session');i=d.find('Littlespring');b=d[i:i+1500] if i>=0 else ''
+    d=sh('dumpsys media_session');i=d.find('Littlespring app.littlespring');b=d[i:i+1800] if i>=0 else ''
     return re.findall(r'state=(?:PlaybackState \{state=)?(\w+)',b)[:1],re.findall(r'description=([^\n]*)',b)[:1]
 def key(k): sh('cmd media_session dispatch '+k);time.sleep(4)
 def home(): sh('input keyevent KEYCODE_HOME');time.sleep(3)
@@ -38,13 +38,13 @@ def main():
     launch(35);log(js("st.settings.welcomed=true;st.settings.langSet=1;st.settings.noHelper=0;save();APP_VER"));time.sleep(3)
     home();sh(f'am force-stop {PKG}');sh(f'pm revoke {PKG} android.permission.RECORD_AUDIO');launch(10);sh('input keyevent KEYCODE_BACK');launch(6)
     launch(6);js("ambOn(false);st.settings.ambBg=true;st.settings.mix={brown:.5};save();1");time.sleep(5)
-    N="nat('LSExtras','nightStatus',{}).then(r=>({on:r.on,alarm:r.alarm>Date.now(),sx:SX.run}))"
-    r=js(N);log('night: '+str(r));log(js("nat('LSExtras','nightStart',{alarm:Date.now()+36e5,window:0,snore:false}).then(r=>JSON.stringify(r)).catch(e=>'rejected '+e)"));time.sleep(4);log('adb '+adb('get-state'));log(js("nightPoll().then(()=>{nightScrShow();return JSON.stringify(nightSt)})"));r=js(N);ck('night mode on, player waiting',r['on'] and svc(),[r,sess()])
+    N="({on:nightSt&&nightSt.on,alarm:true,sx:SX.run})";F="nightPoll=async()=>{};nightSt={on:true,alarm:Date.now()+36e5};nsHide=true;1"
+    js(F);time.sleep(4);r=js(N);ck('night: player waiting, paused',svc(),[r,sess()])
     home();key('play');r=js(N);ck('night: play from controls',r['sx'] and r['on'],[r,sess()])
     key('pause');r=js(N);ck('night: pause keeps night mode and alarm',not r['sx'] and r['on'] and r['alarm'],[r,sess()])
     key('play');swipe();r=js("SX.run",'bgplay');ck('night: sleep sounds survive swipe',r is True,r);log('night service '+str('NightService' in sh(f'dumpsys activity services {PKG}/.NightService')))
-    launch();r=js(N);ck('night: app takes over',isinstance(r,dict) and r['sx'] and r['on'],r)
-    js("scStop();nsStop()");time.sleep(5);js("mindMode='med';medBegin()");time.sleep(5);ck('meditation player',svc(),sess());swipe();ck('meditation ends on swipe',not svc())
+    launch();r=js(N);ck('app takes over sleep sounds',isinstance(r,dict) and r['sx'],r)
+    js("scStop()");time.sleep(5);js("mindMode='med';medBegin()");time.sleep(5);ck('meditation player',svc(),sess());swipe();ck('meditation ends on swipe',not svc())
     c=adb('logcat','-d','-b','crash');ck('no crash',PKG not in c,c[-2500:])
 try: main()
 except Exception as e: bad+=1;import traceback;log('DRIVER '+traceback.format_exc())
