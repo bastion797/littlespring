@@ -5617,6 +5617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Your data, tap Turn on sync, then Link another device and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
  ['15.37','2026-12-22','Guided easy moves',['The Simple plan now guides you through its moves, at every level. Tap Guide me through it and take them one at a time, with a demo, a timer or a rep count, and voice.','After each round, go again, march for the minutes you have left, or finish. Your day is logged for you.','On Simple plan days, Home and the Today panel start your easy moves instead of a full routine.']],
  ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],
@@ -5896,7 +5897,7 @@ async function gdDelAll(){for(const f of await gdList())await gdDel(f.id)}
    access key derived from the key, and only stores its hash.
    LSS.url is the service's address; until it is filled in, sync offers the older ways only. */
 
-var LSS={url:'',ttl:10*60e3};
+var LSS={url:'https://littlespring-sync.idea-tournaments.workers.dev',ttl:10*60e3};
 var lssReady=()=>!!LSS.url;
 var syLS=c=>!!(c&&c.mode==='ls');
 var lssRand=n=>b64u(b64(crypto.getRandomValues(new Uint8Array(n))));
@@ -6630,7 +6631,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.38',APP_NOTE='Dewey is easier to click';
+var APP_VER='15.39',APP_NOTE='Easy sync';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

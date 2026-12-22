@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.39','2026-12-22','Easy sync',['Sync between your devices is now easy: in Me › Your data, tap Turn on sync, then Link another device and type the short code on your other device. No account or sign-in needed, and your data is locked before it leaves your device.']],
  ['15.38','2026-12-22','Dewey is easier to click',['Click or tap anywhere on Dewey to open his menu. Slow or slightly shaky clicks count now too; before, they were taken for the start of a drag and nothing opened.']],
  ['15.37','2026-12-22','Guided easy moves',['The Simple plan now guides you through its moves, at every level. Tap Guide me through it and take them one at a time, with a demo, a timer or a rep count, and voice.','After each round, go again, march for the minutes you have left, or finish. Your day is logged for you.','On Simple plan days, Home and the Today panel start your easy moves instead of a full routine.']],
  ['15.36','2026-12-22','Dewey is back on big screens',['On a wide computer window, Dewey was hiding behind the Today panel. Now he sits beside it, clear of the search button, and you can drag him anywhere on the page.','Tap Dewey to turn ambient music on or off, on your phone too.']],

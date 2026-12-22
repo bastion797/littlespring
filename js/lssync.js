@@ -5,7 +5,7 @@
    access key derived from the key, and only stores its hash.
    LSS.url is the service's address; until it is filled in, sync offers the older ways only. */
 
-const LSS={url:'',ttl:10*60e3};
+const LSS={url:'https://littlespring-sync.idea-tournaments.workers.dev',ttl:10*60e3};
 const lssReady=()=>!!LSS.url;
 const syLS=c=>!!(c&&c.mode==='ls');
 const lssRand=n=>b64u(b64(crypto.getRandomValues(new Uint8Array(n))));

@@ -2793,6 +2793,7 @@ def drive_sync(R, browser, base):
     def dev(kind):
         ctx, pg, errs = open_app(browser, kind, base)
         pg.route('https://www.googleapis.com/**', _drive_mock(drive)); pg.route('https://api.github.com/**', _gh_mock(ghs))
+        pg.evaluate("LSS.url=''")  # these checks cover Drive on its own, without the Littlespring service
         return ctx, pg, errs
     ctx, pg, errs = dev('phone'); ev = pg.evaluate
     R.check('the page allows Google Drive and Google’s sign-in (Content-Security-Policy)', ev("(()=>{const c=document.querySelector('meta[http-equiv=Content-Security-Policy]').content;return c.includes('https://www.googleapis.com')&&c.includes('https://accounts.google.com/gsi/client')})()"))
@@ -3368,7 +3369,7 @@ def lss_sync(R, browser, base):
     ctx, pg, errs = dev('pc'); ev = pg.evaluate
     R.check('the page may talk to the sync service (Content-Security-Policy)', ev("document.querySelector('meta[http-equiv=Content-Security-Policy]').content.includes('https://*.workers.dev')"))
     show(pg, me, 400)
-    R.check('until the service address is set, sync looks as before', ev("!lssReady()&&!document.querySelector('#sycard [data-act=syls]')"))
+    R.check('the app knows the live sync service address, and offers Turn on sync', ev("lssReady()&&/^https:\\/\\/littlespring-sync\\.[a-z0-9-]+\\.workers\\.dev$/.test(LSS.url)&&!!document.querySelector('#sycard [data-act=syls]')"), ev("LSS.url"))
     ev("LSS.url=%r;syPaint()" % URL)
     R.check('with the service, the first button is “Turn on sync”, with GitHub as another way', ev("!!document.querySelector('#sycard .pri[data-act=syls]')&&!!document.querySelector('#sycard [data-act=sysetup]')"))
     ev("st.food.push({id:nid(),d:today(),n:'QA Service Fig',k:40});save()")
