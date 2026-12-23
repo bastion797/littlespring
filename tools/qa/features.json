@@ -460,6 +460,19 @@
             "art": "reuses: a line flame icon (no emoji)"
         },
         {
+            "name": "Fresh, frozen or canned, and swaps",
+            "files": [
+                "js/rxshop.js"
+            ],
+            "help": [
+                "Fresh, frozen or canned, and swaps"
+            ],
+            "badges": "none: recipe information, not an activity",
+            "privacy": "none: nothing is saved; the advice comes from built-in lists",
+            "feeds": "none: recipe information only",
+            "art": "reuses: no new art (plain text list)"
+        },
+        {
             "name": "Get it ready (recipe prep)",
             "files": [
                 "js/rxprep.js",

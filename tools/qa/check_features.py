@@ -3034,7 +3034,7 @@ def recipe_prep(R, browser, base):
     R.check('"thick rounds" and dipping strawberries are followed', any('thick rounds' in x for x in ex['tuna-cucumber-bites']) and any('tops on' in x for x in ex['dark-chocolate-strawberries']), [ex['tuna-cucumber-bites'], ex['dark-chocolate-strawberries']])
     show(pg, "go('meals');mealMode='recipes';mealRecipe='chicken-fajitas';recServ=null", 600)
     order = pg.evaluate("[...document.querySelectorAll('#mealc .card h3')].map(e=>e.textContent)")
-    R.check('the recipe page shows Get it ready between Ingredients and How to make it', 'Get it ready' in order and order.index('Get it ready') == order.index('Ingredients') + 1 and order.index('How to make it') == order.index('Get it ready') + 1, order)
+    R.check('the recipe page shows Get it ready between Ingredients and How to make it', 'Get it ready' in order and order.index('Fresh, frozen or canned?') == order.index('Ingredients') + 1 and order.index('Get it ready') == order.index('Fresh, frozen or canned?') + 1 and order.index('How to make it') == order.index('Get it ready') + 1, order)
     clean(pg); pg.evaluate("document.querySelector('#mealc .rxprep').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'recipe-prep.png'))
     pg.click('[data-act=rshare]'); pg.wait_for_timeout(500)
     cur = pg.evaluate("({pp:rshCur.o.pp||[],text:rshCur.text,link:rshCur.link})")
@@ -3057,6 +3057,53 @@ def recipe_prep(R, browser, base):
     es = pg.evaluate("(document.querySelector('#mealc .rxprep')||{}).innerText||''")
     R.check('in Spanish the prep card is in Spanish', 'Get it ready' not in es and 'Onion' not in es and len(es) > 40, es[:200])
     ev("st.settings.lang='en';save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
+    R.check('no page errors', not errs, errs[:3])
+    ctx.close()
+
+
+def recipe_shop(R, browser, base):
+    """15.44: every built-in recipe says fresh, frozen or canned where it matters, and what to use instead of each ingredient."""
+    R.sec('Fresh, frozen or canned, and swaps (phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base)
+    pg.evaluate("loadAllRecipes()"); pg.wait_for_timeout(800)
+    G = "allRecipes().filter(r=>!r.custom)"
+    unk = pg.evaluate(f"[...new Set({G}.flatMap(r=>r.ing.map(i=>i.n)).filter(n=>!swapKnown(n)))]")
+    R.check('every built-in ingredient has a swap (a new one needs a line in js/rxshop.js: SWAPS or SWAP_NONE)', unk == [], unk[:12])
+    none = pg.evaluate(f"{G}.filter(r=>!rxSwaps(r).length).map(r=>r.id)")
+    R.check('every built-in recipe lists swaps', none == [], none[:8])
+    n = pg.evaluate(f"{G}.filter(r=>rxForms(r).length).length")
+    R.check('most built-in recipes have fresh, frozen or canned advice', n > 800, n)
+    bad = pg.evaluate(r"""%s.flatMap(r=>{const T=xTags(r.tags),S=rxSwaps(r).flatMap(x=>x.s),b=[];
+      if(T.includes('vegetarian')&&S.some(s=>/chicken|turkey|bacon|\bham\b|salmon|trout|shrimp/i.test(s)))b.push('meat');
+      if(T.includes('vegan')&&S.some(s=>/honey|dairy milk|greek yogurt(?! thinned)|skyr|\beggs?\b/i.test(s)))b.push('not vegan');
+      if(T.includes('gluten-free')&&S.some(s=>/soy sauce|flour tortilla|couscous|naan|barley|spaghetti$|whole-wheat/i.test(s)))b.push('gluten');
+      return b.length?[r.id+': '+b.join(', ')]:[]})""" % G)
+    R.check('swaps keep vegetarian, vegan and gluten-free recipes that way', bad == [], bad[:8])
+    F = lambda i: pg.evaluate("Object.fromEntries(rxForms(allRecipes().find(r=>r.id===%s)).flatMap(f=>f.n.map(n=>[n,f.v])))" % json.dumps(i))
+    st1, sl = F('g-stir-garlic-chicken'), F('g-pasta-alfredo-chicken')
+    R.check('it depends on the recipe: broccoli is fresh in a stir-fry, fresh or frozen in pasta', st1.get('broccoli florets') == 'Buy fresh' and sl.get('broccoli florets') == 'Fresh or frozen', [st1, sl])
+    R.check('spinach is fresh in a salad and can be frozen in a soup', F('g-salad-strawberry-salmon').get('baby spinach') == 'Buy fresh' and F('lentil-soup').get('baby spinach') == 'Fresh or frozen')
+    R.check('smoothie fruit is frozen, chili tomatoes and beans are canned', F('g-smoothie-tropical-soy').get('frozen mango') == 'Buy frozen' and F('turkey-chili').get('crushed tomatoes') == 'Buy canned' and F('turkey-chili').get('black beans') == 'Buy canned')
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='chicken-tortilla-soup';recServ=null", 600)
+    clean(pg); pg.evaluate("document.querySelector('#mealc .rxshop').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'recipe-shop.png'))
+    R.check('the swaps are folded away until tapped', pg.evaluate("!document.querySelector('.swl').open"))
+    pg.click('.swl summary'); pg.wait_for_timeout(200)
+    t1 = pg.inner_text('.swl')
+    R.check('tapping shows what to use instead', 'Jarred' not in t1 and 'Any other canned beans' in t1 and pg.evaluate("document.querySelector('.swl').open"), t1[:200])
+    pg.evaluate("document.querySelector('.swl').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'recipe-swaps.png'))
+    R.check('nothing runs off the side', pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+    allt = pg.evaluate("[...new Set([...Object.values(FF_V).map(x=>x[0]),...Object.values(FF_T).map(x=>x[1]),...SWAPS.flatMap(s=>s[1].map(x=>x[1])),'or','Fresh, frozen or canned?','Can’t find something?'])]")
+    norm = lambda x: re.sub(r'(?<![{\w])\d[\d,.]*', '{n}', x)
+    for lng in ('es', 'pt', 'fr', 'de', 'zh', 'ja'):
+        D = json.loads((ROOT / 'i18n' / f'{lng}.json').read_text())
+        miss = [x for x in allt if x not in D and norm(x) not in D]
+        R.check(f'advice and swaps are translated ({lng})', miss == [], miss[:6])
+    pg.evaluate("st.settings.lang='es';save()"); pg.evaluate("i18nLoad('es')"); pg.wait_for_timeout(600)
+    show(pg, "go('meals');mealMode='recipes';mealRecipe='chicken-tortilla-soup';recServ=null", 600)
+    es = pg.evaluate("document.querySelector('#mealc .rxshop').textContent")
+    R.check('in Spanish the card is in Spanish', not re.search(r'Buy canned|Any other|Can’t find|Black beans', es), es[:300])
+    clean(pg); pg.evaluate("document.querySelector('#mealc .rxshop').scrollIntoView({block:'start'})"); pg.wait_for_timeout(200); pg.screenshot(path=str(OUT / 'recipe-shop-es.png'))
+    pg.evaluate("st.settings.lang='en';save()"); pg.evaluate("i18nLoad('en')"); pg.wait_for_timeout(300)
     R.check('no page errors', not errs, errs[:3])
     ctx.close()
 
