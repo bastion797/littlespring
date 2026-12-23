@@ -121,25 +121,26 @@ const wvTries=n=>{try{const k='ls_wvtry',u=navigator.userAgent;if(n===0){localSt
 // what the browser says about the app's language: available, downloadable, downloading or unavailable
 function wvCheck(){return WV.c||(WV.c=wvAsk().finally(()=>{WV.c=null}))}
 async function wvAsk(){const l=wvLang();let best='unavailable',lang=l;
+ if(lvUse()){WV.st=await lvCheck();webLocal=WV.st==='available';wvShow();return WV.st}
  if(WV_API&&wvTries()<2){wvTries(1);for(const c of ({'es-419':['es-419','es-US','es-ES'],'zh-CN':['zh-CN','cmn-Hans-CN']})[l]||[l]){let r;try{r=await SR.available({langs:[c],processLocally:true})}catch(e){r='unavailable'}
   if(r==='available'){best=r;lang=c;break}if(best==='unavailable'&&r!=='unavailable'){best=r;lang=c}}
   wvTries(0)}
  WV.lang=lang;WV.st=best;webLocal=best==='available';wvShow();return best}
 // Get the download. Call it straight from a tap.
-function wvInstall(){if(WV.p){toast('Private voice is downloading. You can keep using the app.');return WV.p}toast('Getting private voice ready. This is a one-time download and can take a minute.');
- WV.p=SR.install({langs:[WV.lang],processLocally:true}).catch(e=>e&&e.name==='NotAllowedError'?'tap':false).then(async r=>{WV.p=null;const s=await wvCheck();
+function wvInstall(){if(WV.p){toast('Private voice is downloading. You can keep using the app.');return WV.p}const own=lvUse();toast(own?'Getting private voice ready. This is a one-time download of about 150 MB.':'Getting private voice ready. This is a one-time download and can take a minute.');
+ WV.p=(own?lvGet():SR.install({langs:[WV.lang],processLocally:true})).catch(e=>e&&e.name==='NotAllowedError'?'tap':false).then(async r=>{WV.p=null;wvLive('');const s=await wvCheck();
   toast(r==='tap'?'Tap the 🎤 once more to set up private voice.':r&&s==='available'?'🔒 Private voice is ready. Tap the 🎤 and talk.':'Private voice couldn’t be downloaded. Check your connection and try again.')});
  wvShow();return WV.p}
-function wvStat(){if(WV.p||WV.st==='downloading')return'Private voice is downloading. You can keep using the app.';
+function wvStat(){if(WV.p||WV.st==='downloading')return'Private voice is downloading. You can keep using the app.'+(LV.p?' '+LV.pct+'%':'');
  return({available:'🔒 Private voice is ready. Nothing you say leaves this device.',downloadable:'Private voice needs a one-time download. After that, nothing you say leaves this device.',unavailable:'Private voice isn’t available in this browser. On a computer, use the newest Chrome.'})[WV.st]||'Checking private voice…'}
 function wvStatHTML(){return`<span>${wvStat()}</span>${WV.st==='downloadable'&&!WV.p?'<br><button type="button" data-wvset style="margin-top:6px">Set up private voice</button>':''}`}
 function wvShow(){const e=document.getElementById('wvstat');if(e)e.innerHTML=wvStatHTML()}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wvset]'))wvInstall()});
 // Listen on this computer. Falls back to online voice only if that switch is on.
 function wvListen(onText,onEnd){let rec=null,stopped=false,ended=false;const fin=g=>{if(ended)return;ended=true;onEnd&&onEnd(g)};
- (async()=>{const s=await wvCheck();if(stopped)return;if(s==='available'){rec=wvLocal(onText,fin);return}
+ (async()=>{const s=await wvCheck();if(stopped)return;if(s==='available'){rec=(lvUse()?lvListen:wvLocal)(onText,fin);return}
   if(s!=='unavailable')wvInstall();
-  if(st.settings.voiceCloud===true){rec=srStart(onText,fin);return}
+  if(st.settings.voiceCloud===true&&SR){rec=srStart(onText,fin);return}
   if(s==='unavailable')toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');fin(false)})().catch(()=>fin(false));
  return{stop(){stopped=true;if(rec)rec.stop();else fin(false)}}}
 function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=false;const fin=g=>{if(done)return;done=true;onEnd&&onEnd(g)};
@@ -149,26 +150,29 @@ function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=f
    else toast(VERR[r.error]||'Didn’t catch that. Try again.');fin(!!t)})
   .catch(e=>{const m=String(e&&e.message||e);toast(/not implemented|unimplemented/i.test(m)?'Update the app to use voice (Me → Settings → About → Check for updates). For now, use the mic on your keyboard.':/mic-denied/.test(m)?'Allow the microphone to use voice. Nothing is recorded or saved.':'Voice input isn’t available on this phone. Type it instead.');fin(false)});
   return{stop(){nat('LSExtras','speechStop').catch(()=>{})}}}
+ if(WV_API||lvUse())return wvListen(onText,onEnd);
  if(!SR){toast(WV_PC?WV_NO:'Voice input isn’t supported in this browser. Use the mic on your keyboard instead.');onEnd&&onEnd();return null}
- if(WV_API)return wvListen(onText,onEnd);
  if(st.settings.voiceCloud!==true){toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');onEnd&&onEnd();return null}
  return srStart(onText,onEnd)}
 // Private voice. It never uses the internet: the browser reports an error instead of sending the audio anywhere.
 // In its one-phrase mode Chrome can close without ever handing over the words, so this keeps it open, shows the words as they come
 // and decides itself when you're done: 2 quiet seconds after the last word, or a tap. WV.log keeps the last try for the debug report (event names only).
+const wvWhy=sound=>sound?'Sound came through, but no words. Try again, a little closer to the mic.':'No sound came through. Check which microphone your browser is using, then try again.';
+// a line under the mic button: your words so far, or how far the download is. Empty text takes it away.
+function wvLive(x,b){let e=document.getElementById('wvlive');if(!x){if(e)e.remove();return}b=b||(document.querySelector('#qabox .on .lsn')||{closest(){}}).closest('button');if(!b)return;
+ if(!e||e.previousElementSibling!==b){if(e)e.remove();e=document.createElement('p');e.id='wvlive';e.className='lab';e.dataset.notr='';e.setAttribute('aria-live','polite');e.style.margin='8px 0 0';b.insertAdjacentElement('afterend',e)}e.textContent=x}
 const WV_QUIET=2000,WV_NONE=12000;
 function wvLocal(onText,onEnd){const r=new SR(),t0=Date.now(),L=WV.log=[];r.lang=WV.lang;r.processLocally=true;r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
  let heard='',sound=false,done=false,closing=false,quiet=0,none=0;const log=x=>{if(L.length<30)L.push(x+'@'+((Date.now()-t0)/1000).toFixed(1))};
- const live=x=>{const b=document.querySelector('#qabox .on .lsn');if(!b)return;const h=b.closest('button');let e=document.getElementById('wvlive');if(!e){e=document.createElement('p');e.id='wvlive';e.className='lab';e.dataset.notr='';e.setAttribute('aria-live','polite');e.style.margin='8px 0 0';h.insertAdjacentElement('afterend',e)}e.textContent='“'+x+'”'};
- const finish=msg=>{if(done)return;done=true;[quiet,none,max].forEach(clearTimeout);log(heard?'done':'nothing');const e=document.getElementById('wvlive');if(e)e.remove();try{r.abort()}catch(x){}
+ const finish=msg=>{if(done)return;done=true;[quiet,none,max].forEach(clearTimeout);log(heard?'done':'nothing');wvLive('');try{r.abort()}catch(x){}
   if(heard)onText(heard);else if(msg)toast(msg);onEnd&&onEnd(!!heard)};
- const why=()=>sound?'Sound came through, but no words. Try again, a little closer to the mic.':'No sound came through. Check which microphone your browser is using, then try again.';
+ const why=()=>wvWhy(sound);
  // ask for the last words, then give them a moment to arrive
  const close=msg=>{if(done||closing)return;closing=true;log('stop');clearTimeout(quiet);clearTimeout(none);quiet=setTimeout(()=>finish(msg),1500);try{r.stop()}catch(e){}};
  const max=setTimeout(()=>close(why()),60000);
  r.onaudiostart=()=>{log('mic');clearTimeout(none);none=setTimeout(()=>close(why()),WV_NONE)};
  r.onsoundstart=r.onspeechstart=()=>{if(!sound)log('sound');sound=true};
- r.onresult=e=>{if(done)return;const x=Array.from(e.results).map(y=>y[0]?y[0].transcript.trim():'').filter(Boolean).join(' ');log(e.results.length&&e.results[e.results.length-1].isFinal?'final':'words');if(!x)return;sound=true;clearTimeout(none);if(x!==heard){heard=x;live(x);if(!closing){clearTimeout(quiet);quiet=setTimeout(()=>close(),WV_QUIET)}}};
+ r.onresult=e=>{if(done)return;const x=Array.from(e.results).map(y=>y[0]?y[0].transcript.trim():'').filter(Boolean).join(' ');log(e.results.length&&e.results[e.results.length-1].isFinal?'final':'words');if(!x)return;sound=true;clearTimeout(none);if(x!==heard){heard=x;wvLive('“'+x+'”');if(!closing){clearTimeout(quiet);quiet=setTimeout(()=>close(),WV_QUIET)}}};
  r.onerror=e=>{log('error:'+e.error);if(done)return;finish(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='audio-capture'?'Couldn’t use the microphone.':e.error==='no-speech'?why():'Voice input stopped')};
  r.onend=()=>{log('end');finish(why())};
  try{r.start()}catch(e){finish('Voice input stopped')}
@@ -181,7 +185,7 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
  micEl.addEventListener('pointerdown',e=>e.preventDefault());
  micEl.addEventListener('click',()=>{const t=micTarget;if(!t)return;if(micRec){micRec.stop();return}micEl.classList.add('on');micEl.innerHTML=LISTENI;micEl.setAttribute('aria-label','Listening. Tap to stop');
   micRec=listen(txt=>{if(!txt)return;const v=t.value,sep=v&&!/\s$/.test(v)?' ':'';const cap=!v||/[.!?]\s*$/.test(v)?txt.charAt(0).toUpperCase()+txt.slice(1):txt;t.value=v+sep+cap;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));t.focus()},()=>{micRec=null;micEl.classList.remove('on');micEl.innerHTML=MICI;micEl.setAttribute('aria-label','Voice typing')})});
- document.addEventListener('focusin',e=>{const t=e.target;if(st.settings.noMic||(!SR&&!(typeof NATIVE!=='undefined'&&NATIVE)))return;if(t.matches('textarea,input:not([type]),input[type=text],input[type=search]')&&!/numeric|decimal/.test(t.getAttribute('inputmode')||'')&&!t.closest('#modal,#uxsearch,#fbsheet')){micTarget=t;micEl.hidden=false}});
+ document.addEventListener('focusin',e=>{const t=e.target;if(st.settings.noMic||(!SR&&!lvUse()&&!(typeof NATIVE!=='undefined'&&NATIVE)))return;if(t.matches('textarea,input:not([type]),input[type=text],input[type=search]')&&!/numeric|decimal/.test(t.getAttribute('inputmode')||'')&&!t.closest('#modal,#uxsearch,#fbsheet')){micTarget=t;micEl.hidden=false}});
  document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(a!==micTarget&&!micRec){micEl.hidden=true;micTarget=null}},150)})}
 /* whenever you type, keep the box you're typing in visible above the on-screen keyboard (pages, sheets and pop-ups) */
 {const vv=window.visualViewport,typing=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]),textarea,select,[contenteditable=true]');
@@ -201,6 +205,8 @@ function micSetup(){micEl=document.createElement('button');micEl.id='micfab';mic
 /* voice food logging */
 const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,couple:2,few:3,dozen:12};
 const STOPW=new Set(['of','the','some','and','with','had','ate','for','my','i','a','an','cup','cups','piece','pieces','slice','slices','bowl','plate','glass','serving','servings','large','small','medium','big','little','bit','breakfast','lunch','dinner','snack','today','just']);
+// words for how food was cooked: never a food on their own (“grilled salmon” isn't “grilled” and “salmon”)
+const COOKW=new Set(['grilled','fried','baked','roasted','steamed','boiled','broiled','sauteed','cooked','raw','fresh','smoked','toasted','air']);
 function foodCands(){const C=[];FOODS.forEach((f,i)=>foodHidden(f[0])||C.push({n:f[0],por:f[1],k:f[2],p:f[3],src:'f',i}));TAKEOUT.forEach((t,i)=>C.push({n:t[0],por:'1 order',k:t[1],p:t[2],src:'t',i,nut:nutObj(FN[t[0]],1)}));
  const seen=new Set();st.food.slice().reverse().forEach(f=>{const k=String(f.n).toLowerCase();if(seen.has(k)||!f.k)return;seen.add(k);C.push({n:f.n,por:'as before',k:+f.k,p:+f.p||0,src:'h',nut:pickNut(f)})});allRecipes().forEach(r=>C.push({n:r.name,por:'1 serving',k:r.k,p:r.p,src:'r',nut:recipeNut(r,1)}));return C}
 // FLSTEM: extra plural rules for the app's language (set by foodlang.js)
@@ -249,7 +255,7 @@ function parseSpokenFood(txt){const C=foodCands();
  parts.forEach(ch=>{let P=spokenChunk(ch,C);const best=P.R[0];
   // several foods said without "and" ("eggs toast coffee"): find the best way to cut it into foods
   const W=P.ch.split(/\s+/).filter(Boolean);if((!best||best.sc<.95)&&W.length>=2&&W.length<=8){const memo={};const sub=(i,j)=>{const k=i+','+j;if(!(k in memo))memo[k]=spokenChunk(W.slice(i,j).join(' '),C);return memo[k]};
-   const dp=[{s:0,cuts:[]}];for(let j=1;j<=W.length;j++){let bj=null;for(let i=Math.max(0,j-4);i<j;i++){if(!dp[i])continue;if(FLSOLO&&W.slice(i,j).every(w=>FLSOLO.has(stem(w))||STOPW.has(w)))continue;const X=sub(i,j),sc=X.R[0]?X.R[0].sc:0;if(sc<.8)continue;const v=dp[i].s+sc*(j-i)/W.length-.04;if(!bj||v>bj.s)bj={s:v,cuts:dp[i].cuts.concat([[i,j]])}}dp[j]=bj}
+   const dp=[{s:0,cuts:[]}];for(let j=1;j<=W.length;j++){let bj=null;for(let i=Math.max(0,j-4);i<j;i++){if(!dp[i])continue;if(W.slice(i,j).every(w=>COOKW.has(w)||STOPW.has(w)))continue;if(FLSOLO&&W.slice(i,j).every(w=>FLSOLO.has(stem(w))||STOPW.has(w)))continue;const X=sub(i,j),sc=X.R[0]?X.R[0].sc:0;if(sc<.8)continue;const v=dp[i].s+sc*(j-i)/W.length-.04;if(!bj||v>bj.s)bj={s:v,cuts:dp[i].cuts.concat([[i,j]])}}dp[j]=bj}
    const D=dp[W.length];if(D&&D.cuts.length>1&&D.s>(best?best.sc:0)-.04+(best&&best.sc>=.9?.06:0)){D.cuts.forEach(([i,j],n)=>{const X=sub(i,j);out.push(itemFrom((X.unit?X.unit+' ':'')+X.ch,X.unit,n===0?P.q*X.q:X.q,X.R[0],X.R))});return}}
   if(!spokenWords(P.ch).length)return;out.push(itemFrom((P.unit?P.unit+' ':'')+P.ch,P.unit,P.q,best,P.R))});
  return out}

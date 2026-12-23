@@ -17,6 +17,8 @@ const CREDITS=[
   ['QR Code Generator','By Kazuhiko Arase, MIT license. “QR Code” is a registered trademark of DENSO WAVE.','https://github.com/kazuhikoarase/qrcode-generator'],
   ['ZXing','Barcode reading, Apache License 2.0.','https://github.com/zxing-js/library'],
   ['Tesseract.js','Reading text from photos, Apache License 2.0.','https://github.com/naptha/tesseract.js'],
+  ['Moonshine','Turns speech into text on your computer (English), by Moonshine AI, MIT license.','https://github.com/moonshine-ai/moonshine'],
+  ['ONNX Runtime Web','Runs that speech model in the browser, by Microsoft, MIT license.','https://onnxruntime.ai'],
   ['PDF.js','Reading PDFs, by Mozilla, Apache License 2.0.','https://mozilla.github.io/pdf.js/'],
   ['JSZip','Backups and exports, MIT license.','https://stuk.github.io/jszip/'],
   ['noble-ciphers','Encrypting what the app saves on your phone, by Paul Miller, MIT license.','https://github.com/paulmillr/noble-ciphers']]],

@@ -1863,6 +1863,7 @@ def pc_voice(R, browser, base):
       stop(){this.onend&&this.onend()} abort(){}}"""
     ctx, pg, errs = open_app(browser, 'pc', base, init=FAKE)
     ev = pg.evaluate
+    ev("LV.off=true")   # the browser's own private voice (used for languages other than English)
     ev("window.TT=[];{const _t=toast;toast=function(m){TT.push(String(m));return _t.apply(this,arguments)}}")
     ev("qaOpen('voice');document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(900)
     R.check('the first tap gets the one-time download and says so', ev("SV.inst&&SV.inst.processLocally===true&&TT.some(x=>x.includes('one-time download'))&&TT.some(x=>x.includes('Private voice is ready'))&&!SV.made.length"), ev('TT'))
@@ -1891,6 +1892,34 @@ def pc_voice(R, browser, base):
     pg.locator('#wvstat').screenshot(path=str(OUT / 'pc-voice.png')) if 'OUT' in globals() else None
     ev("document.querySelector('[data-wvset]').click()"); pg.wait_for_timeout(700)
     R.check('and then shows it is ready', 'is ready' in ev("document.getElementById('wvstat').textContent"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
+def pc_voice_own(R, browser, base):
+    """15.50: Littlespring's own private voice on a computer. Really downloads the speech model and really listens: a recorded sentence (the sample that comes with the model) stands in for the microphone."""
+    R.sec('Its own private voice on a computer (PC)')
+    ctx, pg, errs = open_app(browser, 'pc', base)
+    ev = pg.evaluate
+    sent = []; pg.on('request', lambda r: sent.append(r.url))
+    ev("window.TT=[];{const _t=toast;toast=function(m){TT.push(String(m));return _t.apply(this,arguments)}}")
+    R.check('English on a computer uses Littlespring’s own voice, whatever the browser offers', ev("lvUse()"))
+    ev("qaOpen('voice');document.querySelector('#qabox [data-q=listen]').click()")
+    until = lambda js, secs: any(ev(js) or pg.wait_for_timeout(300) for _ in range(int(secs * 3)))   # the app's security rules block wait_for_function
+    until("TT.some(x=>x.includes('Private voice is ready'))", 90)
+    R.check('the first tap downloads it, and it is ready afterwards', ev("TT.some(x=>x.includes('150 MB'))&&WV.st==='available'"), ev('[TT,WV.st]'))
+    R.check('the app keeps the download when it updates', ev("fetch('sw.js').then(r=>r.text()).then(x=>x.includes(\"VOICE_CACHE = '\"+LV.cache+\"'\")&&x.split('k !== VOICE_CACHE').length===3)"))
+    ev("""async f=>{const a=new AudioContext(),b=await a.decodeAudioData(await(await fetch(f)).arrayBuffer()),d=a.createMediaStreamDestination();
+      navigator.mediaDevices.getUserMedia=async()=>{const s=a.createBufferSource();s.buffer=b;s.connect(d);s.start(a.currentTime+1);window.SRC=s;return d.stream}}""", 'tools/qa/voice-sample.wav')
+    n = len(sent); ev("window.HEARD='';window.G=null;listen(x=>{HEARD=x},g=>{G=g})")
+    until("G!==null", 60)
+    R.check('it understands a spoken sentence and stops by itself', ev("G===true&&/ask not what your country can do/i.test(HEARD)&&/for your country/i.test(HEARD)"), ev('[G,HEARD,WV.log]'))
+    R.check('nothing leaves the computer', all(u.startswith((base, 'blob:', 'data:')) for u in sent[n:]), sent[n:])
+    ev("navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException('no','NotAllowedError')};TT.length=0;listen(()=>{},()=>{})"); pg.wait_for_timeout(500)
+    R.check('a blocked microphone is explained', ev("TT.some(x=>x.includes('Allow microphone access'))"), ev('TT'))
+    ev("loadBigFoods()"); pg.wait_for_timeout(1200)
+    r = ev("['six ounces of grilled salmon','fried eggs','scrambled eggs with hash browns'].map(x=>parseSpokenFood(x).map(i=>i.m&&i.m.n))")
+    R.check('“grilled salmon” is one food', len(r[0]) == 1 and 'almon' in str(r[0]) and len(r[1]) == 1 and len(r[2]) == 2, r)
     R.check('no errors', not errs, errs)
     ctx.close()
 

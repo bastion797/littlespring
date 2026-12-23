@@ -563,7 +563,8 @@
         {
             "name": "Quick log and Log anything",
             "files": [
-                "js/quicklog.js"
+                "js/quicklog.js",
+                "js/voicepc.js"
             ],
             "help": [
                 "Log anything by voice",

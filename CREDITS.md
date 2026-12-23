@@ -30,6 +30,8 @@ Inter, Nunito, Barlow Condensed: SIL Open Font License 1.1.
 | QR Code Generator (Kazuhiko Arase) | Friend and sync QR codes | MIT |
 | ZXing | Barcode reading | Apache 2.0 (vendor/ZXING-LICENSE) |
 | Tesseract.js | Reading text from photos | Apache 2.0 |
+| Moonshine Base (Moonshine AI) | Speech to text on a computer, English | MIT (vendor/speech/LICENSE-moonshine.txt) |
+| ONNX Runtime Web (Microsoft) | Runs the speech model | MIT (vendor/speech/LICENSE-onnxruntime.txt) |
 | PDF.js (Mozilla) | Reading PDFs | Apache 2.0 (vendor/pdfjs/LICENSE) |
 | JSZip | Backups and exports | MIT (or GPLv3) |
 

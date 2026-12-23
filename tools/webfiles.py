@@ -18,8 +18,9 @@ import gzip, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = ('tools/', 'brand/', 'native/', '.github/', '.gitignore', 'README.md', 'CREDITS.md', 'FEEDBACK.md')
+SKIP = ('vendor/speech/', 'tools/', 'brand/', 'native/', '.github/', '.gitignore', 'README.md', 'CREDITS.md', 'FEEDBACK.md')
 ONLINE = ['data/usda/', 'snd/scape/', 'vendor/tesseract/']
+# vendor/speech (private voice, 150 MB) is only for computers; phones use their own private voice, so it's left out completely.
 # The APK opens this page first; it then opens index.html. (The Android code swaps in an updated index.html only once
 # it is in charge of loading files, which is a moment after the very first page request.)
 START = ('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
