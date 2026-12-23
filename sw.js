@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, serve it cache-first, refresh in the background.
 // Bump CACHE on every release: that is how installed apps detect an update.
-const CACHE = 'littlespring-v433';
+const CACHE = 'littlespring-v434';
 // Bump SND_CACHE whenever a file in snd/ changes, so phones drop the old copy
 const SND_CACHE = 'littlespring-sounds-2';
 // The computer's private voice (vendor/speech, about 150 MB) lives in its own cache, filled by js/voicepc.js. Change both names when a file in that folder changes.
