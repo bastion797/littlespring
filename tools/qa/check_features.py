@@ -1856,15 +1856,28 @@ def pc_voice(R, browser, base):
     FAKE = """window.SV={st:'downloadable',ok:true,made:[]};window.webkitSpeechRecognition=window.SpeechRecognition=class{
       static async available(o){SV.asked=o;return SV.st} static async install(o){SV.inst=o;await new Promise(r=>setTimeout(r,300));if(SV.ok)SV.st='available';return SV.ok}
       get processLocally(){return !!this._l} set processLocally(v){this._l=v}
-      start(){SV.made.push({local:!!this._l,lang:this.lang});setTimeout(()=>{this.onresult&&this.onresult({results:[[{transcript:'two eggs and toast'}]]});this.onend&&this.onend()},100)} stop(){this.onend&&this.onend()} abort(){}}"""
+      start(){SV.made.push({local:!!this._l,lang:this.lang});const R=(x,f)=>{const r=[{transcript:x}];r.isFinal=f;this.onresult&&this.onresult({results:[r]})};
+        setTimeout(()=>{this.onaudiostart&&this.onaudiostart();if(SV.mode==='mute')return;this.onsoundstart&&this.onsoundstart();
+          if(SV.mode==='sound'){setTimeout(()=>this.onend&&this.onend(),100);return}
+          if(!this._l){R('two eggs and toast',true);this.onend&&this.onend();return} R('two eggs',false);setTimeout(()=>R('two eggs and toast',false),700)},100)}
+      stop(){this.onend&&this.onend()} abort(){}}"""
     ctx, pg, errs = open_app(browser, 'pc', base, init=FAKE)
     ev = pg.evaluate
     ev("window.TT=[];{const _t=toast;toast=function(m){TT.push(String(m));return _t.apply(this,arguments)}}")
     ev("qaOpen('voice');document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(900)
     R.check('the first tap gets the one-time download and says so', ev("SV.inst&&SV.inst.processLocally===true&&TT.some(x=>x.includes('one-time download'))&&TT.some(x=>x.includes('Private voice is ready'))&&!SV.made.length"), ev('TT'))
     R.check('the mic button goes back to Tap to talk meanwhile', ev("!!document.querySelector('#qabox [data-q=listen]')"))
-    ev("document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(1500)
+    ev("document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(450)
+    R.check('your words show up while you talk', ev("(document.getElementById('wvlive')||{}).textContent") == '“two eggs”')
+    pg.wait_for_timeout(3700)
     R.check('the next tap listens on the computer only and finds the foods', ev("SV.made.length===1&&SV.made[0].local&&!!qaFood&&qaFood.items.length>=2"), ev('SV.made'))
+    # fixed bug (15.48): Chrome can stop without ever sending finished text; the words so far are used
+    R.check('words Chrome never marks as finished still count', ev("qaFood&&qaFood.txt") == 'two eggs and toast', ev('WV.log'))
+    ev("SV.mode='sound';TT.length=0;window.G=null;listen(()=>{},g=>{G=g})"); pg.wait_for_timeout(500)
+    R.check('sound but no words: it says so', ev("G===false&&TT.some(x=>x.includes('Sound came through'))"), ev('TT'))
+    ev("SV.mode='mute';TT.length=0;G=null;listen(()=>{},g=>{G=g})"); pg.wait_for_timeout(12700)
+    R.check('no sound at all: it says to check the microphone', ev("G===false&&TT.some(x=>x.includes('No sound came through'))"), ev('TT'))
+    ev("SV.mode='';SV.made.length=1")
     ev("qaClose();SV.st='unavailable';TT.length=0;listen(()=>{},()=>{window.ENDED=1})"); pg.wait_for_timeout(200)
     R.check('a browser without it says to use Chrome, and nothing is recorded', ev("ENDED===1&&SV.made.length===1&&TT.some(x=>x.includes('newest Chrome'))"), ev('TT'))
     ev("st.settings.voiceCloud=true;listen(()=>{},()=>{})"); pg.wait_for_timeout(300)

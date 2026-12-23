@@ -2606,9 +2606,9 @@ function wvShow(){const e=document.getElementById('wvstat');if(e)e.innerHTML=wvS
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wvset]'))wvInstall()});
 // Listen on this computer. Falls back to online voice only if that switch is on.
 function wvListen(onText,onEnd){let rec=null,stopped=false,ended=false;const fin=g=>{if(ended)return;ended=true;onEnd&&onEnd(g)};
- (async()=>{const s=await wvCheck();if(stopped)return;if(s==='available'){rec=srStart(true,onText,fin);return}
+ (async()=>{const s=await wvCheck();if(stopped)return;if(s==='available'){rec=wvLocal(onText,fin);return}
   if(s!=='unavailable')wvInstall();
-  if(st.settings.voiceCloud===true){rec=srStart(false,onText,fin);return}
+  if(st.settings.voiceCloud===true){rec=srStart(onText,fin);return}
   if(s==='unavailable')toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');fin(false)})().catch(()=>fin(false));
  return{stop(){stopped=true;if(rec)rec.stop();else fin(false)}}}
 function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=false;const fin=g=>{if(done)return;done=true;onEnd&&onEnd(g)};
@@ -2621,13 +2621,30 @@ function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=f
  if(!SR){toast(WV_PC?WV_NO:'Voice input isn’t supported in this browser. Use the mic on your keyboard instead.');onEnd&&onEnd();return null}
  if(WV_API)return wvListen(onText,onEnd);
  if(st.settings.voiceCloud!==true){toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');onEnd&&onEnd();return null}
- return srStart(false,onText,onEnd)}
-// local=true never uses the internet: the browser reports an error instead of sending the audio anywhere
-function srStart(local,onText,onEnd){const r=new SR();r.lang=local?WV.lang:wvLang();if(local)r.processLocally=true;r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
+ return srStart(onText,onEnd)}
+// Private voice. It never uses the internet: the browser reports an error instead of sending the audio anywhere.
+// In its one-phrase mode Chrome can close without ever handing over the words, so this keeps it open, shows the words as they come
+// and decides itself when you're done: 2 quiet seconds after the last word, or a tap. WV.log keeps the last try for the debug report (event names only).
+var WV_QUIET=2000,WV_NONE=12000;
+function wvLocal(onText,onEnd){const r=new SR(),t0=Date.now(),L=WV.log=[];r.lang=WV.lang;r.processLocally=true;r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+ let heard='',sound=false,done=false,closing=false,quiet=0,none=0;const log=x=>{if(L.length<30)L.push(x+'@'+((Date.now()-t0)/1000).toFixed(1))};
+ const live=x=>{const b=document.querySelector('#qabox .on .lsn');if(!b)return;const h=b.closest('button');let e=document.getElementById('wvlive');if(!e){e=document.createElement('p');e.id='wvlive';e.className='lab';e.dataset.notr='';e.setAttribute('aria-live','polite');e.style.margin='8px 0 0';h.insertAdjacentElement('afterend',e)}e.textContent='“'+x+'”'};
+ const finish=msg=>{if(done)return;done=true;[quiet,none,max].forEach(clearTimeout);log(heard?'done':'nothing');const e=document.getElementById('wvlive');if(e)e.remove();try{r.abort()}catch(x){}
+  if(heard)onText(heard);else if(msg)toast(msg);onEnd&&onEnd(!!heard)};
+ const why=()=>sound?'Sound came through, but no words. Try again, a little closer to the mic.':'No sound came through. Check which microphone your browser is using, then try again.';
+ // ask for the last words, then give them a moment to arrive
+ const close=msg=>{if(done||closing)return;closing=true;log('stop');clearTimeout(quiet);clearTimeout(none);quiet=setTimeout(()=>finish(msg),1500);try{r.stop()}catch(e){}};
+ const max=setTimeout(()=>close(why()),60000);
+ r.onaudiostart=()=>{log('mic');clearTimeout(none);none=setTimeout(()=>close(why()),WV_NONE)};
+ r.onsoundstart=r.onspeechstart=()=>{if(!sound)log('sound');sound=true};
+ r.onresult=e=>{if(done)return;const x=Array.from(e.results).map(y=>y[0]?y[0].transcript.trim():'').filter(Boolean).join(' ');log(e.results.length&&e.results[e.results.length-1].isFinal?'final':'words');if(!x)return;sound=true;clearTimeout(none);if(x!==heard){heard=x;live(x);if(!closing){clearTimeout(quiet);quiet=setTimeout(()=>close(),WV_QUIET)}}};
+ r.onerror=e=>{log('error:'+e.error);if(done)return;finish(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='audio-capture'?'Couldn’t use the microphone.':e.error==='no-speech'?why():'Voice input stopped')};
+ r.onend=()=>{log('end');finish(why())};
+ try{r.start()}catch(e){finish('Voice input stopped')}
+ return{stop(){if(!heard&&!sound)return finish('');close(why())}}}
+function srStart(onText,onEnd){const r=new SR();r.lang=wvLang();r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
  r.onresult=e=>{got=true;onText(Array.from(e.results).map(x=>x[0].transcript).join(' ').trim())};r.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='no-speech'?'Didn’t catch that. Try again.':e.error==='audio-capture'?'Couldn’t use the microphone.':'Voice input stopped')};let ended=false,wd=0;const end=()=>{if(ended)return;ended=true;clearTimeout(wd);onEnd&&onEnd(got)};
- const cut=()=>{try{r.abort()}catch(e){}end()};
- // time's up: private voice first gets a moment to turn what it already heard into text
- wd=setTimeout(()=>{if(!local)return cut();try{r.stop()}catch(e){}wd=setTimeout(cut,4000)},local?30000:15000);r.onend=end;try{r.start()}catch(e){end()}return r}
+ wd=setTimeout(()=>{try{r.abort()}catch(e){}end()},15000);r.onend=end;try{r.start()}catch(e){end()}return r}
 var micEl=null,micTarget=null,micRec=null;
 function micSetup(){micEl=document.createElement('button');micEl.id='micfab';micEl.type='button';micEl.innerHTML=MICI;micEl.setAttribute('aria-label','Voice typing');micEl.hidden=true;document.body.appendChild(micEl);
  micEl.addEventListener('pointerdown',e=>e.preventDefault());
@@ -5650,6 +5667,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.48','2026-12-23','Private voice catches your words',['On a computer, private voice now shows your words as you say them and keeps them, even when Chrome stops early.','If no words come through, the app says whether it heard any sound, so you know if it’s the microphone.']],
  ['15.47','2026-12-23','Private voice on your computer',['Private voice now works on a computer, in Chrome or the app installed from Chrome. The first time you tap the 🎤, Chrome downloads what it needs. After that, what you say is turned into text on your computer and never leaves it.','Me › Settings › Appearance and layout shows whether private voice is ready, and lets you set it up. If your browser can’t do it, the app tells you so.']],
  ['15.46','2026-12-23','Tidier recipe pages',['Every part of a recipe now folds with a tap: nutrition facts, ingredients, fresh or frozen, swaps, prep, steps and planning.','Ingredients and steps start open and the rest starts folded. The app remembers what you open or close for the next recipe.','Fixed: setting up sync could clear the passphrase you were typing, and a shared recipe could list ingredient swaps as prep steps.']],
  ['15.45','2026-12-23','Cook days, made clearer',['Cook days has a new week graphic: each bar shows how long a meal lasts, from the day you cook it to the last day you eat it.','Tap a cook day to see how much to make, how many meals you get and when the last one is. The recipe opens with the bigger amounts already set, from the meal plan too.','Leftovers planned after a different meal are now counted in how much to cook, and “Log 1 serving” always logs exactly one.']],
@@ -6687,7 +6705,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.47',APP_NOTE='Private voice on your computer';
+var APP_VER='15.48',APP_NOTE='Private voice catches your words';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

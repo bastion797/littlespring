@@ -47,7 +47,7 @@ async function dbgInfo(){const I=[],add=(k,v)=>I.push([k,v==null||v===''?'—':S
  add('Vibration','vibrate'in navigator?'yes':'no');
  add('Keep screen on','wakeLock'in navigator?'yes':'no');
  add('Voice typing',(window.SpeechRecognition||window.webkitSpeechRecognition)?'yes':'no');
- if(typeof WV_API!=='undefined'&&!(typeof NATIVE!=='undefined'&&NATIVE))add('Private voice (browser)',await wvCheck());
+ if(typeof WV_API!=='undefined'&&!(typeof NATIVE!=='undefined'&&NATIVE))add('Private voice (browser)',await wvCheck()+(WV.log?' · '+WV.log.join(' '):''));
  add('Lock-screen controls','mediaSession'in navigator?'yes':'no');
  add('Page',(location.hash||'#home')+(typeof tab!=='undefined'?' · tab '+tab:''));
  if(performance.memory)add('Memory',(performance.memory.usedJSHeapSize/1048576).toFixed(0)+' MB');
