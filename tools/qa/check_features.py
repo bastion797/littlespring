@@ -1850,6 +1850,38 @@ def coaches(R, browser, base):
     ctx.close()
 
 
+def pc_voice(R, browser, base):
+    """Fixed bug: private voice never worked in a browser, because the app never asked the browser for it (15.46). The browser's speech engine is faked."""
+    R.sec('Private voice on a computer (PC)')
+    FAKE = """window.SV={st:'downloadable',ok:true,made:[]};window.webkitSpeechRecognition=window.SpeechRecognition=class{
+      static async available(o){SV.asked=o;return SV.st} static async install(o){SV.inst=o;await new Promise(r=>setTimeout(r,300));if(SV.ok)SV.st='available';return SV.ok}
+      get processLocally(){return !!this._l} set processLocally(v){this._l=v}
+      start(){SV.made.push({local:!!this._l,lang:this.lang});setTimeout(()=>{this.onresult&&this.onresult({results:[[{transcript:'two eggs and toast'}]]});this.onend&&this.onend()},100)} stop(){this.onend&&this.onend()} abort(){}}"""
+    ctx, pg, errs = open_app(browser, 'pc', base, init=FAKE)
+    ev = pg.evaluate
+    ev("window.TT=[];{const _t=toast;toast=function(m){TT.push(String(m));return _t.apply(this,arguments)}}")
+    ev("qaOpen('voice');document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(900)
+    R.check('the first tap gets the one-time download and says so', ev("SV.inst&&SV.inst.processLocally===true&&TT.some(x=>x.includes('one-time download'))&&TT.some(x=>x.includes('Private voice is ready'))&&!SV.made.length"), ev('TT'))
+    R.check('the mic button goes back to Tap to talk meanwhile', ev("!!document.querySelector('#qabox [data-q=listen]')"))
+    ev("document.querySelector('#qabox [data-q=listen]').click()"); pg.wait_for_timeout(1500)
+    R.check('the next tap listens on the computer only and finds the foods', ev("SV.made.length===1&&SV.made[0].local&&!!qaFood&&qaFood.items.length>=2"), ev('SV.made'))
+    ev("qaClose();SV.st='unavailable';TT.length=0;listen(()=>{},()=>{window.ENDED=1})"); pg.wait_for_timeout(200)
+    R.check('a browser without it says to use Chrome, and nothing is recorded', ev("ENDED===1&&SV.made.length===1&&TT.some(x=>x.includes('newest Chrome'))"), ev('TT'))
+    ev("st.settings.voiceCloud=true;listen(()=>{},()=>{})"); pg.wait_for_timeout(300)
+    R.check('online voice is used only when it is switched on', ev("SV.made.length===2&&!SV.made[1].local"), ev('SV.made'))
+    ev("st.settings.voiceCloud=false;SV.st='downloadable';SV.ok=false;TT.length=0;listen(()=>{},()=>{})"); pg.wait_for_timeout(700)
+    R.check('a failed download says so and never goes online', ev("SV.made.length===2&&TT.some(x=>x.includes('couldn’t be downloaded'))"), ev('TT'))
+    ev("SV.n=0;const a=SpeechRecognition.available;SpeechRecognition.available=o=>{SV.n++;return a(o)};wvTries(1);wvTries(1)"); ev("wvCheck()")
+    R.check('a browser that crashed twice when asked is not asked again', ev("SV.n===0&&WV.st==='unavailable'"), ev('SV.n'))
+    ev("wvTries(0);SV.ok=true;const d=document.createElement('div');d.id='pvt';d.innerHTML=lookHTML();document.querySelector('#view').prepend(d)"); pg.wait_for_timeout(300)
+    R.check('Settings offers to set it up', ev("!!document.querySelector('#wvstat [data-wvset]')"))
+    pg.locator('#wvstat').screenshot(path=str(OUT / 'pc-voice.png')) if 'OUT' in globals() else None
+    ev("document.querySelector('[data-wvset]').click()"); pg.wait_for_timeout(700)
+    R.check('and then shows it is ready', 'is ready' in ev("document.getElementById('wvstat').textContent"))
+    R.check('no errors', not errs, errs)
+    ctx.close()
+
+
 def quicklog(R, browser, base):
     """12.85: Log anything by voice, quick workout and meditation, and the quick-log screen for the Sprig widget."""
     R.sec('Quick log and Log anything (phone)')

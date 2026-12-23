@@ -99,6 +99,8 @@ def open_app(browser, kind='phone', base='http://localhost:8765/', seed=True, in
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     pg.on('dialog', lambda d: d.accept())
     pg.add_init_script("window.__vib=0;navigator.vibrate=()=>{__vib++;return true};sessionStorage.setItem('ls_splash','1');sessionStorage.setItem('ls_song','1')")
+    # the small test browser crashes when asked about on-device speech (real Chrome doesn't), so it goes without here
+    pg.add_init_script("try{delete webkitSpeechRecognition.available}catch(e){}")
     if init:
         pg.add_init_script(init)
     pg.goto(base)

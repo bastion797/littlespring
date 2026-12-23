@@ -2554,7 +2554,7 @@ function lookHTML(){const t=st.settings.theme||'auto';return `<div class="card">
  ${typeof cheerSetHTML==='function'?cheerSetHTML():''}
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="lessmo" ${st.settings.lessMo?'checked':''} style="width:22px;min-height:22px"><span>Less motion (calmer animations)</span></label>
  <div class="lab" style="margin-top:14px">Voice</div><p class="lab" style="margin:2px 0 6px">${typeof NATIVE!=='undefined'&&NATIVE?'Voice turns into text right on your phone when it can, so nothing you say leaves it. Littlespring never records or saves audio, only the foods you add.':'Littlespring never records or saves audio, only the foods you add. Online voice in a browser is processed by the browser maker (Google for Chrome).'}</p>
- ${typeof NATIVE!=='undefined'&&NATIVE?`<p class="lab" id="vstat" style="margin:0 0 6px">${vStat()}</p>`:''}<label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="vcloud" ${st.settings.voiceCloud?'checked':''} style="width:22px;min-height:22px"><span>If private voice isn’t available, use Google’s online voice (your audio goes to Google)</span></label>
+ ${typeof NATIVE!=='undefined'&&NATIVE?`<p class="lab" id="vstat" style="margin:0 0 6px">${vStat()}</p>`:typeof IOS!=='undefined'&&IOS?'':(wvCheck(),`<p class="lab" id="wvstat" style="margin:0 0 6px">${wvStatHTML()}</p>`)}<label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="vcloud" ${st.settings.voiceCloud?'checked':''} style="width:22px;min-height:22px"><span>If private voice isn’t available, use Google’s online voice (your audio goes to Google)</span></label>
  <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="micon" ${st.settings.noMic?'':'checked'} style="width:22px;min-height:22px"><span>Show a 🎤 button for voice typing</span></label>
  <button class="ghost" data-act="homeedit" style="margin-top:8px">Customize Home cards</button></div>`}
 
@@ -2572,8 +2572,40 @@ function vStat(){if(VINFO===null){VINFO=false;nat('LSExtras','speechInfo').then(
  if(!VINFO)return'Checking voice on this phone…';if(VINFO.old)return'⚠️ This app version still uses Google’s online voice. Install the latest update (Me → Settings → About → Check for updates) for private voice.';
  return VINFO.onDevice?'🔒 Private voice is available on this phone'+(VINFO.mic?'.':'. It will ask for the microphone the first time.'):'Private voice isn’t available on this phone yet. Android needs an on-device speech model: Settings → General management → Language → Speech recognition → download “English (US)”, or turn on the switch below.'}
 var VERR={1:'Voice timed out. Try again.',2:'Voice needs a connection right now.',3:'Couldn’t use the microphone.',5:'Voice input stopped.',6:'Didn’t hear anything. Try again.',7:'Didn’t catch that. Try again.',8:'Voice is busy. Try again in a moment.',9:'Allow the microphone to use voice.'};
-// Newer Chrome can turn speech into text on the computer itself; use that when it's ready.
+// Newer Chrome on a computer can turn speech into text on the computer itself (SpeechRecognition with processLocally).
+// Each language needs a one-time download, which a browser only allows right after a tap. webLocal is true once it's ready.
 var webLocal=false;
+var WV={lang:'',st:'',p:null,c:null};
+var WV_PC=!/Android|iP(hone|ad|od)|Mobi/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var WV_API=!!(WV_PC&&SR&&typeof SR.available==='function'&&typeof SR.install==='function'&&'processLocally' in SR.prototype);
+var WV_NO='Private voice doesn’t work in this browser. Use the newest Chrome on your computer, or type it instead.';
+var wvLang=()=>(typeof speechLang==='function'&&speechLang())||navigator.language||'en-US';
+// Some lesser-known browsers close the page when asked about this. Count each ask before it and clear it after, so after two crashes this browser version isn't asked again.
+var wvTries=n=>{try{const k='ls_wvtry',u=navigator.userAgent;if(n===0){localStorage.removeItem(k);return 0}const x=JSON.parse(localStorage.getItem(k)||'null'),c=x&&x.u===u?x.n:0;if(n)localStorage.setItem(k,JSON.stringify({u,n:c+1}));return c}catch(e){return 0}};
+// what the browser says about the app's language: available, downloadable, downloading or unavailable
+function wvCheck(){return WV.c||(WV.c=wvAsk().finally(()=>{WV.c=null}))}
+async function wvAsk(){const l=wvLang();let best='unavailable',lang=l;
+ if(WV_API&&wvTries()<2){wvTries(1);for(const c of ({'es-419':['es-419','es-US','es-ES'],'zh-CN':['zh-CN','cmn-Hans-CN']})[l]||[l]){let r;try{r=await SR.available({langs:[c],processLocally:true})}catch(e){r='unavailable'}
+  if(r==='available'){best=r;lang=c;break}if(best==='unavailable'&&r!=='unavailable'){best=r;lang=c}}
+  wvTries(0)}
+ WV.lang=lang;WV.st=best;webLocal=best==='available';wvShow();return best}
+// Get the download. Call it straight from a tap.
+function wvInstall(){if(WV.p){toast('Private voice is downloading. You can keep using the app.');return WV.p}toast('Getting private voice ready. This is a one-time download and can take a minute.');
+ WV.p=SR.install({langs:[WV.lang],processLocally:true}).catch(e=>e&&e.name==='NotAllowedError'?'tap':false).then(async r=>{WV.p=null;const s=await wvCheck();
+  toast(r==='tap'?'Tap the 🎤 once more to set up private voice.':r&&s==='available'?'🔒 Private voice is ready. Tap the 🎤 and talk.':'Private voice couldn’t be downloaded. Check your connection and try again.')});
+ wvShow();return WV.p}
+function wvStat(){if(WV.p||WV.st==='downloading')return'Private voice is downloading. You can keep using the app.';
+ return({available:'🔒 Private voice is ready. Nothing you say leaves this device.',downloadable:'Private voice needs a one-time download. After that, nothing you say leaves this device.',unavailable:'Private voice isn’t available in this browser. On a computer, use the newest Chrome.'})[WV.st]||'Checking private voice…'}
+function wvStatHTML(){return`<span>${wvStat()}</span>${WV.st==='downloadable'&&!WV.p?'<br><button type="button" data-wvset style="margin-top:6px">Set up private voice</button>':''}`}
+function wvShow(){const e=document.getElementById('wvstat');if(e)e.innerHTML=wvStatHTML()}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-wvset]'))wvInstall()});
+// Listen on this computer. Falls back to online voice only if that switch is on.
+function wvListen(onText,onEnd){let rec=null,stopped=false,ended=false;const fin=g=>{if(ended)return;ended=true;onEnd&&onEnd(g)};
+ (async()=>{const s=await wvCheck();if(stopped)return;if(s==='available'){rec=srStart(true,onText,fin);return}
+  if(s!=='unavailable')wvInstall();
+  if(st.settings.voiceCloud===true){rec=srStart(false,onText,fin);return}
+  if(s==='unavailable')toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');fin(false)})().catch(()=>fin(false));
+ return{stop(){stopped=true;if(rec)rec.stop();else fin(false)}}}
 function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=false;const fin=g=>{if(done)return;done=true;onEnd&&onEnd(g)};
   nat('LSExtras','speech',{prompt:typeof t==='function'?t('Say what you ate'):'Say what you ate',lang:typeof speechLang==='function'?speechLang():'',strict:st.settings.voiceCloud!==true}).then(r=>{r=r||{};const t=(r.text||'').trim();
    if(r.blocked){toast(r.downloading?'Your phone is downloading its private speech model. Try again in a minute.':'Private voice isn’t available on this phone. Type it instead, or allow Google’s voice in Me → Settings → Appearance and layout.');fin(false);return}
@@ -2581,10 +2613,16 @@ function listen(onText,onEnd){if(typeof NATIVE!=='undefined'&&NATIVE){let done=f
    else toast(VERR[r.error]||'Didn’t catch that. Try again.');fin(!!t)})
   .catch(e=>{const m=String(e&&e.message||e);toast(/not implemented|unimplemented/i.test(m)?'Update the app to use voice (Me → Settings → About → Check for updates). For now, use the mic on your keyboard.':/mic-denied/.test(m)?'Allow the microphone to use voice. Nothing is recorded or saved.':'Voice input isn’t available on this phone. Type it instead.');fin(false)});
   return{stop(){nat('LSExtras','speechStop').catch(()=>{})}}}
- if(SR&&!webLocal&&st.settings.voiceCloud!==true){toast('Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');onEnd&&onEnd();return null}
- if(!SR){toast('Voice input isn’t supported in this browser. Use the mic on your keyboard instead.');onEnd&&onEnd();return null}
- const r=new SR();r.lang=(typeof speechLang==='function'&&speechLang())||navigator.language||'en-US';if(webLocal)try{r.processLocally=true}catch(e){}r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
- r.onresult=e=>{got=true;onText(Array.from(e.results).map(x=>x[0].transcript).join(' ').trim())};r.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='no-speech'?'Didn’t catch that. Try again.':'Voice input stopped')};let ended=false;const end=()=>{if(ended)return;ended=true;clearTimeout(wd);onEnd&&onEnd(got)};const wd=setTimeout(()=>{try{r.abort()}catch(e){}end()},15000);r.onend=end;try{r.start()}catch(e){end()}return r}
+ if(!SR){toast(WV_PC?WV_NO:'Voice input isn’t supported in this browser. Use the mic on your keyboard instead.');onEnd&&onEnd();return null}
+ if(WV_API)return wvListen(onText,onEnd);
+ if(st.settings.voiceCloud!==true){toast(WV_PC?WV_NO:'Private voice isn’t available in this browser, so voice is off. Type it instead, or allow online voice in Me → Settings → Appearance and layout.');onEnd&&onEnd();return null}
+ return srStart(false,onText,onEnd)}
+// local=true never uses the internet: the browser reports an error instead of sending the audio anywhere
+function srStart(local,onText,onEnd){const r=new SR();r.lang=local?WV.lang:wvLang();if(local)r.processLocally=true;r.interimResults=false;r.maxAlternatives=1;r.continuous=false;let got=false;
+ r.onresult=e=>{got=true;onText(Array.from(e.results).map(x=>x[0].transcript).join(' ').trim())};r.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice input':e.error==='no-speech'?'Didn’t catch that. Try again.':e.error==='audio-capture'?'Couldn’t use the microphone.':'Voice input stopped')};let ended=false,wd=0;const end=()=>{if(ended)return;ended=true;clearTimeout(wd);onEnd&&onEnd(got)};
+ const cut=()=>{try{r.abort()}catch(e){}end()};
+ // time's up: private voice first gets a moment to turn what it already heard into text
+ wd=setTimeout(()=>{if(!local)return cut();try{r.stop()}catch(e){}wd=setTimeout(cut,4000)},local?30000:15000);r.onend=end;try{r.start()}catch(e){end()}return r}
 var micEl=null,micTarget=null,micRec=null;
 function micSetup(){micEl=document.createElement('button');micEl.id='micfab';micEl.type='button';micEl.innerHTML=MICI;micEl.setAttribute('aria-label','Voice typing');micEl.hidden=true;document.body.appendChild(micEl);
  micEl.addEventListener('pointerdown',e=>e.preventDefault());
@@ -5607,6 +5645,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.46','2026-12-23','Private voice on your computer',['Private voice now works on a computer, in Chrome or the app installed from Chrome. The first time you tap the 🎤, Chrome downloads what it needs. After that, what you say is turned into text on your computer and never leaves it.','Me › Settings › Appearance and layout shows whether private voice is ready, and lets you set it up. If your browser can’t do it, the app tells you so.']],
  ['15.45','2026-12-23','Cook days, made clearer',['Cook days has a new week graphic: each bar shows how long a meal lasts, from the day you cook it to the last day you eat it.','Tap a cook day to see how much to make, how many meals you get and when the last one is. The recipe opens with the bigger amounts already set, from the meal plan too.','Leftovers planned after a different meal are now counted in how much to cook, and “Log 1 serving” always logs exactly one.']],
  ['15.44','2026-12-22','Fresh, frozen or canned, and swaps',['Every recipe now says whether to buy fresh, frozen or canned, where it makes a difference for that dish.','Can’t find something? Under each recipe’s ingredients, tap it to see what to use instead of each ingredient.']],
  ['15.43','2026-12-22','Ambient music plays again on phones',['Ambient music could be on but silent after you paused sleep sounds or opened the app from the phone’s media controls. It now plays whenever it’s on and you’re using the app.','If you paused the music from the notification or lock screen, its switch in the app shows off. One tap plays it again.']],
@@ -6642,7 +6681,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.45',APP_NOTE='Cook days, made clearer';
+var APP_VER='15.46',APP_NOTE='Private voice on your computer';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

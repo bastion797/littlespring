@@ -21,6 +21,7 @@ def run(R, browser, base, pages=None):
     for scheme in ('light', 'dark'):
         ctx = browser.new_context(**PHONE, bypass_csp=True, color_scheme=scheme)
         pg = ctx.new_page(); pg.on('dialog', lambda d: d.accept())
+        pg.add_init_script("try{delete webkitSpeechRecognition.available}catch(e){}")   # see lib.open_app
         pg.goto(base); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(1200)
         pg.evaluate("document.getElementById('splash')&&document.getElementById('splash').remove()"); pg.evaluate(SEED); clean(pg)
         pg.evaluate(js)
