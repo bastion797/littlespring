@@ -2281,8 +2281,10 @@ def coach_walk(R, browser, base):
     show(pg, "go('food')", 800)
     R.check('Eating out is part of Add food, not its own card', ev("(()=>{const o=document.getElementById('outdet');return !!o&&!o.classList.contains('card')&&!!o.closest('.card')&&!!o.closest('.card').querySelector('#fdq')})()"))
     ev("document.querySelector('[data-act=wadd][data-n=\"1\"]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(400)
-    t0 = ev("document.querySelector('[data-act=wadd][data-n=\"1\"]').getBoundingClientRect().top")
+    # measure at the tap itself: if a pop-up covers the button for a moment, Playwright scrolls the page on its own before it taps
+    ev("addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act=wadd]');if(b)window.__tapTop=b.getBoundingClientRect().top},true)")
     pg.click('[data-act=wadd][data-n="1"]'); pg.wait_for_timeout(700)
+    t0 = ev("window.__tapTop??-999")
     t1 = ev("document.querySelector('[data-act=wadd][data-n=\"1\"]').getBoundingClientRect().top")
     R.check('tapping +1 glass leaves the button where it was', abs(t1 - t0) <= 3, [t0, t1])
     R.check('…and the page doesn’t flash: the fade-in only plays when you arrive on a page', ev("document.documentElement.classList.contains('rr')&&getComputedStyle(document.querySelector('#view>*')).animationName==='none'"))
