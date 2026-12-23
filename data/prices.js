@@ -46,5 +46,6 @@ window.THRIVE_PRICES=[
 ['sriracha',.1,'tbsp'],['hot sauce',.05,'tbsp'],['mayo',.1,'tbsp'],['mustard',.08,'tbsp'],['vinaigrette',.15,'tbsp'],['vinegar',.06,'tbsp'],
 ['curry paste',.4,'tbsp'],['cornstarch',.05,'tbsp'],['baking powder',.05,'tbsp'],['vanilla',.4,'tbsp'],
 ['salt',.02,'tbsp'],['pepper',.1,'tbsp'],['seasoning',.25,'tbsp'],['spice',.25,'tbsp'],['powder',.2,'tbsp'],['paprika',.2,'tbsp'],['cumin',.2,'tbsp'],
-['oregano',.2,'tbsp'],['thyme',.2,'tbsp'],['turmeric',.2,'tbsp'],['cinnamon',.15,'tbsp'],['coriander',.2,'tbsp'],['flakes',.15,'tbsp'],['garlic powder',.2,'tbsp'],['chili powder',.2,'tbsp'],['curry powder',.25,'tbsp'],['tofu',2.5,'can']
+['oregano',.2,'tbsp'],['thyme',.2,'tbsp'],['turmeric',.2,'tbsp'],['cinnamon',.15,'tbsp'],['coriander',.2,'tbsp'],['flakes',.15,'tbsp'],['garlic powder',.2,'tbsp'],['chili powder',.2,'tbsp'],['curry powder',.25,'tbsp'],['tofu',2.5,'can'],
+['white rice',.4,'cup'],['macaroni',.12,'oz'],['tomato sauce',1.1,'can'],['all-purpose flour',.15,'cup'],['ketchup',.1,'tbsp'],['worcestershire',.15,'tbsp'],['brown sugar',.05,'tbsp'],['bok choy',2.5,'lb',{w:.35}]
 ];

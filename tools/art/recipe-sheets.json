@@ -3523,6 +3523,43 @@
      ]
     }
    ]
+  },
+  {
+   "file": "recipes-58.png",
+   "meal": "n",
+   "added": "2026-12-23",
+   "cells": [
+    {
+     "pic": "egyptian-koshari",
+     "ids": [
+      "egyptian-koshari"
+     ]
+    },
+    {
+     "pic": "okonomiyaki-shrimp",
+     "ids": [
+      "okonomiyaki-shrimp"
+     ]
+    },
+    {
+     "pic": "patatas-bravas",
+     "ids": [
+      "patatas-bravas"
+     ]
+    },
+    {
+     "pic": "ropa-vieja",
+     "ids": [
+      "ropa-vieja"
+     ]
+    },
+    {
+     "pic": "filipino-chicken-adobo",
+     "ids": [
+      "filipino-chicken-adobo"
+     ]
+    }
+   ]
   }
  ]
 }
