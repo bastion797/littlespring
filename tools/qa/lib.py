@@ -119,7 +119,10 @@ def open_app(browser, kind='phone', base='http://localhost:8765/', seed=True, in
 
 
 def clean(pg):
-    """Remove celebrations and pop-ups that a test didn't ask for."""
+    """Remove celebrations and pop-ups that a test didn't ask for.
+    Home opens the level-up screen 0.4 s after it draws, so also mark the current level as already celebrated: otherwise
+    it can appear just after this and cover the button a test taps next."""
+    pg.evaluate("try{const l=progress().level;if(l>(+st.settings.growLv||0))st.settings.growLv=l}catch(e){}")
     pg.evaluate("""document.querySelectorAll('.bcel,.lvup,#recap,#plates').forEach(e=>e.remove());['qa','modal','uxsearch','uxkeys','uxpick','scan'].forEach(id=>{const o=document.getElementById(id);if(o)o.hidden=true});document.body.classList.remove('qaopen');try{gsClear()}catch(e){}""")
 
 

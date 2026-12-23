@@ -228,6 +228,13 @@ def phone(R, browser, base, quick=False):
     R.check('move breaks every 15 min on weekdays', r['move'] >= 150, r)
     R.check('stays under Android’s alarm limit', r['n'] <= 400, r)
 
+    R.sec('Level up (phone)')
+    show(pg, "go('home')"); pg.wait_for_timeout(500)
+    ev("st.settings.growLv=progress().level-1;render()"); pg.wait_for_timeout(900)
+    R.check('reaching a new level shows the level-up screen', ev("!!document.querySelector('.lvup.on')"))
+    if pg.locator('.lvup.on').count(): pg.click('.lvup.on button.pri'); pg.wait_for_timeout(500)
+    R.check('“Let’s go!” closes it, and it doesn’t come back', ev("(()=>{growCheck();return !document.querySelector('.lvup')})()"))
+
     R.sec('Easier to use (phone)')
     show(pg, "go('food')"); ev('scrollTo(0,700)'); pg.wait_for_timeout(250)
     pg.click('nav.tabs a[data-t=home]'); pg.wait_for_timeout(350); pg.click('nav.tabs a[data-t=eat]'); pg.wait_for_timeout(500)
