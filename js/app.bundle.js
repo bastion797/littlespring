@@ -5196,7 +5196,7 @@ var HELP=[
   ['Customize Home','Press and hold any card on Home, then drag it where you want it. Home → Customize Home, at the bottom, chooses which cards show.',{p:'home',sel:'[data-act=homeedit]',say:'Press and hold any card on Home for a moment, then drag it where you want it. Tap <b>Customize Home</b> to choose which cards show.'}],
   ['Units (lb/kg, °F/°C)','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Switch between Imperial and Metric in the calculator, and pick °F or °C for temperature.'}],
   ['Is my data encrypted?','Me → Settings → Your data.',{p:'me',sel:'text:Your data',say:'In the Android app, everything Littlespring saves on your phone is encrypted with a key kept in the phone’s secure hardware. Sync and backups are encrypted with your passphrase, and medical records with their own passcode.'}],
-  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, the music button in the top bar on a computer, or tap Dewey.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode. <b>Background play</b> keeps the music going when you switch tabs or leave the app; untick it to stop that.'}],
+  ['Ambient music','Me → Settings → Appearance and layout → Big screens and music, the music button in the top bar on a computer, or tap Dewey.',{p:'me',sel:'#bigset',say:'Tick <b>Ambient music</b> for soft music and nature sounds that change with the season and time of day. It pauses for meditation, sleep sounds and night mode. Set the volume here or in Dewey’s menu. <b>Background play</b> keeps the music going when you switch tabs or leave the app; untick it to stop that.'}],
   ['Big screens: Today panel and side scene','Open Littlespring in a wide window on a computer.',{p:'me',sel:'#bigset',say:'On a wide window, Today at a glance sits on the right, and a painted scene for the area you’re in fills the left.'}],
   ['Compact layout on big screens','Me → Settings → Appearance and layout → Big screens and music.',{p:'me',sel:'#bigset',say:'<b>Compact layout</b> shows Today as tiles and keeps forms and big buttons to a comfortable width. Untick it for the roomier layout.'}],
   ['What only the Android app can do','Help → the top card (on the web, PC, Mac, Linux or iPhone).',{p:'help',sel:'#platcard,.helphead',say:'On a computer or iPhone, Littlespring runs as a web app. This card lists the few things only the Android app can do, like the smart alarm, widgets and step counting.'}],
@@ -5667,6 +5667,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.49','2026-12-23','Music volume in Dewey’s menu',['Tap Dewey to change how loud the ambient music is. The new volume slider sits right under the music switch, on phones and computers.','You hear the change as you slide, here and in Settings. If the music is off, moving the slider turns it on.']],
  ['15.48','2026-12-23','Private voice catches your words',['On a computer, private voice now shows your words as you say them and keeps them, even when Chrome stops early.','If no words come through, the app says whether it heard any sound, so you know if it’s the microphone.']],
  ['15.47','2026-12-23','Private voice on your computer',['Private voice now works on a computer, in Chrome or the app installed from Chrome. The first time you tap the 🎤, Chrome downloads what it needs. After that, what you say is turned into text on your computer and never leaves it.','Me › Settings › Appearance and layout shows whether private voice is ready, and lets you set it up. If your browser can’t do it, the app tells you so.']],
  ['15.46','2026-12-23','Tidier recipe pages',['Every part of a recipe now folds with a tap: nutrition facts, ingredients, fresh or frozen, swaps, prep, steps and planning.','Ingredients and steps start open and the rest starts folded. The app remembers what you open or close for the next recipe.','Fixed: setting up sync could clear the passphrase you were typing, and a shared recipe could list ingredient swaps as prep steps.']],
@@ -6705,7 +6706,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.48',APP_NOTE='Private voice catches your words';
+var APP_VER='15.49',APP_NOTE='Music volume in Dewey’s menu';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -13482,7 +13483,10 @@ function ambStart(){if(AMB.started)return;const c=typeof mctx==='function'?mctx(
  const len=Math.floor(c.sampleRate*3.2),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
  const rv=c.createConvolver();rv.buffer=ir;AMB.wet=c.createGain();AMB.wet.gain.value=.55;AMB.dry=c.createGain();AMB.dry.gain.value=.45;rv.connect(AMB.wet);AMB.wet.connect(AMB.master);AMB.dry.connect(AMB.master);AMB.rv=rv;
  AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();ambBedSet();ambFade(true)}
-function ambFade(up){if(!AMB.master)return;const c=AMB.ctx,g=AMB.master.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(up?ambVol()*.6:0,c.currentTime+(up?4:1.5))}
+function ambFade(up,quick){if(!AMB.master)return;const c=AMB.ctx,g=AMB.master.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(up?ambVol()*.6:0,c.currentTime+(quick?.15:up?4:1.5))}
+// a volume slider moved: heard right away, and both sliders (Settings and Dewey's menu) agree
+function ambVolSet(v,from){st.settings.ambVol=Math.max(0,Math.min(100,+v||0))/100;save();if(AMB.on&&!AMB.paused)ambFade(true,true);
+ document.querySelectorAll('[data-act=ambvol]').forEach(r=>{if(r!==from)r.value=Math.round(ambVol()*100)})}
 function ambVoice(freq,t0,dur,peak,wave,bright,wet){const c=AMB.ctx,o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
  o.type=wave;o2.type='sine';o.frequency.value=freq;o2.frequency.value=freq;o2.detune.value=7;f.type='lowpass';f.frequency.value=bright;
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(peak,t0+Math.min(dur*.4,3));g.gain.linearRampToValueAtTime(peak*.7,t0+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
@@ -13523,15 +13527,18 @@ function ambBtn(){if(document.getElementById('ambbtn'))return;const h=document.q
  const b=document.createElement('button');b.id='ambbtn';b.className='ambbtn';b.type='button';b.setAttribute('aria-label','Ambient music');b.innerHTML=AMBI;b.addEventListener('click',()=>ambOn(!ambShown()));
  s&&s.parentNode?s.parentNode.insertBefore(b,s):h.appendChild(b);ambBtnSync()}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{ambBtn()}catch(e){}return r}}
-// the same switch in Dewey's menu (and the + menu), on phones too
+// the same switch, and the volume, in Dewey's menu (and the + menu), on phones too
 {const _q=qaRender;qaRender=function(){const r=_q.apply(this,arguments);try{if(qaMode==='menu'&&!(typeof qlOnly!=='undefined'&&qlOnly)&&!document.getElementById('ambqa')){const g=document.querySelector('#qabox .qagrid');
- if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!ambShown()));ambBtnSync()}}}catch(e){}return r}}
+ if(g){g.insertAdjacentHTML('afterend',`<button type="button" id="ambqa" class="ambqa" role="switch">${AMBI}<span>Ambient music</span><i class="ambsw" aria-hidden="true"></i></button>
+ <label class="ambqv"><span>Volume</span><input type="range" id="ambqv" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume"></label>`);document.getElementById('ambqa').addEventListener('click',()=>ambOn(!ambShown()));
+  // moving the slider while the music is off starts it, so you hear what you're setting
+  document.getElementById('ambqv').addEventListener('input',e=>{ambVolSet(e.target.value,e.target);if(!ambShown()&&ambVol()>0)ambOn(true)});ambBtnSync()}}}catch(e){}return r}}
 function ambSetHTML(){return`<label class="row" style="gap:8px;margin-top:10px;flex-wrap:nowrap"><input type="checkbox" data-act="ambset" ${st.settings.amb===true&&!AMB.user?'checked':''} style="width:22px;min-height:22px"><span><b>Ambient music</b><br><span class="lab">Soft music and nature sounds that change with the season and time of day. The same on every tab.</span></span></label>
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span class="lab" style="min-width:4.5em">Volume</span><input type="range" min="0" max="100" step="5" value="${Math.round(ambVol()*100)}" data-act="ambvol" aria-label="Ambient music volume" style="flex:1"></label>${ambCanBg()?`
  <label class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><input type="checkbox" data-act="ambbgset" ${st.settings.ambBg!==false?'checked':''} style="width:22px;min-height:22px"><span><b>Background play</b><br><span class="lab">Music keeps playing when you switch tabs or leave the app. On Android, pause it from the notification or lock screen.</span></span></label>`:iosNote(IOS_SND)}`}
 {const _l=layoutHTML;layoutHTML=function(){return`<div class="card" id="bigset"><b>Big screens and music</b>${typeof compactSetHTML==='function'?compactSetHTML():''}${ambSetHTML()}</div>`+_l.apply(this,arguments)}}
 V0.addEventListener('change',e=>{const t2=e.target;if(t2.matches('[data-act=ambset]'))ambOn(t2.checked);else if(t2.matches('[data-act=ambbgset]')){st.settings.ambBg=t2.checked;save()}});
-V0.addEventListener('input',e=>{const t2=e.target;if(!t2.matches('[data-act=ambvol]'))return;st.settings.ambVol=(+t2.value||0)/100;save();if(AMB.on&&!AMB.paused)ambFade(true)});
+V0.addEventListener('input',e=>{const t2=e.target;if(t2.matches('[data-act=ambvol]'))ambVolSet(t2.value,t2)});
 
 ;
 

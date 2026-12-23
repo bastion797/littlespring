@@ -1641,6 +1641,7 @@ html.rr #view>.wrap,html.rr #view>.hero,html.rr #view circle,html.rr #view .fade
 .ambbtn[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.18)}
 @media (min-width:1000px){.ambbtn{display:inline-flex}}
 .ambqa{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:8px 14px;text-align:left}
+.ambqv{display:flex;align-items:center;gap:12px;min-height:48px;padding:2px 14px}.ambqv input{accent-color:var(--acc);flex:1;min-width:0;min-height:44px;margin:0;touch-action:pan-y}
 .ambqa span{flex:1;min-width:0}.ambqa svg{flex:none}
 .ambsw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--ink) 45%,var(--bg));transition:background .2s}
 .ambsw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
