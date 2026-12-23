@@ -883,6 +883,19 @@
             "privacy": "none: saves only the on/off switch (settings.sbShare), part of Settings in Privacy; the shared note lives outside your data and is removed when the switch goes off",
             "feeds": "none: sends a few daily facts out to the Storybound app and feeds nothing inside Littlespring",
             "art": "reuses: the link emoji"
+        },
+        {
+            "name": "Cook days: week graphic, batches and bigger-batch recipes",
+            "files": [
+                "js/cookdays.js"
+            ],
+            "help": [
+                "Cook days and meal prep"
+            ],
+            "badges": "none: planning, not a health activity",
+            "privacy": "none: worked out from the meal plan, nothing new is saved",
+            "feeds": "none: a view of the meal plan",
+            "art": "reuses: cook, leftovers and snowflake emoji art"
         }
     ],
     "base": [

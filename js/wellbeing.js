@@ -233,7 +233,7 @@ function autoFill(){const FS=fillSet(),ws=mealWeek,kt=pfOn('cal')?((st.settings.
    const c=pick(s,d,aim,room,pa,ca,fa);if(!c)return;place(Pd,s,c,0);if(kt)left-=c.kc;sub({p:c.r.p,c:c.r.c,f:c.r.f,sv:c.sv})});
   if(snack&&(!kt||left>=150)){const c=pick('s',d,kt?Math.min(left,450):null,kt?left:null,pl!=null?Math.max(0,pl):null,null,null);if(c){Pd.s={r:c.r.id,s:c.sv};n++}}});
  return n}
-function weekStats(ws){const keys=new Set();let cooks=0,lo=0;weekDays(ws).forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(!r)return;x.lo?lo++:cooks++;r.keys.forEach(k=>keys.add(k))}));
+function weekStats(ws){const keys=new Set();let cooks=0,lo=0;cdBatches(ws).forEach(b=>{cooks++;lo+=b.eat.length-1;b.r.keys.forEach(k=>keys.add(k))});
  const cost=planGroceries(ws).map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).filter(i=>!inPantry(i.n)).reduce((a,i)=>a+ingCost(i),0);return{cooks,lo,keys:[...keys].filter(k=>!inPantry(k)).length,cost}}
 function mealsTodayHTML(){const Pd=st.mealPlan[today()]||{},has=MEALS.some(([s])=>Pd[s]&&recipeById(Pd[s].r));
  if(!has)return `<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><img src="img/art/sprig-carrot.webp" alt="" class="sprig bob" style="width:52px"><span style="flex:1 1 170px;min-width:0"><b>Today’s meals</b><br><span class="lab">Plan your meals and build your grocery list.</span></span><a class="btn" href="#meals" style="margin:0;white-space:nowrap">Plan meals</a></div>`;
@@ -267,14 +267,13 @@ V0.addEventListener('click',async ev=>{
  if(a==='mdel'){const U=snap();setEaten(b.dataset.d,b.dataset.s,false);delete st.mealPlan[b.dataset.d][b.dataset.s];save();render();U('Meal removed');return}
  if(a==='rnope'){const N=[...nopes()],id=b.dataset.id,i=N.indexOf(id);i>=0?N.splice(i,1):N.push(id);st.settings.nope=N;if(i<0)st.settings.favs=favs().filter(x=>x!==id);save();render();toast(i>=0?'Back in the rotation':'Got it. Fill empty meals won’t plan this one');return}
  if(a==='rfav'){const F=[...favs()],id=b.dataset.id,i=F.indexOf(id);i>=0?F.splice(i,1):F.push(id);st.settings.favs=F;if(i<0)st.settings.nope=nopes().filter(x=>x!==id);save();render();toast(i>=0?'Removed from favorites':'Added to favorites. Fill empty meals will pick it more often');return}
- if(a==='mopensv'){mealRecipe=b.dataset.id;recServ=+b.dataset.sv||null;render();scrollTo(0,0);return}
  if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
  if(a==='mback'){mealRecipe=null;recServ=null;render();return}
  if(a==='rfil'){recFilter=b.dataset.f;render();return}
  if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
  if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
   if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;const U=snap();setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();U('Added to your meal plan');return}
- if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=Math.max(.25,Math.round(((recServ??r.serv)/r.serv)*4)/4||1),N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
+ if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
  if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
  if(a==='rnew'){recEdit={};render();return}
  if(a==='rcancel'){recEdit=null;render();return}

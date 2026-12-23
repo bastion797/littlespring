@@ -1154,20 +1154,10 @@ function vPlanMeals(){if(mealPick)return vPicker();const ws=mealWeek,kt=st.setti
  ${kt?'':`<p class="lab" style="margin:0 0 6px">Set a calorie target with the calculator in Body → Food and each day will show how it compares.</p>`}
  ${(()=>{const C=weekDays(ws).map(d=>{const Pd=st.mealPlan[d]||{},T=dayTotals(d),isT=d===today(),past=d<today();return `<div class="card"${isT?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${isT?'Today':fmtD(d)}</h3><span class="lab">${T.k?T.k.toLocaleString()+(kt?' / '+(+kt+dayBonus(d)).toLocaleString():'')+' kcal · '+T.p+'p · '+T.c+'c · '+T.f+'f g':''}</span></div>${T.k&&kt?'<div class="lab" style="margin:-2px 0 4px">'+kcalNote(T.k,d)+(isTreat(d)?' · 🍕 treat day':'')+'</div>':''}${protNote(T.p,T.k)}
   ${kt&&T.k?limBar(T.k,[[kLo()&&!isTreat(d)?kLo()+exKcal(d):0,'lo','Faster-loss target'],[+kt+dayBonus(d),'hi','Limit']]):''}
-  ${MEALS.filter(([s])=>fillSet().includes(s)||Pd[s]).map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopen" data-id="${esc(r.id)}">${esc(r.name)}<br><span class="lab">${x.lo?'🥡 Leftovers · ':''}${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span></button><span class="mbtns"><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mswap" data-d="${d}" data-s="${s}" aria-label="Swap ${esc(r.name)} for something else" title="Swap for something else">↻</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button></span>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}${(()=>{const X=MEALS.filter(([s])=>!fillSet().includes(s)&&!Pd[s]);return X.length?`<div style="margin-top:6px">${X.map(([s,l])=>`<button class="chip" style="min-height:34px" data-act="mpick" data-d="${d}" data-s="${s}">+ ${l}</button>`).join('')}</div>`:''})()}</div>`});const pi=weekDays(ws).filter(d=>d<today()).length;return pi&&pi<7?`<details class="card" style="padding:4px 16px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Earlier this week</b><span class="lab">${pi} day${pi>1?'s':''} ▾</span></summary>${C.slice(0,pi).join('')}</details>`+C.slice(pi).join(''):C.join('')})()}
+  ${MEALS.filter(([s])=>fillSet().includes(s)||Pd[s]).map(([s,l])=>{const x=Pd[s],r=x&&recipeById(x.r);return `<div class="mrow"><span class="lab mslot">${l}</span>${r?`<button class="mname" data-act="mopensv" data-d="${d}" data-s="${s}">${esc(r.name)}<br><span class="lab">${Math.round(r.k*(x.s||1))} kcal · ${Math.round(r.p*(x.s||1))} g</span>${cdPlanNote(d,s)}</button><span class="mbtns"><button class="mbtn" data-act="mserv" data-d="${d}" data-s="${s}" aria-label="Servings: ${fmtQ(x.s||1)}. Tap to change">×${fmtQ(x.s||1)}</button><button class="mbtn chkm${x.e?' on':''}" data-act="meat" data-d="${d}" data-s="${s}" aria-pressed="${!!x.e}" aria-label="Mark eaten">✓</button><button class="ghost mbtn" data-act="mswap" data-d="${d}" data-s="${s}" aria-label="Swap ${esc(r.name)} for something else" title="Swap for something else">↻</button><button class="ghost mbtn" data-act="mdel" data-d="${d}" data-s="${s}" aria-label="Remove ${esc(r.name)}">✕</button></span>`:`<button class="ghost madd" data-act="mpick" data-d="${d}" data-s="${s}"${past&&!isT?' style="opacity:.6"':''}>+ Add</button>`}</div>`}).join('')}${(()=>{const X=MEALS.filter(([s])=>!fillSet().includes(s)&&!Pd[s]);return X.length?`<div style="margin-top:6px">${X.map(([s,l])=>`<button class="chip" style="min-height:34px" data-act="mpick" data-d="${d}" data-s="${s}">+ ${l}</button>`).join('')}</div>`:''})()}</div>`});const pi=weekDays(ws).filter(d=>d<today()).length;return pi&&pi<7?`<details class="card" style="padding:4px 16px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>Earlier this week</b><span class="lab">${pi} day${pi>1?'s':''} ▾</span></summary>${C.slice(0,pi).join('')}</details>`+C.slice(pi).join(''):C.join('')})()}
  <p class="lab">Tap ✓ when you eat a meal and it’s added to your food log. Tap ×1 to change servings.</p>`}
 function protNote(p,k){const pt=+st.settings.protT||0;if(!pt||!k||p>=pt*.9)return '';const gap=Math.round(pt-p);const fix=gap<=15?'2 hard-boiled eggs (+12 g) or a cup of Greek yogurt (+20 g)':gap<=30?'a protein shake (+25 g) or a can of tuna (+25 g)':'a protein shake (+25 g) plus a can of tuna or 4 oz chicken (+25 g)';return `<div class="lab" style="margin:-2px 0 4px;color:var(--warn)">⚠ About ${gap} g short on protein. Add ${fix}.</div>`}
-function cookBatches(ws){const D=weekDays(ws),out={};D.forEach((d,di)=>{MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(!r||x.lo)return;let sv=x.s||1;const eat=[d];
-  for(let j=di+1;j<D.length;j++){const y=(st.mealPlan[D[j]]||{})[s];if(y&&y.lo&&y.r===x.r){sv+=y.s||1;eat.push(D[j])}else break}(out[d]=out[d]||[]).push({r,s,sv,eat})})});return out}
 var FISH=/\b(salmon|shrimp|cod|tilapia|tuna|fish)\b/i;
-function storeTip(b){const fish=b.r.ing.some(i=>FISH.test(i.n)),n=b.eat.length;if(n<2)return 'Eat it fresh.';if(fish)return n>2?'Seafood keeps about 2 days in the fridge, so freeze the last portion and thaw it the night before.':'Seafood keeps about 2 days in the fridge, so eat this one first.';return n>3?'Keeps 3 to 4 days in the fridge. Freeze anything past that.':'Keeps 3 to 4 days in airtight containers in the fridge.'}
-function vCook(){const ws=mealWeek,B=cookBatches(ws),days=Object.keys(B).sort();
- $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(today())?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
- <p class="lab" style="margin:8px 0">Each cook day lists what to make and how much, so one session covers your leftovers too. Change how often you cook in the meal plan’s settings (now: ${['','every day','every 2 days','every 3 days'][cookEvery()]}).</p>
- ${days.length?days.map(d=>{const L=B[d].slice().sort((a,b)=>b.r.mins-a.r.mins),tot=L.reduce((a,b)=>a+b.r.mins,0),meals=L.reduce((a,b)=>a+b.eat.length,0);return `<div class="card"${d===today()?' style="box-shadow:inset 0 0 0 2px var(--acc),var(--shadow)"':''}><div class="ex-top"><h3>${d===today()?'Today':fmtD(d)}</h3><span class="lab">~${tot} min · covers ${meals} meal${meals===1?'':'s'}</span></div>
-  ${L.length>1?'<p class="lab" style="margin:2px 0 6px">Start with the longest one, then make the rest while it cooks.</p>':''}
-  ${L.map(b=>`<div style="border-top:1px solid var(--line);padding:8px 0"><button class="mname" data-act="mopensv" data-id="${esc(b.r.id)}" data-sv="${b.sv}" style="text-align:left;width:100%"><b>${esc(b.r.name)}</b><br><span class="lab">${esc(MEALN[b.s])} · make ${fmtQ(b.sv)} serving${b.sv===1?'':'s'} · ${b.r.mins} min</span></button>
-   <div class="lab" style="margin-top:2px">Eat: ${b.eat.map(x=>x===today()?'today':fmtD(x).split(',')[0]).join(', ')}${b.eat.length>1?' · 🥡 '+esc(storeTip(b)):''}</div></div>`).join('')}</div>`}).join(''):'<p class="mut">No meals planned this week yet. Plan them and each cook day shows what to make and how much.</p><button class="pri" data-act="mauto">✨ Fill empty meals</button>'}`}
 function vPicker(){const {d,s}=mealPick;
  $('#mealc').innerHTML=`<div class="ex-top"><h3>${esc(MEALN[s])} · ${d===today()?'today':fmtD(d)}</h3><button class="ghost" data-act="mpickx" aria-label="Cancel">✕</button></div>
  <input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="margin-top:8px" aria-label="Search recipes">
@@ -1185,7 +1175,7 @@ function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin
 function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
- <div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
+ ${cdRecipeHTML(r)}<div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
  ${nutFacts(r)}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
@@ -2312,7 +2302,7 @@ function autoFill(){const FS=fillSet(),ws=mealWeek,kt=pfOn('cal')?((st.settings.
    const c=pick(s,d,aim,room,pa,ca,fa);if(!c)return;place(Pd,s,c,0);if(kt)left-=c.kc;sub({p:c.r.p,c:c.r.c,f:c.r.f,sv:c.sv})});
   if(snack&&(!kt||left>=150)){const c=pick('s',d,kt?Math.min(left,450):null,kt?left:null,pl!=null?Math.max(0,pl):null,null,null);if(c){Pd.s={r:c.r.id,s:c.sv};n++}}});
  return n}
-function weekStats(ws){const keys=new Set();let cooks=0,lo=0;weekDays(ws).forEach(d=>MEALS.forEach(([s])=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(!r)return;x.lo?lo++:cooks++;r.keys.forEach(k=>keys.add(k))}));
+function weekStats(ws){const keys=new Set();let cooks=0,lo=0;cdBatches(ws).forEach(b=>{cooks++;lo+=b.eat.length-1;b.r.keys.forEach(k=>keys.add(k))});
  const cost=planGroceries(ws).map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).filter(i=>!inPantry(i.n)).reduce((a,i)=>a+ingCost(i),0);return{cooks,lo,keys:[...keys].filter(k=>!inPantry(k)).length,cost}}
 function mealsTodayHTML(){const Pd=st.mealPlan[today()]||{},has=MEALS.some(([s])=>Pd[s]&&recipeById(Pd[s].r));
  if(!has)return `<div class="card row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><img src="img/art/sprig-carrot.webp" alt="" class="sprig bob" style="width:52px"><span style="flex:1 1 170px;min-width:0"><b>Today’s meals</b><br><span class="lab">Plan your meals and build your grocery list.</span></span><a class="btn" href="#meals" style="margin:0;white-space:nowrap">Plan meals</a></div>`;
@@ -2346,14 +2336,13 @@ V0.addEventListener('click',async ev=>{
  if(a==='mdel'){const U=snap();setEaten(b.dataset.d,b.dataset.s,false);delete st.mealPlan[b.dataset.d][b.dataset.s];save();render();U('Meal removed');return}
  if(a==='rnope'){const N=[...nopes()],id=b.dataset.id,i=N.indexOf(id);i>=0?N.splice(i,1):N.push(id);st.settings.nope=N;if(i<0)st.settings.favs=favs().filter(x=>x!==id);save();render();toast(i>=0?'Back in the rotation':'Got it. Fill empty meals won’t plan this one');return}
  if(a==='rfav'){const F=[...favs()],id=b.dataset.id,i=F.indexOf(id);i>=0?F.splice(i,1):F.push(id);st.settings.favs=F;if(i<0)st.settings.nope=nopes().filter(x=>x!==id);save();render();toast(i>=0?'Removed from favorites':'Added to favorites. Fill empty meals will pick it more often');return}
- if(a==='mopensv'){mealRecipe=b.dataset.id;recServ=+b.dataset.sv||null;render();scrollTo(0,0);return}
  if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
  if(a==='mback'){mealRecipe=null;recServ=null;render();return}
  if(a==='rfil'){recFilter=b.dataset.f;render();return}
  if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
  if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
   if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;const U=snap();setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();U('Added to your meal plan');return}
- if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=Math.max(.25,Math.round(((recServ??r.serv)/r.serv)*4)/4||1),N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
+ if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
  if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
  if(a==='rnew'){recEdit={};render();return}
  if(a==='rcancel'){recEdit=null;render();return}
@@ -5051,7 +5040,7 @@ var HELP=[
   ['Fresh, frozen or canned, and swaps','Eat → Recipes → open a recipe → Fresh, frozen or canned?',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Under the ingredients, each recipe says whether to buy fresh, frozen or canned where it matters. Tap <b>Can’t find something?</b> to see what to use instead.'}],
   ['Getting ingredients ready','Eat → Recipes → open a recipe → Get it ready.',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Before the steps, every built-in recipe says how to cut and prepare each ingredient: how to dice the onion, slice the chicken, rinse the beans and so on. Do these first and the steps go smoothly.'}],
   ['Cooking heat, times and temperatures','Eat → Recipes → open a recipe → How to make it.',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Each cooking step shows its heat and time, like <b>Medium heat · 5–6 min</b> or <b>Oven 400°F · 20 min</b>. Recipes with meat, fish or eggs also show the safe inside temperature. °F or °C follows your setting in Me › Settings.'}],
-  ['Cook days and meal prep','Eat → Cook days.',{p:'meals',m:{mealMode:'cook'},say:'See what to cook on which day, and how leftovers carry over.'}],
+  ['Cook days and meal prep','Eat → Cook days.',{p:'meals',m:{mealMode:'cook'},say:'The week graphic shows how long each meal lasts, from the day you cook it to the last day you eat it. Tap a day to see what to make, then open the recipe with the amounts already set for all those servings.'}],
   ['Find a recipe','Eat → Recipes, including “What can I cook?” from what you have.',{p:'meals',m:{mealMode:'recipes'},sel:'text:Recipe generator',say:'Search 1,000 recipes, or open <b>What can I cook?</b> and tell me what’s in your kitchen and I’ll find recipes that use it.'}],
   ['Grocery list and pantry','Eat → Grocery list.',{p:'meals',m:{mealMode:'grocery'},say:'Your list comes from the meal plan. Things you keep at home go in the pantry so they’re skipped.'}],
   ['Change your calorie or protein targets','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Update your details in the calculator, or type your own targets.'}],
@@ -5618,6 +5607,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.45','2026-12-23','Cook days, made clearer',['Cook days has a new week graphic: each bar shows how long a meal lasts, from the day you cook it to the last day you eat it.','Tap a cook day to see how much to make, how many meals you get and when the last one is. The recipe opens with the bigger amounts already set, from the meal plan too.','Leftovers planned after a different meal are now counted in how much to cook, and “Log 1 serving” always logs exactly one.']],
  ['15.44','2026-12-22','Fresh, frozen or canned, and swaps',['Every recipe now says whether to buy fresh, frozen or canned, where it makes a difference for that dish.','Can’t find something? Under each recipe’s ingredients, tap it to see what to use instead of each ingredient.']],
  ['15.43','2026-12-22','Ambient music plays again on phones',['Ambient music could be on but silent after you paused sleep sounds or opened the app from the phone’s media controls. It now plays whenever it’s on and you’re using the app.','If you paused the music from the notification or lock screen, its switch in the app shows off. One tap plays it again.']],
  ['15.42','2026-12-22','Music plays in the background',['Ambient music now keeps playing when you switch to another tab or leave the app. On Android it has media controls in the notification shade and on the lock screen.','In night mode, sleep sounds have the same controls, so you can play and pause them from the lock screen. Pausing never touches your alarm.','With the newest Android app, music also carries on after you swipe the app away.','Rather have it stop? Turn off Background play in Me › Settings › Appearance and layout.']],
@@ -6652,7 +6642,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.44',APP_NOTE='Fresh, frozen or canned, and swaps';
+var APP_VER='15.45',APP_NOTE='Cook days, made clearer';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -6860,7 +6850,7 @@ document.addEventListener('keydown',e=>{const typing=e.target.closest&&e.target.
 /* ---------- drag and drop on a computer ---------- */
 function uxDrag(){if(!FINE)return;
  document.querySelectorAll('#view .pe').forEach(r=>{if(r.draggable)return;r.draggable=true;r.classList.add('uxdrag')});
- document.querySelectorAll('#view .mrow').forEach(r=>{const has=r.querySelector('[data-act=mopen]');r.draggable=!!has;r.classList.toggle('uxdrag',!!has);r.classList.add('uxdrop')})}
+ document.querySelectorAll('#view .mrow').forEach(r=>{const has=r.querySelector('.mname');r.draggable=!!has;r.classList.toggle('uxdrag',!!has);r.classList.add('uxdrop')})}
 var uxDragSrc=null;
 var slotOf=r=>{const b=r.querySelector('[data-d][data-s]');return b?{d:b.dataset.d,s:b.dataset.s}:null};
 V0.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.pe,.mrow');if(!r)return;uxDragSrc=r.classList.contains('pe')?{k:'pe',i:+r.dataset.i}:{k:'m',...slotOf(r)};r.classList.add('uxdragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')}catch(x){}});
@@ -7505,6 +7495,103 @@ function prepKnown(n){n=String(n||'').trim().toLowerCase();return PREP_NONE.test
 function prepHTML(r){const L=rxPrep(r);if(!L.length)return'';
  return`<div class="card rxprep"><h3>Get it ready</h3><p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul></div>`}
 if(typeof module!=='undefined')module.exports={rxPrep,prepKnown,prepDish,PREP_ALL,PREP_NONE};
+
+;
+
+/* ---- js/cookdays.js ---- */
+/* Littlespring · Cook days (15.45): which day you cook, how much to make, and how long each dish lasts.
+   A "batch" is one dish cooked once: the meal on its cook day plus every later leftovers meal it covers.
+   cdBatches() works them out from the meal plan, so changing a serving size or swapping a meal updates everything here. */
+
+var cdDay=(d,long)=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:long?'long':'short'});
+var cdGap=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+// translate a sentence and fill its {x} gaps in order (a translation may reorder them with {1}, {2})
+var cdT=(s,...v)=>i18nFill(t(s),v);
+var cdServ=(one,many,n)=>cdT(n<=1?one:many,fmtQ(n));
+var cdIsFish=r=>r.ing.some(i=>FISH.test(i.n));
+// days in the fridge before a portion should come from the freezer instead (same limits as storeTip)
+var cdFrozen=(b,d)=>cdGap(b.d,d)>=(cdIsFish(b.r)?2:4);
+
+/* every batch of a week: {d: cook day, r, s: meal, sv: servings to make, eat:[days], each:[servings per day], orph} */
+function cdBatches(ws){const L=[];MEALS.forEach(([s])=>{let cur=null;weekDays(ws).forEach(d=>{const x=(st.mealPlan[d]||{})[s],r=x&&recipeById(x.r);if(!r)return;const n=x.s||1;
+  // a different meal in between doesn't end a batch: later leftovers of the same dish still come from it
+  if(x.lo){const b=cur&&cur.r.id===r.id?cur:L.filter(y=>y.s===s&&y.r.id===r.id).pop();if(b){b.sv+=n;b.eat.push(d);b.each.push(n);return}}
+  // leftovers with no earlier cook day (it was removed or swapped) have to be cooked on their first day
+  cur={d,r,s,sv:n,eat:[d],each:[n],orph:!!x.lo};L.push(cur)})});return L}
+function cookBatches(ws){const out={};cdBatches(ws).forEach(b=>{(out[b.d]=out[b.d]||[]).push(b)});return out}
+var cdFind=(d,s)=>cdBatches(wkStart(d)).find(b=>b.s===s&&b.eat.includes(d));
+
+function storeTip(b){const span=cdGap(b.d,b.eat[b.eat.length-1]);if(b.eat.length<2)return 'Eat it fresh.';
+ if(cdIsFish(b.r))return span>1?'Seafood keeps about 2 days in the fridge, so freeze the last portion and thaw it the night before.':'Seafood keeps about 2 days in the fridge, so eat this one first.';
+ return span>3?'Keeps 3 to 4 days in the fridge. Freeze anything past that.':'Keeps 3 to 4 days in airtight containers in the fridge.'}
+
+// a one-day snack isn't a cooking session, so a day with only that doesn't count as a cook day
+var cdMain=b=>b.s!=='s'||b.eat.length>1;
+var cdLast=b=>b.eat[b.eat.length-1];
+var cdData=b=>`data-act="mopensv" data-d="${b.d}" data-s="${b.s}"`;
+var cdPic=(r,c)=>rxPhoto(r)?`<img class="${c}" src="${rxPhoto(r)}" alt="" loading="lazy" decoding="async">`:`<span class="${c} ckph" aria-hidden="true">🍳</span>`;
+// "Lasts 3 days: Mon to Wed"
+var cdSpanTxt=b=>cdT('Lasts {x} days: {x} to {x}',cdGap(b.d,cdLast(b))+1,cdDay(b.d),cdDay(cdLast(b)));
+// the days one batch feeds you, as a row of small tiles
+var cdTiles=b=>`<div class="cktiles">${b.eat.map((d,i)=>{const fz=i&&cdFrozen(b,d);return `<div class="cktile${i?'':' on'}"><span class="cki" aria-hidden="true">${i?fz?'❄️':'🥡':'🍳'}</span><b>${esc(cdDay(d))}</b><span>${i?fz?'From the freezer':'Leftovers':'Cook and eat'}</span><span class="lab">${esc(cdServ('{x} serving','{x} servings',b.each[i]))}</span></div>`}).join('')}</div>`;
+
+/* the week graphic: a row per meal, a column per day, and a bar from the day you cook a dish to the last day you eat it */
+function cdGraph(ws,L){const D=weekDays(ws),cook=new Set(L.filter(cdMain).map(b=>b.d)),any=new Set(L.map(b=>b.d)),T=today();
+ const row=([s,l])=>{const B=L.filter(b=>b.s===s);if(!B.length)return'';const bars=[];
+  B.forEach(b=>{const at=b.eat.map(d=>D.indexOf(d));let i=0;while(i<at.length){let j=i;while(j+1<at.length&&at[j+1]===at[j]+1)j++;
+   const n=j-i+1,first=i===0,lbl=first?cdT('{x}: cook {x}, make {x}, last eaten {x}',t(typeof foodName==='function'?foodName(b.r.name):b.r.name),cdDay(b.d,1),cdServ('{x} serving','{x} servings',b.sv),cdDay(cdLast(b),1)):'';
+   bars.push(`<button class="ckbar${first?'':' cont'}" style="grid-column:${at[i]+1}/span ${n}" ${cdData(b)} ${first?`aria-label="${esc(lbl)}"`:'tabindex="-1" aria-hidden="true"'}><span class="cktrack">${at.slice(i,j+1).map((k,q)=>first&&!q?`<span class="ckc on">${cdPic(b.r,'ckthumb')}</span>`:`<span class="ckc">${cdFrozen(b,D[k])?'❄️':'🥡'}</span>`).join('')}</span>${first?`<span class="ckname n${n}">${esc(b.r.name)}</span>`:''}</button>`);i=j+1}});
+  return `<div class="ckmeal lab">${l}</div><div class="ckrow">${D.map((d,i)=>`<i class="ckcell${d===T?' now':''}" style="grid-column:${i+1}"></i>`).join('')}${bars.join('')}</div>`};
+ return `<div class="card ckgraph"><h3>How long each meal lasts</h3><p class="lab" style="margin:4px 0 10px">Each bar starts the day you cook and ends the last day you eat it. Tap a bar for the recipe, or a day to see what to cook.</p>
+ <div class="ckhead">${D.map(d=>{const c=cook.has(d);return `<button class="ckday${d===T?' now':''}${c?' has':''}" ${any.has(d)?`data-act="ckgo" data-d="${d}"`:'disabled'} aria-label="${esc(cdT(c?'{x}: cook day':'{x}: no cooking',cdDay(d,1)))}"><span>${esc(cdDay(d))}</span><b>${new Date(d+'T12:00').getDate()}</b></button>`}).join('')}</div>
+ ${MEALS.map(row).join('')}
+ <div class="cklegend lab"><span><i class="ckkey on"></i><span>Cook</span></span><span><i class="ckkey"></i><span>🥡</span> <span>Leftovers</span></span>${L.some(b=>b.eat.some(d=>cdFrozen(b,d)))?'<span>❄️ <span>From the freezer</span></span>':''}</div></div>`}
+
+function cdDish(b){return `<div class="ckdish"><button class="ckdh" ${cdData(b)}>${cdPic(b.r,'rxthumb sm')}<span class="ckdt"><span class="lab"><span>${esc(MEALN[b.s])}</span> · <span>${esc(b.r.mins)} min</span></span><b>${esc(b.r.name)}</b></span></button>
+ <div class="ckout"><b>${esc(cdServ('Make {x} serving','Make {x} servings',b.sv))}</b><span>${esc(cdSpanTxt(b))}</span></div>
+ ${cdTiles(b)}<p class="lab" style="margin:8px 0">${storeTip(b)}</p>
+ <button class="wide" ${cdData(b)}>${esc(cdServ('Open the recipe for {x} serving','Open the recipe for {x} servings',b.sv))}</button></div>`}
+var cdOne=b=>`<button class="ckone" ${cdData(b)}>${cdPic(b.r,'rxthumb sm')}<span class="ckdt"><span class="lab"><span>${esc(MEALN[b.s])}</span> · <span>${esc(b.r.mins)} min</span></span><b>${esc(b.r.name)}</b><span class="lab">${esc(cdServ('Make {x} serving','Make {x} servings',b.sv))}</span></span><span aria-hidden="true">›</span></button>`;
+
+function cdCard(d,B,days,open){const L=B[d].slice().sort((a,b)=>b.r.mins-a.r.mins),long=L.filter(b=>b.eat.length>1),one=L.filter(b=>b.eat.length<2),mins=L.reduce((a,b)=>a+b.r.mins,0),meals=L.reduce((a,b)=>a+b.eat.length,0),end=L.map(cdLast).sort().pop(),cook=L.some(cdMain),nx=days.slice(days.indexOf(d)+1).find(x=>B[x].some(cdMain));
+ return `<details class="card ckcard${d===today()?' now':''}" id="ck-${d}" data-d="${d}" ${open?'open':''}><summary><div class="ex-top"><h3>${d===today()?'Today':esc(cdDay(d,1)+', '+new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</h3><span class="lab">${esc(cdT('About {x} min',mins))}</span></div>
+ <p class="ckres">${!cook?`<b>${esc(t('No cooking, just a snack to make'))}</b>`:`${esc(cdT(L.length===1?'Cook {x} dish':'Cook {x} dishes',L.length))} → <b>${esc(cdT(meals===1?'{x} meal ready':'{x} meals ready',meals))}</b>${end>d?`, <span>${esc(cdT('the last one on {x}',cdDay(end,1)))}</span>`:''}`}</p>
+ <p class="lab ckshow" style="margin:4px 0 0">${L.map(b=>`<span>${esc(b.r.name)}</span>`).join(' · ')}</p>
+ <p class="lab ckmore"><span class="ckshow">Show what to cook</span><span class="ckhide">Hide</span> <span aria-hidden="true">▾</span></p></summary>
+ ${nx?`<p class="lab" style="margin:2px 0 0">${esc(cdT('Next cook day: {x}',cdDay(nx,1)))}</p>`:''}
+ ${L.length>1?'<p class="lab" style="margin:2px 0 0">Start with the longest one, then make the rest while it cooks.</p>':''}
+ ${long.length?`<h4 class="ckh">Cook once, eat for days</h4>${long.map(cdDish).join('')}`:''}
+ ${one.length?`<h4 class="ckh">Just for this day</h4>${one.map(cdOne).join('')}`:''}</details>`}
+// which cook days are unfolded; until you change it, just the next one is
+var cdOpened={};
+V0.addEventListener('toggle',e=>{const c=e.target;if(c.classList&&c.classList.contains('ckcard'))cdOpened[c.dataset.d]=c.open},true);
+
+function vCook(){const ws=mealWeek,L=cdBatches(ws),B=cookBatches(ws),days=Object.keys(B).sort(),T=today(),old=ws===wkStart(T)?days.filter(d=>d<T):[],now=days.filter(d=>!old.includes(d));
+ const meals=L.reduce((a,b)=>a+b.eat.length,0),lo=meals-L.length;
+ $('#mealc').innerHTML=`<div class="row" style="justify-content:space-between"><button data-act="mweek" data-d="-7" aria-label="Previous week">‹</button><b>${ws===wkStart(T)?'This week':'Week of '+fmtD(ws)}</b><button data-act="mweek" data-d="7" aria-label="Next week">›</button></div>
+ ${days.length?`<div class="card cksum"><div class="sumg"><div><span class="lab">Cook days</span><b>${days.filter(d=>B[d].some(cdMain)).length}</b></div><div><span class="lab">Dishes to cook</span><b>${L.length}</b></div><div><span class="lab">Meals covered</span><b>${meals}</b></div><div><span class="lab">Leftover meals</span><b>${lo}</b></div></div></div>
+ ${cdGraph(ws,L)}
+ ${old.length?`<details class="card ckold" ${old.some(d=>cdOpened[d])?'open':''}><summary><b>Earlier this week</b><span class="lab">▾</span></summary>${old.map(d=>cdCard(d,B,days,cdOpened[d])).join('')}</details>`:''}
+ ${now.map((d,i)=>cdCard(d,B,days,cdOpened[d]??!i)).join('')}`:'<p class="mut">No meals planned this week yet. Plan them and each cook day shows what to make and how much.</p><button class="pri" data-act="mauto">✨ Fill empty meals</button>'}
+ <div class="card"><h3>How often do you want to cook?</h3><div style="margin:8px 0 0">${[[1,'Every day'],[2,'Every 2 days'],[3,'Every 3 days (meal prep)']].map(([v,l])=>`<button class="chip" data-act="mcook" data-v="${v}" aria-pressed="${cookEvery()===v}">${l}</button>`).join('')}</div>
+ <p class="lab" style="margin:8px 0">Breakfast, lunch and dinner stretch over the days you pick. Snacks are planned one day at a time. To change meals already planned, tap Re-plan: it swaps the ones you haven’t eaten yet.</p>${days.length?'<button data-act="mreplan">↻ Re-plan</button>':''}</div>`}
+
+/* on the recipe page, when it was opened from a cook day or the meal plan: what this batch is for */
+var recCook=null;
+function cdRecipeHTML(r){const c=recCook;if(!c||c.id!==r.id)return'';const b=cdFind(c.d,c.s);if(!b||b.r.id!==r.id)return'';
+ return `<div class="card ckbanner"><h3>${esc(cdServ('Make {x} serving','Make {x} servings',b.sv))}</h3><p style="margin:4px 0 0">${esc(b.eat.length>1?cdT('Cook it on {x}. It covers {x} meals, the last one on {x}.',cdDay(b.d,1),b.eat.length,cdDay(cdLast(b),1)):cdT('Cook on {x} and eat it the same day.',cdDay(b.d,1)))}</p>
+ ${b.eat.length>1?cdTiles(b):''}${b.eat.length>1?`<p class="lab" style="margin:8px 0 0">${storeTip(b)}</p>`:''}
+ ${b.sv!==r.serv?`<p class="lab" style="margin:6px 0 0">${esc(cdT('The recipe normally makes {x}. The amounts below are already changed to {x}.',fmtQ(r.serv),fmtQ(b.sv)))}</p>`:''}${b.sv>r.serv?'<p class="lab" style="margin:6px 0 0">It’s a bigger batch, so use a larger pan or cook it in two rounds, and allow a little more time.</p>':''}</div>`}
+/* the small line under a planned meal: "Make 3 servings, lasts to Wed" or "Cooked Mon" */
+function cdPlanNote(d,s){const b=cdFind(d,s);if(!b||b.eat.length<2)return'';return `<br><span class="lab ckpn">${esc(d===b.d?cdT('🍳 Make {x} servings, lasts to {x}',fmtQ(b.sv),cdDay(cdLast(b))):cdT('🥡 Leftovers from {x}',cdDay(b.d)))}</span>`}
+
+var cdBackY=0;
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=mopensv],[data-act=ckgo],[data-act=mback],[data-act=mopen]');if(!b)return;const a=b.dataset.act;
+ if(a==='mopen'){recCook=null;cdBackY=0;return}
+ if(a==='mback'){recCook=null;const y=cdBackY;cdBackY=0;if(y)setTimeout(()=>scrollTo(0,y),0);return}
+ e.stopImmediatePropagation();
+ if(a==='ckgo'){const c=document.getElementById('ck-'+b.dataset.d);if(!c)return;const o=c.closest('.ckold');if(o)o.open=true;c.open=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;c.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});c.querySelector('summary').focus({preventScroll:true});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');return}
+ const x=cdFind(b.dataset.d,b.dataset.s);if(!x)return;cdBackY=scrollY;recCook={id:x.r.id,d:b.dataset.d,s:b.dataset.s};mealRecipe=x.r.id;recServ=x.sv;render();scrollTo(0,0)},true);
 
 ;
 

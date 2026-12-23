@@ -116,7 +116,7 @@ document.addEventListener('keydown',e=>{const typing=e.target.closest&&e.target.
 /* ---------- drag and drop on a computer ---------- */
 function uxDrag(){if(!FINE)return;
  document.querySelectorAll('#view .pe').forEach(r=>{if(r.draggable)return;r.draggable=true;r.classList.add('uxdrag')});
- document.querySelectorAll('#view .mrow').forEach(r=>{const has=r.querySelector('[data-act=mopen]');r.draggable=!!has;r.classList.toggle('uxdrag',!!has);r.classList.add('uxdrop')})}
+ document.querySelectorAll('#view .mrow').forEach(r=>{const has=r.querySelector('.mname');r.draggable=!!has;r.classList.toggle('uxdrag',!!has);r.classList.add('uxdrop')})}
 let uxDragSrc=null;
 const slotOf=r=>{const b=r.querySelector('[data-d][data-s]');return b?{d:b.dataset.d,s:b.dataset.s}:null};
 V0.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.pe,.mrow');if(!r)return;uxDragSrc=r.classList.contains('pe')?{k:'pe',i:+r.dataset.i}:{k:'m',...slotOf(r)};r.classList.add('uxdragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')}catch(x){}});

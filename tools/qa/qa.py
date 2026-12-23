@@ -94,6 +94,7 @@ STEPS = [
     ('Japanese', 'check_features', 'japanese', ()),
     ('Ready for Google Play', 'check_features', 'play_ready', ()),
     ('Beta download page', 'check_features', 'beta_download', ()),
+    ('Cook days', 'check_features', 'cook_days', ()),
     ('Share recipes, heat and times', 'check_features', 'recipe_share_cook', ()),
     ('Change recipe units', 'check_features', 'recipe_units', ()),
     ('Recipe prep (Get it ready)', 'check_features', 'recipe_prep', ()),

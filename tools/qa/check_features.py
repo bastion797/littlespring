@@ -2,7 +2,7 @@
 To add a check: write a few lines in the right section with R.check('what should be true', condition)."""
 import re
 import json
-from lib import OUT, ROOT, open_app, show, clean, PAGES
+from lib import OUT, ROOT, open_app, show, clean, PAGES, LAYOUT
 from pathlib import Path as _P
 OVERFLOW_JS=(_P(__file__).parent/'overflow.js').read_text()
 
@@ -612,7 +612,7 @@ def pc(R, browser, base):
     R.check('drag to reorder the workout plan', n2[2] == n[0], f'{n[:3]} → {n2[:3]}')
     show(pg, "st.mealPlan={};mealWeek=wkStart(today());autoFillB();save();mealMode='plan';go('meals')")
     a = ev('JSON.stringify(st.mealPlan)')
-    ev(f"(()=>{{const R=[...document.querySelectorAll('#view .mrow')].filter(r=>r.querySelector('[data-act=mopen]'));({DRAG})([R[0],R[1]])}})()"); pg.wait_for_timeout(250)
+    ev(f"(()=>{{const R=[...document.querySelectorAll('#view .mrow')].filter(r=>r.querySelector('.mname'));({DRAG})([R[0],R[1]])}})()"); pg.wait_for_timeout(250)
     R.check('drag to move meals between days', ev('JSON.stringify(st.mealPlan)') != a)
     show(pg, "go('workout')"); pg.click('[data-act=start]'); pg.wait_for_timeout(400)
     if pg.locator('[data-act=wuskip]').count(): pg.click('[data-act=wuskip]'); pg.wait_for_timeout(400)
@@ -2950,6 +2950,56 @@ def counts_and_private_feedback(R, browser, base):
     R.check('the report is sent to the form, with the reply address, and the sheet closes', 'The timer stopped' in body and 'me@example.com' in body and ev("document.getElementById('fbsheet').hidden"), body[:200])
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+def cook_days(R, browser, base):
+    """15.45: Sebastian asked to open the bigger-batch recipe from the day it's cooked, see what each cook day gives you, and a graphic of how long each meal lasts."""
+    for kind in ('phone', 'pc'):
+        R.sec(f'Cook days ({kind})')
+        ctx, pg, errs = open_app(browser, kind, base); ev = pg.evaluate
+        # next week, so the test doesn't depend on which weekday it runs: chicken Mon–Wed (3 lunches, one of 1½), salmon day 1 and 3 with something else between, a one-day snack
+        ev("""loadAllRecipes().then(()=>{const ws=addD(wkStart(today()),7),D=weekDays(ws),P=st.mealPlan={};mealWeek=ws;D.forEach(d=>P[d]={});window.QD=D;
+          const fish=allRecipes().find(r=>r.meal==='d'&&!r.custom&&cdIsFish(r)).id,sn=allRecipes().filter(r=>r.meal==='s')[0].id,dn=allRecipes().find(r=>r.meal==='d'&&!cdIsFish(r)).id;
+          P[D[0]].l={r:'chicken-quinoa-bowls',s:1};P[D[1]].l={r:'chicken-quinoa-bowls',s:1.5,lo:1};P[D[2]].l={r:'chicken-quinoa-bowls',s:1,lo:1};
+          P[D[0]].d={r:fish,s:1};P[D[1]].d={r:dn,s:1};P[D[2]].d={r:fish,s:1,lo:1};P[D[3]].s={r:sn,s:1};P[D[4]].l={r:'chicken-quinoa-bowls',s:2};save()})""")
+        show(pg, "mealMode='cook';mealRecipe=null;go('meals')", 600)
+        b = ev("(()=>{const L=cdBatches(mealWeek);return L.map(b=>[b.s,b.sv,b.eat.map(d=>QD.indexOf(d)).join()])})()")
+        R.check('each batch adds up every serving it has to cover, also past a different meal in between', b == [['l', 3.5, '0,1,2'], ['l', 2, '4'], ['d', 2, '0,2'], ['d', 1, '1'], ['s', 1, '3']], b)
+        g = ev("""(()=>{const W=e=>e.getBoundingClientRect(),c=W(document.querySelector('.ckcell')).width,b=[...document.querySelectorAll('.ckbar:not(.cont)')].map(e=>Math.round(W(e).width/c)),cont=document.querySelectorAll('.ckbar.cont').length;return [b,cont,document.querySelectorAll('.ckday.has').length]})()""")
+        R.check('the week graphic draws a 3-day bar for the 3-day meal and marks the cook days (a day with only a snack isn’t one)', g[0][0] == 3 and g[0][1] == 1 and g[1] == 1 and g[2] == 3, g)
+        t1 = ev("document.getElementById('ck-'+QD[0]).innerText")
+        R.check('a cook day says how many meals you get, how much to make and how long it lasts', '5 meals ready' in t1 and 'Make 3½ servings' in t1 and 'Lasts 3 days' in t1 and 'Next cook day' in t1, t1[:400])
+        R.check('fish eaten 2 days later comes from the freezer, chicken doesn’t', t1.count('From the freezer') == 1, t1[:600])
+        clean(pg); pg.screenshot(path=str(OUT / f'cook-days-{kind}.png'), full_page=True)
+        lay = ev(LAYOUT); R.check('nothing spills or scrolls sideways', lay == [], lay)
+        pg.click('.ckday >> nth=3'); pg.wait_for_timeout(900)
+        R.check('tapping a day in the graphic opens that cook day', ev("document.activeElement.parentElement.id==='ck-'+QD[3]&&document.getElementById('ck-'+QD[3]).open"))
+        pg.click('.ckbar >> nth=0'); pg.wait_for_timeout(400)
+        r = ev("[mealRecipe,recServ,document.querySelector('.ckbanner').innerText,document.querySelector('#mealc ul.ing').closest('.card').innerText]")
+        R.check('tapping a bar opens the recipe with the bigger servings already set', r[0] == 'chicken-quinoa-bowls' and r[1] == 3.5 and '3½ servings' in r[2] and '3½ servings' in r[3], r)
+        clean(pg); pg.screenshot(path=str(OUT / f'cook-days-recipe-{kind}.png'))
+        pg.click('[data-act=mback]'); pg.wait_for_timeout(300)
+        R.check('Back returns to Cook days', ev("mealMode==='cook'&&!mealRecipe&&!!document.querySelector('.ckgraph')"))
+        show(pg, "mealMode='plan'", 400)
+        n = ev("[...document.querySelectorAll('.ckpn')].map(e=>e.textContent)")
+        R.check('the meal plan says which meals are batches and where leftovers come from', len(n) == 5 and 'Make 3½ servings, lasts to' in n[0] and any('Leftovers from' in x for x in n), n)
+        ev("document.querySelector('.mname[data-d=\"'+QD[0]+'\"][data-s=l]').click()"); pg.wait_for_timeout(300)
+        R.check('tapping the meal on its cook day in the meal plan opens the bigger batch too', ev("recServ===3.5&&!!document.querySelector('.ckbanner')"))
+        nf = ev("st.food.length"); ev("document.querySelector('[data-act=rlog]').click()")
+        R.check('“Log 1 serving” logs one serving, whatever batch size is open', ev("st.food.length") == nf + 1 and ev("st.food[st.food.length-1].q===1||st.food[0].q===1"))
+        ev("recServ=null;mealRecipe=null;mealMode='recipes';render();document.querySelector('[data-act=mopen]').click()"); pg.wait_for_timeout(300)
+        R.check('a recipe opened from Recipes shows its usual servings and no batch note', ev("recServ===null&&!document.querySelector('.ckbanner')"))
+        ev("delete st.mealPlan[QD[0]].l;save()"); show(pg, "mealMode='cook';mealRecipe=null", 300)
+        o = ev("cdBatches(mealWeek).filter(b=>b.s==='l')[0]")
+        R.check('leftovers whose cook day was removed get a new cook day', o['d'] == ev("QD[1]") and o['sv'] == 2.5 and len(o['eat']) == 2, o)
+        if kind == 'phone':
+            for code in ['es', 'pt', 'fr', 'de', 'zh', 'ja']:
+                ev(f"(()=>{{st.settings.lang='{code}';save();return i18nLoad('{code}').then(()=>render())}})()"); pg.wait_for_timeout(1200); clean(pg)
+                tx = ev("document.querySelector('#mealc').innerText")
+                left = [w for w in ['Make ', 'Lasts', 'Leftovers', 'Cook', 'servings', 'meals ready', 'Each bar', 'freezer', 'Breakfast', 'How often'] if w in tx]
+                R.check(f'Cook days in {code}: no English left, nothing spills', not left and '{' not in tx and ev(LAYOUT) == [], [left, ev(LAYOUT)])
+                pg.screenshot(path=str(OUT / f'cook-days-{code}.png'), full_page=True)
+        R.check('no errors', errs == [], errs); ctx.close()
 
 
 def recipe_share_cook(R, browser, base):
