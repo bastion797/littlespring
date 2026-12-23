@@ -18,7 +18,7 @@ let scT=0;addEventListener('scroll',()=>{clearTimeout(scT);scT=setTimeout(()=>{i
 document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.closest('#view'))return;const s=d.querySelector('summary');if(!s)return;UXS.open[pageKey()+'|'+s.textContent.trim().slice(0,40)]=d.open},true);
 function uxAfterRender(){const k=pageKey();document.body.dataset.tab=tab;
  // open/closed sections as you left them
- document.querySelectorAll('#view details').forEach(d=>{const s=d.querySelector('summary');if(!s)return;const v=UXS.open[k+'|'+s.textContent.trim().slice(0,40)];if(v!=null&&d.open!==v)d.open=v});
+ document.querySelectorAll('#view details').forEach(d=>{const s=d.querySelector('summary');if(!s||d.dataset.rsec)return;const v=UXS.open[k+'|'+s.textContent.trim().slice(0,40)];if(v!=null&&d.open!==v)d.open=v});
  if(k!==UXS.last){const y=UXS.scroll[k];UXS.last=k;const want=UXS.restoreNext;UXS.restoreNext=false;if(want&&y!=null)requestAnimationFrame(()=>scrollTo(0,y))}
  uxNewEntries();uxHints();uxSteppers();uxDrag();uxWide();setTimeout(()=>{try{uxWide();uxSteppers();uxDrag()}catch(e){}},60)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{uxAfterRender()}catch(e){}return r}}

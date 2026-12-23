@@ -78,9 +78,9 @@ function vCook(){const ws=mealWeek,L=cdBatches(ws),B=cookBatches(ws),days=Object
 /* on the recipe page, when it was opened from a cook day or the meal plan: what this batch is for */
 let recCook=null;
 function cdRecipeHTML(r){const c=recCook;if(!c||c.id!==r.id)return'';const b=cdFind(c.d,c.s);if(!b||b.r.id!==r.id)return'';
- return `<div class="card ckbanner"><h3>${esc(cdServ('Make {x} serving','Make {x} servings',b.sv))}</h3><p style="margin:4px 0 0">${esc(b.eat.length>1?cdT('Cook it on {x}. It covers {x} meals, the last one on {x}.',cdDay(b.d,1),b.eat.length,cdDay(cdLast(b),1)):cdT('Cook on {x} and eat it the same day.',cdDay(b.d,1)))}</p>
+ return rsec('cook',esc(cdServ('Make {x} serving','Make {x} servings',b.sv)),`<p style="margin:4px 0 0">${esc(b.eat.length>1?cdT('Cook it on {x}. It covers {x} meals, the last one on {x}.',cdDay(b.d,1),b.eat.length,cdDay(cdLast(b),1)):cdT('Cook on {x} and eat it the same day.',cdDay(b.d,1)))}</p>
  ${b.eat.length>1?cdTiles(b):''}${b.eat.length>1?`<p class="lab" style="margin:8px 0 0">${storeTip(b)}</p>`:''}
- ${b.sv!==r.serv?`<p class="lab" style="margin:6px 0 0">${esc(cdT('The recipe normally makes {x}. The amounts below are already changed to {x}.',fmtQ(r.serv),fmtQ(b.sv)))}</p>`:''}${b.sv>r.serv?'<p class="lab" style="margin:6px 0 0">It’s a bigger batch, so use a larger pan or cook it in two rounds, and allow a little more time.</p>':''}</div>`}
+ ${b.sv!==r.serv?`<p class="lab" style="margin:6px 0 0">${esc(cdT('The recipe normally makes {x}. The amounts below are already changed to {x}.',fmtQ(r.serv),fmtQ(b.sv)))}</p>`:''}${b.sv>r.serv?'<p class="lab" style="margin:6px 0 0">It’s a bigger batch, so use a larger pan or cook it in two rounds, and allow a little more time.</p>':''}`,'','card ckbanner')}
 /* the small line under a planned meal: "Make 3 servings, lasts to Wed" or "Cooked Mon" */
 function cdPlanNote(d,s){const b=cdFind(d,s);if(!b||b.eat.length<2)return'';return `<br><span class="lab ckpn">${esc(d===b.d?cdT('🍳 Make {x} servings, lasts to {x}',fmtQ(b.sv),cdDay(cdLast(b))):cdT('🥡 Leftovers from {x}',cdDay(b.d)))}</span>`}
 

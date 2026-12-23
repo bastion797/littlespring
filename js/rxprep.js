@@ -176,5 +176,5 @@ function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?
 /* every built-in ingredient must be known: in PREP_NONE or a PREP food (QA) */
 function prepKnown(n){n=String(n||'').trim().toLowerCase();return PREP_NONE.test(n)||PREP_ALL.some(p=>p[1].test(n))}
 function prepHTML(r){const L=rxPrep(r);if(!L.length)return'';
- return`<div class="card rxprep"><h3>Get it ready</h3><p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul></div>`}
+ return rsec('prep','Get it ready',`<p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul>`,'','card rxprep')}
 if(typeof module!=='undefined')module.exports={rxPrep,prepKnown,prepDish,PREP_ALL,PREP_NONE};
