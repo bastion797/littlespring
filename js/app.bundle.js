@@ -1166,8 +1166,13 @@ function vPicker(){const {d,s}=mealPick;
 function vRecipes(){$('#mealc').innerHTML=`${rgHTML()}<div class="row" style="flex-wrap:nowrap"><input id="recq" type="search" placeholder="Search recipes or ingredients" value="${esc(recQ)}" style="flex:1" aria-label="Search recipes"><button data-act="rnew">+ New</button></div>
  <div class="scrollx" style="margin:10px 0 2px">${RF.map(f=>`<button class="chip" data-act="rfil" data-f="${esc(f)}" aria-pressed="${recFilter===f}">${esc(f)}</button>`).join('')}</div>
  ${cookHTML()}<div id="reclist">${recListHTML(recFiltered(),'mopen')}</div><p class="lab">Calories, protein, carbs (net), sugar, fat and cost are estimates per serving. Budget means about $3 or less.</p>`}
+/* every part of the recipe page folds; what you open or close stays that way on every recipe */
+var RSEC_OPEN={cook:1,ing:1,steps:1};
+var rsecOpen=k=>{const F=st.settings.recFold;return F&&typeof F==='object'&&k in F?!!F[k]:!!RSEC_OPEN[k]};
+function rsec(k,title,body,note,cls){return `<details class="${cls==null?'card':cls} rsec" data-rsec="${k}" ${rsecOpen(k)?'open':''}><summary><h3>${title}</h3>${note?`<span class="lab">${note}</span>`:''}</summary>${body}</details>`}
+document.addEventListener('toggle',e=>{const d=e.target,k=d&&d.dataset&&d.dataset.rsec;if(!k||!d.isConnected||d.open===rsecOpen(k))return;const F=st.settings.recFold;st.settings.recFold={...(F&&typeof F==='object'?F:{}),[k]:d.open?1:0};save()},true);
 function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin-left:auto">${Math.round(v/d*100)}%</span>`,row=(l,v,u,d,b,ind)=>v==null?'':`<div style="display:flex;gap:6px;padding:5px 0;border-top:1px solid var(--line,#e8d9cc);${ind?'padding-left:16px':''}"><span>${b?'<b>'+l+'</b>':l}</span><span>${esc(v)}${u}</span>${d?dv(v,d):''}</div>`;
- return`<div style="border:2px solid currentColor;border-radius:12px;padding:10px 12px;margin:4px 0 10px"><div style="display:flex;align-items:baseline;justify-content:space-between"><b style="font-size:20px">Nutrition facts</b><span class="lab">per serving</span></div>
+ return`<div style="border:2px solid currentColor;border-radius:12px;padding:10px 12px;margin:4px 0 10px"><span class="lab">per serving</span>
  <div style="display:flex;align-items:baseline;justify-content:space-between;border-top:6px solid currentColor;margin-top:6px;padding-top:4px"><b style="font-size:18px">Calories</b><b style="font-size:26px">${esc(r.k)}</b></div>
  <div class="lab" style="text-align:right;font-size:12px">% Daily Value</div>
  ${row('Total fat',r.f!=null?(r.fx?r.f:'~'+r.f):null,' g',r.f!=null?78:0,1)}${row('Net carbs',r.c,' g',0,1)}${row('Dietary fiber',r.fb,' g',28,0,1)}${row('Total sugars',r.sg,' g',0,0,1)}${row('Protein',r.p,' g',50,1)}${row('Sodium',r.na,' mg',2300,1)}
@@ -1176,17 +1181,17 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
  ${cdRecipeHTML(r)}<div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
- ${nutFacts(r)}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
+ ${rsec('nut','Nutrition facts',nutFacts(r),`${esc(r.k)} kcal · ${esc(r.p)} g protein`,'')}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
- <div class="card"><div class="ex-top" style="align-items:center"><h3>Ingredients</h3><div class="stp" style="width:170px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div></div>
-  <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}</div>
- ${rxShopHTML(r)}${prepHTML(r)}<div class="card"><h3>How to make it</h3>${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}${rxtItem(r,x,sc)}</li>`).join('')}</ol></div>
- <div class="card"><h3>Plan it</h3><div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
+ ${rsec('ing','Ingredients',`<div class="stp" style="width:190px;margin:4px 0 8px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div>
+  <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}`)}
+ ${rxShopHTML(r)}${prepHTML(r)}${rsec('steps','How to make it',`${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}${rxtItem(r,x,sc)}</li>`).join('')}</ol>`)}
+ ${rsec('plan','Plan it',`<div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
  <button class="pri wide" data-act="radd" style="margin-top:10px">Add to meal plan</button>
  <div class="row" style="margin-top:8px;gap:6px"><button data-act="rlog">Log 1 serving eaten today</button><button data-act="rgro">🛒 Add ${fmtQ(sv)} serving${sv===1?'':'s'} to grocery list</button></div>
- ${r.custom?'<div class="row" style="margin-top:8px"><button class="ghost" data-act="redit">Edit recipe</button><button class="ghost del" data-act="rdel">Delete recipe</button></div>':''}</div>
+ ${r.custom?'<div class="row" style="margin-top:8px"><button class="ghost" data-act="redit">Edit recipe</button><button class="ghost del" data-act="rdel">Delete recipe</button></div>':''}`)}
  <p class="lab">Nutrition is an estimate. Brands and portions vary.</p>`}
 function vRecForm(){const r=recEdit||{};
  $('#mealc').innerHTML=`<button class="ghost" data-act="rcancel" style="padding:0 4px">‹ Cancel</button>
@@ -5645,7 +5650,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
- ['15.46','2026-12-23','Private voice on your computer',['Private voice now works on a computer, in Chrome or the app installed from Chrome. The first time you tap the 🎤, Chrome downloads what it needs. After that, what you say is turned into text on your computer and never leaves it.','Me › Settings › Appearance and layout shows whether private voice is ready, and lets you set it up. If your browser can’t do it, the app tells you so.']],
+ ['15.47','2026-12-23','Private voice on your computer',['Private voice now works on a computer, in Chrome or the app installed from Chrome. The first time you tap the 🎤, Chrome downloads what it needs. After that, what you say is turned into text on your computer and never leaves it.','Me › Settings › Appearance and layout shows whether private voice is ready, and lets you set it up. If your browser can’t do it, the app tells you so.']],
+ ['15.46','2026-12-23','Tidier recipe pages',['Every part of a recipe now folds with a tap: nutrition facts, ingredients, fresh or frozen, swaps, prep, steps and planning.','Ingredients and steps start open and the rest starts folded. The app remembers what you open or close for the next recipe.','Fixed: setting up sync could clear the passphrase you were typing, and a shared recipe could list ingredient swaps as prep steps.']],
  ['15.45','2026-12-23','Cook days, made clearer',['Cook days has a new week graphic: each bar shows how long a meal lasts, from the day you cook it to the last day you eat it.','Tap a cook day to see how much to make, how many meals you get and when the last one is. The recipe opens with the bigger amounts already set, from the meal plan too.','Leftovers planned after a different meal are now counted in how much to cook, and “Log 1 serving” always logs exactly one.']],
  ['15.44','2026-12-22','Fresh, frozen or canned, and swaps',['Every recipe now says whether to buy fresh, frozen or canned, where it makes a difference for that dish.','Can’t find something? Under each recipe’s ingredients, tap it to see what to use instead of each ingredient.']],
  ['15.43','2026-12-22','Ambient music plays again on phones',['Ambient music could be on but silent after you paused sleep sounds or opened the app from the phone’s media controls. It now plays whenever it’s on and you’re using the app.','If you paused the music from the notification or lock screen, its switch in the app shows off. One tap plays it again.']],
@@ -6681,7 +6687,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.46',APP_NOTE='Private voice on your computer';
+var APP_VER='15.47',APP_NOTE='Private voice on your computer';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -6791,7 +6797,7 @@ var scT=0;addEventListener('scroll',()=>{clearTimeout(scT);scT=setTimeout(()=>{i
 document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.closest('#view'))return;const s=d.querySelector('summary');if(!s)return;UXS.open[pageKey()+'|'+s.textContent.trim().slice(0,40)]=d.open},true);
 function uxAfterRender(){const k=pageKey();document.body.dataset.tab=tab;
  // open/closed sections as you left them
- document.querySelectorAll('#view details').forEach(d=>{const s=d.querySelector('summary');if(!s)return;const v=UXS.open[k+'|'+s.textContent.trim().slice(0,40)];if(v!=null&&d.open!==v)d.open=v});
+ document.querySelectorAll('#view details').forEach(d=>{const s=d.querySelector('summary');if(!s||d.dataset.rsec)return;const v=UXS.open[k+'|'+s.textContent.trim().slice(0,40)];if(v!=null&&d.open!==v)d.open=v});
  if(k!==UXS.last){const y=UXS.scroll[k];UXS.last=k;const want=UXS.restoreNext;UXS.restoreNext=false;if(want&&y!=null)requestAnimationFrame(()=>scrollTo(0,y))}
  uxNewEntries();uxHints();uxSteppers();uxDrag();uxWide();setTimeout(()=>{try{uxWide();uxSteppers();uxDrag()}catch(e){}},60)}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{uxAfterRender()}catch(e){}return r}}
@@ -7054,7 +7060,7 @@ function rshPayload(r){const V=document.getElementById('view'),txt=el=>(el.inner
  const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing li')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
  const sv=recServ??r.serv,sc=sv/r.serv;
  const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
- if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
+ if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc .rxprep ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
  o.n=o.n.slice(0,120);o.i=o.i.slice(0,60).map(x=>String(x).slice(0,160));o.x=o.x.slice(0,40).map(x=>String(x).slice(0,600));return o}
 
 var rshMakes=n=>t(n===1?'Makes 1 serving':'Makes {n} servings'.replace('{n}',n));
@@ -7532,7 +7538,7 @@ function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?
 /* every built-in ingredient must be known: in PREP_NONE or a PREP food (QA) */
 function prepKnown(n){n=String(n||'').trim().toLowerCase();return PREP_NONE.test(n)||PREP_ALL.some(p=>p[1].test(n))}
 function prepHTML(r){const L=rxPrep(r);if(!L.length)return'';
- return`<div class="card rxprep"><h3>Get it ready</h3><p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul></div>`}
+ return rsec('prep','Get it ready',`<p class="lab" style="margin:2px 0 8px">How to cut and prepare each ingredient before you start.</p><ul class="prep">${L.map(([a,b])=>`<li>${a?`<b>${esc(a)}</b>`:''}<span class="ppx">${esc(b)}</span></li>`).join('')}</ul>`,'','card rxprep')}
 if(typeof module!=='undefined')module.exports={rxPrep,prepKnown,prepDish,PREP_ALL,PREP_NONE};
 
 ;
@@ -7618,9 +7624,9 @@ function vCook(){const ws=mealWeek,L=cdBatches(ws),B=cookBatches(ws),days=Object
 /* on the recipe page, when it was opened from a cook day or the meal plan: what this batch is for */
 var recCook=null;
 function cdRecipeHTML(r){const c=recCook;if(!c||c.id!==r.id)return'';const b=cdFind(c.d,c.s);if(!b||b.r.id!==r.id)return'';
- return `<div class="card ckbanner"><h3>${esc(cdServ('Make {x} serving','Make {x} servings',b.sv))}</h3><p style="margin:4px 0 0">${esc(b.eat.length>1?cdT('Cook it on {x}. It covers {x} meals, the last one on {x}.',cdDay(b.d,1),b.eat.length,cdDay(cdLast(b),1)):cdT('Cook on {x} and eat it the same day.',cdDay(b.d,1)))}</p>
+ return rsec('cook',esc(cdServ('Make {x} serving','Make {x} servings',b.sv)),`<p style="margin:4px 0 0">${esc(b.eat.length>1?cdT('Cook it on {x}. It covers {x} meals, the last one on {x}.',cdDay(b.d,1),b.eat.length,cdDay(cdLast(b),1)):cdT('Cook on {x} and eat it the same day.',cdDay(b.d,1)))}</p>
  ${b.eat.length>1?cdTiles(b):''}${b.eat.length>1?`<p class="lab" style="margin:8px 0 0">${storeTip(b)}</p>`:''}
- ${b.sv!==r.serv?`<p class="lab" style="margin:6px 0 0">${esc(cdT('The recipe normally makes {x}. The amounts below are already changed to {x}.',fmtQ(r.serv),fmtQ(b.sv)))}</p>`:''}${b.sv>r.serv?'<p class="lab" style="margin:6px 0 0">It’s a bigger batch, so use a larger pan or cook it in two rounds, and allow a little more time.</p>':''}</div>`}
+ ${b.sv!==r.serv?`<p class="lab" style="margin:6px 0 0">${esc(cdT('The recipe normally makes {x}. The amounts below are already changed to {x}.',fmtQ(r.serv),fmtQ(b.sv)))}</p>`:''}${b.sv>r.serv?'<p class="lab" style="margin:6px 0 0">It’s a bigger batch, so use a larger pan or cook it in two rounds, and allow a little more time.</p>':''}`,'','card ckbanner')}
 /* the small line under a planned meal: "Make 3 servings, lasts to Wed" or "Cooked Mon" */
 function cdPlanNote(d,s){const b=cdFind(d,s);if(!b||b.eat.length<2)return'';return `<br><span class="lab ckpn">${esc(d===b.d?cdT('🍳 Make {x} servings, lasts to {x}',fmtQ(b.sv),cdDay(cdLast(b))):cdT('🥡 Leftovers from {x}',cdDay(b.d)))}</span>`}
 
@@ -7917,8 +7923,8 @@ function rxSwaps(r){const out=[],seen=new Set();if(!r||!Array.isArray(r.ing))ret
 var swapKnown=n=>SWAP_NONE.test(String(n||'').trim().toLowerCase())||!!rxSwapRow(n);
 function rxShopHTML(r){const F=rxForms(r),S=rxSwaps(r);if(!F.length&&!S.length)return'';
  const sep=typeof I18L!=='undefined'&&/^(?:zh|ja)$/.test(I18L)?'、':', ',nm=n=>`<b data-notr>${esc(n.map(rxShopNm).join(sep))}</b>`;
- return`<div class="card rxshop"><h3>Fresh, frozen or canned?</h3>${F.length?`<p class="lab" style="margin:2px 0 8px">What to buy for this recipe, where it makes a difference.</p><ul class="prep ffl">${F.map(f=>`<li><span class="ffh">${nm(f.n)}<span class="ffb ff-${f.c}">${esc(f.v)}</span></span><span class="ppx">${esc(f.t)}</span></li>`).join('')}</ul>`:`<p class="lab" style="margin:2px 0 8px">It makes no real difference for this recipe. Buy whatever is easiest.</p>`}
- ${S.length?`<details class="swl"><summary>Can’t find something?</summary><p class="lab" style="margin:2px 0 8px">What to use instead. Use the same amount unless it says otherwise. Swaps can change the nutrition, so check labels if you have an allergy.</p><ul class="prep">${S.map(x=>`<li>${nm([x.n])}${x.s.map((y,i)=>(i?'<span class="swor">or</span>':'')+`<span class="ppx">${esc(y)}</span>`).join('')}</li>`).join('')}</ul></details>`:''}</div>`}
+ return rsec('shop','Fresh, frozen or canned?',F.length?`<p class="lab" style="margin:2px 0 8px">What to buy for this recipe, where it makes a difference.</p><ul class="prep ffl">${F.map(f=>`<li><span class="ffh">${nm(f.n)}<span class="ffb ff-${f.c}">${esc(f.v)}</span></span><span class="ppx">${esc(f.t)}</span></li>`).join('')}</ul>`:`<p class="lab" style="margin:2px 0 8px">It makes no real difference for this recipe. Buy whatever is easiest.</p>`,'','card rxshop')+
+ (S.length?rsec('swap','Can’t find something?',`<p class="lab" style="margin:2px 0 8px">What to use instead. Use the same amount unless it says otherwise. Swaps can change the nutrition, so check labels if you have an allergy.</p><ul class="prep">${S.map(x=>`<li>${nm([x.n])}${x.s.map((y,i)=>(i?'<span class="swor">or</span>':'')+`<span class="ppx">${esc(y)}</span>`).join('')}</li>`).join('')}</ul>`,'','card swl'):'')}
 if(typeof module!=='undefined')module.exports={FF_T,FF_V,FORMS,SWAPS,rxForms,rxSwaps,swapKnown};
 
 ;

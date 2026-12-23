@@ -1710,7 +1710,7 @@ ul.ing .ingcv:hover{color:var(--acc)}ul.ing .ingcv:focus-visible{outline:2px sol
 ul.prep{list-style:none;margin:0;padding:0}ul.prep li{margin:0 0 9px;padding:0 0 9px;border-bottom:1px solid var(--line);line-height:1.45}ul.prep li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .ffh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:3px}.ffb{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
 .ff-fresh{color:light-dark(#2f6b34,#9fd6a3)}.ff-frozen{color:light-dark(#22608f,#9ccbf0)}.ff-canned{color:light-dark(#8a4b12,#f0bd8a)}.ff-either{color:var(--mut)}
-.swl{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.swl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between}.swl summary::-webkit-details-marker{display:none}.swl summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}.swl[open] summary::after{transform:rotate(-135deg)}.swor{font-size:13px;color:var(--mut)}
+.swor{font-size:13px;color:var(--mut)}
 ul.prep b{display:block;font-weight:700}ul.prep .ppx{display:block}
 /* 15.45 cook days: week graphic, cook day cards, batch note on the recipe */
 .ckhead,.ckrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 3px}
@@ -1744,3 +1744,10 @@ ul.prep b{display:block;font-weight:700}ul.prep .ppx{display:block}
 .ckbanner{border-left:5px solid var(--acc)}
 @media (max-width:640px){.ckname.n1{display:none}}
 @media(prefers-reduced-motion:reduce){.ckcard.flash{animation:none;outline:3px solid var(--acc)}}
+
+/* recipe page: every part folds */
+.rsec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:2px 10px;min-height:44px}.rsec>summary::-webkit-details-marker{display:none}
+.rsec>summary h3{margin:0;flex:1 1 auto;min-width:0}.rsec>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 4px;transition:transform .15s}.rsec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.card.rsec{padding-top:8px;padding-bottom:8px}.card.rsec[open]{padding-bottom:16px}
+.rsec:not(.card){border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 10px}
+@media(prefers-reduced-motion:reduce){.rsec>summary::after{transition:none}}
