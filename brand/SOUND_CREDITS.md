@@ -10,6 +10,7 @@ Edits for all files: trimmed, levelled, soft-limited and re-encoded as MP3. Loop
 | rain-window.mp3 | Rain from Half Open Window 2 · freesound.org/s/158689 | RutgerMuller | CC0 |
 | thunder.mp3 | Rain and Thunder Ambience Tübingen · freesound.org/s/369547 | Sheyvan | CC0 |
 | wind.mp3 | Wind on bushes… · freesound.org/s/711106 | felix.blume | CC0 |
+| wind-soft.mp3 | Quiet forest breeze (Wikimedia Commons), ticks repaired by tools/sound/make_soft_wind.py | Wikimedia Commons | public domain |
 | forest.mp3 | Forest quiet atmosphere with some birds · freesound.org/s/414098 | felix.blume | CC0 |
 | ocean.mp3 | Crashing Waves - Pacific Ocean · freesound.org/s/817075 | SecureSubset | CC0 |
 | stream.mp3 | Relaxing River Sound · freesound.org/s/722875 | IceVFX | CC0 |

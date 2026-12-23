@@ -7,7 +7,7 @@ var V0={addEventListener(){}},t=x=>x,esc=x=>String(x),save=()=>{},toast=()=>{},g
 var render=()=>{},qaRender=()=>{},layoutHTML=()=>'',vBody=()=>{},vMindTab=()=>{},vSleep=()=>{},soundStart=()=>{};
 function homeTime(){const h=new Date().getHours();return h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'sunset':'night'}
 function homeSeason(){const m=new Date().getMonth()+1;return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn'}
-function mctx(){try{MD.ctx=MD.ctx||new AudioContext();MD.ctx.resume()}catch(e){}return MD.ctx}
+function mctx(){try{MD.ctx=MD.ctx||new AudioContext({latencyHint:.1});MD.ctx.resume()}catch(e){}return MD.ctx}
 var SNDF={};
 function sndGet(n){const c=mctx();if(!SNDF[n])SNDF[n]=fetch('snd/'+n+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>c.decodeAudioData(b)).catch(e=>{delete SNDF[n];throw e});return SNDF[n]}
 // b: what the app was playing, {k:'amb',vol} or {k:'mix',mix,vol,end}

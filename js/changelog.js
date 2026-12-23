@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.52','2026-12-23','Smoother winter music',['The wind behind the winter ambient music is a new, smoother recording, without the small crackles.','Sound is prepared a little further ahead, so a busy phone is less likely to make music pop.']],
  ['15.51','2026-12-23','Sliders go all the way',['The handle on the music volume slider now reaches both ends of the bar. Every other slider in the app got the same fix.']],
  ['15.50','2026-12-23','Its own private voice on your computer',['Private voice on a computer no longer depends on your browser’s own speech. In English, Littlespring now brings its own, so it works in Chrome, Edge and Firefox.','The first tap on the 🎤 downloads it once (about 150 MB). After that it works offline, and what you say never leaves your computer.','Your words show up as you talk, and the bars on the button now move with your real voice.','“Grilled salmon” is now logged as one food, not two.']],
  ['15.49','2026-12-23','Music volume in Dewey’s menu',['Tap Dewey to change how loud the ambient music is. The new volume slider sits right under the music switch, on phones and computers.','You hear the change as you slide, here and in Settings. If the music is off, moving the slider turns it on.']],

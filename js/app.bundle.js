@@ -2178,7 +2178,8 @@ function moreRemHTML(){const S=st.settings,app=location.href.split('#')[0].split
 var MSOUNDS=[['none','Silence'],['rain','Rain'],['light-rain','Light rain'],['rain-window','Rain on a window'],['thunder','Thunderstorm'],['ocean','Ocean waves'],['stream','Stream'],['forest','Forest birds'],['wind','Wind in the trees'],['crickets','Night crickets'],['bowls','Singing bowls'],['brown','Deep calm noise'],['drone','Warm drone']];
 var MBREATH=[['none','No guide'],['box','Box breathing 4-4-4-4'],['478','Relax 4-7-8'],['calm','Slow 5-5']];
 var MD={run:false,end:0,start:0,len:0,iv:null,nodes:[],ctx:null,bell:0,paused:0};
-function mctx(){try{MD.ctx=MD.ctx||new(window.AudioContext||window.webkitAudioContext)();MD.ctx.resume&&MD.ctx.resume()}catch(e){}return MD.ctx}
+// sound is prepared a tenth of a second ahead, so a busy phone doesn't make it pop
+function mctx(){try{MD.ctx=MD.ctx||new(window.AudioContext||window.webkitAudioContext)({latencyHint:.1});MD.ctx.resume&&MD.ctx.resume()}catch(e){}return MD.ctx}
 function noiseBuf(c,type){const n=c.sampleRate*4,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let last=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(type==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}}return b}
 function bell(c,t,f=220,vol=.25,len=7){const out=c.createGain();out.gain.value=vol;out.connect(c.destination);[[1,1],[2.76,.45],[5.4,.25],[8.93,.12]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;o.type='sine';g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len/m**.35);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.5)})}
 function soundStart(kind,synthOnly){const c=mctx();if(!c||kind==='none')return;const t=c.currentTime,master=c.createGain();master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(+st.settings.medVol||.6,t+4);master.connect(c.destination);MD.nodes.push(master);
@@ -5727,6 +5728,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.52','2026-12-23','Smoother winter music',['The wind behind the winter ambient music is a new, smoother recording, without the small crackles.','Sound is prepared a little further ahead, so a busy phone is less likely to make music pop.']],
  ['15.51','2026-12-23','Sliders go all the way',['The handle on the music volume slider now reaches both ends of the bar. Every other slider in the app got the same fix.']],
  ['15.50','2026-12-23','Its own private voice on your computer',['Private voice on a computer no longer depends on your browser’s own speech. In English, Littlespring now brings its own, so it works in Chrome, Edge and Firefox.','The first tap on the 🎤 downloads it once (about 150 MB). After that it works offline, and what you say never leaves your computer.','Your words show up as you talk, and the bars on the button now move with your real voice.','“Grilled salmon” is now logged as one food, not two.']],
  ['15.49','2026-12-23','Music volume in Dewey’s menu',['Tap Dewey to change how loud the ambient music is. The new volume slider sits right under the music switch, on phones and computers.','You hear the change as you slide, here and in Settings. If the music is off, moving the slider turns it on.']],
@@ -6768,7 +6770,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.51',APP_NOTE='Sliders go all the way';
+var APP_VER='15.52',APP_NOTE='Smoother winter music';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -13525,7 +13527,9 @@ var AMBSEASON={
  autumn:{scale:[57,60,62,64,67,69,72,74],chords:[[45,52,60,64],[41,48,57,60],[48,55,64,67],[43,50,59,62]],wave:'sine'},
  winter:{scale:[65,67,69,72,74,77,79,81],chords:[[53,60,69,72],[50,57,65,69],[46,53,62,65],[48,55,64,67]],wave:'sine'}};
 var AMBTIME={morning:{tempo:1,bright:2600,bed:'forest',mel:.75},day:{tempo:1.1,bright:3000,bed:'stream',mel:.8},sunset:{tempo:.85,bright:1900,bed:'stream',mel:.6},night:{tempo:.65,bright:1200,bed:'crickets',mel:.4}};
-var ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?'wind':(AMBTIME[t]||AMBTIME.day).bed}};
+// winter's wind. The first one, 'wind' (wind on bushes), had small crackles; it's still used for meditation, and naming it here brings it back
+var AMBWIND='wind-soft';
+var ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?AMBWIND:(AMBTIME[t]||AMBTIME.day).bed}};
 var hz=m=>440*Math.pow(2,(m-69)/12);
 var ambVol=()=>{const v=+st.settings.ambVol;return isFinite(v)&&v>=0&&v<=1?v:.4};
 var ambCanBg=()=>!(typeof IOS!=='undefined'&&IOS);
@@ -13564,7 +13568,7 @@ function ambMelLoop(){if(!AMB.on)return;const m=AMB.mood,gap=(1.8+Math.random()*
   const t0=AMB.ctx.currentTime+.05;ambVoice(hz(m.S.scale[ambStep]+12),t0,2.6,.03,'sine',m.T.bright,true);if(Math.random()<.2)ambVoice(hz(m.S.scale[Math.max(0,ambStep-2)]+12),t0+.35,2.2,.018,'sine',m.T.bright,true)}
  AMB.tmr.push(setTimeout(ambMelLoop,gap*1000))}
 function ambBedSet(){const name=AMB.mood.bed;if(name===AMB.bedName)return;AMB.bedName=name;const c=AMB.ctx,old=AMB.bed;
- if(old){try{old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
+ if(old){try{old.g.gain.cancelScheduledValues(c.currentTime);old.g.gain.setValueAtTime(old.g.gain.value,c.currentTime);old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
  if(typeof sndGet!=='function')return;sndGet(name).then(b=>{if(!AMB.on||AMB.bedName!==name)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(AMB.master);s.start();g.gain.linearRampToValueAtTime(.16,c.currentTime+4);AMB.bed={s,g}}).catch(()=>{})}
 function ambOn(on){if(on&&AMB.on){st.settings.amb=true;save();ambPause(false);return}AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
  if(on){if(!AMB.started)ambStart();else{AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();AMB.bedName='';ambBedSet();ambFade(true)}}

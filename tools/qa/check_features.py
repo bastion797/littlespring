@@ -2541,6 +2541,12 @@ def big_screens(R, browser, base):
     R.check('it can be turned off in Settings', not ev("document.documentElement.classList.contains('compact')") and ev("st.settings.compact") is False)
     ev("document.querySelector('#bigset [data-act=ambset]').click()"); pg.wait_for_timeout(1500)
     R.check('ambient music turns on and plays its first chord', ev("AMB.on&&AMB.started&&AMB.tmr.length>0") and ev("st.settings.amb") is True)
+    r = ev("""async()=>{const hs=homeSeason,ht=homeTime;let n;homeSeason=()=>'winter';homeTime=()=>'day';try{n=ambMood().bed}finally{homeSeason=hs;homeTime=ht}
+      const b=await sndGet(n),x=b.getChannelData(0),B=Math.round(b.sampleRate/20);let k=0;
+      for(let i=2;i+B<x.length;i+=B){const d=new Float32Array(B);for(let j=0;j<B;j++)d[j]=Math.abs(x[i+j]-2*x[i+j-1]+x[i+j-2]);d.sort();if(d[B-1]>12*Math.max(d[B>>1],1e-6))k++}
+      return[n,Math.round(k/b.duration*600)/10]}""")
+    R.check('the wind behind the winter music has no crackles (sharp ticks a minute)', r[1] <= 3, r)
+    R.check('sound is prepared further ahead, so a busy phone doesn’t make it pop', ev("MD.ctx.baseLatency") >= .05, ev("MD.ctx.baseLatency"))
     R.check('the music button in the top bar shows it’s on', ev("document.getElementById('ambbtn').getAttribute('aria-pressed')") == 'true')
     hide = lambda h: ev("h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'))}", h)
     hide(True); pg.wait_for_timeout(2600)

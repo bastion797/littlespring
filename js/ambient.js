@@ -12,7 +12,9 @@ const AMBSEASON={
  autumn:{scale:[57,60,62,64,67,69,72,74],chords:[[45,52,60,64],[41,48,57,60],[48,55,64,67],[43,50,59,62]],wave:'sine'},
  winter:{scale:[65,67,69,72,74,77,79,81],chords:[[53,60,69,72],[50,57,65,69],[46,53,62,65],[48,55,64,67]],wave:'sine'}};
 const AMBTIME={morning:{tempo:1,bright:2600,bed:'forest',mel:.75},day:{tempo:1.1,bright:3000,bed:'stream',mel:.8},sunset:{tempo:.85,bright:1900,bed:'stream',mel:.6},night:{tempo:.65,bright:1200,bed:'crickets',mel:.4}};
-const ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?'wind':(AMBTIME[t]||AMBTIME.day).bed}};
+// winter's wind. The first one, 'wind' (wind on bushes), had small crackles; it's still used for meditation, and naming it here brings it back
+const AMBWIND='wind-soft';
+const ambMood=()=>{const s=typeof homeSeason==='function'?homeSeason():'spring',t=typeof homeTime==='function'?homeTime():'day';return{s,t,S:AMBSEASON[s]||AMBSEASON.spring,T:AMBTIME[t]||AMBTIME.day,bed:s==='winter'&&t!=='night'?AMBWIND:(AMBTIME[t]||AMBTIME.day).bed}};
 const hz=m=>440*Math.pow(2,(m-69)/12);
 const ambVol=()=>{const v=+st.settings.ambVol;return isFinite(v)&&v>=0&&v<=1?v:.4};
 const ambCanBg=()=>!(typeof IOS!=='undefined'&&IOS);
@@ -51,7 +53,7 @@ function ambMelLoop(){if(!AMB.on)return;const m=AMB.mood,gap=(1.8+Math.random()*
   const t0=AMB.ctx.currentTime+.05;ambVoice(hz(m.S.scale[ambStep]+12),t0,2.6,.03,'sine',m.T.bright,true);if(Math.random()<.2)ambVoice(hz(m.S.scale[Math.max(0,ambStep-2)]+12),t0+.35,2.2,.018,'sine',m.T.bright,true)}
  AMB.tmr.push(setTimeout(ambMelLoop,gap*1000))}
 function ambBedSet(){const name=AMB.mood.bed;if(name===AMB.bedName)return;AMB.bedName=name;const c=AMB.ctx,old=AMB.bed;
- if(old){try{old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
+ if(old){try{old.g.gain.cancelScheduledValues(c.currentTime);old.g.gain.setValueAtTime(old.g.gain.value,c.currentTime);old.g.gain.linearRampToValueAtTime(0,c.currentTime+3);setTimeout(()=>{try{old.s.stop()}catch(e){}},3200)}catch(e){}}
  if(typeof sndGet!=='function')return;sndGet(name).then(b=>{if(!AMB.on||AMB.bedName!==name)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(AMB.master);s.start();g.gain.linearRampToValueAtTime(.16,c.currentTime+4);AMB.bed={s,g}}).catch(()=>{})}
 function ambOn(on){if(on&&AMB.on){st.settings.amb=true;save();ambPause(false);return}AMB.on=on;AMB.user=false;AMB.paused=false;if(on&&typeof mctx==='function')mctx();st.settings.amb=on;save();ambBtnSync();
  if(on){if(!AMB.started)ambStart();else{AMB.mood=ambMood();ambChordLoop(0);ambMelLoop();AMB.bedName='';ambBedSet();ambFade(true)}}
