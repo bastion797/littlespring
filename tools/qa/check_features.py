@@ -2857,7 +2857,9 @@ def drive_sync(R, browser, base):
     show(pg2, "go('me');meSecOpen&&(meSecOpen.data=true);render()", 300); e2(TOK + "syPaint()")
     e2("document.querySelector('#sycard [data-act=sygd]').click()"); pg2.wait_for_timeout(800)
     R.check('a second device signing in is asked for the passphrase from the first', e2("/already syncs with this Google account/.test(document.getElementById('sycard').textContent)"))
-    pg2.fill('#sygpass', 'wrong passphrase'); pg2.click('#syggo'); pg2.wait_for_timeout(1500)
+    pg2.fill('#sygpass', 'half typed'); e2("st.settings.rwBuilt=0;rewardsRebuild(false)"); pg2.wait_for_timeout(300)
+    R.check('a refresh in the background doesn’t wipe what you’re typing', e2("st.settings.rwBuilt===2&&(document.getElementById('sygpass')||{}).value==='half typed'"))
+    pg2.fill('#sygpass', 'wrong passphrase'); pg2.click('#syggo'); msg_wait(pg2, 'doesn’t match')
     R.check('a wrong passphrase is turned down', "doesn’t match" in (e2("document.getElementById('symsg').textContent") or ''))
     e2("st.food.push({id:nid(),d:today(),n:'QA PC Pear',k:50});save()")
     pg2.fill('#sygpass', 'qa drive passphrase'); pg2.click('#syggo'); pg2.wait_for_timeout(2500)
@@ -2950,6 +2952,12 @@ def counts_and_private_feedback(R, browser, base):
     R.check('the report is sent to the form, with the reply address, and the sheet closes', 'The timer stopped' in body and 'me@example.com' in body and ev("document.getElementById('fbsheet').hidden"), body[:200])
     R.check('no errors', not errs, errs[:3])
     ctx.close()
+
+
+def msg_wait(pg, text, ms=15000):
+    """Wait for a sync message to show up: checking a passphrase or code takes a few seconds on a busy machine. If it never shows, the check after this fails."""
+    try: pg.wait_for_function("t=>((document.getElementById('symsg')||{}).textContent||'').includes(t)", arg=text, timeout=ms)
+    except Exception: pass
 
 
 def cook_days(R, browser, base):
@@ -3533,7 +3541,7 @@ def lss_sync(R, browser, base):
     R.check('when nothing changed, a sync round doesn’t download the file again', S.get('n304', 0) > n0)
     ctx3, pg3, errs3 = dev('phone'); e3 = pg3.evaluate
     show(pg3, me, 300); e3("LSS.url=%r;syPaint()" % URL); e3("document.querySelector('#sycard [data-act=sycodeopen]').click()"); pg3.wait_for_timeout(300)
-    pg3.fill('#sycode', code); pg3.click('#sycgo'); pg3.wait_for_timeout(1200)
+    pg3.fill('#sycode', code); pg3.click('#sycgo'); msg_wait(pg3, 'run out')
     R.check('a used code says it ran out', 'run out' in (e3("document.getElementById('symsg').textContent") or ''))
     lc = ev("syLinkCode()")
     e3("(async c=>{await syUseCode(c,'Phone browser')})(%s)" % json.dumps(lc)); pg3.wait_for_timeout(2000)

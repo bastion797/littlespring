@@ -32,7 +32,9 @@ async function rewardsRebuild(force){const S=st.settings;if(rwRunning||(!force&&
   L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);S.badgeLog=L;S.badgesGot=[...new Set([...(S.badgesGot||[]),...Object.keys(got)])];
   const G=GD(),A=G.at||(G.at={area:{},piece:{},own:{}});Object.assign(A.area,area);Object.assign(A.piece,piece);
   S.rwBuilt=2;save();if(typeof dbgAdd==='function')dbgAdd('info',`Reward dates rebuilt: ${L.length} badges, ${Object.keys(area).length} areas, ${Object.keys(piece).length} garden pieces (${Date.now()-t0} ms)`);
-  if(force&&tab==='garden'||tab==='me')render()}
+  // this finishes a few seconds after opening the app: never redraw over something being typed (it wiped the sync passphrase)
+  const typed=[...document.querySelectorAll('#view input,#view textarea')].some(i=>!/^(checkbox|radio|range|hidden)$/.test(i.type)&&(i===document.activeElement||i.value!==i.defaultValue));
+  if(force&&tab==='garden'||tab==='me'&&!typed)render()}
  catch(e){if(typeof dbgAdd==='function')dbgAdd('error','Reward dates: '+(e&&e.message||e))}finally{rwRunning=false}}
 setTimeout(()=>rewardsRebuild(false),6000);
 // health data imports can add months of history at once: date the rewards it earns properly
