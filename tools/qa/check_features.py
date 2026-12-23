@@ -2622,6 +2622,8 @@ def big_screens(R, browser, base):
     r = ev("[st.settings.ambVol,AMB.master.gain.value,JSON.parse(mpWhat().bg).vol]")
     R.check('…and all the way up', r[0] == 1 and r[1] > .55 and r[2] == 1, r)
     ev("ambOn(false);st.settings.ambVol=.4;save()")
+    r = ev("(()=>{const i=document.createElement('input');i.type='range';document.getElementById('view').append(i);const f=e=>{const c=getComputedStyle(e);return ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].map(k=>parseFloat(c[k]))};const a=[...f(i),...f(document.getElementById('ambqv'))];document.documentElement.classList.add('hicon');a.push(...f(i));document.documentElement.classList.remove('hicon');i.remove();return a})()")
+    R.check('slider handles reach both ends of their bar, in high contrast too', not any(r), r)
     R.check('no errors', not errs, errs)
     ctx.close()
 
