@@ -15,6 +15,7 @@ const NDEF=[
  ['bed','Sleep','Bedtime','Lights out, at your bedtime',{}],
  ['water','Food and water','Water','Every few hours during the day',{every:2,from:'09:00',to:'20:00'}],
  ['meals','Food and water','Log your meals','After breakfast, lunch and dinner',{b:'09:30',l:'13:30',d:'19:45'}],
+ ['noise','Food and water','Food noise check-ins','Dewey asks how you’re doing at the times you pick',{t:'15:00',t2:'20:30',t3:''}],
  ['weigh','Body','Weigh-in','Once a week, same time of day',{wd:'MO',t:'07:30'}],
  ['mood','Mind','Mood check-in','One tap a day',{t:'20:00'}],
  ['grat','Mind','Gratitude','Write one good thing',{t:'21:00'}],
@@ -40,6 +41,7 @@ function notifExtra(){const L=[],add=(id,title,body,t,wd,go)=>{const m=toM(t);L.
  if(nfOn('walk'))add(845,`🚶 ${B}: evening walk?`,'A 10-minute walk after dinner is great for digestion.',nf('walk').t,0,'startwalk');
  if(nfOn('water')){const w=nf('water');let t=toM(w.from),i=0;while(t<=toM(w.to)&&i<12){add(800+i,`💧 ${B}: water break`,'Time for a glass of water. Tap +Water on Home.',hhmm(t),0,'qawater');t+=(+w.every||2)*60;i++}}
  if(nfOn('meals')){const m=nf('meals');add(820,`🍳 ${B}: log breakfast?`,'What did you have? You can just say it.',m.b,0,'qavoice');add(821,`🥗 ${B}: log lunch?`,'What did you have? You can just say it.',m.l,0,'qavoice');add(822,`🍝 ${B}: log dinner?`,'What did you have? You can just say it.',m.d,0,'qavoice')}
+ if(nfOn('noise')){const w=nf('noise');[...new Set([w.t,w.t2,w.t3].filter(Boolean))].forEach((x,i)=>add(825+i,`💭 ${B}: how’s the food noise?`,'Want to take a quiet minute with me?',x,0,'noise'))}
  if(nfOn('weigh')){const w=nf('weigh');add(830,`⚖️ ${B}: weigh-in day`,'Step on the scale before eating, then log it.',w.t,NWD[w.wd]||2,'qaweight')}
  if(nfOn('grocery')){const g=nf('grocery');add(831,`🛒 ${B}: grocery day`,'Your grocery list is ready in Littlespring.',g.t,NWD[g.wd]||1,'meals')}
  if(nfOn('mood'))add(840,`🙂 ${B}: how was today?`,'One tap to log your mood.',nf('mood').t,0,'qamood');
@@ -79,6 +81,7 @@ function notifHTML(){const S=st.settings,nat=typeof NATIVE!=='undefined'&&NATIVE
   case'bed':return`<div class="nf-x">${tm('bed','bedT',bedT(),'Bedtime')}</div>`;
   case'water':return`<div class="nf-x">${tm(k,'from',o.from,'From')}${tm(k,'to',o.to,'To')}<label class="nf-t"><span>Every</span><select data-nfk="water" data-nff="every" aria-label="How often">${[1,2,3].map(h=>`<option value="${h}" ${(+o.every||2)===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select></label></div>`;
   case'meals':return`<div class="nf-x">${tm(k,'b',o.b,'Breakfast')}${tm(k,'l',o.l,'Lunch')}${tm(k,'d',o.d,'Dinner')}</div>`;
+  case'noise':return`<div class="nf-x">${tm(k,'t',o.t||'','Time 1')}${tm(k,'t2',o.t2||'','Time 2')}${tm(k,'t3',o.t3||'','Time 3')}</div>`;
   case'weigh':case'grocery':return`<div class="nf-x"><label class="nf-t"><span>Day</span><select data-nfk="${k}" data-nff="wd" aria-label="Day">${NWDL.map(([c,l])=>`<option value="${c}" ${o.wd===c?'selected':''}>${l}</option>`).join('')}</select></label>${tm(k,'t',o.t,'Time')}</div>`;
   case'workout':return`<p class="lab nf-n">${(S.days||[]).length?`On ${(S.days||[]).length} day${(S.days||[]).length>1?'s':''} a week at ${esc(fmtHM(S.rtime||'16:00'))}. Change the days in Workout reminders below.`:'Pick your days in Workout reminders below.'}</p>`;
   case'stretch':return`<div class="nf-x">${tm('stretch','remSt',S.remSt||'15:00','Time')}</div>`;

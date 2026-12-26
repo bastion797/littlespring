@@ -9,7 +9,7 @@
  x.friendsN=(st.friends||[]).length;
  x.cheers=(st.settings.fcheers||[]).length;
  x.fchalN=(st.fchal||[]).filter(c=>c.end&&c.end<today()).length;
- x.lessons=Object.keys((st.learn&&st.learn.done)||{}).length;x.checks=(st.hunger||[]).length;x.keepWk=typeof mtWeeksIn==='function'?mtWeeksIn():0;
+ x.lessons=Object.keys((st.learn&&st.learn.done)||{}).length;x.checks=(st.hunger||[]).filter(h=>h.k!=='more').length;x.keepWk=typeof mtWeeksIn==='function'?mtWeeksIn():0;
  const M=st.mindNotes||{};x.tnotes=['th','ps'].reduce((a,k)=>a+((M[k]&&M[k].notes)||[]).length,0);
 }catch(e){}return x}}
 BFAM.push(
@@ -34,7 +34,7 @@ if(typeof PRIV!=='undefined'){const add=r=>{if(!PRIV.some(x=>x[0]===r[0]))PRIV.p
  add(['therapy','🧠','Therapy and psychiatry notes','Session and visit notes, and things to bring up',()=>['th','ps'].reduce((a,k)=>a+(((st.mindNotes||{})[k]||{}).notes||[]).length+(((st.mindNotes||{})[k]||{}).items||[]).length,0),o=>({mindNotes:o.mindNotes}),()=>{st.mindNotes={}}]);
  add(['night','🌛','Night mode and snore clips','Nights tracked with the smart alarm, saved snore clips and your own alarm sound',()=>(st.nights||[]).length,o=>({nights:o.nights}),()=>{(st.nights||[]).forEach(n=>(n.clips||[]).forEach(c=>{try{nat('LSExtras','clipDelete',{f:c.f})}catch(e){}}));try{if(st.settings.alarmName){nat('LSExtras','alarmSoundClear').catch(()=>{});delete st.settings.alarmName}}catch(e){}st.nights=[]}]);
  add(['water','💧','Water','Glasses of water and the times you drank them',()=>Object.keys(st.water||{}).length,o=>({water:o.water,waterT:o.waterT}),()=>{st.water={};st.waterT={}}]);
- add(['hunger','💚','Hunger checks and cravings','From Help right now: how hungry you were, what you felt, cravings before and after',()=>(st.hunger||[]).length,o=>({hunger:o.hunger}),()=>{st.hunger=[]}]);
+ add(['hunger','💚','Hunger checks, cravings and food noise','From Help right now: how hungry you were, what you felt, and how strong cravings and food noise were',()=>(st.hunger||[]).length,o=>({hunger:o.hunger}),()=>{st.hunger=[]}]);
  add(['learn','🌱','Lessons','Which of Dewey’s lessons you read and your answers',()=>Object.keys((st.learn&&st.learn.done)||{}).length,o=>({learn:o.learn}),()=>{st.learn={}}]);
  add(['lab','📓','Experiments','Dewey’s lab notebook',()=>(st.experiments||[]).length,o=>({experiments:o.experiments}),()=>{st.experiments=[]}]);
  add(['friends','💚','Friends','Friends’ cards, cheers and shared challenges',()=>(st.friends||[]).length+(st.fchal||[]).length,o=>({friends:o.friends,fchal:o.fchal}),()=>{st.friends=[];st.fchal=[];delete st.settings.fcheers;delete st.settings.finbox}]);

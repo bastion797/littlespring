@@ -42,7 +42,7 @@ function i18nCompile(D){const P={byFirst:{},any:[]};
 /* ---------- translating the page as it changes ---------- */
 const I18O=new WeakMap(),I18M=new WeakMap(),I18A=['placeholder','aria-label','title','alt'];
 function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p.closest('script,style,textarea,[data-notr],[contenteditable=true]'))return;const o=I18O.has(n)?I18O.get(n):n.nodeValue;
-  if(!/[A-Za-z]/.test(o))return;const tr=t(o);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
+  if(!/[A-Za-z]/.test(o))return;let tr=t(o);if(ncOn())tr=ncText(o,tr,n);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
  if(n.nodeType!==1||n.closest('[data-notr]'))return;
  // sentences with bold words inside (“Tap <b>Save</b> to keep it”) are translated whole, so the words can move
  const mx=new Set();if(n.matches&&n.matches('b,strong,i,em'))mx.add(n.parentElement);n.querySelectorAll('b,strong,i,em').forEach(e=>mx.add(e.parentElement));
@@ -50,10 +50,10 @@ function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p
   if(![...e.childNodes].every(c=>c.nodeType===3||c.nodeType===1&&/^(B|STRONG|I|EM)$/.test(c.tagName)&&!c.attributes.length&&c.children.length===0))continue;
   const h=e.innerHTML.replace(/\s+/g,' ').replace(/<strong>/g,'<b>').replace(/<\/strong>/g,'</b>');if(!/[A-Za-z]{2}/.test(h.replace(/<[^>]+>/g,'')))continue;
   const k=h.trim(),tr=t(k);if(tr!==k){e.innerHTML=tr;I18M.set(e,e.innerHTML)}}
- const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const tr=t(v);if(tr!==v)e.setAttribute(a,tr)}}
+ const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){let tr=t(v);if(ncOn())tr=ncAttr(v,tr,e);if(tr!==v)e.setAttribute(a,tr)}}
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())i18nNode(x)}
 let i18nMO=null;
-function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(document.body);document.title=t('Littlespring');
+function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N&&!ncOn())return;i18nNode(document.body);document.title=t('Littlespring');
  i18nMO=new MutationObserver(R=>{for(const r of R){if(r.type==='characterData')i18nNode(r.target);else if(r.type==='attributes'){if(I18A.includes(r.attributeName))i18nNode(r.target.ownerElement||r.target)}else r.addedNodes.forEach(i18nNode)}});
  i18nMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18A})}
 
@@ -61,7 +61,7 @@ function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(docu
 {const loc=()=>(LANGS[I18L]||LANGS.en)[1];for(const[P,fs]of[[Date.prototype,['toLocaleDateString','toLocaleTimeString','toLocaleString']],[Number.prototype,['toLocaleString']]])for(const f of fs){const o=P[f];P[f]=function(l,opt){return o.call(this,l===undefined&&I18L!=='en'?loc():l,opt)}}}
 
 async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=(LANGS[code]||LANGS.en)[1];
- if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();return}
+ if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();if(typeof NCRE!=='undefined'&&NCRE&&ncOn())i18nStart();return}
  try{const r=await fetch('i18n/'+code+'.json');const D=await r.json();I18N=D;I18P=i18nCompile(D)}catch(e){I18N=null;return}
  i18nStart()}
 // reminders: titles and texts in the chosen language

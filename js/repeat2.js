@@ -8,14 +8,14 @@ const RPNTH=[[1,'first'],[2,'second'],[3,'third'],[4,'fourth'],[5,'last']];
 const RPMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 // which reminder a scheduled notification belongs to (built-in ones by id range)
 function rpKey(x){if(x.key)return x.key;const i=x.id;
- if(i===200)return'wind';if(i===210)return'bed';if((i>=1000&&i<1500)||(i>=3000&&i<4000))return'move';if(i>=800&&i<812)return'water';if(i>=820&&i<823)return'meals';
+ if(i===200)return'wind';if(i===210)return'bed';if((i>=1000&&i<1500)||(i>=3000&&i<4000))return'move';if(i>=800&&i<812)return'water';if(i>=820&&i<823)return'meals';if(i>=825&&i<828)return'noise';
  return({830:'weigh',831:'grocery',840:'mood',841:'grat',842:'habits',843:'med',844:'daylight',845:'walk',846:'tip',600:'stretch',700:'checkin'})[i]||(i>500&&i<510?'workout':null)}
 const RPNO=new Set(['behind']); // "only if you're behind" picks its own day
 const rpAll=()=>st.settings.nfRep||(st.settings.nfRep={});
 function rpGet(k){if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);return r&&r.rep||null}return rpAll()[k]||null}
 function rpSet(k,v){if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);if(r){if(v)r.rep=v;else delete r.rep}}else{if(v)rpAll()[k]=v;else delete rpAll()[k]}save();try{natReminders(true)}catch(e){}}
 // one time for the reminder (several times, like meals or water, keep their own times)
-const RPMULTI=new Set(['move','water','meals','wind','workout']);
+const RPMULTI=new Set(['move','water','meals','noise','wind','workout']);
 function rpTime(k){const S=st.settings;if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);return r?r.t:'09:00'}if(k==='bed')return typeof bedT==='function'?bedT():'23:00';if(k==='stretch')return S.remSt||'15:00';if(k==='checkin')return'10:00';return nf(k).t||'09:00'}
 function rpTimeSet(k,v){const S=st.settings;if(!v)return;if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);if(r)r.t=v}else if(k==='bed')S.bedT=v;else if(k==='stretch')S.remSt=v;else if(k!=='checkin')nf(k).t=v}
 const p2=n=>String(n).padStart(2,'0'),rpD=d=>new Date(d+'T12:00'),rpDim=(y,m)=>new Date(y,m+1,0).getDate();

@@ -213,7 +213,7 @@ function vHome(){
  const needBk=typeof bkDue==='function'?bkDue():(S.length||W.length)&&(!lb||Date.now()-lb>30*864e5);
  const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()],wday=(st.settings.days||[]).includes(DY)&&!S.some(x=>x.date===today());
  const mins=Math.max(10,Math.round(P.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5));
- const SEC={sprig:sprigHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
+ const SEC={sprig:sprigHTML(),noise:noiseCardHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
  <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>`,
   phase:phaseCard(),treat:st.settings.treatOff?'':treatHTML(),meals:mealsTodayHTML(),stats:`<div class="grid">
@@ -532,7 +532,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  const days=[...Array(7)].map((_,i)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()-i);return iso(x)}),logged=days.filter(x=>st.food.some(f=>f.d===x));
  const avg=logged.length?Math.round(logged.reduce((a,x)=>a+st.food.filter(f=>f.d===x).reduce((b,f)=>b+(+f.k||0),0),0)/logged.length):null;
  const recent=[];for(const f of st.food.slice().reverse()){tidyEntry(f);if(!recent.some(r=>r.n===f.n))recent.push(f);if(recent.length>=12)break}vFood.recent=recent;
- const meter=(lab,v,t,unit)=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?(unit==='kcal'?limBar(v,[[kLo()&&!isTreat(d)?kLo()+exKcal(d):0,'lo','Faster-loss target'],[+t,'hi','Limit']]):limBar(v,[[+t,'goal','Goal']],0,1)):''}</div>`;
+ const meter=(lab,v,t,unit)=>unit==='kcal'&&ncOn()?'':`<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span><b>${Math.round(v)}</b>${t?' / '+esc(t):''} ${unit}</span></div>${t?(unit==='kcal'?limBar(v,[[kLo()&&!isTreat(d)?kLo()+exKcal(d):0,'lo','Faster-loss target'],[+t,'hi','Limit']]):limBar(v,[[+t,'goal','Goal']],0,1)):''}</div>`;
  $('#bodyc').innerHTML=`<div class="row" style="justify-content:space-between;margin:10px 0"><button data-act="fday" data-d="-1" aria-label="Previous day">‹</button><b>${d===today()?'Today':fmtD(d)}</b><button data-act="fday" data-d="1" aria-label="Next day" ${d>=today()?'disabled':''}>›</button></div>
  <div class="card">${meter('Calories (limit)',k,kt?+kt+dayBonus(d):kt,'kcal')}${kt?'<div class="lab" style="margin-top:4px">'+kcalNote(k,d)+(exKcal(d)?' · 🏃 +'+exKcal(d)+' from exercise':'')+(kLo()&&!isTreat(d)?' · faster-loss target '+kLo().toLocaleString():'')+'</div>':''}${meter('Protein',p,pt,'g')}${burnHTML(d)}${nutMetersHTML(d)}
  <div class="row lab" style="justify-content:space-between;margin-top:10px"><span>7-day average: <b>${avg??'—'}</b>${avg!=null?' kcal':''}</span><a href="#me">${kt?'Change targets':'Set your targets'}</a></div></div>
@@ -2471,7 +2471,7 @@ function hmix(str){let x=7;for(const c of str)x=(Math.imul(x,31)+c.charCodeAt(0)
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-var HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+var HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 var homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 var homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
 var homeEdit=false;
@@ -4203,6 +4203,7 @@ function breakdownHTML(days){const F=st.food.filter(f=>days.includes(f.d)),out=[
  const ML=FMEALS.map(([k,i,l])=>[l,SUM(F.filter(f=>f.ml===k).map(f=>+f.k||0))]);if(SUM(ML.map(x=>x[1]))>0)out.push(['Calories by meal',donut(ML,'','','Calories by meal')]);
  const B=days.map(burnParts);const bs=[['Workouts',SUM(B.map(b=>b.wk))],['Yoga',SUM(B.map(b=>b.yo))],['Walks',SUM(B.map(b=>b.wa))],['Cardio',SUM(B.map(b=>b.ca))],['Everyday steps',SUM(B.map(b=>b.mv))]];
  if(SUM(bs.map(x=>x[1]))>0)out.push(['Calories burned by activity',donut(bs,Math.round(SUM(bs.map(x=>x[1]))).toLocaleString(),'kcal total','Calories burned by activity')]);
+ if(ncOn())out.length=0; // calorie numbers hidden: skip the three calorie charts
  const S=sessions().filter(s=>days.includes(s.date)),am=[['Strength',SUM(S.filter(s=>!s.cardio).map(s=>+s.dur||0))],['Yoga',SUM(S.filter(s=>s.cardio&&s.cardio.kind==='Yoga').map(s=>+s.cardio.min||+s.dur||0))],['Walking',SUM(st.walks.filter(w=>days.includes(w.d)).map(w=>+w.m||0))],['Other cardio',SUM(S.filter(s=>s.cardio&&!['Yoga','Walk'].includes(s.cardio.kind)).map(s=>+s.cardio.min||+s.dur||0))],['Meditation',SUM(medLog().filter(x=>days.includes(x.d)).map(x=>+x.m||0))]];
  if(SUM(am.map(x=>x[1]))>0)out.push(['Active time',donut(am,Math.round(SUM(am.map(x=>x[1]))).toLocaleString(),'minutes','Active time by type')]);
  const SL=st.sleep.filter(x=>days.includes(x.d)).map(x=>+x.h);if(SL.length>=3)out.push(['Sleep nights',donut([['Under 6 h',SL.filter(h=>h<6).length,'#F07C6C'],['6 to 7 h',SL.filter(h=>h>=6&&h<7).length,'#F2A93B'],['7 to 9 h',SL.filter(h=>h>=7&&h<=9).length,'#7FA77A'],['Over 9 h',SL.filter(h=>h>9).length,'#8E6AB8']],SL.length+'','nights','Sleep nights by length')]);
@@ -5167,6 +5168,8 @@ var HELP=[
   ['Change your calorie or protein targets','Me → Settings → Goals and calories.',{p:'me',sel:'text:Goals and calories',say:'Update your details in the calculator, or type your own targets.'}],
   ['What should I eat? (random ideas)','Eat → Food log → What should I eat?',{p:'food',sel:'#pkbtn',say:'Pick cook, order in or either, choose a mood like <b>Comfort</b> or <b>High protein</b>, and tap <b>Pick something</b>.'}],
   ['Hungry, or something else? (quick check)','Eat → Food log → Hungry, or something else?',{p:'food',sel:'#soshbtn',say:'Rate how hungry your body is and what you’re feeling. Littlespring suggests something that fits.'}],
+  ['Food noise: when you can’t stop thinking about food','Home → Food noise → Check in.',{p:'home',sel:'#noisecard',say:'Say how loud it is and how hungry you are. You’ll get a gentle next step. <b>Check-ins and settings</b> has reminders, and <b>Support</b> has free helplines.'}],
+  ['Hide calorie numbers','Me → Settings → Goals and calories → Hide calorie numbers.',{p:'me',sel:'[data-ncset]',say:'Tick <b>Hide calorie numbers</b> to take calorie counts, limits and calorie tips off every page. Your food log is still saved.'}],
   ['How filling a food is (calories per gram)','Eat → Food log → Find foods high in → Filling per calorie, or tap any food.',{p:'food',sel:'.nfind',say:'Tap <b>Filling per calorie</b> to see the foods you eat that give the most food for their calories.'}],
   ['Takeout dishes','Eat → Food log → Eating out, or search for a dish when you add food.',{p:'food',sel:'#outdet',say:'Search a dish, like <b>pad thai</b> or <b>tikka</b>, and tap <b>Add</b>. Takeout numbers are estimates.'}],
   ['Photos of everyday foods','Eat → Food log → food search and your food log',{p:'food',sel:'#fdq',say:'Everyday foods and store products show a photo of that kind of food, like a bowl of yogurt or a sliced apple. Look-alike foods share one photo, so it never shows a brand or package.'}],
@@ -5595,6 +5598,7 @@ var NDEF=[
  ['bed','Sleep','Bedtime','Lights out, at your bedtime',{}],
  ['water','Food and water','Water','Every few hours during the day',{every:2,from:'09:00',to:'20:00'}],
  ['meals','Food and water','Log your meals','After breakfast, lunch and dinner',{b:'09:30',l:'13:30',d:'19:45'}],
+ ['noise','Food and water','Food noise check-ins','Dewey asks how you’re doing at the times you pick',{t:'15:00',t2:'20:30',t3:''}],
  ['weigh','Body','Weigh-in','Once a week, same time of day',{wd:'MO',t:'07:30'}],
  ['mood','Mind','Mood check-in','One tap a day',{t:'20:00'}],
  ['grat','Mind','Gratitude','Write one good thing',{t:'21:00'}],
@@ -5620,6 +5624,7 @@ function notifExtra(){const L=[],add=(id,title,body,t,wd,go)=>{const m=toM(t);L.
  if(nfOn('walk'))add(845,`🚶 ${B}: evening walk?`,'A 10-minute walk after dinner is great for digestion.',nf('walk').t,0,'startwalk');
  if(nfOn('water')){const w=nf('water');let t=toM(w.from),i=0;while(t<=toM(w.to)&&i<12){add(800+i,`💧 ${B}: water break`,'Time for a glass of water. Tap +Water on Home.',hhmm(t),0,'qawater');t+=(+w.every||2)*60;i++}}
  if(nfOn('meals')){const m=nf('meals');add(820,`🍳 ${B}: log breakfast?`,'What did you have? You can just say it.',m.b,0,'qavoice');add(821,`🥗 ${B}: log lunch?`,'What did you have? You can just say it.',m.l,0,'qavoice');add(822,`🍝 ${B}: log dinner?`,'What did you have? You can just say it.',m.d,0,'qavoice')}
+ if(nfOn('noise')){const w=nf('noise');[...new Set([w.t,w.t2,w.t3].filter(Boolean))].forEach((x,i)=>add(825+i,`💭 ${B}: how’s the food noise?`,'Want to take a quiet minute with me?',x,0,'noise'))}
  if(nfOn('weigh')){const w=nf('weigh');add(830,`⚖️ ${B}: weigh-in day`,'Step on the scale before eating, then log it.',w.t,NWD[w.wd]||2,'qaweight')}
  if(nfOn('grocery')){const g=nf('grocery');add(831,`🛒 ${B}: grocery day`,'Your grocery list is ready in Littlespring.',g.t,NWD[g.wd]||1,'meals')}
  if(nfOn('mood'))add(840,`🙂 ${B}: how was today?`,'One tap to log your mood.',nf('mood').t,0,'qamood');
@@ -5659,6 +5664,7 @@ function notifHTML(){const S=st.settings,nat=typeof NATIVE!=='undefined'&&NATIVE
   case'bed':return`<div class="nf-x">${tm('bed','bedT',bedT(),'Bedtime')}</div>`;
   case'water':return`<div class="nf-x">${tm(k,'from',o.from,'From')}${tm(k,'to',o.to,'To')}<label class="nf-t"><span>Every</span><select data-nfk="water" data-nff="every" aria-label="How often">${[1,2,3].map(h=>`<option value="${h}" ${(+o.every||2)===h?'selected':''}>${h} hour${h>1?'s':''}</option>`).join('')}</select></label></div>`;
   case'meals':return`<div class="nf-x">${tm(k,'b',o.b,'Breakfast')}${tm(k,'l',o.l,'Lunch')}${tm(k,'d',o.d,'Dinner')}</div>`;
+  case'noise':return`<div class="nf-x">${tm(k,'t',o.t||'','Time 1')}${tm(k,'t2',o.t2||'','Time 2')}${tm(k,'t3',o.t3||'','Time 3')}</div>`;
   case'weigh':case'grocery':return`<div class="nf-x"><label class="nf-t"><span>Day</span><select data-nfk="${k}" data-nff="wd" aria-label="Day">${NWDL.map(([c,l])=>`<option value="${c}" ${o.wd===c?'selected':''}>${l}</option>`).join('')}</select></label>${tm(k,'t',o.t,'Time')}</div>`;
   case'workout':return`<p class="lab nf-n">${(S.days||[]).length?`On ${(S.days||[]).length} day${(S.days||[]).length>1?'s':''} a week at ${esc(fmtHM(S.rtime||'16:00'))}. Change the days in Workout reminders below.`:'Pick your days in Workout reminders below.'}</p>`;
   case'stretch':return`<div class="nf-x">${tm('stretch','remSt',S.remSt||'15:00','Time')}</div>`;
@@ -6619,7 +6625,7 @@ function vMe(){if(meOpen==='badges')meSecOpen.prog=1;const P=st.plan,u=esc(st.se
   ${done?'':'<p class="lab" style="margin:10px 0 0">Fill in the three steps below. It takes about 2 minutes, and the app uses it everywhere.</p>'}</div>
  ${autopilotHTML()}
  ${typeof syncCardHTML==='function'?syncCardHTML():''}
- ${typeof langHTML==='function'?langHTML():''}${meSec('goals','🎯 Goals and calories',1)}
+ ${typeof langHTML==='function'?langHTML():''}${meSec('goals','🎯 Goals and calories',1)}${ncCardHTML()}
  ${calcHTML()}
  <div class="card"><div class="grid"><label class="f" style="margin:0"><span>Goal weight (${u})</span><input id="goal" inputmode="decimal" value="${esc(st.settings.goal??'')}" placeholder="Optional"></label>
  <div></div><label class="f" style="margin:0"><span>Daily calorie limit</span><input id="kt" inputmode="numeric" value="${esc(st.settings.kcalT??'')}"></label><label class="f" style="margin:0"><span>Faster-loss target</span><input id="kl" inputmode="numeric" value="${esc(st.settings.kcalLo??'')}" placeholder="Optional"></label><label class="f" style="margin:0"><span>Protein / day (g)</span><input id="pt" inputmode="numeric" value="${esc(st.settings.protT??'')}"></label></div>
@@ -8057,7 +8063,7 @@ function i18nCompile(D){const P={byFirst:{},any:[]};
 /* ---------- translating the page as it changes ---------- */
 var I18O=new WeakMap(),I18M=new WeakMap(),I18A=['placeholder','aria-label','title','alt'];
 function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p.closest('script,style,textarea,[data-notr],[contenteditable=true]'))return;const o=I18O.has(n)?I18O.get(n):n.nodeValue;
-  if(!/[A-Za-z]/.test(o))return;const tr=t(o);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
+  if(!/[A-Za-z]/.test(o))return;let tr=t(o);if(ncOn())tr=ncText(o,tr,n);if(tr!==o){I18O.set(n,o);if(n.nodeValue!==tr)n.nodeValue=tr}return}
  if(n.nodeType!==1||n.closest('[data-notr]'))return;
  // sentences with bold words inside (“Tap <b>Save</b> to keep it”) are translated whole, so the words can move
  const mx=new Set();if(n.matches&&n.matches('b,strong,i,em'))mx.add(n.parentElement);n.querySelectorAll('b,strong,i,em').forEach(e=>mx.add(e.parentElement));
@@ -8065,10 +8071,10 @@ function i18nNode(n){if(n.nodeType===3){const p=n.parentNode;if(!p||p.closest&&p
   if(![...e.childNodes].every(c=>c.nodeType===3||c.nodeType===1&&/^(B|STRONG|I|EM)$/.test(c.tagName)&&!c.attributes.length&&c.children.length===0))continue;
   const h=e.innerHTML.replace(/\s+/g,' ').replace(/<strong>/g,'<b>').replace(/<\/strong>/g,'</b>');if(!/[A-Za-z]{2}/.test(h.replace(/<[^>]+>/g,'')))continue;
   const k=h.trim(),tr=t(k);if(tr!==k){e.innerHTML=tr;I18M.set(e,e.innerHTML)}}
- const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){const tr=t(v);if(tr!==v)e.setAttribute(a,tr)}}
+ const els=[n,...n.querySelectorAll('[placeholder],[aria-label],[title],[alt]')];for(const e of els)for(const a of I18A){const v=e.getAttribute&&e.getAttribute(a);if(v&&/[A-Za-z]/.test(v)){let tr=t(v);if(ncOn())tr=ncAttr(v,tr,e);if(tr!==v)e.setAttribute(a,tr)}}
  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())i18nNode(x)}
 var i18nMO=null;
-function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(document.body);document.title=t('Littlespring');
+function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N&&!ncOn())return;i18nNode(document.body);document.title=t('Littlespring');
  i18nMO=new MutationObserver(R=>{for(const r of R){if(r.type==='characterData')i18nNode(r.target);else if(r.type==='attributes'){if(I18A.includes(r.attributeName))i18nNode(r.target.ownerElement||r.target)}else r.addedNodes.forEach(i18nNode)}});
  i18nMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18A})}
 
@@ -8076,7 +8082,7 @@ function i18nStart(){if(i18nMO)i18nMO.disconnect();if(!I18N)return;i18nNode(docu
 {const loc=()=>(LANGS[I18L]||LANGS.en)[1];for(const[P,fs]of[[Date.prototype,['toLocaleDateString','toLocaleTimeString','toLocaleString']],[Number.prototype,['toLocaleString']]])for(const f of fs){const o=P[f];P[f]=function(l,opt){return o.call(this,l===undefined&&I18L!=='en'?loc():l,opt)}}}
 
 async function i18nLoad(code){I18L=code;I18F=null;document.documentElement.lang=(LANGS[code]||LANGS.en)[1];
- if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();return}
+ if(code==='en'){I18N=null;I18P={byFirst:{},any:[]};if(i18nMO)i18nMO.disconnect();if(typeof NCRE!=='undefined'&&NCRE&&ncOn())i18nStart();return}
  try{const r=await fetch('i18n/'+code+'.json');const D=await r.json();I18N=D;I18P=i18nCompile(D)}catch(e){I18N=null;return}
  i18nStart()}
 // reminders: titles and texts in the chosen language
@@ -8980,14 +8986,14 @@ var RPNTH=[[1,'first'],[2,'second'],[3,'third'],[4,'fourth'],[5,'last']];
 var RPMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 // which reminder a scheduled notification belongs to (built-in ones by id range)
 function rpKey(x){if(x.key)return x.key;const i=x.id;
- if(i===200)return'wind';if(i===210)return'bed';if((i>=1000&&i<1500)||(i>=3000&&i<4000))return'move';if(i>=800&&i<812)return'water';if(i>=820&&i<823)return'meals';
+ if(i===200)return'wind';if(i===210)return'bed';if((i>=1000&&i<1500)||(i>=3000&&i<4000))return'move';if(i>=800&&i<812)return'water';if(i>=820&&i<823)return'meals';if(i>=825&&i<828)return'noise';
  return({830:'weigh',831:'grocery',840:'mood',841:'grat',842:'habits',843:'med',844:'daylight',845:'walk',846:'tip',600:'stretch',700:'checkin'})[i]||(i>500&&i<510?'workout':null)}
 var RPNO=new Set(['behind']); // "only if you're behind" picks its own day
 var rpAll=()=>st.settings.nfRep||(st.settings.nfRep={});
 function rpGet(k){if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);return r&&r.rep||null}return rpAll()[k]||null}
 function rpSet(k,v){if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);if(r){if(v)r.rep=v;else delete r.rep}}else{if(v)rpAll()[k]=v;else delete rpAll()[k]}save();try{natReminders(true)}catch(e){}}
 // one time for the reminder (several times, like meals or water, keep their own times)
-var RPMULTI=new Set(['move','water','meals','wind','workout']);
+var RPMULTI=new Set(['move','water','meals','noise','wind','workout']);
 function rpTime(k){const S=st.settings;if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);return r?r.t:'09:00'}if(k==='bed')return typeof bedT==='function'?bedT():'23:00';if(k==='stretch')return S.remSt||'15:00';if(k==='checkin')return'10:00';return nf(k).t||'09:00'}
 function rpTimeSet(k,v){const S=st.settings;if(!v)return;if(k.startsWith('c:')){const r=custRem().find(x=>'c:'+x.id===k);if(r)r.t=v}else if(k==='bed')S.bedT=v;else if(k==='stretch')S.remSt=v;else if(k!=='checkin')nf(k).t=v}
 var p2=n=>String(n).padStart(2,'0'),rpD=d=>new Date(d+'T12:00'),rpDim=(y,m)=>new Date(y,m+1,0).getDate();
@@ -10923,7 +10929,7 @@ V0.addEventListener('change',e=>{const el=e.target;if(el.id==='tnnx'){tnData()[t
  x.friendsN=(st.friends||[]).length;
  x.cheers=(st.settings.fcheers||[]).length;
  x.fchalN=(st.fchal||[]).filter(c=>c.end&&c.end<today()).length;
- x.lessons=Object.keys((st.learn&&st.learn.done)||{}).length;x.checks=(st.hunger||[]).length;x.keepWk=typeof mtWeeksIn==='function'?mtWeeksIn():0;
+ x.lessons=Object.keys((st.learn&&st.learn.done)||{}).length;x.checks=(st.hunger||[]).filter(h=>h.k!=='more').length;x.keepWk=typeof mtWeeksIn==='function'?mtWeeksIn():0;
  const M=st.mindNotes||{};x.tnotes=['th','ps'].reduce((a,k)=>a+((M[k]&&M[k].notes)||[]).length,0);
 }catch(e){}return x}}
 BFAM.push(
@@ -10948,7 +10954,7 @@ if(typeof PRIV!=='undefined'){const add=r=>{if(!PRIV.some(x=>x[0]===r[0]))PRIV.p
  add(['therapy','🧠','Therapy and psychiatry notes','Session and visit notes, and things to bring up',()=>['th','ps'].reduce((a,k)=>a+(((st.mindNotes||{})[k]||{}).notes||[]).length+(((st.mindNotes||{})[k]||{}).items||[]).length,0),o=>({mindNotes:o.mindNotes}),()=>{st.mindNotes={}}]);
  add(['night','🌛','Night mode and snore clips','Nights tracked with the smart alarm, saved snore clips and your own alarm sound',()=>(st.nights||[]).length,o=>({nights:o.nights}),()=>{(st.nights||[]).forEach(n=>(n.clips||[]).forEach(c=>{try{nat('LSExtras','clipDelete',{f:c.f})}catch(e){}}));try{if(st.settings.alarmName){nat('LSExtras','alarmSoundClear').catch(()=>{});delete st.settings.alarmName}}catch(e){}st.nights=[]}]);
  add(['water','💧','Water','Glasses of water and the times you drank them',()=>Object.keys(st.water||{}).length,o=>({water:o.water,waterT:o.waterT}),()=>{st.water={};st.waterT={}}]);
- add(['hunger','💚','Hunger checks and cravings','From Help right now: how hungry you were, what you felt, cravings before and after',()=>(st.hunger||[]).length,o=>({hunger:o.hunger}),()=>{st.hunger=[]}]);
+ add(['hunger','💚','Hunger checks, cravings and food noise','From Help right now: how hungry you were, what you felt, and how strong cravings and food noise were',()=>(st.hunger||[]).length,o=>({hunger:o.hunger}),()=>{st.hunger=[]}]);
  add(['learn','🌱','Lessons','Which of Dewey’s lessons you read and your answers',()=>Object.keys((st.learn&&st.learn.done)||{}).length,o=>({learn:o.learn}),()=>{st.learn={}}]);
  add(['lab','📓','Experiments','Dewey’s lab notebook',()=>(st.experiments||[]).length,o=>({experiments:o.experiments}),()=>{st.experiments=[]}]);
  add(['friends','💚','Friends','Friends’ cards, cheers and shared challenges',()=>(st.friends||[]).length+(st.fchal||[]).length,o=>({friends:o.friends,fchal:o.fchal}),()=>{st.friends=[];st.fchal=[];delete st.settings.fcheers;delete st.settings.finbox}]);
@@ -11266,6 +11272,167 @@ var insSosC=null;
   if(n/nh.length>=.4){const lab=(SOSF.find(x=>x[0]===f)||[,f])[1].toLowerCase();out.push({i:'🍽️',t:`Most times you wanted to eat without being very hungry, you felt ${lab} (${n} of ${nh.length}).`,g:true,s:n/nh.length*2})}}
  const cr=L.filter(x=>x.k==='crave'&&x.b!=null&&x.a!=null);if(cr.length>=3){const dn=cr.filter(x=>x.a<x.b).length;if(dn/cr.length>=.5)out.push({i:'🌬️',t:`Riding out a craving for 3 minutes made it weaker ${dn} of ${cr.length} times.`,g:true,s:dn/cr.length*1.5})}
  const v=base.concat(out).sort((x,y)=>(y.g-x.g)||(y.s-x.s));Object.keys(base).filter(k=>k.startsWith('__')).forEach(k=>v[k]=base[k]);v.__s=1;insSosC={k:ck,v};return v}catch(e){return base}}}
+
+;
+
+/* ---- js/nocal2.js ---- */
+/* Littlespring · Hide calorie numbers (15.53). st.settings.hideCal, off by default. Counting can make food noise and binge eating
+   worse for some people, so this takes calorie numbers, limits and calorie nudges off every page. Food is still logged with its
+   calories, so nothing is lost and turning it off brings everything back.
+   How: js/i18n.js already looks at every piece of text as it appears; when this is on, ncText drops the parts that give a calorie
+   number or limit (“520 kcal · 30 g protein” → “30 g protein”) and hides boxes that only held one. Bars, rings, tips and charts
+   about calories are left out at the source below. Anything inside [data-nckeep], and Help and What's new, is left alone. */
+function ncOn(){return!!(typeof st!=='undefined'&&st&&st.settings&&st.settings.hideCal)}
+var NCW='kcal|calor[ií]\\p{L}*|kalorien\\p{L}*|卡路里|千卡|大卡|热量|カロリー',NCRE=new RegExp(NCW,'iu');
+var NCLIM=/faster[- ]loss|calorie (limit|target|goal)|your limit|limit every day/i;
+var NCLAB=/^\W*(daily |net |total |today.s )?(calories|kcal)( \(limit\)| a day| total| eaten| burned|\/day| per gram| by meal| by macro)?\W*$/i;
+// boxes that are only about calories: the whole card goes
+var NCCARD=/^\W*(Avg calories|Filling per calorie)\W*$/i;
+var ncSkip=n=>{const p=n.nodeType===1?n:n.parentElement;return!p||(typeof tab!=='undefined'&&(tab==='help'||tab==='changes')&&!!p.closest('#view'))||!!p.closest('[data-nckeep],textarea,script,style')};
+// s: the text as shown; o: the English original
+function ncCut(o,s){const hit=x=>NCRE.test(x)&&/\d/.test(x);if(NCLIM.test(o)&&!o.includes(' · '))return'';
+ return s.split(' · ').map(p=>{if(!hit(p)&&!NCLIM.test(p))return p;const S=p.split(/(?<=[.!?])\s+|(?<=[。！？])/);return S.length>1?S.filter(x=>!hit(x)&&!NCLIM.test(x)).join(' '):null}).filter(x=>x!==null&&x!=='').join(' · ')}
+function ncShown(e){if(e.querySelector('img,svg,canvas,input,select,textarea'))return true;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){if(/[^\s·•|/()]/.test(x.nodeValue)&&!(x.parentElement.closest('[data-nc]')&&e.contains(x.parentElement.closest('[data-nc]'))))return true}return false}
+function ncHide(e){for(let i=0;e&&i<5;i++){if(e.id==='view'||e.id==='toast'||e.id==='undo'||e.id==='undoT'||e.id==='sossheet'||e===document.body||e.matches('.wrap,main,section'))return;e.dataset.nc='1';e=e.parentElement;if(!e||ncShown(e))return}}
+function ncText(o,s,n){const p=n.parentElement;if(!p||ncSkip(n))return s;
+ if(!NCRE.test(o)&&!NCRE.test(s)&&!NCLIM.test(o)){if(p.dataset.nc&&s.trim())delete p.dataset.nc;return s}
+ if(NCCARD.test(o)){queueMicrotask(()=>{const c=p.closest('button,.sumg>div,.donut,.card');ncHide(c||p)});return s}
+ if(NCLIM.test(o)&&p.closest('label')&&p.closest('label').querySelector('input')){queueMicrotask(()=>ncHide(p.closest('label')));return s}
+ if(NCLAB.test(o)){queueMicrotask(()=>{let e=p;for(let i=0;i<3&&e;i++){if(/\d/.test(e.textContent)&&e.textContent.length<70&&!e.matches('.card,#view,.wrap')&&!e.querySelector('input,select')){ncHide(e);return}e=e.parentElement;if(!e||e.textContent.length>=70)break}if(!p.closest('label')||p.tagName==='SPAN'&&!p.closest('label').querySelector('input,select'))ncHide(p)});return s}
+ const r=ncCut(o,s);if(r===s)return s;if(!r.trim()){if(p.id==='toast'||p.id==='undoT')return t('Saved');queueMicrotask(()=>{if(!ncShown(p))ncHide(p)});return''}return r}
+var ncAttr=(o,s,e)=>ncSkip(e)||!NCRE.test(o)&&!NCRE.test(s)?s:ncCut(o,s);
+function ncSet(on){st.settings.hideCal=!!on;if(!on)delete st.settings.hideCal;save();document.querySelectorAll('[data-nc]').forEach(e=>delete e.dataset.nc);if(on)i18nStart();else if(!I18N&&i18nMO)i18nMO.disconnect();render();try{natWidget()}catch(e){}try{natReminders(true)}catch(e){}}
+function ncCardHTML(){return`<div class="card" data-nckeep style="margin-bottom:10px"><label class="row" style="gap:10px;flex-wrap:nowrap;margin:0"><input type="checkbox" data-ncset ${ncOn()?'checked':''} style="width:22px;min-height:22px"><span><b>🙈 Hide calorie numbers</b><span class="lab" style="display:block">Takes calorie counts, limits and calorie tips off every page. Food you log is still saved, so you can turn this off any time.</span></span></label></div>`}
+document.addEventListener('change',e=>{const c=e.target;if(!c.matches||!c.matches('[data-ncset]'))return;const y=scrollY;ncSet(c.checked);toast(ncOn()?'Those numbers are hidden now':'Calorie numbers are back');scrollTo(0,y)},true);
+
+/* calorie-only pieces, left out at the source */
+{const off=(f,v)=>function(){return ncOn()?v:f.apply(this,arguments)};
+ kcalNote=off(kcalNote,'');burnHTML=off(burnHTML,'');treatHTML=off(treatHTML,'');treatSetHTML=off(treatSetHTML,'');eatBackHTML=off(eatBackHTML,'');autopilotHTML=off(autopilotHTML,'');fillRowHTML=off(fillRowHTML,'');
+ const bad=x=>NCRE.test(x)||NCLIM.test(x),_M=METRICS;METRICS=function(){const L=_M.apply(this,arguments);return ncOn()?L.filter(m=>m[0]!=='kcal'&&m[0]!=='burn'&&m[0]!=='treat'):L};
+ const _s=sprigTips;sprigTips=function(){const L=_s.apply(this,arguments);return ncOn()?L.filter(x=>!bad(JSON.stringify(x))):L};
+ const _i=insights;insights=function(){const L=_i.apply(this,arguments);if(!ncOn())return L;const v=L.filter(x=>!bad(x.t));Object.keys(L).filter(k=>k.startsWith('__')).forEach(k=>v[k]=L[k]);return v};
+ const _n=natPlan;natPlan=function(){const L=_n.apply(this,arguments);return ncOn()?L.filter(x=>!bad(x.title+' '+x.body)):L};
+ const _f=rshFacts;rshFacts=function(o){return _f.call(this,ncOn()?{...o,k:0}:o)}}
+if(ncOn())i18nStart();
+
+;
+
+/* ---- js/noise2.js ---- */
+/* Littlespring · Food noise (15.53). Asked for by Sebastian's family. Lives inside the Help right now sheet (js/sos2.js):
+   - "Food noise" on Home: how loud is it (1-5), how hungry is your body, then eat, or a 3-minute pause and something else to do
+   - "I ate more than I wanted": a kind next step, never making up for it (no skipping meals, no extra exercise)
+   - patterns: time of day, sleep and long gaps without food compared with how loud it was
+   - check-in reminders at times you pick (off until you turn them on), and a switch that hides calorie numbers (js/nocal2.js)
+   - support: free US helplines, 988 and findahelpline.com for everywhere else. Numbers checked 2026-12-26; recheck now and then.
+   Approach follows NHS and NICE guidance for binge eating: regular meals, no "don't overeat" alerts, no guilt, no rewards for eating less.
+   Saved in st.hunger: {k:'noise',v,h,g,a} (g = hours since the last logged meal, a = how loud after the pause) and {k:'more',f}. */
+var FNV=[[1,'Quiet'],[2,'A little'],[3,'Noticeable'],[4,'Loud'],[5,'Very loud']];
+var FNF=[['stress','Stressed'],['tired','Tired'],['sad','Sad'],['lonely','Lonely'],['bored','Bored'],['hungry','Very hungry'],['gap','Went a long time without eating'],['happy','Enjoying myself'],['idk','Not sure']];
+var FNWAVE=['Let your shoulders drop.','Breathe in slowly. Breathe out longer than you breathed in.','Name the thought: “That’s food noise.” You don’t have to argue with it.','Look around and find three things you like.','Notice if it’s any quieter now.'];
+var fnLog=()=>hungerLog().filter(x=>x.k==='noise'&&+x.v>0);
+var fnRow=(act,L,lab)=>`<div class="sosgrid">${L.map(([v,l])=>sosBtn(act,lab(v,l),` data-v="${v}"`)).join('')}</div>`;
+var fnFoot=()=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:14px"><button class="chip" data-act="fngo" data-p="npat">📊 Patterns</button><button class="chip" data-act="fngo" data-p="nset">⚙️ Check-ins and settings</button><button class="chip" data-act="fngo" data-p="nhelp">💚 Support</button></div>`;
+
+/* the card on Home */
+function noiseCardHTML(){try{if(typeof intOn==='function'&&!intOn('food'))return''}catch(e){}
+ return`<div class="card" id="noisecard"><div class="ex-top"><h3>💭 Food noise</h3></div><p class="lab" style="margin:2px 0 8px">Can’t stop thinking about food? Take a minute.</p>
+ <button class="pri wide" data-act="sosopen" data-p="noise">Check in</button><button class="ghost" data-act="sosopen" data-p="more" style="width:100%;margin-top:6px">I ate more than I wanted</button></div>`}
+
+/* ---------- the check-in ---------- */
+function fnNoise(){const S=sosS,lm=lastMealH();
+ if(!S.v)return`<img src="img/art/buddy-wave-poster.webp" alt="Dewey" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto"><h2 style="margin:0 0 4px">How loud is the food noise?</h2><p class="lab" style="margin:0 0 10px">Food noise is thinking about food when you’d rather not. Lots of people have it.</p>${fnRow('fnv',FNV,(v,l)=>`${v} · ${l}`)}${fnFoot()}`;
+ if(!S.h)return`<h2 style="margin:0 0 4px">How hungry is your body?</h2><p class="lab" style="margin:0 0 10px">Notice your stomach, not your thoughts.</p>${fnRow('fnh',SOSH,(v,l)=>`${v} · ${l}`)}`;
+ if(S.wave&&!S.done)return`<h2 style="margin:0 0 4px">A 3-minute pause</h2><p style="margin:0 0 8px">Nothing to decide yet. Just let it be there.</p>
+  <div class="soswave" aria-live="polite"><b id="sosct">3:00</b><p id="sosstep" style="margin:6px 0 0">${FNWAVE[0]}</p></div><div class="sosgrid" style="margin-top:10px">${sosBtn('fnskip','I’m ready to check again')}</div>`;
+ if(S.done&&!S.a)return`<h2 style="margin:0 0 4px">How loud is it now?</h2>${fnRow('fna',FNV,(v,l)=>`${v} · ${l}`)}`;
+ if(S.done)return`<h2 style="margin:0 0 6px">${S.a<S.v?'A bit quieter':'Still there, and that’s OK'}</h2><p style="margin:0 0 10px">${S.a<S.v?'Pausing helped this time. It’s here whenever you need it.':'If you’d like to eat something, that’s fine too. Put it on a plate, sit down and enjoy it.'}</p><div class="sosgrid">${S.a<S.v?'':sosBtn('sospick','🎲 What should I eat?')}${sosBtn('sosdone','Done')}</div>`;
+ const gap=lm!=null&&lm>=4,eat=S.h>=3||gap;
+ if(eat)return`<h2 style="margin:0 0 6px">Time to eat</h2><p style="margin:0 0 6px">${S.h>=3?'Your body is asking for food, and hunger makes food noise louder.':'It’s been a while since your last logged meal, and long gaps can make food noise louder.'}</p><p style="margin:0 0 10px">Have a meal or a snack you like. Eating regularly through the day helps keep it quieter.</p>
+  <div class="sosgrid">${sosBtn('sospick','🎲 What should I eat?')}${S.h>=3?'':sosBtn('fnwave','⏳ Pause for 3 minutes')}${sosBtn('sosdone','Done')}</div>`;
+ return`<h2 style="margin:0 0 6px">Let’s turn it down a little</h2><p style="margin:0 0 10px">Your body isn’t very hungry, so something else may help more. Pick one:</p>
+  <div class="sosgrid">${sosBtn('fnwave','⏳ Pause for 3 minutes')}${sosBtn('sosbreath','🌬️ Breathe for 2 minutes')}${sosBtn('sosdone','🚶 I’ll take a short walk')}${sosBtn('sossounds','🎵 Play calm sounds')}${sosBtn('sosjournal','📝 Write two lines')}${sosBtn('fneat','I’ll eat something, and enjoy it')}</div>`}
+
+/* ---------- after eating more than you wanted ---------- */
+function fnMore(){const S=sosS;return`<h2 style="margin:0 0 6px">That happens to a lot of people</h2><p style="margin:0 0 8px">You didn’t fail, and there’s nothing to make up for.</p>
+ <ul style="margin:0 0 12px;padding-left:20px"><li style="margin:6px 0">Get comfortable. Loose clothes, a soft seat, a few slow breaths.</li><li style="margin:6px 0">Have your next meal at the usual time. Skipping it often makes food noise louder.</li><li style="margin:6px 0">No extra workout needed.</li></ul>
+ ${S.f?'<p class="lab" style="margin:0 0 10px">Saved. Thanks for being honest with yourself.</p>':`<p class="lab" style="margin:0 0 4px">What was going on? (optional)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${FNF.map(([k,l])=>`<button class="chip" data-act="fnf" data-v="${k}">${l}</button>`).join('')}</div>`}
+ <div class="sosgrid">${sosBtn('sosbreath','🌬️ Breathe for 2 minutes')}${sosBtn('sosjournal','📝 Write a kind note to yourself')}${sosBtn('sosdone','Done')}</div>
+ <p class="lab" style="margin:12px 0 6px">If this happens often, or feels out of your control, you’re not alone and it can get better with help.</p><button class="chip" data-act="fngo" data-p="nhelp">💚 Find support</button>`}
+
+/* ---------- support ---------- */
+function fnHelp(){const row=(n,tel,d)=>`<div class="card" style="margin:0 0 10px"><b>${n}</b><p class="lab" style="margin:4px 0 8px">${d}</p><a class="btn" href="tel:${tel.replace(/[^\d]/g,'')}">📞 <span data-notr>${tel}</span></a></div>`;
+ return`<h2 style="margin:0 0 6px">Talking to someone helps</h2><p style="margin:0 0 10px">If you often eat until it hurts, eat in secret, or feel like you can’t stop, a doctor or an eating disorder helpline can help. It’s common and treatable.</p>
+ ${row('National Alliance for Eating Disorders','1-866-662-1235','US, free. Weekdays 9 am to 7 pm Eastern. Answered by licensed therapists, in English and Spanish.')}
+ ${row('ANAD Eating Disorders Helpline','1-888-375-7767','US, free. Weekdays 9 am to 9 pm Central. Support and help finding treatment.')}
+ ${row('988 Suicide and Crisis Lifeline','988','US, free, day and night. Call or text if you’re in crisis or thinking about hurting yourself. In an emergency, call 911.')}
+ <p style="margin:0 0 8px">Outside the US, find a free helpline in your country:</p><a class="btn" href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>
+ <p class="lab" style="margin:12px 0 0">Littlespring is not medical care. Nothing you save here is sent to these services.</p>`}
+
+/* ---------- patterns ---------- */
+var FNT=[['Morning',5,12],['Afternoon',12,17],['Evening',17,22],['Late night',22,29]];
+function fnPatterns(){const L=fnLog().filter(x=>x.d>=addD(today(),-90)),avg=a=>a.reduce((s,x)=>s+x,0)/a.length,out=[];
+ const T=FNT.map(([l,a,b])=>{const v=L.filter(x=>{const h=parseInt(x.t,10);return x.t&&!isNaN(h)&&(h<5?h+24:h)>=a&&(h<5?h+24:h)<b}).map(x=>+x.v);return{l,n:v.length,m:v.length?avg(v):0}});
+ const D=new Set(L.map(x=>x.d)).size,ok=L.length>=8&&D>=5;if(!ok)return{ok,n:L.length,T,out};
+ const cmp=(A,B,min)=>A.length>=3&&B.length>=3&&avg(A)-avg(B)>=min,top=T.filter(x=>x.n>=3).sort((a,b)=>b.m-a.m)[0];
+ if(top){const rest=T.filter(x=>x!==top&&x.n>0),n=rest.reduce((s,x)=>s+x.n,0),m=n?rest.reduce((s,x)=>s+x.m*x.n,0)/n:0;
+  if(n>=3&&top.m-m>=.6)out.push({i:'🕐',t:{Morning:'Food noise is usually loudest in the morning.',Afternoon:'Food noise is usually loudest in the afternoon.',Evening:'Food noise is usually loudest in the evening.','Late night':'Food noise is usually loudest late at night.'}[top.l],tip:'A check-in reminder just before then may help.',s:top.m-m})}
+ const sl=x=>{const s=st.sleep.find(y=>y.d===x.d);return s&&+s.h?+s.h:null},S=L.map(x=>[sl(x),+x.v]).filter(x=>x[0]!=null),a=S.filter(x=>x[0]<6.5).map(x=>x[1]),b=S.filter(x=>x[0]>=7).map(x=>x[1]);
+ if(cmp(a,b,.5))out.push({i:'😴',t:'Food noise tends to be louder after short nights.',tip:'An earlier night may help more than willpower.',s:avg(a)-avg(b)});
+ const G=L.filter(x=>x.g!=null),c=G.filter(x=>x.g>=4).map(x=>+x.v),d=G.filter(x=>x.g<4).map(x=>+x.v);
+ if(cmp(c,d,.5))out.push({i:'🍽️',t:'Food noise tends to be louder after 4 or more hours without food.',tip:'A snack between meals may help keep it quieter.',s:avg(c)-avg(d)});
+ const P=L.filter(x=>+x.a>0),q=P.filter(x=>x.a<x.v).length;if(P.length>=3&&q/P.length>=.5)out.push({i:'🌬️',t:`Pausing for 3 minutes made food noise quieter ${q} of ${P.length} times.`,tip:'',s:q/P.length});
+ return{ok,n:L.length,T,out}}
+function fnPat(){const P=fnPatterns();
+ return`<h2 style="margin:0 0 6px">When is it loudest?</h2>${P.n?`<div class="card" style="margin:0 0 10px"><div class="lab" style="margin-bottom:6px">Average loudness, last 90 days</div>${P.T.map(x=>`<div style="display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;margin:8px 0"><span>${x.l}</span><i style="display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:${x.n?x.m/5*100:0}%;background:var(--acc)"></i></i><b style="text-align:right">${x.n?x.m.toFixed(1):'–'}</b></div>`).join('')}</div>`:''}
+ ${P.out.map(o=>`<div class="card" style="margin:0 0 10px"><b>${o.i} ${o.t}</b>${o.tip?`<p class="lab" style="margin:4px 0 0">${o.tip}</p>`:''}</div>`).join('')}
+ ${P.ok?(P.out.length?'<p class="lab" style="margin:0">These come from your own check-ins. They’re clues, not proof.</p>':'<p style="margin:0">Nothing stands out yet. Keep checking in when it’s loud and when it’s quiet.</p>'):`<p style="margin:0">Check in 8 times over at least 5 days and patterns will show up here. So far: ${P.n}.</p>`}`}
+
+/* ---------- settings ---------- */
+function fnSet(){const o=nf('noise'),on=nfOn('noise'),nat=typeof NATIVE!=='undefined'&&NATIVE,tm=(f,l)=>`<label class="nf-t"><span>${l}</span><input type="time" data-fnt="${f}" value="${esc(o[f]||'')}" aria-label="${l}"></label>`;
+ return`<h2 style="margin:0 0 8px">Check-ins and settings</h2><div class="card" style="margin:0 0 10px"><label class="row" style="gap:10px;flex-wrap:nowrap;margin:0"><input type="checkbox" id="fnon" ${on?'checked':''} style="width:22px;min-height:22px"><span><b>Food noise check-ins</b><span class="lab" style="display:block">Dewey asks how you’re doing at the times you pick</span></span></label>
+ ${on?`<div class="nf-x">${tm('t','Time 1')}${tm('t2','Time 2')}${tm('t3','Time 3')}</div><p class="lab" style="margin:8px 0 0">Leave a time empty to skip it.</p><p class="lab" style="margin:4px 0 0">${nat?'You’ll get a phone notification, and Dewey asks in the app too if it’s open.':'Dewey asks while Littlespring is open. The Android app also sends phone notifications. On other phones, add them to your calendar to get an alert any time.'}</p>${nat?'':'<button data-act="fncal" style="margin-top:8px">📅 Add my reminders to my calendar</button>'}`:''}</div>
+ ${ncCardHTML()}`}
+
+{const _h=sosHTML,M={noise:fnNoise,more:fnMore,npat:fnPat,nset:fnSet,nhelp:fnHelp};
+ sosHTML=function(){const f=M[sosS.p];if(!f)return _h.apply(this,arguments);
+  return`<div class="sos-in" style="max-width:600px;margin:0 auto"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><button class="ghost" data-act="${sosS.from?'fngo':'sosback'}" data-p="${sosS.from||''}">‹ Back</button><button class="ghost" data-act="sosx" aria-label="Close">✕</button></div>${f()}</div>`};
+ const _s=sosShow;sosShow=function(){const r=_s.apply(this,arguments),o=document.getElementById('sossheet');if(o&&sosS.top){o.scrollTop=0;delete sosS.top}return r};
+ const _p=sosOpenAt;sosOpenAt=function(){fnAskHide();return _p.apply(this,arguments)};
+ const _o=sosHome;sosHome=function(){return _o.apply(this,arguments).replace('<div class="sosgrid">','<div class="sosgrid">'+sosBtn('fngo','💭 Food noise: I can’t stop thinking about food',' data-p="noise"')+sosBtn('fngo','🫂 I ate more than I wanted',' data-p="more"'))}}
+function fnRemind(){save();try{if(typeof natReminders==='function')natReminders(true)}catch(e){}sosShow();if(tab==='me')render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=fn]');if(!b||!b.closest('#sossheet'))return;const a=b.dataset.act,S=sosS;e.stopPropagation();
+ if(a==='fngo'){clearInterval(sosTimer);const p=b.dataset.p,from=/^(noise|more)$/.test(S.p)&&/^n[a-z]{3,4}$/.test(p)?S.p:'';sosS={p,from,top:1};sosShow();return}
+ if(a==='fnv'){S.v=+b.dataset.v;S.top=1;sosShow();return}
+ if(a==='fnh'){S.h=+b.dataset.v;S.top=1;const lm=lastMealH();sosSave({k:'noise',v:S.v,h:S.h,...(lm!=null?{g:Math.round(lm*10)/10}:{})});S.id=hungerLog()[hungerLog().length-1].id;sosShow();return}
+ if(a==='fnwave'){S.wave=1;S.top=1;sosShow();sosCount(180,l=>{const c=document.getElementById('sosct'),s=document.getElementById('sosstep'),k=Math.min(FNWAVE.length-1,Math.floor((180-l)/36));if(c)c.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;if(s&&s.dataset.k!==String(k)){s.dataset.k=k;s.textContent=FNWAVE[k]}},()=>{S.done=1;if(sosOpen&&sosS===S)sosShow()});return}
+ if(a==='fnskip'){clearInterval(sosTimer);S.done=1;sosShow();return}
+ if(a==='fna'){S.a=+b.dataset.v;const x=hungerLog().find(y=>y.id===S.id);if(x){x.a=S.a;save()}sosShow();return}
+ if(a==='fneat'){const x=hungerLog().find(y=>y.id===S.id);if(x){x.ate=true;save()}toast('Enjoy it. Sitting down and eating slowly makes it more satisfying.');sosClose();return}
+ if(a==='fnf'){S.f=b.dataset.v;sosSave({k:'more',f:S.f});sosShow();return}
+ if(a==='fncal'){remCalSave();return}},true);
+document.addEventListener('change',e=>{const c=e.target;if(!c.closest||!c.closest('#sossheet'))return;
+ if(c.id==='fnon'){nfSet('noise',c.checked);fnRemind();const nat=typeof NATIVE!=='undefined'&&NATIVE;if(c.checked){if(nat){if(NS.notif!=='granted')natAskNotif()}else if('Notification'in window&&Notification.permission!=='granted')webAskNotif()}return}
+ if(c.dataset.fnt){nf('noise')[c.dataset.fnt]=c.value;fnRemind();return}},true);
+// the reminder, Quick links and calendar events open #noise: Home with the check-in on top
+function fnHash(){if(location.hash!=='#noise')return;history.replaceState(null,'','#home');if(tab!=='home'){tab='home';render()}setTimeout(()=>{if(!sosOpen)sosOpenAt('noise')},350)}
+addEventListener('hashchange',fnHash);setTimeout(fnHash,700);
+
+/* patterns also show up in Connections */
+{const _i=insights;let c=null;insights=function(){const base=_i.apply(this,arguments);if(base.__n)return base;try{const L=fnLog();if(L.length<8)return base;const k=L.length+'|'+today()+'|'+base.length+'|'+(base[0]&&base[0].t);if(c&&c.k===k)return c.v;
+ const v=base.concat(fnPatterns().out.map(o=>({i:o.i,t:o.t,g:true,s:o.s}))).sort((x,y)=>(y.g-x.g)||(y.s-x.s));Object.keys(base).filter(q=>q.startsWith('__')).forEach(q=>v[q]=base[q]);v.__n=1;c={k,v};return v}catch(e){return base}}}
+
+/* in-app alert: when the app is open at a check-in time (or opened within 2 hours after one), Dewey pops up and asks.
+   Shows once per time, and not if you've checked in since then or something else is on screen. Kept per device in localStorage. */
+function fnDue(){if(!nfOn('noise')||!st.settings.welcomed)return null;const rep=typeof rpAll==='function'&&rpAll().noise,n=new Date();if(rep&&!rpMatch(rep,rpD(today())))return null;
+ const w=nf('noise'),m=n.getHours()*60+n.getMinutes(),T=[w.t,w.t2,w.t3].filter(Boolean).filter(x=>{const d=m-toM(x);return d>=0&&d<120}).sort(),s=T[T.length-1];if(!s)return null;
+ if(fnLog().some(x=>x.d===today()&&x.t&&toM(x.t)>=toM(s)))return null;const key=today()+' '+s;return localStorage.getItem('ls_fnask')===key?null:key}
+function fnAskHide(){const o=document.getElementById('fnask');if(o)o.remove()}
+function fnAsk(){try{if(document.hidden||sosOpen||document.getElementById('fnask')||document.body.classList.contains('quickonly'))return;const key=fnDue();if(!key)return;
+ if([...document.querySelectorAll('#nightscr,#wakeov,#splash,.lvup.on,.bcel,#lockov,#gscoach,#qa,#modal,#scan,#recap')].some(e=>!e.hidden&&e.getClientRects().length)||(typeof SG!=='undefined'&&SG)||(typeof YG!=='undefined'&&YG)||(typeof MD!=='undefined'&&MD.run))return;
+ localStorage.setItem('ls_fnask',key);const o=document.createElement('div');o.id='fnask';o.setAttribute('role','alertdialog');o.setAttribute('aria-label','Dewey: how’s the food noise?');
+ o.innerHTML=`<img src="img/art/buddy-wave-poster.webp" alt="Dewey"><div><b>How’s the food noise?</b><p class="lab">Want to take a quiet minute with me?</p><div class="row"><button class="pri" data-fna="go">Check in</button><button class="ghost" data-fna="no">Not now</button></div></div>`;document.body.appendChild(o)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fna]');if(!b)return;fnAskHide();if(b.dataset.fna==='go')sosOpenAt('noise')});
+setInterval(fnAsk,20000);setTimeout(fnAsk,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fnAsk,1500)});
 
 ;
 

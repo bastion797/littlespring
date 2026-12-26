@@ -323,6 +323,38 @@
             "art": "brand/littlespring-art-pack-13.md#Lab results"
         },
         {
+            "name": "Food noise",
+            "files": [
+                "js/noise2.js"
+            ],
+            "help": [
+                "Food noise: when you can’t stop thinking about food"
+            ],
+            "badges": [
+                "sos"
+            ],
+            "privacy": [
+                "hunger"
+            ],
+            "feeds": [
+                "connections"
+            ],
+            "art": "reuses: Dewey waving (buddy-wave) and the emoji set"
+        },
+        {
+            "name": "Hide calorie numbers",
+            "files": [
+                "js/nocal2.js"
+            ],
+            "help": [
+                "Hide calorie numbers"
+            ],
+            "badges": "none: a display setting",
+            "privacy": "none: one on/off setting, nothing logged",
+            "feeds": "none: it only changes what is shown",
+            "art": "reuses: the emoji set"
+        },
+        {
             "name": "Help right now",
             "files": [
                 "js/sos2.js"

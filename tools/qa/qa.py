@@ -51,6 +51,7 @@ STEPS = [
     ('Therapy notes', 'check_features', 'therapy_notes', ()),
     ('What should I eat?', 'check_features', 'food_picker', ()),
     ('Maintenance, filling, labs, Help right now, lessons', 'check_features', 'noom_ideas', ()),
+    ('Food noise and hiding calorie numbers', 'check_features', 'food_noise', ()),
     ('Hub challenges open', 'check_features', 'challenges_open', ()),
     ('Feedback on GitHub', 'check_features', 'feedback_github', ()),
     ('Takeout dishes', 'check_features', 'wonder_dishes', ()),

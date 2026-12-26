@@ -1,7 +1,7 @@
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 const homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
 let homeEdit=false;
