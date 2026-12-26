@@ -764,10 +764,10 @@ def body_more(R, browser, base):
     show(pg, "go('me')", 400)
     pg.evaluate("document.querySelector('details[data-sec=goals]').open=true"); pg.check('#cyon'); pg.wait_for_timeout(300)
     R.check('turn it on in Me › Goals and calories, and Body gets a Cycle tab', ev("st.settings.cycleOn===true&&subsOf('body').some(x=>x.bm==='cycle')"))
-    ev("(()=>{const C=cyDays();const s=['2026-10-01','2026-10-29','2026-11-26'];s.forEach(d=>{for(let i=0;i<5;i++)C[addD(d,i)]={f:2}});save()})()")
+    ev("(()=>{const C=cyDays();const s=[-76,-48,-20].map(n=>addD(today(),n));s.forEach(d=>{for(let i=0;i<5;i++)C[addD(d,i)]={f:2}});save()})()")
     show(pg, "bodyMode='cycle';go('body')", 500)
     S = ev("(()=>{const S=cyStats();return [S.cl,S.pl,S.n,S.next,S.ov]})()")
-    R.check('three logged periods 28 days apart predict the next one 28 days after the last, ovulation 14 days before it', S[0] == 28 and S[1] == 5 and S[3] == '2026-12-24' and S[4] == '2026-12-10', S)
+    R.check('three logged periods 28 days apart predict the next one 28 days after the last, ovulation 14 days before it', S[0] == 28 and S[1] == 5 and S[3] == ev("addD(today(),8)") and S[4] == ev("addD(today(),-6)"), S)
     pg.click(f'[data-act=cyday][data-d="{ev("addD(today(),-1)")}"]'); pg.wait_for_timeout(300)
     pg.click('[data-act=cyflow][data-v="4"]'); pg.wait_for_timeout(200); pg.click('[data-act=cysym][data-k=cramps]'); pg.wait_for_timeout(200)
     R.check('tap a day on the calendar to log spotting and symptoms for it (spotting doesn’t start a period)', ev("(()=>{const v=cyDays()[addD(today(),-1)];return v.f===4&&v.sy.includes('cramps')&&cyPeriods().length===3})()"))
@@ -3707,3 +3707,71 @@ def lss_sync(R, browser, base):
     R.check('different device settings don’t make the devices upload again and again', sum(1 for x in S.get('calls', []) if x.startswith('PUT')) == n0, S.get('calls', [])[-6:])
     R.check('no errors (joining while on)', not errs and not errs2, errs + errs2)
     ctx.close(); ctx2.close()
+
+
+def start_over(R, browser, base):
+    """15.53: Start over puts your data away on the device, opens a brand-new app and brings the data back with one tap.
+    Sync, the synced copy and other devices must never notice the fresh start."""
+    R.sec('Start over')
+    URL = 'https://qa-sync.example.workers.dev'
+    KEY = "window.LsKeyNative={dataKey:()=>'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=',resetKey:()=>'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8='};"
+    PIC = """(async()=>{const c=document.createElement('canvas');c.width=c.height=8;const b=await new Promise(r=>c.toBlob(r,'image/jpeg'));await phAdd(new File([b],'p.jpg',{type:'image/jpeg'}),'QA photo')})()"""
+    priv = "go('me');meSecOpen.priv=true;render()"
+    for name, init in (('browser', None), ('Android app, encrypted', KEY)):
+        S = {}
+        ctx, pg, errs = open_app(browser, 'phone', base, init=(init or '') + "addEventListener('DOMContentLoaded',()=>{try{LSS.url=%r}catch(e){}});" % URL)
+        ctx.route(URL + '/**', _lss_mock(S))
+        ev = pg.evaluate
+        def wait(js, ms=15000):
+            try: pg.wait_for_function(js, timeout=ms); return True
+            except Exception: return False
+        def start():
+            show(pg, priv, 400)
+            ev("document.querySelector('#socard [data-act=anewstart]').click()"); pg.wait_for_timeout(300)
+        ev("LSS.url=%r;st.food.push({id:nid(),d:today(),n:'QA Kept Plum',k:33});st.settings.lang='en';save()" % URL)
+        ev(PIC); ev("vCreate('qa long passcode').then(()=>vSaveRec({id:'r1',title:'QA record',type:'lab',d:today()}))"); pg.wait_for_timeout(1200)
+        ev("lssStart('QA phone')"); wait("syCfg()&&syCfg().last&&!SY.busy")
+        food0, ver0 = ev("st.food.length"), next(iter(S['v'].values()))['ver']
+        # cancel changes nothing
+        start(); msg = ev("document.getElementById('mmsg').textContent")
+        R.check(f'Start over says the data is put away and that sync isn’t touched ({name})', 'put away' in msg and 'synced copy' in msg, msg)
+        ev("document.getElementById('mno').click()"); pg.wait_for_timeout(200)
+        R.check(f'Cancel changes nothing ({name})', ev("st.food.length") == food0 and ev("!!syCfg()"))
+        start(); ev("document.getElementById('mok').click()"); wait("typeof LS_SLOT!=='undefined'&&LS_SLOT!==''&&typeof SO!=='undefined'&&SO.list.length===1"); pg.wait_for_timeout(600)
+        R.check(f'Start over opens the welcome screen with nothing logged ({name})', ev("!st.settings.welcomed&&st.food.length===0&&sessions().length===0&&!!document.querySelector('.wzcard')"))
+        R.check(f'photos and medical records aren’t in the fresh start ({name})', ev("(async()=>{PH.loaded=false;await phLoad();return PH.list.length===0&&!(await vGet('meta','hdr'))&&!(await baseGet())})()"))
+        R.check(f'the fresh start isn’t linked to sync ({name})', ev("!syCfg()"))
+        n = len(S['calls']); ev("st.settings.welcomed=true;st.food.push({id:nid(),d:today(),n:'QA Demo Pear',k:50});save();syncNow(true)"); pg.wait_for_timeout(1200)
+        R.check(f'logging in the fresh start sends nothing to the synced copy ({name})', len(S['calls']) == n and next(iter(S['v'].values()))['ver'] == ver0, S['calls'][n:])
+        if init:
+            raw = ev("(async()=>{const d=await soDB();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').getAll();q.onsuccess=()=>r(q.result.every(v=>v.lsEnc===2))})})()")
+            R.check('the put-away data is encrypted on Android', raw)
+        ev("st.settings.welcomed=false;wzStep=0;save();render()"); pg.wait_for_timeout(300)
+        R.check(f'the welcome screen has a way back ({name})', ev("!!document.getElementById('sowel')"))
+        ev("document.getElementById('sowel').click()"); pg.wait_for_timeout(500); ev("document.getElementById('mok').click()")
+        wait("typeof LS_SLOT!=='undefined'&&LS_SLOT===''&&typeof SO!=='undefined'&&SO.list.length===1"); pg.wait_for_timeout(500)
+        R.check(f'bringing it back restores every entry, photos and medical records ({name})', ev("st.food.length") == food0 and ev("(async()=>{PH.loaded=false;await phLoad();return st.food.some(f=>f.n==='QA Kept Plum')&&PH.list.length===1&&(await vUnlock('qa long passcode'))&&vRecs.length===1})()"))
+        R.check(f'nothing from the fresh start is mixed in ({name})', ev("!st.food.some(f=>f.n==='QA Demo Pear')&&!st.settings.soAt"))
+        ev("LSS.url=%r;syncNow(true)" % URL); pg.wait_for_timeout(1500)
+        R.check(f'sync works again afterwards and nothing was lost ({name})', ev("!!syCfg()&&!SY.err") and ev("st.food.length") == food0, ev("SY.err"))
+        show(pg, priv, 400)
+        R.check(f'the fresh start is kept too, with Bring it back and Delete ({name})', ev("document.querySelectorAll('#socard [data-act=anewback]').length===1&&document.querySelectorAll('#socard [data-act=anewdel]').length===1"))
+        ev("document.querySelector('#socard [data-act=anewdel]').click()"); pg.wait_for_timeout(300); ev("document.getElementById('mok').click()"); pg.wait_for_timeout(800)
+        R.check(f'Delete removes only the put-away set ({name})', ev("SO.list.length===0") and ev("st.food.length") == food0)
+        if not init:
+            # a failed save must leave everything alone
+            ev("window.__p=soPut;soPut=async()=>{throw new Error('full')};0"); start(); ev("document.getElementById('mok').click()"); pg.wait_for_timeout(700)
+            ev("st.settings.qaAfter=1;save()")
+            R.check('if the data can’t be put away, nothing changes and saving still works', ev("LS_SLOT===''&&lsGet(LS).settings.qaAfter===1&&lsGet(LS).food.length") == food0 and 'nothing was changed' in ev("document.getElementById('toast').textContent"))
+            ev("soPut=window.__p;0")
+            # another open tab must not write the old data over the fresh start
+            pg2 = ctx.new_page(); pg2.goto(base); pg2.wait_for_timeout(1500)
+            start(); ev("document.getElementById('mok').click()"); wait("typeof LS_SLOT!=='undefined'&&LS_SLOT!==''"); pg2.wait_for_timeout(2500)
+            pg2.evaluate("save()"); pg2.wait_for_timeout(300)
+            R.check('a second open tab follows to the fresh start', pg2.evaluate("LS_SLOT!==''&&st.food.length===0") and ev("lsGet(LS).food.length===0"))
+            pg2.close()
+            # phone sensors: what happened before the fresh start stays out of it
+            R.check('steps and walks from before starting over stay out of the fresh start', ev("natOld(Date.now()-864e5)&&natOld(null,today())&&!natOld(Date.now()+1000)"))
+        errs = [e for e in errs if 'unsafe-eval' not in e]   # the test's own waiting, stopped by the page's security rules mid-reload
+        R.check(f'no errors ({name})', not errs, errs[:3])
+        ctx.close()

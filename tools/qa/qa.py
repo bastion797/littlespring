@@ -106,6 +106,7 @@ STEPS = [
     ('Eating-out food photos', 'check_features', 'food_photos', ()),
     ('Bedtime alerts that start night mode', 'check_features', 'bedtime_alerts', ()),
     ('Share with Storybound', 'check_features', 'storybound_share', ()),
+    ('Start over', 'check_features', 'start_over', ()),
 ]
 FULL_STEPS = [
     ('accessibility', 'check_a11y', 'run', ()),

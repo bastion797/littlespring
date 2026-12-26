@@ -12,13 +12,15 @@ const LSAPK=NATIVE&&!/^\/littlespring(\/|$)/.test(location.pathname);
 const PLAYURL='https://play.google.com/store/apps/details?id=app.littlespring';
 
 /* ---------- steps from the phone's step sensor ---------- */
+// 15.53: after Start over (js/startover.js), what the phone noticed before then belongs to the data that was put away
+const natOld=(ms,d)=>{const a=+st.settings.soAt||0;return !!a&&(d?d<=iso(new Date(a)):ms<a)};
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
   if(r&&r.available&&!r.permitted&&ask){await nat('LSSteps','requestPermission');r=await nat('LSSteps','getDaily')}
-  NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)){S.steps[d]=v;(S.stepSrc||(S.stepSrc={}))[d]='phone';ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
+  NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)&&!natOld(null,d)){S.steps[d]=v;(S.stepSrc||(S.stepSrc={}))[d]='phone';ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
   if(r&&r.permitted){if(st.settings.autoWalk!==false&&!NS.walkOn){try{const w=await nat('LSSteps','setAutoWalk',{on:true});NS.walkOn=!!(w&&w.on)}catch(e){}}if(st.settings.autoSleep!==false&&!NS.sleepOn){try{const w=await nat('LSExtras','setSleep',{on:true});NS.sleepOn=!!(w&&w.on)}catch(e){}}await natWalks()}
   return r}catch(e){NS.steps={err:String(e&&e.message||e)};return null}}
 async function natWalks(){try{const r=await nat('LSSteps','getWalks');NS.walkOn=!!(r&&r.on);const W=(r&&r.walks)||[],S=HB(),L=S.walks||(S.walks=[]);let n=0,mins=0;
-  W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
+  W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||natOld(s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
    L.push({d,t:s,mins:m,steps:Math.max(0,+w.steps||0),m:Math.round(Math.max(0,+w.steps||0)*strideM()),auto:1,run:!!w.run});const x=st.walks.find(y=>y.d===d);x?x.m+=m:st.walks.push({d,m});n++;mins+=m});
   if(n){L.sort((a,b)=>a.t-b.t);while(L.length>300)L.shift();save();toast(`👟 Added ${n} walk${n>1?'s':''} (${mins} min) your phone noticed`);if(['home','body','mind'].includes(tab))render()}}catch(e){}}
 function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
@@ -107,7 +109,7 @@ const hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
  const S=((r&&r.segs)||[]).map(x=>({s:+x.s,e:+x.e})).filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),B=[];
  S.forEach(x=>{const l=B[B.length-1];if(l&&x.s-l.e<45*6e4)l.e=Math.max(l.e,x.e);else B.push({...x})});
- let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60)return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d)||(st.settings.slDel||[]).includes(d))return;
+ let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60||natOld(b.s))return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d)||(st.settings.slDel||[]).includes(d))return;
   st.sleep.push({id:nid(),d,bed:hm2(b.s),wake:hm2(b.e),h:Math.round(mins/6)/10,src:'phone'});n++});
  if(n){save();toast(n===1?'Last night’s sleep was logged for you':n+' nights of sleep logged');if(tab==='body')render()}}catch(e){}}
 function natSleepHTML(){if(!XOK())return natOldHTML('Track sleep automatically');const on=NS.sleepOn&&st.settings.autoSleep!==false;

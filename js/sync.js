@@ -15,7 +15,7 @@ function b64Bytes(s){const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length
 async function gz(u8,on){if(!('CompressionStream' in window))return null;const s=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
 
 /* ---------- the last synced copy (base of the three-way merge) lives in IndexedDB ---------- */
-function syDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ls-sync',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function syDB(){return new Promise((res,rej)=>{const r=indexedDB.open(lsDb('ls-sync'),1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function baseGet(){try{const db=await syDB();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get('base');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}).then(v=>typeof ATREST!=='undefined'?ATREST.openVal(v):v)}catch(e){return null}}
 async function baseSet(v){try{const db=await syDB();if(typeof ATREST!=='undefined')v=await ATREST.sealVal(v);await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'base');t.oncomplete=res;t.onerror=res})}catch(e){}}
 
@@ -60,7 +60,7 @@ async function remGet(c,base){if(syLS(c))return lssGet(c,!!base);if(!syGD(c))ret
 const SY_LOCAL=['amb','ambVol','ambBg','mix','mixVol','mixName','mixAwake','mixTimer','medSnd','medVol','medBell','medMixName','yogaSnd','appSnd','startSnd','noBuzz','wgNoBuzz','voice','voiceCloud','countVoice','noMic','alarmName',
  'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','dwPos','noHelper','showSplash','lang',
  'webNotif','natNotif','notifHide','remSt','smartRem','natStretch','custRem','chkRem','remCheckin','deskOn','deskStart','deskEnd','brkEvery','brkWkd','windOn','windMin',
- 'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint',
+ 'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint','soAt',
  'autoBk','lastAutoBk','bkDir','bkWhere','bkErr','lastBackup','encBk','bkPhotos'];
 function syStrip(d){if(!d||typeof d!=='object'||!d.settings)return d;const s={...d.settings};for(const k of SY_LOCAL)delete s[k];return{...d,settings:s}}
 function syPickLocal(d){const o={},s=d&&d.settings||{};for(const k of SY_LOCAL)if(k in s)o[k]=s[k];return o}

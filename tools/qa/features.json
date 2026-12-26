@@ -897,6 +897,19 @@
             "privacy": "none: worked out from the meal plan, nothing new is saved",
             "feeds": "none: a view of the meal plan",
             "art": "reuses: cook, leftovers and snowflake emoji art"
+        },
+        {
+            "name": "Start over: a brand-new app on this device, with your data put away and one tap to bring it back",
+            "files": [
+                "js/startover.js"
+            ],
+            "help": [
+                "Start over with a fresh app"
+            ],
+            "badges": "none: housekeeping, not an activity to reward",
+            "privacy": "none: the Start over part of Privacy lists each put-away set, with Bring it back and Delete",
+            "feeds": "none: put-away data stays out of everything until it's brought back",
+            "art": "reuses: the bag emoji"
         }
     ],
     "base": [

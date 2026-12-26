@@ -22,7 +22,7 @@ const vRand=n=>crypto.getRandomValues(new Uint8Array(n));
 const vId=()=>vB64(vRand(12)).replace(/[+/=]/g,c=>({'+':'-','/':'_','=':''})[c]);
 
 /* ---------- storage: IndexedDB with three stores, ciphertext only ---------- */
-function vdb(){return new Promise((res,rej)=>{const r=indexedDB.open(VDBN,1);r.onupgradeneeded=()=>{const d=r.result;['meta','rec','file'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function vdb(){return new Promise((res,rej)=>{const r=indexedDB.open(lsDb(VDBN),1);r.onupgradeneeded=()=>{const d=r.result;['meta','rec','file'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function vio(store,mode,fn){const d=await vdb();try{return await new Promise((res,rej)=>{const tx=d.transaction(store,mode),s=tx.objectStore(store);let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};tx.oncomplete=()=>res(out);tx.onerror=tx.onabort=()=>rej(tx.error)})}finally{d.close()}}
 const vGet=(s,k)=>vio(s,'readonly',o=>o.get(k)),vPut=(s,k,v)=>vio(s,'readwrite',o=>o.put(v,k)),vDel=(s,k)=>vio(s,'readwrite',o=>o.delete(k));
 async function vAll(s){const d=await vdb();try{return await new Promise((res,rej)=>{const tx=d.transaction(s,'readonly'),o=tx.objectStore(s),out=[];const c=o.openCursor();c.onsuccess=()=>{const x=c.result;if(x){out.push([x.key,x.value]);x.continue()}};tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error)})}finally{d.close()}}
