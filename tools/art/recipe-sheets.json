@@ -3560,6 +3560,49 @@
      ]
     }
    ]
+  },
+  {
+   "file": "recipes-59.png",
+   "meal": "n",
+   "added": "2026-12-26",
+   "cells": [
+    {
+     "pic": "scotch-eggs-turkey",
+     "ids": [
+      "scotch-eggs-turkey"
+     ]
+    },
+    {
+     "pic": "breakfast-stuffed-peppers-pork",
+     "ids": [
+      "breakfast-stuffed-peppers-pork"
+     ]
+    },
+    {
+     "pic": "buffalo-chicken-cauli-casserole",
+     "ids": [
+      "buffalo-chicken-cauli-casserole"
+     ]
+    },
+    {
+     "pic": "smoky-pork-cabbage-stew",
+     "ids": [
+      "smoky-pork-cabbage-stew"
+     ]
+    },
+    {
+     "pic": "salisbury-steaks-mushroom",
+     "ids": [
+      "salisbury-steaks-mushroom"
+     ]
+    },
+    {
+     "pic": "tuna-zucchini-boats",
+     "ids": [
+      "tuna-zucchini-boats"
+     ]
+    }
+   ]
   }
  ]
 }

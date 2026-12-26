@@ -1,6 +1,6 @@
 # Littlespring art pack 19: recipe photos
 
-Every recipe in Eat › Recipes gets a realistic photo of the finished dish. **58 sheets of 8 dishes** cover all 1017 recipes: recipes that only swap the protein (like the teriyaki bowls with chicken, tofu or salmon) share one picture. The app shows each picture as soon as its sheet is in place, so you can do a few sheets at a time, in any order.
+Every recipe in Eat › Recipes gets a realistic photo of the finished dish. **59 sheets of 8 dishes** cover all 1023 recipes: recipes that only swap the protein (like the teriyaki bowls with chicken, tofu or salmon) share one picture. The app shows each picture as soon as its sheet is in place, so you can do a few sheets at a time, in any order.
 
 ## How to do it
 1. Open a new ChatGPT chat.
@@ -369,5 +369,11 @@ One image made of 6 separate square food photos in a 4 by 2 grid (leave the last
 
 ```
 One image made of 5 separate square food photos in a 4 by 2 grid (leave the last 3 spots plain white), with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one finished home-cooked dish, ready to eat: true-to-life colors and textures, soft natural daylight, shot from slightly above, the dish centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table with a plain light napkin at most. Serve each dish the way the list says, in plain white or neutral dishes. No people, no hands, no text, no labels, no logos, no extra dishes in the frame. 1536 × 1024 pixels. Dishes in order, top row left to right, then the bottom row: 1) Egyptian koshari with lentils, rice and golden onions, with chickpeas, on a plate; 2) Japanese shrimp and cabbage pancakes, with green onions, eggs, sesame seeds, a stack on a plate; 3) Patatas bravas with smoky tomato sauce, with potatoes, parsley, on a small plate; 4) Cuban ropa vieja with black beans and rice, with flank steak, onion, bell peppers, green olives, on a plate; 5) Filipino chicken adobo with potatoes and bok choy, with chicken thighs, green onions, on a plate.
+```
+
+### Sheet 59 · save as recipes-59.png (recipes added 2026-12-26)
+
+```
+One image made of 6 separate square food photos in a 4 by 2 grid (leave the last 2 spots plain white), with thin white gaps between them so each photo can be cut out on its own. Each photo is a realistic, appetizing, professional food photo of one finished home-cooked dish, ready to eat: true-to-life colors and textures, soft natural daylight, shot from slightly above, the dish centered and filling most of its square. Simple, calm backgrounds: a light wood or pale stone table with a plain light napkin at most. Serve each dish the way the list says, in plain white or neutral dishes. No people, no hands, no text, no labels, no logos, no extra dishes in the frame. 1536 × 1024 pixels. Dishes in order, top row left to right, then the bottom row: 1) Baked Scotch eggs with ground turkey, with green onions, spinach, on a sheet pan or in a baking dish; 2) Breakfast stuffed peppers with pork and eggs, with spinach, avocado, on a sheet pan or in a baking dish; 3) Buffalo chicken thigh and cauliflower casserole, with chicken thighs, cauliflower florets, green onions, on a sheet pan or in a baking dish; 4) Smoky pork and cabbage stew, with pork shoulder, onion, carrot, tomatoes, in a soup bowl, a little steam; 5) Salisbury steaks with mushroom gravy and green beans, with ground beef, egg, onion, mushrooms, on a plate; 6) Tuna-stuffed zucchini boats, with tuna in water, eggs, green onions, lemon, on a sheet pan or in a baking dish.
 ```
 
