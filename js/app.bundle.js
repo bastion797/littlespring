@@ -155,6 +155,9 @@ var DEF_SET={unit:'lb',target:1,goal:null,lastBackup:null,kcalT:null,protT:null,
 var libAllEq=false,st,draft=null,tab='home',range='3m',libMode='routines',libCat='All',libQ='',swapIdx=null;
 var LS='wlog_v1',LSD='wlog_draft';
 var storageOK=true;
+// 15.53: which set of data is open (js/startover.js). Photos, medical records and the sync base live in databases named after it; '' = the original.
+var LS_SLOT=(()=>{try{return JSON.parse(localStorage.getItem('ls_slot'))||''}catch(e){return''}})();
+function lsDb(n,slot=LS_SLOT){return slot?n+'~'+slot:n}
 var NUMSET=['stepGoal','brkEvery','windMin','drinkLim','outGoal','carbT','sugarT','fatT','fiberT','naT','cafT','kcalT','kcalLo','protT','goal','target','budget','waterGoal','walkGoal','fastGoal','treatEvery','treatKcal','medLen','medVol','medBell','cookEvery','phase','lastBackup','lastAutoBk','apSnooze'];
 function cleanSettings(S){S=S&&typeof S==='object'&&!Array.isArray(S)?S:{};NUMSET.forEach(k=>{if(S[k]==null||S[k]==='')return;const v=+S[k];S[k]=isFinite(v)?v:null});if(!['lb','kg'].includes(S.unit))delete S.unit;if(S.theme&&!['auto','light','dark'].includes(S.theme))delete S.theme;return S}
 function normalize0(o){o=o?clone(o):{};o.settings=cleanSettings(o.settings);if(o.logs&&typeof o.logs==='object')Object.values(o.logs).forEach(a=>Array.isArray(a)&&a.forEach(x=>{if(x&&!x.pain&&x.back!=null)x.pain={'Lower back':x.back}}));return{plan:o.plan&&Array.isArray(o.plan.ex)?o.plan:clone(DEF_PLAN),settings:{...DEF_SET,...(o.settings||{})},weights:Array.isArray(o.weights)?o.weights:[],walks:Array.isArray(o.walks)?o.walks:[],logs:o.logs&&typeof o.logs==='object'?o.logs:{},routines:Array.isArray(o.routines)?o.routines:[],recipes:Array.isArray(o.recipes)?o.recipes:[],mealPlan:o.mealPlan&&typeof o.mealPlan==='object'?o.mealPlan:{},grocery:Array.isArray(o.grocery)?o.grocery:[],meals:Array.isArray(o.meals)?o.meals:[],food:Array.isArray(o.food)?o.food:[],waist:Array.isArray(o.waist)?o.waist:[],sleep:Array.isArray(o.sleep)?o.sleep:[],receipts:Array.isArray(o.receipts)?o.receipts:[],water:o.water&&typeof o.water==='object'&&!Array.isArray(o.water)?o.water:{},moods:Array.isArray(o.moods)?o.moods:[],journal:Array.isArray(o.journal)?o.journal:[],yogaFlows:Array.isArray(o.yogaFlows)?o.yogaFlows.filter(f=>f&&Array.isArray(f.ex)).map(f=>({id:String(f.id||''),name:String(f.name||'My flow'),desc:String(f.desc||''),ex:f.ex.map(String)})):[],medit:Array.isArray(o.medit)?o.medit:[],grat:Array.isArray(o.grat)?o.grat:[],treats:Array.isArray(o.treats)?o.treats:[],vitals:Array.isArray(o.vitals)?o.vitals.filter(x=>x&&typeof x==='object'&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&isFinite(+x.v)).map(x=>({id:String(x.id||nid()),t:String(x.t).slice(0,12),d:x.d,v:+x.v,...(x.v2!=null?{v2:+x.v2||0}:{}),...(x.hr!=null?{hr:+x.hr||0}:{}),...(x.name?{name:String(x.name).slice(0,40)}:{}),...(x.unit?{unit:String(x.unit).slice(0,15)}:{}),...(x.src?{src:String(x.src).slice(0,12)}:{})})):[],meds:Array.isArray(o.meds)?o.meds.filter(m=>m&&m.name).map(m=>({id:String(m.id||nid()),name:String(m.name).slice(0,60),dose:String(m.dose||'').slice(0,40),when:Array.isArray(m.when)?m.when.filter(s=>['am','mid','pm','bed'].includes(s)):['am'],since:/^\d{4}-\d\d-\d\d$/.test(m.since)?m.since:null,...(m.off?{off:true}:{})})):[],medLog:o.medLog&&typeof o.medLog==='object'&&!Array.isArray(o.medLog)?o.medLog:{},checkups:Array.isArray(o.checkups)?o.checkups.filter(c=>c&&c.k&&c.name).map(c=>({k:String(c.k).slice(0,20),name:String(c.name).slice(0,50),mo:Math.max(1,Math.min(120,Math.round(+c.mo)||12)),last:/^\d{4}-\d\d-\d\d$/.test(c.last)?c.last:null,...(c.skip?{skip:true}:{})})):[],ecard:o.ecard&&typeof o.ecard==='object'&&!Array.isArray(o.ecard)?Object.fromEntries(Object.entries(o.ecard).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)).map(([k,v])=>[k,String(v).slice(0,300)])):{},habits:o.habits&&typeof o.habits==='object'&&!Array.isArray(o.habits)?o.habits:{},habitList:Array.isArray(o.habitList)?o.habitList.filter(x=>x&&x.name).map(x=>({id:String(x.id||nid()),name:String(x.name).slice(0,50)})):[],hub:o.hub&&typeof o.hub==='object'&&!Array.isArray(o.hub)?{...o.hub,hcAt:+o.hub.hcAt||0,steps:o.hub.steps&&typeof o.hub.steps==='object'?Object.fromEntries(Object.entries(o.hub.steps).filter(([d,v])=>/^\d{4}-\d\d-\d\d$/.test(d)&&isFinite(+v)).map(([d,v])=>[d,Math.max(0,Math.round(+v))])):{},hr:o.hub.hr&&typeof o.hub.hr==='object'?Object.fromEntries(Object.entries(o.hub.hr).filter(([d,v])=>/^\d{4}-\d\d-\d\d$/.test(d)&&v&&isFinite(+v.avg)).map(([d,v])=>[d,{avg:Math.round(+v.avg),min:Math.round(+v.min)||0,max:Math.round(+v.max)||0,src:String(v.src||'').slice(0,10)}])):{},src:o.hub.src&&typeof o.hub.src==='object'?Object.fromEntries(Object.entries(o.hub.src).filter(([k,v])=>/^[a-z]{1,10}$/.test(k)&&v).map(([k,v])=>[k,{s:String(v.s||'').slice(0,10),at:+v.at||0}])):{},sess:Array.isArray(o.hub.sess)?o.hub.sess.slice(-300).filter(x=>x&&typeof x==='object').map(x=>({d:String(x.d).slice(0,10),t:+x.t||0,mins:+x.mins||0,avg:+x.avg||0,max:+x.max||0,min:+x.min||0,src:'ble'})):[],walks:Array.isArray(o.hub.walks)?o.hub.walks.slice(-300).filter(x=>x&&typeof x==='object').map(x=>({d:String(x.d).slice(0,10),t:+x.t||0,mins:+x.mins||0,steps:+x.steps||0,m:+x.m||0,...(x.auto?{auto:1}:{}),...(x.run?{run:true}:{})})):[]}:{steps:{},hr:{},src:{}},backProg:o.backProg&&typeof o.backProg==='object'&&+o.backProg.wk>=1?{start:String(o.backProg.start||'').slice(0,10),wk:Math.min(8,Math.round(+o.backProg.wk)),since:+o.backProg.since||0,...(o.backProg.done?{done:String(o.backProg.done).slice(0,10)}:{}),...(o.backProg.msg?{msg:String(o.backProg.msg).slice(0,200)}:{})}:null,symptoms:Array.isArray(o.symptoms)?o.symptoms.filter(x=>x&&x.k&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:String(x.id||nid()),d:x.d,k:String(x.k).slice(0,30),sev:Math.min(3,Math.max(1,Math.round(+x.sev)||1))})):[],challenges:Array.isArray(o.challenges)?o.challenges.filter(x=>x&&x.k&&/^\d{4}-\d\d-\d\d$/.test(x.start)).map(x=>({id:String(x.id||nid()),k:String(x.k).slice(0,12),start:x.start,...(x.end?{end:String(x.end).slice(0,10),ok:!!x.ok}:{})})):[],myFoods:Array.isArray(o.myFoods)?o.myFoods.filter(f=>Array.isArray(f)&&f[0]).slice(-300).map(f=>[String(f[0]).slice(0,90),String(f[1]||'1 serving').slice(0,40),Math.max(0,Math.round(+f[2]||0)),Math.max(0,Math.round((+f[3]||0)*10)/10),'Pantry',Math.max(0,+f[5]||0)||100,0,Array.isArray(f[7])?f[7].slice(0,6).map(v=>v==null||!isFinite(+v)?null:Math.max(0,+v)):0]):[],fast:o.fast&&typeof o.fast==='object'&&Array.isArray(o.fast.hist)?o.fast:{start:null,hist:[]}}}
@@ -475,7 +478,7 @@ var slEdit=null;
 /* ---------- v3: pictures, prompts, program, reminders, body, timer ---------- */
 var HAVE_GIF=new Set(["ankle-circles", "arm-circles", "bench-step-ups-steady-pace", "bird-dog", "bodyweight-hip-hinge", "bridge-pose", "brisk-walk", "cat-cow", "chair-squat", "chest-supported-rear-delt-fly", "chest-supported-row", "childs-pose", "clamshell", "cross-body-shoulder-stretch", "dead-bug", "doorway-chest-stretch", "dumbbell-bench-press", "dumbbell-calf-raise", "easy-seat-breathing", "glute-bridge", "goblet-box-squat", "half-forward-fold", "half-kneeling-hip-flexor-stretch", "hamstring-bridge-heels-on-bench", "happy-baby", "hip-circles", "hip-thrust-back-on-bench", "incline-dumbbell-press", "incline-y-raise", "knee-to-chest-stretch", "lat-pulldown", "leg-swings-wall-support", "legs-up-the-wall", "low-lunge", "lying-hamstring-stretch", "lying-triceps-extension", "march-in-place", "mountain-pose", "neck-side-stretch", "neutral-grip-dumbbell-press", "overhead-triceps-stretch", "pelvic-tilt", "plank-on-bench", "prone-y-raise", "puppy-pose", "push-up-hands-on-bench", "reclined-bound-angle", "reclined-figure-4", "savasana", "seated-dumbbell-curl", "seated-dumbbell-shoulder-press", "seated-figure-4-stretch", "seated-hammer-curl", "seated-hamstring-stretch", "seated-knee-extension-no-weight", "seated-lateral-raise", "seated-leg-extension-band-or-machine", "seated-marching", "seated-overhead-triceps-extension", "seated-thoracic-rotation", "shoulder-rolls", "side-lying-leg-raise", "side-plank-knees", "single-arm-row-hand-on-bench", "single-leg-glute-bridge", "sit-to-stand", "sphinx-pose", "split-squat-hand-on-bench", "standing-calf-stretch-wall", "standing-knee-hug", "standing-quad-stretch-wall", "standing-side-bend", "standing-torso-rotation", "stationary-bike", "step-up-onto-bench", "suitcase-hold", "supine-twist", "thread-the-needle", "tree-pose-wall-support", "upper-back-stretch", "wall-push-up", "wall-sit", "warrior-ii", "wrist-and-forearm-stretch"]);
 var PIC={db:null,cache:{}},BUNDLED=Object.fromEntries(LIB.filter(e=>HAVE_GIF.has(String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))).map(e=>[e.name,'img/'+String(e.name).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.webp']));
-function picDB(){return PIC.db||(PIC.db=new Promise((res,rej)=>{const r=indexedDB.open('wlog_pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function picDB(){return PIC.db||(PIC.db=new Promise((res,rej)=>{const r=indexedDB.open(lsDb('wlog_pics'),1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function picLoadAll(){try{const db=await picDB(),L=[];await new Promise(res=>{const rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){L.push([c.key,c.value]);c.continue()}else res()};rq.onerror=()=>res()});for(const[k,v]of L){try{PIC.cache[k]=typeof ATREST!=='undefined'?await ATREST.openVal(v):v}catch(e){}}}catch(e){}}
 async function picSet(n,v){PIC.cache[n]=v;try{const db=await picDB(),sv=typeof ATREST!=='undefined'?await ATREST.sealVal(v):v;db.transaction('p','readwrite').objectStore('p').put(sv,n)}catch(e){toast('Couldn’t save the picture')}}
 async function picDel(n){delete PIC.cache[n];try{const db=await picDB();db.transaction('p','readwrite').objectStore('p').delete(n)}catch(e){}}
@@ -2137,7 +2140,7 @@ var PH={db:null,list:[],url:{}};
 /* encrypted at rest (12.92): only the id is stored in the clear */
 async function phPack(p){if(typeof ATREST==='undefined'||!ATREST.on)return p;const{b,...rest}=p;return{id:p.id,m:await ATREST.sealVal(rest),b:await ATREST.sealBlob(b)}}
 async function phUnpack(x){if(!x||!x.m)return x;return{...(await ATREST.openVal(x.m)),id:x.id,b:await ATREST.openBlob(x.b)}}
-function phDB(){return PH.db||(PH.db=new Promise((res,rej)=>{const r=indexedDB.open('thrive_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function phDB(){return PH.db||(PH.db=new Promise((res,rej)=>{const r=indexedDB.open(lsDb('thrive_photos'),1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
 async function phLoad(){try{const db=await phDB();PH.list=await new Promise(res=>{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])});PH.list=(await Promise.all(PH.list.map(x=>phUnpack(x).catch(()=>null)))).filter(Boolean);PH.list.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t-b.t);PH.list.forEach(p=>{if(!PH.url[p.id])PH.url[p.id]=URL.createObjectURL(p.b)})}catch(e){PH.list=[]}PH.loaded=true}
 function phResize(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('resize')),'image/jpeg',.85);URL.revokeObjectURL(u)};img.onerror=()=>rej(new Error('That file isn’t a photo the app can read.'));img.src=u})}
 var phA=null,phB=null,phPos=50;
@@ -3865,13 +3868,15 @@ var LSAPK=NATIVE&&!/^\/littlespring(\/|$)/.test(location.pathname);
 var PLAYURL='https://play.google.com/store/apps/details?id=app.littlespring';
 
 /* ---------- steps from the phone's step sensor ---------- */
+// 15.53: after Start over (js/startover.js), what the phone noticed before then belongs to the data that was put away
+var natOld=(ms,d)=>{const a=+st.settings.soAt||0;return !!a&&(d?d<=iso(new Date(a)):ms<a)};
 async function natSteps(ask){if(!NATIVE)return null;try{let r=await nat('LSSteps','getDaily');
   if(r&&r.available&&!r.permitted&&ask){await nat('LSSteps','requestPermission');r=await nat('LSSteps','getDaily')}
-  NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)){S.steps[d]=v;(S.stepSrc||(S.stepSrc={}))[d]='phone';ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
+  NS.steps=r;if(r&&r.days){const S=HB();let ch=false;Object.entries(r.days).forEach(([d,v])=>{v=Math.round(+v)||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>(S.steps[d]||0)&&!natOld(null,d)){S.steps[d]=v;(S.stepSrc||(S.stepSrc={}))[d]='phone';ch=true}});if(ch){S.src.steps={s:'phone',at:Date.now()};save();if(['home','body'].includes(tab))render()}}
   if(r&&r.permitted){if(st.settings.autoWalk!==false&&!NS.walkOn){try{const w=await nat('LSSteps','setAutoWalk',{on:true});NS.walkOn=!!(w&&w.on)}catch(e){}}if(st.settings.autoSleep!==false&&!NS.sleepOn){try{const w=await nat('LSExtras','setSleep',{on:true});NS.sleepOn=!!(w&&w.on)}catch(e){}}await natWalks()}
   return r}catch(e){NS.steps={err:String(e&&e.message||e)};return null}}
 async function natWalks(){try{const r=await nat('LSSteps','getWalks');NS.walkOn=!!(r&&r.on);const W=(r&&r.walks)||[],S=HB(),L=S.walks||(S.walks=[]);let n=0,mins=0;
-  W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
+  W.forEach(w=>{const s=+w.s,e=+w.e;if(!(s>0&&e>s)||natOld(s)||L.some(x=>x.auto&&x.t===s))return;const d=iso(new Date(s)),m=Math.max(1,Math.round((e-s)/6e4));
    L.push({d,t:s,mins:m,steps:Math.max(0,+w.steps||0),m:Math.round(Math.max(0,+w.steps||0)*strideM()),auto:1,run:!!w.run});const x=st.walks.find(y=>y.d===d);x?x.m+=m:st.walks.push({d,m});n++;mins+=m});
   if(n){L.sort((a,b)=>a.t-b.t);while(L.length>300)L.shift();save();toast(`👟 Added ${n} walk${n>1?'s':''} (${mins} min) your phone noticed`);if(['home','body','mind'].includes(tab))render()}}catch(e){}}
 function natStepsHTML(){if(!NATIVE)return'';const r=NS.steps;
@@ -3960,7 +3965,7 @@ var hm2=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+
 async function natSleep(){if(!XOK())return;try{const r=await nat('LSExtras','getSleep');NS.sleepOn=!!(r&&r.on);NS.sleepErr=r&&r.err;
  const S=((r&&r.segs)||[]).map(x=>({s:+x.s,e:+x.e})).filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),B=[];
  S.forEach(x=>{const l=B[B.length-1];if(l&&x.s-l.e<45*6e4)l.e=Math.max(l.e,x.e);else B.push({...x})});
- let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60)return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d)||(st.settings.slDel||[]).includes(d))return;
+ let n=0;B.forEach(b=>{const mins=(b.e-b.s)/6e4;if(mins<180||mins>16*60||natOld(b.s))return;const d=iso(new Date(b.e));if(d>today()||st.sleep.some(x=>x.d===d)||(st.settings.slDel||[]).includes(d))return;
   st.sleep.push({id:nid(),d,bed:hm2(b.s),wake:hm2(b.e),h:Math.round(mins/6)/10,src:'phone'});n++});
  if(n){save();toast(n===1?'Last night’s sleep was logged for you':n+' nights of sleep logged');if(tab==='body')render()}}catch(e){}}
 function natSleepHTML(){if(!XOK())return natOldHTML('Track sleep automatically');const on=NS.sleepOn&&st.settings.autoSleep!==false;
@@ -5177,6 +5182,7 @@ var HELP=[
   ['Chain restaurants and grocery brands','Eat → Food log → Add food, then search, like “Big Mac” or “Trader Joe’s”.',{p:'food',say:'Search a dish or product with its brand. 70 chains (McDonald’s, Starbucks, Chipotle and more) and store brands like Trader Joe’s, Kirkland and Goya are included.'}],
   ['Good-morning screen','Body → Sleep → Smart alarm and snoring → Start night mode.',{p:'body',say:'When the smart alarm rings and you open Littlespring, a good-morning screen shows. Tap I’m up to stop the alarm. Snooze is in the notification.'}],
   ['Credits and data sources','Me → About → Credits and data sources.',{p:'me',say:'Where Littlespring’s food data, weather, sounds, fonts and code come from, with their licenses.'}],
+  ['Start over with a fresh app','Me → Your data and privacy → Start over.',{p:'me',say:'Opens a brand-new Littlespring on this device, to show someone around or set it up from the start. Your data is put away, not deleted. Bring it back from the same place, or from the welcome screen. Sync and your other devices aren’t touched.'}],
   ['Anonymous usage counts','Me → Your data and privacy → Help improve Littlespring.',{p:'me',say:'Off unless you turn it on. When on, the app adds 1 to a few public tallies once a day: that it was opened, the kind of device, its language and which areas you opened. Never any health data or anything that identifies you.'}],
   ['Tip jar','Me → About and sharing → Tip jar.',{p:'me',say:'Littlespring is free. If you’d like to support it, you can leave an optional tip. It unlocks nothing and changes nothing in the app. If you don’t see the tip jar yet, tips aren’t open yet.'}],
   ['US grocery products','Eat → Food log → type a brand or product.',{p:'food',sel:'#fdq',say:'Type a brand or product, like <b>fairlife milk</b>. Matches from the USDA list of US grocery products show under your results, and barcode scans use it too.'}],
@@ -5734,6 +5740,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.54','2026-12-26','Help with food noise',['New Food noise card on Home, for when you can’t stop thinking about food. Say how loud it is and how hungry you are, and get a gentle next step: eat, pause for 3 minutes, or do something else.','Dewey can ask how the food noise is at up to 3 times a day, as a phone notification on Android and as a pop-up in the app. Off until you turn it on.','“I ate more than I wanted” gives a kind next step, and Support lists free helplines.','Patterns show when food noise is loudest, such as evenings, short nights or long gaps without food.','New switch to hide calorie numbers, limits and calorie tips on every page, in Me › Goals and calories. Your food log is still saved.']],
+ ['15.53','2026-12-26','Start over',['A new Start over button opens a brand-new Littlespring on your device, so you can show someone around or set it up from the start. Find it in Me › Your data and privacy.','Nothing is deleted. Your data, photos and medical records are put away on the device, and one tap brings them back. Your synced copy and other devices aren’t touched.']],
  ['15.52','2026-12-23','Smoother winter music',['The wind behind the winter ambient music is a new, smoother recording, without the small crackles.','Sound is prepared a little further ahead, so a busy phone is less likely to make music pop.']],
  ['15.51','2026-12-23','Sliders go all the way',['The handle on the music volume slider now reaches both ends of the bar. Every other slider in the app got the same fix.']],
  ['15.50','2026-12-23','Its own private voice on your computer',['Private voice on a computer no longer depends on your browser’s own speech. In English, Littlespring now brings its own, so it works in Chrome, Edge and Firefox.','The first tap on the 🎤 downloads it once (about 150 MB). After that it works offline, and what you say never leaves your computer.','Your words show up as you talk, and the bars on the button now move with your real voice.','“Grilled salmon” is now logged as one food, not two.']],
@@ -6089,7 +6097,7 @@ function b64Bytes(s){const b=atob(s.replace(/\s/g,'')),u=new Uint8Array(b.length
 async function gz(u8,on){if(!('CompressionStream' in window))return null;const s=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
 
 /* ---------- the last synced copy (base of the three-way merge) lives in IndexedDB ---------- */
-function syDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ls-sync',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function syDB(){return new Promise((res,rej)=>{const r=indexedDB.open(lsDb('ls-sync'),1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function baseGet(){try{const db=await syDB();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get('base');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}).then(v=>typeof ATREST!=='undefined'?ATREST.openVal(v):v)}catch(e){return null}}
 async function baseSet(v){try{const db=await syDB();if(typeof ATREST!=='undefined')v=await ATREST.sealVal(v);await new Promise(res=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'base');t.oncomplete=res;t.onerror=res})}catch(e){}}
 
@@ -6134,7 +6142,7 @@ async function remGet(c,base){if(syLS(c))return lssGet(c,!!base);if(!syGD(c))ret
 var SY_LOCAL=['amb','ambVol','ambBg','mix','mixVol','mixName','mixAwake','mixTimer','medSnd','medVol','medBell','medMixName','yogaSnd','appSnd','startSnd','noBuzz','wgNoBuzz','voice','voiceCloud','countVoice','noMic','alarmName',
  'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','dwPos','noHelper','showSplash','lang',
  'webNotif','natNotif','notifHide','remSt','smartRem','natStretch','custRem','chkRem','remCheckin','deskOn','deskStart','deskEnd','brkEvery','brkWkd','windOn','windMin',
- 'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint',
+ 'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint','soAt',
  'autoBk','lastAutoBk','bkDir','bkWhere','bkErr','lastBackup','encBk','bkPhotos'];
 function syStrip(d){if(!d||typeof d!=='object'||!d.settings)return d;const s={...d.settings};for(const k of SY_LOCAL)delete s[k];return{...d,settings:s}}
 function syPickLocal(d){const o={},s=d&&d.settings||{};for(const k of SY_LOCAL)if(k in s)o[k]=s[k];return o}
@@ -6776,7 +6784,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.52',APP_NOTE='Smoother winter music';
+var APP_VER='15.54',APP_NOTE='Help with food noise';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -9737,7 +9745,7 @@ var vRand=n=>crypto.getRandomValues(new Uint8Array(n));
 var vId=()=>vB64(vRand(12)).replace(/[+/=]/g,c=>({'+':'-','/':'_','=':''})[c]);
 
 /* ---------- storage: IndexedDB with three stores, ciphertext only ---------- */
-function vdb(){return new Promise((res,rej)=>{const r=indexedDB.open(VDBN,1);r.onupgradeneeded=()=>{const d=r.result;['meta','rec','file'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function vdb(){return new Promise((res,rej)=>{const r=indexedDB.open(lsDb(VDBN),1);r.onupgradeneeded=()=>{const d=r.result;['meta','rec','file'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function vio(store,mode,fn){const d=await vdb();try{return await new Promise((res,rej)=>{const tx=d.transaction(store,mode),s=tx.objectStore(store);let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};tx.oncomplete=()=>res(out);tx.onerror=tx.onabort=()=>rej(tx.error)})}finally{d.close()}}
 var vGet=(s,k)=>vio(s,'readonly',o=>o.get(k)),vPut=(s,k,v)=>vio(s,'readwrite',o=>o.put(v,k)),vDel=(s,k)=>vio(s,'readwrite',o=>o.delete(k));
 async function vAll(s){const d=await vdb();try{return await new Promise((res,rej)=>{const tx=d.transaction(s,'readonly'),o=tx.objectStore(s),out=[];const c=o.openCursor();c.onsuccess=()=>{const x=c.result;if(x){out.push([x.key,x.value]);x.continue()}};tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error)})}finally{d.close()}}
@@ -11276,7 +11284,7 @@ var insSosC=null;
 ;
 
 /* ---- js/nocal2.js ---- */
-/* Littlespring · Hide calorie numbers (15.53). st.settings.hideCal, off by default. Counting can make food noise and binge eating
+/* Littlespring · Hide calorie numbers (15.54). st.settings.hideCal, off by default. Counting can make food noise and binge eating
    worse for some people, so this takes calorie numbers, limits and calorie nudges off every page. Food is still logged with its
    calories, so nothing is lost and turning it off brings everything back.
    How: js/i18n.js already looks at every piece of text as it appears; when this is on, ncText drops the parts that give a calorie
@@ -11318,7 +11326,7 @@ if(ncOn())i18nStart();
 ;
 
 /* ---- js/noise2.js ---- */
-/* Littlespring · Food noise (15.53). Asked for by Sebastian's family. Lives inside the Help right now sheet (js/sos2.js):
+/* Littlespring · Food noise (15.54). Asked for by Sebastian's family. Lives inside the Help right now sheet (js/sos2.js):
    - "Food noise" on Home: how loud is it (1-5), how hungry is your body, then eat, or a 3-minute pause and something else to do
    - "I ate more than I wanted": a kind next step, never making up for it (no skipping meals, no extra exercise)
    - patterns: time of day, sleep and long gaps without food compared with how loud it was
@@ -14064,6 +14072,92 @@ function dcGoalCheck(){try{const S=st.settings,got=S.insLv||(S.insLv=[]),L=dcLev
  if(tab==='hub'&&hubMode==='over'&&!document.getElementById('dcgoal')){const g=document.querySelector('#view .gcard');const h=dcGoalHTML(true);if(g&&h)g.insertAdjacentHTML('afterend',h)}
  if(tab==='hub'&&hubMode==='stats'&&stView==='conn'&&!document.getElementById('dcgoal')){const c=document.querySelector('#bodyc .card');if(c)c.insertAdjacentHTML('afterend',dcGoalHTML(false))}
  if(tab==='home')dcGoalCheck()}catch(e){}return r}}
+
+;
+
+/* ---- js/startover.js ---- */
+/* Littlespring · Start over (15.53). A brand-new Littlespring on this device, without losing anything: your data is put
+   away here and comes back with one tap (Me › Your data and privacy, or the welcome screen).
+   - Each set of data has a "slot". Photos, medical records and the sync base stay where they are, in databases named
+     after their slot (lsDb in core.js); what's in localStorage is copied to the 'ls-kept' database (encrypted on Android).
+   - Sync's settings are put away too. The fresh start isn't linked to anything, so nothing here can reach the synced copy
+     or your other devices. Bringing the data back turns sync on again and it catches up as usual.
+   - Nothing is changed until the copy has been saved and read back. */
+var SO={list:[],busy:false,frozen:null};
+// kept on the device whichever data is open: debug switches, one-time clean-ups, the slot itself
+var SO_STAY=['ls_slot','ls_debug','ls_dbglog','ls_errs','ls_fakeios','ls_swgone','ls_wvtry','ls_atrestIdb','ls_rxin','wlog_test'];
+// only Littlespring's own keys: other apps can share this website address
+var soMine=k=>/^(ls_|wlog_)/.test(k)&&!SO_STAY.includes(k);
+var soT=s=>typeof t==='function'?t(s):s;
+
+function soDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ls-kept',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function soTx(mode,fn){const d=await soDB();try{return await new Promise((res,rej)=>{const tx=d.transaction('kv',mode),q=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>rej(tx.error||new Error('kept'))})}finally{d.close()}}
+async function soGet(slot){const v=await soTx('readonly',s=>s.get('s'+slot));return v?await ATREST.openVal(v):null}
+async function soPut(o){const v=await ATREST.sealVal(o);await soTx('readwrite',s=>s.put(v,'s'+o.slot))}
+var soDel=slot=>soTx('readwrite',s=>s.delete('s'+slot));
+async function soLoad(){const keys=await soTx('readonly',s=>s.getAllKeys())||[],L=[];
+ for(const k of keys){const slot=String(k).slice(1);if(slot===LS_SLOT)continue;try{const o=await soGet(slot);if(o)L.push({slot,at:o.at,sum:o.sum})}catch(e){}}
+ SO.list=L.sort((a,b)=>b.at-a.at);return L}
+
+// stop every save on this page while the data is switched (a late save would write the old data over the new)
+function soFreeze(){const S=Storage.prototype,s0=S.setItem,r0=S.removeItem,F={open:false};
+ S.setItem=function(k,v){if(this===window.localStorage&&!F.open)return;return s0.call(this,k,v)};
+ S.removeItem=function(k){if(this===window.localStorage&&!F.open)return;return r0.call(this,k)};
+ F.undo=()=>{S.setItem=s0;S.removeItem=r0;SO.frozen=null};SO.frozen=F;return F}
+function soWrite(ls){for(const k of Object.keys(localStorage))if(soMine(k))localStorage.removeItem(k);for(const[k,v]of Object.entries(ls))localStorage.setItem(k,v);if(ATREST.flush)ATREST.flush()}
+
+function soSummary(){try{return bkSummary(st).split('\n').find(l=>/\b(workouts?|food entr|weigh-ins?|nights?)\b/.test(l)&&!/^(Made|Newest)/.test(l))||''}catch(e){return''}}
+// anything worth keeping? (a fresh start nobody used isn't)
+async function soUsed(){if(PRIV.some(x=>x[4]()>0)||draft)return true;
+ try{if(await vGet('meta','hdr'))return true;for(const open of[phDB,picDB]){const db=await open();if(await new Promise((res,rej)=>{const q=db.transaction('p').objectStore('p').count();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))return true}return false}catch(e){return true}}
+
+/* put away what's open now, then open other data: a kept set, or a brand-new one (to = null) */
+async function soSwitch(to){if(SO.busy)return;SO.busy=true;let F=null;
+ try{if(ATREST.locked||ATREST.bad)throw new Error('locked');
+  const next=to==null?null:await soGet(to);if(to!=null&&!(next&&next.ls&&next.ls[LS]))throw new Error('missing');
+  const keep=to==null||await soUsed();
+  F=soFreeze();
+  const ls={};for(const k of Object.keys(localStorage))if(soMine(k)){const v=localStorage.getItem(k);if(v!=null)ls[k]=v}
+  ls[LS]=JSON.stringify(st); // what's on screen, even if the last save didn't fit
+  if(draft)ls[LSD]=JSON.stringify(draft);
+  if(keep){await soPut({slot:LS_SLOT,at:Date.now(),sum:soSummary(),ls});const back=await soGet(LS_SLOT);if(!back||JSON.stringify(back.ls)!==JSON.stringify(ls))throw new Error('check')}
+  const lang=st.settings.lang,fresh={settings:{...(lang?{lang}:{}),soAt:Date.now()}},slot=to==null?Date.now().toString(36):to;
+  F.open=true;
+  try{soWrite(next?next.ls:{[LS]:JSON.stringify(fresh)});localStorage.setItem('ls_slot',JSON.stringify(slot))}
+  catch(e){soWrite(ls);localStorage.setItem('ls_slot',JSON.stringify(LS_SLOT));throw e}
+  F.open=false;
+  try{sessionStorage.setItem('ls_somsg',to==null?'new':'back')}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);location.reload()}
+ catch(e){if(F)F.undo();SO.busy=false;if(typeof dbgAdd==='function')dbgAdd('error','Start over: '+(e&&e.message||e));toast('That didn’t work, so nothing was changed. Try again in a moment.')}}
+
+async function soStart(){if(SO.busy)return;if(typeof WALK!=='undefined'&&WALK.on){toast('Finish your walk first');return}
+ const P=[soT('Start over with a brand-new Littlespring on this device?'),soT('Your data is put away safely on this device, with your photos and medical records. You can bring it back any time in Me › Your data and privacy.')];
+ if(syCfg())P.push(soT('Sync is off in the fresh start. Your synced copy and your other devices stay as they are.'));
+ if(await ask(P.join('\n\n'),'Start over'))await soSwitch(null)}
+async function soBack(slot){if(SO.busy)return;if(typeof WALK!=='undefined'&&WALK.on){toast('Finish your walk first');return}
+ const P=[soT('Bring this data back?')];if(await soUsed())P.push(soT('What’s here now is put away in its place, so you can switch again later.'));
+ if(await ask(P.join('\n\n'),'Bring it back'))await soSwitch(slot)}
+async function soForget(slot){if(slot===LS_SLOT||SO.busy)return;if(!await ask('Delete this put-away data for good? This can’t be undone.','Delete'))return;
+ try{await soDel(slot);for(const n of['ls-sync','ls-vault','thrive_photos','wlog_pics'])indexedDB.deleteDatabase(lsDb(n,slot));await soLoad();toast('Put-away data deleted')}catch(e){toast('Couldn’t delete it. Try again in a moment.')}render()}
+
+/* ---------- Me › Your data and privacy ---------- */
+function soHTML(){return`<div id="socard"><div class="lab priv-h">Start over</div><p class="lab" style="margin:0 0 8px">Open a brand-new Littlespring, as if you just installed it. Handy for showing someone around or setting it up from the start. Your data is put away on this device, and you can bring it back.</p>
+ <button data-act="anewstart">Start over</button>
+ ${SO.list.map(o=>`<div class="privrow"><span class="pe" aria-hidden="true">🎒</span><span class="pt"><b>Put-away data</b><span class="lab" style="display:block">Put away ${fmtD(iso(new Date(o.at)))}</span>${o.sum?`<span class="lab" style="display:block">${esc(o.sum)}</span>`:''}</span><span class="pb"><button class="pri" data-act="anewback" data-k="${esc(o.slot)}">Bring it back</button><button class="ghost del" data-act="anewdel" data-k="${esc(o.slot)}">Delete</button></span></div>`).join('')}</div>`}
+{const _p=privHTML;privHTML=function(){return _p.apply(this,arguments).replace(/<\/div>\s*$/,'')+soHTML()+'</div>'}}
+
+/* ---------- the welcome screen: the way back ---------- */
+{const _v=vWelcome;vWelcome=function(){const r=_v.apply(this,arguments);try{if(wzStep===0&&!wzPick&&SO.list.length&&!document.getElementById('sowel')){const b=document.querySelector('#view [data-act=wz][data-g=restore]');
+ if(b)b.insertAdjacentHTML('afterend',`<button class="ghost" id="sowel" data-act="anewback" data-k="${esc(SO.list[0].slot)}" style="width:100%;margin-top:6px">Bring back the data I put away</button>`)}}catch(e){}return r}}
+V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=anewstart],[data-act=anewback],[data-act=anewdel]');if(!b)return;const a=b.dataset.act;a==='anewstart'?soStart():a==='anewback'?soBack(b.dataset.k):soForget(b.dataset.k)});
+
+// another tab or window switched the data: stop saving here and open the same data
+addEventListener('storage',e=>{if(e.key==='ls_slot'&&!SO.busy){soFreeze();location.reload()}});
+setTimeout(async()=>{let m='';try{m=sessionStorage.getItem('ls_somsg')||'';sessionStorage.removeItem('ls_somsg')}catch(e){}
+ if(m==='back')toast('Your data is back');
+ try{if((await soLoad()).length&&(!st.settings.welcomed||tab==='me'))render()}catch(e){}},300);
+// the open data doesn't need its put-away copy any more
+setTimeout(()=>{if(!ATREST.locked&&!SO.busy&&lsGet(LS))soDel(LS_SLOT).catch(()=>{})},15000);
 
 ;
 window.__lsBundling=0;route();
