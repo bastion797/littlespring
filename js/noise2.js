@@ -20,7 +20,7 @@ function noiseCardHTML(){try{if(typeof intOn==='function'&&!intOn('food'))return
 
 /* ---------- the check-in ---------- */
 function fnNoise(){const S=sosS,lm=lastMealH();
- if(!S.v)return`<img src="img/art/buddy-wave-poster.webp" alt="Dewey" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto"><h2 style="margin:0 0 4px">How loud is the food noise?</h2><p class="lab" style="margin:0 0 10px">Food noise is thinking about food when you’d rather not. Lots of people have it.</p>${fnRow('fnv',FNV,(v,l)=>`${v} · ${l}`)}${fnFoot()}`;
+ if(!S.v)return`<img src="img/art/still-dewey-listen.webp" alt="Dewey" style="width:140px;height:140px;object-fit:contain;display:block;margin:0 auto"><h2 style="margin:0 0 4px">How loud is the food noise?</h2><p class="lab" style="margin:0 0 10px">Food noise is thinking about food when you’d rather not. Lots of people have it.</p>${fnRow('fnv',FNV,(v,l)=>`${v} · ${l}`)}${fnFoot()}`;
  if(!S.h)return`<h2 style="margin:0 0 4px">How hungry is your body?</h2><p class="lab" style="margin:0 0 10px">Notice your stomach, not your thoughts.</p>${fnRow('fnh',SOSH,(v,l)=>`${v} · ${l}`)}`;
  if(S.wave&&!S.done)return`<h2 style="margin:0 0 4px">A 3-minute pause</h2><p style="margin:0 0 8px">Nothing to decide yet. Just let it be there.</p>
   <div class="soswave" aria-live="polite"><b id="sosct">3:00</b><p id="sosstep" style="margin:6px 0 0">${FNWAVE[0]}</p></div><div class="sosgrid" style="margin-top:10px">${sosBtn('fnskip','I’m ready to check again')}</div>`;
@@ -33,7 +33,7 @@ function fnNoise(){const S=sosS,lm=lastMealH();
   <div class="sosgrid">${sosBtn('fnwave','⏳ Pause for 3 minutes')}${sosBtn('sosbreath','🌬️ Breathe for 2 minutes')}${sosBtn('sosdone','🚶 I’ll take a short walk')}${sosBtn('sossounds','🎵 Play calm sounds')}${sosBtn('sosjournal','📝 Write two lines')}${sosBtn('fneat','I’ll eat something, and enjoy it')}</div>`}
 
 /* ---------- after eating more than you wanted ---------- */
-function fnMore(){const S=sosS;return`<h2 style="margin:0 0 6px">That happens to a lot of people</h2><p style="margin:0 0 8px">You didn’t fail, and there’s nothing to make up for.</p>
+function fnMore(){const S=sosS;return`<img src="img/art/still-hug.webp" alt="" style="width:140px;height:140px;object-fit:contain;display:block;margin:0 auto 4px"><h2 style="margin:0 0 6px">That happens to a lot of people</h2><p style="margin:0 0 8px">You didn’t fail, and there’s nothing to make up for.</p>
  <ul style="margin:0 0 12px;padding-left:20px"><li style="margin:6px 0">Get comfortable. Loose clothes, a soft seat, a few slow breaths.</li><li style="margin:6px 0">Have your next meal at the usual time. Skipping it often makes food noise louder.</li><li style="margin:6px 0">No extra workout needed.</li></ul>
  ${S.f?'<p class="lab" style="margin:0 0 10px">Saved. Thanks for being honest with yourself.</p>':`<p class="lab" style="margin:0 0 4px">What was going on? (optional)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px">${FNF.map(([k,l])=>`<button class="chip" data-act="fnf" data-v="${k}">${l}</button>`).join('')}</div>`}
  <div class="sosgrid">${sosBtn('sosbreath','🌬️ Breathe for 2 minutes')}${sosBtn('sosjournal','📝 Write a kind note to yourself')}${sosBtn('sosdone','Done')}</div>
@@ -110,6 +110,8 @@ function fnAskHide(){const o=document.getElementById('fnask');if(o)o.remove()}
 function fnAsk(){try{if(document.hidden||sosOpen||document.getElementById('fnask')||document.body.classList.contains('quickonly'))return;const key=fnDue();if(!key)return;
  if([...document.querySelectorAll('#nightscr,#wakeov,#splash,.lvup.on,.bcel,#lockov,#gscoach,#qa,#modal,#scan,#recap')].some(e=>!e.hidden&&e.getClientRects().length)||(typeof SG!=='undefined'&&SG)||(typeof YG!=='undefined'&&YG)||(typeof MD!=='undefined'&&MD.run))return;
  localStorage.setItem('ls_fnask',key);const o=document.createElement('div');o.id='fnask';o.setAttribute('role','alertdialog');o.setAttribute('aria-label','Dewey: how’s the food noise?');
- o.innerHTML=`<img src="img/art/buddy-wave-poster.webp" alt="Dewey"><div><b>How’s the food noise?</b><p class="lab">Want to take a quiet minute with me?</p><div class="row"><button class="pri" data-fna="go">Check in</button><button class="ghost" data-fna="no">Not now</button></div></div>`;document.body.appendChild(o)}catch(e){}}
+ o.innerHTML=`<img src="img/art/still-dewey-listen.webp" alt="Dewey"><div><b>How’s the food noise?</b><p class="lab">Want to take a quiet minute with me?</p><div class="row"><button class="pri" data-fna="go">Check in</button><button class="ghost" data-fna="no">Not now</button></div></div>`;document.body.appendChild(o)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fna]');if(!b)return;fnAskHide();if(b.dataset.fna==='go')sosOpenAt('noise')});
 setInterval(fnAsk,20000);setTimeout(fnAsk,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fnAsk,1500)});
+/* art pack 22 (15.55): its own pictures, and the Help right now sheet uses the app's emoji art like the pages do */
+Object.assign(EMO,{'💭':'thought','🎵':'music','🕐':'clock','🫂':'hug','🙈':'peek'});['thought','music','clock','hug','peek'].forEach(n=>HAVE_EMO.add(n));EMO_RE=null;

@@ -1452,6 +1452,7 @@ def food_noise(R, browser, base):
     R.check('Home has the Food noise card', ev("!!document.querySelector('#noisecard [data-p=noise]')&&!!document.querySelector('#noisecard [data-p=more]')"))
     ev("document.querySelector('#noisecard [data-p=noise]').click()"); pg.wait_for_timeout(200)
     R.check('it opens with Dewey asking how loud it is', 'How loud is the food noise' in txt() and ev("!!document.querySelector('#sossheet img[alt=Dewey]')"))
+    R.check('Dewey’s listening picture and the food noise art load', ev("(async()=>(await Promise.all(['img/art/still-dewey-listen.webp','img/art/still-hug.webp','img/emo/thought.webp','img/emo/music.webp','img/emo/clock.webp','img/emo/hug.webp','img/emo/peek.webp'].map(u=>fetch(u)))).every(r=>r.ok))()") and ev("/still-dewey-listen/.test(document.querySelector('#sossheet img[alt=Dewey]').src)&&!!document.querySelector('#noisecard img.emo[src*=thought]')"))
     tap('[data-act=fnv][data-v="4"]'); tap('[data-act=fnh][data-v="4"]')
     R.check('hungry: it says to eat', 'Time to eat' in txt() and ev("!!document.querySelector('#sossheet [data-act=sospick]')"))
     R.check('the check-in is saved', ev("st.hunger.length===1&&st.hunger[0].k==='noise'&&st.hunger[0].v===4&&st.hunger[0].h===4"))
