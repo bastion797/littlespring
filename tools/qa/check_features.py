@@ -3602,6 +3602,12 @@ def deep_connections(R, browser, base):
     R.check('Fixed bugs stay fixed: days with only a little food logged are left out of food comparisons, so they don’t look like “less sugar on hard days” (15.27)', ev("""(()=>{const d1=addD(today(),-3),d2=addD(today(),-4),i=x=>dcData().D.indexOf(x);st.food=st.food.filter(f=>f.d!==d1&&f.d!==d2);
       st.food.push({id:'df1',d:d1,ml:'breakfast',k:600,p:30},{id:'df2',d:d1,ml:'lunch',k:700,p:30},{id:'df3',d:d1,ml:'dinner',k:800,p:40},{id:'df4',d:d2,ml:'snack',k:150,p:2});save();dcC=null;
       const K=dcData().all.find(s=>s.k==='kcal');return K.v[i(d1)]===2100&&K.v[i(d2)]===null})()"""))
+    # food noise joins in (15.56): louder after short nights, and never set against how much you ate
+    ev("""(()=>{st.hunger=[];st.sleep.forEach((x,i)=>{if(i%2)return;const v=Math.max(1,Math.min(5,Math.round(11-x.h)));
+      st.hunger.push({id:'fa'+i,d:x.d,at:'10:00',k:'noise',v,h:2},{id:'fb'+i,d:x.d,at:'15:00',k:'noise',v,h:2},{id:'fc'+i,d:x.d,at:'20:00',k:'more',f:'tired'})});save();dcC=null})()""")
+    R.check('food noise is compared too: louder after short nights (15.56)', ev("dcData().R.some(t=>t.X.k==='sleep'&&t.Y.k==='noise'&&t.a<t.b&&/your food noise is lower/.test(dcSentence(t)))"), ev("dcData().R.map(t=>dcSentence(t))"))
+    R.check('…averaged per day, only on check-in days', ev("(()=>{const C=dcData(),s=C.all.find(x=>x.k==='noise');return s.cnt===45&&s.v.every(v=>v==null||v>=1&&v<=5)})()"), ev("dcData().all.find(x=>x.k==='noise').cnt"))
+    R.check('…and never linked to calories, carbs, sugar or fat', ev("(()=>{const S=dcData().all,g=k=>S.find(s=>s.k===k),n=g('noise');return ['kcal','carb','sugar','fat'].every(k=>g(k)&&!dcOK(n,g(k),'same')&&!dcOK(g(k),n,'same')&&!dcOK(g(k),n,'next'))&&dcOK(g('sleep'),n,'same')})()"))
     # the page
     show(pg, "stView='nums';hubMode='stats';go('hub')", 600)
     R.check('Stats & reports has Numbers and Connections tabs', ev("!!document.querySelector('[data-act=stv][data-v=conn]')&&!!document.querySelector('[data-act=stv][data-v=nums]')"))

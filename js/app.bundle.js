@@ -5740,6 +5740,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.56','2026-12-27','Food noise in Connections',['Stats & reports › Connections now compares your food noise check-ins with your sleep, mood, movement and more. Links can start to show after about 10 days of check-ins.']],
  ['15.55','2026-12-26','Pictures for food noise',['Food noise has its own pictures now, with Dewey listening when he asks how it’s going.']],
  ['15.54','2026-12-26','Help with food noise',['New Food noise card on Home, for when you can’t stop thinking about food. Say how loud it is and how hungry you are, and get a gentle next step: eat, pause for 3 minutes, or do something else.','Dewey can ask how the food noise is at up to 3 times a day, as a phone notification on Android and as a pop-up in the app. Off until you turn it on.','“I ate more than I wanted” gives a kind next step, and Support lists free helplines.','Patterns show when food noise is loudest, such as evenings, short nights or long gaps without food.','New switch to hide calorie numbers, limits and calorie tips on every page, in Me › Goals and calories. Your food log is still saved.']],
  ['15.53','2026-12-26','Start over',['A new Start over button opens a brand-new Littlespring on your device, so you can show someone around or set it up from the start. Find it in Me › Your data and privacy.','Nothing is deleted. Your data, photos and medical records are put away on the device, and one tap brings them back. Your synced copy and other devices aren’t touched.']],
@@ -6785,7 +6786,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.55',APP_NOTE='Pictures for food noise';
+var APP_VER='15.56',APP_NOTE='Food noise in Connections';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -13853,6 +13854,8 @@ function dcSeries(){const M=Object.fromEntries(METRICS().map(m=>[m[0],m])),L=[];
  S('wake',{n:'night wake-ups',more:'more night wake-ups',yn:'wake-up count',cat:'Sleep',u:'',dec:1,dir:0,fam:'sl',night:true,f:d=>{const x=sl(d);return x&&x.q?+x.wk||0:null}});
  S('bed',{n:'bedtime',more:'a later bedtime',yn:'bedtime',cat:'Sleep',u:'clock',dec:0,dir:null,fam:'bd',night:true,ud:['later','earlier'],f:d=>{const x=sl(d);return x&&x.bed&&typeof bedM==='function'?bedM(x):null}});
  S('lastmeal',{n:'last meal',more:'a later last meal',yn:'last meal',cat:'Food',u:'clock',dec:0,dir:null,fam:'lm',ud:['later','earlier'],f:d=>{try{const e=eatDay(d);return e?e.last:null}catch(e){return null}}});
+ // food noise check-ins: the day's average, only on days you checked in
+ S('noise',{n:'food noise',more:'louder food noise',yn:'food noise',cat:'Mind',u:'/5',dec:1,dir:0,f:d=>{const L=(st.hunger||[]).filter(x=>x.k==='noise'&&x.d===d&&+x.v>0);return L.length?dcMean(L.map(x=>+x.v)):null}});
  const SY=st.symptoms||[];if(SY.length){S('symp',{n:'symptoms',more:'more symptoms',yn:'symptom count',cat:'Body',u:'',dec:1,dir:0,fam:'sy',ev:true,f:d=>{const c=SY.filter(s=>s.d===d).length;return c||null}});
   const C={};SY.forEach(s=>{(C[s.k]=C[s.k]||new Set()).add(s.d)});Object.entries(C).filter(([k,D])=>D.size>=4).slice(0,12).forEach(([k,D])=>S('sy_'+k,{n:k.toLowerCase(),more:k.toLowerCase(),yn:'chance of '+k.toLowerCase(),cat:'Body',dir:0,fam:'sy',ev:true,bin:true,f:d=>D.has(d)?1:null}))}
  const W=st.wxDays&&typeof st.wxDays==='object'?st.wxDays:{};if(Object.keys(W).length>=10){const u=(Object.values(W)[0]||{}).u==='c'?'°C':'°F';
@@ -13890,7 +13893,10 @@ function dcPairs(C,X,Y,lag){const n=C.D.length,P=[];
   else if(lag==='next'){x=X.v[i];y=i+1<n?Y.v[i+1]:null}
   else{const w=[X.v[i],i>0?X.v[i-1]:null,i>1?X.v[i-2]:null].filter(v=>v!=null);x=w.length>=2?dcMean(w):null;y=X.night&&!Y.night?Y.v[i]:i+1<n?Y.v[i+1]:null}
   if(x!=null&&y!=null)P.push([x,y,C.D[i]])}return P}
+// food noise is never linked to how much you ate: that could read as advice to eat less
+var DCAMT=new Set(['kcal','carb','sugar','fat']);
 function dcOK(X,Y,lag){if(X.k===Y.k||X.fam===Y.fam||Y.xOnly)return false;
+ if(X.k==='noise'&&DCAMT.has(Y.k)||Y.k==='noise'&&DCAMT.has(X.k))return false;
  if(lag==='same')return!(Y.night&&!X.night);
  if(lag==='next')return!X.night;
  return!(X.night&&Y.night)}
@@ -13915,7 +13921,7 @@ function dcFind(C){const T=[];C.S.forEach(X=>C.S.forEach(Y=>['same','next','buil
  // one finding per pair of things: keep the clearest timing
  const best={};K.forEach(t=>{const id=[t.X.k,t.Y.k].sort().join('|');if(!best[id]||t.p<best[id].p)best[id]=t});
  return Object.values(best).sort((a,b)=>a.p-b.p)}
-var DCOUT=['mood','energy','slq','sleep','wake','bed','pain','symp','rhr','bps','bpd','kcal','sugar','steps','meds'];
+var DCOUT=['mood','energy','slq','sleep','wake','bed','pain','symp','noise','rhr','bps','bpd','kcal','sugar','steps','meds'];
 var dcRankOut=s=>{const i=DCOUT.indexOf(s.k);return i<0?(s.k.startsWith('sy_')?7.5:99):i};
 
 /* ---------- words ---------- */
