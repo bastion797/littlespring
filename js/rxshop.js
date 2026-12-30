@@ -149,7 +149,7 @@ const SWAPS=[
  [/^raisins$|^dried cranberries$/,[['','Any chopped dried fruit']]],
  // beans, soy
  [/^chickpeas$/,[['','White beans']]],[/^(?:white|cannellini) beans$/,[['','Chickpeas or navy beans']]],[/^(?:black|kidney|pinto) beans$/,[['','Any other canned beans']]],[/^refried beans$/,[['','Canned pinto or black beans, mashed with a little water']]],
- [/lentils$/,[['','Any brown or green lentils. Red ones cook in 15 minutes and turn soft']]],[/tofu$/,[['','Tempeh, or chickpeas if you can’t find either']]],[/^tempeh$/,[['','Extra-firm tofu, pressed']]],
+ [/red lentils$/,[['','Yellow lentils (moong dal), which turn just as soft']]],[/lentils$/,[['','Any brown or green lentils. Red ones cook in 15 minutes and turn soft']]],[/tofu$/,[['','Tempeh, or chickpeas if you can’t find either']]],[/^tempeh$/,[['','Extra-firm tofu, pressed']]],
  // meat, fish
  [/^ground turkey$|lean ground turkey$/,[['m','Ground chicken'],['','Crumbled firm tofu or cooked lentils']]],[/^ground chicken$/,[['m','Ground turkey']]],[/ground pork$/,[['m','Ground turkey or chicken']]],[/ground beef$|^ground lamb or beef$/,[['m','Ground turkey or chicken'],['','Crumbled firm tofu or cooked lentils']]],
  [/^chicken wings$/,[['m','Chicken drumsticks (cook 15 to 20 minutes longer)']]],[/^bone-in chicken pieces$/,[['m','Boneless chicken thighs (they cook faster)']]],
@@ -171,7 +171,10 @@ const SWAPS=[
  [/parmesan/,[['d','Pecorino, asiago or grana padano'],['','Nutritional yeast: use half as much']]],[/feta/,[['d','Goat cheese or cotija']]],[/blue cheese crumbles|crumbled blue cheese|^blue cheese$/,[['d','Feta or gorgonzola']]],[/^goat cheese$/,[['d','Feta or cream cheese']]],[/cream cheese$/,[['d','Goat cheese, or ricotta blended smooth']]],
  [/mozzarella balls$|^fresh mozzarella$/,[['d','Burrata or regular mozzarella']]],[/string cheese/,[['d','Any firm cheese, cut into sticks']]],[/mozzarella$/,[['d','Provolone or Monterey Jack']]],[/^(?:shredded |sharp )*cheddar$|^shredded (?:sharp )?cheddar$|^shredded (?:mexican )?cheese$|^american cheese$/,[['d','Colby, Monterey Jack or any melting cheese']]],[/^(?:swiss cheese|gouda|provolone|pepper jack)$/,[['d','Any other sliced cheese that melts']]],
  [/ice cream$/,[['','Dairy-free ice cream'],['d','Frozen yogurt']]],[/^alfredo sauce$/,[['d','Cream cheese and parmesan, melted with a little milk']]],
+ [/queso fresco$/,[['d','Mild feta or shredded mozzarella']]],
  // grains
+ [/^masarepa/,[['','Masa harina (the dough is softer, so shape it a little thicker). Regular cornmeal won’t hold together']]],
+ [/bulgur$/,[['g','Couscous (it only needs 5 minutes)'],['','Cooked quinoa (the mixture will be softer)']]],
  [/^cooked rice$|day-old/,[['','Frozen or microwave cooked rice'],['','Cooked quinoa']]],[/^cooked brown rice/,[['','Frozen or microwave cooked rice'],['','Cooked quinoa']]],[/^brown rice cakes$/,[['g','Whole-grain toast or crackers'],['','Corn cakes']]],
  [/^brown rice$/,[['','White rice (cook it 15 minutes) or quinoa (15 minutes)']]],[/rice$/,[['','Any other rice: check the cooking time on the bag'],['','Quinoa (cook it 15 minutes)']],/^(?:jasmine |white )?rice$/],[/^quinoa$/,[['','Rice: check the cooking time on the bag'],['g','Couscous or bulgur']]],[/^farro$/,[['g','Pearl barley'],['','Brown rice or quinoa: check the cooking time on the bag']]],[/couscous$/,[['g','Bulgur'],['','Quinoa (cook it 15 minutes)']]],
  [/corn tortillas$/,[['g','Small flour tortillas'],['','Lettuce leaves, or a bowl with rice']]],[/tortillas?$/,[['g','Any other tortilla, pita or flatbread'],['','Large lettuce leaves']]],[/^tortilla chips$/,[['','Corn tortillas, cut into triangles and baked until crisp']]],

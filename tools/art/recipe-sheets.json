@@ -3603,6 +3603,43 @@
      ]
     }
    ]
+  },
+  {
+   "file": "recipes-60.png",
+   "meal": "n",
+   "added": "2026-12-30",
+   "cells": [
+    {
+     "pic": "peruvian-tuna-causa",
+     "ids": [
+      "peruvian-tuna-causa"
+     ]
+    },
+    {
+     "pic": "venezuelan-black-bean-arepas",
+     "ids": [
+      "venezuelan-black-bean-arepas"
+     ]
+    },
+    {
+     "pic": "turkish-red-lentil-patties",
+     "ids": [
+      "turkish-red-lentil-patties"
+     ]
+    },
+    {
+     "pic": "ghanaian-peanut-chicken-stew",
+     "ids": [
+      "ghanaian-peanut-chicken-stew"
+     ]
+    },
+    {
+     "pic": "vietnamese-pork-meatballs",
+     "ids": [
+      "vietnamese-pork-meatballs"
+     ]
+    }
+   ]
   }
  ]
 }

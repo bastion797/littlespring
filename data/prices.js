@@ -12,7 +12,7 @@ window.THRIVE_PRICES=[
 ['pork chop',4.5,'lb',{w:.5}],['pork tenderloin',4.5,'lb'],['pork shoulder',3,'lb'],['ground pork',4,'lb'],
 // dairy & eggs
 ['egg whites',1.2,'cup'],['egg',.3,'ea'],['greek yogurt',1.4,'cup'],['yogurt',1.1,'cup'],['cottage cheese',1.3,'cup'],
-['cream cheese',.25,'tbsp'],['ricotta',2,'cup'],['feta',.35,'tbsp'],['parmesan',.35,'tbsp'],['blue cheese',.35,'tbsp'],
+['cream cheese',.25,'tbsp'],['ricotta',2,'cup'],['feta',.35,'tbsp'],['queso fresco',.45,'oz'],['parmesan',.35,'tbsp'],['blue cheese',.35,'tbsp'],
 ['string cheese',.6,'ea'],['swiss cheese',.45,'ea'],['mozzarella balls',3,'cup'],['shredded mozzarella',2,'cup'],['cheddar',2.2,'cup'],
 ['butter',.15,'tbsp'],['almond milk',.25,'cup'],['soy milk',.3,'cup'],['coconut milk',2.5,'can'],['milk',.3,'cup'],
 // produce
@@ -32,7 +32,7 @@ window.THRIVE_PRICES=[
 ['stir-fry vegetables',.8,'cup'],['edamame',1,'cup'],['frozen banana',.3,'ea'],
 // grains & bread
 ['bread',.3,'ea'],['bagel',.6,'ea'],['tortilla',.35,'ea'],['pita',.6,'ea'],['bun',.6,'ea'],['rice cakes',.2,'ea'],
-['oats',.35,'cup'],['granola',.25,'tbsp'],['quinoa',1.2,'cup'],['couscous',.8,'cup'],['brown rice',.5,'cup'],
+['oats',.35,'cup'],['granola',.25,'tbsp'],['quinoa',1.2,'cup'],['bulgur',.9,'cup'],['masarepa',.7,'cup'],['couscous',.8,'cup'],['brown rice',.5,'cup'],
 ['spaghetti',.15,'oz'],['rotini',.15,'oz'],['pasta',.6,'cup'],['lasagna',.3,'ea'],['soba',.4,'oz'],['rice noodles',.3,'oz'],
 ['breadcrumb',.6,'cup'],['almond flour',2.5,'cup'],
 // pantry (canned, nuts, sauces, spices)
