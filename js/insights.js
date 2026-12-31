@@ -74,26 +74,27 @@ function sprigGreet(){const h=new Date().getHours(),nm=(st.ecard&&st.ecard.name|
 const SPRIG_IC={goals:'🎯',bp:'❤️',meds:'💊',wind:'🌙',brk:'🧍',wk:'💪',prot:'🥚',sug:'🍬',water:'💧',caf:'☕',out:'☀️',steps:'👣',mood:'🙂',wt:'⚖️',ins:'💡'};
 const SPRIG_SAY=['Let’s grow a little today!','You showed up. That counts.','Hi! Tap me anytime.','Small steps, big roots.','Water me? Kidding. Water you! 💧','I believe in you!','Hehe, that tickles!','One small win at a time.','Proud of you!','Deep breath in… and out.'];
 let sprigI=0,sprigSay=null;
-function sprigHTML(){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null,rest=T.filter(x=>x!==f).slice(0,3);
+// Home already has a button for these in the Today list or the wind-down card, so Sprig doesn't say them twice
+function sprigHomeTips(){let on=new Set();try{on=new Set(todayItems().map(x=>x.k))}catch(e){}const dup={water:'water',mood:'mood',wk:'workout',wt:'weigh'};
+ const wd=typeof windDown==='function'&&windDown()&&st.settings.windOn!==false;return sprigTips().filter(x=>!(dup[x.id]&&on.has(dup[x.id]))&&!(x.id==='wind'&&wd)).slice(0,4)}
+function sprigHTML(){const T=sprigHomeTips(),f=T.length?T[sprigI%T.length]:null;
  const btn=(x,big)=>!x.b?'':x.b[1]==='href'?`<a class="btn${big?' pri':''}" href="${esc(x.b[2])}">${esc(x.b[0])}</a>`:x.b[1].startsWith('qa:')?`<button class="${big?'pri':'chip'}" data-act="ringgo" data-to="${esc(x.b[1])}">${esc(x.b[0])}</button>`:`<button class="${big?'pri':'chip'}" data-act="${esc(x.b[1])}" ${x.b[2]?`data-s="${esc(x.b[2])}"`:''}>${esc(x.b[0])}</button>`;
  const ic=x=>SPRIG_IC[x.id]||SPRIG_IC[(x.id.match(/^[a-z]+/)||[''])[0]]||'🌱';
- return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi">${esc(sprigSay||sprigGreet())}</div>
- ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div>
-
- ${T.length>1?`<div class="sprig-dots" aria-hidden="true">${T.map((x,k)=>`<i class="${x===f?'on':''}"></i>`).join('')}</div><div class="lab" style="text-align:center;margin:0 0 6px;font-size:12px">Tap Sprig up top for the next tip</div>`:''}
- ${rest.length?`<div class="sprig-more">${rest.map(x=>`<div class="sm-card"><div class="sm-top"><span class="sb-ic" aria-hidden="true">${ic(x)}</span><button class="ghost sm-x" data-act="sprx" data-id="${esc(x.id)}" aria-label="Dismiss">✕</button></div><p>${esc(x.t)}</p>${btn(x)}</div>`).join('')}</div>`:''}</div>`}
+ return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi"><span>${esc(sprigSay||sprigGreet())}</span>${T.length>1?'<button class="ghost sb-next" data-act="sprnext">Next tip ›</button>':''}</div>
+ ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div></div>`}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]');if(!b)return;const img=null,fx=b.querySelector('.sprig-fx');
  st.settings.sprigTaps=(+st.settings.sprigTaps||0)+1;sprigI++;sprigSay=SPRIG_SAY[Math.floor(Math.random()*SPRIG_SAY.length)];
  const R=['cheer','heart','sparkle'],kind=R[Math.floor(Math.random()*R.length)];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');(()=>{const zz=/sleepnight/.test((b.querySelector('.s-idle')||{}).src||''),A=zz?[['anim-sleeptalk',1680]]:[['anim-cheer',1400],['anim-wave',1300],['anim-giggle',1150]],x=A[Math.floor(Math.random()*A.length)];sprigPlay(b,x[0],x[1])})();
  if(fx){fx.innerHTML=(kind==='heart'?['💗','💕','💗']:kind==='sparkle'?['✨','⭐','✨']:['💚','✨','🌱','✨','💛']).map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
  try{sfx('sfx-sparkle',.5);navigator.vibrate&&navigator.vibrate(15)}catch(e){}
- const card=document.querySelector('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
-  // update only the bubble, dots and side cards in place; Sprig and the rest of Home stay as they are
+ const card=document.querySelector('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){
+  // update only the bubble in place; Sprig and the rest of Home stay as they are
   const tmp=document.createElement('div');tmp.innerHTML=sprigHTML();const n=tmp.firstElementChild;
-  ['.sprig-bubble','.sprig-dots','.sprig-more'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
+  ['.sprig-bubble'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
   bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}
  save()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='sprnext'){sprigI++;sprigSay=null;const o=document.querySelector('.sprighero .sprig-bubble'),n=document.createElement('div');n.innerHTML=sprigHTML();if(o)o.innerHTML=n.querySelector('.sprig-bubble').innerHTML;return}
  if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
  if(a==='sprmed'){const L=H.medLog(),d=today(),nowM=new Date().getHours()*60+new Date().getMinutes();L[d]=L[d]||{};medDue().filter(x=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]}).forEach(x=>{L[d][x.m.id+'_'+x.s]=1});save();render();toast('💊 Marked as taken');return}
  if(a==='sprwat'){const U=snap();waterAdd(1);try{playOnce('anim-water',150)}catch(e){}save();render();U(waterOn()+' glasses today');return}

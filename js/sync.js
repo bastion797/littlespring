@@ -58,7 +58,7 @@ async function remGet(c,base){if(syLS(c))return lssGet(c,!!base);if(!syGD(c))ret
    Merging ignores them, each device keeps its own, and the uploaded copy carries the values the shared copy already had,
    so devices on an older version don't see them change. */
 const SY_LOCAL=['amb','ambVol','ambBg','mix','mixVol','mixName','mixAwake','mixTimer','medSnd','medVol','medBell','medMixName','yogaSnd','appSnd','startSnd','noBuzz','wgNoBuzz','voice','voiceCloud','countVoice','noMic','alarmName',
- 'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','dwPos','noHelper','showSplash','lang',
+ 'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','homeFold','dwPos','noHelper','showSplash','lang',
  'webNotif','natNotif','notifHide','remSt','smartRem','natStretch','custRem','chkRem','remCheckin','deskOn','deskStart','deskEnd','brkEvery','brkWkd','windOn','windMin',
  'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint','soAt',
  'autoBk','lastAutoBk','bkDir','bkWhere','bkErr','lastBackup','encBk','bkPhotos'];

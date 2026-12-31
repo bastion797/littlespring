@@ -50,8 +50,7 @@ function vLessons(){const L=learnSt();
   +`<p class="lab" style="margin:8px 4px">Every lesson lists its sources at the end. Lessons are general information, not medical advice.</p>`}
 {const _vm=vMindTab;vMindTab=function(){if(mindMode!=='learn')return _vm.apply(this,arguments);$('#view').innerHTML=`<div class="wrap"><h1>Lessons</h1><div id="bodyc"></div></div>`;vLessons()}}
 if(typeof SUBS!=='undefined'&&SUBS.mind&&!SUBS.mind.some(x=>x.nm==='learn'))SUBS.mind.push({p:'mind',l:'Lessons',nm:'learn'});
-/* the next lesson on Home, after the first card */
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'&&st.settings.welcomed&&!st.settings.lessonsOff&&!document.getElementById('lessoncard')){const c=document.querySelector('#view #bodyc')||document.querySelector('#view .wrap');const first=c&&c.querySelector('.card');if(first)first.insertAdjacentHTML('afterend',lessonCardHTML())}}catch(e){}return r}}
+/* the next lesson on Home is one of Home's own cards (HOMEK in extras.js) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=lsn]');if(!b)return;const a=b.dataset.act;e.stopPropagation();const L=learnSt();
  if(a==='lsnopen'){const was=lessonOpen;lessonOpen=b.dataset.id;const S=lsnSteps(lsnFind(lessonOpen).l);if(L.done[lessonOpen]&&(L.at[lessonOpen]||0)>=S.length)L.at[lessonOpen]=0;save();if(!was)history.pushState({lsn:1},'');lessonShow();return}
  if(a==='lsnx'){lessonOpen=null;lessonShow();if(history.state&&history.state.lsn)history.back();render();return}

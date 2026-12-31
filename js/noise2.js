@@ -15,8 +15,8 @@ const fnFoot=()=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:14px
 
 /* the card on Home */
 function noiseCardHTML(){try{if(typeof intOn==='function'&&!intOn('food'))return''}catch(e){}
- return`<div class="card" id="noisecard"><div class="ex-top"><h3>💭 Food noise</h3></div><p class="lab" style="margin:2px 0 8px">Can’t stop thinking about food? Take a minute.</p>
- <button class="pri wide" data-act="sosopen" data-p="noise">Check in</button><button class="ghost" data-act="sosopen" data-p="more" style="width:100%;margin-top:6px">I ate more than I wanted</button></div>`}
+ return`<div class="card" id="noisecard"><div class="row" style="flex-wrap:nowrap;gap:10px;justify-content:space-between;align-items:center"><div style="min-width:0"><h3 style="margin:0">💭 Food noise</h3><p class="lab" style="margin:2px 0 0">Can’t stop thinking about food? Take a minute.</p></div>
+ <button class="pri" data-act="sosopen" data-p="noise" style="flex:none">Check in</button></div><button class="ghost" data-act="sosopen" data-p="more" style="width:100%;margin-top:6px">I ate more than I wanted</button></div>`}
 
 /* ---------- the check-in ---------- */
 function fnNoise(){const S=sosS,lm=lastMealH();

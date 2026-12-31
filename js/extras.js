@@ -1,12 +1,19 @@
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 const homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
+// cards folded under “More” at the bottom of Home, so the top stays short (Customize Home changes it).
+// Today’s meals only fold while nothing is planned for today.
+const HFOLD=['garden','lesson','insights','treat','phase','score','stats'];
+const homeFold=()=>Array.isArray(st.settings.homeFold)?st.settings.homeFold:HFOLD.concat(MEALS.some(([s])=>{const x=(st.mealPlan[today()]||{})[s];return x&&recipeById(x.r)})?[]:['meals']);
+const homeWhere=k=>homeHidden().includes(k)?'hide':k!=='sprig'&&homeFold().includes(k)?'more':'top';
+function homeMoreHTML(SEC){const h=homeOrder().filter(k=>homeWhere(k)==='more'&&SEC[k]).map(k=>`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`).join('');
+ return h?`<details class="homemore" id="homemore"><summary><b>More</b><span class="lab">Garden, lessons, weight, walking</span></summary><div class="hmbody">${h}</div></details>`:''}
 let homeEdit=false;
-function homeEditHTML(){const O=homeOrder(),H=homeHidden();return `<div class="card" style="border:2px solid var(--acc)"><div class="ex-top"><h3>Customize Home</h3><button class="pri" data-act="homedone">Done</button></div><p class="lab" style="margin:2px 0 8px">Show, hide and reorder the cards on Home.</p>
- ${O.map((k,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0"><label class="row" style="gap:8px;flex:1"><input type="checkbox" data-hk="${k}" ${H.includes(k)?'':'checked'} style="width:22px;min-height:22px"> ${esc(HOMEK.find(h=>h[0]===k)[1])}</label><button class="ghost" data-act="hmove" data-k="${k}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ghost" data-act="hmove" data-k="${k}" data-d="1" ${i<O.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')}</div>`}
+function homeEditHTML(){const O=homeOrder();return `<div class="card" style="border:2px solid var(--acc)"><div class="ex-top"><h3>Customize Home</h3><button class="pri" data-act="homedone">Done</button></div><p class="lab" style="margin:2px 0 8px">Choose what stays at the top of Home, what goes under More, and the order.</p>
+ ${O.map((k,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0"><label class="row" style="gap:8px;flex:1;min-width:0;flex-wrap:nowrap"><span style="flex:1;min-width:0">${esc(HOMEK.find(h=>h[0]===k)[1])}</span><select data-hk="${k}" style="width:112px;flex:none;padding:4px 6px;font-size:14px">${[['top','At the top'],...(k==='sprig'?[]:[['more','Under More']]),['hide','Hidden']].map(([v,l])=>`<option value="${v}" ${homeWhere(k)===v?'selected':''}>${l}</option>`).join('')}</select></label><button class="ghost" data-act="hmove" data-k="${k}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ghost" data-act="hmove" data-k="${k}" data-d="1" ${i<O.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')}</div>`}
 
 /* ---------- water ---------- */
 const waterGoal=()=>+st.settings.waterGoal||8;
@@ -25,7 +32,7 @@ function ringsHTML(){const d=today(),F=st.food.filter(f=>f.d===d),kc=Math.round(
   {l:'Workouts',v:n+'/'+tgt+' wk',p:n/tgt,c:'var(--acc)',to:'workout'},(Object.keys((st.hub||{}).steps||{}).length?{l:'Steps',v:stepsOn(d).toLocaleString(),p:stepsOn(d)/stepGoal(),c:'#10b981',to:'hub'}:{l:'Walking',v:wk+'/'+wg+' min',p:wk/wg,c:'#10b981',to:'qa:walk'}),
   {l:'Water',v:waterOn()+'/'+waterGoal(),p:waterOn()/waterGoal(),c:'#0ea5e9',to:'qa:water'},
   F2.start!=null?{l:'Fasting',v:fmtDur(fe),p:fe/(fastGoal()*36e5),c:'#f59e0b',to:'food'}:{l:'Mind',v:mm+' min'+(gd?' · 🙏':''),p:Math.min(1,mm/10)*(gd?1:.8)+(gd&&!mm?.3:0),c:'#ec4899',to:'mind'}];
- return `<div class="card"><div class="ex-top"><b>Today</b><span class="lab">Tap a ring</span></div><div class="rings">${R.map(x=>`<button class="ringb" data-act="ringgo" data-to="${x.to}" aria-label="${esc(x.l)}: ${esc(x.v)}"><span class="ringw">${ringSvg(x.p,x.c)}<span class="ringp">${Math.round(Math.min(1,x.p||0)*100)}%</span></span><b>${esc(x.l)}</b><span class="lab">${esc(x.v)}</span></button>`).join('')}</div></div>`}
+ return `<div class="card"><div class="ex-top"><b>Your goals</b><span class="lab">Tap a ring</span></div><div class="rings">${R.map(x=>`<button class="ringb" data-act="ringgo" data-to="${x.to}" aria-label="${esc(x.l)}: ${esc(x.v)}"><span class="ringw">${ringSvg(x.p,x.c)}<span class="ringp">${Math.round(Math.min(1,x.p||0)*100)}%</span></span><b>${esc(x.l)}</b><span class="lab">${esc(x.v)}</span></button>`).join('')}</div></div>`}
 
 /* ---------- mood ---------- */
 const MOODE=['😞','😕','😐','🙂','😄'],ENE=['🪫','😴','🙂','⚡','🚀'];
@@ -327,7 +334,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='theme'){st.settings.theme=b.dataset.k;save();applyLook();render();return}
  if(a==='voicefood'){qaOpen('voice');setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},80);return}
 });
-V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.hk){const H=homeHidden().filter(k=>k!==t.dataset.hk);if(!t.checked)H.push(t.dataset.hk);st.settings.homeHide=H;save();render()}
+V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.hk){const k=t.dataset.hk,H=homeHidden().filter(x=>x!==k),F=homeFold().filter(x=>x!==k);if(t.value==='hide')H.push(k);if(t.value==='more')F.push(k);st.settings.homeHide=H;st.settings.homeFold=F;save();render()}
  if(t.id==='wgoal'){st.settings.waterGoal=+t.value;save();render()}if(t.id==='vcloud'){st.settings.voiceCloud=t.checked;save()}if(t.id==='buzzon'){st.settings.noBuzz=!t.checked;save()}if(t.id==='hicon'){st.settings.hiCon=t.checked;save();applyLook()}if(t.id==='lessmo'){st.settings.lessMo=t.checked;save();applyLook()}if(t.id==='micon'){st.settings.noMic=!t.checked;save()}if(t.id==='autobk'){st.settings.autoBk=t.checked;if(t.checked)st.settings.lastAutoBk=0;save();if(t.checked)autoBackup();render()}});
 V0.addEventListener('toggle',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('mesec'))meSecOpen[t.dataset.sec]=t.open},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='jf')return;ev.preventDefault();const t=($('#jt').value||'').trim();if(!t)return;const U=snap();journal().push({id:nid(),d:today(),t:Date.now(),x:t.slice(0,4000)});save();render();U('Note saved')});

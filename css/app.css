@@ -405,8 +405,6 @@ h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
 .sprig-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
 .sprig-fx i{position:absolute;left:50%;top:40%;font-style:normal;font-size:20px;opacity:0;animation:sprigfloat 1.4s ease-out var(--d) forwards}
 @keyframes sprigfloat{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-80px) scale(1.1)}}
-.sprig-dots{display:flex;gap:6px;justify-content:center}.sprig-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.sprig-dots i.on{background:var(--acc)}
-.sprig-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .sm-card{background:light-dark(#FFFFFF,#2E231D);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .sm-card p{margin:0;font-size:14px;line-height:1.4}.sm-top{display:flex;justify-content:space-between;align-items:center}.sm-x{min-height:28px;padding:0 6px}
 .sm-card .chip,.sm-card .btn{align-self:flex-start;margin:0}
@@ -1757,3 +1755,16 @@ ul.prep b{display:block;font-weight:700}ul.prep .ppx{display:block}
 .card.rsec{padding-top:8px;padding-bottom:8px}.card.rsec[open]{padding-bottom:16px}
 .rsec:not(.card){border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0 10px}
 @media(prefers-reduced-motion:reduce){.rsec>summary::after{transition:none}}
+
+/* a shorter Home: the cards you don't need every day sit under More */
+.homemore{margin-top:12px}
+.homemore>summary{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;min-height:56px;padding:10px 16px;background:var(--surface);border-radius:20px;cursor:pointer;list-style:none;box-shadow:0 1px 3px rgba(60,20,8,.08)}
+.homemore>summary::-webkit-details-marker,.nxmore>summary::-webkit-details-marker{display:none}
+.homemore>summary>b{font-size:18px;flex:none;min-width:0}.homemore>summary>span.lab:last-child{flex:1;min-width:0;white-space:normal}
+.homemore>summary::after,.nxmore>summary::after{content:'▾';color:var(--mut)}
+.homemore[open]>summary::after,.nxmore[open]>summary::after{content:'▴'}
+.homemore .hmbody{margin-top:12px}
+.sprighero .sb-hi{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.sprighero .sb-hi>span{flex:1 1 9em;min-width:0}.sb-next{flex:none;min-height:40px;padding:0 4px;font-size:14px;margin:-8px 0}
+.nxmore>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;color:var(--mut);font-size:15px}
+.nxmore{margin-bottom:8px}
+@media (min-width:1000px){.homemore .hmbody{columns:2;column-gap:18px}.homemore .hmbody>.hsec{break-inside:avoid;padding-bottom:12px}.homemore .hmbody .card{margin-top:0}}

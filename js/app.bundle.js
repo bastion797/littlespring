@@ -216,9 +216,10 @@ function vHome(){
  const needBk=typeof bkDue==='function'?bkDue():(S.length||W.length)&&(!lb||Date.now()-lb>30*864e5);
  const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()],wday=(st.settings.days||[]).includes(DY)&&!S.some(x=>x.date===today());
  const mins=Math.max(10,Math.round(P.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5));
- const SEC={sprig:sprigHTML(),noise:noiseCardHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
- <ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
- <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}<div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></div>`,
+ const SEC={sprig:sprigHTML(),garden:(typeof gardenCardHTML==='function'?gardenCardHTML():'')+(typeof eventCardHTML==='function'?eventCardHTML():''),lesson:st.settings.lessonsOff||typeof lessonCardHTML!=='function'?'':lessonCardHTML(),noise:noiseCardHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
+ <details class="nxmore"><summary>See the exercises</summary><ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
+ <div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></details>
+ <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}</div>`,
   phase:phaseCard(),treat:st.settings.treatOff?'':treatHTML(),meals:mealsTodayHTML(),stats:`<div class="grid">
  <div class="card"><div class="lab">Body weight</div><div class="big">${lw?esc(lw.w):'—'}<span style="font-size:20px"> ${esc(u)}</span></div>
   ${spark(W.slice(-14).map(e=>e.w))}
@@ -237,8 +238,9 @@ function vHome(){
  ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>~${justDone.kcal||0}</b>kcal</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>~${justDone.kcal||0}</b>kcal</div>`}</div>${!justDone.cardio&&justDone.prs?`<p class="lab" style="margin:6px 0 0;color:inherit">🏆 ${justDone.prs} new best${justDone.prs===1?'':'s'}!</p>`:''}${reflectHTML()}</div>`:''}
- ${oneSugg([typeof whatsNewHTML==='function'?whatsNewHTML():'',typeof windRoutineHTML==='function'&&typeof windDown==='function'&&windDown()&&st.settings.windOn!==false?windRoutineHTML():'',autopilotHTML(),typeof recapCardHTML==='function'?recapCardHTML():'',weekSummary(),newBadgesHTML(pr),reportNudge(),needBk&&!autoBkOn()?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Monthly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} ${typeof bkLocked==='function'&&bkLocked()?'Send a locked copy to Google Drive or yourself.':'Send a copy to Google Drive or yourself, and lock it with a passphrase in Me › Your data.'}</span><button class="pri" data-act="share">Share backup</button></div>`:'',typeof guideCardHTML==='function'?guideCardHTML():(profileDone()?'':`<a class="card setup" href="#me"><b>Set up your goals</b></a>`),typeof tipCardHTML==='function'?tipCardHTML():''])}${typeof gardenCardHTML==='function'?gardenCardHTML():''}${typeof eventCardHTML==='function'?eventCardHTML():''}
- ${homeEdit?homeEditHTML():''}${homeOrder().filter(k=>k!=='sprig'&&!homeHidden().includes(k)).map(k=>SEC[k]?`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`:'').join('')}
+ ${oneSugg([typeof whatsNewHTML==='function'?whatsNewHTML():'',typeof windRoutineHTML==='function'&&typeof windDown==='function'&&windDown()&&st.settings.windOn!==false?windRoutineHTML(true):'',autopilotHTML(),typeof recapCardHTML==='function'?recapCardHTML():'',weekSummary(),newBadgesHTML(pr),reportNudge(),needBk&&!autoBkOn()?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Monthly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} ${typeof bkLocked==='function'&&bkLocked()?'Send a locked copy to Google Drive or yourself.':'Send a copy to Google Drive or yourself, and lock it with a passphrase in Me › Your data.'}</span><button class="pri" data-act="share">Share backup</button></div>`:'',typeof guideCardHTML==='function'?guideCardHTML():(profileDone()?'':`<a class="card setup" href="#me"><b>Set up your goals</b></a>`),typeof tipCardHTML==='function'?tipCardHTML():''])}
+ ${homeEdit?homeEditHTML():''}${homeOrder().filter(k=>k!=='sprig'&&homeWhere(k)==='top').map(k=>SEC[k]?`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`:'').join('')}
+ ${homeMoreHTML(SEC)}
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;setTimeout(growCheck,400);
 }
 var wl=null;async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
@@ -2474,12 +2476,19 @@ function hmix(str){let x=7;for(const c of str)x=(Math.imul(x,31)+c.charCodeAt(0)
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-var HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+var HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 var homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 var homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
+// cards folded under “More” at the bottom of Home, so the top stays short (Customize Home changes it).
+// Today’s meals only fold while nothing is planned for today.
+var HFOLD=['garden','lesson','insights','treat','phase','score','stats'];
+var homeFold=()=>Array.isArray(st.settings.homeFold)?st.settings.homeFold:HFOLD.concat(MEALS.some(([s])=>{const x=(st.mealPlan[today()]||{})[s];return x&&recipeById(x.r)})?[]:['meals']);
+var homeWhere=k=>homeHidden().includes(k)?'hide':k!=='sprig'&&homeFold().includes(k)?'more':'top';
+function homeMoreHTML(SEC){const h=homeOrder().filter(k=>homeWhere(k)==='more'&&SEC[k]).map(k=>`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`).join('');
+ return h?`<details class="homemore" id="homemore"><summary><b>More</b><span class="lab">Garden, lessons, weight, walking</span></summary><div class="hmbody">${h}</div></details>`:''}
 var homeEdit=false;
-function homeEditHTML(){const O=homeOrder(),H=homeHidden();return `<div class="card" style="border:2px solid var(--acc)"><div class="ex-top"><h3>Customize Home</h3><button class="pri" data-act="homedone">Done</button></div><p class="lab" style="margin:2px 0 8px">Show, hide and reorder the cards on Home.</p>
- ${O.map((k,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0"><label class="row" style="gap:8px;flex:1"><input type="checkbox" data-hk="${k}" ${H.includes(k)?'':'checked'} style="width:22px;min-height:22px"> ${esc(HOMEK.find(h=>h[0]===k)[1])}</label><button class="ghost" data-act="hmove" data-k="${k}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ghost" data-act="hmove" data-k="${k}" data-d="1" ${i<O.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')}</div>`}
+function homeEditHTML(){const O=homeOrder();return `<div class="card" style="border:2px solid var(--acc)"><div class="ex-top"><h3>Customize Home</h3><button class="pri" data-act="homedone">Done</button></div><p class="lab" style="margin:2px 0 8px">Choose what stays at the top of Home, what goes under More, and the order.</p>
+ ${O.map((k,i)=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0"><label class="row" style="gap:8px;flex:1;min-width:0;flex-wrap:nowrap"><span style="flex:1;min-width:0">${esc(HOMEK.find(h=>h[0]===k)[1])}</span><select data-hk="${k}" style="width:112px;flex:none;padding:4px 6px;font-size:14px">${[['top','At the top'],...(k==='sprig'?[]:[['more','Under More']]),['hide','Hidden']].map(([v,l])=>`<option value="${v}" ${homeWhere(k)===v?'selected':''}>${l}</option>`).join('')}</select></label><button class="ghost" data-act="hmove" data-k="${k}" data-d="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="ghost" data-act="hmove" data-k="${k}" data-d="1" ${i<O.length-1?'':'disabled'} aria-label="Move down">↓</button></div>`).join('')}</div>`}
 
 /* ---------- water ---------- */
 var waterGoal=()=>+st.settings.waterGoal||8;
@@ -2498,7 +2507,7 @@ function ringsHTML(){const d=today(),F=st.food.filter(f=>f.d===d),kc=Math.round(
   {l:'Workouts',v:n+'/'+tgt+' wk',p:n/tgt,c:'var(--acc)',to:'workout'},(Object.keys((st.hub||{}).steps||{}).length?{l:'Steps',v:stepsOn(d).toLocaleString(),p:stepsOn(d)/stepGoal(),c:'#10b981',to:'hub'}:{l:'Walking',v:wk+'/'+wg+' min',p:wk/wg,c:'#10b981',to:'qa:walk'}),
   {l:'Water',v:waterOn()+'/'+waterGoal(),p:waterOn()/waterGoal(),c:'#0ea5e9',to:'qa:water'},
   F2.start!=null?{l:'Fasting',v:fmtDur(fe),p:fe/(fastGoal()*36e5),c:'#f59e0b',to:'food'}:{l:'Mind',v:mm+' min'+(gd?' · 🙏':''),p:Math.min(1,mm/10)*(gd?1:.8)+(gd&&!mm?.3:0),c:'#ec4899',to:'mind'}];
- return `<div class="card"><div class="ex-top"><b>Today</b><span class="lab">Tap a ring</span></div><div class="rings">${R.map(x=>`<button class="ringb" data-act="ringgo" data-to="${x.to}" aria-label="${esc(x.l)}: ${esc(x.v)}"><span class="ringw">${ringSvg(x.p,x.c)}<span class="ringp">${Math.round(Math.min(1,x.p||0)*100)}%</span></span><b>${esc(x.l)}</b><span class="lab">${esc(x.v)}</span></button>`).join('')}</div></div>`}
+ return `<div class="card"><div class="ex-top"><b>Your goals</b><span class="lab">Tap a ring</span></div><div class="rings">${R.map(x=>`<button class="ringb" data-act="ringgo" data-to="${x.to}" aria-label="${esc(x.l)}: ${esc(x.v)}"><span class="ringw">${ringSvg(x.p,x.c)}<span class="ringp">${Math.round(Math.min(1,x.p||0)*100)}%</span></span><b>${esc(x.l)}</b><span class="lab">${esc(x.v)}</span></button>`).join('')}</div></div>`}
 
 /* ---------- mood ---------- */
 var MOODE=['😞','😕','😐','🙂','😄'],ENE=['🪫','😴','🙂','⚡','🚀'];
@@ -2800,7 +2809,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='theme'){st.settings.theme=b.dataset.k;save();applyLook();render();return}
  if(a==='voicefood'){qaOpen('voice');setTimeout(()=>{const x=$('#qabox [data-q=listen]');x&&x.click()},80);return}
 });
-V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.hk){const H=homeHidden().filter(k=>k!==t.dataset.hk);if(!t.checked)H.push(t.dataset.hk);st.settings.homeHide=H;save();render()}
+V0.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.hk){const k=t.dataset.hk,H=homeHidden().filter(x=>x!==k),F=homeFold().filter(x=>x!==k);if(t.value==='hide')H.push(k);if(t.value==='more')F.push(k);st.settings.homeHide=H;st.settings.homeFold=F;save();render()}
  if(t.id==='wgoal'){st.settings.waterGoal=+t.value;save();render()}if(t.id==='vcloud'){st.settings.voiceCloud=t.checked;save()}if(t.id==='buzzon'){st.settings.noBuzz=!t.checked;save()}if(t.id==='hicon'){st.settings.hiCon=t.checked;save();applyLook()}if(t.id==='lessmo'){st.settings.lessMo=t.checked;save();applyLook()}if(t.id==='micon'){st.settings.noMic=!t.checked;save()}if(t.id==='autobk'){st.settings.autoBk=t.checked;if(t.checked)st.settings.lastAutoBk=0;save();if(t.checked)autoBackup();render()}});
 V0.addEventListener('toggle',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('mesec'))meSecOpen[t.dataset.sec]=t.open},true);
 V0.addEventListener('submit',ev=>{if(ev.target.id!=='jf')return;ev.preventDefault();const t=($('#jt').value||'').trim();if(!t)return;const U=snap();journal().push({id:nid(),d:today(),t:Date.now(),x:t.slice(0,4000)});save();render();U('Note saved')});
@@ -3617,26 +3626,27 @@ function sprigGreet(){const h=new Date().getHours(),nm=(st.ecard&&st.ecard.name|
 var SPRIG_IC={goals:'🎯',bp:'❤️',meds:'💊',wind:'🌙',brk:'🧍',wk:'💪',prot:'🥚',sug:'🍬',water:'💧',caf:'☕',out:'☀️',steps:'👣',mood:'🙂',wt:'⚖️',ins:'💡'};
 var SPRIG_SAY=['Let’s grow a little today!','You showed up. That counts.','Hi! Tap me anytime.','Small steps, big roots.','Water me? Kidding. Water you! 💧','I believe in you!','Hehe, that tickles!','One small win at a time.','Proud of you!','Deep breath in… and out.'];
 var sprigI=0,sprigSay=null;
-function sprigHTML(){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null,rest=T.filter(x=>x!==f).slice(0,3);
+// Home already has a button for these in the Today list or the wind-down card, so Sprig doesn't say them twice
+function sprigHomeTips(){let on=new Set();try{on=new Set(todayItems().map(x=>x.k))}catch(e){}const dup={water:'water',mood:'mood',wk:'workout',wt:'weigh'};
+ const wd=typeof windDown==='function'&&windDown()&&st.settings.windOn!==false;return sprigTips().filter(x=>!(dup[x.id]&&on.has(dup[x.id]))&&!(x.id==='wind'&&wd)).slice(0,4)}
+function sprigHTML(){const T=sprigHomeTips(),f=T.length?T[sprigI%T.length]:null;
  const btn=(x,big)=>!x.b?'':x.b[1]==='href'?`<a class="btn${big?' pri':''}" href="${esc(x.b[2])}">${esc(x.b[0])}</a>`:x.b[1].startsWith('qa:')?`<button class="${big?'pri':'chip'}" data-act="ringgo" data-to="${esc(x.b[1])}">${esc(x.b[0])}</button>`:`<button class="${big?'pri':'chip'}" data-act="${esc(x.b[1])}" ${x.b[2]?`data-s="${esc(x.b[2])}"`:''}>${esc(x.b[0])}</button>`;
  const ic=x=>SPRIG_IC[x.id]||SPRIG_IC[(x.id.match(/^[a-z]+/)||[''])[0]]||'🌱';
- return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi">${esc(sprigSay||sprigGreet())}</div>
- ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div>
-
- ${T.length>1?`<div class="sprig-dots" aria-hidden="true">${T.map((x,k)=>`<i class="${x===f?'on':''}"></i>`).join('')}</div><div class="lab" style="text-align:center;margin:0 0 6px;font-size:12px">Tap Sprig up top for the next tip</div>`:''}
- ${rest.length?`<div class="sprig-more">${rest.map(x=>`<div class="sm-card"><div class="sm-top"><span class="sb-ic" aria-hidden="true">${ic(x)}</span><button class="ghost sm-x" data-act="sprx" data-id="${esc(x.id)}" aria-label="Dismiss">✕</button></div><p>${esc(x.t)}</p>${btn(x)}</div>`).join('')}</div>`:''}</div>`}
+ return`<div class="card sprighero"><div class="sprig-bubble"><div class="sb-hi"><span>${esc(sprigSay||sprigGreet())}</span>${T.length>1?'<button class="ghost sb-next" data-act="sprnext">Next tip ›</button>':''}</div>
+ ${f?`<div class="sb-tip"><span class="sb-ic" aria-hidden="true">${ic(f)}</span><span>${esc(f.t)}</span></div><div class="sb-act">${btn(f,1)}<button class="ghost" data-act="sprx" data-id="${esc(f.id)}">Not now</button></div>`:`<div class="sb-tip"><span>You’re all caught up. One small win at a time.</span></div>`}</div></div>`}
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act=sprigtap]');if(!b)return;const img=null,fx=b.querySelector('.sprig-fx');
  st.settings.sprigTaps=(+st.settings.sprigTaps||0)+1;sprigI++;sprigSay=SPRIG_SAY[Math.floor(Math.random()*SPRIG_SAY.length)];
  const R=['cheer','heart','sparkle'],kind=R[Math.floor(Math.random()*R.length)];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');(()=>{const zz=/sleepnight/.test((b.querySelector('.s-idle')||{}).src||''),A=zz?[['anim-sleeptalk',1680]]:[['anim-cheer',1400],['anim-wave',1300],['anim-giggle',1150]],x=A[Math.floor(Math.random()*A.length)];sprigPlay(b,x[0],x[1])})();
  if(fx){fx.innerHTML=(kind==='heart'?['💗','💕','💗']:kind==='sparkle'?['✨','⭐','✨']:['💚','✨','🌱','✨','💛']).map((e,i)=>`<i style="--dx:${(i-2)*26}px;--d:${i*60}ms">${e}</i>`).join('');}
  try{sfx('sfx-sparkle',.5);navigator.vibrate&&navigator.vibrate(15)}catch(e){}
- const card=document.querySelector('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){const T=sprigTips().slice(0,4),f=T.length?T[sprigI%T.length]:null;
-  // update only the bubble, dots and side cards in place; Sprig and the rest of Home stay as they are
+ const card=document.querySelector('.sprighero'),bub=card&&card.querySelector('.sprig-bubble');if(bub){
+  // update only the bubble in place; Sprig and the rest of Home stay as they are
   const tmp=document.createElement('div');tmp.innerHTML=sprigHTML();const n=tmp.firstElementChild;
-  ['.sprig-bubble','.sprig-dots','.sprig-more'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
+  ['.sprig-bubble'].forEach(sel=>{const o=card.querySelector(sel),x=n.querySelector(sel);if(o&&x)o.innerHTML=x.innerHTML});
   bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')}
  save()});
 V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='sprnext'){sprigI++;sprigSay=null;const o=document.querySelector('.sprighero .sprig-bubble'),n=document.createElement('div');n.innerHTML=sprigHTML();if(o)o.innerHTML=n.querySelector('.sprig-bubble').innerHTML;return}
  if(a==='sprx'){const S=st.settings.sprigHide||{},d=today();Object.keys(S).forEach(k=>{if(k!==d)delete S[k]});(S[d]=S[d]||[]).push(b.dataset.id);st.settings.sprigHide=S;save();render();return}
  if(a==='sprmed'){const L=H.medLog(),d=today(),nowM=new Date().getHours()*60+new Date().getMinutes();L[d]=L[d]||{};medDue().filter(x=>{const t=SLOTS.find(y=>y[0]===x.s)[2].split(':').map(Number);return nowM>=t[0]*60+t[1]}).forEach(x=>{L[d][x.m.id+'_'+x.s]=1});save();render();toast('💊 Marked as taken');return}
  if(a==='sprwat'){const U=snap();waterAdd(1);try{playOnce('anim-water',150)}catch(e){}save();render();U(waterOn()+' glasses today');return}
@@ -5695,9 +5705,12 @@ V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
 /* ---------- wind-down routine ---------- */
 var WDSTEPS=[['💡','Dim the lights','Lamps instead of ceiling lights. Turn on night mode on your phone.'],['🎒','Set up tomorrow','Clothes, bag, water bottle. Two minutes, then it’s off your mind.'],
  ['🧘','Bedtime yoga','Five gentle minutes to loosen up.','wdyoga'],['📵','Screens away','Put your phone on the charger across the room.'],['🌬️','4-7-8 breathing','Three slow minutes to settle in.','wdbreath'],['🛏️','Lights out','Sleep well!']];
-function windRoutineHTML(){const S=st.settings,d=today(),W=(S.wdDone&&S.wdDone.d===d)?S.wdDone.s:[];const[bh,bm]=bedT().split(':').map(Number),n=new Date();let left=bh*60+bm-(n.getHours()*60+n.getMinutes());if(left<-180)left+=1440;
+// short (Home): only the next step, with the full list folded under it
+function windRoutineHTML(short){const S=st.settings,d=today(),W=(S.wdDone&&S.wdDone.d===d)?S.wdDone.s:[];const[bh,bm]=bedT().split(':').map(Number),n=new Date();let left=bh*60+bm-(n.getHours()*60+n.getMinutes());if(left<-180)left+=1440;
+ const li=([i,t,dsc,act],k)=>{const ok=W.includes(k);return`<li class="${ok?'ok':''}"><button class="gsck wdck" data-act="wdstep" data-k="${k}" aria-pressed="${ok}" aria-label="${esc(t)}: ${ok?'done':'not done'}">${ok?'✓':''}</button><div><b>${i} ${esc(t)}</b>${ok?'':`<span class="lab">${esc(dsc)}</span>`}</div>${act&&!ok?`<button data-act="${act}" data-wd="${k}">Start</button>`:''}</li>`},ol=L=>`<ol class="gslist" style="margin-top:8px">${L.join('')}</ol>`,all=WDSTEPS.map(li),nx=WDSTEPS.findIndex((_,k)=>!W.includes(k)),
+  lst=!short?ol(all):(nx<0?'':ol([all[nx]]))+`<details class="nxmore"><summary>See all the steps</summary>${ol(all.filter((_,k)=>k!==nx))}</details>`;
  return`<div class="card wide wdcard" id="wdroutine"><div class="ex-top"><div><div class="lab">${left>0?`Bed in ${left>=60?Math.floor(left/60)+' h ':''}${left%60} min`:'It’s bedtime'}</div><h3 style="margin:2px 0 0">🌙 Wind-down routine</h3></div><span class="evn">${W.length}/${WDSTEPS.length}</span></div>
- <ol class="gslist" style="margin-top:8px">${WDSTEPS.map(([i,t,dsc,act],k)=>{const ok=W.includes(k);return`<li class="${ok?'ok':''}"><button class="gsck wdck" data-act="wdstep" data-k="${k}" aria-pressed="${ok}" aria-label="${esc(t)}: ${ok?'done':'not done'}">${ok?'✓':''}</button><div><b>${i} ${esc(t)}</b>${ok?'':`<span class="lab">${esc(dsc)}</span>`}</div>${act&&!ok?`<button data-act="${act}" data-wd="${k}">Start</button>`:''}</li>`}).join('')}</ol>
+ ${lst}
  ${W.length===WDSTEPS.length?'<p style="margin:8px 0 0;font-weight:700">All done. Sweet dreams! 🌙</p>':''}</div>`}
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,S=st.settings,d=today();
  if(a==='wdstep'||(b.dataset.wd&&(a==='wdyoga'||a==='wdbreath'))){if(!S.wdDone||S.wdDone.d!==d)S.wdDone={d,s:[]};const k=+(b.dataset.k??b.dataset.wd),L=S.wdDone.s,i=L.indexOf(k);if(a==='wdstep'&&i>=0)L.splice(i,1);else if(i<0)L.push(k);
@@ -6142,7 +6155,7 @@ async function remGet(c,base){if(syLS(c))return lssGet(c,!!base);if(!syGD(c))ret
    Merging ignores them, each device keeps its own, and the uploaded copy carries the values the shared copy already had,
    so devices on an older version don't see them change. */
 var SY_LOCAL=['amb','ambVol','ambBg','mix','mixVol','mixName','mixAwake','mixTimer','medSnd','medVol','medBell','medMixName','yogaSnd','appSnd','startSnd','noBuzz','wgNoBuzz','voice','voiceCloud','countVoice','noMic','alarmName',
- 'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','dwPos','noHelper','showSplash','lang',
+ 'theme','hiCon','bigText','compact','layout','homeOrder','homeDrag','homeHide','homeFold','dwPos','noHelper','showSplash','lang',
  'webNotif','natNotif','notifHide','remSt','smartRem','natStretch','custRem','chkRem','remCheckin','deskOn','deskStart','deskEnd','brkEvery','brkWkd','windOn','windMin',
  'hcOn','autoWalk','autoSleep','lockGrace','wgPick','wgHide','wgQuick','iosTipHide','updChk','syHint','soAt',
  'autoBk','lastAutoBk','bkDir','bkWhere','bkErr','lastBackup','encBk','bkPhotos'];
@@ -11348,8 +11361,8 @@ var fnFoot=()=>`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:14px">
 
 /* the card on Home */
 function noiseCardHTML(){try{if(typeof intOn==='function'&&!intOn('food'))return''}catch(e){}
- return`<div class="card" id="noisecard"><div class="ex-top"><h3>💭 Food noise</h3></div><p class="lab" style="margin:2px 0 8px">Can’t stop thinking about food? Take a minute.</p>
- <button class="pri wide" data-act="sosopen" data-p="noise">Check in</button><button class="ghost" data-act="sosopen" data-p="more" style="width:100%;margin-top:6px">I ate more than I wanted</button></div>`}
+ return`<div class="card" id="noisecard"><div class="row" style="flex-wrap:nowrap;gap:10px;justify-content:space-between;align-items:center"><div style="min-width:0"><h3 style="margin:0">💭 Food noise</h3><p class="lab" style="margin:2px 0 0">Can’t stop thinking about food? Take a minute.</p></div>
+ <button class="pri" data-act="sosopen" data-p="noise" style="flex:none">Check in</button></div><button class="ghost" data-act="sosopen" data-p="more" style="width:100%;margin-top:6px">I ate more than I wanted</button></div>`}
 
 /* ---------- the check-in ---------- */
 function fnNoise(){const S=sosS,lm=lastMealH();
@@ -11512,8 +11525,7 @@ function vLessons(){const L=learnSt();
   +`<p class="lab" style="margin:8px 4px">Every lesson lists its sources at the end. Lessons are general information, not medical advice.</p>`}
 {const _vm=vMindTab;vMindTab=function(){if(mindMode!=='learn')return _vm.apply(this,arguments);$('#view').innerHTML=`<div class="wrap"><h1>Lessons</h1><div id="bodyc"></div></div>`;vLessons()}}
 if(typeof SUBS!=='undefined'&&SUBS.mind&&!SUBS.mind.some(x=>x.nm==='learn'))SUBS.mind.push({p:'mind',l:'Lessons',nm:'learn'});
-/* the next lesson on Home, after the first card */
-{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(tab==='home'&&st.settings.welcomed&&!st.settings.lessonsOff&&!document.getElementById('lessoncard')){const c=document.querySelector('#view #bodyc')||document.querySelector('#view .wrap');const first=c&&c.querySelector('.card');if(first)first.insertAdjacentHTML('afterend',lessonCardHTML())}}catch(e){}return r}}
+/* the next lesson on Home is one of Home's own cards (HOMEK in extras.js) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act^=lsn]');if(!b)return;const a=b.dataset.act;e.stopPropagation();const L=learnSt();
  if(a==='lsnopen'){const was=lessonOpen;lessonOpen=b.dataset.id;const S=lsnSteps(lsnFind(lessonOpen).l);if(L.done[lessonOpen]&&(L.at[lessonOpen]||0)>=S.length)L.at[lessonOpen]=0;save();if(!was)history.pushState({lsn:1},'');lessonShow();return}
  if(a==='lsnx'){lessonOpen=null;lessonShow();if(history.state&&history.state.lsn)history.back();render();return}
@@ -13139,25 +13151,27 @@ addEventListener('hashchange',qlRoute);setTimeout(qlRoute,0);
 var hd=null,hdNoClick=0;
 // a stable name for each card on Home
 function hdKey(el){if(el.dataset.hk)return'k:'+el.dataset.hk;if(el.id)return'#'+el.id;const c=[...el.classList].filter(x=>!['card','wide','row','hdrag','hd-lift','gs-hl'].includes(x)&&!/^ev-/.test(x));return c.length?'.'+c[0]:null}
-function hdItems(){const w=document.querySelector('#view .wrap');return w?[...w.children].filter(e=>e.classList.contains('hdrag')):[]}
+// (the cards under More drag among themselves; with two columns on a big screen, Customize Home arranges them instead)
+var hdTop=()=>document.querySelector('#view .wrap'),hdMore=()=>innerWidth<1000?document.querySelector('#homemore .hmbody'):null;
+function hdItems(w=hdTop()){return w?[...w.children].filter(e=>e.classList.contains('hdrag')):[]}
 // mark the cards and put them in the saved order (cards it doesn't know yet stay where they are)
 function hdApply(){if(typeof tab==='undefined'||tab!=='home'||(typeof homeEdit!=='undefined'&&homeEdit))return;const w=document.querySelector('#view .wrap');if(!w)return;
- const seen=new Set();[...w.children].forEach(e=>{if(!(e.matches('.card,.hsec'))||e.querySelector('[data-act=homedone]'))return;const k=hdKey(e);if(!k||seen.has(k))return;seen.add(k);e.classList.add('hdrag');e.dataset.dk=k});
+ const seen=new Set();[...w.children,...(hdMore()||{children:[]}).children].forEach(e=>{if(!(e.matches('.card,.hsec'))||e.querySelector('[data-act=homedone]'))return;const k=hdKey(e);if(!k||seen.has(k))return;seen.add(k);e.classList.add('hdrag');e.dataset.dk=k});
  const O=Array.isArray(st.settings.homeDrag)?st.settings.homeDrag:null;if(!O)return;const L=hdItems(),known=L.filter(e=>O.includes(e.dataset.dk));if(known.length<2)return;
  const slots=known.map(e=>{const m=document.createElement('i');e.before(m);return m});known.sort((a,b)=>O.indexOf(a.dataset.dk)-O.indexOf(b.dataset.dk)).forEach((e,i)=>slots[i].replaceWith(e))}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);try{hdApply()}catch(e){}return r}}
 function hdStart(){if(!hd)return;hd.on=true;const c=hd.c,R=c.getBoundingClientRect();hd.off=hd.y-R.top;hd.tr=0;c.classList.add('hd-lift');document.body.classList.add('hd-on');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
 function hdMove(y){const c=hd.c,want=y-hd.off;const nat=()=>c.getBoundingClientRect().top-hd.tr;
- const L=hdItems(),i=L.indexOf(c),prev=L[i-1],next=L[i+1],h=c.offsetHeight;
+ const L=hdItems(c.parentElement),i=L.indexOf(c),prev=L[i-1],next=L[i+1],h=c.offsetHeight;
  if(prev){const r=prev.getBoundingClientRect();if(want<r.top+r.height/2)prev.before(c)}
  if(next){const r=next.getBoundingClientRect();if(want+h>r.top+r.height/2)next.after(c)}
  hd.tr=0;c.style.transform='';const n=nat();hd.tr=want-n;c.style.transform=`translateY(${hd.tr}px)`;
  if(y<90)scrollBy(0,-10);else if(y>innerHeight-140)scrollBy(0,10)}
 function hdEnd(){if(!hd)return;clearTimeout(hd.t);const h=hd;hd=null;if(!h.on)return;h.c.style.transform='';h.c.classList.remove('hd-lift');document.body.classList.remove('hd-on');hdNoClick=Date.now();
  const keys=hdItems().map(e=>e.dataset.dk);st.settings.homeDrag=keys;
- const S=keys.filter(k=>k.startsWith('k:')).map(k=>k.slice(2)),O=homeOrder();let j=0;st.settings.homeOrder=O.map(k=>S.includes(k)?S[j++]:k);
+ const S=[...keys,...[...document.querySelectorAll('#homemore .hsec')].map(e=>'k:'+e.dataset.hk)].filter(k=>k.startsWith('k:')).map(k=>k.slice(2)),O=homeOrder();let j=0;st.settings.homeOrder=O.map(k=>S.includes(k)?S[j++]:k);
  save();if(!st.settings.hdTold){st.settings.hdTold=1;save();toast('Home rearranged. Hold and drag any card to move it again')}}
-V0.addEventListener('pointerdown',e=>{if(tab!=='home'||homeEdit||e.button>0)return;const c=e.target.closest('.hdrag');if(!c||c.parentElement!==document.querySelector('#view .wrap'))return;if(e.target.closest('input,select,textarea,[contenteditable]'))return;
+V0.addEventListener('pointerdown',e=>{if(tab!=='home'||homeEdit||e.button>0)return;const c=e.target.closest('.hdrag');if(!c||(c.parentElement!==hdTop()&&c.parentElement!==hdMore()))return;if(e.target.closest('input,select,textarea,[contenteditable]'))return;
  hd={c,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,t:setTimeout(hdStart,450)}});
 addEventListener('pointermove',e=>{if(!hd||e.pointerId!==hd.id)return;if(!hd.on){if(Math.hypot(e.clientX-hd.x,e.clientY-hd.y)>10){clearTimeout(hd.t);hd=null}return}e.preventDefault();hdMove(e.clientY)},{passive:false});
 addEventListener('touchmove',e=>{if(hd&&hd.on)e.preventDefault()},{passive:false});
