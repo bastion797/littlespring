@@ -943,6 +943,16 @@ def timing(R, browser, base):
     show(pg, "bodyMode='sleep';go('body')", 500)
     R.check('Sleep shows “Your sleep schedule” with usual bedtime, wake-up and nights on schedule', ev("(()=>{const c=document.querySelector('#slsched');return !!c&&/Usual bedtime/.test(c.textContent)&&/of \\d+ nights/.test(c.textContent)})()"))
     pg.evaluate("document.querySelector('#slsched').scrollIntoView()"); pg.screenshot(path=str(OUT / 'timing-sleep.png'))
+    # 15.59: same hours and rating, but a late bedtime or unsteady times must cost a lot of sleep quality
+    r = ev("""(()=>{const keep=st.sleep,bt=st.settings.bedT;st.settings.bedT='23:00';
+      const run=T=>{st.sleep=T.map(([b,w],i)=>({id:'q'+i,d:addD(today(),i-T.length+1),bed:b,wake:w,h:8,q:4,rated:1}));return sleepQ(st.sleep[st.sleep.length-1])};
+      const S=['23:00','07:00'],L=['03:00','11:00'],E=['20:30','04:30'],o={steady:run([S,S,S,S,S,S,S]),oneLate:run([S,S,S,S,S,S,L]),alwaysLate:run([L,L,L,L,L,L,L]),
+        unsteady:run([L,E,S,L,E,L,S]),midnight:run([['23:50','07:50'],['00:10','08:10'],['23:50','07:50'],['00:10','08:10'],['00:00','08:00']]),few:run([S,S])};
+      st.settings.bedT='08:00';const D=['08:00','16:00'];o.dayShift=run([D,D,D,D,D,D]);st.sleep=keep;if(bt==null)delete st.settings.bedT;else st.settings.bedT=bt;return o})()""")
+    R.check('sleep quality drops for a late bedtime and for times that keep changing, with the same hours', r['steady'] >= 90 and r['oneLate'] <= r['steady'] - 30 and r['alwaysLate'] <= r['steady'] - 12 and r['unsteady'] <= r['steady'] - 18, r)
+    R.check('sleep quality is fair around midnight, to day sleepers and with only a few nights', r['midnight'] >= 85 and r['dayShift'] == r['steady'] and r['few'] >= 90, r)
+    R.check('Sleep shows what the sleep quality score is made of', ev("(()=>{const c=document.querySelector('#slqual');return !!c&&['Hours','Bedtime','Steady times','How rested you feel','Undisturbed'].every(w=>c.textContent.includes(w))})()"))
+    pg.evaluate("document.querySelector('#slqual').scrollIntoView()"); pg.screenshot(path=str(OUT / 'sleep-quality.png'))
     # cycle
     ev("""(()=>{st.settings.cycleOn=true;st.cycleDays={};[51,23].forEach(o=>{for(let k=0;k<5;k++)st.cycleDays[addD(today(),-o+k)]={f:2}});
      st.moods.forEach(m=>{const p=cyPhaseOn(m.d);if(p==='pre'){m.m=2;m.e=2}});save()})()""")

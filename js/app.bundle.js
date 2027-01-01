@@ -5229,6 +5229,7 @@ var HELP=[
   ['See older nights','Body → Sleep → the list of nights. Use ‹ and › or pick a month.',{p:'body',m:{bodyMode:'sleep'},sel:'#sllog',say:'The list shows one week. Tap <b>‹</b> for the week before, or pick a month to jump there. Every night is kept.'}],
   ['Maintenance mode (after you reach your goal)','Body → Weight. It appears when your average reaches your goal weight.',{p:'body',m:{bodyMode:'weight'},say:'Littlespring offers a weight range around your goal and a calorie target to stay there.'}],
   ['Lab result charts','Body → Care → Lab results, or Hub → Vitals.',{p:'body',m:{bodyMode:'care'},sel:'#labsc',say:'Each test with two or more results gets a chart, with its typical target as a dashed line.'}],
+  ['Sleep quality score','Body → Sleep → Sleep quality.',{p:'body',m:{bodyMode:'sleep'},sel:'#slqual',say:'Hours, bedtime, steady times, how rested you feel and wake-ups all count.'}],
   ['Your sleep schedule','Body → Sleep → Your sleep schedule.',{p:'body',m:{bodyMode:'sleep'},say:'Your usual bedtime and wake-up, and how many nights you kept them.'}],
   ['Smart alarm and snoring (Android app)','Body → Sleep → Smart alarm and snoring.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick a wake-up time and window, put the phone on the bed, and tap <b>Start night mode</b>.'}],
   ['Alarm sound and vibration (Android app)','Body → Sleep → Smart alarm and snoring → Alarm sound and Vibrate.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick <b>Full volume</b>, <b>Gentle build-up</b> or <b>No sound</b>, then choose <b>Vibrate</b> or <b>No vibration</b>. Mix them however you like.'}],
@@ -5775,6 +5776,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.59','2027-01-01','Sleep quality counts your timing',['Your sleep quality score now looks at when you sleep, not just how long. Going to bed well past your bedtime, or sleep times that keep changing, lowers it even if you get enough hours.','A new Sleep quality card in Body › Sleep shows what went into last night’s score. You can set your bedtime there.','Earlier nights are scored the new way too, so their numbers may change.']],
  ['15.58','2027-01-01','Recipes open faster',['The Recipes page opens much faster. It shows the first recipes right away and adds more as you scroll.','Going back from a recipe returns you to the same place in the list.']],
  ['15.57','2027-01-01','A shorter Home with quick logging',['Home has a new Quick log card near the top: weight, mood, sleep, food, walks, workouts, vitals and pain, one tap each.','Home is about half as long. The garden, lessons, connections, treat meal, program, weight and walking cards now open from More at the bottom.','Customize Home lets you pick what stays at the top, what goes under More and what’s hidden. You can still hold and drag cards.','Sprig shows one tip at a time and no longer repeats what’s on your Today list.']],
  ['15.56','2026-12-27','Food noise in Connections',['Stats & reports › Connections now compares your food noise check-ins with your sleep, mood, movement and more. Links can start to show after about 10 days of check-ins.']],
@@ -6823,7 +6825,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.58',APP_NOTE='Recipes open faster';
+var APP_VER='15.59',APP_NOTE='Sleep quality counts your timing';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -8923,11 +8925,35 @@ function badgeDate(id){const e=(st.settings.badgeLog||[]).find(x=>x.id===id);ret
 
 /* ---- js/sleep2.js ---- */
 /* Sleep quality: after a night is logged (by hand or by the phone), rate your energy and note what woke you.
-   A 0–100 quality score comes from hours slept, how rested you feel, and interruptions. */
+   A 0–100 quality score (see sleepParts) comes from hours slept, when you went to bed, how steady your times are,
+   how rested you feel, and interruptions. */
 var SLINT=[['snore','😮‍💨','Snoring'],['bath','🚽','Bathroom'],['noise','🔊','Noise'],['dream','😵‍💫','Bad dream'],['temp','🌡️','Too hot or cold'],['pain','🤕','Pain'],['kids','🧸','Kids or pets'],['restless','🔄','Restless'],['phone','📱','Phone']];
 var SLE=[[1,'😫','Exhausted'],[2,'😕','Tired'],[3,'😐','Okay'],[4,'🙂','Rested'],[5,'😄','Great']];
-function sleepQ(x){if(!x||!(x.h>0))return null;const h=+x.h,hs=h>=7&&h<=9?45:h<7?Math.max(0,45-(7-h)*14):Math.max(25,45-(h-9)*8);
- const e=x.q?(+x.q-1)/4*35:17,w=Math.min(4,+x.wk||0)*5,i=(x.int||[]).length*4;return Math.max(0,Math.min(100,Math.round(hs+e+20-w-i)))}
+/* 15.59: timing counts too. Out of 100: hours 30, bedtime 15 (against the bedtime you set), steady times 20 (against your
+   last 14 days), rested 20, undisturbed 15. A part without enough to go on is left out and the rest scaled up to 100. */
+var slGap=(a,b)=>((a-b+720)%1440+1440)%1440-720;   // minutes from b to a around the clock, so midnight and day sleepers work
+var slFade=(m,free,zero)=>Math.max(0,Math.min(1,(zero-m)/(zero-free)));
+/* minutes off your usual bed and wake-up times: this night, and the nights before it on average (needs 4 of them) */
+function slVary(x){const b=hm2m(x.bed),w=hm2m(x.wake),L=st.sleep.filter(y=>y.d<x.d&&y.d>=addD(x.d,-14)&&hm2m(y.bed)!=null&&hm2m(y.wake)!=null);if(b==null||w==null||L.length<4)return null;
+ const off=(k,me)=>{const A=L.map(y=>slGap(hm2m(y[k]),me)),u=tmMed(A);return[Math.abs(u),A.reduce((s,v)=>s+Math.abs(v-u),0)/A.length]},B=off('bed',b),W=off('wake',w);
+ return{night:(B[0]+W[0])/2,lately:(B[1]+W[1])/2}}
+function sleepParts(x){const h=+x.h,P=[],b=hm2m(x.bed),T=BA_T;
+ P.push({n:'Hours',max:30,v:h<7?Math.max(0,30-(7-h)*10):h>9?Math.max(15,30-(h-9)*5):30,s:`${h.toFixed(1)} h`});
+ if(b!=null){const g=slGap(b,hm2m(bedT())),at=fmtHM(x.bed);P.push({n:'Bedtime',max:15,v:15*(g>=0?slFade(g,30,180):slFade(-g,120,300)),
+  s:g>30?T('In bed at {x}, {x} past your bedtime',at,fmtMins(g)):g<-120?T('In bed at {x}, {x} before your bedtime',at,fmtMins(g)):T('In bed at {x}, a good time for you',at)})}
+ const V=slVary(x);if(V){const m=Math.max(V.night,V.lately);P.push({n:'Steady times',max:20,v:20*slFade(m,30,120),
+  s:m<=30?'Close to your usual times':V.night>=V.lately?T('This night was about {x} off your usual times',fmtMins(Math.round(m/5)*5)):T('Your times have shifted by about {x} lately',fmtMins(Math.round(m/5)*5))})}
+ else P.push({n:'Steady times',max:0,v:0,s:'Counts once you have 5 nights with bed and wake-up times'});
+ P.push({n:'How rested you feel',max:20,v:x.q?(+x.q-1)/4*20:10,s:x.q?SLE[x.q-1][2]:'Not rated yet'});
+ const wk=+x.wk||0,I=x.int||[];P.push({n:'Undisturbed',max:15,v:Math.max(0,15-Math.min(4,wk)*4-I.length*3),
+  s:[wk?t(`Woke ${wk}×`):'',...I.map(k=>t((SLINT.find(i=>i[0]===k)||[,,k])[2]))].filter(Boolean).join(" · ")||'No wake-ups noted'});
+ return P}
+function sleepQ(x){if(!x||!(x.h>0))return null;const P=sleepParts(x),sum=k=>P.reduce((a,p)=>a+p[k],0);return Math.round(sum('v')/sum('max')*100)}
+function slQualHTML(){const x=st.sleep.filter(y=>+y.h>0).sort((a,b)=>a.d<b.d?-1:1).pop();if(!x)return'';
+ return`<div class="card" id="slqual"><div class="ex-top"><h3>💤 Sleep quality</h3><span class="lab">${esc(fmtD(x.d))}</span></div><div class="big" style="font-size:38px">${sleepQ(x)}<span style="font-size:18px"> / 100</span></div>
+ ${sleepParts(x).map(p=>{const r=p.max?p.v/p.max:0;return`<div style="margin-top:10px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>${p.n}</b><span class="lab" style="flex:none">${p.max?`${Math.round(p.v)}/${p.max}`:'–'}</span></div>${p.max?`<div aria-hidden="true" style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:3px 0"><div style="height:100%;width:${Math.round(r*100)}%;background:${r>=.7?'var(--ok,#5f8f5a)':r>=.4?'#C9A227':'#c2410c'}"></div></div>`:''}<div class="lab">${esc(p.s)}</div></div>`}).join('')}
+ <label class="row" style="gap:8px;margin-top:12px;align-items:center;justify-content:space-between"><span>Your bedtime</span><input type="time" data-hset="bedT" value="${esc(bedT())}" style="width:auto;max-width:150px"></label>
+ <p class="lab" style="margin:6px 0 0">The bedtime part compares with this time. Your bedtime reminder uses it too.</p></div>`}
 var slNeedsRating=()=>{const L=st.sleep.slice().sort((a,b)=>a.d<b.d?-1:1),x=L[L.length-1];return x&&x.d>=addD(today(),-1)&&!x.q&&!x.rated?x:null};
 function slRateHTML(x,compact){const t=`${x.h.toFixed(1)} h${x.bed?` · ${esc(x.bed)}–${esc(x.wake)}`:''}`;
  return`<div class="card slrate" data-slid="${esc(x.id)}"><h3 style="margin:0">😴 How did you sleep${x.d===today()?' last night':' on '+esc(fmtD(x.d))}?</h3><p class="lab" style="margin:2px 0 8px">${x.src==='phone'?'Your phone logged ':''}${t}</p>
@@ -8951,6 +8977,7 @@ document.addEventListener('submit',ev=>{if(ev.target.id!=='sf')return;const d=($
  setTimeout(()=>{const x=st.sleep.find(y=>y.d===d);if(x&&D){x.wk=D.wk;x.int=D.int;x.rated=1;save();render()}slDraft=null},0)},true);
 {const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc'),x=slNeedsRating();if(x)c.insertAdjacentHTML('afterbegin',slRateHTML(x,false));
   const f=$('#sf');if(f&&!f.querySelector('[data-act=slwk]')){const btn=f.querySelector('button.pri.wide');btn.insertAdjacentHTML('beforebegin','<details class="slmore" style="margin:6px 0"><summary class="lab" style="cursor:pointer;min-height:36px;display:flex;align-items:center">Wake-ups and interruptions</summary>'+slIntHTML(null)+'</details>')}
+  {const ch=c.querySelector('#schart');if(ch&&!c.querySelector('#slqual'))ch.closest('.card').insertAdjacentHTML('beforebegin',slQualHTML())}
   // quality score and what got in the way, in the list of nights
   c.querySelectorAll('[data-act=edsl]').forEach(b=>{const x=slFind(b.dataset.id),td=b.closest('tr')&&b.closest('tr').children[3];if(!x||!td)return;const q=sleepQ(x);
    td.innerHTML=`${q!=null&&(x.q||x.rated)?`<b title="Sleep quality">${q}</b>`:''}${x.q?` <span class="lab">${SLE[x.q-1][1]}</span>`:''}${(x.int||[]).map(k=>(SLINT.find(i=>i[0]===k)||[,''])[1]).join('')}${+x.wk?` <span class="lab">woke ${x.wk}×</span>`:''}${x.src==='phone'?' <span title="Tracked by your phone">📱</span>':''}`})}catch(e){}return r}}
