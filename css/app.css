@@ -1768,3 +1768,6 @@ ul.prep b{display:block;font-weight:700}ul.prep .ppx{display:block}
 .nxmore>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;color:var(--mut);font-size:15px}
 .nxmore{margin-bottom:8px}
 @media (min-width:1000px){.homemore .hmbody{columns:2;column-gap:18px}.homemore .hmbody>.hsec{break-inside:avoid;padding-bottom:12px}.homemore .hmbody .card{margin-top:0}}
+.qlhome .qagrid{margin-top:8px}.qlhome .qagrid button{min-height:84px;gap:2px;font-size:13px;font-weight:600}.qlhome .qli{font-size:24px;line-height:1.25}.qlhome .qagrid .lab{font-size:12px;font-weight:400}
+@media (min-width:1000px){.qlhome .qagrid{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+html.bigtext2 .qlhome .qagrid{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtext .qlhome .qagrid{grid-template-columns:repeat(3,minmax(0,1fr))}

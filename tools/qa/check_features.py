@@ -1455,6 +1455,14 @@ def food_noise(R, browser, base):
     top = "[...document.querySelectorAll('#view .wrap>.hsec')].map(e=>e.dataset.hk)"
     more = "[...document.querySelectorAll('#homemore .hsec')].map(e=>e.dataset.hk)"
     R.check('Home keeps the rings, food noise and next workout on top', ev(f"(L=>['rings','noise','next'].every(k=>L.includes(k)))({top})"), ev(top))
+    R.check('Quick log is the first card on Home, with weight, mood, sleep and more', ev(f"{top}[0]==='quick'&&['weight','mood','sleep','food','walk','qlmove','vitals','pain'].every(k=>!!document.querySelector('.qlhome [data-k='+k+']'))"), ev(top))
+    for k, want in [('weight', "!!$('#qaw')"), ('mood', "qaMode==='mood'&&!$('#qa').hidden"), ('food', "!!$('#qafn')"), ('walk', "!!document.querySelector('#qabox [data-q=walkm]')"), ('qlmove', "!!document.querySelector('#qabox [data-ql=madd]')"), ('sleep', "tab==='body'&&bodyMode==='sleep'&&!!$('#sf')"), ('vitals', "tab==='hub'&&hubMode==='vitals'"), ('pain', "tab==='body'&&bodyMode==='back'")]:
+        ev(f"document.querySelector('.qlhome [data-k={k}]').click()"); pg.wait_for_timeout(200)
+        R.check(f'Quick log › {k} opens the right place', ev(want))
+        show(pg, "qaClose();go('home')", 250)
+    ev("window.__w0=st.weights.slice();document.querySelector('.qlhome [data-k=weight]').click();$('#qaw').value='181.5';document.querySelector('[data-qf=weight] button.pri').click()"); pg.wait_for_timeout(300)
+    R.check('a weight saved from Quick log shows on its tile', '181.5' in ev("document.querySelector('.qlhome [data-k=weight]').textContent"))
+    ev("st.weights=__w0;save();render()")
     R.check('the garden, lesson, stats and the rest are folded under More, once each', ev(f"!document.getElementById('homemore').open&&(L=>['garden','lesson','stats','insights','phase'].every(k=>L.includes(k))&&new Set(L).size===L.length)({more})&&document.querySelectorAll('#lessoncard').length===1"), ev(more))
     ev("document.querySelector('#homemore>summary').click()"); pg.wait_for_timeout(200)
     R.check('More opens with a tap and stays open when Home refreshes', ev("document.getElementById('homemore').open&&(render(),document.getElementById('homemore').open)"))

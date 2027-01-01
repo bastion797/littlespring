@@ -1,13 +1,22 @@
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-const HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+const HOMEK=[['sprig','Sprig’s suggestions'],['quick','Quick log'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 const homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 const homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
 // cards folded under “More” at the bottom of Home, so the top stays short (Customize Home changes it).
 // Today’s meals only fold while nothing is planned for today.
 const HFOLD=['garden','lesson','insights','treat','phase','score','stats'];
 const homeFold=()=>Array.isArray(st.settings.homeFold)?st.settings.homeFold:HFOLD.concat(MEALS.some(([s])=>{const x=(st.mealPlan[today()]||{})[s];return x&&recipeById(x.r)})?[]:['meals']);
+// Quick log on Home: one tap to add today's numbers. Each tile shows today's value once it's in.
+function quickLogHTML(){const d=today(),on=(...k)=>k.some(x=>{try{return intOn(x)}catch(e){return true}}),w=st.weights.find(x=>x.d===d),m=moodOn(),s=st.sleep.find(x=>x.d===d),wk=st.walks.filter(x=>x.d===d).reduce((a,x)=>a+(+x.m||0),0);
+ const T=[['weight','⚖️','Weight',w&&w.w+' '+st.settings.unit,on('weight')],['mood','🙂','Mood',m&&MOODE[m.m-1],on('mind')],['sleep','😴','Sleep',s&&(+s.h).toFixed(1)+' h',on('sleep')],['food','🍽️','Food','',on('food')],
+  ['walk','🚶','Walk',wk&&wk+' min',on('move')],['qlmove','🏋️','Workout','',on('move')],['vitals','❤️','Vitals','',on('care')],['pain','🩹','Pain','',on('care','move')]].filter(x=>x[4]);
+ return T.length?`<div class="card qlhome"><b>Quick log</b><div class="qagrid">${T.map(([k,i,l,v])=>`<button data-act="qlh" data-k="${k}"><span class="qli" aria-hidden="true">${i}</span><span>${l}</span><span class="lab">${v?esc(v):k==='sleep'||k==='vitals'||k==='pain'?'Open':'Log'}</span></button>`).join('')}</div></div>`:''}
+function quickLogGo(k){const to=sel=>{scrollTo(0,0);setTimeout(()=>{const e=sel.map(s=>document.querySelector(s)).find(Boolean);if(e)e.scrollIntoView({block:'start'})},80)};
+ // Sleep lands on night tracking and the smart alarm where the phone can do it, and on the sleep log everywhere else
+ if(k==='sleep'){bodyMode='sleep';go('body');to(typeof nightOK==='function'&&nightOK()?['#nightcard','#sf']:['#sf']);return}
+ if(k==='vitals'){hubMode='vitals';go('hub');scrollTo(0,0);return}if(k==='pain'){bodyMode='back';go('body');scrollTo(0,0);return}qaOpen(k)}
 const homeWhere=k=>homeHidden().includes(k)?'hide':k!=='sprig'&&homeFold().includes(k)?'more':'top';
 function homeMoreHTML(SEC){const h=homeOrder().filter(k=>homeWhere(k)==='more'&&SEC[k]).map(k=>`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`).join('');
  return h?`<details class="homemore" id="homemore"><summary><b>More</b><span class="lab">Garden, lessons, weight, walking</span></summary><div class="hmbody">${h}</div></details>`:''}
@@ -322,6 +331,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='homeedit'){ev.preventDefault();homeEdit=true;if(tab!=='home')go('home');else render();scrollTo(0,0);return}
  if(a==='homedone'){homeEdit=false;render();return}
  if(a==='hmove'){const O=homeOrder(),i=O.indexOf(b.dataset.k),j=i+(+b.dataset.d);if(j<0||j>=O.length)return;[O[i],O[j]]=[O[j],O[i]];st.settings.homeOrder=O;save();render();return}
+ if(a==='qlh'){quickLogGo(b.dataset.k);return}
  if(a==='ringgo'){const t=b.dataset.to;if(t.startsWith('qa:'))return qaOpen(t.slice(3));if(t==='mind'){mindMode=grat().some(g=>g.d===today())?'med':'grat'}go(t);scrollTo(0,0);return}
  if(a==='moodset'){moodSet(b.dataset.k,+b.dataset.v);render();return}
  if(a==='wadd'){const U=snap(),d=b.dataset.d||today();waterAdd(+b.dataset.n,d);if(+b.dataset.n>0)playOnce('anim-water',150);save();render();U(waterOn(d)+' glass'+(waterOn(d)===1?'':'es')+(d===today()?' today':' on '+new Date(d+'T12:00').toLocaleDateString(appLang(),{weekday:'long'})));return}

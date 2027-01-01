@@ -216,7 +216,8 @@ function vHome(){
  const needBk=typeof bkDue==='function'?bkDue():(S.length||W.length)&&(!lb||Date.now()-lb>30*864e5);
  const DY=['SU','MO','TU','WE','TH','FR','SA'][new Date().getDay()],wday=(st.settings.days||[]).includes(DY)&&!S.some(x=>x.date===today());
  const mins=Math.max(10,Math.round(P.ex.reduce((a,e)=>a+(+e.sets||0),0)*2.5+5));
- const SEC={sprig:sprigHTML(),garden:(typeof gardenCardHTML==='function'?gardenCardHTML():'')+(typeof eventCardHTML==='function'?eventCardHTML():''),lesson:st.settings.lessonsOff||typeof lessonCardHTML!=='function'?'':lessonCardHTML(),noise:noiseCardHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
+ const qFirst=homeOrder().find(k=>k!=='sprig')==='quick'&&homeWhere('quick')==='top';
+ const SEC={sprig:sprigHTML(),quick:quickLogHTML(),garden:(typeof gardenCardHTML==='function'?gardenCardHTML():'')+(typeof eventCardHTML==='function'?eventCardHTML():''),lesson:st.settings.lessonsOff||typeof lessonCardHTML!=='function'?'':lessonCardHTML(),noise:noiseCardHTML(),score:scoreHTML(),insights:`<div id="inscard">${insightsHTML(3)}</div>`,rings:ringsHTML(),mood:moodCardHTML(),next:simpleToday()?simpleNextHTML():`<div class="card next"><div class="lab">${draft?'In progress':wday?'Today is a workout day':'Next up'}</div><div class="ex-top"><h2>${esc(P.name||'Your workout')}</h2><span class="mut" style="white-space:nowrap">~${mins} min · ~${Math.round(4*bodyKg()*mins/60)} kcal</span></div>
  <details class="nxmore"><summary>See the exercises</summary><ol class="nlist">${P.ex.map(e=>`<li><span>${esc(e.name)}</span><span class="mut" style="white-space:nowrap">${esc(tgtTxt(e))}</span></li>`).join('')}</ol>
  <div class="row" style="justify-content:center;gap:18px;margin-top:10px"><a href="#workout" data-act="gowalt">Swap today’s workout</a><a href="#library">Change routine</a></div></details>
  <button class="pri wide" data-act="go">${draft?'Resume workout':'Start workout'}</button>${draft?'<button class="ghost del" data-act="discard" style="width:100%;margin-top:6px">Cancel this workout</button>':''}</div>`,
@@ -235,11 +236,11 @@ function vHome(){
  <h1>${n>=tgt?'Target hit':`${tgt-n} workout${tgt-n>1?'s':''} to go`}</h1>
  <p>${stk?`${stk} week${stk>1?'s':''} in a row on target`:'Show up once this week to start a streak'}${(()=>{try{const I=streakInfo();return I.shields?` <span class="shl" title="Streak shields">${'🛡️'.repeat(I.shields)}</span>`:''}catch(e){return''}})()}</p>${heroLevelHTML(pr)}</div>${ring(n,tgt)}</div>${weekStrip()}</section>
  <div class="wrap">
- ${natUpdHTML()}${homeHidden().includes('sprig')?'':SEC.sprig}
+ ${natUpdHTML()}${qFirst&&SEC.quick?`<div class="hsec" data-hk="quick">${SEC.quick}</div>`:''}${homeHidden().includes('sprig')?'':SEC.sprig}
  ${justDone?`<div class="card done-card"><div class="confetti" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="ex-top"><div><div class="lab">Workout saved</div><h2>Nice work.</h2></div>${animImg('anim-cheer','sprig pop done-sprig')}<button class="ghost" data-act="dismiss" style="color:#fff" aria-label="Dismiss">✕</button></div>
   <div class="stats3">${justDone.cardio?`<div><b>${justDone.dur}</b>min</div><div><b>${esc(cardioIcon(justDone.cardio))}</b>${esc(justDone.cardio)}</div><div><b>~${justDone.kcal||0}</b>kcal</div>`:`<div><b>${justDone.dur}</b>min</div><div><b>${justDone.sets}</b>sets</div><div><b>~${justDone.kcal||0}</b>kcal</div>`}</div>${!justDone.cardio&&justDone.prs?`<p class="lab" style="margin:6px 0 0;color:inherit">🏆 ${justDone.prs} new best${justDone.prs===1?'':'s'}!</p>`:''}${reflectHTML()}</div>`:''}
  ${oneSugg([typeof whatsNewHTML==='function'?whatsNewHTML():'',typeof windRoutineHTML==='function'&&typeof windDown==='function'&&windDown()&&st.settings.windOn!==false?windRoutineHTML(true):'',autopilotHTML(),typeof recapCardHTML==='function'?recapCardHTML():'',weekSummary(),newBadgesHTML(pr),reportNudge(),needBk&&!autoBkOn()?`<div class="card row" style="justify-content:space-between"><span style="font-size:15px;flex:1"><b>Monthly backup.</b> ${lb?'Last one was '+fmtD(iso(new Date(lb)))+'.':'Your data lives only on this phone.'} ${typeof bkLocked==='function'&&bkLocked()?'Send a locked copy to Google Drive or yourself.':'Send a copy to Google Drive or yourself, and lock it with a passphrase in Me › Your data.'}</span><button class="pri" data-act="share">Share backup</button></div>`:'',typeof guideCardHTML==='function'?guideCardHTML():(profileDone()?'':`<a class="card setup" href="#me"><b>Set up your goals</b></a>`),typeof tipCardHTML==='function'?tipCardHTML():''])}
- ${homeEdit?homeEditHTML():''}${homeOrder().filter(k=>k!=='sprig'&&homeWhere(k)==='top').map(k=>SEC[k]?`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`:'').join('')}
+ ${homeEdit?homeEditHTML():''}${homeOrder().filter(k=>k!=='sprig'&&!(k==='quick'&&qFirst)&&homeWhere(k)==='top').map(k=>SEC[k]?`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`:'').join('')}
  ${homeMoreHTML(SEC)}
  <p class="mut" style="margin-top:20px;font-size:15px">Missed a day? Just do the next one. · <a href="#" data-act="homeedit">Customize Home</a></p></div>`;setTimeout(growCheck,400);
 }
@@ -2476,13 +2477,22 @@ function hmix(str){let x=7;for(const c of str)x=(Math.imul(x,31)+c.charCodeAt(0)
 /* Littlespring · Mind tab, Today rings, Home layout, quick add, mood, water, journal, monthly report, appearance, voice input, auto-backup */
 
 /* ---------- Home layout ---------- */
-var HOMEK=[['sprig','Sprig’s suggestions'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
+var HOMEK=[['sprig','Sprig’s suggestions'],['quick','Quick log'],['rings','Today rings'],['noise','Food noise'],['next','Next workout'],['meals','Today’s meals'],['score','Health score'],['mood','Mood check-in'],['garden','Sprig’s garden'],['lesson','Dewey’s lesson'],['insights','Connections'],['treat','Treat meal'],['phase','Program phase'],['stats','Stat cards']];
 var homeOrder=()=>{const o=Array.isArray(st.settings.homeOrder)?st.settings.homeOrder.filter(k=>HOMEK.some(h=>h[0]===k)):[];HOMEK.forEach(([k],i)=>{if(!o.includes(k)){const prev=i?HOMEK[i-1][0]:null,j=prev?o.indexOf(prev):-1;o.splice(j+1,0,k)}});return o};
 var homeHidden=()=>Array.isArray(st.settings.homeHide)?st.settings.homeHide:['score','mood'];
 // cards folded under “More” at the bottom of Home, so the top stays short (Customize Home changes it).
 // Today’s meals only fold while nothing is planned for today.
 var HFOLD=['garden','lesson','insights','treat','phase','score','stats'];
 var homeFold=()=>Array.isArray(st.settings.homeFold)?st.settings.homeFold:HFOLD.concat(MEALS.some(([s])=>{const x=(st.mealPlan[today()]||{})[s];return x&&recipeById(x.r)})?[]:['meals']);
+// Quick log on Home: one tap to add today's numbers. Each tile shows today's value once it's in.
+function quickLogHTML(){const d=today(),on=(...k)=>k.some(x=>{try{return intOn(x)}catch(e){return true}}),w=st.weights.find(x=>x.d===d),m=moodOn(),s=st.sleep.find(x=>x.d===d),wk=st.walks.filter(x=>x.d===d).reduce((a,x)=>a+(+x.m||0),0);
+ const T=[['weight','⚖️','Weight',w&&w.w+' '+st.settings.unit,on('weight')],['mood','🙂','Mood',m&&MOODE[m.m-1],on('mind')],['sleep','😴','Sleep',s&&(+s.h).toFixed(1)+' h',on('sleep')],['food','🍽️','Food','',on('food')],
+  ['walk','🚶','Walk',wk&&wk+' min',on('move')],['qlmove','🏋️','Workout','',on('move')],['vitals','❤️','Vitals','',on('care')],['pain','🩹','Pain','',on('care','move')]].filter(x=>x[4]);
+ return T.length?`<div class="card qlhome"><b>Quick log</b><div class="qagrid">${T.map(([k,i,l,v])=>`<button data-act="qlh" data-k="${k}"><span class="qli" aria-hidden="true">${i}</span><span>${l}</span><span class="lab">${v?esc(v):k==='sleep'||k==='vitals'||k==='pain'?'Open':'Log'}</span></button>`).join('')}</div></div>`:''}
+function quickLogGo(k){const to=sel=>{scrollTo(0,0);setTimeout(()=>{const e=sel.map(s=>document.querySelector(s)).find(Boolean);if(e)e.scrollIntoView({block:'start'})},80)};
+ // Sleep lands on night tracking and the smart alarm where the phone can do it, and on the sleep log everywhere else
+ if(k==='sleep'){bodyMode='sleep';go('body');to(typeof nightOK==='function'&&nightOK()?['#nightcard','#sf']:['#sf']);return}
+ if(k==='vitals'){hubMode='vitals';go('hub');scrollTo(0,0);return}if(k==='pain'){bodyMode='back';go('body');scrollTo(0,0);return}qaOpen(k)}
 var homeWhere=k=>homeHidden().includes(k)?'hide':k!=='sprig'&&homeFold().includes(k)?'more':'top';
 function homeMoreHTML(SEC){const h=homeOrder().filter(k=>homeWhere(k)==='more'&&SEC[k]).map(k=>`<div class="hsec" data-hk="${k}">${SEC[k]}</div>`).join('');
  return h?`<details class="homemore" id="homemore"><summary><b>More</b><span class="lab">Garden, lessons, weight, walking</span></summary><div class="hmbody">${h}</div></details>`:''}
@@ -2797,6 +2807,7 @@ V0.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)r
  if(a==='homeedit'){ev.preventDefault();homeEdit=true;if(tab!=='home')go('home');else render();scrollTo(0,0);return}
  if(a==='homedone'){homeEdit=false;render();return}
  if(a==='hmove'){const O=homeOrder(),i=O.indexOf(b.dataset.k),j=i+(+b.dataset.d);if(j<0||j>=O.length)return;[O[i],O[j]]=[O[j],O[i]];st.settings.homeOrder=O;save();render();return}
+ if(a==='qlh'){quickLogGo(b.dataset.k);return}
  if(a==='ringgo'){const t=b.dataset.to;if(t.startsWith('qa:'))return qaOpen(t.slice(3));if(t==='mind'){mindMode=grat().some(g=>g.d===today())?'med':'grat'}go(t);scrollTo(0,0);return}
  if(a==='moodset'){moodSet(b.dataset.k,+b.dataset.v);render();return}
  if(a==='wadd'){const U=snap(),d=b.dataset.d||today();waterAdd(+b.dataset.n,d);if(+b.dataset.n>0)playOnce('anim-water',150);save();render();U(waterOn(d)+' glass'+(waterOn(d)===1?'':'es')+(d===today()?' today':' on '+new Date(d+'T12:00').toLocaleDateString(appLang(),{weekday:'long'})));return}
