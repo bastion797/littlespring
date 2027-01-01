@@ -33,7 +33,17 @@ function lastNightHTML(){const n=nights().slice(-1)[0];if(!n||n.d<addD(today(),-
  ${n.woke&&n.alarm&&n.woke<n.alarm-60000?`<p style="margin:8px 0 0">The smart alarm woke you ${Math.round((n.alarm-n.woke)/6e4)} minutes early, in light sleep.</p>`:''}
  <p style="margin:8px 0 0">${n.snoreMin?`Snoring: about ${n.snoreMin} minutes.`:'No snoring noticed.'}</p>
  ${(n.clips||[]).map(c=>`<div class="row" style="gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${esc(hm(c.t))} · ${c.s} s</span><button class="chip" data-act="clipplay" data-f="${esc(c.f)}">▶ Play</button><button class="chip" data-act="clipdel" data-f="${esc(c.f)}" aria-label="Delete clip">✕</button></div>`).join('')}</div>`}
-{const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc');if(c&&!c.querySelector('#nightcard')){const f=c.querySelector('#sf');const h=lastNightHTML()+nightCardHTML();if(f)f.insertAdjacentHTML('afterend',h);else c.insertAdjacentHTML('afterbegin',h)}}catch(e){console.error(e)}return r}}
+/* 15.60: every saved snoring clip, grouped by night (the Last night card only keeps the newest night, and only until the next day) */
+let clipMax=7,clipNew=null;const clipOpen=new Set();   // the newest night starts open
+function clipListHTML(){if(!nightOK())return'';const L=nights().filter(n=>(n.clips||[]).length).sort((a,b)=>b.start-a.start),hm=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
+ const k=L.reduce((a,n)=>a+n.clips.length,0);if(L[0]&&L[0].id!==clipNew){clipNew=L[0].id;clipOpen.add(clipNew)}
+ return`<div class="card" id="snoreclips"><div class="ex-top"><h3>🔊 Snoring clips</h3>${k?`<span class="lab">Clips: ${k}</span>`:''}</div>
+ <p class="lab" style="margin:2px 0 4px">${k?'Kept only on this phone, and locked so only Littlespring can play them.':'No clips yet. Turn on “Record snoring clips” below before you start night mode.'}</p>
+ ${L.slice(0,clipMax).map(n=>`<details data-clipn="${esc(n.id)}" ${clipOpen.has(n.id)?'open':''} style="border-top:1px solid var(--line)"><summary style="padding:12px 0;cursor:pointer"><b>${esc(fmtD(n.d))}</b> <span class="lab">Clips: ${n.clips.length}</span></summary>
+ ${n.clips.map(c=>`<div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><span style="flex:1">${esc(hm(c.t))} · ${c.s} s</span><button class="chip" data-act="clipplay" data-f="${esc(c.f)}">▶ Play</button><button class="chip" data-act="clipdel" data-f="${esc(c.f)}" aria-label="Delete clip">✕</button></div>`).join('')}</details>`).join('')}
+ ${L.length>clipMax?`<button class="ghost wide" data-act="clipmore">Show more (${L.length-clipMax} left)</button>`:''}</div>`}
+V0.addEventListener('toggle',e=>{const d=e.target,id=d.dataset&&d.dataset.clipn;if(!id)return;if(d.open)clipOpen.add(id);else clipOpen.delete(id)},true);
+{const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc');if(c&&!c.querySelector('#nightcard')){const f=c.querySelector('#sf');const h=lastNightHTML()+clipListHTML()+nightCardHTML();if(f)f.insertAdjacentHTML('afterend',h);else c.insertAdjacentHTML('afterbegin',h)}}catch(e){console.error(e)}return r}}
 V0.addEventListener('change',e=>{const S=st.settings,id=e.target.id;if(id==='nightwake'){S.nightWake=e.target.value;save0()}if(id==='nightwin'){S.nightWin=+e.target.value;save0()}if(id==='nightsnore'){S.nightSnore=e.target.checked;save0()}if(id==='nightnoalarm'){S.nightNoAlarm=e.target.checked;save0()}});
 V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night],[data-act^=clip]');if(!b)return;const a=b.dataset.act,S=st.settings;
  if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()
@@ -46,6 +56,7 @@ V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night
    await nightPoll();render();toast(alarm?'Good night! Night mode is on.':'Good night! Tracking your night.')}catch(x){toast('Couldn’t start night mode')}return}
  if(a==='nightstop'){try{await nat('LSExtras','nightStop',{})}catch(x){}setTimeout(async()=>{await nightPoll();render()},800);return}
  if(a==='nightperm'){try{await nat('LSExtras','alarmPermission',{})}catch(x){}return}
+ if(a==='clipmore'){clipMax+=14;render();return}
  if(a==='clipplay'){try{await nat('LSExtras','clipPlay',{f:b.dataset.f})}catch(x){toast('That clip is gone')}return}
  if(a==='clipdel'){try{await nat('LSExtras','clipDelete',{f:b.dataset.f})}catch(x){}nights().forEach(n=>n.clips=(n.clips||[]).filter(c=>c.f!==b.dataset.f));save();render();return}});
 

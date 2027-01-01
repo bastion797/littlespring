@@ -105,6 +105,7 @@ STEPS = [
     ('Explicit recipe steps', 'check_features', 'recipe_steps', ()),
     ('Recipe photos', 'check_features', 'recipe_photos', ()),
     ('Eating-out food photos', 'check_features', 'food_photos', ()),
+    ('Snoring clips listed by night', 'check_features', 'snoring_clips', ()),
     ('Bedtime alerts that start night mode', 'check_features', 'bedtime_alerts', ()),
     ('Share with Storybound', 'check_features', 'storybound_share', ()),
     ('Start over', 'check_features', 'start_over', ()),

@@ -3568,6 +3568,33 @@ BED_MOCK = """window.__bc=[];window.__bn={on:false};window.__lh=[];window.Capaci
   return Promise.resolve({})}};"""
 
 
+def snoring_clips(R, browser, base):
+    """15.60: Sebastian couldn't find his snoring clips; only the newest night's were shown, and only until the next day."""
+    R.sec('Snoring clips listed by night (simulated phone)')
+    ctx, pg, errs = open_app(browser, 'phone', base, init=BED_MOCK)
+    ev = pg.evaluate
+    pg.wait_for_timeout(2500)
+    ev("""NS.info=NS.info||{};NS.info.build=99;st.nights=[];bodyMode='sleep';go('body')"""); pg.wait_for_timeout(500)
+    R.check('with no clips, the card says how to record some', ev("/No clips yet/.test((document.getElementById('snoreclips')||{}).textContent||'')"))
+    ev("""(()=>{const mk=(ago,k)=>{const e=new Date();e.setDate(e.getDate()-ago);e.setHours(7,0,0,0);const E=+e;return{id:'qn'+ago,d:iso(e),start:E-8*36e5,end:E,woke:E,alarm:E,move:[1,2],sound:[],snoreMin:k*3,
+      clips:Array.from({length:k},(_,i)=>({t:E-(5-i)*36e5,f:'snore-'+ago+i+'.wav',s:12}))}};
+      st.nights=[30,20,12,10,9,8,7,6].map(a=>mk(a,1)).concat([mk(5,0),mk(3,2)]);render()})()"""); pg.wait_for_timeout(500)
+    R.check('clips from nights before yesterday are listed, newest first, seven nights at a time', ev("(()=>{const D=[...document.querySelectorAll('#snoreclips details')];return !document.getElementById('lastnight')&&D.length===7&&D[0].dataset.clipn==='qn3'&&D[0].open&&!D[1].open})()"))
+    pg.evaluate("document.getElementById('snoreclips').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+    pg.screenshot(path=str(OUT / 'snoring-clips.png'))
+    ev("document.querySelector('#snoreclips [data-act=clipmore]').click()"); pg.wait_for_timeout(300)
+    R.check('Show more brings in the oldest nights', ev("document.querySelectorAll('#snoreclips details').length===9&&!document.querySelector('#snoreclips [data-act=clipmore]')"))
+    ev("document.querySelector('#snoreclips [data-clipn=qn30] summary').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('#snoreclips [data-clipn=qn30] [data-act=clipplay]').click()"); pg.wait_for_timeout(200)
+    R.check('Play asks the phone for that exact clip', ev("__bc.some(c=>c[1]==='clipPlay'&&c[2].f==='snore-300.wav')"))
+    ev("document.querySelector('#snoreclips [data-clipn=qn3] [data-act=clipdel]').click()"); pg.wait_for_timeout(500)
+    R.check('Delete removes only that clip, and opened nights stay open', ev("__bc.filter(c=>c[1]==='clipDelete').length===1&&st.nights.find(n=>n.id==='qn3').clips.length===1&&document.querySelector('#snoreclips [data-clipn=qn30]').open"))
+    ev("NS.info.build=1;render()"); pg.wait_for_timeout(300)
+    R.check('devices that can’t record don’t show the list', ev("!document.getElementById('snoreclips')&&!!document.getElementById('nightcard')"))
+    R.check('no errors', not errs, errs[:3])
+    ctx.close()
+
+
 def bedtime_alerts(R, browser, base):
     """15.20: Sebastian asked for a get-ready alert and a bedtime alert whose button starts night mode (night screen opens)."""
     R.sec('Bedtime alerts that start night mode (simulated phone)')
