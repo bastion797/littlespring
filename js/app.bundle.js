@@ -1135,7 +1135,17 @@ function recFiltered(){const q=recQ.trim().toLowerCase();let L=allRecipes();{con
   else if(f==='Quick')L=L.filter(r=>r.mins<=15);else if(f==='Meal prep')L=L.filter(r=>r.serv>=4);else if(f==='Mine')L=L.filter(r=>r.custom)}
  if(q){const qf=typeof fold==='function'?fold(q):q,tx=r=>{const s=r.name+' '+r.ing.map(i=>i.n).join(' ');return typeof foodAlt==='function'&&FOODL?s+' '+foodAlt(r.name)+' '+r.ing.map(i=>foodAlt(i.n)).join(' '):s};L=L.filter(r=>{const s=tx(r).toLowerCase();return s.includes(q)||s.includes(qf)})};return L}
 function recTags(r){const t=[],x=xTags(r.tags);if(x.includes('treat'))t.push('Comfort food');if(r.p>=25)t.push('High protein');if(x.includes('vegan'))t.push('Vegan');else if(x.includes('vegetarian'))t.push('Vegetarian');if(x.includes('gluten-free'))t.push('Gluten-free');if(!r.dairy&&!x.includes('vegan'))t.push('Dairy-free');if(r.c!=null&&r.c<=LOWC)t.push('Low carb');if(r.sg!=null&&r.sg<=LOWS)t.push('Low sugar');if(r.mins<=15)t.push('Quick');if(r.serv>=4)t.push('Meal prep · '+r.serv+' servings');if(r.custom)t.push('Yours');if(isNope(r))t.unshift('👎 Not for me');const dl=hasDislike(r),mo=hasMore(r);if(dl)t.push((hasNone(r)?'⛔ Has ':'Has ')+dl);else if(mo)t.push('★ Has '+mo);return t}
-function recListHTML(L,act){return (L.length?L.map(r=>`<button class="rcard hp" data-act="${act}" data-id="${esc(r.id)}">${rxPhoto(r)?`<img class="rxthumb" src="${rxPhoto(r)}" alt="" width="76" height="76" loading="lazy" decoding="async">`:''}<span class="rcb"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${isFav(r)?'<span style="color:#e0457b">♥</span> ':''}${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} · ~${esc(money(recCost(r)))} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></span></button>`).join(''):'<p class="mut">No recipes match.</p>')}
+// the list draws a few recipes at a time and adds more as you scroll (1,000 at once made the page slow to open).
+// How far you got is kept while the search and filter stay the same, so Back lands where you were.
+var RECSTEP=24;let recSt={key:'',n:RECSTEP,L:[],act:''};
+var recCard=act=>r=>`<button class="rcard hp" data-act="${act}" data-id="${esc(r.id)}">${rxPhoto(r)?`<img class="rxthumb" src="${rxPhoto(r)}" alt="" width="76" height="76" loading="lazy" decoding="async">`:''}<span class="rcb"><span class="lab">${esc(MEALN[r.meal]||'')}</span><b style="display:block;font-size:17px;margin:2px 0">${isFav(r)?'<span style="color:#e0457b">♥</span> ':''}${esc(r.name)}</b><span class="lab">${esc(r.mins)} min · ${esc(r.k)} kcal · ${esc(r.p)} g protein${r.c!=null?' · '+esc(macroTxt(r)):''} · ~${esc(money(recCost(r)))} per serving</span><div style="margin-top:4px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></span></button>`;
+function recListHTML(L,act){const key=[act,mealPick&&mealPick.s,recQ,recFilter,recAll].join('|');if(recSt.key!==key)recSt={key,n:RECSTEP};recSt.L=L;recSt.act=act;if(!L.length)return'<p class="mut">No recipes match.</p>';
+ if(L.length>recSt.n)setTimeout(recWatch);
+ return L.slice(0,recSt.n).map(recCard(act)).join('')+(L.length>recSt.n?'<button class="wide" id="recmore" data-act="recmore">Show more (${L.length-recSt.n} left)</button>':'')}
+function recMore(){const b=document.getElementById('recmore');if(!b)return;const S=recSt,add=S.L.slice(S.n,S.n+RECSTEP);S.n+=RECSTEP;b.insertAdjacentHTML('beforebegin',add.map(recCard(S.act)).join(''));if(S.n>=S.L.length)b.remove();else{b.textContent=`Show more (${S.L.length-S.n} left)`;recWatch()}}
+var recIO=null;function recWatch(){const b=document.getElementById('recmore');if(!b||typeof IntersectionObserver==='undefined')return;if(recIO)recIO.disconnect();
+ recIO=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting)){recIO.disconnect();recMore()}},{rootMargin:'1200px 0px'});recIO.observe(b)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=recmore]');if(!b)return;const p=b.previousElementSibling;recMore();const n=p&&p.nextElementSibling;if(n)n.focus({preventScroll:true})});
 function vMeals(){if(!mealWeek)mealWeek=wkStart(today());
  $('#view').innerHTML=`<div class="wrap"><h1>${mealRecipe?'Recipe':{plan:'Meal plan',cook:'Cook days',recipes:'Recipes',grocery:'Grocery list'}[mealMode]||'Meal plan'}</h1><div id="mealc"></div></div>`;
  if(mealRecipe)return vRecipe();if(mealMode==='recipes'&&recEdit)return vRecForm();({plan:vPlanMeals,cook:vCook,recipes:vRecipes,grocery:vGrocery}[mealMode]||vPlanMeals)()}
@@ -5765,6 +5775,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.58','2027-01-01','Recipes open faster',['The Recipes page opens much faster. It shows the first recipes right away and adds more as you scroll.','Going back from a recipe returns you to the same place in the list.']],
  ['15.57','2027-01-01','A shorter Home with quick logging',['Home has a new Quick log card near the top: weight, mood, sleep, food, walks, workouts, vitals and pain, one tap each.','Home is about half as long. The garden, lessons, connections, treat meal, program, weight and walking cards now open from More at the bottom.','Customize Home lets you pick what stays at the top, what goes under More and what’s hidden. You can still hold and drag cards.','Sprig shows one tip at a time and no longer repeats what’s on your Today list.']],
  ['15.56','2026-12-27','Food noise in Connections',['Stats & reports › Connections now compares your food noise check-ins with your sleep, mood, movement and more. Links can start to show after about 10 days of check-ins.']],
  ['15.55','2026-12-26','Pictures for food noise',['Food noise has its own pictures now, with Dewey listening when he asks how it’s going.']],
@@ -6812,7 +6823,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.57',APP_NOTE='A shorter Home with quick logging';
+var APP_VER='15.58',APP_NOTE='Recipes open faster';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7757,7 +7768,7 @@ function cdPlanNote(d,s){const b=cdFind(d,s);if(!b||b.eat.length<2)return'';retu
 
 var cdBackY=0;
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=mopensv],[data-act=ckgo],[data-act=mback],[data-act=mopen]');if(!b)return;const a=b.dataset.act;
- if(a==='mopen'){recCook=null;cdBackY=0;return}
+ if(a==='mopen'){recCook=null;cdBackY=b.closest('#reclist')?scrollY:0;return}
  if(a==='mback'){recCook=null;const y=cdBackY;cdBackY=0;if(y)setTimeout(()=>scrollTo(0,y),0);return}
  e.stopImmediatePropagation();
  if(a==='ckgo'){const c=document.getElementById('ck-'+b.dataset.d);if(!c)return;const o=c.closest('.ckold');if(o)o.open=true;c.open=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;c.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});c.querySelector('summary').focus({preventScroll:true});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');return}

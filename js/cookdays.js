@@ -86,7 +86,7 @@ function cdPlanNote(d,s){const b=cdFind(d,s);if(!b||b.eat.length<2)return'';retu
 
 let cdBackY=0;
 V0.addEventListener('click',e=>{const b=e.target.closest('[data-act=mopensv],[data-act=ckgo],[data-act=mback],[data-act=mopen]');if(!b)return;const a=b.dataset.act;
- if(a==='mopen'){recCook=null;cdBackY=0;return}
+ if(a==='mopen'){recCook=null;cdBackY=b.closest('#reclist')?scrollY:0;return}
  if(a==='mback'){recCook=null;const y=cdBackY;cdBackY=0;if(y)setTimeout(()=>scrollTo(0,y),0);return}
  e.stopImmediatePropagation();
  if(a==='ckgo'){const c=document.getElementById('ck-'+b.dataset.d);if(!c)return;const o=c.closest('.ckold');if(o)o.open=true;c.open=true;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;c.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});c.querySelector('summary').focus({preventScroll:true});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');return}

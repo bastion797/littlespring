@@ -1,5 +1,6 @@
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 const CHANGES=[
+ ['15.58','2027-01-01','Recipes open faster',['The Recipes page opens much faster. It shows the first recipes right away and adds more as you scroll.','Going back from a recipe returns you to the same place in the list.']],
  ['15.57','2027-01-01','A shorter Home with quick logging',['Home has a new Quick log card near the top: weight, mood, sleep, food, walks, workouts, vitals and pain, one tap each.','Home is about half as long. The garden, lessons, connections, treat meal, program, weight and walking cards now open from More at the bottom.','Customize Home lets you pick what stays at the top, what goes under More and what’s hidden. You can still hold and drag cards.','Sprig shows one tip at a time and no longer repeats what’s on your Today list.']],
  ['15.56','2026-12-27','Food noise in Connections',['Stats & reports › Connections now compares your food noise check-ins with your sleep, mood, movement and more. Links can start to show after about 10 days of check-ins.']],
  ['15.55','2026-12-26','Pictures for food noise',['Food noise has its own pictures now, with Dewey listening when he asks how it’s going.']],
