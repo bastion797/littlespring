@@ -768,6 +768,7 @@ def body_more(R, browser, base):
     show(pg, "bodyMode='cycle';go('body')", 500)
     S = ev("(()=>{const S=cyStats();return [S.cl,S.pl,S.n,S.next,S.ov]})()")
     R.check('three logged periods 28 days apart predict the next one 28 days after the last, ovulation 14 days before it', S[0] == 28 and S[1] == 5 and S[3] == ev("addD(today(),8)") and S[4] == ev("addD(today(),-6)"), S)
+    if ev("today().endsWith('-01')"): pg.click('[data-act=cymon][data-d="-1"]'); pg.wait_for_timeout(200)   # on the 1st, yesterday is on last month's page
     pg.click(f'[data-act=cyday][data-d="{ev("addD(today(),-1)")}"]'); pg.wait_for_timeout(300)
     pg.click('[data-act=cyflow][data-v="4"]'); pg.wait_for_timeout(200); pg.click('[data-act=cysym][data-k=cramps]'); pg.wait_for_timeout(200)
     R.check('tap a day on the calendar to log spotting and symptoms for it (spotting doesn’t start a period)', ev("(()=>{const v=cyDays()[addD(today(),-1)];return v.f===4&&v.sy.includes('cramps')&&cyPeriods().length===3})()"))
