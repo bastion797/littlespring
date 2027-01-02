@@ -214,7 +214,7 @@
         {
             "name": "Smart alarm and snoring",
             "files": [
-                "js/night2.js"
+                "js/night2.js", "js/clips2.js"
             ],
             "help": [
                 "Smart alarm and snoring (Android app)",

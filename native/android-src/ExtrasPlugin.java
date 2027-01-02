@@ -629,6 +629,7 @@ public class ExtrasPlugin extends Plugin {
             java.io.File tmp = new java.io.File(getContext().getCacheDir(), "clip-play.wav"); byte[] b = LsSec.readFile(f);
             try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) { o.write(b); } java.util.Arrays.fill(b, (byte) 0);
             clipMp = new android.media.MediaPlayer(); clipMp.setDataSource(tmp.getAbsolutePath()); clipMp.prepare();
+            long at = num(call, "at", 0L); if (at > 0 && at < clipMp.getDuration()) { if (Build.VERSION.SDK_INT >= 26) clipMp.seekTo(at, android.media.MediaPlayer.SEEK_CLOSEST); else clipMp.seekTo((int) at); }
             clipMp.setOnCompletionListener(m -> tmp.delete()); clipMp.start(); call.resolve();
         }
         catch (Exception e) { call.reject("play-failed"); }

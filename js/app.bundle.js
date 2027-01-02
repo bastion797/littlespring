@@ -5235,7 +5235,7 @@ var HELP=[
   ['Sleep quality score','Body → Sleep → Sleep quality.',{p:'body',m:{bodyMode:'sleep'},sel:'#slqual',say:'Hours, bedtime, steady times, how rested you feel and wake-ups all count.'}],
   ['Your sleep schedule','Body → Sleep → Your sleep schedule.',{p:'body',m:{bodyMode:'sleep'},say:'Your usual bedtime and wake-up, and how many nights you kept them.'}],
   ['Smart alarm and snoring (Android app)','Body → Sleep → Smart alarm and snoring.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick a wake-up time and window, put the phone on the bed, and tap <b>Start night mode</b>.'}],
-  ['Snoring clips (Android app)','Body → Sleep → Snoring clips.',{p:'body',m:{bodyMode:'sleep'},sel:'#snoreclips, #nightcard',say:'Every clip is listed by night. Tap a night to open it, then <b>Play</b>, or ✕ to delete a clip. They stay on this phone only.'}],
+  ['Snoring clips (Android app)','Body → Sleep → Snoring clips.',{p:'body',m:{bodyMode:'sleep'},sel:'#snoreclips, #nightcard',say:'Clips are listed by day. Tap <b>Play</b>, then drag the slider to skip around, or tap anywhere else to stop. <b>Select days to delete</b> clears several at once, and <b>Keep clips for</b> sets how long they stay.'}],
   ['Alarm sound and vibration (Android app)','Body → Sleep → Smart alarm and snoring → Alarm sound and Vibrate.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Pick <b>Full volume</b>, <b>Gentle build-up</b> or <b>No sound</b>, then choose <b>Vibrate</b> or <b>No vibration</b>. Mix them however you like.'}],
   ['Your own alarm sound (Android app)','Body → Sleep → Smart alarm and snoring → Alarm sound.',{p:'body',m:{bodyMode:'sleep'},sel:'#nightcard',say:'Tap <b>Use my own sound</b> and pick a song or sound file from your phone. Tap <b>Test</b> to hear it.'}],
   ['Body measurements','Body → Weight → More measurements.',{p:'body',m:{bodyMode:'weight'},sel:'#wf',say:'Open <b>More measurements</b> to add chest, hips, arm, thigh or body fat.'}],
@@ -5780,6 +5780,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.62','2027-01-02','Snoring clips on the right days',['Fixed: nights that ended before your alarm rang were saved under an older day, so many nights could show the same date. They’re back on their real days.','Clips now have a slider, so you can see how far along you are, pause and skip around. Tap anywhere else to stop. Skipping needs the newest Android app.','Last night’s clips are in the morning report, ready to play.','You can pick several days and delete their clips at once. Clips are kept for 10 days unless you choose longer, or no limit, under Keep clips for.']],
  ['15.61','2027-01-02','Change any recipe and see where the calories come from',['Every recipe now shows how many calories each ingredient adds, for one serving or the whole recipe.','Tap Change amounts on a recipe to set what you really used, leave things out or add more. The calories change as you type, and you can save it as your own version.','Cooked something of your own? On the Food log, tap Add up something you cooked, type what went in, and the app works out the calories.','Built-in recipes now get their calories from their ingredients, so many numbers changed a little and some changed a lot. Food you already logged stays the same.']],
  ['15.60','2027-01-01','All your snoring clips in one place',['New in Body › Sleep: Snoring clips lists every clip you’ve saved on your phone, night by night. Before, only the newest night’s clips showed, and only until the next day. Android app only.']],
  ['15.59','2027-01-01','Sleep quality counts your timing',['Your sleep quality score now looks at when you sleep, not just how long. Going to bed well past your bedtime, or sleep times that keep changing, lowers it even if you get enough hours.','A new Sleep quality card in Body › Sleep shows what went into last night’s score. You can set your bedtime there.','Earlier nights are scored the new way too, so their numbers may change.']],
@@ -6831,7 +6832,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.61',APP_NOTE='Change any recipe and see where the calories come from';
+var APP_VER='15.62',APP_NOTE='Snoring clips on the right days';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -9665,6 +9666,7 @@ function privHTML(){const S=st.settings,kb=(()=>{try{let n=0;for(let i=0;i<local
  return`<div class="privc"><p class="lab" style="margin:0 0 8px">Everything you log is stored <b>on this device</b>${kb?` (about ${kb.toLocaleString()} KB)`:''}. There’s no Littlespring account or server. Nothing is sold or shared, and there are no ads or trackers.</p>
  <div class="lab priv-h">What’s stored</div>${PRIV.map(([k,e,t,d,n])=>{const c=n();return`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${d} · ${c?c.toLocaleString()+' item'+(c===1?'':'s'):'nothing yet'}</span></span><span class="pb"><button class="ghost" data-act="privexp" data-k="${k}" ${c?'':'disabled'} aria-label="Export ${t}">Export</button><button class="ghost del" data-act="privdel" data-k="${k}" ${c?'':'disabled'} aria-label="Delete ${t}">Delete</button></span></div>`}).join('')}
  <div class="privrow"><span class="pe" aria-hidden="true">📷</span><span class="pt"><b>Photos</b><span class="lab">Progress photos and exercise pictures, kept on this device</span></span><span class="pb"><button class="ghost del" data-act="privphoto">Delete</button></span></div>
+ ${typeof clipPrivHTML==='function'?clipPrivHTML():''}
  ${typeof cntHTML==='function'?cntHTML():''}<div class="lab priv-h">What leaves this device</div>${privOut().map(([e,t,d])=>`<div class="privrow"><span class="pe" aria-hidden="true">${e}</span><span class="pt"><b>${t}</b><span class="lab">${esc(d)}</span></span></div>`).join('')}
  <div class="row" style="gap:8px;margin-top:10px"><button data-act="privall">Export everything</button><button class="ghost del" data-act="privwipe">Delete everything</button></div>
  <p class="lab" style="margin:8px 0 0">Deleting can be undone right away with the Undo button that appears. Back up first if you’re unsure.</p>
@@ -11129,9 +11131,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act=fcheer
 var nights=()=>Array.isArray(st.nights)?st.nights:(st.nights=[]);
 var nightOK=()=>typeof NATIVE!=='undefined'&&NATIVE&&(+((typeof NS!=='undefined'&&NS.info)||{}).build||0)>=31;
 var nightSt=null;
-async function nightPoll(){if(!nightOK())return;try{nightSt=await nat('LSExtras','nightStatus',{})}catch(e){nightSt=null}try{const r=await nat('LSExtras','nightResult',{});if(r&&r.night)nightSave(r.night)}catch(e){}}
-function nightSave(n){if(!n||!n.start||nights().some(x=>x.start===n.start))return;const end=+n.woke||+n.end,d=iso(new Date(end)),hm=t=>m2hm(new Date(t).getHours()*60+new Date(t).getMinutes());
- nights().push({id:nid(),d,start:+n.start,end:+n.end,woke:+n.woke||0,alarm:+n.alarm||0,move:n.move||[],sound:n.sound||[],snoreMin:+n.snoreMin||0,clips:n.clips||[]});while(nights().length>120)nights().shift();
+async function nightPoll(){if(!nightOK())return;try{nightSt=await nat('LSExtras','nightStatus',{})}catch(e){nightSt=null}try{const r=await nat('LSExtras','nightResult',{});if(r&&r.night)nightSave(r.night)}catch(e){}clipTidy()}
+function nightSave(n){if(!n||!n.start||nights().some(x=>x.start===n.start))return;nightFix(n);const end=+n.woke||+n.end,d=iso(new Date(end)),hm=t=>m2hm(new Date(t).getHours()*60+new Date(t).getMinutes());
+ nights().push({id:nid(),d,start:+n.start,end:+n.end,woke:+n.woke||0,alarm:+n.alarm||0,move:n.move||[],sound:n.sound||[],snoreMin:+n.snoreMin||0,clips:n.clips||[]});while(nights().length>120){const i=nights().findIndex(x=>!(x.clips||[]).length);if(i<0)break;nights().splice(i,1)}   // nights with clips stay as long as the clips do
  const h=Math.round((end-n.start)/36e5*10)/10;if(h>=2&&!st.sleep.some(x=>x.d===d)){st.sleep.push({id:nid(),d,bed:hm(+n.start),wake:hm(end),h,src:'night'})}
  save();if(tab==='body')render();toast('Good morning! Last night is saved in Sleep.')}
 window.lsNightDone=()=>setTimeout(nightPoll,600);
@@ -11155,20 +11157,10 @@ function lastNightHTML(){const n=nights().slice(-1)[0];if(!n||n.d<addD(today(),-
   ${peaks.length?`<p class="lab" style="margin:2px 0 0">Most restless around ${peaks.map(esc).join(', ')}.</p>`:''}`:''}
  ${n.woke&&n.alarm&&n.woke<n.alarm-60000?`<p style="margin:8px 0 0">The smart alarm woke you ${Math.round((n.alarm-n.woke)/6e4)} minutes early, in light sleep.</p>`:''}
  <p style="margin:8px 0 0">${n.snoreMin?`Snoring: about ${n.snoreMin} minutes.`:'No snoring noticed.'}</p>
- ${(n.clips||[]).map(c=>`<div class="row" style="gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${esc(hm(c.t))} · ${c.s} s</span><button class="chip" data-act="clipplay" data-f="${esc(c.f)}">▶ Play</button><button class="chip" data-act="clipdel" data-f="${esc(c.f)}" aria-label="Delete clip">✕</button></div>`).join('')}</div>`}
-/* 15.60: every saved snoring clip, grouped by night (the Last night card only keeps the newest night, and only until the next day) */
-var clipMax=7,clipNew=null;const clipOpen=new Set();   // the newest night starts open
-function clipListHTML(){if(!nightOK())return'';const L=nights().filter(n=>(n.clips||[]).length).sort((a,b)=>b.start-a.start),hm=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
- const k=L.reduce((a,n)=>a+n.clips.length,0);if(L[0]&&L[0].id!==clipNew){clipNew=L[0].id;clipOpen.add(clipNew)}
- return`<div class="card" id="snoreclips"><div class="ex-top"><h3>🔊 Snoring clips</h3>${k?`<span class="lab">Clips: ${k}</span>`:''}</div>
- <p class="lab" style="margin:2px 0 4px">${k?'Kept only on this phone, and locked so only Littlespring can play them.':'No clips yet. Turn on “Record snoring clips” below before you start night mode.'}</p>
- ${L.slice(0,clipMax).map(n=>`<details data-clipn="${esc(n.id)}" ${clipOpen.has(n.id)?'open':''} style="border-top:1px solid var(--line)"><summary style="padding:12px 0;cursor:pointer"><b>${esc(fmtD(n.d))}</b> <span class="lab">Clips: ${n.clips.length}</span></summary>
- ${n.clips.map(c=>`<div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><span style="flex:1">${esc(hm(c.t))} · ${c.s} s</span><button class="chip" data-act="clipplay" data-f="${esc(c.f)}">▶ Play</button><button class="chip" data-act="clipdel" data-f="${esc(c.f)}" aria-label="Delete clip">✕</button></div>`).join('')}</details>`).join('')}
- ${L.length>clipMax?`<button class="ghost wide" data-act="clipmore">Show more (${L.length-clipMax} left)</button>`:''}</div>`}
-V0.addEventListener('toggle',e=>{const d=e.target,id=d.dataset&&d.dataset.clipn;if(!id)return;if(d.open)clipOpen.add(id);else clipOpen.delete(id)},true);
+ ${(n.clips||[]).map(clipRowHTML).join('')}</div>`}
 {const _v=vSleep;vSleep=function(){const r=_v.apply(this,arguments);try{const c=$('#bodyc');if(c&&!c.querySelector('#nightcard')){const f=c.querySelector('#sf');const h=lastNightHTML()+clipListHTML()+nightCardHTML();if(f)f.insertAdjacentHTML('afterend',h);else c.insertAdjacentHTML('afterbegin',h)}}catch(e){console.error(e)}return r}}
 V0.addEventListener('change',e=>{const S=st.settings,id=e.target.id;if(id==='nightwake'){S.nightWake=e.target.value;save0()}if(id==='nightwin'){S.nightWin=+e.target.value;save0()}if(id==='nightsnore'){S.nightSnore=e.target.checked;save0()}if(id==='nightnoalarm'){S.nightNoAlarm=e.target.checked;save0()}});
-V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night],[data-act^=clip]');if(!b)return;const a=b.dataset.act,S=st.settings;
+V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night]');if(!b)return;const a=b.dataset.act,S=st.settings;
  if(a==='nightgo'){let alarm=0;if(!S.nightNoAlarm){const[h,m]=(($('#nightwake')||{}).value||S.nightWake||'07:00').split(':').map(Number),t=new Date();t.setHours(h,m,0,0);if(t.getTime()<Date.now()+30*6e4)t.setDate(t.getDate()+1);alarm=t.getTime()
    // 15.8: an alarm 14+ hours away is usually AM and PM mixed up, so ask before starting
    if(alarm-Date.now()>14*36e5){const hh=(h+12)%24,alt=String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0'),T=(k,...v)=>{let x=typeof window.t==='function'?window.t(k):k;v.forEach(y=>{x=x.replace('{x}',y)});return x},
@@ -11178,10 +11170,7 @@ V0.addEventListener('click',async e=>{const b=e.target.closest('[data-act^=night
   try{const r=await nat('LSExtras','nightStart',{alarm,window:S.nightNoAlarm?0:(S.nightWin==null?30:+S.nightWin),snore:!!S.nightSnore});S.nightExact=r&&r.exact!==false;save0();if(S.nightSnore&&r&&!r.mic)toast('Microphone is off, so only movement is tracked');
    await nightPoll();render();toast(alarm?'Good night! Night mode is on.':'Good night! Tracking your night.')}catch(x){toast('Couldn’t start night mode')}return}
  if(a==='nightstop'){try{await nat('LSExtras','nightStop',{})}catch(x){}setTimeout(async()=>{await nightPoll();render()},800);return}
- if(a==='nightperm'){try{await nat('LSExtras','alarmPermission',{})}catch(x){}return}
- if(a==='clipmore'){clipMax+=14;render();return}
- if(a==='clipplay'){try{await nat('LSExtras','clipPlay',{f:b.dataset.f})}catch(x){toast('That clip is gone')}return}
- if(a==='clipdel'){try{await nat('LSExtras','clipDelete',{f:b.dataset.f})}catch(x){}nights().forEach(n=>n.clips=(n.clips||[]).filter(c=>c.f!==b.dataset.f));save();render();return}});
+ if(a==='nightperm'){try{await nat('LSExtras','alarmPermission',{})}catch(x){}return}});
 
 /* Connections: snoring with drinks and late meals */
 var ins7C=null;
@@ -11226,6 +11215,96 @@ V0.addEventListener('change',async e=>{if(e.target.id!=='alsndf')return;const f=
  try{await nat('LSExtras','alarmSoundSet',{data,name});st.settings.alarmName=name;save0();render();toast(alT('Alarm sound set to {x}',name))}
  catch(x){const m=String(x&&x.message||x);toast(/not implemented|unimplemented/i.test(m)?'Update the Android app to use your own alarm sound':/too-big/.test(m)?'That file is over 10 MB. Try a shorter sound.':'That file couldn’t be played. Try an MP3 or M4A file.')}});
 function alT(s,x){return(typeof t==='function'?t(s):s).replace('{x}',x)}
+
+;
+
+/* ---- js/clips2.js ---- */
+/* Littlespring · Snoring clips (15.60, rebuilt in 15.62): the list by day on Body › Sleep, a small player with a slider,
+   picking days to delete, and how long clips are kept (10 days unless you choose otherwise).
+   The recordings are encrypted files on the phone; st.nights[].clips [{t: when, f: file name, s: seconds}] points at them. */
+var CLIPB=50;   // Android app build that can start a clip partway through (older ones only play from the start)
+var CLP={f:null,s:0,at:0,t0:0,on:false,drag:false,n:0,tm:0};
+var CLS={max:7,newest:null,open:new Set(),pick:false,sel:new Set()};
+var clipSkip=()=>(+((typeof NS!=='undefined'&&NS.info)||{}).build||0)>=CLIPB;
+var clipHM=t=>fmtHM(m2hm(new Date(t).getHours()*60+new Date(t).getMinutes()));
+var clipMS=s=>{s=Math.max(0,Math.floor(s+.05));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- dates ----------
+   Up to Android build 49 the phone never cleared the time your alarm last rang, so a night that ended before its alarm
+   (or had none) was saved with an older night's wake-up time, and so on that older day. A real one can't be before the start. */
+function nightFix(n){if(n&&+n.woke&&+n.start&&+n.woke<+n.start){n.woke=0;if(+n.end>=+n.start)n.d=iso(new Date(+n.end));return true}return false}
+function nightFixAll(){let k=0;nights().forEach(n=>{if(nightFix(n))k++});if(k)save();return k}
+
+/* ---------- how long clips are kept ---------- */
+var CLKEEP=[5,10,20,30,60,90,0];   // days; 0 is no limit
+var clipKeep=()=>{const v=st.settings.clipKeep;return v==null||v===''||!(+v>=0)?10:+v};
+var clipFiles=()=>nights().reduce((a,n)=>a+(n.clips||[]).length,0);
+// a clip is old only when both its night and its own recording time are past the limit
+function clipOld(keep){if(!keep)return[];const last=addD(today(),-keep),L=[];nights().forEach(n=>{if(n.d<=last)(n.clips||[]).forEach(c=>{if(!(+c.t)||iso(new Date(+c.t))<=last)L.push(c.f)})});return L}
+function clipDrop(F){const S=new Set(F);if(!S.size)return;if(S.has(CLP.f))clipStop();
+ S.forEach(f=>{try{const p=nat('LSExtras','clipDelete',{f});if(p&&p.catch)p.catch(()=>{})}catch(e){}});
+ nights().forEach(n=>{if((n.clips||[]).some(c=>S.has(c.f)))n.clips=n.clips.filter(c=>!S.has(c.f))});save()}
+// only on the phone that records: a PC showing synced nights must not decide what the phone keeps
+function clipTidy(){if(!nightOK())return 0;nightFixAll();const L=clipOld(clipKeep());clipDrop(L);return L.length}
+function clipKeepHTML(){const k=clipKeep();return`<label class="row" style="gap:8px;align-items:center;justify-content:space-between;flex-wrap:nowrap"><span>Keep clips for</span><select data-clipkeep style="width:auto">${[...new Set([...CLKEEP.slice(0,-1),...(k?[k]:[])])].sort((a,b)=>a-b).concat(0).map(v=>`<option value="${v}" ${v===k?'selected':''}>${v?v+' days':'No limit'}</option>`).join('')}</select></label>`}
+
+/* ---------- player ---------- */
+var clipPos=()=>Math.min(CLP.s,CLP.on?CLP.at+(Date.now()-CLP.t0)/1000:CLP.at);
+function clipRowHTML(c){return`<div class="clipr" data-clip="${esc(c.f)}" data-s="${+c.s||12}"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap"><span style="flex:1">${esc(clipHM(c.t))} · ${c.s} s</span><button type="button" class="chip" data-clipb="play">${clipLabel(c.f)}</button><button type="button" class="chip" data-clipb="del" aria-label="Delete clip">✕</button></div>${CLP.f===c.f?clipBarHTML():''}</div>`}
+var clipLabel=f=>CLP.f===f&&CLP.on?(clipSkip()?'⏸ Pause':'Stop'):'▶ Play';
+var clipBarHTML=()=>`<div class="clipbar"><input type="range" min="0" max="${CLP.s}" step="0.1" value="${clipPos()}" aria-label="Place in the clip" ${clipSkip()?'':'disabled'}><span class="lab">${clipMS(clipPos())} / ${clipMS(CLP.s)}</span></div>`;
+function clipPaint(){document.querySelectorAll('.clipr').forEach(r=>{const me=r.dataset.clip===CLP.f,b=r.querySelector('[data-clipb=play]');let bar=r.querySelector('.clipbar');
+  const l=clipLabel(r.dataset.clip);if(b&&b.dataset.l!==l){b.dataset.l=l;b.textContent=typeof t==='function'?t(l):l}
+  if(!me){if(bar)bar.remove();return}
+  if(!bar){r.insertAdjacentHTML('beforeend',clipBarHTML());bar=r.querySelector('.clipbar')}
+  const i=bar.querySelector('input'),p=CLP.drag?+i.value:clipPos();if(!CLP.drag)i.value=p;i.style.setProperty('--p',(CLP.s?p/CLP.s*100:0)+'%');bar.querySelector('.lab').textContent=clipMS(p)+' / '+clipMS(CLP.s)})}
+function clipTick(){clearInterval(CLP.tm);CLP.tm=setInterval(()=>{if(!CLP.on)return clearInterval(CLP.tm);if(clipPos()>=CLP.s&&!CLP.drag){clearInterval(CLP.tm);CLP.on=false;CLP.at=0}clipPaint()},100)}
+async function clipGo(f,s,at){const n=++CLP.n;if(at>=s-.1)at=0;CLP.f=f;CLP.s=s;CLP.at=at;CLP.on=false;
+ try{await nat('LSExtras','clipPlay',{f,at:Math.round(at*1000)})}catch(x){if(n===CLP.n){clipStop();toast('That clip is gone')}return}
+ if(n!==CLP.n)return;   // another tap came first; the phone runs these in order
+ CLP.t0=Date.now();CLP.on=true;clipPaint();clipTick()}
+var clipHush=()=>{try{const p=nat('LSExtras','clipStop',{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+function clipPause(){CLP.at=clipPos();CLP.on=false;CLP.n++;clearInterval(CLP.tm);clipHush();clipPaint()}
+function clipStop(){if(!CLP.f)return;CLP.n++;CLP.f=null;CLP.at=0;CLP.on=CLP.drag=false;clearInterval(CLP.tm);clipHush();clipPaint()}
+document.addEventListener('click',e=>{const r=e.target.closest('.clipr'),b=r&&e.target.closest('[data-clipb]');
+ if(CLP.f&&(!r||(b&&r.dataset.clip!==CLP.f)))clipStop();   // tapping anywhere else stops it
+ if(!b)return;const f=r.dataset.clip,s=+r.dataset.s;
+ if(b.dataset.clipb==='play'){if(CLP.f===f&&CLP.on){if(clipSkip())clipPause();else clipStop()}else clipGo(f,s,CLP.f===f&&clipSkip()?CLP.at:0);return}
+ clipDrop([f]);document.querySelectorAll('.clipr').forEach(x=>{if(x.dataset.clip===f)x.remove()});render()},true);
+document.addEventListener('input',e=>{if(!e.target.closest('.clipbar'))return;CLP.drag=true;clipPaint()},true);
+document.addEventListener('change',e=>{if(!e.target.closest('.clipbar'))return;const v=+e.target.value;CLP.drag=false;if(CLP.f)clipGo(CLP.f,CLP.s,Math.min(v,CLP.s-.2))},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clipStop()});
+
+/* ---------- the list on Body › Sleep ---------- */
+function clipDays(){const M=new Map();nights().forEach(n=>{if(!(n.clips||[]).length)return;if(!M.has(n.d))M.set(n.d,[]);M.get(n.d).push(...n.clips)});
+ return[...M].sort((a,b)=>a[0]<b[0]?1:-1).map(([d,c])=>({d,c:c.sort((a,b)=>a.t-b.t)}))}
+function clipListHTML(){if(!nightOK())return'';const L=clipDays(),k=L.reduce((a,x)=>a+x.c.length,0);
+ if(L[0]&&L[0].d!==CLS.newest){CLS.newest=L[0].d;CLS.open.add(L[0].d)}if(!L.length)CLS.pick=false;
+ const picked=L.filter(x=>CLS.sel.has(x.d)),pk=picked.reduce((a,x)=>a+x.c.length,0);
+ return`<div class="card" id="snoreclips"><div class="ex-top"><h3>🔊 Snoring clips</h3>${k?`<span class="lab">Clips: ${k}</span>`:''}</div>
+ <p class="lab" style="margin:2px 0 4px">${k?'Kept only on this phone, and locked so only Littlespring can play them.':'No clips yet. Turn on “Record snoring clips” below before you start night mode.'}</p>
+ ${k&&!clipSkip()?'<p class="lab" style="margin:2px 0 4px">To skip around in a clip, update the Android app: Me › About › Check for updates.</p>':''}
+ ${clipKeepHTML()}
+ ${!k?'':CLS.pick?`<div class="row" style="gap:8px;margin:8px 0"><button type="button" class="chip" data-clipd="all">${picked.length===L.length?'Select none':'Select all'}</button><button type="button" class="chip" data-clipd="cancel">Cancel</button><button type="button" class="pri" data-clipd="del" ${pk?'':'disabled'}>Delete (${pk})</button></div>`
+  :`<div class="row" style="margin:8px 0"><button type="button" class="chip" data-clipd="pick">Select days to delete</button></div>`}
+ ${CLS.pick?L.map(x=>`<label class="row clipday" style="gap:10px;flex-wrap:nowrap;align-items:center"><input type="checkbox" data-clipsel="${x.d}" ${CLS.sel.has(x.d)?'checked':''} style="width:22px;min-height:22px"><span><b>${esc(fmtD(x.d))}</b> <span class="lab">Clips: ${x.c.length}</span></span></label>`).join('')
+  :L.slice(0,CLS.max).map(x=>`<details data-clipn="${x.d}" ${CLS.open.has(x.d)?'open':''} class="clipday"><summary><b>${esc(fmtD(x.d))}</b> <span class="lab">Clips: ${x.c.length}</span></summary>${x.c.map(clipRowHTML).join('')}</details>`).join('')}
+ ${!CLS.pick&&L.length>CLS.max?`<button type="button" class="ghost wide" data-clipd="more">Show more (${L.length-CLS.max} left)</button>`:''}</div>`}
+document.addEventListener('toggle',e=>{const d=e.target,k=d.dataset&&d.dataset.clipn;if(!k)return;if(d.open)CLS.open.add(k);else CLS.open.delete(k)},true);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-clipd]');if(!b)return;const a=b.dataset.clipd;
+ if(a==='more')CLS.max+=14;
+ if(a==='pick'){CLS.pick=true;CLS.sel.clear()}
+ if(a==='cancel')CLS.pick=false;
+ if(a==='all'){const D=clipDays().map(x=>x.d);if(D.every(d=>CLS.sel.has(d)))CLS.sel.clear();else D.forEach(d=>CLS.sel.add(d))}
+ if(a==='del'){const F=clipDays().filter(x=>CLS.sel.has(x.d)).flatMap(x=>x.c.map(c=>c.f));if(!F.length||!await ask(BA_T('Delete the clips you picked ({x})? You can’t undo this.',F.length)))return;clipDrop(F);CLS.pick=false;CLS.sel.clear();toast('Clips deleted')}
+ render()});
+document.addEventListener('change',async e=>{const c=e.target.closest('[data-clipsel]');
+ if(c){if(c.checked)CLS.sel.add(c.dataset.clipsel);else CLS.sel.delete(c.dataset.clipsel);render();return}
+ const s=e.target.closest('[data-clipkeep]');if(!s)return;const v=+s.value,F=clipOld(v);
+ if(F.length&&!await ask(BA_T('This deletes your older clips now ({x}). You can’t undo this.',F.length))){render();return}
+ st.settings.clipKeep=v;save();clipDrop(F);render()});
+// Me › Your data and privacy: the same setting, with the rest of what's stored
+function clipPrivHTML(){return nightOK()?`<div class="privrow"><span class="pe" aria-hidden="true">🔊</span><span class="pt"><b>Snoring clips</b><span class="lab">Older clips are deleted from this phone by themselves.</span>${clipKeepHTML()}</span></div>`:''}
 
 ;
 
@@ -13792,6 +13871,7 @@ function nsReport(id){const n=nights().find(x=>x.id===id);if(!n)return;nsRepId=i
  <h2 style="margin:8px 0 2px">Good morning! Here’s your night</h2><p class="lab" style="margin:0 0 8px">${esc(fmtD(n.d))}</p>
  ${L.map(([i,a,b])=>`<div class="nsrep-row"><span aria-hidden="true">${i}</span><span><b>${a}</b><span class="lab">${esc(b)}</span></span></div>`).join('')}
  ${M.length?`<div class="lab" style="margin-top:8px">Movement through the night</div><svg viewBox="0 0 ${M.length*6} 40" preserveAspectRatio="none" role="img" aria-label="Movement through the night" style="width:100%;height:56px">${M.map((v,i)=>`<rect x="${i*6}" y="${40-Math.max(1,v/mx*38)}" width="5" height="${Math.max(1,v/mx*38)}" rx="1.5" fill="#8b5cf6" opacity=".75"/>`).join('')}</svg>`:''}
+ ${(n.clips||[]).length?`<div style="margin-top:10px"><b>🔊 Snoring clips</b></div>${n.clips.slice(0,3).map(clipRowHTML).join('')}${n.clips.length>3?`<details class="clipday"><summary>Show all ${n.clips.length}</summary>${n.clips.slice(3).map(clipRowHTML).join('')}</details>`:''}`:''}
  ${sl&&typeof SLE!=='undefined'?`<div class="lab" style="margin-top:8px">How’s your energy this morning?</div><div class="row" style="gap:6px;margin-top:4px;flex-wrap:nowrap">${SLE.map(([v,e,l])=>`<button class="chip" data-ns="rq" data-id="${esc(sl.id)}" data-v="${v}" aria-pressed="${+sl.q===v}" aria-label="${esc(l)}">${e}</button>`).join('')}</div>`:''}
  <button class="pri wide" data-ns="repclose" style="margin-top:12px">Start my day</button><button class="ghost wide" data-ns="repsleep" style="margin-top:6px">See it in Sleep</button></div>`}
 {const _s=nightSave;nightSave=function(n){const had=nights().length;const r=_s.apply(this,arguments);try{if(nights().length>had){const x=nights().slice(-1)[0];setTimeout(()=>nsReport(x.id),400)}}catch(e){}return r}}

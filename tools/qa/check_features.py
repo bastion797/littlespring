@@ -3673,26 +3673,77 @@ BED_MOCK = """window.__bc=[];window.__bn={on:false};window.__lh=[];window.Capaci
 
 
 def snoring_clips(R, browser, base):
-    """15.60: Sebastian couldn't find his snoring clips; only the newest night's were shown, and only until the next day."""
-    R.sec('Snoring clips listed by night (simulated phone)')
+    """15.60/15.62: Sebastian's snoring clips. Nights were all dated Dec 14 (a stale wake-up time from the phone); he asked for
+    a player to skip through, deleting several days, 10 days kept unless he picks more, and clips in the morning report."""
+    R.sec('Snoring clips by day, player, and how long they stay (simulated phone)')
     ctx, pg, errs = open_app(browser, 'phone', base, init=BED_MOCK)
     ev = pg.evaluate
     pg.wait_for_timeout(2500)
-    ev("""NS.info=NS.info||{};NS.info.build=99;st.nights=[];bodyMode='sleep';go('body')"""); pg.wait_for_timeout(500)
+    dels = "__bc.filter(c=>c[1]==='clipDelete').length"
+    ev("""NS.info=NS.info||{};NS.info.build=99;st.nights=[];delete st.settings.clipKeep;bodyMode='sleep';go('body')"""); pg.wait_for_timeout(500)
     R.check('with no clips, the card says how to record some', ev("/No clips yet/.test((document.getElementById('snoreclips')||{}).textContent||'')"))
-    ev("""(()=>{const mk=(ago,k)=>{const e=new Date();e.setDate(e.getDate()-ago);e.setHours(7,0,0,0);const E=+e;return{id:'qn'+ago,d:iso(e),start:E-8*36e5,end:E,woke:E,alarm:E,move:[1,2],sound:[],snoreMin:k*3,
-      clips:Array.from({length:k},(_,i)=>({t:E-(5-i)*36e5,f:'snore-'+ago+i+'.wav',s:12}))}};
-      st.nights=[30,20,12,10,9,8,7,6].map(a=>mk(a,1)).concat([mk(5,0),mk(3,2)]);render()})()"""); pg.wait_for_timeout(500)
-    R.check('clips from nights before yesterday are listed, newest first, seven nights at a time', ev("(()=>{const D=[...document.querySelectorAll('#snoreclips details')];return !document.getElementById('lastnight')&&D.length===7&&D[0].dataset.clipn==='qn3'&&D[0].open&&!D[1].open})()"))
-    pg.evaluate("document.getElementById('snoreclips').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)
+    ev("""window.__day=a=>{const e=new Date();e.setDate(e.getDate()-a);e.setHours(7,0,0,0);return +e};
+      window.__mk=(ago,k,stale)=>{const E=__day(ago);return{id:'qn'+ago,d:iso(new Date(stale||E)),start:E-8*36e5,end:E,woke:stale||0,alarm:E+36e5,move:[1,2],sound:[],snoreMin:k*3,
+        clips:Array.from({length:k},(_,i)=>({t:E-(5-i)*36e5,f:'snore-'+ago+'0'+i+'.wav',s:12}))}};
+      st.nights=[15,12,10,9,6,4,2].map(a=>__mk(a,2,__day(18)))""")
+    ev("st.settings.clipKeep=0;clipTidy();render()"); pg.wait_for_timeout(300)
+    R.check('nights saved with an older wake-up time go back to their own dates', ev("st.nights.every(n=>n.d===iso(new Date(n.end))&&!n.woke)&&new Set([...document.querySelectorAll('#snoreclips details')].map(d=>d.dataset.clipn)).size===7"))
+    R.check('with no limit, nothing is deleted', ev(dels + "===0&&clipFiles()===14"))
+    ev("nightSave({start:__day(0)-8*36e5,end:__day(0),woke:__day(18),clips:[],done:true})"); pg.wait_for_timeout(600)
+    R.check('a new night that comes with an old wake-up time is saved on its own day', ev("st.nights.slice(-1)[0].d===iso(new Date(__day(0)))"))
+    ev("document.getElementById('nightrep')&&document.getElementById('nightrep').remove();st.nights.pop();delete st.settings.clipKeep;clipTidy();render()"); pg.wait_for_timeout(300)
+    R.check('by default only the last 10 days of clips stay, and the nights themselves are kept', ev("st.nights.length===7&&clipDays().map(x=>x.d).join()===[2,4,6,9].map(a=>iso(new Date(__day(a)))).join()&&" + dels + "===6"), ev("clipDays().map(x=>x.d)"))
+    # player
+    ev("st.nights.push(__mk(2,1));st.nights.slice(-1)[0].id='qnb';st.nights.slice(-1)[0].clips[0].f='snore-777.wav';render()"); pg.wait_for_timeout(300)
+    R.check('two recordings on one day share one row', ev("document.querySelectorAll('#snoreclips details').length===4&&document.querySelectorAll('#snoreclips details[open] .clipr').length===3"))
+    clean(pg)
+    row = '#snoreclips .clipr[data-clip="snore-200.wav"]'
+    play = row + ' [data-clipb=play]'
+    ev(f"document.querySelector('{play}').click()"); pg.wait_for_timeout(1300)
+    R.check('playing shows a slider that moves', ev(f"CLP.on&&+document.querySelector('{row} input').value>.5&&/0:0\\d \\/ 0:12/.test(document.querySelector('{row} .clipbar').textContent)"), ev("document.querySelector('.clipbar')&&document.querySelector('.clipbar').outerHTML"))
+    ev(f"document.querySelector('{row}').scrollIntoView({{block:'center'}})"); pg.wait_for_timeout(200)
+    bx = pg.locator(row + ' input').bounding_box()
+    pg.mouse.click(bx['x'] + bx['width'] * .6, bx['y'] + bx['height'] / 2); pg.wait_for_timeout(400)
     pg.screenshot(path=str(OUT / 'snoring-clips.png'))
-    ev("document.querySelector('#snoreclips [data-act=clipmore]').click()"); pg.wait_for_timeout(300)
-    R.check('Show more brings in the oldest nights', ev("document.querySelectorAll('#snoreclips details').length===9&&!document.querySelector('#snoreclips [data-act=clipmore]')"))
-    ev("document.querySelector('#snoreclips [data-clipn=qn30] summary').click()"); pg.wait_for_timeout(200)
-    ev("document.querySelector('#snoreclips [data-clipn=qn30] [data-act=clipplay]').click()"); pg.wait_for_timeout(200)
-    R.check('Play asks the phone for that exact clip', ev("__bc.some(c=>c[1]==='clipPlay'&&c[2].f==='snore-300.wav')"))
-    ev("document.querySelector('#snoreclips [data-clipn=qn3] [data-act=clipdel]').click()"); pg.wait_for_timeout(500)
-    R.check('Delete removes only that clip, and opened nights stay open', ev("__bc.filter(c=>c[1]==='clipDelete').length===1&&st.nights.find(n=>n.id==='qn3').clips.length===1&&document.querySelector('#snoreclips [data-clipn=qn30]').open"))
+    R.check('tapping the slider skips there', ev("(()=>{const c=__bc.filter(c=>c[1]==='clipPlay').pop()[2];return CLP.on&&c.f==='snore-200.wav'&&c.at>6000&&c.at<8500&&clipPos()>6})()"), ev("__bc.filter(c=>c[1]==='clipPlay').pop()"))
+    ev(f"document.querySelector('{play}').click()"); pg.wait_for_timeout(200)
+    p0 = ev("clipPos()"); pg.wait_for_timeout(300)
+    R.check('Pause holds its place', ev("!CLP.on&&!!CLP.f&&__bc.filter(c=>/^clip/.test(c[1])).pop()[1]==='clipStop'") and ev("clipPos()") == p0)
+    ev(f"document.querySelector('{play}').click()"); pg.wait_for_timeout(200)
+    ev("document.querySelector('#snoreclips h3').click()"); pg.wait_for_timeout(200)
+    R.check('tapping anywhere else stops it', ev("!CLP.f&&!document.querySelector('.clipbar')&&__bc.filter(c=>/^clip/.test(c[1])).pop()[1]==='clipStop'"))
+    ev("NS.info.build=49;render()"); ev(f"document.querySelector('{play}').click()"); pg.wait_for_timeout(300)
+    R.check('an older Android app still plays and stops, with a note that skipping needs the update', ev(f"CLP.on&&document.querySelector('{row} input').disabled&&/Stop/.test(document.querySelector('{play}').textContent)&&/update the Android app/.test(document.getElementById('snoreclips').textContent)"))
+    ev("NS.info.build=99;clipStop();render()")
+    n0 = ev(dels)
+    ev("document.querySelector('#snoreclips .clipr[data-clip=\"snore-777.wav\"] [data-clipb=del]').click()"); pg.wait_for_timeout(200)
+    R.check('✕ deletes just that clip', ev(dels) == n0 + 1 and ev("clipFiles()===8"))
+    # several days
+    ev("document.querySelector('[data-clipd=pick]').click()"); pg.wait_for_timeout(200)
+    for i in (1, 2): ev(f"document.querySelectorAll('[data-clipsel]')[{i}].click()"); pg.wait_for_timeout(150)
+    pg.screenshot(path=str(OUT / 'snoring-clips-pick.png'))
+    ev("document.querySelector('[data-clipd=del]').click()"); pg.wait_for_timeout(200)
+    asked = ev("!document.getElementById('modal').hidden&&/\\(4\\)/.test(document.getElementById('mmsg').textContent)&&clipFiles()===8")
+    ev("document.getElementById('mok').click()"); pg.wait_for_timeout(300)
+    R.check('picked days are deleted together, after asking once', asked and ev("clipDays().map(x=>x.d).join()===[2,9].map(a=>iso(new Date(__day(a)))).join()"))
+    # shorter limit asks first
+    setk = "(v=>{const s=document.querySelector('#snoreclips [data-clipkeep]');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))})"
+    ev(setk + "('5')"); pg.wait_for_timeout(200); ev("document.getElementById('mno').click()"); pg.wait_for_timeout(200)
+    kept = ev("clipKeep()===10&&clipFiles()===4&&document.querySelector('#snoreclips [data-clipkeep]').value==='10'")
+    ev(setk + "('5')"); pg.wait_for_timeout(200); ev("document.getElementById('mok').click()"); pg.wait_for_timeout(200)
+    R.check('a shorter limit asks before deleting, and Cancel keeps everything', kept and ev("clipKeep()===5&&clipFiles()===2"))
+    ev(setk + "('0')"); pg.wait_for_timeout(200)
+    R.check('No limit can be picked', ev("clipKeep()===0&&clipFiles()===2"))
+    ev("go('me')"); pg.wait_for_timeout(500)
+    R.check('the limit is in Your data and privacy too', ev("!!document.querySelector('details[data-sec=priv] [data-clipkeep]')"))
+    # morning report
+    ev("go('home');nightSave({...__mk(0,5),id:undefined})"); pg.wait_for_timeout(900)
+    R.check('the morning report lists last night’s clips', ev("document.querySelectorAll('#nightrep .clipr').length===5"))
+    ev("document.querySelector('#nightrep [data-clipb=play]').scrollIntoView({block:'center'});document.querySelector('#nightrep [data-clipb=play]').click()"); pg.wait_for_timeout(500)
+    pg.screenshot(path=str(OUT / 'snoring-clips-report.png'))
+    R.check('and they play right there', ev("CLP.on&&!!document.querySelector('#nightrep .clipbar')"))
+    ev("document.querySelector('#nightrep [data-ns=repsleep]').click()"); pg.wait_for_timeout(500)
+    R.check('leaving the report stops the clip, and Last night shows in Sleep', ev("!CLP.f&&document.querySelectorAll('#lastnight .clipr').length===5"))
     ev("NS.info.build=1;render()"); pg.wait_for_timeout(300)
     R.check('devices that can’t record don’t show the list', ev("!document.getElementById('snoreclips')&&!!document.getElementById('nightcard')"))
     R.check('no errors', not errs, errs[:3])

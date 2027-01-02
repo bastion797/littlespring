@@ -83,7 +83,8 @@ public class NightService extends Service implements SensorEventListener {
         if (acc != null) sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_NORMAL);
         startMic();
         backupAlarm();
-        prefs(this).edit().putBoolean("on", true).putLong("start", started).putLong("alarm", alarmAt).apply();
+        // "woke" belongs to one night: an old one would put this night on the wrong day
+        prefs(this).edit().remove("woke").putBoolean("on", true).putLong("start", started).putLong("alarm", alarmAt).apply();
         return START_STICKY;
     }
 

@@ -93,3 +93,9 @@ Found something? Send a screenshot and one sentence about what you expected. It 
 - [ ] **Swipe it away.** With music playing, swipe Littlespring out of Recents. After a second the music carries on; pause, play and stop still work. Open the app: the music goes on without a double.
 - [ ] **Turn it off.** Me › Settings › Appearance and layout › untick Background play. Leaving the app now stops the music.
 - [ ] **Night mode.** Pick a sleep sound mix, then Start night mode. The lock screen shows the sleep sounds player. Pausing it leaves night mode and the alarm on.
+
+## New in 15.62 (build 50 or later): Snoring clips
+
+- [ ] **Right days.** Body › Sleep › Snoring clips shows each night on its own day, and nothing older than 10 days (unless Keep clips for says otherwise).
+- [ ] **Player.** Play a clip, drag the slider to the middle: the sound jumps there. Pause and play go on from the same place. Tap somewhere else: it stops.
+- [ ] **No alarm.** Use night mode with “Just track the night”, or end it before the alarm. The morning report shows today's date and last night's clips play from it.

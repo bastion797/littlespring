@@ -1786,3 +1786,7 @@ ul.ing.rxa{list-style:none;padding:0;margin:8px 0}.rxa-r{padding:10px 0;border-t
 #rxasheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
 .rxa-f{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:48px}.rxa-f b{font-weight:600;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}.rxa-f .lab{flex:none;white-space:nowrap}
 @media (min-width:1000px){#rxasheet{align-items:center}#rxasheet .box{border-radius:20px}}
+/* snoring clips (js/clips2.js) */
+.clipday{border-top:1px solid var(--line)}.clipday>summary,label.clipday{padding:12px 0;cursor:pointer}
+.clipr{padding:0 0 8px}.clipr .chip{flex:none}
+.clipbar{display:flex;gap:10px;align-items:center}.clipbar input{flex:1;min-width:0;accent-color:var(--acc,#c2410c);opacity:1;min-height:32px}.clipbar .lab{flex:none;font-variant-numeric:tabular-nums}
