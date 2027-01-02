@@ -639,6 +639,22 @@ public class ExtrasPlugin extends Plugin {
     @PluginMethod
     public void clipDelete(PluginCall call) { java.io.File f = clipFile(call); if (f != null && f.exists()) f.delete(); call.resolve(); }
 
+    /** Does a saved clip sound like snoring? For clips recorded before the night service checked by itself. */
+    @PluginMethod
+    public void clipCheck(PluginCall call) {
+        java.io.File f = clipFile(call); if (f == null || !f.exists()) { call.reject("no-clip"); return; }
+        new Thread(() -> {
+            SnoreCheck c = null;
+            try {
+                byte[] b = LsSec.readFile(f); short[] pcm = new short[Math.max(0, (b.length - 44) / 2)];
+                java.nio.ByteBuffer.wrap(b, 44, pcm.length * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(pcm); java.util.Arrays.fill(b, (byte) 0);
+                c = new SnoreCheck(getContext()); float s = c.score(pcm, 0);
+                if (s < 0) { call.reject("no-check"); return; }
+                JSObject r = new JSObject(); r.put("score", (double) s); r.put("snore", SnoreCheck.isSnore(s)); call.resolve(r);
+            } catch (Exception e) { call.reject("check-failed"); } finally { if (c != null) c.close(); }
+        }).start();
+    }
+
     // ---------- your own alarm sound for the smart alarm (kept only on this phone) ----------
     private java.io.File alarmFile() { return new java.io.File(getContext().getFilesDir(), "alarm-sound"); }
     @PluginMethod

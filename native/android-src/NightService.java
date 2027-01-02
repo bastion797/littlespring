@@ -153,7 +153,7 @@ public class NightService extends Service implements SensorEventListener {
             rec = new AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size * 2);
             rec.startRecording();
             recT = new Thread(() -> {
-                short[] buf = new short[rate]; short[] ringBuf = new short[rate * 12]; int rpos = 0; double base = 0; int baseN = 0; long lastClip = 0;
+                short[] buf = new short[rate]; short[] ringBuf = new short[rate * 12]; int rpos = 0; double base = 0; int baseN = 0; long lastClip = 0, lastCheck = 0; boolean snoreLike = false; SnoreCheck check = null;
                 while (running && rec != null) { try {
                     int n = 0; while (n < buf.length && running) { int r = rec.read(buf, n, buf.length - n); if (r <= 0) break; n += r; }
                     if (n <= 0) continue;
@@ -166,10 +166,15 @@ public class NightService extends Service implements SensorEventListener {
                     long now = System.currentTimeMillis();
                     if (db > base + 12) { loudRun++; if (loudRun == 1) { loudHits.add(now); while (!loudHits.isEmpty() && now - loudHits.get(0) > 60000L) loudHits.remove(0); } }
                     else loudRun = 0;
-                    boolean snoring = loudHits.size() >= 6 && loudHits.size() <= 30;
+                    boolean rhythm = loudHits.size() >= 6 && loudHits.size() <= 30 && !ringing;
+                    // the rhythm alone also fits talking, videos and alarms: ask the sound model about the last 12 seconds, at most every 10
+                    if (!rhythm) snoreLike = false;
+                    else if (now - lastCheck >= 10000L) { lastCheck = now; if (check == null) check = new SnoreCheck(this); snoreLike = SnoreCheck.isSnore(check.score(ringBuf, rpos)); }
+                    boolean snoring = rhythm && snoreLike;
                     if (snoring) snoreSec++;
                     if (snoring && snoreOn && now - lastClip > 20 * 60000L && clips.length() < 12) { lastClip = now; saveClip(ringBuf, rpos, rate, now); }
                 } catch (Exception ex) { break; } }
+                if (check != null) check.close();
             });
             recT.start();
         } catch (Exception e) { rec = null; }
@@ -185,7 +190,7 @@ public class NightService extends Service implements SensorEventListener {
             byte[] h = wavHeader(pcm.length, rate), all = new byte[h.length + pcm.length];
             System.arraycopy(h, 0, all, 0, h.length); System.arraycopy(pcm, 0, all, h.length, pcm.length);
             LsSec.writeSealed(f, all); java.util.Arrays.fill(all, (byte) 0); java.util.Arrays.fill(pcm, (byte) 0);
-            clips.put(new JSONObject().put("t", at).put("f", f.getName()).put("s", len / rate));
+            clips.put(new JSONObject().put("t", at).put("f", f.getName()).put("s", len / rate).put("k", 1));   // k 1: checked, sounds like snoring
         } catch (Exception ignored) {}
     }
 

@@ -1351,7 +1351,7 @@ def night_mode(R, browser, base):
       nightSave({start,end:woke,woke,alarm:new Date(d+'T07:00').getTime(),move:[3,1,0.5,0.2,0.1,0.4,2,0.1,0.2,5,1,0.3,0.2,0.1,0.5,3,6,2],sound:[30,31],snoreMin:14,clips:[{t:start+3*36e5,f:'snore-1.wav',s:12}],done:true})})()""")
     R.check('a night from the phone becomes last night’s sleep (11:10 pm to 6:42 am)', ev("(()=>{const s=st.sleep.find(x=>x.d===today());return !!s&&s.bed==='23:10'&&s.wake==='06:42'&&s.src==='night'})()"))
     show(pg, "bodyMode='sleep';go('body')", 500)
-    R.check('Sleep shows Last night: movement, early smart wake-up, snoring minutes and clips to play', ev("(()=>{const c=document.getElementById('lastnight');return !!c&&/18 minutes early/.test(c.textContent)&&/about 14 minutes/.test(c.textContent)&&!!c.querySelector('[data-act=clipplay]')})()"))
+    R.check('Sleep shows Last night: movement, early smart wake-up, snoring minutes and clips to play', ev("(()=>{const c=document.getElementById('lastnight');return !!c&&/18 minutes early/.test(c.textContent)&&/about 14 minutes/.test(c.textContent)&&!!c.querySelector('[data-clipb=play]')})()"))
     pg.evaluate("document.querySelector('#lastnight').scrollIntoView()"); pg.screenshot(path=str(OUT / 'night.png'))
     R.check('the same night isn’t saved twice', ev("(()=>{const n=nights()[0];nightSave({start:n.start,end:n.end,woke:n.woke,move:[],sound:[],snoreMin:0,clips:[]});return nights().length===1})()"))
     R.check('no errors', not errs, errs); ctx.close()
@@ -3736,6 +3736,14 @@ def snoring_clips(R, browser, base):
     R.check('No limit can be picked', ev("clipKeep()===0&&clipFiles()===2"))
     ev("go('me')"); pg.wait_for_timeout(500)
     R.check('the limit is in Your data and privacy too', ev("!!document.querySelector('details[data-sec=priv] [data-clipkeep]')"))
+    # 15.63: talking, videos and alarms aren't snoring
+    ev("""(()=>{const C=window.Capacitor,o=C.nativePromise;C.nativePromise=(p,m,a)=>{if(m==='clipCheck'){__bc.push([p,m,a]);return Promise.resolve({snore:a.f!=='snore-5.wav'})}return o(p,m,a)};
+      const n=__mk(1,2);n.clips[0].f='snore-5.wav';n.clips[1].k=1;st.nights.push(n);bodyMode='sleep';go('body');CLC.tried.clear();return clipSort()})()"""); pg.wait_for_timeout(500)
+    R.check('older clips are checked, and ones that aren’t snoring are marked', ev("clipOther().join()==='snore-5.wav'&&!__bc.some(c=>c[1]==='clipCheck'&&c[2].f===st.nights.slice(-1)[0].clips[1].f)&&[...document.querySelectorAll('.clipr')].filter(r=>/Doesn’t sound like snoring/.test(r.textContent)).every(r=>r.dataset.clip==='snore-5.wav')"))
+    n1 = ev("clipFiles()"); ev("document.querySelector('[data-clipd=other]').click()"); pg.wait_for_timeout(200)
+    still = ev("clipFiles()") == n1
+    ev("document.getElementById('mok').click()"); pg.wait_for_timeout(300)
+    R.check('they’re deleted together only after you say so', still and ev("clipFiles()") == n1 - 1 and ev("!clipOther().length&&!document.querySelector('[data-clipd=other]')"))
     # morning report
     ev("go('home');nightSave({...__mk(0,5),id:undefined})"); pg.wait_for_timeout(900)
     R.check('the morning report lists last night’s clips', ev("document.querySelectorAll('#nightrep .clipr').length===5"))

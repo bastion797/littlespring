@@ -61,6 +61,11 @@ must(/versionCode \d+/.test(g), 'versionCode not found');
 g = g.replace(/versionCode \d+/, 'versionCode ' + parseInt(vc, 10)).replace(/versionName "[^"]*"/, `versionName "${vn.replace(/"/g, '')}"`);
 if (!g.includes('androidx.work:work-runtime')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "androidx.work:work-runtime:2.10.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "androidx.biometric:biometric:1.1.0"\n    implementation "com.google.android.gms:play-services-auth:21.4.0"\n    implementation "androidx.webkit:webkit:$androidxWebkitVersion"');
 if (PLAY && !g.includes('com.android.billingclient:billing')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "com.android.billingclient:billing:9.2.1"');
+// 15.63: the on-phone sound model that tells snoring from talking, videos and alarms (SnoreCheck.java)
+if (!g.includes('com.google.ai.edge.litert')) g = g.replace(/dependencies \{/, 'dependencies {\n    implementation "com.google.ai.edge.litert:litert:1.4.0"').replace(/defaultConfig \{/, 'defaultConfig {\n        ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }');
+must(g.includes('abiFilters'), 'defaultConfig not found');
+const assets = path.join(A, 'src/main/assets'); fs.mkdirSync(assets, { recursive: true });
+for (const f of fs.readdirSync(path.join(__dirname, 'android-assets'))) fs.copyFileSync(path.join(__dirname, 'android-assets', f), path.join(assets, f));
 g = g.replace(/minifyEnabled true/, 'minifyEnabled false');
 fs.writeFileSync(bg, g);
 

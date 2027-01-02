@@ -99,3 +99,4 @@ Found something? Send a screenshot and one sentence about what you expected. It 
 - [ ] **Right days.** Body › Sleep › Snoring clips shows each night on its own day, and nothing older than 10 days (unless Keep clips for says otherwise).
 - [ ] **Player.** Play a clip, drag the slider to the middle: the sound jumps there. Pause and play go on from the same place. Tap somewhere else: it stops.
 - [ ] **No alarm.** Use night mode with “Just track the night”, or end it before the alarm. The morning report shows today's date and last night's clips play from it.
+- [ ] **Only snoring.** Start night mode with Record snoring clips on, play someone talking for a few minutes, then a snoring video for a few minutes (louder than the room). Only the snoring is saved. Older clips marked “Doesn’t sound like snoring” really aren't.
