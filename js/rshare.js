@@ -19,10 +19,10 @@ async function rshUnpack(s){s=String(s||'');const p=s[0],B=atob(s.slice(1).repla
 
 // what is on the screen right now (already in the reader’s language), so the shared copy matches what they see
 function rshPayload(r){const V=document.getElementById('view'),txt=el=>(el.innerText||el.textContent||'').trim();
- const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing li')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
+ const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing .ingn')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
  const sv=recServ??r.serv,sc=sv/r.serv;
- const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
- if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc .rxprep ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
+ const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.filter(i=>!i.out).map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
+ if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom&&!r.adj)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc .rxprep ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
  o.n=o.n.slice(0,120);o.i=o.i.slice(0,60).map(x=>String(x).slice(0,160));o.x=o.x.slice(0,40).map(x=>String(x).slice(0,600));return o}
 
 const rshMakes=n=>t(n===1?'Makes 1 serving':'Makes {n} servings'.replace('{n}',n));
@@ -31,7 +31,7 @@ function rshFacts(o){const P=[];if(o.t)P.push(o.t+' min');if(o.k)P.push(o.k+' kc
 function rshText(o,link){const L=[o.n,rshFacts(o),rshMakes(o.s),'',t('Ingredients'),...o.i.map(x=>'• '+x),...(o.pp&&o.pp.length?['',t('Get it ready'),...o.pp.map(x=>'• '+x)]:[]),'',t('How to make it'),...o.x.map((x,i)=>(i+1)+'. '+x),...(o.sf&&o.sf.length?['',t('Safe inside temperature'),...o.sf.map(x=>'• '+x)]:[])];
  if(link)L.push('',t('Open the recipe:'),link);L.push('',t('Shared from Littlespring'));return L.join('\n')}
 
-async function rshOpen(){const r=recipeById(mealRecipe);if(!r)return;const o=rshPayload(r);
+async function rshOpen(){const r=rxView();if(!r)return;const o=rshPayload(r);
  let link=RSH_SITE+'recipe.html';try{link+='#r='+await rshPack(o)}catch(e){link=''}
  rshCur={r,o,link,text:rshText(o,link)};rshDraw()}
 function rshClose(){rshCur=null;const o=document.getElementById('rshsheet');if(o)o.hidden=true}

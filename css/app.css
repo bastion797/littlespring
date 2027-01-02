@@ -1771,3 +1771,18 @@ ul.prep b{display:block;font-weight:700}ul.prep .ppx{display:block}
 .qlhome .qagrid{margin-top:8px}.qlhome .qagrid button{min-height:84px;gap:2px;font-size:13px;font-weight:600}.qlhome .qli{font-size:24px;line-height:1.25}.qlhome .qagrid .lab{font-size:12px;font-weight:400}
 @media (min-width:1000px){.qlhome .qagrid{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
 html.bigtext2 .qlhome .qagrid{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtext .qlhome .qagrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* calories per ingredient, and changing amounts (15.61) */
+ul.ing li.rck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline}
+.rck-k{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap;text-align:right}
+.rck-b{grid-column:1/-1;height:4px;border-radius:4px;background:var(--page);overflow:hidden;margin:2px 0 4px}.rck-b i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.rck-t{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
+.rxa-ban{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:14px;padding:10px 12px;margin:4px 0 10px}
+ul.ing.rxa{list-style:none;padding:0;margin:8px 0}.rxa-r{padding:10px 0;border-top:1px solid var(--line)}.rxa-r.out{color:var(--mut)}
+.rxa-n{display:flex;justify-content:space-between;align-items:center;gap:10px}.rxa-n b{min-width:0;overflow-wrap:anywhere}
+.rxa-k{all:unset;cursor:pointer;white-space:nowrap;min-height:36px;display:flex;align-items:center;font-variant-numeric:tabular-nums;text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}.rxa-k.q{color:var(--acc);font-weight:600}.rxa-k:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.rxa-a{display:flex;align-items:center;gap:6px;margin-top:4px}.rxa-a select{flex:1;min-width:0;width:auto;margin:0}.rxa-s{flex:none;width:162px;grid-template-columns:44px minmax(0,1fr) 44px}.rxa-s input{padding:0 2px;min-width:0;width:100%}
+.rxa-sumw:not(:empty){position:sticky;top:64px;z-index:2}.rxa-a select{max-width:260px}.rxa-a>.ghost{margin-left:auto}label.f .rxa-add{display:flex;align-items:flex-end;gap:6px;color:inherit}.rxa-add>textarea,.rxa-add>input{flex:1;min-width:0;width:auto;margin:0}.rxa-add>button{flex:none}.rxa-sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}.rxa-big{font-size:22px}.rxa-w{color:var(--warn)}.rxa-h{margin:12px 0 4px}
+#rxasheet{position:fixed;inset:0;height:var(--vvh,100dvh);background:rgba(0,0,0,.45);z-index:36;display:flex;align-items:flex-end;justify-content:center}#rxasheet[hidden]{display:none}
+#rxasheet .box{background:var(--bg);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));max-height:calc(var(--vvh,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;animation:gsup .22s ease-out}
+.rxa-f{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:48px}.rxa-f b{font-weight:600;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}.rxa-f .lab{flex:none;white-space:nowrap}
+@media (min-width:1000px){#rxasheet{align-items:center}#rxasheet .box{border-radius:20px}}

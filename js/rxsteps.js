@@ -12,7 +12,10 @@ const rxtHas=s=>RXT_ONE.test(String(s||''));
 // the translation key: each run of tokens becomes [A], [B]…
 function rxtKey(s){let n=0;return String(s).replace(RXT_RUN,()=>'['+String.fromCharCode(65+n++)+']')}
 // one token as text; en = English names (for sharing, prep and labels)
-function rxtTok(r,tok,sc,en){const m=RXT_ONE.exec(tok);if(!m)return tok;let i=(r.ing||[])[+m[1]];if(!i)return'';
+function rxtTok(r,tok,sc,en){const m=RXT_ONE.exec(tok);if(!m)return tok;let i=(r.ing||[])[+m[1]];
+ // 15.61: left out while changing amounts, or gone from a saved version (those point at r.gone from 900 up)
+ {const g=+m[1]>=900?(r.gone||[])[+m[1]-900]:i&&i.out?i.n:null;if(g)return(!en&&typeof FOODL!=='undefined'&&FOODL?foodName(g):g)+' '+(en?'(left out)':t('(left out)'))}
+ if(!i)return'';
  const loc=!en&&typeof FOODL!=='undefined'&&FOODL;
  if(m[2]==='n')return loc&&typeof foodName==='function'?foodName(i.n):i.n;
  const f=m[3]?(+m[3])/(+m[4]):1,q=i.q!=null&&!/^(?:oil for|to taste|for )/i.test(i.u||'');
@@ -29,7 +32,8 @@ function rxtZh(s,nm){if(!nm||!s.endsWith(nm))return s;const a=s.slice(0,-nm.leng
 // Japanese puts the amount after the food, with 大さじ/小さじ before the number: オリーブオイル大さじ1, 卵8個
 function rxtJa(s,nm){if(!nm||!s.endsWith(nm))return s;let a=s.slice(0,-nm.length).trim();if(!a)return s;
  const m=/^(.+?)\s*(大さじ|小さじ)$/.exec(a);if(m)a=m[2]+m[1].trim();else if(/^[\d¼½¾⅓⅔⅛⅜⅝⅞.\/\s]+$/.test(a))a=a.replace(/\s+/g,'')+'個';return nm+a}
-function rxtRun(r,run,sc,lang){const X=run.match(new RegExp(RXT_ONE.source,'g')),nm=X.map(x=>/n\]$/.test(x));
+function rxtRun(r,run,sc,lang){let X=run.match(new RegExp(RXT_ONE.source,'g'));{const on=X.filter(x=>{const k=+RXT_ONE.exec(x)[1];return k<900&&!((r.ing||[])[k]||{}).out});if(on.length)X=on}
+ const nm=X.map(x=>/n\]$/.test(x));
  // English: a name without its amount reads "the onion"; a run of names only gets one "the"
  let T=X.map((x,j)=>{const v=rxtTok(r,x,sc,lang==='en');return v&&lang==='en'&&nm[j]&&!nm.every(Boolean)?'the '+v:v}).filter(Boolean);
  if(lang==='en'&&nm.every(Boolean)&&T.length)T[0]='the '+T[0];
@@ -41,7 +45,7 @@ function rxtText(r,s,sc,forceEn){s=String(s);if(!rxtHas(s))return s;sc=sc||1;
  if(lang!=='en'){const tr=I18N[rxtKey(s)];if(tr){const runs=s.match(RXT_RUN)||[];return tr.replace(/\[([A-Z])\]/g,(x,c)=>{const run=runs[c.charCodeAt(0)-65];return run?rxtRun(r,run,sc,lang):''})}}
  return s.replace(RXT_RUN,run=>rxtRun(r,run,sc,'en'))}
 // plain English with names only, for the prep list and heat labels to read
-function rxtPlain(r,s){return String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{const i=(r.ing||[])[+k];return i?'the '+i.n:''})}
+function rxtPlain(r,s){return String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{const i=(r.ing||[])[+k];return i&&!i.out?'the '+i.n:''})}
 // the steps card list items
 function rxtItem(r,s,sc){if(!rxtHas(s))return`<span class="stx">${esc(s)}</span>`;return`<span class="stx" data-notr>${esc(rxtText(r,s,sc))}</span>`}
 // every ingredient that has an amount is named in some step (QA and the recipe tasks use this)

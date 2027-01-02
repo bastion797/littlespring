@@ -271,12 +271,12 @@ V0.addEventListener('click',async ev=>{
  if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
  if(a==='mback'){mealRecipe=null;recServ=null;render();return}
  if(a==='rfil'){recFilter=b.dataset.f;render();return}
- if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
- if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
+ if(a==='rsv'){const r=rxView(),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
+ if(a==='radd'){if(rxView()&&rxView().adj)rxaSave();const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
   if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;const U=snap();setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();U('Added to your meal plan');return}
- if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
- if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
- if(a==='rnew'){recEdit={};render();return}
+ if(a==='rlog'){const r=rxView(),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
+ if(a==='rgro'){const r=rxView(),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.filter(i=>!i.out).map(({x,kq,...i})=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
+ if(a==='rnew'){recEdit={};render();scrollTo(0,0);return}
  if(a==='rcancel'){recEdit=null;render();return}
  if(a==='redit'){recEdit=clone(recipeById(mealRecipe));mealRecipe=null;mealMode='recipes';render();return}
  if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
@@ -327,10 +327,8 @@ V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='recq'){recQ=t.valu
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='recall'){recAll=t.checked;$('#reclist').innerHTML=recListHTML(recFiltered(),'mset')}});
 V0.addEventListener('submit',ev=>{const id=ev.target.id;
  if(id==='gf'){ev.preventDefault();const v=($('#gi').value||'').trim();if(!v)return;grocAdd([parseLine(v)],'manual');save();render();setTimeout(()=>$('#gi')?.focus(),0);return}
- if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();if(!name)return;const old=recEdit&&recEdit.id?recEdit:null;
-  const r={id:old?old.id:'my-'+nid(),custom:true,name,meal:$('#rm').value,mins:Math.max(1,Math.round(num($('#rt').value)||20)),serv:Math.max(1,Math.round(num($('#rsv').value)||1)),k:Math.round(num($('#rk').value)||0),p:Math.round(num($('#rp').value)||0),
-   tags:$('#rv').checked?['vegetarian']:[],ing:$('#ri').value.split('\n').map(x=>x.trim()).filter(Boolean).map(parseLine),steps:$('#rs').value.split('\n').map(x=>x.trim()).filter(Boolean)};
-  const U=snap();if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();U(old?'Recipe saved':'Recipe added');return}
+ if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();const old=recEdit&&recEdit.id?recEdit:null;
+  rxfSave(ev,name,old);return}
 });
 
 const FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;

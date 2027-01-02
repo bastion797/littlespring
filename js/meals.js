@@ -10,7 +10,9 @@ const NUTR=window.THRIVE_NUTR||{},LOWC=25,LOWS=10,DAIRY_RE=/\b(milk|yogurt|chees
 const isDairyIng=n=>DAIRY_RE.test(n)&&!NOND_RE.test(n);
 const PRICES=window.THRIVE_PRICES||[];
 function priceOf(n){n=String(n).toLowerCase();let b=null;for(const e of PRICES)if(n.includes(e[0])&&(!b||e[0].length>b[0].length))b=e;return b}
-function ingCost(i,raw){const e=priceOf(i.n);if(!e)return 0;const adj=raw?1:(((st.settings.priceAdj||{})[e[0]])||1);const [,pr,un,o={}]=e,q=i.q==null?1:i.q,u=String(i.u||'').toLowerCase().split(/[ (]/)[0].replace(/s$/,'');
+// grams and ml priced as ounces and cups
+const costU=(q,u)=>u==='g'?[q/28.35,'oz']:u==='kg'?[q*2.2,'lb']:u==='ml'?[q/236.6,'cup']:u==='l'?[q*4.23,'cup']:[q,u];
+function ingCost(i,raw){const e=priceOf(i.n);if(!e)return 0;const adj=raw?1:(((st.settings.priceAdj||{})[e[0]])||1);const [,pr,un,o={}]=e,q0=i.q==null?1:i.q,[q,u]=costU(q0,String(i.u||'').toLowerCase().split(/[ (]/)[0].replace(/s$/,''));
  const T={lb:{lb:1,oz:1/16,g:1/454,kg:2.2,cup:o.c||.3,tbsp:(o.c||.3)/16,'':o.w||.5,head:o.w||1.5,block:.875,can:.9,bag:.875,slice:.06},
   ea:{'':1,clove:1,head:1,stalk:1,slice:1,squeeze:.25,leave:.1,scoop:1,cup:1/(o.n||1),lb:3,oz:.2,tbsp:1/(16*(o.n||1)),tsp:1/(48*(o.n||1)),bunch:1,wedge:.25},
   can:{can:1,jar:1,bag:1,block:1,cup:1/1.75,tbsp:1/28,oz:1/15,'':1},cup:{cup:1,tbsp:1/16,tsp:1/48,oz:1/8,lb:2,scoop:.33,'':.25},
@@ -22,19 +24,19 @@ function recCost(r,skipP){const sig=JSON.stringify(st.settings.priceAdj||{})+'|'
 const money=v=>'$'+(v>=100?Math.round(v):v.toFixed(2));
 const FRESH=['Produce','Meat & fish','Dairy & eggs','Frozen','Grains & bread'];
 const ingKey=i=>FRESH.includes(i.sec)?String(i.n).toLowerCase().replace(/\(.*?\)/g,'').replace(/\b(chopped|shredded|crumbled|grated|sliced|diced|fresh|large|medium|small|ripe|baby|boneless|skinless|plain|nonfat|low-fat|light|whole-wheat|cooked|raw|peeled|precooked|mini)\b/g,'').replace(/[^a-z% ]/g,' ').replace(/\s+/g,' ').trim().replace(/(es|s)$/,''):null;
-function nutr(r){['mins','k','p'].forEach(k=>{r[k]=+r[k]||0});r.serv=+r.serv||1;if(!Array.isArray(r.ing))r.ing=[];if(!Array.isArray(r.steps))r.steps=[];r.keys=[...new Set(r.ing.map(ingKey).filter(Boolean))];const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=N&&N[2]!=null?N[2]:r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;r.fx=!!(N&&N[2]!=null);r.fb=N&&N[3]!=null?N[3]:(r.fb??null);r.na=N&&N[4]!=null?N[4]:(r.na??null);return r}
+function nutr(r){['mins','k','p'].forEach(k=>{r[k]=+r[k]||0});r.serv=+r.serv||1;if(!Array.isArray(r.ing))r.ing=[];if(!Array.isArray(r.steps))r.steps=[];r.keys=[...new Set(r.ing.map(ingKey).filter(Boolean))];const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=r.auto&&r.f!=null?r.f:N&&N[2]!=null?N[2]:r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;r.fx=!!(r.auto||N&&N[2]!=null);r.fb=N&&N[3]!=null?N[3]:(r.fb??null);r.na=N&&N[4]!=null?N[4]:(r.na??null);return r}
 const RECIPES=[],rxRow=([id,name,meal,tags,serv,mins,k,p,ing,steps])=>nutr({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')});
 RX.forEach(x=>RECIPES.push(rxRow(x)));
 /* faster start: the big recipe file (data/recipes2.js) loads right after the app appears, or sooner when something needs it */
 let recipesFull=false,recipesP=null;
 function loadAllRecipes(){if(recipesP)return recipesP;const had=new Set(RECIPES.map(r=>r.id));
- const add=()=>{(window.THRIVE_RX||[]).forEach(x=>{if(!had.has(x[0])){had.add(x[0]);RECIPES.push(rxRow(x))}});recipesFull=true};
+ const add=()=>{(window.THRIVE_RX||[]).forEach(x=>{if(!had.has(x[0])){had.add(x[0]);RECIPES.push(rcApply(rxRow(x)))}});recipesFull=true};
  if(window.THRIVE_RX&&window.THRIVE_RX.some(x=>/^g-/.test(x[0]))){add();return recipesP=Promise.resolve(true)}
  recipesP=new Promise(ok=>{const sc=document.createElement('script');sc.src='data/recipes2.js';sc.onload=()=>{add();ok(true)};sc.onerror=()=>{recipesP=null;ok(false)};document.head.appendChild(sc)});return recipesP}
 const allRecipes=()=>[...RECIPES,...st.recipes.map(r=>r.dairy===undefined?nutr(r):r)];
 const recipeById=id=>allRecipes().find(r=>r.id===id);
 // 15.10: a photo of the finished dish (img/rx, see data/rxpics.js); recipes that only swap the protein share one
-const rxPhoto=r=>{const k=r&&!r.custom&&(window.RX_PICS||{})[r.id];return k?'img/rx/'+k+'.webp':null};
+const rxPhoto=r=>{const k=r&&(!r.custom||r.from)&&(window.RX_PICS||{})[r.from||r.id];return k?'img/rx/'+k+'.webp':null};
 function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
  const fr=[[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾']];for(const [v,s] of fr)if(Math.abs(f-v)<.06)return (w||'')+s;return String(Math.round(q*10)/10)}
 function ingTxt(i,sc){const q=i.q!=null?i.q*sc:null;let u=i.u||'';const b=u.split(' ')[0];if(q!=null&&q>1&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=i.n;if(q!=null&&q>1&&!u&&!/(s|i|sh|ch|x)$/i.test(n)&&!/[()]/.test(n))n+=/o$/i.test(n)?'es':'s';return [q!=null?fmtQ(q):'',u,n].filter(Boolean).join(' ')}
@@ -160,15 +162,15 @@ function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin
  <div class="lab" style="text-align:right;font-size:12px">% Daily Value</div>
  ${row('Total fat',r.f!=null?(r.fx?r.f:'~'+r.f):null,' g',r.f!=null?78:0,1)}${row('Net carbs',r.c,' g',0,1)}${row('Dietary fiber',r.fb,' g',28,0,1)}${row('Total sugars',r.sg,' g',0,0,1)}${row('Protein',r.p,' g',50,1)}${row('Sodium',r.na,' mg',2300,1)}
  <p class="lab" style="margin:6px 0 0;font-size:12px">Estimates from typical ingredients. % Daily Value is based on a 2,000-calorie diet.</p></div>`}
-function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
+function vRecipe(){const r=rxView();if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
  ${cdRecipeHTML(r)}<div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
  ${rsec('nut','Nutrition facts',nutFacts(r),`${esc(r.k)} kcal · ${esc(r.p)} g protein`,'')}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
- ${rsec('ing','Ingredients',`<div class="stp" style="width:190px;margin:4px 0 8px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div>
-  <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}`)}
+ ${rsec('ing','Ingredients',rxAdj&&rxAdj.open&&r.adj?rxaPanel(r):`${rxaBanner(r)}<div class="stp" style="width:190px;margin:4px 0 8px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div>
+  ${rckChips(sv)}<ul class="ing">${r.ing.map((i,k)=>{if(i.out)return'';const x=esc(ucLine(i,sc));return `<li class="rck"><span class="ingn">${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</span>${rckHTML(r,i,sv)}</li>`}).join('')}</ul>${rckTotal(r,sv)}<button class="wide" data-act="rxaopen" style="margin-top:10px">Change amounts</button>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}`)}
  ${rxShopHTML(r)}${prepHTML(r)}${rsec('steps','How to make it',`${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}${rxtItem(r,x,sc)}</li>`).join('')}</ol>`)}
  ${rsec('plan','Plan it',`<div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
@@ -176,17 +178,17 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  <div class="row" style="margin-top:8px;gap:6px"><button data-act="rlog">Log 1 serving eaten today</button><button data-act="rgro">🛒 Add ${fmtQ(sv)} serving${sv===1?'':'s'} to grocery list</button></div>
  ${r.custom?'<div class="row" style="margin-top:8px"><button class="ghost" data-act="redit">Edit recipe</button><button class="ghost del" data-act="rdel">Delete recipe</button></div>':''}`)}
  <p class="lab">Nutrition is an estimate. Brands and portions vary.</p>`}
-function vRecForm(){const r=recEdit||{};
+function vRecForm(){const r=recEdit=recEdit||{};
  $('#mealc').innerHTML=`<button class="ghost" data-act="rcancel" style="padding:0 4px">‹ Cancel</button>
  ${r.id?'':rlinkHTML()}
  <form id="rf" class="card"><h3>${r.id?'Edit recipe':'New recipe'}</h3>
- <label class="f"><span>Name</span><input id="rn" required value="${esc(r.name||'')}"></label>
+ <label class="f"><span>Name</span><input id="rn" placeholder="${esc(rxfName())}" value="${esc(r.name||'')}"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Meal</span><select id="rm">${MEALS.map(([s,l])=>`<option value="${s}" ${s===(r.meal||'d')?'selected':''}>${l}</option>`).join('')}</select></label><label class="f" style="margin:0"><span>Minutes</span><input id="rt" inputmode="numeric" value="${esc(r.mins??20)}"></label></div>
- <div class="g3" style="margin-top:10px"><label class="f" style="margin:0"><span>Servings</span><input id="rsv" inputmode="numeric" value="${esc(r.serv??2)}"></label><label class="f" style="margin:0"><span>kcal / serving</span><input id="rk" inputmode="numeric" value="${esc(r.k??'')}"></label><label class="f" style="margin:0"><span>Protein g</span><input id="rp" inputmode="numeric" value="${esc(r.p??'')}"></label></div>
- <label class="f"><span>Ingredients, one per line (e.g. “1.5 lb chicken breast”)</span><textarea id="ri" rows="6">${esc((r.ing||[]).map(i=>ingTxt(i,1)).join('\n'))}</textarea></label>
- <label class="f"><span>Steps, one per line</span><textarea id="rs" rows="5">${esc((r.steps||[]).join('\n'))}</textarea></label>
+ <h4 class="rxa-h">What went in</h4><div id="rxed">${rxaEditor(rxfDraft())}</div>
+ <details class="rsec" ${r.id&&!r.auto&&r.k?'open':''}><summary><b>Type the calories myself</b></summary><div class="grid" style="margin:4px 0 10px"><label class="f" style="margin:0"><span>kcal / serving</span><input id="rk" inputmode="numeric" value="${esc(r.id&&!r.auto&&r.k?r.k:'')}"></label><label class="f" style="margin:0"><span>Protein g</span><input id="rp" inputmode="numeric" value="${esc(r.id&&!r.auto&&r.k?r.p:'')}"></label></div><p class="lab" style="margin:0 0 10px">Leave these blank and the ingredients above are added up for you.</p></details>
+ <label class="f"><span>Steps, one per line</span><textarea id="rs" rows="5">${esc(rxfSteps().join('\n'))}</textarea></label>
  <label class="row" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="rv" ${(r.tags||[]).includes('vegetarian')?'checked':''} style="width:22px;min-height:22px"> Vegetarian</label>
- <button class="pri wide">Save recipe</button><p class="lab" style="margin:8px 0 0">Don’t know the calories? Leave them blank, or estimate with a nutrition app.</p></form>`}
+ <button class="pri wide">Save recipe</button><button class="wide" name="log" value="1" style="margin-top:8px">Save and log 1 serving</button></form>`}
 const WHOLE=['','head','can','clove','slice','stalk','jar','block','bunch','bag'];
 function grocAdd(items,src){let n=0;items.map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).forEach(it=>{const gk=n=>n.toLowerCase().trim().replace(/(es|s)$/,''),key=gk(it.n),u=(it.u||'').toLowerCase();
  const ex=st.grocery.find(g=>!g.done&&gk(g.n)===key&&(g.u||'').toLowerCase()===u);

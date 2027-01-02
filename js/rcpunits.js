@@ -61,7 +61,7 @@ const UCD=[
  [/blueberries/,148],[/strawberries/,152],[/raspberries|blackberries/,123],[/cherries/,155],[/berries/,145],[/mango/,165],[/pineapple/,165],[/peach/,154],[/grapes/,151],[/apple/,125],[/banana/,150],
  [/baby spinach|spinach/,30],[/kale/,21],[/arugula/,20],[/mixed greens|spring mix|salad greens/,36],[/romaine|lettuce/,47],[/cabbage|coleslaw|slaw/,70],[/bok choy/,70],[/bean sprouts/,104],
  [/broccoli/,71],[/cauliflower/,107],[/cherry tomatoes|grape tomatoes/,149],[/sun-dried tomatoes/,55],[/tomato/,180],[/corn/,145],[/green beans/,110],[/snap peas|snow peas/,63],[/peas and carrots|mixed vegetables|stir-fry vegetables|stir fry vegetables/,135],[/peas/,145],
- [/mushroom/,70],[/asparagus/,134],[/edamame in pods|in pods/,75],[/edamame/,155],[/brussels sprouts/,88],[/butternut squash|squash|pumpkin/,140],[/sweet potato/,133],[/potato/,150],
+ [/mushroom/,70],[/asparagus/,134],[/edamame in pods|in pods/,118],[/edamame/,155],[/brussels sprouts/,88],[/butternut squash|squash|pumpkin/,140],[/sweet potato/,133],[/potato/,150],
  [/shredded carrots?|grated carrots?/,110],[/carrot/,128],[/celery/,101],[/onion/,160],[/bell pepper|peppers/,149],[/zucchini/,124],[/cucumber/,119],[/jalape/,90],[/kimchi|sauerkraut/,150],[/pickles/,150],[/olives|capers/,135],
  [/black beans|chickpeas|garbanzo|kidney beans|white beans|pinto beans|cannellini|beans/,172],[/tofu/,248],[/tempeh/,166],
  [/shrimp|prawns/,150,0,1],[/ground (beef|turkey|chicken|pork|lamb)|lean ground|sausage/,225,0,1],[/cooked chicken|shredded chicken|rotisserie/,140,0,1],[/chicken|turkey/,140,0,1],
@@ -118,7 +118,7 @@ function ucModeHTML(){const m=ucMode(),B=(v,l)=>`<button class="chip" data-act="
 
 /* the sheet that opens when you tap an amount */
 let ucCur=null;
-function ucOpen(k){const r=recipeById(mealRecipe);if(!r||!r.ing[k])return;const i=r.ing[k],sv=recServ??r.serv,sc=sv/r.serv;ucCur={i,q:i.q*sc,line:ingTxt(i,sc)};ucDraw()}
+function ucOpen(k){const r=rxView();if(!r||!r.ing[k])return;const i=r.ing[k],sv=recServ??r.serv,sc=sv/r.serv;ucCur={i,q:i.q*sc,line:ingTxt(i,sc)};ucDraw()}
 function ucClose(){ucCur=null;const o=document.getElementById('ucsheet');if(o)o.hidden=true}
 function ucDraw(){let o=document.getElementById('ucsheet');if(!o){o=document.createElement('div');o.id='ucsheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','ucT');document.body.appendChild(o)}
  const c=ucCur;if(!c)return;const A=ucAll(c.q,c.i.u,c.i.n);if(!A)return;let nm=typeof foodName==='function'?foodName(c.i.n):c.i.n;if((typeof I18L==='undefined'||I18L!=='de')&&/^\p{Lu}\p{Ll}/u.test(nm))nm=nm.charAt(0).toLowerCase()+nm.slice(1); // “Las tazas de camarón”, not “de Camarón” (German keeps its capital nouns)

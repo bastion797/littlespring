@@ -100,6 +100,7 @@ STEPS = [
     ('Cook days', 'check_features', 'cook_days', ()),
     ('Share recipes, heat and times', 'check_features', 'recipe_share_cook', ()),
     ('Change recipe units', 'check_features', 'recipe_units', ()),
+    ('Recipe amounts and calories', 'check_features', 'recipe_amounts', ()),
     ('Recipe prep (Get it ready)', 'check_features', 'recipe_prep', ()),
     ('Fresh, frozen or canned, and swaps', 'check_features', 'recipe_shop', ()),
     ('Explicit recipe steps', 'check_features', 'recipe_steps', ()),

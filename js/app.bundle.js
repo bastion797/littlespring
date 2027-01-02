@@ -545,6 +545,7 @@ function vFood(){const d=foodDay||today(),F=st.food.filter(f=>f.d===d),k=F.reduc
  <div class="card"><h3 style="margin-bottom:8px">Add food</h3>${mealChips('data-act')}<button class="pri wide" data-act="voicefood" style="margin:0 0 10px"><img class="mici" src="img/emo/mic.webp" alt="" aria-hidden="true"> Say what you ate</button>
  <div class="row" style="flex-wrap:nowrap"><input id="fdq" type="search" placeholder="Or search ${FOODS.length.toLocaleString()} foods" style="flex:1" aria-label="Search the food list" autocomplete="off"></div>
  <div id="fdres"></div>
+ <button class="wide" data-act="rxacook" style="margin-top:10px">🍳 Add up something you cooked</button>
  ${recent.length?`<div class="lab" style="margin-top:12px">Tap to add again</div><div class="scrollx" style="margin-top:6px">${recent.map((r,i)=>`<button type="button" class="chip" data-act="refood" data-i="${i}">${esc(r.n)} · ${esc(r.k||0)}</button>`).join('')}</div>`:''}
  ${outHTML()}
  <details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b style="font-weight:600">Scan a barcode or enter your own</b><span class="mut">▾</span></summary>
@@ -1043,7 +1044,9 @@ var NUTR=window.THRIVE_NUTR||{},LOWC=25,LOWS=10,DAIRY_RE=/\b(milk|yogurt|cheese|
 var isDairyIng=n=>DAIRY_RE.test(n)&&!NOND_RE.test(n);
 var PRICES=window.THRIVE_PRICES||[];
 function priceOf(n){n=String(n).toLowerCase();let b=null;for(const e of PRICES)if(n.includes(e[0])&&(!b||e[0].length>b[0].length))b=e;return b}
-function ingCost(i,raw){const e=priceOf(i.n);if(!e)return 0;const adj=raw?1:(((st.settings.priceAdj||{})[e[0]])||1);const [,pr,un,o={}]=e,q=i.q==null?1:i.q,u=String(i.u||'').toLowerCase().split(/[ (]/)[0].replace(/s$/,'');
+// grams and ml priced as ounces and cups
+var costU=(q,u)=>u==='g'?[q/28.35,'oz']:u==='kg'?[q*2.2,'lb']:u==='ml'?[q/236.6,'cup']:u==='l'?[q*4.23,'cup']:[q,u];
+function ingCost(i,raw){const e=priceOf(i.n);if(!e)return 0;const adj=raw?1:(((st.settings.priceAdj||{})[e[0]])||1);const [,pr,un,o={}]=e,q0=i.q==null?1:i.q,[q,u]=costU(q0,String(i.u||'').toLowerCase().split(/[ (]/)[0].replace(/s$/,''));
  const T={lb:{lb:1,oz:1/16,g:1/454,kg:2.2,cup:o.c||.3,tbsp:(o.c||.3)/16,'':o.w||.5,head:o.w||1.5,block:.875,can:.9,bag:.875,slice:.06},
   ea:{'':1,clove:1,head:1,stalk:1,slice:1,squeeze:.25,leave:.1,scoop:1,cup:1/(o.n||1),lb:3,oz:.2,tbsp:1/(16*(o.n||1)),tsp:1/(48*(o.n||1)),bunch:1,wedge:.25},
   can:{can:1,jar:1,bag:1,block:1,cup:1/1.75,tbsp:1/28,oz:1/15,'':1},cup:{cup:1,tbsp:1/16,tsp:1/48,oz:1/8,lb:2,scoop:.33,'':.25},
@@ -1055,19 +1058,19 @@ function recCost(r,skipP){const sig=JSON.stringify(st.settings.priceAdj||{})+'|'
 var money=v=>'$'+(v>=100?Math.round(v):v.toFixed(2));
 var FRESH=['Produce','Meat & fish','Dairy & eggs','Frozen','Grains & bread'];
 var ingKey=i=>FRESH.includes(i.sec)?String(i.n).toLowerCase().replace(/\(.*?\)/g,'').replace(/\b(chopped|shredded|crumbled|grated|sliced|diced|fresh|large|medium|small|ripe|baby|boneless|skinless|plain|nonfat|low-fat|light|whole-wheat|cooked|raw|peeled|precooked|mini)\b/g,'').replace(/[^a-z% ]/g,' ').replace(/\s+/g,' ').trim().replace(/(es|s)$/,''):null;
-function nutr(r){['mins','k','p'].forEach(k=>{r[k]=+r[k]||0});r.serv=+r.serv||1;if(!Array.isArray(r.ing))r.ing=[];if(!Array.isArray(r.steps))r.steps=[];r.keys=[...new Set(r.ing.map(ingKey).filter(Boolean))];const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=N&&N[2]!=null?N[2]:r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;r.fx=!!(N&&N[2]!=null);r.fb=N&&N[3]!=null?N[3]:(r.fb??null);r.na=N&&N[4]!=null?N[4]:(r.na??null);return r}
+function nutr(r){['mins','k','p'].forEach(k=>{r[k]=+r[k]||0});r.serv=+r.serv||1;if(!Array.isArray(r.ing))r.ing=[];if(!Array.isArray(r.steps))r.steps=[];r.keys=[...new Set(r.ing.map(ingKey).filter(Boolean))];const N=NUTR[r.id];r.c=N?N[0]:(r.c??null);r.sg=N?N[1]:(r.sg??null);r.dairy=!xTags(r.tags).includes('dairy-free')&&r.ing.some(i=>isDairyIng(i.n));r.f=r.auto&&r.f!=null?r.f:N&&N[2]!=null?N[2]:r.c!=null?Math.max(1,Math.round((r.k-4*r.p-4*r.c-8)/9)):null;r.fx=!!(r.auto||N&&N[2]!=null);r.fb=N&&N[3]!=null?N[3]:(r.fb??null);r.na=N&&N[4]!=null?N[4]:(r.na??null);return r}
 var RECIPES=[],rxRow=([id,name,meal,tags,serv,mins,k,p,ing,steps])=>nutr({id,name,meal,tags:xTags(tags),serv,mins,k,p,ing:parseIng(ing),steps:steps.split('|')});
 RX.forEach(x=>RECIPES.push(rxRow(x)));
 /* faster start: the big recipe file (data/recipes2.js) loads right after the app appears, or sooner when something needs it */
 var recipesFull=false,recipesP=null;
 function loadAllRecipes(){if(recipesP)return recipesP;const had=new Set(RECIPES.map(r=>r.id));
- const add=()=>{(window.THRIVE_RX||[]).forEach(x=>{if(!had.has(x[0])){had.add(x[0]);RECIPES.push(rxRow(x))}});recipesFull=true};
+ const add=()=>{(window.THRIVE_RX||[]).forEach(x=>{if(!had.has(x[0])){had.add(x[0]);RECIPES.push(rcApply(rxRow(x)))}});recipesFull=true};
  if(window.THRIVE_RX&&window.THRIVE_RX.some(x=>/^g-/.test(x[0]))){add();return recipesP=Promise.resolve(true)}
  recipesP=new Promise(ok=>{const sc=document.createElement('script');sc.src='data/recipes2.js';sc.onload=()=>{add();ok(true)};sc.onerror=()=>{recipesP=null;ok(false)};document.head.appendChild(sc)});return recipesP}
 var allRecipes=()=>[...RECIPES,...st.recipes.map(r=>r.dairy===undefined?nutr(r):r)];
 var recipeById=id=>allRecipes().find(r=>r.id===id);
 // 15.10: a photo of the finished dish (img/rx, see data/rxpics.js); recipes that only swap the protein share one
-var rxPhoto=r=>{const k=r&&!r.custom&&(window.RX_PICS||{})[r.id];return k?'img/rx/'+k+'.webp':null};
+var rxPhoto=r=>{const k=r&&(!r.custom||r.from)&&(window.RX_PICS||{})[r.from||r.id];return k?'img/rx/'+k+'.webp':null};
 function fmtQ(q){if(q==null)return'';const w=Math.floor(q+1e-9),f=q-w;if(f<.06)return String(w||(q>0?Math.round(q*100)/100:0));
  const fr=[[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾']];for(const [v,s] of fr)if(Math.abs(f-v)<.06)return (w||'')+s;return String(Math.round(q*10)/10)}
 function ingTxt(i,sc){const q=i.q!=null?i.q*sc:null;let u=i.u||'';const b=u.split(' ')[0];if(q!=null&&q>1&&UNIT_PL[b])u=u.replace(/^\S+/,UNIT_PL[b]);let n=i.n;if(q!=null&&q>1&&!u&&!/(s|i|sh|ch|x)$/i.test(n)&&!/[()]/.test(n))n+=/o$/i.test(n)?'es':'s';return [q!=null?fmtQ(q):'',u,n].filter(Boolean).join(' ')}
@@ -1193,15 +1196,15 @@ function nutFacts(r){const dv=(v,d)=>v==null?'':`<span class="lab" style="margin
  <div class="lab" style="text-align:right;font-size:12px">% Daily Value</div>
  ${row('Total fat',r.f!=null?(r.fx?r.f:'~'+r.f):null,' g',r.f!=null?78:0,1)}${row('Net carbs',r.c,' g',0,1)}${row('Dietary fiber',r.fb,' g',28,0,1)}${row('Total sugars',r.sg,' g',0,0,1)}${row('Protein',r.p,' g',50,1)}${row('Sodium',r.na,' mg',2300,1)}
  <p class="lab" style="margin:6px 0 0;font-size:12px">Estimates from typical ingredients. % Daily Value is based on a 2,000-calorie diet.</p></div>`}
-function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
+function vRecipe(){const r=rxView();if(!r){mealRecipe=null;return render()}const sv=recServ??r.serv,sc=sv/r.serv;
  const next=[...Array(7)].map((_,i)=>{const x=new Date(today()+'T12:00');x.setDate(x.getDate()+i);return iso(x)});
  $('#mealc').innerHTML=`<button class="ghost" data-act="mback" style="padding:0 4px">‹ Back</button>
  ${cdRecipeHTML(r)}<div class="card">${rxPhoto(r)?`<img class="rxhero" src="${rxPhoto(r)}" alt="" width="320" height="320">`:''}<div class="lab">${esc(MEALN[r.meal]||'')}</div><div class="ex-top" style="align-items:flex-start"><h2 style="margin:4px 0 8px">${esc(r.name)}</h2>${r.custom?'':`<div class="row" style="gap:2px;flex-wrap:nowrap"><button class="ghost" data-act="rnope" data-id="${esc(r.id)}" aria-pressed="${isNope(r)}" aria-label="${isNope(r)?'Undo not for me':'Not for me'}" style="font-size:22px;padding:0 6px;${isNope(r)?'':'opacity:.45;filter:grayscale(1)'}">👎</button><button class="ghost" data-act="rfav" data-id="${esc(r.id)}" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?'Remove from favorites':'Add to favorites'}" style="font-size:26px;color:#e0457b;padding:0 6px">${isFav(r)?'♥':'♡'}</button></div>`}</div>
  ${rsec('nut','Nutrition facts',nutFacts(r),`${esc(r.k)} kcal · ${esc(r.p)} g protein`,'')}<div class="sumg"><div><span class="lab">Cost</span><b>~${esc(money(recCost(r)))}</b></div><div><span class="lab">Time</span><b>${esc(r.mins)} min</b></div><div><span class="lab">Makes</span><b>${esc(r.serv)} serving${r.serv>1?'s':''}</b></div></div>
  <div style="margin-top:6px">${recTags(r).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
  <button data-act="rshare" class="rsh-open" style="margin-top:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg> Share recipe</button></div>
- ${rsec('ing','Ingredients',`<div class="stp" style="width:190px;margin:4px 0 8px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div>
-  <ul class="ing">${r.ing.map((i,k)=>{const x=esc(ucLine(i,sc));return `<li>${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</li>`}).join('')}</ul>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}`)}
+ ${rsec('ing','Ingredients',rxAdj&&rxAdj.open&&r.adj?rxaPanel(r):`${rxaBanner(r)}<div class="stp" style="width:190px;margin:4px 0 8px"><button data-act="rsv" data-d="-1" aria-label="Fewer servings">−</button><span style="text-align:center;font-weight:600">${fmtQ(sv)} serving${sv===1?'':'s'}</span><button data-act="rsv" data-d="1" aria-label="More servings">+</button></div>
+  ${rckChips(sv)}<ul class="ing">${r.ing.map((i,k)=>{if(i.out)return'';const x=esc(ucLine(i,sc));return `<li class="rck"><span class="ingn">${ucCan(i)?`<button class="ingcv" data-act="ingcv" data-i="${k}" title="Change units">${x}</button>`:x}</span>${rckHTML(r,i,sv)}</li>`}).join('')}</ul>${rckTotal(r,sv)}<button class="wide" data-act="rxaopen" style="margin-top:10px">Change amounts</button>${r.ing.some(ucCan)?`${ucModeHTML()}<p class="lab" style="margin:6px 0 0">Tap an amount to see it in other units.</p>`:''}`)}
  ${rxShopHTML(r)}${prepHTML(r)}${rsec('steps','How to make it',`${ckSafeHTML(r)}<ol class="steps">${r.steps.map(x=>`<li>${ckChip(r,x)}${rxtItem(r,x,sc)}</li>`).join('')}</ol>`)}
  ${rsec('plan','Plan it',`<div class="grid" style="margin-top:8px"><label class="f" style="margin:0"><span>Day</span><select id="rpd">${next.map(d=>`<option value="${d}">${d===today()?'Today':fmtD(d)}</option>`).join('')}</select></label>
  <label class="f" style="margin:0"><span>Meal</span><select id="rps">${MEALS.map(([s,l])=>`<option value="${s}" ${s===r.meal?'selected':''}>${l}</option>`).join('')}</select></label></div>
@@ -1209,17 +1212,17 @@ function vRecipe(){const r=recipeById(mealRecipe);if(!r){mealRecipe=null;return 
  <div class="row" style="margin-top:8px;gap:6px"><button data-act="rlog">Log 1 serving eaten today</button><button data-act="rgro">🛒 Add ${fmtQ(sv)} serving${sv===1?'':'s'} to grocery list</button></div>
  ${r.custom?'<div class="row" style="margin-top:8px"><button class="ghost" data-act="redit">Edit recipe</button><button class="ghost del" data-act="rdel">Delete recipe</button></div>':''}`)}
  <p class="lab">Nutrition is an estimate. Brands and portions vary.</p>`}
-function vRecForm(){const r=recEdit||{};
+function vRecForm(){const r=recEdit=recEdit||{};
  $('#mealc').innerHTML=`<button class="ghost" data-act="rcancel" style="padding:0 4px">‹ Cancel</button>
  ${r.id?'':rlinkHTML()}
  <form id="rf" class="card"><h3>${r.id?'Edit recipe':'New recipe'}</h3>
- <label class="f"><span>Name</span><input id="rn" required value="${esc(r.name||'')}"></label>
+ <label class="f"><span>Name</span><input id="rn" placeholder="${esc(rxfName())}" value="${esc(r.name||'')}"></label>
  <div class="grid"><label class="f" style="margin:0"><span>Meal</span><select id="rm">${MEALS.map(([s,l])=>`<option value="${s}" ${s===(r.meal||'d')?'selected':''}>${l}</option>`).join('')}</select></label><label class="f" style="margin:0"><span>Minutes</span><input id="rt" inputmode="numeric" value="${esc(r.mins??20)}"></label></div>
- <div class="g3" style="margin-top:10px"><label class="f" style="margin:0"><span>Servings</span><input id="rsv" inputmode="numeric" value="${esc(r.serv??2)}"></label><label class="f" style="margin:0"><span>kcal / serving</span><input id="rk" inputmode="numeric" value="${esc(r.k??'')}"></label><label class="f" style="margin:0"><span>Protein g</span><input id="rp" inputmode="numeric" value="${esc(r.p??'')}"></label></div>
- <label class="f"><span>Ingredients, one per line (e.g. “1.5 lb chicken breast”)</span><textarea id="ri" rows="6">${esc((r.ing||[]).map(i=>ingTxt(i,1)).join('\n'))}</textarea></label>
- <label class="f"><span>Steps, one per line</span><textarea id="rs" rows="5">${esc((r.steps||[]).join('\n'))}</textarea></label>
+ <h4 class="rxa-h">What went in</h4><div id="rxed">${rxaEditor(rxfDraft())}</div>
+ <details class="rsec" ${r.id&&!r.auto&&r.k?'open':''}><summary><b>Type the calories myself</b></summary><div class="grid" style="margin:4px 0 10px"><label class="f" style="margin:0"><span>kcal / serving</span><input id="rk" inputmode="numeric" value="${esc(r.id&&!r.auto&&r.k?r.k:'')}"></label><label class="f" style="margin:0"><span>Protein g</span><input id="rp" inputmode="numeric" value="${esc(r.id&&!r.auto&&r.k?r.p:'')}"></label></div><p class="lab" style="margin:0 0 10px">Leave these blank and the ingredients above are added up for you.</p></details>
+ <label class="f"><span>Steps, one per line</span><textarea id="rs" rows="5">${esc(rxfSteps().join('\n'))}</textarea></label>
  <label class="row" style="gap:8px;margin:4px 0 10px"><input type="checkbox" id="rv" ${(r.tags||[]).includes('vegetarian')?'checked':''} style="width:22px;min-height:22px"> Vegetarian</label>
- <button class="pri wide">Save recipe</button><p class="lab" style="margin:8px 0 0">Don’t know the calories? Leave them blank, or estimate with a nutrition app.</p></form>`}
+ <button class="pri wide">Save recipe</button><button class="wide" name="log" value="1" style="margin-top:8px">Save and log 1 serving</button></form>`}
 var WHOLE=['','head','can','clove','slice','stalk','jar','block','bunch','bag'];
 function grocAdd(items,src){let n=0;items.map(it=>it.q!=null&&WHOLE.includes(String(it.u||'').split(/[ (]/)[0].toLowerCase())?{...it,q:Math.max(1,Math.ceil(it.q-1e-6))}:it).forEach(it=>{const gk=n=>n.toLowerCase().trim().replace(/(es|s)$/,''),key=gk(it.n),u=(it.u||'').toLowerCase();
  const ex=st.grocery.find(g=>!g.done&&gk(g.n)===key&&(g.u||'').toLowerCase()===u);
@@ -2361,12 +2364,12 @@ V0.addEventListener('click',async ev=>{
  if(a==='mopen'){mealRecipe=b.dataset.id;recServ=null;if(tab!=='meals')go('meals');else{render();scrollTo(0,0)}return}
  if(a==='mback'){mealRecipe=null;recServ=null;render();return}
  if(a==='rfil'){recFilter=b.dataset.f;render();return}
- if(a==='rsv'){const r=recipeById(mealRecipe),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
- if(a==='radd'){const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
+ if(a==='rsv'){const r=rxView(),v=(recServ??r.serv)+(+b.dataset.d);recServ=Math.max(1,Math.min(24,v));render();return}
+ if(a==='radd'){if(rxView()&&rxView().adj)rxaSave();const d=$('#rpd').value,s=$('#rps').value,Pd=st.mealPlan[d]||(st.mealPlan[d]={});const had=Pd[s]&&recipeById(Pd[s].r);
   if(had&&!await ask(`Replace ${had.name} on ${d===today()?'today':fmtD(d)}?`,'Replace'))return;const U=snap();setEaten(d,s,false);Pd[s]={r:mealRecipe,s:1};save();U('Added to your meal plan');return}
- if(a==='rlog'){const r=recipeById(mealRecipe),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
- if(a==='rgro'){const r=recipeById(mealRecipe),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.map(i=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
- if(a==='rnew'){recEdit={};render();return}
+ if(a==='rlog'){const r=rxView(),U=snap(),sv=1,N1=recipeNut(r,1);const bb={k:r.k,p:r.p,...N1},sc={};Object.keys(N1).forEach(k=>{sc[k]=Math.round(N1[k]*sv)});addFood({id:nid(),d:today(),n:r.name,k:Math.round(r.k*sv),p:Math.round(r.p*sv*10)/10,...sc,b:bb,bn:r.name,q:sv,rx:r.id});save();U('Logged '+Math.round(r.k*sv)+' kcal');return}
+ if(a==='rgro'){const r=rxView(),sc=(recServ??r.serv)/r.serv,U=snap();grocAdd(r.ing.filter(i=>!i.out).map(({x,kq,...i})=>({...i,q:i.q!=null?Math.round(i.q*sc*100)/100:null})),'r:'+r.id);save();U('Ingredients added to your grocery list');return}
+ if(a==='rnew'){recEdit={};render();scrollTo(0,0);return}
  if(a==='rcancel'){recEdit=null;render();return}
  if(a==='redit'){recEdit=clone(recipeById(mealRecipe));mealRecipe=null;mealMode='recipes';render();return}
  if(a==='rdel'){const U=snap(),id=mealRecipe;st.recipes=st.recipes.filter(r=>r.id!==id);Object.values(st.mealPlan).forEach(Pd=>MEALS.forEach(([s])=>{if(Pd[s]&&Pd[s].r===id&&!Pd[s].e)delete Pd[s]}));mealRecipe=null;save();render();U('Recipe deleted');return}
@@ -2417,10 +2420,8 @@ V0.addEventListener('input',ev=>{const t=ev.target;if(t.id==='recq'){recQ=t.valu
 V0.addEventListener('change',ev=>{const t=ev.target;if(t.id==='recall'){recAll=t.checked;$('#reclist').innerHTML=recListHTML(recFiltered(),'mset')}});
 V0.addEventListener('submit',ev=>{const id=ev.target.id;
  if(id==='gf'){ev.preventDefault();const v=($('#gi').value||'').trim();if(!v)return;grocAdd([parseLine(v)],'manual');save();render();setTimeout(()=>$('#gi')?.focus(),0);return}
- if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();if(!name)return;const old=recEdit&&recEdit.id?recEdit:null;
-  const r={id:old?old.id:'my-'+nid(),custom:true,name,meal:$('#rm').value,mins:Math.max(1,Math.round(num($('#rt').value)||20)),serv:Math.max(1,Math.round(num($('#rsv').value)||1)),k:Math.round(num($('#rk').value)||0),p:Math.round(num($('#rp').value)||0),
-   tags:$('#rv').checked?['vegetarian']:[],ing:$('#ri').value.split('\n').map(x=>x.trim()).filter(Boolean).map(parseLine),steps:$('#rs').value.split('\n').map(x=>x.trim()).filter(Boolean)};
-  const U=snap();if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);recEdit=null;mealRecipe=r.id;save();render();U(old?'Recipe saved':'Recipe added');return}
+ if(id==='rf'){ev.preventDefault();const name=$('#rn').value.trim();const old=recEdit&&recEdit.id?recEdit:null;
+  rxfSave(ev,name,old);return}
 });
 
 var FOODODD=/prepared from recipe|with added|ready-to|dehydrated|canned|frozen|fortified|imported|solids and liquid|reduced|low sodium|unthawed|heated|microwaved|includes|commercial/;
@@ -5193,6 +5194,8 @@ var HELP=[
   ['Scan a barcode','Eat → Food log → Scan barcode.',{p:'food',art:'barcode',sel:'[data-act=scan]',say:'Tap <b>Scan barcode</b> and point the camera at the code.'}],
   ['Eating out','Eat → Food log → Add food → Eating out.',{p:'food',sel:'#outdet',say:'Open <b>Eating out</b> under Add food, search a restaurant or dish and tap <b>Add</b>. The main food search finds restaurant dishes too.'}],
   ['Plan your meals for the week','Eat → Meal plan → Fill empty meals.',{p:'meals',m:{mealMode:'plan'},sel:'[data-act=mauto]',flag:'gsMeals',say:'Tap <b>Fill empty meals</b>, or <b>+ Add</b> on any day to choose yourself.'}],
+  ['Change recipe amounts and see calories','Eat → Recipes → open a recipe → Change amounts.',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Every ingredient shows how many calories it adds. Tap <b>Change amounts</b> to set what you really used, leave something out or add more, and the calories follow. Save it as your own version if you like it.'}],
+  ['Add up something you cooked','Eat → Food log → Add up something you cooked.',{p:'food',sel:'[data-act=rxacook]',say:'Type what went in, like <b>2 eggs, 1 tbsp olive oil</b>, and how many servings it made. The app adds up the calories, shows what each part adds, and can log a serving.'}],
   ['Change recipe units','Eat → Recipes → open a recipe → tap an amount.',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Open any recipe and tap an underlined amount to see it in grams, ounces, pounds, cups, spoons or ml. <b>Show amounts</b> under the ingredients switches the whole list to grams and ml, or to ounces and cups.'}],
   ['Share a recipe','Eat → Recipes → open a recipe → Share recipe.',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Open any recipe and tap <b>Share recipe</b> to send it by email, text or social apps, copy a link, or share it as a picture. Anyone can open the link, no app needed.'}],
   ['Fresh, frozen or canned, and swaps','Eat → Recipes → open a recipe → Fresh, frozen or canned?',{p:'meals',m:{mealMode:'recipes'},sel:'.rcard',say:'Under the ingredients, each recipe says whether to buy fresh, frozen or canned where it matters. Tap <b>Can’t find something?</b> to see what to use instead.'}],
@@ -5777,6 +5780,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 /* ---- js/changelog.js ---- */
 /* Littlespring · What's new: every update in plain words, newest first. Add a line here with each release. */
 var CHANGES=[
+ ['15.61','2027-01-02','Change any recipe and see where the calories come from',['Every recipe now shows how many calories each ingredient adds, for one serving or the whole recipe.','Tap Change amounts on a recipe to set what you really used, leave things out or add more. The calories change as you type, and you can save it as your own version.','Cooked something of your own? On the Food log, tap Add up something you cooked, type what went in, and the app works out the calories.','Built-in recipes now get their calories from their ingredients, so many numbers changed a little and some changed a lot. Food you already logged stays the same.']],
  ['15.60','2027-01-01','All your snoring clips in one place',['New in Body › Sleep: Snoring clips lists every clip you’ve saved on your phone, night by night. Before, only the newest night’s clips showed, and only until the next day. Android app only.']],
  ['15.59','2027-01-01','Sleep quality counts your timing',['Your sleep quality score now looks at when you sleep, not just how long. Going to bed well past your bedtime, or sleep times that keep changing, lowers it even if you get enough hours.','A new Sleep quality card in Body › Sleep shows what went into last night’s score. You can set your bedtime there.','Earlier nights are scored the new way too, so their numbers may change.']],
  ['15.58','2027-01-01','Recipes open faster',['The Recipes page opens much faster. It shows the first recipes right away and adds more as you scroll.','Going back from a recipe returns you to the same place in the list.']],
@@ -6827,7 +6831,7 @@ V.addEventListener('change',ev=>{
 });
 addEventListener('hashchange',route);
 setInterval(tickElapsed,15000);
-var APP_VER='15.60',APP_NOTE='All your snoring clips in one place';
+var APP_VER='15.61',APP_NOTE='Change any recipe and see where the calories come from';
 st=normalize(lsGet(LS));loadMyFoods();draft=lsGet(LSD);if(st.plan.name==='Full Body A (your starting plan)')st.plan.name='Full Body A';
 if(!lsSet('wlog_test',1)){$('#sync').textContent='This browser blocks saving: use Backup';storageOK=false}else lsSet('wlog_test',null);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -7197,10 +7201,10 @@ async function rshUnpack(s){s=String(s||'');const p=s[0],B=atob(s.slice(1).repla
 
 // what is on the screen right now (already in the reader’s language), so the shared copy matches what they see
 function rshPayload(r){const V=document.getElementById('view'),txt=el=>(el.innerText||el.textContent||'').trim();
- const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing li')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
+ const h=V&&V.querySelector('#mealc h2'),I=V?[...V.querySelectorAll('#mealc ul.ing .ingn')].map(txt):[],X=V?[...V.querySelectorAll('#mealc ol.steps li')].map(li=>{const c=li.querySelector('.ck'),x=li.querySelector('.stx')||li;return(c?[...c.querySelectorAll('span')].map(txt).filter(v=>v&&v!=='·').join(' · ')+': ':'')+txt(x)}):[];
  const sv=recServ??r.serv,sc=sv/r.serv;
- const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
- if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc .rxprep ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
+ const o={v:1,n:(h&&txt(h))||r.name,m:r.meal||'d',s:sv,t:r.mins,k:r.k,p:r.p,i:I.length?I:r.ing.filter(i=>!i.out).map(i=>ingTxt(i,sc)),x:X.length?X:r.steps.map(x=>typeof rxtText==='function'?rxtText(r,x,sc):x),l:typeof I18L!=='undefined'?I18L:'en'};
+ if(r.c!=null)o.c=r.c;if(r.f!=null)o.f=r.f;if(!r.custom&&!r.adj)o.id=r.id;{const S=V?[...V.querySelectorAll('#mealc .cksafe li')].map(txt):[];if(S.length)o.sf=S.slice(0,6)}{const Q=V?[...V.querySelectorAll('#mealc .rxprep ul.prep li')].map(li=>{const b=li.querySelector('b'),x=li.querySelector('.ppx');return(b?txt(b)+': ':'')+(x?txt(x):'')}).filter(Boolean):[];if(Q.length)o.pp=Q.slice(0,40).map(x=>x.slice(0,300))}if((r.tags||[]).includes('vegetarian'))o.g=['vegetarian'];if((r.tags||[]).includes('vegan'))o.g=['vegan'];
  o.n=o.n.slice(0,120);o.i=o.i.slice(0,60).map(x=>String(x).slice(0,160));o.x=o.x.slice(0,40).map(x=>String(x).slice(0,600));return o}
 
 var rshMakes=n=>t(n===1?'Makes 1 serving':'Makes {n} servings'.replace('{n}',n));
@@ -7209,7 +7213,7 @@ function rshFacts(o){const P=[];if(o.t)P.push(o.t+' min');if(o.k)P.push(o.k+' kc
 function rshText(o,link){const L=[o.n,rshFacts(o),rshMakes(o.s),'',t('Ingredients'),...o.i.map(x=>'• '+x),...(o.pp&&o.pp.length?['',t('Get it ready'),...o.pp.map(x=>'• '+x)]:[]),'',t('How to make it'),...o.x.map((x,i)=>(i+1)+'. '+x),...(o.sf&&o.sf.length?['',t('Safe inside temperature'),...o.sf.map(x=>'• '+x)]:[])];
  if(link)L.push('',t('Open the recipe:'),link);L.push('',t('Shared from Littlespring'));return L.join('\n')}
 
-async function rshOpen(){const r=recipeById(mealRecipe);if(!r)return;const o=rshPayload(r);
+async function rshOpen(){const r=rxView();if(!r)return;const o=rshPayload(r);
  let link=RSH_SITE+'recipe.html';try{link+='#r='+await rshPack(o)}catch(e){link=''}
  rshCur={r,o,link,text:rshText(o,link)};rshDraw()}
 function rshClose(){rshCur=null;const o=document.getElementById('rshsheet');if(o)o.hidden=true}
@@ -7374,7 +7378,7 @@ var UCD=[
  [/blueberries/,148],[/strawberries/,152],[/raspberries|blackberries/,123],[/cherries/,155],[/berries/,145],[/mango/,165],[/pineapple/,165],[/peach/,154],[/grapes/,151],[/apple/,125],[/banana/,150],
  [/baby spinach|spinach/,30],[/kale/,21],[/arugula/,20],[/mixed greens|spring mix|salad greens/,36],[/romaine|lettuce/,47],[/cabbage|coleslaw|slaw/,70],[/bok choy/,70],[/bean sprouts/,104],
  [/broccoli/,71],[/cauliflower/,107],[/cherry tomatoes|grape tomatoes/,149],[/sun-dried tomatoes/,55],[/tomato/,180],[/corn/,145],[/green beans/,110],[/snap peas|snow peas/,63],[/peas and carrots|mixed vegetables|stir-fry vegetables|stir fry vegetables/,135],[/peas/,145],
- [/mushroom/,70],[/asparagus/,134],[/edamame in pods|in pods/,75],[/edamame/,155],[/brussels sprouts/,88],[/butternut squash|squash|pumpkin/,140],[/sweet potato/,133],[/potato/,150],
+ [/mushroom/,70],[/asparagus/,134],[/edamame in pods|in pods/,118],[/edamame/,155],[/brussels sprouts/,88],[/butternut squash|squash|pumpkin/,140],[/sweet potato/,133],[/potato/,150],
  [/shredded carrots?|grated carrots?/,110],[/carrot/,128],[/celery/,101],[/onion/,160],[/bell pepper|peppers/,149],[/zucchini/,124],[/cucumber/,119],[/jalape/,90],[/kimchi|sauerkraut/,150],[/pickles/,150],[/olives|capers/,135],
  [/black beans|chickpeas|garbanzo|kidney beans|white beans|pinto beans|cannellini|beans/,172],[/tofu/,248],[/tempeh/,166],
  [/shrimp|prawns/,150,0,1],[/ground (beef|turkey|chicken|pork|lamb)|lean ground|sausage/,225,0,1],[/cooked chicken|shredded chicken|rotisserie/,140,0,1],[/chicken|turkey/,140,0,1],
@@ -7431,7 +7435,7 @@ function ucModeHTML(){const m=ucMode(),B=(v,l)=>`<button class="chip" data-act="
 
 /* the sheet that opens when you tap an amount */
 var ucCur=null;
-function ucOpen(k){const r=recipeById(mealRecipe);if(!r||!r.ing[k])return;const i=r.ing[k],sv=recServ??r.serv,sc=sv/r.serv;ucCur={i,q:i.q*sc,line:ingTxt(i,sc)};ucDraw()}
+function ucOpen(k){const r=rxView();if(!r||!r.ing[k])return;const i=r.ing[k],sv=recServ??r.serv,sc=sv/r.serv;ucCur={i,q:i.q*sc,line:ingTxt(i,sc)};ucDraw()}
 function ucClose(){ucCur=null;const o=document.getElementById('ucsheet');if(o)o.hidden=true}
 function ucDraw(){let o=document.getElementById('ucsheet');if(!o){o=document.createElement('div');o.id='ucsheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','ucT');document.body.appendChild(o)}
  const c=ucCur;if(!c)return;const A=ucAll(c.q,c.i.u,c.i.n);if(!A)return;let nm=typeof foodName==='function'?foodName(c.i.n):c.i.n;if((typeof I18L==='undefined'||I18L!=='de')&&/^\p{Lu}\p{Ll}/u.test(nm))nm=nm.charAt(0).toLowerCase()+nm.slice(1); // “Las tazas de camarón”, not “de Camarón” (German keeps its capital nouns)
@@ -7482,7 +7486,7 @@ var CK_RULES=[[/^Return the .+, add the sauce and toss 1 to 2 minutes/,['mh','1-
 function ckRule(s){for(const [re,v] of CK_RULES){const m=re.exec(s);if(m)return typeof v==='function'?v(m,s):v}return null}
 // [heat words, time words] for one step of a built-in recipe, or null
 // "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
-function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
+function ckStep(r,s){if(r&&r.from)r={...r,id:r.from,custom:false};if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
  if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)e=ckRule(s);if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}
@@ -7491,7 +7495,7 @@ function ckChip(r,s){const x=ckStep(r,s);if(!x)return'';return`<span class="ck">
 // safe inside temperatures (USDA): poultry 165°F, ground meat and egg dishes 160°F, whole cuts, fish and shrimp 145°F
 var CK_SAFE={p:['Chicken and turkey',165,''],g:['Ground meat and sausage',160,''],w:['Steak, pork and other whole cuts',145,'then rest 3 min'],f:['Fish',145,'or until it flakes easily'],s:['Shrimp',145,'or until pink and opaque'],e:['Egg dishes',160,'or until set in the middle']};
 var ckSafeT=f=>typeof tempIsC==='function'&&tempIsC()?({165:74,160:71,145:63}[f]||ckC(f))+'°C':f+'°F';
-function ckSafe(r){if(!r||r.custom||!window.CKS)return[];return[...(CKS[r.id]||'')].map(k=>CK_SAFE[k]).filter(Boolean)}
+function ckSafe(r){if(r&&r.from)r={...r,id:r.from,custom:false};if(!r||r.custom||!window.CKS)return[];return[...(CKS[r.id]||'')].map(k=>CK_SAFE[k]).filter(Boolean)}
 function ckSafeHTML(r){const L=ckSafe(r);if(!L.length)return'';
  return`<div class="cksafe"><b>Safe inside temperature</b><ul>${L.map(([n,f,x])=>`<li><span>${esc(n)}</span>: <b>${esc(ckSafeT(f))}</b>${x?` <span>${esc(x)}</span>`:''}</li>`).join('')}</ul><p class="lab" style="margin:4px 0 0">Check with a food thermometer in the thickest part.</p></div>`}
 // plain text for sharing: heat and time, a colon, then the step
@@ -7659,7 +7663,7 @@ function prepCue(P,txt){if(!P[3])return'';const re=new RegExp(P[3].source,'gi');
 var PREP_VEG=/^(?:onion|redonion|bellpep|carrot|celery|zucchini|cucumber|tomato|mushroom|broccoli|cauliflower|eggplant|sweetpot|potato|asparagus|greenbeans)$/;
 function prepPick(P,c){const cuts=P[4];if(!c)return'';if(cuts[c])return c;for(const n of PREP_NEAR[c]||[])if(cuts[n])return n;return''}
 /* [[label, instruction], …] for a built-in recipe; a recipe someone shared keeps the lines it came with (r.prep, already in their language) */
-function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
+function rxPrep(r,keys){if(!r)return[];if(r.from)r={...r,id:r.from,custom:false,ing:r.ing.filter(i=>!i.out)};if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
  r.ing.forEach(i=>{const n=String(i.n||'').trim().toLowerCase();const P=PREP_ALL.find(p=>p[1].test(n));if(!P||seen.has(P[0]))return;
   let c=fix[P[0]];if(c===null)return;
   if(/\bslices?\b/.test(i.u||'')&&/^(?:mozz|freshmozz|cheddarblk|cheesesl|parm|ham)$/.test(P[0]))return;
@@ -7795,7 +7799,10 @@ var rxtHas=s=>RXT_ONE.test(String(s||''));
 // the translation key: each run of tokens becomes [A], [B]…
 function rxtKey(s){let n=0;return String(s).replace(RXT_RUN,()=>'['+String.fromCharCode(65+n++)+']')}
 // one token as text; en = English names (for sharing, prep and labels)
-function rxtTok(r,tok,sc,en){const m=RXT_ONE.exec(tok);if(!m)return tok;let i=(r.ing||[])[+m[1]];if(!i)return'';
+function rxtTok(r,tok,sc,en){const m=RXT_ONE.exec(tok);if(!m)return tok;let i=(r.ing||[])[+m[1]];
+ // 15.61: left out while changing amounts, or gone from a saved version (those point at r.gone from 900 up)
+ {const g=+m[1]>=900?(r.gone||[])[+m[1]-900]:i&&i.out?i.n:null;if(g)return(!en&&typeof FOODL!=='undefined'&&FOODL?foodName(g):g)+' '+(en?'(left out)':t('(left out)'))}
+ if(!i)return'';
  const loc=!en&&typeof FOODL!=='undefined'&&FOODL;
  if(m[2]==='n')return loc&&typeof foodName==='function'?foodName(i.n):i.n;
  const f=m[3]?(+m[3])/(+m[4]):1,q=i.q!=null&&!/^(?:oil for|to taste|for )/i.test(i.u||'');
@@ -7812,7 +7819,8 @@ function rxtZh(s,nm){if(!nm||!s.endsWith(nm))return s;const a=s.slice(0,-nm.leng
 // Japanese puts the amount after the food, with 大さじ/小さじ before the number: オリーブオイル大さじ1, 卵8個
 function rxtJa(s,nm){if(!nm||!s.endsWith(nm))return s;let a=s.slice(0,-nm.length).trim();if(!a)return s;
  const m=/^(.+?)\s*(大さじ|小さじ)$/.exec(a);if(m)a=m[2]+m[1].trim();else if(/^[\d¼½¾⅓⅔⅛⅜⅝⅞.\/\s]+$/.test(a))a=a.replace(/\s+/g,'')+'個';return nm+a}
-function rxtRun(r,run,sc,lang){const X=run.match(new RegExp(RXT_ONE.source,'g')),nm=X.map(x=>/n\]$/.test(x));
+function rxtRun(r,run,sc,lang){let X=run.match(new RegExp(RXT_ONE.source,'g'));{const on=X.filter(x=>{const k=+RXT_ONE.exec(x)[1];return k<900&&!((r.ing||[])[k]||{}).out});if(on.length)X=on}
+ const nm=X.map(x=>/n\]$/.test(x));
  // English: a name without its amount reads "the onion"; a run of names only gets one "the"
  let T=X.map((x,j)=>{const v=rxtTok(r,x,sc,lang==='en');return v&&lang==='en'&&nm[j]&&!nm.every(Boolean)?'the '+v:v}).filter(Boolean);
  if(lang==='en'&&nm.every(Boolean)&&T.length)T[0]='the '+T[0];
@@ -7824,7 +7832,7 @@ function rxtText(r,s,sc,forceEn){s=String(s);if(!rxtHas(s))return s;sc=sc||1;
  if(lang!=='en'){const tr=I18N[rxtKey(s)];if(tr){const runs=s.match(RXT_RUN)||[];return tr.replace(/\[([A-Z])\]/g,(x,c)=>{const run=runs[c.charCodeAt(0)-65];return run?rxtRun(r,run,sc,lang):''})}}
  return s.replace(RXT_RUN,run=>rxtRun(r,run,sc,'en'))}
 // plain English with names only, for the prep list and heat labels to read
-function rxtPlain(r,s){return String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{const i=(r.ing||[])[+k];return i?'the '+i.n:''})}
+function rxtPlain(r,s){return String(s).replace(new RegExp(RXT_ONE.source,'g'),(x,k)=>{const i=(r.ing||[])[+k];return i&&!i.out?'the '+i.n:''})}
 // the steps card list items
 function rxtItem(r,s,sc){if(!rxtHas(s))return`<span class="stx">${esc(s)}</span>`;return`<span class="stx" data-notr>${esc(rxtText(r,s,sc))}</span>`}
 // every ingredient that has an amount is named in some step (QA and the recipe tasks use this)
@@ -8069,6 +8077,285 @@ function rxShopHTML(r){const F=rxForms(r),S=rxSwaps(r);if(!F.length&&!S.length)r
  return rsec('shop','Fresh, frozen or canned?',F.length?`<p class="lab" style="margin:2px 0 8px">What to buy for this recipe, where it makes a difference.</p><ul class="prep ffl">${F.map(f=>`<li><span class="ffh">${nm(f.n)}<span class="ffb ff-${f.c}">${esc(f.v)}</span></span><span class="ppx">${esc(f.t)}</span></li>`).join('')}</ul>`:`<p class="lab" style="margin:2px 0 8px">It makes no real difference for this recipe. Buy whatever is easiest.</p>`,'','card rxshop')+
  (S.length?rsec('swap','Can’t find something?',`<p class="lab" style="margin:2px 0 8px">What to use instead. Use the same amount unless it says otherwise. Swaps can change the nutrition, so check labels if you have an allergy.</p><ul class="prep">${S.map(x=>`<li>${nm([x.n])}${x.s.map((y,i)=>(i?'<span class="swor">or</span>':'')+`<span class="ppx">${esc(y)}</span>`).join('')}</li>`).join('')}</ul>`,'','card swl'):'')}
 if(typeof module!=='undefined')module.exports={FF_T,FF_V,FORMS,SWAPS,rxForms,rxSwaps,swapKnown};
+
+;
+
+/* ---- js/rcpcal.js ---- */
+/* Littlespring · What each ingredient adds (15.61).
+   RCN: typical nutrition for recipe ingredients, per 100 g as bought (raw meat, dry rice, drained beans):
+   "kcal protein net-carbs sugar fat fiber sodium", then grams in one piece, then grams for other units (head, slice, can…).
+   First match wins, so specific names come first. Values: USDA FoodData Central, rounded.
+   Cups and spoons use the cup weights in rcpunits.js (UCD), so there is one list of those.
+   An ingredient can carry its own numbers instead: i.x = {n: food name, v: [7 numbers per 100 g], pc: grams in one piece, cup: grams in a cup}
+   (picked from the food list), or i.kq = kcal in one unit as written (typed by hand). */
+var RCK=['k','p','c','sg','f','fb','na'];
+var RCN=[
+ // sweet and baking
+ [/cooking spray/,'0 0 0 0 0 0 0',1],[/baking soda|baking powder|yeast/,'50 0 12 0 0 0 10000',7,{packet:7}],[/vanilla$|extract/,'288 0 13 13 0 0 9',4],
+ [/peanut butter/,'590 24 14 9 50 6 400',32],[/almond butter|cashew butter|nut butter|sunflower butter/,'610 20 11 5 54 9 200',32],
+ [/whipped cream/,'257 3 12 8 22 0 30'],[/ice cream/,'207 3.5 23 21 11 .7 80',66,{scoop:66}],[/hot fudge|chocolate syrup/,'300 3 60 50 6 2 200'],[/caramel/,'310 2 75 65 4 0 250'],
+ [/condensed milk/,'321 8 54 54 9 0 127',0,{can:397}],[/evaporated milk/,'134 7 10 10 8 0 106',0,{can:340}],
+ [/powdered sugar|brown sugar|(?<!no-|no |zero-)\bsugar\b(?!-)/,'387 0 100 100 0 0 1',4],[/honey mustard/,'300 1 30 25 20 1 600'],[/honey/,'304 .3 82 82 0 .2 4'],[/maple syrup/,'260 0 67 60 0 0 12'],[/molasses/,'290 0 75 75 0 0 37'],[/syrup/,'280 0 70 65 0 0 30'],
+ [/frosting/,'400 1 66 60 16 .5 180'],[/sprinkles/,'480 0 88 85 15 0 20'],[/marshmallow/,'318 2 80 58 0 0 80',7],[/m&m/,'490 4 68 64 21 3 60'],
+ [/white chocolate(?: chips)?/,'539 6 59 59 32 0 90'],[/dark chocolate(?: chips)?/,'580 7 36 36 40 9 20',0,{square:10}],[/chocolate chips|chocolate chunks|^chocolate$/,'490 5 57 52 28 6 11'],[/cacao nibs/,'600 14 10 1 45 30 10'],[/cocoa/,'228 20 21 2 14 33 21'],[/matcha/,'320 30 5 0 5 38 30'],
+ [/chocolate sandwich cookies|oreo/,'480 5 68 40 20 3 450',11.5],[/graham cracker/,'430 7 73 25 10 3 480',14],[/pie crusts?/,'450 5 48 3 27 2 400',200],
+ [/protein powder/,'390 78 8 5 5 2 400',0,{scoop:31}],[/protein bar/,'350 33 30 5 12 12 350',60],
+ // oils, butter, fats
+ [/\b(?:olive|sesame|vegetable|coconut|avocado|canola)\b.*\boil\b|^oil$/,'884 0 0 0 100 0 0'],[/butter lettuce/,'14 1.4 1.1 1 .2 1.1 5',160,{head:160,leaf:8}],[/butternut/,'45 1 10 2.2 .1 2 4',900],[/buttermilk biscuit|biscuits?\b/,'340 6 43 4 16 1.5 850',58,{can:460}],[/buttermilk/,'43 3.5 5 5 1.2 0 150'],[/\bbutter\b|ghee/,'717 .9 .1 .1 81 0 600',14],
+ [/cocktail/,'120 1.5 25 20 .5 2 1100'],[/light mayo/,'240 1 8 4 23 0 800'],[/mayo|aioli|tartar/,'680 1 1 1 75 0 635'],
+ // dressings and sauces
+ [/light.*(?:ranch|vinaigrette|dressing)/,'150 1 10 5 12 0 800'],[/balsamic vinaigrette|apple cider vinaigrette|vinaigrette/,'280 .3 13 11 25 0 700'],[/lemon tahini dressing/,'350 8 10 2 32 3 400'],[/blue cheese dressing|ranch(?! season)/,'440 1.5 6 4.5 46 0 850'],[/dressing/,'300 2 18 14 24 1 900'],
+ [/balsamic glaze/,'240 .5 58 50 0 0 40'],[/balsamic vinegar/,'88 .5 17 15 0 0 23'],[/vinegar/,'20 0 .6 .3 0 0 5'],
+ [/soy sauce|tamari|aminos/,'60 9 5 1 .5 .8 5500'],[/fish sauce/,'35 5 4 4 0 0 7800'],[/oyster sauce/,'51 1.4 11 5 .3 .3 2700'],[/hoisin/,'220 3.3 41 27 3.4 2.8 1600'],[/teriyaki sauce/,'110 5 18 16 0 0 2500'],[/sweet chili sauce/,'190 .5 45 42 .5 1 1200'],[/chili garlic sauce|sriracha/,'93 2 17 13 1 2 2300'],[/buffalo sauce|hot sauce/,'30 1 2 1 2 .5 2600'],[/worcestershire/,'78 0 19 10 0 0 980'],
+ [/bbq sauce|barbecue sauce/,'172 .8 40 33 .6 1 1000'],[/ketchup/,'101 1 27 21 .1 .3 900'],[/burger sauce/,'380 1 14 11 36 .5 800'],[/alfredo/,'150 3 4 2 14 .2 500',0,{jar:425}],
+ [/pesto/,'450 5 4 2 46 2 800'],[/marinara|pizza sauce|spaghetti sauce/,'50 1.5 7 5 1.6 1.9 410',0,{jar:680}],[/enchilada sauce/,'40 1 6 2 1.5 1 500',0,{can:283}],[/salsa|pico de gallo/,'27 1.3 4.5 3.3 .2 1.6 500',240,{jar:454}],
+ [/tzatziki/,'95 5 5 4 6 .3 350'],[/hummus/,'200 7.5 11 .5 13 5.5 420'],[/guacamole/,'155 2 2.5 .7 14 6 350'],[/tahini/,'595 17 12 .5 54 9 115'],[/mustard/,'70 4 2 1 4 4 1100',5],[/kimchi|sauerkraut/,'18 1.1 1 1 .5 1.6 600'],
+ [/gochujang/,'210 5 42 25 2 3 2600'],[/curry paste/,'120 3 13 5 6 5 4000'],[/harissa/,'110 3 10 7 6 5 1200'],[/miso/,'198 13 20 6 6 5 3700'],[/chipotles? in adobo|green chiles/,'50 1.5 6 3 2 3 1000',12,{can:113}],
+ // broths, drinks
+ [/broth|stock|bouillon/,'6 .6 .5 .3 .2 0 240'],[/^water$|coffee|\btea\b/,'1 .1 0 0 0 0 2'],[/marsala|wine(?! vinegar)/,'110 .1 8 5 0 0 8'],[/lemon juice|lime juice/,'23 .4 7 2.4 .2 .3 2',0,{squeeze:5}],[/orange juice/,'45 .7 10 8.4 .2 .2 1'],[/juice/,'48 .2 12 10 .1 .2 4'],
+ // dairy and eggs
+ [/vanilla greek yogurt/,'95 8.5 11 10 2 0 35'],[/greek yogurt|skyr/,'65 10 3.8 3.5 1 0 37'],[/yogurt/,'61 4.5 6 6 2 0 55'],[/cottage cheese/,'78 11.5 4 3.5 2 0 350'],[/ricotta/,'145 10.5 5 .5 9 0 110'],[/kefir/,'43 3.8 4.8 4.6 1 0 40'],
+ [/light cream cheese/,'200 8 7 6 15 0 430'],[/cream cheese/,'342 6 4 3.5 34 0 320'],[/sour cream/,'190 2.4 4.5 3.5 18 0 45'],[/half-and-half/,'130 3 4.3 4 11.5 0 60'],[/cream$/,'340 2.8 2.8 2.8 36 0 27'],
+ [/light coconut milk/,'70 .6 1.5 1 7 0 20',0,{can:400}],[/coconut milk/,'197 2 2.8 2 21 0 13',0,{can:400}],[/almond milk/,'15 .5 .5 0 1.2 .2 70'],[/soy milk/,'38 3.1 2 1 1.8 .5 45'],[/oat milk/,'48 1 6 3 2 .8 42'],[/skim milk/,'34 3.4 5 5 .1 0 42'],[/whole milk|warm milk/,'61 3.2 4.8 5 3.3 0 43'],[/\bmilk\b/,'50 3.3 4.9 5 1.9 0 46'],
+ [/egg whites?/,'52 11 .7 .7 .2 0 166',33],[/egg noodles/,'384 14 68 2 4.4 3.3 21'],[/egg roll wrapper/,'290 10 56 0 1.5 2 570',23],[/eggplant/,'25 1 3 3.5 .2 3 2',450],[/\beggs?\b/,'143 12.6 .7 .4 9.5 0 142',50],
+ [/string cheese sticks|light string cheese|string cheese/,'250 25 2 1 16 0 680',28],[/parmesan|pecorino/,'420 32 9 .8 28 0 1400'],[/feta/,'265 14 4 4 21 0 1100'],[/goat cheese/,'264 18.5 .5 .5 21 0 460'],[/blue cheese/,'353 21 2.3 .5 29 0 1150'],[/queso fresco/,'299 18 3 2.3 24 0 750'],
+ [/mini mozzarella balls/,'280 20 2 1 21 0 400',8],[/mozzarella/,'290 22 2.5 1 21 0 600',0,{slice:28}],[/american cheese/,'330 17 7 5 26 0 1400',0,{slice:20}],[/cheddar|swiss|gouda|provolone|pepper jack|mexican cheese|\bcheese\b/,'395 24 2.5 .5 32 0 620',0,{slice:21}],
+ // meat and fish, raw unless the name says cooked
+ [/turkey bacon/,'225 16 3 1 16 0 1100',0,{slice:15}],[/^pancetta|pancetta or|\bbacon\b/,'235 14 .6 .4 19.5 0 800',0,{slice:19}],[/pepperoni/,'500 20 1 0 46 0 1700'],[/beef jerky/,'270 47 8 3 5 0 1900'],
+ [/chicken sausages?|chicken sausage link/,'165 17 3 2 9 0 750',85],[/breakfast sausage|sausage patty/,'320 15 1 1 28 0 750',45],[/sausages?|chorizo/,'310 15 1.5 1 27 0 750',85],[/hot dogs?$/,'310 11 3 1 28 0 900',50],[/hot dog buns|hamburger buns|brioche buns|whole-wheat buns|hoagie(?: rolls?)?|buns?\b/,'280 9 46 6 4.5 2.5 480',53],
+ [/smoked salmon/,'117 18 0 0 4.3 0 700'],[/salmon/,'195 20.5 0 0 12 0 55',142],[/tuna in water|^tuna$|canned tuna/,'116 25 0 0 1 0 250',0,{can:113}],[/tuna/,'110 24 0 0 .5 0 45',142],[/cod|tilapia|halibut|white fish|\bfish\b/,'88 18.5 0 0 1 0 55',150],[/cooked shrimp/,'99 24 .2 0 .3 0 250'],[/shrimp|prawns|scallops/,'85 20 .2 0 .5 0 200',12],[/crab|lobster/,'85 18 0 0 1 0 350'],
+ [/turkey breast|deli turkey/,'105 18 3 2 1.7 .3 900',0,{slice:28}],[/\bham\b/,'125 18 2.5 2 4.5 0 1100',0,{slice:28}],[/deli roast beef/,'120 20 1.5 1 3.5 0 850',0,{slice:28}],
+ [/ground turkey/,'150 19 0 0 8 0 70'],[/ground chicken/,'143 17.5 0 0 8 0 60'],[/80\/20/,'254 17 0 0 20 0 66'],[/85%/,'215 18.6 0 0 15 0 66'],[/9\d%.*beef|lean ground beef/,'152 21 0 0 7 0 66'],[/ground lamb/,'270 17 0 0 22 0 60'],[/lean ground pork/,'170 20 0 0 10 0 65'],[/ground pork/,'263 17 0 0 21 0 56'],[/ground beef/,'230 18 0 0 17 0 66'],
+ [/chicken broth/,'6 .6 .5 .3 .2 0 240'],[/rotisserie|cooked (?:skinless )?chicken|shredded chicken|cooked.*chicken/,'170 29 0 0 5 0 75'],[/chicken wings/,'110 10 0 0 7.5 0 45',60],[/bone-in chicken/,'145 12.5 0 0 10 0 50'],[/chicken thighs?/,'125 19.5 0 0 4.7 0 90',115],[/chicken (?:breast|tenderloin|tender)|\bchicken\b/,'120 22.5 0 0 2.6 0 45',200],[/turkey/,'115 23 0 0 2 0 100'],
+ [/ribeye/,'240 19 0 0 18 0 55'],[/flank|skirt|sirloin|round steak|\bsteak\b/,'158 21 0 0 7.5 0 55',225],[/baby back ribs/,'175 13 0 0 13.5 0 60',0,{rack:900}],[/pork tenderloin/,'115 21 0 0 3 0 50'],[/pork shoulder/,'200 17.5 0 0 14 0 65'],[/bone-in pork chops/,'135 17 0 0 7 0 45',227],[/pork chops?/,'155 21 0 0 7.5 0 50',140],[/char siu|cooked pork/,'230 25 8 7 11 0 600'],[/\bpork\b|veal/,'145 21 0 0 6 0 55'],[/lamb/,'200 19 0 0 14 0 65'],[/beef/,'180 20 0 0 11 0 60'],
+ // plant protein
+ [/tofu/,'100 11.5 1.5 .6 5.8 1 10',0,{block:397}],[/tempeh/,'192 20 5 0 11 4 9',0,{block:227}],[/edamame in pods|in pods/,'65 6 3 1.2 2.8 2.7 4'],[/edamame/,'121 12 4 2 5 5 6'],
+ [/chili with beans/,'115 6.5 9 2 5.5 4 450',0,{can:425}],[/^chili$/,'40 2 7 5 .4 1.5 9',20],[/refried beans/,'90 5 11 .5 1.5 4.5 400',0,{can:454}],[/chickpeas|garbanzo/,'139 7 16.5 3 2.5 6.5 240',0,{can:255}],[/dry.*lentils|lentils/,'352 25 53 2 1.1 11 6'],[/(?:black|kidney|white|pinto|cannellini|navy) beans|^beans$/,'115 7.5 13.5 .5 .5 7 230',0,{can:255}],
+ // nuts and seeds
+ [/peanuts/,'585 24 13 5 50 8.5 200',0,{handful:30}],[/pine nuts|macadamia|pecans/,'700 9 4 4 72 8 1',0,{handful:30}],[/walnuts/,'654 15 7 2.6 65 6.7 2',0,{handful:30}],[/cashews/,'570 17 27 6 45 3.2 12',0,{handful:30}],[/almonds|pistachios|\bnuts\b/,'590 20 10 4.5 51 11 1',0,{handful:30}],[/almond flour|almond meal/,'590 21 10 4.5 51 10 1'],
+ [/chia/,'486 17 8 0 31 34 16'],[/flax/,'534 18 2 1.5 42 27 30'],[/sesame seeds/,'573 18 12 .3 50 12 11'],[/hemp/,'553 32 5 1.5 49 4 5'],[/(?:pumpkin|sunflower|poppy) seeds|pepitas|^seeds$/,'570 24 9 2 48 8 9'],[/coconut flakes|shredded coconut/,'600 6 10 8 58 15 35'],
+ // grains and bread
+ [/rice vinegar/,'20 0 .6 .3 0 0 5'],[/riced cauliflower|cauliflower rice/,'25 1.9 3 1.9 .3 2 30',0,{bag:454}],[/cooked brown rice|brown rice \(cold\)/,'123 2.7 24 .2 1 1.6 4'],[/cooked.*rice|day-old|leftover rice/,'130 2.7 28 0 .3 .4 1'],[/rice cakes?/,'387 8 77 1 2.8 4 300',9],[/rice cereal|cereal/,'385 7 84 10 1.5 2 700'],[/rice noodles/,'364 6 79 0 .6 1.6 180'],[/brown rice/,'367 7.5 73 .7 3 3.5 5'],[/\brice\b/,'365 7 79 .1 .7 1.3 4'],
+ [/quinoa/,'368 14 57 0 6 7 5'],[/farro|bulgur|barley/,'345 13 62 1 2.2 9 10'],[/couscous/,'370 13 71 1 1 5 10'],[/oat flour/,'404 15 59 1 9 6.5 19'],[/oats|oatmeal/,'379 13 57 1 6.5 10 6'],[/granola/,'470 12 50 20 20 8 20'],[/popcorn kernels/,'375 11 61 1 4.3 13 8'],[/popcorn/,'387 13 63 1 4.5 15 8'],
+ [/soba/,'336 14 72 0 .7 3 790'],[/whole-wheat (?:pasta|spaghetti|penne|rotini|linguine|rigatoni|fusilli|farfalle|macaroni|lasagna|orzo)|small whole-wheat pasta/,'352 14 63 2.7 2.5 9 6',20],[/lasagna noodles/,'371 13 72 2.7 1.5 3.2 6',20],[/pasta|spaghetti(?! squash)|penne|rotini|linguine|rigatoni|fusilli|farfalle|macaroni|orzo|fettuccine|noodles/,'371 13 72 2.7 1.5 3.2 6'],
+ [/panko|breadcrumbs|bread crumbs/,'390 13 68 6 5 4.5 600'],[/croutons/,'420 11 62 4 13 6 800'],[/crackers?/,'440 9 62 8 16 9 650',4],[/tortilla chips/,'490 7 60 1 24 5 350',0,{bag:312,handful:28}],
+ [/high-fiber tortillas?/,'150 10 10 1 5 33 650',45],[/corn tortillas?/,'218 5.7 38 .9 2.9 6.3 45',26],[/large flour tortillas|flour tortillas?/,'305 8 48 3.5 7.5 3 700',70],[/tortillas?|wraps?$/,'290 9 42 2 7.5 7 600',50],[/naan|pitas?\b|flatbread/,'265 9.8 48 1 1.7 6 420',60],[/bagel thin/,'240 11 42 6 2 11 420',46],[/bagel/,'264 11 50 6 1.4 2.3 440',100],[/english muffin/,'230 9.5 38 5 2 6.5 400',62],[/pizza dough/,'250 8 48 2 3 2 500'],
+ [/brioche/,'340 9 48 11 12 1.5 400',45,{slice:45}],[/whole-grain|whole-wheat bread/,'250 12 37 5 3.5 7 450',34,{slice:38}],[/bread|sourdough|rye|toast|baguette/,'265 9 47 4 3.2 2.7 500',32,{slice:36}],
+ [/masarepa|cornmeal|polenta/,'365 8 74 1 2.5 5 5'],[/cornstarch/,'381 .3 90 0 0 1 9'],[/coconut flour/,'400 18 24 8 13 38 60'],[/whole[- ]wheat flour/,'340 13 61 .4 2.5 11 2'],[/pancake mix|baking mix/,'360 10 69 9 3 4 1100'],[/flour/,'364 10 73 .3 1 2.7 2'],
+ // fries and frozen sides
+ [/french fries/,'150 2.3 23 .5 5 2.3 300'],[/onion rings/,'270 3.5 31 4 14 2 400',15],
+ // vegetables
+ [/spaghetti squash/,'31 .6 5.4 2.8 .6 1.5 17',1100],[/squash|pumpkin puree|^pumpkin$/,'40 1 7.5 3 .2 2.5 4'],[/sweet potato/,'86 1.6 17 4.2 .1 3 55',150,{large:220}],[/potato/,'77 2 15.5 .8 .1 2.1 6',200],
+ [/sun-dried tomatoes/,'213 5 17 15 14 6 270'],[/tomato paste/,'82 4.3 15 12 .5 4 60',0,{can:170}],[/(?:crushed|diced|fire-roasted|canned) tomatoes|tomato sauce/,'28 1.3 4.5 3.5 .2 1.7 250',0,{can:411}],[/cherry tomatoes|grape tomatoes/,'18 .9 2.7 2.6 .2 1.2 5',17],[/tomato slice/,'18 .9 2.7 2.6 .2 1.2 5',20],[/tomato/,'18 .9 2.7 2.6 .2 1.2 5',123],
+ [/green onions?|scallions?|chives/,'32 1.8 4.7 2.3 .2 2.6 16',15],[/onion powder|garlic powder/,'335 14 67 5 1 10 60'],[/shallot/,'72 2.5 13.5 8 .1 3.2 12',30],[/onion/,'40 1.1 7.6 4.2 .1 1.7 4',140,{slice:15}],[/roasted garlic/,'149 6.4 31 1 .5 2.1 17',3,{head:40}],[/garlic/,'149 6.4 31 1 .5 2.1 17',3,{clove:3,head:40}],[/ginger(?!ale)/,'80 1.8 16 1.7 .8 2 13',15],
+ [/roasted red peppers/,'30 1 4.5 4 .3 1.7 300',0,{jar:240}],[/pepper flakes|peppercorns|black pepper|salt and pepper/,'280 11 35 1 7 26 20',0],[/jalape/,'29 .9 3.7 4 .4 2.8 3',14],[/dried red chil/,'320 11 41 41 6 29 90',1],[/bell pepper|^(?:red |green |yellow |orange )?peppers?$/,'28 .9 4.2 3.6 .2 1.9 3',135],
+ [/carrot.*(?:cucumber|celery|pepper).*stick|celery and carrot|cucumber and pepper|snap peas and carrots/,'30 1 5 3.5 .2 2 35'],[/peas and carrots|mixed vegetables|stir-fry vegetables/,'50 2.5 7 3.5 .4 3 50'],[/carrot/,'41 .9 6.8 4.7 .2 2.8 69',65],[/celery/,'14 .7 1.4 1.3 .2 1.6 80',40,{stalk:40}],
+ [/zucchini/,'17 1.2 2.1 2.5 .3 1 8',196],[/cucumber/,'15 .7 3.1 1.7 .1 .5 2',280],[/pickles?/,'12 .5 1.5 1 .3 1 800',35],[/olives/,'145 1 1 .5 15 3 1000',4],[/capers/,'23 2.4 1.7 .4 .9 3.2 2300'],
+ [/baby spinach|spinach/,'23 2.9 1.4 .4 .4 2.2 79',0,{handful:30,bunch:280,bag:170}],[/kale/,'35 2.9 .5 1 1.5 4 53',0,{handful:20,bunch:130}],[/arugula|mixed greens|spring mix|salad greens/,'22 2.2 1.8 1.5 .5 1.6 27',0,{handful:20,bag:142}],[/romaine|lettuce/,'16 1.2 1.2 1.2 .3 2 8',350,{head:350,leaf:15,handful:30}],
+ [/coleslaw mix|cabbage|slaw/,'26 1.3 3.5 3.2 .1 2.4 18',900,{bag:397,head:900}],[/bok choy/,'13 1.5 1.2 1.2 .2 1 65',140,{head:140}],[/bean sprouts/,'30 3 4.1 4.1 .2 1.8 6'],[/broccoli/,'34 2.8 4 1.7 .4 2.6 33',0,{head:350}],[/cauliflower/,'25 1.9 3 1.9 .3 2 30',0,{head:600}],[/brussels/,'43 3.4 5.2 2.2 .3 3.8 25'],
+ [/asparagus/,'20 2.2 1.8 1.9 .1 2.1 2',0,{spear:16,bunch:400}],[/green beans/,'31 1.8 4.3 3.3 .2 2.7 6'],[/snap peas|snow peas/,'42 2.8 5 4 .2 2.6 4'],[/peas/,'77 5.2 9 5 .4 4.5 3'],[/water chestnuts/,'50 .9 9.8 2.5 .1 2.5 8',0,{can:140}],[/corn\b/,'86 3.3 17 6.3 1.3 2 15',100,{ear:100,can:250}],[/mushroom/,'22 3.1 2.3 2 .3 1 5',18],[/beet/,'44 1.7 8 8 .2 2 77',80,{small:80}],[/seaweed/,'500 30 10 1 35 30 1200',0,{pack:5}],
+ [/cilantro|parsley|basil|dill|mint(?! extract)|fresh herbs/,'30 3 1.5 .5 .6 2.5 40',4,{handful:10,bunch:60}],
+ // fruit
+ [/avocado/,'160 2 1.8 .7 14.7 6.7 7',150],[/lemon pepper/,'250 8 45 2 4 15 8000'],[/lemon.*zest|^lime zest|zest$/,'47 1.5 5.4 4 .3 10 6',2],[/lemon wedge/,'29 1 6 2.5 .3 2.8 2',15],[/lemons?/,'25 .5 6 2.2 .2 .6 2',48],[/limes?\b/,'27 .5 7 1.7 .2 .6 2',40],
+ [/dried cranberries|dried cherries/,'320 .5 78 70 1.2 5 5'],[/raisins|dates|dried/,'299 3.2 75 65 .4 4 12',8],[/freeze-dried/,'370 6 75 60 2 15 5'],[/maraschino/,'165 .2 39 39 .2 3 4',5],
+ [/strawberries/,'32 .7 5.7 4.9 .3 2 1',12],[/blueberries/,'57 .7 12 10 .3 2.4 1'],[/raspberries|blackberries/,'50 1.3 5.3 4.6 .6 6 1'],[/berries/,'50 .9 9 7 .4 3.5 1'],[/cherries/,'63 1.1 14 13 .2 2.1 0'],[/banana/,'89 1.1 20 12 .3 2.6 1',118],[/apple/,'52 .3 11.5 10.4 .2 2.4 1',182],[/pear/,'57 .4 12 10 .1 3.1 1',178],[/peach/,'39 .9 8 8.4 .3 1.5 0',150],[/pineapple/,'50 .5 11.7 10 .1 1.4 1'],[/mango(?! or)/,'60 .8 13.4 13.7 .4 1.6 1',200],[/orange/,'47 .9 9.4 9.4 .1 2.4 0',140],[/grapes/,'69 .7 17 15.5 .2 .9 2',5],[/kiwi/,'61 1.1 11.7 9 .5 3 3',70],[/watermelon|melon|cantaloupe/,'32 .7 7.5 7 .2 .6 5'],[/plum|apricot/,'47 .9 10 9.5 .3 1.7 0',60],
+ // seasonings last, so "garlic powder" and "lemon pepper" are already taken
+ [/(?:taco|ranch|cajun|fajita).*seasoning|seasoning|spice/,'260 9 40 5 5 18 5500',0],[/^(?:flaky |fine |sea |kosher )*(?:sea )?salt$/,'0 0 0 0 0 0 38758',0,{pinch:.4}],
+ [/powder|paprika|cumin|cinnamon|turmeric|coriander|garam masala|oregano|thyme|rosemary|herbes|sage|bay lea|nutmeg|cayenne|pepper/,'300 12 35 4 9 30 60',0,{pinch:.4}]];
+
+// words that make it a different food ("chicken soup", "apple pie"): the row only counts if it is about that word too
+var RCOTHER=/\b(nuggets?|soup|stew|pie|cakes?|cheesecake|sandwich|pizza|chips|crisps|cookies?|burgers?|patty|patties|muffins?|donuts?|doughnuts?|pancakes?|waffles?|jerky|jam|jelly|fried|casserole|salad|dumplings?|ravioli|tortellini|gnocchi|rolls?|candy|candied|soda|beer|smoothie|shake|pudding|gravy|dip|tempura|breaded|lasagna|burrito|taco|quesadilla|enchiladas?|curry(?! p)|liver|skin|jam|custard|substitute|vegan|plant-based)\b/;
+var rcCache=new Map();
+// the row for an ingredient name (any app language), or null
+function rcRow(n){const s=ucEng(n).replace(/\s+/g,' ').trim();if(rcCache.has(s))return rcCache.get(s);let o=null;
+ for(const[re,v,pc,U]of RCN)if(re.test(s)){const w=RCOTHER.exec(s);if(w&&!re.source.includes(w[1].replace(/(?:ies|s|y)$/,'')))break;
+  o={v:v.split(' ').map(Number),pc:pc||0,U:U||null,ck:0};
+  // "cooked pasta", "cooked ground beef": the rows are dry and raw, so cooked ones take up water or lose it
+  if(/\bcooked\b/.test(s)&&!/cooked/.test(re.source)){const m=/pasta|spaghetti|noodles|macaroni|penne|rice|quinoa|farro|couscous|lentils/.test(s)&&o.v[0]>300?.37:/beef|pork|turkey|salmon|lamb|steak|chicken|cod|tilapia|fish/.test(s)?1.33:1;if(m!==1){o.v=o.v.map(x=>x*m);o.ck=m<1?1:0}}
+  break}
+ if(rcCache.size>4000)rcCache.clear();rcCache.set(s,o);return o}
+// typical grams for other units when the food doesn't say
+var RCUW={clove:3,slice:30,stalk:40,head:400,bunch:60,handful:30,pinch:.4,scoop:31,can:400,jar:400,bag:400,block:397,bottle:350,leaf:10,spear:16,packet:7,pack:30,pouch:100};
+var RCSING=u=>u.replace(/^leaves$/,'leaf').replace(/^(bunch|patch|pouch)es$/,'$1').replace(/([^s])s$/,'$1');
+var RCDRAIN=/\bbeans\b(?!.*chili)|chickpeas|garbanzo|lentils|^tuna|olives|water chestnuts|^corn/,RCLIQ=/milk|water|juice|broth|stock|sauce|soup|drink|beer|wine/,RCDRYP=/pasta|spaghetti|noodles|macaroni|penne/;
+var RCFRY=/^oil for/i;
+// seasoning and garnish: with no amount, or one the app can't weigh, it counts as nothing
+var RCSEAS=/salt|pepper(?!oni|s$| jack)|seasoning|spice|flakes|oregano|thyme|basil|parsley|cilantro|dill|mint|cinnamon|paprika|cumin|garlic|ginger|vanilla|spray|sauce|mustard|lemon|lime|herb|sprinkle|zest|lettuce|water|\bice\b/;
+var rcGC=new Map();
+// grams in ONE unit as written ("lb", "can (15 oz)", "" = one piece), or null when the app can't tell
+function rcGrams(i){if(i.x)return rcGrams0(i,i.x);const k=i.n+'|'+(i.u||'')+(i.q===2?'|2':'');if(rcGC.has(k))return rcGC.get(k);const g=rcGrams0(i,rcRow(i.n));if(rcGC.size>6000)rcGC.clear();rcGC.set(k,g);return g}
+function rcGrams0(i,row){const u0=String(i.u||'').trim().toLowerCase(),n=ucEng(i.n),u=ucUnit(u0);
+ if(u){if(UCKIND(u)==='w')return UCW[u];const D=ucDens(i.n),cup=i.x&&+i.x.cup||(row&&row.ck&&RCDRYP.test(n)?140:0)||(D?D.g:RCLIQ.test(n)?240:130);return UCV[u]/UCV.cup*cup}
+ const pc=row&&+row.pc||0,sz=(s,w)=>/^(?:egg|tortilla|squash)/.test(n)?1:/\blarge|big\b/.test(s)&&!/tortilla|squash|eggs?\b/.test(w)?1.3:/\bsmall|mini\b/.test(s)&&!/mozzarella|tortilla/.test(w)?.7:1;
+ if(!u0){const each=/\((\d+(?:\.\d+)?) ?oz each\)/.exec(n);return each?+each[1]*28.35:pc?pc*sz(n,n):null}
+ const w=RCSING(u0.replace(/^(?:thick|thin) /,'').split(/[ (]/)[0]),oz=/\((\d+(?:\.\d+)?) ?(oz|g|ml)\)/.exec(u0);
+ if(oz){const g=+oz[1]*(oz[2]==='oz'?28.35:1);return w==='can'&&RCDRAIN.test(n)?g*.6:w==='block'&&i.q===2&&g>600?g/2:g}
+ if(row&&row.U&&+row.U[w])return+row.U[w];if(/^(?:large|medium|small|piece|whole)$/.test(w))return pc?pc*sz(w,n):null;
+ return RCUW[w]||null}
+var rcZero=()=>({k:0,p:0,c:0,sg:0,f:0,fb:0,na:0,g:0});
+function rcMul(v,g){const o={g};RCK.forEach((k,j)=>{o[k]=(+v[j]||0)*g/100});return o}
+/* what this ingredient adds to the whole recipe: {k,p,c,sg,f,fb,na,g}, or null when the app doesn't know the food.
+   Frying oil soaks in at about a tablespoon a serving. */
+function rcNut(i,serv){if(!i||i.out)return rcZero();const q=i.q;
+ if(i.kq!=null)return q==null?{...rcZero(),k:+i.kq||0}:{...rcZero(),k:(+i.kq||0)*q};
+ const row=i.x&&Array.isArray(i.x.v)?i.x:rcRow(i.n),sea=RCSEAS.test(ucEng(i.n));
+ if(q==null)return RCFRY.test(i.u||'')?rcMul([884,0,0,0,100,0,0],14*(serv||1)):sea||row&&!row.v[0]?rcZero():null;
+ if(!(q>0))return rcZero();if(!row)return sea?rcZero():null;const g=rcGrams(i);if(g==null)return sea||!row.v[0]?rcZero():null;return rcMul(row.v,g*q)}
+// the whole recipe: totals, and the ingredients the app couldn't count
+function rcTot(r){const T=rcZero(),miss=[];(r.ing||[]).forEach((i,k)=>{const n=rcNut(i,r.serv);if(!n)miss.push(k);else for(const x in T)T[x]+=n[x]||0});T.miss=miss;return T}
+/* calories and the rest per serving, added up from the ingredients. off = what to add on top (a recipe whose calories were typed in keeps
+   that difference while its amounts change). Built-in recipes keep their own sodium, since salt to taste isn't in the list. */
+function rcApply(r,off){const T=rcTot(r),s=+r.serv||1,v=k=>Math.max(0,(T[k]+(off&&+off[k]||0))/s);if(T.miss.length&&!r.auto&&!off)return r;
+ r.k=Math.round(v('k'));r.p=Math.round(v('p'));if(off&&off.nc)return r;r.c=Math.round(v('c'));r.sg=Math.round(v('sg'));r.f=Math.round(v('f'));r.fb=Math.round(v('fb'));r.fx=true;
+ if(off&&off.na!=null||r.auto)r.na=Math.round(v('na')/10)*10;return r}
+/* 15.61: built-in recipes get their numbers from their ingredients too, so the parts always add up to the total */
+RECIPES.forEach(r=>rcApply(r));var rcOn=true;
+if(typeof module!=='undefined')module.exports={rcTot,rcRow,rcGrams,rcNut};
+
+;
+
+/* ---- js/rcpadj.js ---- */
+/* Littlespring · Change recipe amounts and see the calories (15.61).
+   Every ingredient on a recipe shows how many calories it adds (numbers: js/rcpcal.js). "Change amounts" turns the list into an editor:
+   set what you really used, leave things out, add more, say how many servings it made. Calories and the rest follow as you type.
+   Changes stay on the page until you save them as your own version or go back to the original; logging, the grocery list and sharing
+   use the changed amounts. The same editor builds a new recipe (+ New, or "Add up something you cooked" on the food log). */
+
+var rxAdj=null;   // {id, r: the changed recipe, off, k0: calories per serving before, open}
+var rxView=()=>{const r=recipeById(mealRecipe);return r&&rxAdj&&rxAdj.id===r.id?rxAdj.r:r};
+var rxFresh=r=>{const o={};for(const k in r)if(k[0]!=='_')o[k]=r[k];return o};
+var rckAll=()=>st.settings.recKcal==='all';
+var rckN=x=>{const v=Math.round(x);return v<1&&x>.2?'<1':v.toLocaleString()};
+
+/* ---- calories next to each ingredient ---- */
+// per serving, or for everything being made when "Whole recipe" is on
+function rckHTML(r,i,sv){if(ncOn())return'';const n=rcNut(i,r.serv);if(!n)return`<span class="rck-k mut">?</span>`;const one=n.k/r.serv,sum=Math.max(1,rcTot(r).k/r.serv);
+ return`<span class="rck-k">${rckN(rckAll()?one*sv:one)} kcal</span><span class="rck-b" aria-hidden="true"><i style="width:${Math.min(100,Math.round(one/sum*100))}%"></i></span>`}
+function rckChips(sv){if(ncOn())return'';const a=rckAll(),B=(v,l)=>`<button type="button" class="chip" data-act="rckmode" data-v="${v}" aria-pressed="${a===(v==='all')}">${l}</button>`;
+ return`<div class="ucmode" role="group" aria-label="Show calories for" style="margin:0 0 6px"><span class="lab">Calories for</span> ${B('','1 serving')}${B('all','Whole recipe')}</div>`}
+function rckTotal(r,sv){if(ncOn())return'';const T=rcTot(r),one=T.k/r.serv,typed=r.custom&&!r.auto&&r.k&&!r.adj&&Math.abs(one-r.k)>Math.max(25,r.k*.1)&&!T.miss.length;
+ return`<div class="rck-t"><b>${t('All together')}</b><b>${rckN(rckAll()?one*sv:one)} kcal</b></div>${T.miss.length?`<p class="lab" style="margin:4px 0 0">A ? means the app doesn’t know that food yet. Tap Change amounts to pick it from the food list.</p>`:''}${typed?`<p class="lab" style="margin:4px 0 0">This recipe was saved with different calories than its ingredients add up to.</p><button class="wide" data-act="rckuse" style="margin-top:6px">Use the added-up calories</button>`:''}`}
+function rxaDiff(r){const d=rxAdj?r.k-rxAdj.k0:0;return Math.abs(d)<1?'':t(d>0?'{n} kcal more than before':'{n} kcal less than before').replace('{n}',Math.abs(d).toLocaleString())}
+function rxaBanner(r){if(!r.adj)return'';const d=rxaDiff(r);
+ return`<div class="rxa-ban"><b>You changed this recipe</b><span class="lab" style="display:block">${esc(r.k+' kcal '+t('per serving')+(d?' · '+d:''))}</span><div class="row" style="gap:6px;margin-top:8px"><button class="pri" data-act="rxasave">${r.custom?'Save changes':'Save as my version'}</button><button data-act="rxaundo">Back to the original</button></div></div>`}
+
+/* ---- the editor ---- */
+var rxaQ=q=>{if(q==null)return'';const s=fmtQ(q),p=parseQ(s);return p!=null&&Math.abs(p-q)<.02?s:String(Math.round(q*100)/100)};
+function rxaStep(i){const u=ucUnit(i.u)||RCSING(String(i.u||'').toLowerCase().split(/[ (]/)[0]),q=+i.q||0;return u==='g'||u==='ml'?(q<50?5:q<300?10:50):u==='oz'?1:u==='lb'||u==='kg'||u==='cup'||u==='l'?.25:u==='tsp'?.25:u==='tbsp'?.5:q>=2?1:.5}
+// units this ingredient can be written in, each with grams for one (the one it has now comes first)
+function rxaUnits(i){const cur=String(i.u||''),g=rcGrams(i),L=[{u:cur,g}],has=u=>L.some(x=>(ucUnit(x.u)||x.u)===u),add=(u,gg)=>{if(!has(u))L.push({u,g:gg})};
+ const row=i.x||rcRow(i.n);if(i.kq!=null)return L;const pc=rcGrams({...i,u:''});if(pc)add('',pc);add('g',1);add('oz',UCW.oz);add('lb',UCW.lb);
+ const D=ucDens(i.n);if(D||i.x&&i.x.cup||row&&RCLIQ.test(ucEng(i.n)))['cup','tbsp','tsp'].forEach(u=>add(u,rcGrams({...i,u})));if(D&&D.liq||RCLIQ.test(ucEng(i.n)))add('ml',rcGrams({...i,u:'ml'}));return L}
+var rxaUName=u=>u===''?t('whole'):typeof fU==='function'?fU(u):u;
+function rxaName(i){const n=typeof foodName==='function'?foodName(i.n):i.n;return n.charAt(0).toUpperCase()+n.slice(1)}
+function rxaRow(D,i,k){const r=D.r,n=rcNut(i,r.serv),nm=esc(rxaName(i));
+ if(i.out)return`<li class="rxa-r out"><div class="rxa-n"><span><s>${nm}</s></span><button type="button" class="ghost" data-rxa="back" data-i="${k}">Put back</button></div></li>`;
+ const kc=ncOn()?'':`<button type="button" class="rxa-k${n?'':' q'}" data-rxa="food" data-i="${k}" aria-label="${esc(t('Change what this counts as'))}">${n?rckN((rckAll()?1:1/r.serv)*n.k)+' kcal':esc(t('Calories?'))}</button>`;
+ const U=i.q==null&&i.u?[]:rxaUnits(i);
+ return`<li class="rxa-r"><div class="rxa-n"><b>${nm}</b>${kc}</div><div class="rxa-a"><span class="stp rxa-s"><button type="button" data-rxa="dn" data-i="${k}" aria-label="Less">−</button><input inputmode="decimal" data-rxq="${k}" value="${esc(rxaQ(i.q))}" aria-label="${esc(t('Amount')+': '+rxaName(i))}" placeholder="–" autocomplete="off"><button type="button" data-rxa="up" data-i="${k}" aria-label="More">+</button></span>${U.length?`<select data-rxu="${k}" aria-label="${esc(t('Unit'))}">${U.map((x,j)=>`<option value="${j}"${j?'':' selected'}>${esc(rxaUName(x.u))}</option>`).join('')}</select>`:`<span class="lab" style="flex:1">${esc(t(i.u||''))}</span>`}<button type="button" class="ghost" data-rxa="out" data-i="${k}" aria-label="${esc(t('Leave out')+': '+rxaName(i))}">✕</button></div>${i.x&&i.x.n?`<span class="lab">${esc(t('Counted as: {x}').replace('{x}',typeof foodName==='function'?foodName(i.x.n):i.x.n))}</span>`:''}</li>`}
+function rxaSum(D){const r=D.r,T=rcTot(r),d=D.form?'':rxaDiff(r);if(!r.ing.some(i=>!i.out))return'';
+ return`<div class="rxa-sum" aria-live="polite">${ncOn()?'':`<div><b class="rxa-big">${r.k.toLocaleString()} kcal</b> <span>${t('per serving')}</span></div>`}<div class="lab">${r.p} ${t('g protein')}${r.c!=null?' · '+r.c+' '+t('g carbs')+' · '+r.f+' '+t('g fat'):''}</div>${ncOn()||r.serv===1&&!d?'':`<div class="lab">${esc([r.serv===1?'':t('{n} kcal for the whole recipe').replace('{n}',Math.round(r.k*r.serv).toLocaleString()),d].filter(Boolean).join(' · '))}</div>`}${T.miss.length?`<div class="lab rxa-w">${esc(t(T.miss.length===1?'1 ingredient isn’t counted yet. Tap “Calories?” next to it.':'{n} ingredients aren’t counted yet. Tap “Calories?” next to them.').replace('{n}',T.miss.length))}</div>`:''}</div>`}
+function rxaEditor(D){const r=D.r;return`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin:4px 0 8px"><span>${t('How many servings did it make?')}</span><span class="stp rxa-s"><button type="button" data-rxa="sdn" aria-label="Fewer servings">−</button><b style="text-align:center">${r.serv}</b><button type="button" data-rxa="sup" aria-label="More servings">+</button></span></div>
+ ${r.ing.length?rckChips(r.serv):''}<div class="rxa-sumw">${rxaSum(D)}</div><ul class="ing rxa">${r.ing.map((i,k)=>rxaRow(D,i,k)).join('')}</ul>
+ <label class="f" style="margin:8px 0 0"><span>${t('Add ingredients with their amounts')}</span><span class="rxa-add"><textarea id="rxadd" rows="2" placeholder="${esc(t('2 eggs, 1 tbsp olive oil, 200 g spinach'))}" style="flex:1"></textarea><button type="button" class="pri" data-rxa="add">Add</button></span></label>`}
+function rxaPanel(r){return`<div id="rxed">${rxaEditor(rxAdj)}</div><p class="lab" style="margin:8px 0">Set what you really used. The steps, grocery list and food log follow your amounts.</p><div class="row" style="gap:6px"><button class="pri" data-act="rxadone">Done</button><button data-act="rxaundo">Back to the original</button></div>`}
+
+/* ---- the draft ---- */
+function rxaOpen(){const r=recipeById(mealRecipe);if(!r)return;if(!rxAdj||rxAdj.id!==r.id){const d=clone(rxFresh(r)),sv=recServ??r.serv,sc=sv/r.serv;d.ing.forEach(i=>{if(i.q!=null)i.q=i.q*sc});const ks=r.serv;d.serv=sv;d.adj=true;
+  const T=rcTot(r),typed=r.custom&&!r.auto&&r.k>0;const off=typed?{k:(r.k*ks-T.k)*sc,p:(r.p*ks-T.p)*sc,nc:r.c==null}:r.custom?null:{na:r.na!=null?(r.na*ks-T.na)*sc:null};
+  if(typed&&r.c!=null)[['c','c'],['sg','sg'],['f','f'],['fb','fb']].forEach(([k])=>{off[k]=((+r[k]||0)*ks-T[k])*sc});
+  rxAdj={id:r.id,r:d,off,k0:r.k,open:true}}else if(recServ!=null&&recServ!==rxAdj.r.serv){const sc=recServ/rxAdj.r.serv;rxAdj.r.ing.forEach(i=>{if(i.q!=null)i.q*=sc});rxAdj.r.serv=recServ;if(rxAdj.off)for(const k in rxAdj.off)if(typeof rxAdj.off[k]==='number')rxAdj.off[k]*=sc}
+ rxAdj.open=true;recServ=null;render()}
+function rxfDraft(){const r=recEdit;if(!Array.isArray(r.ing))r.ing=[];r.serv=+r.serv||1;r.steps=r.steps||[];if(!r._d){r._d={form:true,r:{...rxFresh(r),auto:true,custom:true}};rcApply(r._d.r)}return r._d}
+var rxaCur=()=>mealRecipe?rxAdj:recEdit?rxfDraft():null;
+function rxaCalc(D){D.r=rxFresh(D.r);if(D.form)rcApply(D.r);else{const auto=D.r.auto;if(!D.r.custom||auto){D.r=nutr(D.r)}rcApply(D.r,D.off)}}
+// redraw the editor; while typing an amount only the numbers change, so the keyboard stays
+function rxaDraw(light){const D=rxaCur();if(!D)return;rxaCalc(D);const box=$('#rxed');if(!box)return;
+ if(light){const s=box.querySelector('.rxa-sumw');if(s)s.innerHTML=rxaSum(D);box.querySelectorAll('.rxa-k').forEach(b=>{const n=rcNut(D.r.ing[+b.dataset.i],D.r.serv);if(n){b.textContent=rckN((rckAll()?1:1/D.r.serv)*n.k)+' kcal';b.classList.remove('q')}});return}
+ const ta=$('#rxadd'),v=ta?ta.value:'';box.innerHTML=rxaEditor(D);if(v)$('#rxadd').value=v}
+// "2 eggs, 1 tbsp oil and 200 g spinach" → separate lines
+// Japanese and Chinese often put the amount last ("卵2個", "菠菜 200 克"): move it to the front
+var rxaTail=x=>{const m=/^([^\d０-９]*?[\u3040-\u30ff\u3400-\u9fff][^\d]*?)\s*((?:大さじ|小さじ)?)\s*(\d[\d.\/]*)\s*(個|本|枚|片|个|颗|根|[a-zA-Z]+|克|毫升|汤匙|茶匙|杯|グラム|カップ)?$/.exec(x);if(!m)return x;return m[3]+' '+(m[2]||(/^[個本枚片个颗根]$/.test(m[4]||'')?'':m[4]||''))+' '+m[1].trim()};
+var rxaSplit=s=>String(s).split(/\n|;|[、，]|,(?=\s)|\s(?:and|y|e|et|und|plus)\s(?=\d|½|¼|¾|an? )/i).map(x=>x.trim().replace(/^(?:an?|one|un|una|um|uma|une|ein|eine)\s+/i,'1 ')).map(rxaTail).filter(x=>/[\p{L}]/u.test(x)).slice(0,60);
+function rxaAdd(text){const D=rxaCur();if(!D)return 0;const L=rxaSplit(text).map(x=>{const i=parseLine(x.slice(0,160).replace(/^(\d[\d.\/]*)\s*[個本枚片个颗根]\s*/,'$1 '));if(i.q==null&&!RCSEAS.test(ucEng(i.n))&&rcRow(i.n)&&rcRow(i.n).pc)i.q=1;return i});D.r.ing.push(...L);L.forEach(i=>{if(!rcNut(i,D.r.serv))rxaAuto(i)});return L.length}
+
+/* ---- foods from the food list ---- */
+// a food's numbers per 100 g, what one piece and a cup weigh. Foods with no weight count per portion instead (i.kq).
+function rcFromFood(i,f){const{U}=unitsFor(f),G=+f[5]||CURG[f[0]]||(U.find(x=>x.u==='g')?1/U.find(x=>x.u==='g').pm:0);delete i.kq;
+ if(!G){delete i.x;i.kq=+f[2]||0;if(i.q==null||ucUnit(i.u)){i.q=1;i.u=''}return}
+ const N=nutOf(f)||[],v=[+f[2]||0,+f[3]||0,N[0],N[1],N[2],N[3],N[4]].map(x=>Math.round((+x||0)/G*10000)/100),gu=u=>{const x=U.find(y=>y.u===u);return x?x.pm*G:0},b=parseMeas(f[1]);
+ const pc=gu('medium')||gu('large')||gu('piece')||(b.kind==='p'?G/b.n:0)||gu('slice')||G,x={n:f[0],v,pc:Math.round(pc*10)/10,cup:Math.round(gu('cup')*10)/10||0,U:{}};
+ const w=RCSING(String(i.u||'').toLowerCase().split(/[ (]/)[0]);if(w&&!ucUnit(i.u)&&gu(w))x.U[w]=gu(w);i.x=x}
+function rxaFind(q,n){q=fold(String(q||'').trim().toLowerCase());const ws=q.split(/[\s,]+/).filter(Boolean);if(!ws.length)return[];const qa=typeof aliasQ==='function'?aliasQ(q):null,wa=qa?qa.split(/[\s,]+/).filter(Boolean):null;
+ return FOODS.map((f,i)=>({f,i,sc:Math.min(foodScore(f,i,q,ws),qa?foodScore(f,i,qa,wa):99)})).filter(x=>x.sc<99&&!foodHidden(x.f[0])).sort((a,b)=>a.sc-b.sc).slice(0,n)}
+// a food the built-in list doesn't know: take the closest one from the full food list, and say which
+function rxaAuto(i){loadBigFoods().then(()=>{if(i.x||i.kq!=null||i.out)return;const b=rxaFind(i.n,1)[0];if(!b)return;rcFromFood(i,b.f);if(!i.x){delete i.kq;return}if(i.q==null)i.q=1;rxaDraw()})}
+var rxaPick=null;
+function rxaFood(k){const D=rxaCur();if(!D||!D.r.ing[k])return;rxaPick={k,q:typeof foodName==='function'?foodName(D.r.ing[k].n):D.r.ing[k].n,us:[]};rxaFoodDraw();loadBigFoods().then(()=>rxaPick&&rxaRes())}
+function rxaClose(){rxaPick=null;const o=document.getElementById('rxasheet');if(o)o.hidden=true}
+var rxaSeq=0;
+function rxaRes(){const e=document.getElementById('rxares');if(!e||!rxaPick)return;const q=rxaPick.q,line=(f,a)=>{const G=+f[5]||CURG[f[0]];return`<button type="button" class="rxa-f" ${a}><b>${esc(typeof foodName==='function'?foodName(f[0]):f[0])}</b><span class="lab">${G?Math.round(f[2]/G*100)+' kcal · 100 g':Math.round(f[2])+' kcal · '+esc(typeof fU==='function'?fU(f[1]):f[1])}</span></button>`};
+ rxaPick.L=rxaFind(q,8).map(x=>x.f);e.innerHTML=rxaPick.L.map((f,j)=>line(f,`data-rxp="${j}"`)).join('')||`<p class="lab">${t('Nothing found. Try a shorter name, or type the calories below.')}</p>`;
+ const my=++rxaSeq;if(q.length>2)setTimeout(async()=>{if(my!==rxaSeq)return;let R=[];try{R=await usdaSearch(q,6)}catch(x){}if(my!==rxaSeq||!rxaPick||!R.length)return;const n=rxaPick.L.length;R=R.filter(f=>!rxaPick.L.some(y=>y[0]===f[0]));rxaPick.L.push(...R);if(!n)e.innerHTML='';e.insertAdjacentHTML('beforeend',R.map((f,j)=>line(f,`data-rxp="${n+j}"`)).join(''))},350)}
+function rxaFoodDraw(){let o=document.getElementById('rxasheet');if(!o){o=document.createElement('div');o.id='rxasheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','rxaT');document.body.appendChild(o)}
+ const D=rxaCur(),i=D.r.ing[rxaPick.k];
+ o.innerHTML=`<div class="box"><div class="ex-top" style="align-items:center"><h3 id="rxaT" style="margin:0">What does this count as?</h3><button type="button" class="ghost" data-rxp="x" aria-label="Close" style="font-size:20px">✕</button></div>
+ <p class="uc-src"><b>${esc(ingTxt(i,1))}</b></p><input id="rxaq" type="search" value="${esc(rxaPick.q)}" aria-label="Search the food list" autocomplete="off" style="width:100%"><div id="rxares"></div>
+ <form id="rxakf" style="margin-top:12px"><label class="f" style="margin:0"><span>${t('Or type the calories for this amount')}</span><span class="rxa-add"><input id="rxak" inputmode="numeric" style="flex:1"><button class="pri">Save</button></span></label></form>
+ ${i.x||i.kq!=null?'<button type="button" class="wide" data-rxp="own" style="margin-top:10px">Use the app’s own numbers</button>':''}</div>`;
+ o.hidden=false;rxaRes()}
+function rxaPicked(){const k=rxaPick&&rxaPick.k;rxaClose();rxaDraw();const b=document.querySelector(`#rxed .rxa-k[data-i="${k}"]`);if(b)b.focus()}
+
+/* ---- saving ---- */
+// drop what was left out. Steps that name their ingredients (js/rxsteps.js) point at the new places; a missing one is remembered by name.
+function rxaPack(r){const gone=[...(r.gone||[])],map={},ing=[];r.ing.forEach((i,k)=>{if(i.out){map[k]=900+gone.length;gone.push(i.n)}else{map[k]=ing.length;const{out,...j}=i;if(j.q!=null)j.q=Math.round(j.q*1000)/1000;ing.push(j)}});
+ return{ing,gone,steps:(r.steps||[]).map(s=>String(s).replace(/\[(\d+)(n|\*\d+\/\d+)?\]/g,(x,k,m)=>+k>=900?x:'['+(map[k]??k)+(m||'')+']'))}}
+function rxaSave(){const D=rxAdj;if(!D)return null;const r=D.r,o=recipeById(D.id),P=rxaPack(r),n=rxFresh(r);delete n.adj;delete n.keys;delete n.dairy;Object.assign(n,P);if(!n.gone.length)delete n.gone;
+ const U=snap();if(r.custom){st.recipes=st.recipes.map(x=>x.id===D.id?n:x)}else{n.id='my-'+nid();n.custom=true;n.auto=true;n.from=r.id;n.name=t('{x} (my version)').replace('{x}',typeof foodName==='function'&&t(o.name)===o.name?foodName(o.name):t(o.name));st.recipes.push(n)}
+ rxAdj=null;recServ=null;mealRecipe=n.id;save();render();U(t(r.custom?'Recipe saved':'Saved in your recipes'));return n}
+// the form's step lines: the words as shown; a line you don't touch keeps its link to the ingredient amounts
+var rxfSteps=()=>{const r=recEdit;if(!r||!r.steps)return[];return r._st=r._st||r.steps.map(s=>rxtText(r,s,1))};
+var rxfName=()=>t('Home-cooked meal');
+function rxfSave(ev,name,old){const D=rxfDraft(),box=$('#rxadd');if(box&&box.value.trim()){rxaAdd(box.value);box.value=''}rxaCalc(D);
+ const log=ev.submitter&&ev.submitter.name==='log',P=rxaPack(D.r),shown=rxfSteps(),used=new Set();
+ const steps=$('#rs').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const j=shown.findIndex((s,k)=>!used.has(k)&&s.trim()===x);if(j<0)return x;used.add(j);return P.steps[j]});
+ if(!name&&!P.ing.length){toast(t('Add a name or an ingredient first'));return}
+ const k=Math.round(num($('#rk').value)||0),p=Math.round(num($('#rp').value)||0),typed=k>0,keep={};if(old)['from','shared','prep'].forEach(x=>{if(old[x]!=null)keep[x]=old[x]});if(P.gone.length)keep.gone=P.gone;
+ let r={...keep,id:old?old.id:'my-'+nid(),custom:true,name:(name||rxfName()+' · '+fmtD(today())).slice(0,120),meal:$('#rm').value,mins:Math.max(1,Math.round(num($('#rt').value)||20)),serv:D.r.serv,k,p,
+  tags:[...(old&&old.tags||[]).filter(x=>x!=='vegetarian'&&(x!=='vegan'||$('#rv').checked)),...($('#rv').checked?['vegetarian']:[])],ing:P.ing,steps};
+ if(!typed){r.auto=true;rcApply(r)}else if(old&&!old.auto)['c','sg','f','fb','na'].forEach(x=>{if(old[x]!=null&&old.k===k)r[x]=old[x]});
+ const U=snap();if(old)st.recipes=st.recipes.map(x=>x.id===old.id?r:x);else st.recipes.push(r);
+ if(log)addFood({id:nid(),d:foodDay||today(),n:r.name,k:r.k,p:r.p,...recipeNut(r,1),b:{k:r.k,p:r.p,...recipeNut(r,1)},bn:r.name,q:1,rx:r.id});
+ rxAdj=null;recEdit=null;recServ=null;mealRecipe=r.id;save();render();scrollTo(0,0);U(log?t('Saved and logged'):old?'Recipe saved':'Recipe added')}
+
+/* ---- taps and typing ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rxa],[data-rxp],[data-act^=rxa],[data-act=rckmode],[data-act=rckuse]');
+ if(!b){const o=document.getElementById('rxasheet');if(o&&!o.hidden&&e.target===o)rxaClose();return}
+ e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.act;
+ if(a){if(a==='rckmode'){if(b.dataset.v)st.settings.recKcal='all';else delete st.settings.recKcal;save();if($('#rxed'))rxaDraw();else render();return}
+  if(a==='rckuse'){const r=recipeById(mealRecipe);if(!r)return;const U=snap(),n=rcApply({...rxFresh(r),auto:true});st.recipes=st.recipes.map(x=>x.id===r.id?n:x);save();render();U(t('Recipe saved'));return}
+  if(a==='rxaopen')rxaOpen();if(a==='rxasave')rxaSave();
+  if(a==='rxaundo'){rxAdj=null;recServ=null;render()}
+  if(a==='rxadone'){const ta=$('#rxadd');if(ta&&ta.value.trim())rxaAdd(ta.value);rxaCalc(rxAdj);rxAdj.open=false;const o=recipeById(rxAdj.id);if(JSON.stringify([rxAdj.r.ing,rxAdj.r.serv])===JSON.stringify([o.ing,o.serv]))rxAdj=null;render()}
+  if(a==='rxacook'){mealMode='recipes';mealRecipe=null;mealPick=null;recEdit={meal:{breakfast:'b',lunch:'l',dinner:'d',snack:'s'}[typeof curMeal==='function'?curMeal():'']||'d'};go('meals');scrollTo(0,0)}
+  return}
+ const p=b.dataset.rxp;if(p!=null){if(p==='x'){rxaClose();return}const D=rxaCur(),i=D&&rxaPick&&D.r.ing[rxaPick.k];if(!i)return;if(p==='own'){delete i.x;delete i.kq}else{const f=rxaPick.L[+p];if(!f)return;rcFromFood(i,f);if(i.q==null)i.q=1}rxaPicked();return}
+ const D=rxaCur();if(!D)return;const k=+b.dataset.i,i=D.r.ing[k],c=b.dataset.rxa;
+ if(c==='food'){rxaFood(k);return}
+ if(c==='add'){const ta=$('#rxadd');if(!ta.value.trim()){ta.focus();return}rxaAdd(ta.value);ta.value='';rxaDraw();$('#rxadd').focus({preventScroll:true});return}
+ if(c==='sup'||c==='sdn')D.r.serv=Math.max(1,Math.min(24,Math.round(D.r.serv)+(c==='sup'?1:-1)));
+ if(c==='out'){if(D.form&&!recEdit.id||k>=(D.form?recEdit.ing:(recipeById(mealRecipe)||{ing:[]}).ing).length)D.r.ing.splice(k,1);else i.out=1}
+ if(c==='back')delete i.out;
+ if(c==='up'||c==='dn'){const s=rxaStep(c==='dn'?{...i,q:(+i.q||0)-.001}:i),q=+i.q||0;i.q=c==='up'?Math.floor(q/s+1e-6)*s+s:Math.max(0,Math.ceil(q/s-1e-6)*s-s)}
+ rxaDraw();const f=document.querySelector(`#rxed [data-rxa="${c}"]${b.dataset.i!=null?`[data-i="${k}"]`:''}`);if(f)f.focus({preventScroll:true})},true);
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.rxq!=null){const D=rxaCur(),i=D&&D.r.ing[+el.dataset.rxq];if(!i)return;const v=el.value.trim(),q=parseQ(v);i.q=v===''?null:q==null?0:Math.min(99999,Math.max(0,q));rxaDraw(true)}
+ if(el.id==='rxaq'&&rxaPick){rxaPick.q=el.value;rxaRes()}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||el.dataset.rxu==null)return;const D=rxaCur(),i=D&&D.r.ing[+el.dataset.rxu];if(!i)return;const U=rxaUnits(i),a=U[0],b=U[+el.value];if(!b)return;
+ if(i.q!=null)i.q=a.g&&b.g?(b.u==='g'||b.u==='ml'?Math.round(i.q*a.g/b.g):Math.round(i.q*a.g/b.g*100)/100):b.u==='g'||b.u==='ml'?100:1;i.u=b.u;rxaDraw()});
+document.addEventListener('keydown',e=>{if(e.target.id==='rxadd'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const b=document.querySelector('#rxed [data-rxa=add]');if(b)b.click()}
+ else if(e.target.dataset&&e.target.dataset.rxq!=null&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='rxakf')return;e.preventDefault();e.stopImmediatePropagation();const D=rxaCur(),i=D&&rxaPick&&D.r.ing[rxaPick.k],v=num($('#rxak').value);if(!i||!(v>=0)||$('#rxak').value.trim()==='')return;delete i.x;if(!(i.q>0))i.q=1;i.kq=v/i.q;rxaPicked()},true);
+addEventListener('DOMContentLoaded',()=>{const _b=backInside;backInside=function(){const o=document.getElementById('rxasheet');if(o&&!o.hidden){rxaClose();return true}return _b()}});
 
 ;
 

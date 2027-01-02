@@ -157,7 +157,7 @@ function prepCue(P,txt){if(!P[3])return'';const re=new RegExp(P[3].source,'gi');
 const PREP_VEG=/^(?:onion|redonion|bellpep|carrot|celery|zucchini|cucumber|tomato|mushroom|broccoli|cauliflower|eggplant|sweetpot|potato|asparagus|greenbeans)$/;
 function prepPick(P,c){const cuts=P[4];if(!c)return'';if(cuts[c])return c;for(const n of PREP_NEAR[c]||[])if(cuts[n])return n;return''}
 /* [[label, instruction], …] for a built-in recipe; a recipe someone shared keeps the lines it came with (r.prep, already in their language) */
-function rxPrep(r,keys){if(!r)return[];if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
+function rxPrep(r,keys){if(!r)return[];if(r.from)r={...r,id:r.from,custom:false,ing:r.ing.filter(i=>!i.out)};if(r.custom)return Array.isArray(r.prep)?r.prep.slice(0,40).map(x=>{x=String(x);const i=x.indexOf(': ');return i>0?[x.slice(0,i),x.slice(i+2)]:['',x]}):[];if(!Array.isArray(r.ing))return[];const out=[],seen=new Set(),steps=(r.steps||[]).map(s=>typeof rxtPlain==='function'?rxtPlain(r,s):s).join(' '),dish=prepDish(r),fix=PREP_FIX[r.id]||(window.PREPCUT||{})[r.id]||{};
  r.ing.forEach(i=>{const n=String(i.n||'').trim().toLowerCase();const P=PREP_ALL.find(p=>p[1].test(n));if(!P||seen.has(P[0]))return;
   let c=fix[P[0]];if(c===null)return;
   if(/\bslices?\b/.test(i.u||'')&&/^(?:mozz|freshmozz|cheddarblk|cheesesl|parm|ham)$/.test(P[0]))return;

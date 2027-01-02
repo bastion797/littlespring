@@ -23,7 +23,7 @@ const CK_RULES=[[/^Return the .+, add the sauce and toss 1 to 2 minutes/,['mh','
 function ckRule(s){for(const [re,v] of CK_RULES){const m=re.exec(s);if(m)return typeof v==='function'?v(m,s):v}return null}
 // [heat words, time words] for one step of a built-in recipe, or null
 // "Cook the rice…": brown rice takes 40–45 min, white or jasmine 15–18 (covered, low heat)
-function ckStep(r,s){if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
+function ckStep(r,s){if(r&&r.from)r={...r,id:r.from,custom:false};if(!r||r.custom||!window.CK)return null;let e=CK[ckHash(s)];if(!e&&typeof rxtKey==='function'){const h=ckHash(rxtKey(s));e=(window.CK2||{})[h]||CK[h];if(rxtHas(s))s=rxtPlain(r,s)}
  if(!e&&/^Cook the rice(\.| as the package says\.)/.test(s))e=['l',(r.ing||[]).some(i=>/brown rice/i.test(i.n))?'40-45':'15-18'];if(!e)e=ckRule(s);if(!e)return null;const [c,t,f]=e;
  let h=CK_HEAT[c]??'';if(c==='oven'){const o=f||(window.CKO||{})[r.id];h=o?'Oven '+ckT(o):'Oven'}if(c==='fry'){h=f?'Oil '+ckT(f):'Medium-high heat'}
  const w=ckTime(t);return h||w?[h,w]:null}
@@ -32,7 +32,7 @@ function ckChip(r,s){const x=ckStep(r,s);if(!x)return'';return`<span class="ck">
 // safe inside temperatures (USDA): poultry 165°F, ground meat and egg dishes 160°F, whole cuts, fish and shrimp 145°F
 const CK_SAFE={p:['Chicken and turkey',165,''],g:['Ground meat and sausage',160,''],w:['Steak, pork and other whole cuts',145,'then rest 3 min'],f:['Fish',145,'or until it flakes easily'],s:['Shrimp',145,'or until pink and opaque'],e:['Egg dishes',160,'or until set in the middle']};
 const ckSafeT=f=>typeof tempIsC==='function'&&tempIsC()?({165:74,160:71,145:63}[f]||ckC(f))+'°C':f+'°F';
-function ckSafe(r){if(!r||r.custom||!window.CKS)return[];return[...(CKS[r.id]||'')].map(k=>CK_SAFE[k]).filter(Boolean)}
+function ckSafe(r){if(r&&r.from)r={...r,id:r.from,custom:false};if(!r||r.custom||!window.CKS)return[];return[...(CKS[r.id]||'')].map(k=>CK_SAFE[k]).filter(Boolean)}
 function ckSafeHTML(r){const L=ckSafe(r);if(!L.length)return'';
  return`<div class="cksafe"><b>Safe inside temperature</b><ul>${L.map(([n,f,x])=>`<li><span>${esc(n)}</span>: <b>${esc(ckSafeT(f))}</b>${x?` <span>${esc(x)}</span>`:''}</li>`).join('')}</ul><p class="lab" style="margin:4px 0 0">Check with a food thermometer in the thickest part.</p></div>`}
 // plain text for sharing: heat and time, a colon, then the step
